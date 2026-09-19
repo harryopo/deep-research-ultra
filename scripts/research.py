@@ -46,6 +46,21 @@ from typing import List, Optional
 SCRIPT_DIR = Path(__file__).parent.resolve()
 sys.path.insert(0, str(SCRIPT_DIR))
 
+SKILL_MD = SCRIPT_DIR.parent / 'SKILL.md'
+
+
+def skill_version() -> str:
+    """版本号单一来源：SKILL.md frontmatter（此前 banner 硬编码 v4.0，与实际版本漂移）。"""
+    import re
+    try:
+        for line in SKILL_MD.read_text(encoding='utf-8').splitlines()[:15]:
+            m = re.match(r'\s*version:\s*(\S+)', line)
+            if m:
+                return m.group(1)
+    except OSError:
+        pass
+    return '0.0.0'
+
 
 # ============================================================
 # 引擎注册（导入所有引擎并注册到 Registry）
@@ -65,6 +80,7 @@ def build_registry():
         BaiduSerpEngine, SogouWeixinEngine, SogouZhihuEngine, BaiduXueshuEngine,
         WebSearchEngine, WebFetchEngine,
         Crawl4aiEngine, LayeredCrawler,
+        GiteeEngine, ModelScopeEngine,  # v6.1：国内开源平台
         DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine, SearXNGEngine,
     )
 
@@ -88,6 +104,8 @@ def build_registry():
         WebSearchEngine, WebFetchEngine,
         # Layer 3: 浏览器自动化（v5.1 新增）
         Crawl4aiEngine,
+        # Layer 2: 国内开源平台（v6.1 新增：Gitee/ModelScope 免费 API 直连）
+        GiteeEngine, ModelScopeEngine,
         # Layer 4: 降级（含 curl_cffi TLS 指纹伪装）
         DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine, SearXNGEngine,
     ]
@@ -106,7 +124,7 @@ def build_registry():
 def cmd_mcp_check(registry):
     """MCP 健康检查"""
     print("=" * 60)
-    print("Deep Research Ultra v4.0 — MCP 健康检查")
+    print(f"Deep Research Ultra v{skill_version()} — MCP 健康检查")
     print("=" * 60)
     print()
 
@@ -146,6 +164,33 @@ def cmd_mcp_check(registry):
         print()
         print("💡 如需解锁全部 MCP，运行：")
         print("   bash scripts/setup-mcp.sh --all")
+
+
+# ============================================================
+# 命令：--env-check（v6.1 环境分级门控）
+# ============================================================
+
+def cmd_env_check(args):
+    """环境分级验证：按调研场景（profile）声明所需环境并逐项验证"""
+    from env_check import run_env_check, format_report, PROFILES
+
+    profile = getattr(args, 'env_profile', 'full')
+    if profile not in PROFILES:
+        print(f"❌ 未知 profile: {profile}（可选: {', '.join(PROFILES)}）", file=sys.stderr)
+        sys.exit(2)
+
+    include_net = not getattr(args, 'no_net', False)
+    print("=" * 60)
+    print(f"Deep Research Ultra — 环境验证（profile: {profile}）")
+    print("=" * 60)
+    report = run_env_check(profile, include_net=include_net)
+    print(format_report(report, verbose=False))
+
+    if not report.ready:
+        print()
+        print("💡 尚未就绪：请先完成上述缺失项配置，再重跑 --env-check 验证通过后开始调研。")
+        sys.exit(1)
+    sys.exit(0)
 
 
 # ============================================================
@@ -225,7 +270,7 @@ def cmd_route(args, registry):
 def cmd_list(registry):
     """列出所有引擎"""
     print("=" * 80)
-    print("Deep Research Ultra v4.0 — 引擎清单（四层架构）")
+    print(f"Deep Research Ultra v{skill_version()} — 引擎清单（四层架构）")
     print("=" * 80)
     print()
 
@@ -265,6 +310,69 @@ def cmd_list(registry):
     print(f"总计: {summary['total']} 个引擎，{summary['available']} 个可用")
     print(f"  Layer 1: {summary['by_layer'][1]}  Layer 2: {summary['by_layer'][2]}  "
           f"Layer 3: {summary['by_layer'][3]}  Layer 4: {summary['by_layer'][4]}")
+    print()
+    print("ℹ️  ✅ 仅表示依赖/配置就绪（功能真实性请用 --probe 验证）")
+
+
+def filter_by_relevance(results, min_relevance: float, target_count: int):
+    """按 CRAAP 相关性维度过滤：返回 (保留, 实际丢弃数, 低相关条数)。
+
+    只在高相关结果够数时才丢弃 —— 跨语言调研（中文主题命中英文源）相关性天然偏低，
+    无脑过滤会把整份报告清空。低相关结果不会静默混过：够数就丢，不够数就保留并让
+    调用方告警（结论不得只靠它们）。
+    """
+    if min_relevance <= 0:
+        return list(results), 0, 0
+
+    def _relevance(r) -> float:
+        score = getattr(r, 'craap_score', None) or {}
+        return float(score.get('relevance', 0) or 0)
+
+    strong = [r for r in results if _relevance(r) >= min_relevance]
+    weak = len(results) - len(strong)
+    needed = max(1, min(target_count, 5))
+    if len(strong) >= needed:
+        return strong, weak, weak
+    return list(results), 0, weak
+
+
+def cmd_probe(registry, args):
+    """引擎功能自检：真实发一次探针查询，按"拿没拿到结果"分级。
+
+    --list 的 ✅ 只代表配置就绪；本命令才代表"这个引擎今天真的能用"。
+    """
+    from probe import (STATUS_EMPTY, STATUS_FAILED, STATUS_OK, STATUS_SKIPPED,
+                       probe_engine, probeable_engines, summarize)
+
+    if args.sources:
+        wanted = {s.strip() for s in args.sources.split(',') if s.strip()}
+        engines = [e for e in registry.get_all() if e.get_name() in wanted]
+    else:
+        engines = probeable_engines(registry.get_all())
+
+    print("=" * 72)
+    print(f"Deep Research Ultra v{skill_version()} — 引擎功能自检（{len(engines)} 个直连引擎）")
+    print("=" * 72)
+
+    marks = {STATUS_OK: '✅', STATUS_EMPTY: '⚠️', STATUS_FAILED: '❌', STATUS_SKIPPED: '⏭ '}
+    reports = []
+    for engine in engines:
+        rep = probe_engine(engine, query=args.probe_query or '',
+                           max_results=max(3, min(args.limit, 5)))
+        reports.append(rep)
+        print(f"{marks.get(rep['status'], '?')} {rep['engine']:<20} "
+              f"{rep['count']:>2} 条  {rep['note']}")
+
+    counts = summarize(reports)
+    print("-" * 72)
+    print(f"功能正常 {counts.get(STATUS_OK, 0)} ｜ 0 结果 {counts.get(STATUS_EMPTY, 0)} ｜ "
+          f"不可用 {counts.get(STATUS_FAILED, 0)} ｜ 跳过 {counts.get(STATUS_SKIPPED, 0)}")
+    if not counts.get(STATUS_OK):
+        print("❌ 没有任何引擎通过功能自检 —— 不要开始调研，先按上面的缺项修环境", file=sys.stderr)
+        sys.exit(1)
+    unusable = [r['engine'] for r in reports if r['status'] in (STATUS_EMPTY, STATUS_FAILED)]
+    if unusable:
+        print(f"⚠️ 以下引擎未通过，规划时避开或补配置: {', '.join(unusable)}")
 
 
 # ============================================================
@@ -272,18 +380,26 @@ def cmd_list(registry):
 # ============================================================
 
 def cmd_plan_only(args):
-    """仅生成 MECE 计划"""
+    """仅生成 MECE 计划（v6.0：含多视角 + 待确认清单）"""
     from plan import PlanGenerator, IssueTree
 
     gen = PlanGenerator()
+    perspectives = None
+    if getattr(args, 'perspectives', None) == '0':
+        perspectives = []
+    elif getattr(args, 'perspectives', None):
+        perspectives = [p.strip() for p in args.perspectives.split(',')]
+
     plan = gen.generate_plan(
         topic=args.query,
         goal=args.goal or '',
         depth=args.depth,
+        effort=args.effort,
         dimensions=args.dimensions.split(',') if args.dimensions else None,
         time_range=args.time_range or '',
         language=args.language or 'auto',
         region=args.region or '',
+        perspectives=perspectives,
     )
 
     # 构建 IssueTree 对象以便验证和可视化
@@ -291,7 +407,7 @@ def cmd_plan_only(args):
     tree.roots = list(plan.issue_tree)
 
     print("=" * 60)
-    print("Deep Research Ultra v4.0 — MECE 调研计划")
+    print(f"Deep Research Ultra v{skill_version()} — MECE 调研计划")
     print("=" * 60)
     print()
     print(f"主题: {plan.topic}")
@@ -355,6 +471,23 @@ def cmd_plan_only(args):
         print(mermaid)
         print()
 
+    # v6.0：待确认清单（计划确认门输入，供用户增删子问题/调整深度）
+    from plan import resolve_preset_key, DEPTH_TO_EFFORT
+    preset_key = resolve_preset_key(args.effort, args.depth)
+    effort = DEPTH_TO_EFFORT[preset_key]
+    breadth = args.breadth or {'quick': 2, 'standard': 4, 'deep': 8, 'exhaustive': 12}.get(effort, 4)
+    print("─" * 60)
+    print("📋 待确认清单（计划确认门）：")
+    print("─" * 60)
+    print(f"  建议 effort: {effort}{'（--effort 指定）' if args.effort else f'（{args.depth} 深度）'}")
+    print(f"  建议 breadth（并行子主题数）: {breadth}")
+    pv = [', '.join(q.perspectives) for q in plan.issue_tree if q.perspectives] or ['(默认域专家/怀疑者/实践者)']
+    print(f"  专家团视角: {'; '.join(dict.fromkeys(pv))}")
+    print(f"  子问题（共 {len(plan.unanswered_questions)} 个待执行主题）:")
+    for i, q in enumerate(plan.unanswered_questions, 1):
+        print(f"    {i}. {q}")
+    print("  提示: 可增删子问题、调整 --depth/--effort/--breadth/--perspectives，批准后再执行搜索。")
+
     # 保存计划
     if args.output:
         plan.save(args.output)
@@ -365,6 +498,92 @@ def cmd_plan_only(args):
 # 命令：默认搜索（v4 模式）
 # ============================================================
 
+def _extract_claim_texts(obj_list, attr='statement'):
+    """从 Claim 对象列表或 dict 列表提取文本（兼容缓存命中与新鲜验证结果）。"""
+    out = []
+    for c in obj_list or []:
+        v = getattr(c, attr, None) if not isinstance(c, dict) else c.get(attr, '')
+        if v:
+            out.append(str(v))
+    return out
+
+
+def _write_ledger(ledger, results, verification, query):
+    """搜索结果落盘证据账本（v6.3：按交叉验证结果分流 status，不再一律 verified）。
+
+    分流规则：
+    - 命中 verified_claims（≥2 独立来源）→ status='verified'
+    - 命中 contradictions → status='conflict'
+    - 命中 single_source_claims 或未命中 → status='pending'（未验证）
+    """
+    if ledger is None:
+        return 0
+    ver = verification if verification is not None else None
+    if isinstance(ver, dict):
+        verified_texts = _extract_claim_texts(ver.get('verified_claims'))
+        single_texts = _extract_claim_texts(ver.get('single_source_claims'))
+        conflict_texts = []
+        for con in ver.get('contradictions') or []:
+            ca = con.get('claim_a', '') if isinstance(con, dict) else ''
+            cb = con.get('claim_b', '') if isinstance(con, dict) else ''
+            conflict_texts += [str(ca), str(cb)]
+    elif ver is not None:
+        verified_texts = _extract_claim_texts(getattr(ver, 'verified_claims', []))
+        single_texts = _extract_claim_texts(getattr(ver, 'single_source_claims', []))
+        conflict_texts = []
+        for con in getattr(ver, 'contradictions', []) or []:
+            conflict_texts += [str(getattr(con, 'claim_a', '')),
+                               str(getattr(con, 'claim_b', ''))]
+    else:
+        verified_texts, single_texts, conflict_texts = [], [], []
+
+    def _match(text, pool):
+        t = str(text).strip()
+        for p in pool:
+            if t and (t in p or p in t):
+                return True
+        return False
+
+    written = 0
+    for r in results:
+        try:
+            title = r.title if hasattr(r, 'title') else r.get('title', '')
+            url = r.url if hasattr(r, 'url') else r.get('url', '')
+            craap = r.craap_score if hasattr(r, 'craap_score') else r.get('craap_score', {})
+            if not isinstance(craap, dict):
+                craap = {}
+            text = title or ''
+            if not text:
+                content = (r.content if hasattr(r, 'content')
+                           else (r.get('content', '') if isinstance(r, dict) else ''))
+                text = str(content)[:80] or '(无标题)'
+            if _match(text, conflict_texts):
+                status = 'conflict'
+                conf = 0.3
+            elif _match(text, verified_texts):
+                status = 'verified'
+                conf = 0.8
+            elif _match(text, single_texts):
+                status = 'pending'      # 单源：待交叉验证
+                conf = 0.4
+            else:
+                status = 'pending'      # v6.3：未验证一律 pending
+                conf = 0.4
+            claim = ledger.add_claim(
+                claim=str(text), topic=query, status=status,
+                perspective='engine', confidence=conf,
+                note='auto: from search results (status by cross-verification)')
+            if url:
+                ledger.add_source(
+                    claim['id'], str(url), str(title),
+                    tier=craap.get('tier') if craap else None,
+                    craap_score=craap.get('total') if craap else None)
+            written += 1
+        except Exception as e:
+            print(f"⚠️ 账本写入失败: {e}", file=sys.stderr)
+    return written
+
+
 def cmd_search(args, registry):
     """v4 搜索模式"""
     from cache import LRUCache
@@ -372,32 +591,71 @@ def cmd_search(args, registry):
     from verify import CrossVerifier
     from report import ReportGenerator
 
-    # 1. 缓存检查
+    # 0. 断路器接线（惰性 router，失败容忍）
+    breaker_router = None
+    try:
+        from router import QueryRouter
+        breaker_router = QueryRouter()
+    except Exception:
+        breaker_router = None
+
+    # 1. 缓存检查（v6.3：key 含 ledger/effort/breadth/perspectives/reflect 参数，
+    #    防止带账本的二跑命中旧缓存导致账本为空）
     cache = LRUCache()
     cache_key = LRUCache.make_key(
         args.query, sources=args.sources,
         language=args.language, region=args.region,
         depth=args.depth,
+        ledger=bool(args.ledger), effort=args.effort,
+        breadth=args.breadth, perspectives=getattr(args, 'perspectives', None),
+        reflect_rounds=args.reflect_rounds,
     )
     if not args.no_cache:
         cached = cache.get(cache_key)
         if cached:
             print(f"✅ 缓存命中（key: {cache_key[:8]}...）", file=sys.stderr)
+            # v6.3：缓存命中也落盘（此前直接 return 导致 --ledger 二跑账本为空）
+            ledger = None
+            if args.ledger:
+                from ledger import ResearchLedger
+                ledger = ResearchLedger(args.ledger).init()
+                n = _write_ledger(ledger, cached.get('results', []),
+                                  cached.get('verification'), args.query)
+                print(f"📒 已写入证据账本 {n} 条 claim（缓存结果）", file=sys.stderr)
             _output_results(cached, args)
             return
 
-    # 2. 生成计划（除非 --no-plan）
+    # 2. 生成计划（除非 --no-plan；v6.3：透传 perspectives/goal/dimensions/time_range）
     plan = None
     if not args.no_plan:
         from plan import PlanGenerator
         gen = PlanGenerator()
+        _persp = None
+        if getattr(args, 'perspectives', None) == '0':
+            _persp = []
+        elif getattr(args, 'perspectives', None):
+            _persp = [p.strip() for p in args.perspectives.split(',')]
         plan = gen.generate_plan(
             topic=args.query,
+            goal=getattr(args, 'goal', '') or '',
             depth=args.depth,
+            effort=args.effort,
+            dimensions=(args.dimensions.split(',')
+                        if getattr(args, 'dimensions', None) else None),
+            time_range=getattr(args, 'time_range', '') or '',
             language=args.language or 'auto',
+            region=getattr(args, 'region', '') or '',
+            perspectives=_persp,
         )
         print(f"📋 MECE 计划已生成（{len(plan.issue_tree)} 个子问题）",
               file=sys.stderr)
+
+    # v6.0：证据账本（可选，--ledger 指定目录）
+    ledger = None
+    if args.ledger:
+        from ledger import ResearchLedger
+        ledger = ResearchLedger(args.ledger).init()
+        print(f"📒 证据账本已初始化: {args.ledger}", file=sys.stderr)
 
     # 3. 执行搜索（按降级链）
     chain = registry.get_fallback_chain()
@@ -407,6 +665,10 @@ def cmd_search(args, registry):
 
     all_results = []
     used_engines = []
+    empty_engines = []      # 调通但 0 结果
+    unavailable = []        # 返回 None / 抛异常
+    # 用户显式 --sources 点名的引擎即使不声明 search 能力也照样调用（如 modelscope 详情查询）
+    explicit_sources = {s.strip() for s in args.sources.split(',')} if args.sources else set()
 
     # 如果指定了 --sources，过滤引擎
     if args.sources:
@@ -452,40 +714,92 @@ def cmd_search(args, registry):
         except Exception as e:
             print(f"⚠️ 智能路由失败: {e}，使用默认降级链", file=sys.stderr)
 
-    # 搜索（取第一个可用引擎或聚合多个）
+    # 搜索（取第一个可用引擎或聚合多个；v6.3：断路器接线——
+    #     OPEN 的引擎跳过，成功/失败记账，恢复走 HALF_OPEN 试探）
+    def _breaker_ok(name):
+        if breaker_router is None:
+            return True
+        try:
+            return breaker_router.get_breaker(name).can_call()
+        except Exception:
+            return True
+
+    def _breaker_record(name, ok):
+        if breaker_router is None:
+            return
+        try:
+            b = breaker_router.get_breaker(name)
+            b.record_success() if ok else b.record_failure()
+        except Exception:
+            pass
+
     if args.all:
         # 搜索所有可用引擎
         for engine in chain:
-            if not engine.has_capability('search'):
+            name = engine.get_name()
+            if not engine.has_capability('search') and name not in explicit_sources:
                 continue
-            print(f"🔍 搜索中: {engine.get_name()}...", file=sys.stderr)
+            if not _breaker_ok(name):
+                print(f"⚡ 断路器 OPEN，跳过: {name}", file=sys.stderr)
+                continue
+            print(f"🔍 搜索中: {name}...", file=sys.stderr)
             try:
                 results = engine.search(args.query, max_results=args.limit)
-                if results:
+                if results is None:
+                    # 基类契约：None = 引擎没取到数据（依赖/鉴权/契约变更）
+                    _breaker_record(name, False)
+                    unavailable.append(name)
+                elif results:
+                    _breaker_record(name, True)
                     all_results.extend(results)
-                    used_engines.append(engine.get_name())
+                    used_engines.append(name)
+                else:
+                    _breaker_record(name, True)
+                    empty_engines.append(name)
             except Exception as e:
-                print(f"⚠️ {engine.get_name()} 搜索失败: {e}", file=sys.stderr)
+                _breaker_record(name, False)
+                unavailable.append(name)
+                print(f"⚠️ {name} 搜索失败: {e}", file=sys.stderr)
     else:
         # 按降级链搜索，命中即停（或聚合前 N 个）
         for engine in chain:
-            if not engine.has_capability('search'):
+            name = engine.get_name()
+            if not engine.has_capability('search') and name not in explicit_sources:
                 continue
-            print(f"🔍 搜索中: {engine.get_name()}...", file=sys.stderr)
+            if not _breaker_ok(name):
+                print(f"⚡ 断路器 OPEN，跳过: {name}", file=sys.stderr)
+                continue
+            print(f"🔍 搜索中: {name}...", file=sys.stderr)
             try:
                 results = engine.search(args.query, max_results=args.limit)
+                if results is None:
+                    _breaker_record(name, False)
+                    unavailable.append(name)
+                    continue
+                _breaker_record(name, True)
                 if results:
                     all_results.extend(results)
-                    used_engines.append(engine.get_name())
+                    used_engines.append(name)
                     if len(all_results) >= args.limit:
                         break
+                else:
+                    empty_engines.append(name)
             except Exception as e:
-                print(f"⚠️ {engine.get_name()} 搜索失败: {e}", file=sys.stderr)
+                _breaker_record(name, False)
+                unavailable.append(name)
+                print(f"⚠️ {name} 搜索失败: {e}", file=sys.stderr)
 
     if not all_results:
+        # v6.5：如实区分「调通了但 0 结果」与「引擎没取到数据」，
+        # 不再把两者的失败统一甩锅成"所有引擎都不可用，请运行 --mcp-check"
         print("❌ 未找到结果", file=sys.stderr)
-        if not used_engines:
-            print("💡 可能原因：所有引擎都不可用，请运行 --mcp-check", file=sys.stderr)
+        if empty_engines:
+            print(f"⚠️ 已调通但 0 结果: {', '.join(empty_engines)}"
+                  f"（查询词过窄 / 端点契约变更）", file=sys.stderr)
+        if unavailable:
+            print(f"❌ 未取到数据: {', '.join(unavailable)}", file=sys.stderr)
+        print("💡 先跑 --probe 看哪些引擎今天真的出得来数据，再调整 --sources 或查询词",
+              file=sys.stderr)
         sys.exit(1)
 
     print(f"📊 找到 {len(all_results)} 条结果（来自 {len(used_engines)} 个引擎）", file=sys.stderr)
@@ -504,6 +818,19 @@ def cmd_search(args, registry):
         all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]
         print(f"🎯 过滤后: {len(all_results)}/{before} 条（min_score={args.min_score}）", file=sys.stderr)
 
+    # 5b. 相关性过滤（v6.5）：无关结果不得静默混进报告
+    #     （实测：中文查询 "向量数据库 开源" 曾带回土地覆盖/图像质量论文，
+    #       总分 60-68 却无一条被拦，因为总分把"权威/时效"和"相关"混加权了）
+    all_results, dropped, weak = filter_by_relevance(
+        all_results, args.min_relevance, args.limit)
+    if dropped:
+        print(f"🎯 相关性过滤：丢弃 {dropped} 条（relevance < {args.min_relevance}）",
+              file=sys.stderr)
+    elif weak:
+        print(f"⚠️ {weak} 条与查询词几乎无重叠（relevance < {args.min_relevance}），"
+              f"因高相关结果不足而保留 —— 结论不得只靠它们，建议换查询词或补 --sources",
+              file=sys.stderr)
+
     # 6. 交叉验证
     verifier = CrossVerifier()
     verification = verifier.verify(all_results, query=args.query)
@@ -512,19 +839,30 @@ def cmd_search(args, registry):
           f"{len(verification.contradictions)} 矛盾",
           file=sys.stderr)
 
-    # 7. 反思循环（如果 --reflect-rounds > 0）
+    # 6.5 落盘证据账本（v6.3：前移到反思循环之前——
+    #     此前落盘在反思之后导致 evidence_sufficient/marginal 恒读空账本）
+    if ledger:
+        written = _write_ledger(ledger, all_results, verification, args.query)
+        print(f"📒 已写入证据账本 {written} 条 claim（按交叉验证分流 status）",
+              file=sys.stderr)
+
+    # 7. 反思循环（如果 --reflect-rounds > 0；账本已就绪，证据充分性停止生效）
     reflections = []
     if args.reflect_rounds > 0 and plan:
         from reflect import Reflector
         reflector = Reflector(max_rounds=args.reflect_rounds)
+        prev_claims = None
         for round_num in range(1, args.reflect_rounds + 1):
-            reflection = reflector.reflect(plan, all_results, round_num, verification)
+            reflection = reflector.reflect(plan, all_results, round_num, verification,
+                                           ledger=ledger, previous_claim_count=prev_claims)
             reflections.append(reflection)
             print(f"🔄 反思轮 {round_num}: 覆盖率 {reflection.coverage_score:.0%}, "
                   f"{'需 Drill-down' if reflection.should_drill_down else '停止: ' + (reflection.stop_reason or '')}",
                   file=sys.stderr)
             if not reflection.should_drill_down:
                 break
+            if ledger is not None:
+                prev_claims = len(ledger.claims())
 
     # 8. 准备输出数据（所有对象转为可 JSON 序列化的字典）
     def _to_dict_safe(obj):
@@ -555,12 +893,27 @@ def cmd_search(args, registry):
         cache.set(cache_key, output_data)
         print(f"💾 已缓存（key: {cache_key[:8]}...）", file=sys.stderr)
 
+    # v6.0：组装调研元信息（报告头显示）
+    options = None
+    if args.effort or args.breadth or args.perspectives:
+        options = {}
+        if args.effort:
+            options['effort'] = args.effort
+        if args.breadth:
+            options['breadth'] = args.breadth
+        if args.depth:
+            options['depth'] = args.depth
+        if args.perspectives:
+            options['perspectives'] = args.perspectives
+
     # 10. 输出
-    _output_results(output_data, args, plan, all_results, verification, reflections)
+    _output_results(output_data, args, plan, all_results, verification, reflections,
+                    options=options, ledger=ledger)
 
 
-def _output_results(data, args, plan=None, results=None, verification=None, reflections=None):
-    """输出结果"""
+def _output_results(data, args, plan=None, results=None, verification=None, reflections=None,
+                    options=None, ledger=None):
+    """输出结果（v6.0：options/ledger 透传到报告生成）"""
     format = args.format
 
     if format == 'json':
@@ -587,7 +940,8 @@ def _output_results(data, args, plan=None, results=None, verification=None, refl
         if plan and results:
             from report import ReportGenerator
             reporter = ReportGenerator()
-            md = reporter.generate(plan, results, verification, reflections, format='markdown')
+            md = reporter.generate(plan, results, verification, reflections,
+                                   format='markdown', ledger=ledger, options=options)
             print(md)
         else:
             # 简单 markdown（无 plan 时）
@@ -604,10 +958,11 @@ def _output_results(data, args, plan=None, results=None, verification=None, refl
 
     if format == 'html':
         if plan and results:
-            # 完整 HTML 报告（含 Mermaid 图表、CRAAP 评分表）
+            # 完整 HTML 报告（含 Mermaid 图表、CRAAP 评分表；v6.0 含证据账本附录）
             from report import ReportGenerator
             reporter = ReportGenerator()
-            html = reporter.generate(plan, results, verification, reflections, format='html')
+            html = reporter.generate(plan, results, verification, reflections,
+                                     format='html', ledger=ledger, options=options)
         elif results:
             # 简单 HTML 报告（无 plan，仅展示搜索结果）
             html = _generate_simple_html(data, results, verification)
@@ -690,7 +1045,7 @@ def _generate_simple_html(data, results, verification=None):
     html_parts.extend([
         "<hr>",
         f"<p style='color:#999;font-size:0.85em;text-align:center;'>"
-        f"Generated by Deep Research Ultra v4.0 — {datetime.now().strftime('%Y-%m-%d %H:%M')}</p>",
+        f"Generated by Deep Research Ultra v{skill_version()} — {datetime.now().strftime('%Y-%m-%d %H:%M')}</p>",
         "</body>",
         "</html>",
     ])
@@ -736,6 +1091,16 @@ v3 兼容（自动降级到 Layer 4）:
     parser.add_argument('--depth', '-d', default='standard',
                         choices=['quick', 'standard', 'deep', 'extreme'],
                         help='调研深度（quick=2-3子问题, standard=4-6, deep=7-10, extreme=10+）')
+    # v6.0：努力程度分级（映射 depth + breadth 上限）
+    parser.add_argument('--effort', default=None,
+                        choices=['quick', 'standard', 'deep', 'exhaustive'],
+                        help='v6.0 努力程度（quick=1轮检索跳过专家团 ... exhaustive=red-team对抗评审）')
+    parser.add_argument('--breadth', type=int, default=0,
+                        help='v6.0 并行子主题数（0=随 effort 自动；供主 Agent 并行派发参考）')
+    parser.add_argument('--ledger', default=None,
+                        help='v6.0 证据账本目录（.research/session/ledger），搜索结果落盘并用于反思/报告')
+    parser.add_argument('--perspectives', default=None,
+                        help='v6.0 专家团视角，逗号分隔（如 domain_expert,skeptic,practitioner；"0" 关闭）')
     parser.add_argument('--reflect-rounds', type=int, default=1,
                         help='反思循环轮数（0=禁用, 1=默认, 3=深度模式）')
     parser.add_argument('--goal', help='调研目标（明确目标可跳过澄清）')
@@ -768,6 +1133,8 @@ v3 兼容（自动降级到 Layer 4）:
     # 评分
     parser.add_argument('--min-score', type=float, default=0,
                         help='最低 CRAAP 总分（0-100），低于此分过滤')
+    parser.add_argument('--min-relevance', type=float, default=50,
+                        help='最低 CRAAP 相关性分（0-100），高相关结果够数时丢弃低相关结果；0=关闭')
     parser.add_argument('--llm-score', action='store_true',
                         help='启用 LLM 语义评分（更准确，消耗 token）')
 
@@ -778,6 +1145,18 @@ v3 兼容（自动降级到 Layer 4）:
     # 工具命令
     parser.add_argument('--mcp-check', action='store_true',
                         help='MCP 健康检查')
+    parser.add_argument('--probe', action='store_true',
+                        help='引擎功能自检：真实发探针查询，验证引擎今天是否出得来数据')
+    parser.add_argument('--probe-query', default=None,
+                        help='覆盖探针查询词（默认按引擎定制，见 probe.py 的 PROBE_QUERIES）')
+    # v6.1: 环境分级门控
+    parser.add_argument('--env-check', action='store_true',
+                        help='环境分级验证（minimal/opensource/academic/full）')
+    parser.add_argument('--env-profile', default='full',
+                        choices=['minimal', 'opensource', 'academic', 'full'],
+                        help='环境验证 profile（v6.1，默认 full）')
+    parser.add_argument('--no-net', action='store_true',
+                        help='跳过网络连通性探测（--env-check 用）')
     parser.add_argument('--list', '-l', action='store_true',
                         help='列出所有引擎（四层架构）')
     parser.add_argument('--plan-only', action='store_true',
@@ -798,6 +1177,14 @@ v3 兼容（自动降级到 Layer 4）:
     # 命令分发
     if args.mcp_check:
         cmd_mcp_check(registry)
+        return
+
+    if args.env_check:
+        cmd_env_check(args)
+        return
+
+    if args.probe:
+        cmd_probe(registry, args)
         return
 
     if args.list:
@@ -827,4 +1214,6 @@ v3 兼容（自动降级到 Layer 4）:
 
 
 if __name__ == '__main__':
+    from console import force_utf8
+    force_utf8()
     main()

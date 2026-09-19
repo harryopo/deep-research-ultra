@@ -30,6 +30,7 @@ Deep Research Ultra v4.0 — Phase 1: Plan（MECE 问题树）
 """
 
 import json
+import sys
 import uuid
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
@@ -66,6 +67,42 @@ STATUS_EMOJI = {
 }
 
 
+# 模块级默认多视角（v6.0：深度调研专家团；--perspectives 0 可关闭注入）
+DEFAULT_PERSPECTIVES = ['domain_expert', 'skeptic', 'practitioner']
+
+
+# --effort 与 --depth 是同一档位的两套词表：effort 用 exhaustive，depth 用
+# extreme。必须先归一到 PlanGenerator.DEPTH_PRESETS 的键，否则
+# DEPTH_PRESETS.get('exhaustive', …['standard']) 会把极深档静默降为标准档。
+EFFORT_TO_DEPTH = {
+    'quick': 'quick',
+    'standard': 'standard',
+    'deep': 'deep',
+    'exhaustive': 'extreme',
+}
+PRESET_KEYS = ('quick', 'standard', 'deep', 'extreme')
+# 反查表：报告/计划打印时把预设键还原为 effort 词表，保持对外口径一致
+DEPTH_TO_EFFORT = {v: k for k, v in EFFORT_TO_DEPTH.items()}
+
+
+def resolve_preset_key(effort: Optional[str] = None,
+                       depth: Optional[str] = None) -> str:
+    """归一 effort/depth 为 DEPTH_PRESETS 键。effort 优先（SKILL 约定）。
+
+    未知档位抛 ValueError 而非回落 standard：回落是本类缺陷的架构性成因，
+    拼错的档位应当失败，不该悄悄换一套预设。
+    """
+    raw = effort or depth
+    if raw is None:
+        return 'standard'
+    key = EFFORT_TO_DEPTH.get(raw, raw)
+    if key not in PRESET_KEYS:
+        raise ValueError(
+            f'未知档位 {raw!r}；--effort 可用 '
+            f'{"|".join(EFFORT_TO_DEPTH)}，--depth 可用 {"|".join(PRESET_KEYS)}')
+    return key
+
+
 @dataclass
 class SubQuestion:
     """
@@ -76,6 +113,7 @@ class SubQuestion:
     - 匹配的数据源（MCP/Skill/内置/降级）
     - 子问题（形成树结构）
     - v5.1 新增：问题链节点元数据（证据/置信度/查询历史/反思记录）
+    - v6.0 新增：多视角（专家团角色）与证据充分性计数
     """
     id: str                                    # 唯一标识
     question: str                              # 子问题描述
@@ -93,6 +131,9 @@ class SubQuestion:
     confidence: float = 0.0                                  # 置信度 0-1
     search_queries: List[str] = field(default_factory=list)  # 已执行的搜索查询历史
     reflection_notes: List[str] = field(default_factory=list)  # 反思记录
+    # v6.0 新增
+    perspectives: List[str] = field(default_factory=list)    # 多视角角色（专家团注入）
+    evidence_count: int = 0                                  # 独立来源数（证据充分性判据）
 
     def add_child(self, child: 'SubQuestion') -> None:
         """添加子问题"""
@@ -121,6 +162,8 @@ class SubQuestion:
             'confidence': self.confidence,
             'search_queries': self.search_queries,
             'reflection_notes': self.reflection_notes,
+            'perspectives': self.perspectives,
+            'evidence_count': self.evidence_count,
             'children': [c.to_dict() for c in self.children],
         }
 
@@ -143,6 +186,10 @@ class ResearchPlan:
     created_at: str = ''                                # 创建时间
     estimated_duration: str = ''                        # 预估时长
     estimated_sources: int = 0                          # 预估数据源数
+    # v6.0 新增：待确认/未答问题清单（计划确认门 + 停止条件的输入）
+    unanswered_questions: List[str] = field(default_factory=list)
+    # v6.6：因超出档位上限而被丢弃的维度（截断必须留痕，不得静默）
+    dropped_dimensions: List[str] = field(default_factory=list)
 
     def __post_init__(self):
         if not self.created_at:
@@ -162,6 +209,8 @@ class ResearchPlan:
             'created_at': self.created_at,
             'estimated_duration': self.estimated_duration,
             'estimated_sources': self.estimated_sources,
+            'unanswered_questions': self.unanswered_questions,
+            'dropped_dimensions': self.dropped_dimensions,
         }
 
     def save(self, path: str) -> None:
@@ -194,6 +243,8 @@ class ResearchPlan:
             created_at=data.get('created_at', ''),
             estimated_duration=data.get('estimated_duration', ''),
             estimated_sources=data.get('estimated_sources', 0),
+            unanswered_questions=data.get('unanswered_questions', []),
+            dropped_dimensions=data.get('dropped_dimensions', []),
         )
 
     def get_all_questions(self) -> List[SubQuestion]:
@@ -567,6 +618,15 @@ class PlanGenerator:
             'estimated_duration': '10-20 分钟',
             'estimated_sources': '30-50',
         },
+        # v6.3 补齐：--depth extreme 此前无条目被静默按 standard 处理
+        'extreme': {
+            'description': '极深调研（20-40 分钟）',
+            'max_sub_questions': 12,
+            'max_depth': 3,
+            'sources_per_question': 8,
+            'estimated_duration': '20-40 分钟',
+            'estimated_sources': '50-80',
+        },
     }
 
     # 常见维度模板
@@ -577,6 +637,14 @@ class PlanGenerator:
         'best_practice': ['核心原则', '常见模式', '反模式', '工具链', '案例分析'],
         'academic': ['理论基础', '关键论文', '实验方法', '数据集', '评估指标', '开源实现'],
     }
+
+    # 通用 MECE 骨架：主题未命中 DIMENSION_TEMPLATES 时的兜底。
+    # 此前兜底是 ['综合']，导致 --effort deep 也只生成 1 个子问题，
+    # breadth/并行子 Agent 编排整体落空。
+    GENERIC_DIMENSIONS = [
+        '现状与主要玩家', '技术路线与实现方式', '生态与成熟度',
+        '风险与局限', '落地成本与路径',
+    ]
 
     def clarify_topic(self, topic: str) -> Dict[str, Any]:
         """
@@ -649,10 +717,12 @@ class PlanGenerator:
         goal: str = '',
         depth: str = 'standard',
         dimensions: Optional[List[str]] = None,
+        effort: Optional[str] = None,
         time_range: str = '',
         language: str = 'auto',
         region: str = '',
         issue_tree_data: Optional[List[Dict]] = None,
+        perspectives: Optional[List[str]] = None,
     ) -> ResearchPlan:
         """
         生成调研计划
@@ -679,16 +749,29 @@ class PlanGenerator:
         Returns:
             ResearchPlan 对象
         """
-        preset = self.DEPTH_PRESETS.get(depth, self.DEPTH_PRESETS['standard'])
+        # v6.6：effort 与 depth 归一后再取预设。此前两条调用路径只传 depth，
+        # --effort deep 被忽略、8 个维度静默截为 5。
+        preset_key = resolve_preset_key(effort, depth)
+        preset = self.DEPTH_PRESETS[preset_key]
 
-        # 如果未提供维度，使用预设
+        # v6.0: 多视角注入（深度调研专家团）。None=默认 3 视角；[]=关闭
+        if perspectives is None:
+            perspectives = DEFAULT_PERSPECTIVES
+
+        # 如果未提供维度，先按主题类型套模板，再兜底通用 MECE 骨架
         if not dimensions:
             clarification = self.clarify_topic(topic)
-            dimensions = clarification['suggested_dimensions'] or ['综合']
+            dimensions = (clarification['suggested_dimensions']
+                          or self.GENERIC_DIMENSIONS)
 
-        # 按深度模式截取维度数量（保持 dimensions 与 issue_tree 数量一致）
+        # 按档位上限截取维度数量（保持 dimensions 与 issue_tree 数量一致）
         max_questions = preset['max_sub_questions']
+        dropped_dimensions = dimensions[max_questions:]
         dimensions = dimensions[:max_questions]
+        if dropped_dimensions:
+            print(f"⚠️ 档位 {preset_key} 上限 {max_questions} 个子问题，"
+                  f"已丢弃 {len(dropped_dimensions)} 个维度：{'、'.join(dropped_dimensions)}"
+                  f"（提高 --effort/--depth 或减少 --dimensions）", file=sys.stderr)
 
         # 构建问题树
         issue_tree = []
@@ -716,11 +799,16 @@ class PlanGenerator:
         leaf_count = sum(1 for q in issue_tree for _ in [q])  # 简化估算
         estimated_sources = leaf_count * preset['sources_per_question']
 
-        return ResearchPlan(
+        # v6.0: 递归为全部子问题注入多视角
+        for q in issue_tree:
+            self._inject_perspectives(q, perspectives)
+
+        plan = ResearchPlan(
             topic=topic,
             goal=goal,
-            depth=depth,
+            depth=preset_key,
             dimensions=dimensions,
+            dropped_dimensions=dropped_dimensions,
             time_range=time_range,
             language=language,
             region=region,
@@ -728,6 +816,17 @@ class PlanGenerator:
             estimated_duration=preset['estimated_duration'],
             estimated_sources=estimated_sources,
         )
+        # 初始待确认清单 = 全部叶子子问题（计划确认门输入）
+        plan.unanswered_questions = [q.question for q in plan.get_leaf_questions()]
+        return plan
+
+    @staticmethod
+    def _inject_perspectives(q: SubQuestion, perspectives: List[str]) -> None:
+        """递归为子问题节点注入多视角（已注入的跳过）。"""
+        if not q.perspectives and perspectives:
+            q.perspectives = list(perspectives)
+        for child in q.children:
+            PlanGenerator._inject_perspectives(child, perspectives)
 
     def _build_sub_question(self, data: Dict, depth: int = 0,
                             parent_id: Optional[str] = None) -> SubQuestion:
@@ -760,6 +859,9 @@ def _main():
     parser.add_argument('--goal', default='')
     parser.add_argument('--time-range', default='')
     parser.add_argument('--output', default='research_plan.json')
+    # v6.0: 多视角注入（--perspectives 0 关闭；--perspectives skeptic,practitioner 自定义）
+    parser.add_argument('--perspectives', default='',
+                        help='多视角角色，逗号分隔；"0" 关闭（默认: domain_expert,skeptic,practitioner）')
     args = parser.parse_args()
 
     generator = PlanGenerator()
@@ -767,12 +869,19 @@ def _main():
     print("主题分析：")
     print(json.dumps(clarification, indent=2, ensure_ascii=False))
 
+    perspectives = None
+    if args.perspectives == '0':
+        perspectives = []
+    elif args.perspectives:
+        perspectives = [p.strip() for p in args.perspectives.split(',')]
+
     plan = generator.generate_plan(
         topic=args.topic,
         goal=args.goal,
         depth=args.depth,
         dimensions=clarification['suggested_dimensions'],
         time_range=args.time_range,
+        perspectives=perspectives,
     )
     plan.save(args.output)
     print(f"\n调研计划已保存到 {args.output}")

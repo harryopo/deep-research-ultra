@@ -61,6 +61,24 @@ except ImportError:
     RecommendationScore = None
 
 
+def as_reflection_history(reflections: Any) -> Optional[Any]:
+    """把 List[Reflection] 归一为 ReflectionHistory（幂等）。
+
+    research.py 的反思循环累积的是 list，而本模块按 ReflectionHistory 读取
+    .final_coverage / .total_rounds / .to_dict()；这个边界从未被定义，
+    于是 --format html 在 --reflect-rounds ≥ 1 时必然 AttributeError 崩溃。
+    """
+    if reflections is None:
+        return None
+    from reflect import ReflectionHistory
+    if isinstance(reflections, ReflectionHistory):
+        return reflections
+    hist = ReflectionHistory()
+    for r in reflections:
+        hist.add(r)
+    return hist
+
+
 # ============================================================
 # Mermaid 图表生成
 # ============================================================
@@ -643,6 +661,8 @@ class ReportGenerator:
         reflections: Optional[Any] = None,
         format: str = 'html',
         output_path: Optional[str] = None,
+        ledger: Optional[Any] = None,
+        options: Optional[Dict[str, Any]] = None,
     ) -> str:
         """
         生成报告
@@ -654,16 +674,21 @@ class ReportGenerator:
             reflections: ReflectionHistory 对象
             format: 输出格式（html/markdown/json/csv）
             output_path: 输出文件路径（如不提供则返回字符串）
+            ledger: v6.0 证据账本（ResearchLedger），追加账本摘要/来源 Tier 分布
+            options: v6.0 调研元信息 {'depth','breadth','perspectives','effort','validation'}
 
         Returns:
             报告内容字符串
         """
         if format == 'html':
-            content = self._generate_html(plan, results, verification, reflections)
+            content = self._generate_html(plan, results, verification, reflections,
+                                          ledger=ledger, options=options)
         elif format == 'markdown':
-            content = self._generate_markdown(plan, results, verification, reflections)
+            content = self._generate_markdown(plan, results, verification, reflections,
+                                              ledger=ledger, options=options)
         elif format == 'json':
-            content = self._generate_json(plan, results, verification, reflections)
+            content = self._generate_json(plan, results, verification, reflections,
+                                          ledger=ledger, options=options)
         elif format == 'csv':
             content = self._generate_csv(results)
         else:
@@ -684,6 +709,8 @@ class ReportGenerator:
         results: List[Any],
         verification: Optional[Any],
         reflections: Optional[Any],
+        ledger: Optional[Any] = None,
+        options: Optional[Dict[str, Any]] = None,
     ) -> str:
         """生成 HTML 报告"""
         topic = getattr(plan, 'topic', '调研报告') if plan else '调研报告'
@@ -698,6 +725,7 @@ class ReportGenerator:
         # 生成各部分内容
         toc = self._html_toc()
         executive_summary = self._html_executive_summary(plan, results, verification)
+        v6_meta = self._html_v6_meta(options, ledger)           # v6.0
         issue_tree_section = self._html_issue_tree(plan)
         analysis_section = self._html_analysis(results, verification)
         contradictions_section = self._html_contradictions(verification)
@@ -705,9 +733,11 @@ class ReportGenerator:
         sources_section = self._html_sources(results)
         recommendations_section = self._html_recommendations(results, plan)
         quality_section = self._html_quality(plan, results, verification, reflections)
+        v6_appendix = self._html_v6_appendix(ledger)            # v6.0
 
         content = '\n'.join([
             executive_summary,
+            v6_meta,
             issue_tree_section,
             analysis_section,
             contradictions_section,
@@ -715,6 +745,7 @@ class ReportGenerator:
             sources_section,
             recommendations_section,
             quality_section,
+            v6_appendix,
         ])
 
         return HTML_TEMPLATE.format(
@@ -741,8 +772,88 @@ class ReportGenerator:
             <li><a href="#sources">6. 引用列表（CRAAP 评分）</a></li>
             <li><a href="#recommendations">7. 推荐度评分与排序（v5.2）</a></li>
             <li><a href="#quality">8. 调研质量自评</a></li>
+            <li><a href="#v6-ledger">9. 证据账本与来源分级（v6.0）</a></li>
         </ul>
     </div>"""
+
+    # ------------------------------------------------------------
+    # v6.0：调研元信息 + 证据账本摘要 + 来源 Tier 分布
+    # ------------------------------------------------------------
+    def _html_v6_meta(self, options: Optional[Dict[str, Any]],
+                      ledger: Optional[Any]) -> str:
+        """调研元信息卡（effort/breadth/专家团/校验）+ 账本概览。无输入时返回空。"""
+        if not options and ledger is None:
+            return ''
+        parts = [f'<div class="card" id="v6-ledger"><h4>⚙️ 调研配置（v6.0）</h4><table>']
+        if options:
+            fields = [
+                ('effort', '努力程度'), ('breadth', '并行子主题数'),
+                ('depth', '深度'), ('perspectives', '专家团视角'),
+                ('validation', '发布校验'),
+            ]
+            for key, label in fields:
+                if options.get(key) is not None:
+                    parts.append(f'<tr><th>{label}</th><td>{html.escape(str(options[key]))}</td></tr>')
+        if ledger is not None:
+            stats = self._ledger_stats(ledger)
+            if stats:
+                parts.append(f'<tr><th>账本 claims</th><td>{stats["claims"]}</td></tr>')
+                parts.append(f'<tr><th>账本 sources</th><td>{stats["sources"]}</td></tr>')
+                parts.append(
+                    f'<tr><th>证据充分子主题</th><td>{stats["sufficient_topics"]}/{stats["topic_count"]}</td></tr>')
+        parts.append('</table></div>')
+        return '\n'.join(parts) if len(parts) > 1 else ''
+
+    def _html_v6_appendix(self, ledger: Optional[Any]) -> str:
+        """证据账本摘要（按子主题）+ 来源 Tier 分布附录。"""
+        if ledger is None:
+            return ''
+        stats = self._ledger_stats(ledger)
+        if not stats or not stats['topic_stats']:
+            return ''
+        out = ['<div class="card" id="v6-ledger-detail"><h4>📒 证据账本摘要</h4>',
+               '<table><tr><th>子主题</th><th>claims</th><th>verified</th>'
+               '<th>conflict</th><th>独立来源</th><th>覆盖</th><th>充分</th></tr>']
+        for t, s in sorted(stats['topic_stats'].items()):
+            mark = '✅' if s.get('sufficient') else '⚠️'
+            out.append(f'<tr><td>{html.escape(t)}</td><td>{s["claims"]}</td>'
+                       f'<td>{s["verified"]}</td><td>{s["conflict"]}</td>'
+                       f'<td>{s["independent_sources"]}</td><td>{s["coverage"]:.0%}</td>'
+                       f'<td>{mark}</td></tr>')
+        out.append('</table>')
+        if stats['tier_dist']:
+            out += ['<h4>📍 来源 Tier 分布（附录 D）</h4>',
+                    '<table><tr><th>Tier</th><th>含义</th><th>数量</th></tr>']
+            for tier in sorted(stats['tier_dist']):
+                label = {1: '官方/学术', 2: '权威/官方文档', 3: '一般', 4: '社区/低质'}.get(tier, str(tier))
+                out.append(f'<tr><td>{tier}</td><td>{label}</td><td>{stats["tier_dist"][tier]}</td></tr>')
+            out.append('</table>')
+        out.append('</div>')
+        return '\n'.join(out)
+
+    @staticmethod
+    def _ledger_stats(ledger: Optional[Any]) -> Optional[Dict[str, Any]]:
+        """从账本提取统计（任一步出错返回 None，绝不中断报告生成）。"""
+        if ledger is None:
+            return None
+        try:
+            stats = ledger.status()
+            sources = ledger.export_json().get('sources', [])
+            tier_dist: Dict[int, int] = {}
+            for s in sources:
+                t = s.get('tier')
+                if t is not None:
+                    tier_dist[t] = tier_dist.get(t, 0) + 1
+            return {
+                'topic_stats': stats,
+                'tier_dist': tier_dist,
+                'claims': len(ledger.claims()),
+                'sources': len(sources),
+                'sufficient_topics': sum(1 for s in stats.values() if s.get('sufficient')),
+                'topic_count': len(stats),
+            }
+        except Exception:
+            return None
 
     def _html_executive_summary(
         self, plan: Any, results: List[Any], verification: Optional[Any]
@@ -1194,11 +1305,9 @@ class ReportGenerator:
     ) -> str:
         """调研质量自评"""
         # 覆盖率
-        coverage = 0
-        rounds = 0
-        if reflections:
-            coverage = reflections.final_coverage
-            rounds = reflections.total_rounds
+        hist = as_reflection_history(reflections)
+        coverage = hist.final_coverage if hist else 0
+        rounds = hist.total_rounds if hist else 0
 
         # 验证率
         verification_rate = verification.verification_rate if verification else 0
@@ -1244,7 +1353,8 @@ class ReportGenerator:
 
     def _generate_markdown(
         self, plan: Any, results: List[Any],
-        verification: Optional[Any], reflections: Optional[Any]
+        verification: Optional[Any], reflections: Optional[Any],
+        ledger: Optional[Any] = None, options: Optional[Dict[str, Any]] = None
     ) -> str:
         """生成 Markdown 报告"""
         topic = getattr(plan, 'topic', '调研报告') if plan else '调研报告'
@@ -1254,6 +1364,19 @@ class ReportGenerator:
             f"**生成时间**：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
             f"**数据源数**：{len(set(r.source if hasattr(r, 'source') else r.get('source', '') for r in results))}",
             "",
+        ]
+
+        # v6.0：调研元信息
+        if options:
+            lines.append('**调研配置（v6.0）**：')
+            for key, label in [('effort', '努力程度'), ('breadth', '并行子主题数'),
+                               ('depth', '深度'), ('perspectives', '专家团视角'),
+                               ('validation', '发布校验')]:
+                if options.get(key) is not None:
+                    lines.append(f'- {label}：{options[key]}')
+            lines.append('')
+
+        lines += [
             "## 1. 执行摘要",
             "",
             f"本次调研共收集 {len(results)} 条结果。",
@@ -1295,6 +1418,24 @@ class ReportGenerator:
                 lines.append(f"- **原因**: {con.possible_reason}")
                 lines.append("")
 
+        # v6.0：证据账本摘要 + 来源 Tier 分布（附录 D）
+        stats = self._ledger_stats(ledger)
+        if stats and stats['topic_stats']:
+            lines.extend(["", "## 附录 D：证据账本与来源 Tier 分布（v6.0）", ""])
+            lines.extend([
+                "| 子主题 | claims | verified | conflict | 独立来源 | 覆盖 | 充分 |",
+                "|--------|--------|----------|----------|----------|------|------|",
+            ])
+            for t, s in sorted(stats['topic_stats'].items()):
+                mark = '✅' if s.get('sufficient') else '⚠️'
+                lines.append(f"| {t} | {s['claims']} | {s['verified']} | {s['conflict']} "
+                             f"| {s['independent_sources']} | {s['coverage']:.0%} | {mark} |")
+            if stats['tier_dist']:
+                lines.extend(["", "**来源 Tier 分布**：", ""])
+                for tier in sorted(stats['tier_dist']):
+                    label = {1: '官方/学术', 2: '权威/官方文档', 3: '一般', 4: '社区/低质'}.get(tier, str(tier))
+                    lines.append(f"- Tier {tier}（{label}）：{stats['tier_dist'][tier]} 条")
+
         return '\n'.join(lines)
 
     # ------------------------------------------------------------
@@ -1303,7 +1444,8 @@ class ReportGenerator:
 
     def _generate_json(
         self, plan: Any, results: List[Any],
-        verification: Optional[Any], reflections: Optional[Any]
+        verification: Optional[Any], reflections: Optional[Any],
+        ledger: Optional[Any] = None, options: Optional[Dict[str, Any]] = None
     ) -> str:
         """生成 JSON 报告"""
         report = {
@@ -1325,6 +1467,19 @@ class ReportGenerator:
             ],
         }
 
+        # v6.0：元信息 + 证据账本
+        if options:
+            report['metadata']['v6_options'] = options
+        ledger_stats = self._ledger_stats(ledger)
+        if ledger_stats:
+            report['v6_ledger'] = {
+                'claims': ledger_stats['claims'],
+                'sources': ledger_stats['sources'],
+                'sufficient_topics': ledger_stats['sufficient_topics'],
+                'topic_stats': {t: s for t, s in ledger_stats['topic_stats'].items()},
+                'tier_distribution': ledger_stats['tier_dist'],
+            }
+
         if verification:
             report['verification'] = {
                 'verified_claims': [c.to_dict() for c in verification.verified_claims],
@@ -1333,8 +1488,9 @@ class ReportGenerator:
                 'verification_rate': verification.verification_rate,
             }
 
-        if reflections:
-            report['reflections'] = reflections.to_dict()
+        hist = as_reflection_history(reflections)
+        if hist:
+            report['reflections'] = hist.to_dict()
 
         return json.dumps(report, ensure_ascii=False, indent=2)
 
@@ -1385,10 +1541,13 @@ def generate_report(
     reflections: Optional[Any] = None,
     format: str = 'html',
     output_path: Optional[str] = None,
+    ledger: Optional[Any] = None,
+    options: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """便捷函数：生成报告"""
+    """便捷函数：生成报告（v6.0 支持 ledger/options）"""
     reporter = ReportGenerator()
-    return reporter.generate(plan, results, verification, reflections, format, output_path)
+    return reporter.generate(plan, results, verification, reflections, format,
+                             output_path, ledger=ledger, options=options)
 
 
 # ============================================================

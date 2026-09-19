@@ -51,6 +51,7 @@ from .cn_sources import (
 )
 from .builtin import WebSearchEngine, WebFetchEngine
 from .crawl4ai_engine import Crawl4aiEngine, LayeredCrawler
+from .platform_engines import GiteeEngine, ModelScopeEngine  # v6.1：国内开源平台
 from .fallback import DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine, SearXNGEngine
 
 __all__ = [
@@ -74,6 +75,8 @@ __all__ = [
     "WebSearchEngine", "WebFetchEngine",
     # Layer 3: 浏览器自动化（v5.1 新增）
     "Crawl4aiEngine", "LayeredCrawler",
+    # Layer 2: 国内开源平台（v6.1 新增）
+    "GiteeEngine", "ModelScopeEngine",
     # Layer 4: 降级
     "DuckDuckGoEngine", "BaiduHtmlEngine", "BingHtmlEngine", "SearXNGEngine",
 ]

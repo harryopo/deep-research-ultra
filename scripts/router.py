@@ -43,16 +43,18 @@ VALID_QUERY_TYPES = {
 }
 
 # 查询类型 -> 有序引擎链（动态引擎链生成的依据，与设计矩阵一致）
+# v6.1：开源链 = 项目源（GitHub/Gitee/ModelScope/oss-finder）+ 论文源（arxiv/openalex）双查 + 兜底
 ENGINE_CHAIN_MAP: Dict[str, List[str]] = {
-    'academic':    ['arxiv', 'paper-search', 'openalex', 'semantic-scholar', 'pubmed'],
-    'opensource':  ['oss-finder', 'tavily', 'open-websearch'],
-    'community':   ['agent-reach', 'last30days', 'tavily'],
+    'academic':    ['arxiv', 'paper-search', 'openalex', 'semantic-scholar', 'pubmed', 'baidu-xueshu'],
+    'opensource':  ['oss-finder', 'github-deep-search', 'gitee', 'modelscope',
+                    'arxiv', 'openalex', 'tavily', 'open-websearch'],
+    'community':   ['agent-reach', 'last30days', 'tavily', 'sogou-zhihu'],
     'docs':        ['context7', 'defuddle', 'firecrawl'],
-    'news':        ['last30days', 'tavily', 'websearch'],
-    'general':     ['tavily', 'open-websearch', 'websearch'],
-    'definition':  ['tavily', 'websearch', 'defuddle'],
+    'news':        ['last30days', 'tavily', 'websearch', 'baidu-serp'],
+    'general':     ['tavily', 'open-websearch', 'websearch', 'baidu-serp'],
+    'definition':  ['tavily', 'websearch', 'defuddle', 'baidu-serp'],
     'guide':       ['tavily', 'context7', 'defuddle'],
-    'comparison':  ['tavily', 'agent-reach', 'arxiv'],
+    'comparison':  ['tavily', 'agent-reach', 'arxiv', 'sogou-weixin'],
 }
 
 # 时间敏感度关键词（横切关注点，独立于类型判定）
@@ -69,7 +71,8 @@ LOW_AUTHORITY_KEYWORDS = ['体验', '评价', '怎么看', 'reddit', '知乎', '
 # 强关键词：命中即高置信度（0.9+）
 STRONG_KEYWORDS: Dict[str, List[str]] = {
     'academic':   ['arxiv', '论文', 'paper', 'pubmed', 'scholar', 'doi', 'semantic scholar'],
-    'opensource': ['github', '开源', 'open source', 'npm', 'pypi', 'gitlab', 'gitee'],
+    'opensource': ['github', '开源', 'open source', 'npm', 'pypi', 'gitlab', 'gitee',
+                   '魔搭', 'modelscope', 'model scope', 'huggingface'],
     'community':  ['reddit', '知乎', '口碑', 'hacker news', 'v2ex'],
     'docs':       ['docs', '文档', '官方文档', 'api reference', 'documentation'],
     'news':       ['今天', '刚刚', '突发', 'breaking', 'latest news', '新闻'],
@@ -103,7 +106,8 @@ RULE_PRIORITY: List[str] = [
 # 正则模式（补充关键词无法覆盖的结构化匹配）
 REGEX_PATTERNS: Dict[str, List[re.Pattern]] = {
     'academic':   [re.compile(r'arxiv\.org/\S+', re.I), re.compile(r'\b10\.\d{4,}/\S+', re.I)],  # arxiv 链接 / DOI
-    'opensource': [re.compile(r'github\.com/\S+', re.I), re.compile(r'npmjs\.com/package/\S+', re.I)],
+    'opensource': [re.compile(r'github\.com/\S+', re.I), re.compile(r'npmjs\.com/package/\S+', re.I),
+                   re.compile(r'gitee\.com/\S+', re.I), re.compile(r'modelscope\.cn/\S+', re.I)],
     'comparison': [re.compile(r'\b\w+\s+vs\.?\s+\w+', re.I)],
     'news':       [re.compile(r'\b(20\d{2})\s*年', re.I), re.compile(r'\b(20\d{2})-\d{1,2}-\d{1,2}\b')],
 }
