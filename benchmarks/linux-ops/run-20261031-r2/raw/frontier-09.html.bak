@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/wtdT9zJc+eMuF9+NEDYr3plrLi0</id>
+  <title>arXiv Query: search_query=ti:"Automatic Root Cause Analysis via Large Language Models for Cloud Incidents"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-10-31T08:50:22Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22Automatic+Root+Cause+Analysis+via+Large+Language+Models+for+Cloud+Incidents%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2305.15778v4</id>
+    <title>Automatic Root Cause Analysis via Large Language Models for Cloud Incidents</title>
+    <updated>2023-11-13T05:05:31Z</updated>
+    <link href="https://arxiv.org/abs/2305.15778v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.15778v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ensuring the reliability and availability of cloud services necessitates efficient root cause analysis (RCA) for cloud incidents. Traditional RCA methods, which rely on manual investigations of data sources such as logs and traces, are often laborious, error-prone, and challenging for on-call engineers. In this paper, we introduce RCACopilot, an innovative on-call system empowered by the large language model for automating RCA of cloud incidents. RCACopilot matches incoming incidents to corresponding incident handlers based on their alert types, aggregates the critical runtime diagnostic information, predicts the incident's root cause category, and provides an explanatory narrative. We evaluate RCACopilot using a real-world dataset consisting of a year's worth of incidents from Microsoft. Our evaluation demonstrates that RCACopilot achieves RCA accuracy up to 0.766. Furthermore, the diagnostic information collection component of RCACopilot has been successfully in use at Microsoft for over four years.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-25T06:44:50Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yinfang Chen</name>
+    </author>
+    <author>
+      <name>Huaibing Xie</name>
+    </author>
+    <author>
+      <name>Minghua Ma</name>
+    </author>
+    <author>
+      <name>Yu Kang</name>
+    </author>
+    <author>
+      <name>Xin Gao</name>
+    </author>
+    <author>
+      <name>Liu Shi</name>
+    </author>
+    <author>
+      <name>Yunjie Cao</name>
+    </author>
+    <author>
+      <name>Xuedong Gao</name>
+    </author>
+    <author>
+      <name>Hao Fan</name>
+    </author>
+    <author>
+      <name>Ming Wen</name>
+    </author>
+    <author>
+      <name>Jun Zeng</name>
+    </author>
+    <author>
+      <name>Supriyo Ghosh</name>
+    </author>
+    <author>
+      <name>Xuchao Zhang</name>
+    </author>
+    <author>
+      <name>Chaoyun Zhang</name>
+    </author>
+    <author>
+      <name>Qingwei Lin</name>
+    </author>
+    <author>
+      <name>Saravan Rajmohan</name>
+    </author>
+    <author>
+      <name>Dongmei Zhang</name>
+    </author>
+    <author>
+      <name>Tianyin Xu</name>
+    </author>
+  </entry>
+</feed>

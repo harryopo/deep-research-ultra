@@ -1,0 +1,3698 @@
+ 
+<!DOCTYPE HTML>
+
+<html lang="zh">
+<head>
+    
+      
+    
+    
+    
+    
+    
+    
+      
+    
+    
+    
+    
+    
+    
+    <meta charset="UTF-8"/>
+    <meta name="languageCode" content="zh"/>
+    <meta name="countryCode" content="cn"/>
+    <meta name="searchTitle" content="什么是智能运维 AIOps (智能运维平台)？"/>
+    <meta name="focusArea" content="Public Cloud Platform SDRs"/>
+    <meta name='primaryTaxonomyEn' content="AIOps"/>
+    <meta name="siteSection" content="think"/>
+    <meta name="primaryTopic" content="AIOps"/>
+    <meta name="productName"/>
+    <meta name="pageType" content="Learn - Topics - Definition"/>
+    
+    
+      
+      
+          <meta name="featuredContent" content="false"/>
+      
+    
+    <title>什么是智能运维 AIOps (智能运维平台)？  | IBM</title>
+      <meta name="content-page-ref" content="eROxip4tByGTXXkYPHZou-DM8qgytvS80hbpGoc0RcQd_iwXtKp146GyhrrRhwWGnmuWWl_PiDqTS8zA-qwgPQ"/>
+<script defer="defer" type="text/javascript" src="https://rum.hlx.page/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js" data-routing="program=131558,environment=1281329,tier=publish"></script>
+<link rel="icon" sizes="16x16" href="/content/dam/adobe-cms/default-images/icon-16x16.png"/>
+      <link rel="icon" sizes="32x32" href="/content/dam/adobe-cms/default-images/icon-32x32.png"/>
+      <link rel="icon" sizes="150x150" href="/content/dam/adobe-cms/default-images/icon-150x150.png"/>
+      <link rel="icon" sizes="192x192" href="/content/dam/adobe-cms/default-images/icon-192x192.png"/>
+      <link rel="icon" sizes="512x512" href="/content/dam/adobe-cms/default-images/icon-512x512.png"/>
+      <link rel="apple-touch-icon" sizes="57x57" href="/content/dam/adobe-cms/default-images/apple-touch-icon-57x57.png"/>
+      <link rel="apple-touch-icon" sizes="76x76" href="/content/dam/adobe-cms/default-images/apple-touch-icon-76x76.png"/>
+      <link rel="apple-touch-icon" sizes="120x120" href="/content/dam/adobe-cms/default-images/apple-touch-icon-120x120.png"/>
+      <link rel="apple-touch-icon" sizes="152x152" href="/content/dam/adobe-cms/default-images/apple-touch-icon-152x152.png"/>
+      <link rel="apple-touch-icon" sizes="180x180" href="/content/dam/adobe-cms/default-images/apple-touch-icon-180x180.png"/>
+
+    <meta name="keywords" content="AIOps"/>
+    <meta name="description" content="了解智能运维 AIOps，可利用分析、人工智能和其他技术使 IT 运营更加高效以及更为成功。"/>
+    <meta name="template" content="article"/>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="index, follow, max-image-preview:large"/>
+    
+    
+      
+          <meta name="ibm.com.search.appid" content="thinkhub"/>
+          <meta name="ibm.com.search.scopes" content="thinkhub"/>
+          <meta name="dcterms.date" content="2021-09-17T00:00:00.000"/>
+          <meta name="ibm.search.facet.field_hierarchy_01" content="分类 : 主题 / DevOps / IT automation / AIOps"/>
+          <meta name="ibm.search.facet.field_hierarchy_02"/>
+          <meta name="ibm.search.facet.field_hierarchy_03" content="分类 : 内容格式 / 文章"/>
+          <meta name="ibm.search.facet.field_hierarchy_04" content="分类 : 内容类型 / Explainer"/>
+          <meta name="ibm.search.facet.field_hierarchy_05"/>
+          <meta name="ibm.search.facet.field_keyword_01" content="AIOps"/>
+          <meta name="ibm.search.facet.field_keyword_09" content="https://prod-cloud-publish.aem.ibm.net/content/dam/connectedassets-adobe-cms/worldwide-content/stock-assets/getty/image/photography/ad/73/82baa807-0749-46fe-bfcb-f7b9fe099a48.component.crop-thumbnail-16-by-9-retina.ts=0.jpg/content/adobe-cms/cn/zh/think/topics/aiops/jcr:content/root/leadspace_container/leadspace_article"/>
+          <meta name="ibm.search.facet.field_keyword_14"/>
+          <meta name="ibm.search.facet.field_text_01" content="17 九月 2021"/>
+          <meta name="ibm.search.facet.field_text_03" content="Explainer"/>
+      
+      
+      
+      
+      
+    <link rel="canonical" href="https://www.ibm.com/cn-zh/think/topics/aiops"/>
+
+      
+          <link rel="preload" as="image" href="/content/adobe-cms/cn/zh/think/topics/aiops/jcr:content/root/leadspace_container/leadspace_article/image.coreimg.jpeg/1733396416320/82baa807-0749-46fe-bfcb-f7b9fe099a48.jpeg" fetchpriority="high"/>
+      
+
+    
+    
+
+
+    
+     <script type="text/javascript">
+        window.CARBON_LOADER_PATH = '/etc.clientlibs/adobe-cms/clientlibs/clientlib-carbon-dynamic-loader/resources/';
+     </script>
+
+    
+    <script src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-carbon-dynamic-loader.lc-240a70930a3ab526e4d82883a2dbb53b-lc.min.js"></script>
+
+
+
+    
+    
+    <script defer src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-smartling-context.lc-d30c41c1c7a4511befbe3e285d76955a-lc.min.js"></script>
+
+
+
+      
+
+      
+      <script type="text/javascript">
+          !function(e, a, n, t) {
+              var i = e.head;
+              if (i) {
+                  if (a) return;
+                  var o = e.createElement("style");
+                  o.id = "alloy-prehiding", o.innerText = n, i.appendChild(o),
+                      setTimeout(function() {
+                          o.parentNode && o.parentNode.removeChild(o)
+                      }, t)
+              }
+          }
+          (document, document.location.href.indexOf("adobe_authoring_enabled") !== -1, "body { opacity: 0 !important }", 900);
+      </script>
+      
+      
+<!--      <script type="text/javascript">
+          (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "s52kp7iw7g");
+      </script>-->
+      
+    <style id="prevent-layout-shift-style">
+    c4d-masthead-container:not(:defined) {
+        min-height: 49px; /* Reserve space before it loads */
+        display: block !important; 
+        opacity: 0; /* Hide visually but keep space */
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .masthead.hasNavigation c4d-masthead-container:not(:defined) {
+        min-height: 102px;
+    }
+
+    @media (min-width: 1056px) {
+        .masthead.hasNavigation c4d-masthead-container:not(:defined) {
+            min-height: 114px;
+        }
+    }
+
+    c4d-masthead-container:defined {
+        transition: opacity 0.3s ease-in-out;
+        opacity: 1;
+    }
+
+    c4d-leadspace:not(:defined) {
+        display:none;
+    }
+
+    c4d-table-of-contents:not(:defined) {
+        display:none;
+    }
+
+    c4d-link-list:not(:defined) {
+        display:none;
+    }
+</style>
+
+      <script src="https://assets.adobedtm.com/0f2de1d5b89a/565c2aeb0d39/launch-560e54b3e83c.min.js" type="text/javascript" async="async"></script>
+     <script type="text/javascript" async="async">
+	var adobeDataLayer = window.adobeDataLayer || [];
+	</script>
+
+    <script type="text/javascript">
+        window.searchKey = {
+            templateName: 'article',
+            taxonomylist: 'taxonomy : Topics \/ DevOps \/ IT automation \/ AIOps',
+            L0Tag: 'Topics,Brands,Geography,Compliance Entities,Product Categories,Events,Computer Languages,Content Format,Series,Content Type,CMaaS Focus Areas,Deployment Types,Product Types,Search Index,Unified Taxonomy,Site Sections,Page Types,Persona,Journey Stage,Journey Step,Industries,topics_v2',
+        }
+    </script>
+
+    
+        <link rel="alternate" hreflang="ar-sa" href="https://www.ibm.com/sa-ar/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="de-de" href="https://www.ibm.com/de-de/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="en-us" href="https://www.ibm.com/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="ko-kr" href="https://www.ibm.com/kr-ko/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="pt-br" href="https://www.ibm.com/br-pt/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="ar-qa" href="https://www.ibm.com/qa-ar/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="es-es" href="https://www.ibm.com/es-es/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="ar-ae" href="https://www.ibm.com/ae-ar/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="zh-cn" href="https://www.ibm.com/cn-zh/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="es-mx" href="https://www.ibm.com/mx-es/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="it-it" href="https://www.ibm.com/it-it/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="x-default" href="https://www.ibm.com/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="id-id" href="https://www.ibm.com/id-id/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="fr-fr" href="https://www.ibm.com/fr-fr/think/topics/aiops"/>
+    
+        <link rel="alternate" hreflang="ja-jp" href="https://www.ibm.com/jp-ja/think/topics/aiops"/>
+    
+
+    
+
+    <script type="text/javascript">
+        var languageCode = document.getElementsByName('languageCode')[0].content;
+        var countryCode = document.getElementsByName('countryCode')[0].content;
+        var focusArea = document.getElementsByName('focusArea')[0].content;
+        var primaryTopic = document.getElementsByName('primaryTopic')[0]?.content?.trim() || '';
+        var productName = document.getElementsByName('productName')[0]?.content?.trim() || '';
+        var pageType = document.getElementsByName('pageType')[0]?.content?.trim() || '';
+
+        var promptTitle = '';
+        var prompt1 = '';
+        var prompt2 = '';
+        var prompt3 = '';
+        var prompts = [prompt1, prompt2, prompt3].filter(Boolean);
+        var promptConfig = promptTitle || prompts.length ? { title: promptTitle, prompts: prompts } : null;
+
+        /* Define digital data object based on _appInfo object */
+          window._ibmAnalytics = {
+              settings: {
+                 name: "AEM Sites",
+                 tealiumProfileName: "adobe-launch"
+              },
+           };
+        window.digitalData = {
+            page: {
+                category: {
+                    primaryCategory: '',
+                },
+                taxonomy: Object.assign({
+                    primaryTopic: primaryTopic,
+                    productName: productName,
+                    pageType: pageType
+                }, promptConfig ? { promptConfig: promptConfig } : {}),
+                pageInfo: {
+                    language: languageCode + '-' + countryCode,
+                    ibm: {
+                        siteID: 'MarketingAEM',
+                        country: countryCode,
+                        messaging: {
+                            routing: {
+                                focusArea: focusArea,
+                                languageCode: languageCode,
+                                regionCode: countryCode
+                            },
+                            translation: {
+                                languageCode: languageCode,
+                                regionCode: countryCode
+                            }
+                        },
+                        sections: 0,
+                        patterns: 0,
+                    },
+                    carbon: {
+                        '@carbon/web-components': '',
+                        '@carbon/ibmdotcom-web-components': '',
+                        'carbon-for-aem': '',
+                    },
+                },
+            },
+        };
+    </script>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "什么是 AIOps?",
+            "description": "了解智能运维 AIOps，可利用分析、人工智能和其他技术使 IT 运营更加高效以及更为成功。",
+            "url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "datePublished": "2025-09-29",
+            "dateModified": "2025-11-26",
+            "image": ["https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/stock-assets/getty/image/photography/ad/73/82baa807-0749-46fe-bfcb-f7b9fe099a48.jpg"],
+            "inLanguage": "zh-CN"
+        }
+    </script>
+
+
+
+      <!-- Instana script specific to Dev environment start -->
+<!--      <script>
+          (function(s,t,a,n){s[t]||(s[t]=a,n=s[a]=function(){n.q.push(arguments)},
+          n.q=[],n.v=2,n.l=1*new Date)})(window,"InstanaEumObject","ineum");
+
+          ineum('reportingUrl', 'https://eum-orange-saas.instana.io');
+          ineum('key', 'mFJnYtpBSiCKl9zenWHXtg');
+          ineum('trackSessions');
+      </script>
+      <script defer crossorigin="anonymous" src=https://eum.instana.io/1.7.2/eum.min.js
+              integrity="sha384-cgeSlevgebehPauohUhsnAeBrpjXzaj94mSv3L2EXjCQH0RRb9xSQ2ErGOWkthIJ"></script>-->
+      <!-- Instana script specific to Dev environment end -->
+
+    
+    
+        <meta property="og:url" content="https://www.ibm.com/cn-zh/think/topics/aiops"/>
+    
+        <meta property="og:type" content="website"/>
+    
+        <meta property="og:title" content="什么是智能运维 AIOps (智能运维平台)？  | IBM"/>
+    
+        <meta property="og:description" content="了解智能运维 AIOps，可利用分析、人工智能和其他技术使 IT 运营更加高效以及更为成功。"/>
+    
+        
+    
+        <meta property="article:published_time" content="2025-09-29"/>
+    
+    
+        <meta property="og:image" content="https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/stock-assets/getty/image/photography/ad/73/82baa807-0749-46fe-bfcb-f7b9fe099a48.jpg/_jcr_content/renditions/cq5dam.web.1280.1280.jpeg"/>
+    
+
+    
+    <script src="https://1.www.s81c.com/common/stats/ibm-common.js" type="text/javascript" async="async"></script>
+
+    
+    
+    
+<link rel="stylesheet" href="/etc.clientlibs/adobe-cms/clientlibs/clientlib-base.lc-30313e00669f877069f15dd099f23454-lc.min.css" type="text/css">
+<link rel="stylesheet" href="/etc.clientlibs/adobe-cms/clientlibs/clientlib-idlStylesCarbon.lc-be7d2847dfdb7e200310550a1f065ccb-lc.min.css" type="text/css">
+<link rel="stylesheet" href="/etc.clientlibs/adobe-cms/clientlibs/clientlib-idlStyles.lc-2490d7cd69bd2336b1b5229ff08af879-lc.min.css" type="text/css">
+
+
+
+    
+    <link rel="stylesheet" href="https://1.www.s81c.com/common/carbon-for-ibm-dotcom/tag/v1/latest/plex.css"/>
+    <link rel="stylesheet" href="https://1.www.s81c.com/common/carbon/plex/sans.css"/>
+    
+    
+
+
+    
+    
+    
+
+    
+
+    
+
+
+
+    
+    
+    
+
+
+
+    
+
+    
+    
+
+
+
+      
+          
+      
+</head>
+<body class="content-page page basicpage publish  " id="content-page-781fe4e5dd" data-cmp-data-layer-enabled data-fullwidthtemplate="false">
+
+<script>
+    window.CQ_Analytics = window.CQ_Analytics || {};
+    window.adobeDataLayer = window.adobeDataLayer || [];
+    adobeDataLayer.push({
+        page: JSON.parse("{\x22content\u002Dpage\u002D781fe4e5dd\x22:{\x22@type\x22:\x22adobe\u002Dcms\/components\/structure\/content\u002Dpage\x22,\x22repo:modifyDate\x22:\x222025\u002D11\u002D26T21:08:49Z\x22,\x22dc:title\x22:\x22什么是智能运维 AIOps (智能运维平台)？  | IBM\x22,\x22xdm:template\x22:\x22\/conf\/adobe\u002Dcms\u002Deditable\/settings\/wcm\/templates\/article\x22,\x22xdm:language\x22:\x22zh\x22,\x22xdm:tags\x22:[\x22AIOps\x22],\x22repo:path\x22:\x22\/content\/adobe\u002Dcms\/cn\/zh\/think\/topics\/aiops.html\x22}}"),
+        event: 'cmp:show',
+        eventInfo: {
+            path: 'page.content\u002Dpage\u002D781fe4e5dd'
+        }
+    });
+</script>
+
+
+    
+
+
+
+
+    
+
+
+
+    
+<div class="page-modal-wrapper">
+     
+</div>
+
+
+<c4d-video-cta-container>
+     
+         <div class="image image-dm">
+
+    
+
+	
+
+	
+    
+    
+
+
+
+
+    
+
+</div>
+
+     
+         <div class="ogImage image-dm image">
+
+    
+
+	
+
+	
+    
+    
+
+
+
+
+    
+
+</div>
+
+     
+         <div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-25343bfcda" class="cmp-container " data-region="content">
+        
+        <div data-component-name="masthead" data-region="site-navigation" class="masthead">
+
+
+
+
+
+
+
+
+
+
+    <c4d-masthead-container data-endpoint="#" auth-method="profile-api" has-contact="true" brand="ibm" has-global="true" has-profile="true" has-search="true" has-cart current-region-text="您当前所在的地区" different-region-text="选择其他地区" no-other-region-text="任何其他地区都没有此页面" light-theme-tooltip-text="浅色模式" dark-theme-tooltip-text="深色模式">
+        
+    </c4d-masthead-container>
+
+
+
+
+
+
+    
+
+
+    
+<script src="/etc.clientlibs/clientlibs/granite/jquery.lc-7842899024219bcbdb5e72c946870b79-lc.min.js"></script>
+<script src="/etc.clientlibs/adobe-cms/components/structure/navigation/masthead/clientlibs/site.lc-896245da59e50446b51138c4b0c0eb3e-lc.min.js"></script>
+
+
+
+
+
+    
+    
+<script src="/etc.clientlibs/adobe-cms/components/structure/navigation/masthead/clientlibs/country-restoration.lc-849dd35b12585fe0bf0fee55c31b147c-lc.min.js"></script>
+
+
+
+
+
+<script>
+    let l0Json = "{\x22profileMenu\x22:{\x22signedout\x22:[{\x22title\x22:\x22登录\x22,\x22url\x22:\x22https:\/\/login.ibm.com\/oidc\/endpoint\/default\/authorize?redirect_uri=https%3A%2F%2Fmyibm.ibm.com%2FOIDCHandler.html\x26response_type=token\x26client_id=v18LoginProdCI\x26scope=openid\x26state=https%3A%2F%2Fwww.ibm.com\x26nonce=8675309\x22}],\x22signedin\x22:[{\x22title\x22:\x22我的 IBM\x22,\x22url\x22:\x22https:\/\/myibm.ibm.com\/?lnk=mmi\x22},{\x22title\x22:\x22个人资料\x22,\x22url\x22:\x22https:\/\/myibm.ibm.com\/profile\/?lnk=mmi\x22},{\x22title\x22:\x22账单管理\x22,\x22url\x22:\x22https:\/\/myibm.ibm.com\/billing\/?lnk=mmi\x22},{\x22title\x22:\x22退出\x22,\x22url\x22:\x22https:\/\/myibm.ibm.com\/pkmslogout?filename=accountRedir.html\x22}]},\x22mastheadNav\x22:{\x22links\x22:[{\x22title\x22:\x22软件\x22,\x22url\x22:\x22\x22,\x22submenu\x22:{\x22sections\x22:[{\x22heading\x22:{\x22title\x22:\x22人工智能\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/solutions\/artificial\u002Dintelligence?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22AI 编码智能体\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/ai\u002Dcoding\u002Dagent?lnk=L0G\x22,\x22description\x22:\x22Bob，您的 AI 软件开发伙伴\x22},{\x22title\x22:\x22Maximo Application Suite\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/maximo?lnk=L0G\x22,\x22description\x22:\x22AI 驱动的监控、预测性维护和可靠性规划，支持 SaaS 或 Red Hat OpenShift 部署\x22},{\x22title\x22:\x22watsonx\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx?lnk=L0G\x22,\x22description\x22:\x22AI 与数据平台\x22},{\x22title\x22:\x22watsonx Orchestrate\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx\u002Dorchestrate?lnk=L0G\x22,\x22description\x22:\x22生成式人工智能与自动化解决方案，助力企业发展\x22},{\x22title\x22:\x22watsonx.data\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx\u002Ddata?lnk=L0G\x22,\x22description\x22:\x22开放式混合数据基础框架，为整个企业的 AI 和分析提供可信的实时数据\x22},{\x22title\x22:\x22watsonx.data integration\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx\u002Ddata\u002Dintegration?lnk=L0G\x22,\x22description\x22:\x22自适应数据集成工具，旨在助力数据集成经得起未来挑战\x22},{\x22title\x22:\x22watsonx.data intelligence\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx\u002Ddata\u002Dintelligence?lnk=L0G\x22,\x22description\x22:\x22在本地部署环境及公共云、私有云或混合云上，探索、整理并治理数据资产\x22},{\x22title\x22:\x22watsonx.governance\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx\u002Dgovernance?lnk=L0G\x22,\x22description\x22:\x22使用单一平台全面指导、管理和监控您的 AI\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22安全防护\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/categories\/security\u002Dproducts?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22Cloud AppID\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/app\u002Did?lnk=L0G\x22,\x22description\x22:\x22为移动及网页应用程序提供身份验证与用户信息管理的软件即服务\x22},{\x22title\x22:\x22Cloud Cyber Recovery\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/solutions\/cyber\u002Drecovery?lnk=L0G\x22,\x22description\x22:\x22简单、隔离的弹性基础设施，具备隔离防护、灾难恢复及业务连续性计划，有效防范勒索软件\x22},{\x22title\x22:\x22Guardium\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/guardium?lnk=L0G\x22,\x22description\x22:\x22集数据加密、管理与合规流程简化于一体的套件\x22},{\x22title\x22:\x22Guardium Data Encryption\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/guardium\u002Ddata\u002Dencryption?lnk=L0G\x22,\x22description\x22:\x22一系列数据加密与密钥管理软件，用于管理策略、配置及加密密钥\x22},{\x22title\x22:\x22Guardium Data Protection\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/guardium\u002Ddata\u002Dprotection?lnk=L0G\x22,\x22description\x22:\x22在混合环境中探索、分类并保护结构化与非结构化数据\x22},{\x22title\x22:\x22Guardium Key Lifecycle Manager\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/guardium\u002Dkey\u002Dlifecycle\u002Dmanager?lnk=L0G\x22,\x22description\x22:\x22集中、简化并自动化加密密钥管理\x22},{\x22title\x22:\x22Guardium Vulnerability Assessment\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/guardium\u002Dvulnerability\u002Dassessment?lnk=L0G\x22,\x22description\x22:\x22扫描数据环境，检测漏洞并提供修复建议\x22},{\x22title\x22:\x22MaaS360\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/maas360?lnk=L0G\x22,\x22description\x22:\x22面向移动办公人群的统一端点管理方案\x22},{\x22title\x22:\x22QRadar\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/qradar?lnk=L0G\x22,\x22description\x22:\x22识别、调查和修复企业网络中的威胁\x22},{\x22title\x22:\x22Secrets Manager\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/secrets\u002Dmanager?lnk=L0G\x22,\x22description\x22:\x22在单租户专属实例中集中管理您的密钥资产\x22},{\x22title\x22:\x22Trusteer\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/trusteer?lnk=L0G\x22,\x22description\x22:\x22客户身份验证、欺诈检测与风险评估软件\x22},{\x22title\x22:\x22Vault\x22,\x22url\x22:\x22https:\/\/www.hashicorp.com\/en\/products\/vault?lnk=L0G\x22,\x22description\x22:\x22利用 Vault 的身份安全机制，实现机密管理的标准化\x22},{\x22title\x22:\x22Verify\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/verify?lnk=L0G\x22,\x22description\x22:\x22身份、身份验证与访问控制软件\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22开发运维\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/solutions\/devops?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22Cloud Pak for AIOps\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dpak\u002Dfor\u002Daiops?lnk=L0G\x22,\x22description\x22:\x22使 IT 运维人员能够将 AI 置于其 IT 运维工具链的核心\x22},{\x22title\x22:\x22Cloud Pak for Applications\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dpak\u002Dfor\u002Dapplications?lnk=L0G\x22,\x22description\x22:\x22集合云原生运行时、AI 驱动的应用程序现代化工具和 Kubernetes 平台\x22},{\x22title\x22:\x22Concert\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/concert?lnk=L0G\x22,\x22description\x22:\x22生成式 AI 驱动的技术自动化平台\x22},{\x22title\x22:\x22DevOps Code ClearCase\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/devops\u002Dcode\u002Dclearcase?lnk=L0G\x22,\x22description\x22:\x22面向软件资产访问控制的配置管理系统\x22},{\x22title\x22:\x22DevOps Test\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/devops\u002Dtest?lnk=L0G\x22,\x22description\x22:\x22持续测试与虚拟化平台\x22},{\x22title\x22:\x22Engineering Lifecycle Management\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/engineering\u002Dlifecycle\u002Dmanagement?lnk=L0G\x22,\x22description\x22:\x22全方位端到端工程解决方案\x22},{\x22title\x22:\x22Instana Observability\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/instana?lnk=L0G\x22,\x22description\x22:\x22通过自动化全栈可视化实现事件预防\x22},{\x22title\x22:\x22Kubecost\x22,\x22url\x22:\x22https:\/\/www.apptio.com\/products\/kubecost?lnk=L0G\x22,\x22description\x22:\x22为 Kubernetes 运营团队提供全面成本监控与优化解决方案\x22},{\x22title\x22:\x22Terraform\x22,\x22url\x22:\x22https:\/\/www.hashicorp.com\/en\/products\/terraform?lnk=L0G\x22,\x22description\x22:\x22通过 Terraform 的标准化自动化工作流程，最大化基础设施投资效益\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22技术业务管理\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/categories\/technology\u002Dbusiness\u002Dmanagement\u002Dproducts?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22Apptio\x22,\x22url\x22:\x22https:\/\/www.apptio.com\/products\/ibm\u002Dapptio?lnk=L0G\x22,\x22description\x22:\x22赋能数字化领导者做出数据驱动决策，实现价值并推动业务转型\x22},{\x22title\x22:\x22Cloudability\x22,\x22url\x22:\x22https:\/\/www.apptio.com\/products\/cloudability?lnk=L0G\x22,\x22description\x22:\x22帮助 FinOps 团队管理和优化多云、AI 和 Kubernetes 成本\x22},{\x22title\x22:\x22Concert\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/concert?lnk=L0G\x22,\x22description\x22:\x22生成式 AI 驱动的技术自动化平台\x22},{\x22title\x22:\x22Instana Observability\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/instana?lnk=L0G\x22,\x22description\x22:\x22通过自动化全栈可视化实现事件预防\x22},{\x22title\x22:\x22Kubecost\x22,\x22url\x22:\x22https:\/\/www.apptio.com\/products\/kubecost?lnk=L0G\x22,\x22description\x22:\x22为 Kubernetes 运营团队提供全面成本监控与优化解决方案\x22},{\x22title\x22:\x22Targetprocess\x22,\x22url\x22:\x22https:\/\/www.apptio.com\/products\/targetprocess?lnk=L0G\x22,\x22description\x22:\x22将战略方针与实际执行相结合，实现企业全局协同\x22},{\x22title\x22:\x22Turbonomic\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/turbonomic?lnk=L0G\x22,\x22description\x22:\x22自动化资源管理，保障多云环境下的性能\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22数据与分析\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/solutions\/analytics?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22Cloud Databases for Elastic Search\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/databases\u002Dfor\u002Delasticsearch?lnk=L0G\x22,\x22description\x22:\x22一款功能强大的工具，结合全文搜索引擎与 JSON 文档数据库索引，实现丰富数据处理\x22},{\x22title\x22:\x22Cloud Pak for Data\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dpak\u002Dfor\u002Ddata?lnk=L0G\x22,\x22description\x22:\x22数据分析、整理与管理工具集\x22},{\x22title\x22:\x22Cloudant\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloudant?lnk=L0G\x22,\x22description\x22:\x22一种基于 Apache CouchDB 的 JSON 文档数据库，支持吞吐量与存储容量的独立无服务器扩展\x22},{\x22title\x22:\x22Cognos Analytics\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cognos\u002Danalytics?lnk=L0G\x22,\x22description\x22:\x22借助值得信赖的 AI 协同助手，将您的数据转化为可执行的洞见\x22},{\x22title\x22:\x22DataStage\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/datastage?lnk=L0G\x22,\x22description\x22:\x22面向数据管道设计、开发与部署的可视化界面。\x22},{\x22title\x22:\x22Db2\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/db2?lnk=L0G\x22,\x22description\x22:\x22支持跨任何云环境的低延迟交易与实时分析\x22},{\x22title\x22:\x22EDB Postgres 企业版与标准版（IBM 合作版）\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/postgres\u002Denterprise?lnk=L0G\x22,\x22description\x22:\x22在基于开源 PostgreSQL 的高安全性企业级数据库上开发与运行应用程序\x22},{\x22title\x22:\x22ILOG CPLEX Optimization Studio\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/ilog\u002Dcplex\u002Doptimization\u002Dstudio?lnk=L0G\x22,\x22description\x22:\x22一款用于构建和求解复杂优化模型的决策优化软件\x22},{\x22title\x22:\x22ILOG CPLEX Optimizer\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/ilog\u002Dcplex\u002Doptimization\u002Dstudio\/cplex\u002Doptimizer?lnk=L0G\x22,\x22description\x22:\x22为规划与资源分配问题做出精准且合乎逻辑的决策\x22},{\x22title\x22:\x22Planning Analytics\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/planning\u002Danalytics?lnk=L0G\x22,\x22description\x22:\x22一款集规划、预测与报告功能于一体的业务绩效管理软件\x22},{\x22title\x22:\x22SPSS\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/spss?lnk=L0G\x22,\x22description\x22:\x22统计分析与商业智能软件\x22},{\x22title\x22:\x22StreamSets\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/streamsets?lnk=L0G\x22,\x22description\x22:\x22构建稳健智能的流数据管道\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22集成\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/software\/integration\u002Dresilience?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22API Connect\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/api\u002Dconnect?lnk=L0G\x22,\x22description\x22:\x22无缝开发、管理、保护及推广您的 API 类型\x22},{\x22title\x22:\x22App Connect\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/app\u002Dconnect?lnk=L0G\x22,\x22description\x22:\x22用于连接应用程序与数据源的集成软件\x22},{\x22title\x22:\x22Aspera\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/aspera?lnk=L0G\x22,\x22description\x22:\x22一套数据传输软件，可快速安全地传输大量数据\x22},{\x22title\x22:\x22Cloud Pak for Integration\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dpak\u002Dfor\u002Dintegration?lnk=L0G\x22,\x22description\x22:\x22连接应用程序、服务和数据\x22},{\x22title\x22:\x22Event Automation\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/event\u002Dautomation?lnk=L0G\x22,\x22description\x22:\x22一款可组合解决方案，旨在加速企业事件驱动业务\x22},{\x22title\x22:\x22MQ\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/mq?lnk=L0G\x22,\x22description\x22:\x22安全、可靠的企业消息传递，可连接混合环境中的应用程序和数据。\x22},{\x22title\x22:\x22NS1 Connect\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/ns1\u002Dconnect?lnk=L0G\x22,\x22description\x22:\x22弹性、快速、权威的 DNS 连接，防止网络中断\x22},{\x22title\x22:\x22Sterling B2B Integration SaaS​\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/b2b\u002Dintegration\u002Dsaas?lnk=L0G\x22,\x22description\x22:\x22SaaS 解决方案可简化并优化 EDI 和 B2B API 交易。完全托管服务选项\x22},{\x22title\x22:\x22Sterling B2B Integration Value\u002DAdded Network\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/b2b\u002Dintegration\u002Dvan?lnk=L0G\x22,\x22description\x22:\x22高度可靠的 B2B 网络可加速新客户、供应商或其他贸易伙伴的入驻流程\x22},{\x22title\x22:\x22Sterling Secure File Transfer​\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/secure\u002Dfile\u002Dtransfer?lnk=L0G\x22,\x22description\x22:\x22快速、可扩展的文件传输平台，用于支持本地或混合云容器化软件部署\x22},{\x22title\x22:\x22webMethods B2B Integration\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/webmethods\u002Db2b?lnk=L0G\x22,\x22description\x22:\x22通过跨系统无缝集成，加强对 B2B 交易数据的控制\x22},{\x22title\x22:\x22webMethods Hybrid Integration\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/webmethods\u002Dhybrid\u002Dintegration?lnk=L0G\x22,\x22description\x22:\x22通过统一的 iPaaS 平台实现企业集成，将 AI 试点项目转化为生产项目​\x22},{\x22title\x22:\x22webMethods Managed File Transfer\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/webmethods\u002Dmft?lnk=L0G\x22,\x22description\x22:\x22借助 AI 驱动的集成功能，自动执行安全的端到端文件传输\x22}]}]}],\x22viewAll\x22:{\x22title\x22:\x22查看所有产品\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\x22}}},{\x22title\x22:\x22基础设施\x22,\x22url\x22:\x22\x22,\x22submenu\x22:{\x22sections\x22:[{\x22heading\x22:{\x22title\x22:\x22Compute\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/categories\/compute\u002Dproducts?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22AIX\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/aix?lnk=L0G\x22,\x22description\x22:\x22IBM 专有 Unix 操作系统，旨在运行于 IBM Power 服务器\x22},{\x22title\x22:\x22DataPower Gateway\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/datapower\u002Dgateway?lnk=L0G\x22,\x22description\x22:\x22专为移动、网络、API、SOA、B2B 和云工作负载打造的安全集成平台\x22},{\x22title\x22:\x22Digital Asset Haven\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/digital\u002Dasset\u002Dhaven?lnk=L0G\x22,\x22description\x22:\x22发挥运营核心支撑作用，助力金融机构与受监管企业迈向数字资产经济\x22},{\x22title\x22:\x22IBM i\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/ibm\u002Di?lnk=L0G\x22,\x22description\x22:\x22适用于 IBM® Power Systems 的安全、稳定、集成化操作系统\x22},{\x22title\x22:\x22LinuxOne\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/linuxone?lnk=L0G\x22,\x22description\x22:\x22由 IBM® Telum 处理器驱动的企业级 Linux 服务器系列产品。\x22},{\x22title\x22:\x22Oracle on IBM® Power\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/power\/oracle?lnk=L0G\x22,\x22description\x22:\x22专为支持 Oracle 混合云环境中要求最严苛的工作负载而设计\x22},{\x22title\x22:\x22Power\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/power?lnk=L0G\x22,\x22description\x22:\x22通过开放服务器生态系统，加速大数据洞察与混合云部署\x22},{\x22title\x22:\x22Quantum\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/quantum?lnk=L0G\x22,\x22description\x22:\x22可访问全球规模最大的 100+ 量子比特量子计算机集群，并配备高性能 Qiskit 软件工具\x22},{\x22title\x22:\x22机密计算容器运行时\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/confidential\u002Dcomputing\u002Dcontainer\u002Druntime?lnk=L0G\x22,\x22description\x22:\x22IBM® Z 和 LinuxONE 上的虚拟服务器硬件级安全防护功能，支持本地服务器和 IBM Cloud 中的托管服务\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22IBM Z\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/z?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22Application Discovery and Delivery Intelligence\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/app\u002Ddiscovery\u002Dand\u002Ddelivery\u002Dintelligence?lnk=L0G\x22,\x22description\x22:\x22一款用于分析和可视化 z\/OS 上应用程序、数据与作业的软件\x22},{\x22title\x22:\x22CICS Transaction Server for z\/OS\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cics\u002Dtransaction\u002Dserver?lnk=L0G\x22,\x22description\x22:\x22借助云计算服务交付平台，提高运营效率并增强服务敏捷性\x22},{\x22title\x22:\x22Db2 for z\/OS\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/db2\u002Dfor\u002Dzos?lnk=L0G\x22,\x22description\x22:\x22z\/OS 平台关系型数据库管理系统\x22},{\x22title\x22:\x22Developer for z\/OS Enterprise Edition\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/developer\u002Dfor\u002Dzos?lnk=L0G\x22,\x22description\x22:\x22基于 Eclipse 核心的 IBM Developer for z\/OS，提供 VS Code、完整调试、云与 AI 工具\x22},{\x22title\x22:\x22OMEGAMON\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/z\u002Domegamon?lnk=L0G\x22,\x22description\x22:\x22监控并管理复杂的大型机应用程序及环境\x22},{\x22title\x22:\x22watsonx Assistant for Z\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx\u002Dassistant\u002Dfor\u002Dz?lnk=L0G\x22,\x22description\x22:\x22一款 AI 驱动工具，通过智能体工作流和生成式 AI 简化用户对大型机的交互与管理\x22},{\x22title\x22:\x22watsonx Code Assistant for Z\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/watsonx\u002Dcode\u002Dassistant\u002Dz?lnk=L0G\x22,\x22description\x22:\x22使用 IBM watsonx Code Assistant for Z，通过生成式 AI 与自动化加速大型机应用程序生命周期\x22},{\x22title\x22:\x22Z Development and Test Environment\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/z\u002Ddevelopment\u002Dtest\u002Denvironment?lnk=L0G\x22,\x22description\x22:\x22在 Intel 架构硬件上开发与测试 IBM Z 系统应用程序\x22},{\x22title\x22:\x22Z IntelliMagic Vision\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/z\u002Dintellimagic\u002Dvision?lnk=L0G\x22,\x22description\x22:\x22IBM Z 高级性能分析软件\x22},{\x22title\x22:\x22z\/OS\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/zos?lnk=L0G\x22,\x22description\x22:\x22一款高度安全且可扩展的操作系统，用于运行关键任务应用\x22},{\x22title\x22:\x22z16\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/z16?lnk=L0G\x22,\x22description\x22:\x22最新 IBM Z 大型机，内置 AI 推理与量子安全技术\x22},{\x22title\x22:\x22z17\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/z17?lnk=L0G\x22,\x22description\x22:\x22每秒可处理多达 500 万次推理运算\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22云\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/solutions\/cloud?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22Cloud Bare Metal Servers\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/bare\u002Dmetal\u002Dservers?lnk=L0G\x22,\x22description\x22:\x22100% 的专用安全裸机服务器\x22},{\x22title\x22:\x22Cloud Code Engine\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/code\u002Dengine?lnk=L0G\x22,\x22description\x22:\x22一款完全托管的无服务器平台，可运行容器化工作负载\x22},{\x22title\x22:\x22Cloud Container Registry\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/container\u002Dregistry?lnk=L0G\x22,\x22description\x22:\x22在托管私有注册表中存储与分发 Docker 镜像\x22},{\x22title\x22:\x22Cloud for SAP\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\/sap?lnk=L0G\x22,\x22description\x22:\x22简化并加速云端 SAP 软件的交付流程\x22},{\x22title\x22:\x22Cloud Internet Services\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dinternet\u002Dservices?lnk=L0G\x22,\x22description\x22:\x22专为保护面向公众的网页内容和应用程序设计的安全、可靠与性能能力\x22},{\x22title\x22:\x22Cloud Kubernetes Service\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/kubernetes\u002Dservice?lnk=L0G\x22,\x22description\x22:\x22支持智能调度编排、自愈及横向扩展\x22},{\x22title\x22:\x22Cloud Object Storage\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dobject\u002Dstorage?lnk=L0G\x22,\x22description\x22:\x22依托弹性架构，可在任何地方大规模安全存储任何数据，采用简单的全包定价模式，涵盖所有使用成本\x22},{\x22title\x22:\x22Cloud Pak for Business Automation\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dpak\u002Dfor\u002Dbusiness\u002Dautomation?lnk=L0G\x22,\x22description\x22:\x22用于运维管理与自动化的模块化集成软件组件集\x22},{\x22title\x22:\x22Cloud Paks\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\u002Dpaks?lnk=L0G\x22,\x22description\x22:\x22IBM 认证的集成、开放且容器化解决方案\x22},{\x22title\x22:\x22Cloud Satellite\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/satellite?lnk=L0G\x22,\x22description\x22:\x22允许在任意环境部署托管云服务的软件平台\x22},{\x22title\x22:\x22Cloud Virtual Servers for VPC\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/virtual\u002Dservers?lnk=L0G\x22,\x22description\x22:\x22可配置单租户或多租户虚拟机，支持 Intel、IBM zSystems 与 IBM LinuxONE 架构\x22},{\x22title\x22:\x22GPUs and AI Accelerators on IBM® Cloud\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/gpu\u002Dai\u002Daccelerator?lnk=L0G\x22,\x22description\x22:\x22在可信的企业环境中安全扩展 AI 和 HPC 工作负载\x22},{\x22title\x22:\x22Power Virtual Server\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/power\u002Dvirtual\u002Dserver?lnk=L0G\x22,\x22description\x22:\x22可配置的多租户 IBM® Power 虚拟服务器系列产品，助您扩展混合云之旅\x22},{\x22title\x22:\x22Red Hat OpenShift\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/openshift?lnk=L0G\x22,\x22description\x22:\x22借助 Red Hat OpenShift on IBM Cloud，将关键任务应用和 AI 计划推向市场\x22}]}]},{\x22heading\x22:{\x22title\x22:\x22存储\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/solutions\/storage?lnk=L0G\x22,\x22description\x22:\x22\x22},\x22groups\x22:[{\x22heading\x22:{\x22title\x22:\x22\x22,\x22description\x22:\x22\x22},\x22links\x22:[{\x22title\x22:\x22FlashSystem\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/flashsystem?lnk=L0G\x22,\x22description\x22:\x22为可用性、性能和完整性不容有失的关键任务工作负载提供存储。\x22},{\x22title\x22:\x22 Fusion\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/storage\u002Dfusion?lnk=L0G\x22,\x22description\x22:\x22集计算、网络、存储于一体的平台，适用于容器化工作负载和现代应用程序环境。\x22},{\x22title\x22:\x22Storage Ceph\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/storage\u002Dceph?lnk=L0G\x22,\x22description\x22:\x22适用于运营工作负载和非结构化数据的软件定义统一存储。\x22},{\x22title\x22:\x22Storage Defender\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/storage\u002Ddefender?lnk=L0G\x22,\x22description\x22:\x22利用不可变存储和自动化弹性工作流，检测、防护数据泄露并从中恢复。\x22},{\x22title\x22:\x22Storage DS8000\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/ds8000?lnk=L0G\x22,\x22description\x22:\x22专为必须无条件保证事务一致性的系统而设计的大型机存储。\x22},{\x22title\x22:\x22Storage Insights\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/storage\u002Dinsights?lnk=L0G\x22,\x22description\x22:\x22跨环境监控、优化和预测存储行为，在问题影响存储系统之前解决。\x22},{\x22title\x22:\x22Storage Scale System\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/storage\u002Dscale\u002Dsystem?lnk=L0G\x22,\x22description\x22:\x22适用于大型数据集、分析及数据密集型工作负载的高性能文件与对象存储。\x22},{\x22title\x22:\x22存储区域网络 (SAN)\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/storage\u002Darea\u002Dnetwork?lnk=L0G\x22,\x22description\x22:\x22在系统之间实现一致、无损的数据移动，确保性能、可用性和恢复不受网络影响。\x22},{\x22title\x22:\x22磁带存储\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/tape?lnk=L0G\x22,\x22description\x22:\x22适用于长期保留和气隙隔离的数据保护的低成本、高能效存储。\x22}]}]}],\x22viewAll\x22:{\x22title\x22:\x22查看所有产品\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\x22}}},{\x22title\x22:\x22咨询\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/consulting?lnk=L0G\x22},{\x22title\x22:\x22支持\x22,\x22url\x22:null,\x22submenu\x22:[{\x22title\x22:\x22概览\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/mysupport\/s\/?language=zh_CN\x26lnk=L0G\x22,\x22description\x22:\x22通过自助工具解决产品问题\x22},{\x22title\x22:\x22社区\x22,\x22url\x22:\x22https:\/\/community.ibm.com\/community\/user\/my\u002Dcommunity?lnk=L0G\x22,\x22description\x22:\x22在协作环境中分享知识，激发创新\x22},{\x22title\x22:\x22开发者\x22,\x22url\x22:\x22https:\/\/developer.ibm.com\/?lnk=L0G\x22,\x22description\x22:\x22访问数字资源、代码示例及试用代码\x22},{\x22title\x22:\x22文档\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/docs\/zh?lnk=L0G\x22,\x22description\x22:\x22借助全面技术资源，了解、开发并部署产品\x22},{\x22title\x22:\x22IBM 云平台\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/cloud\/support?lnk=L0G\x22,\x22description\x22:\x22访问主题专家与内容，解答 IBM Cloud 相关问题\x22},{\x22title\x22:\x22实施\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/products\/expertlabs?lnk=L0G\x22,\x22description\x22:\x22依托经验丰富的 IBM 产品专家团队，实现更佳业务成果\x22},{\x22title\x22:\x22培训\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/training\/?lnk=L0G\x22,\x22description\x22:\x22通过顶尖教育课程与认证提升技能\x22},{\x22title\x22:\x22技术生命周期服务\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/services\/technology\u002Dlifecycle\u002Dservices?lnk=L0G\x22,\x22description\x22:\x22通过在整个 IT 环境中实施全面的数据中心管理方法，提升整体支持体验\x22}]},{\x22title\x22:\x22Think\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think?lnk=L0G\x22}]}}";
+    const searchPlaceholderText = "搜索 IBM 全部内容";
+    const links = JSON.parse(l0Json).mastheadNav.links;
+    const unAuthenticated = JSON.parse(l0Json).profileMenu.signedout;
+    const authenticated = JSON.parse(l0Json).profileMenu.signedin;
+
+    const mastheadContainerEl = document.querySelector('c4d-masthead-container');
+
+    mastheadContainerEl.l0Data = links;
+    mastheadContainerEl.unauthenticatedProfileItems = unAuthenticated;
+    mastheadContainerEl.authenticatedProfileItems = authenticated;
+
+    const appendSearchPlaceholderText = () => {
+        const typeheadEl = mastheadContainerEl.querySelector('c4d-search-with-typeahead');
+        if (typeheadEl) {
+            typeheadEl.searchPlaceholder = searchPlaceholderText;
+            observer.disconnect();
+        }
+    }
+    let observer = new MutationObserver(appendSearchPlaceholderText);
+    observer.observe(mastheadContainerEl, {subtree: true, childList: true});
+</script>
+
+    
+
+    
+
+    
+
+    
+        
+            
+    
+<script src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-new-design.lc-d512509cc4e86661b00f0ed84fb1c77d-lc.min.js"></script>
+
+
+
+        
+    
+
+    
+
+
+<script>
+    var json = "{\x22title\x22:\x22Think\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\x22,\x22menuItems\x22:[{\x22title\x22:\x22人工智能 (AI)\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/artificial\u002Dintelligence\x22},{\x22title\x22:\x22数据管理\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/data\u002Dmanagement\x22},{\x22title\x22:\x22主题\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/security\x22,\x22submenu\x22:{\x22columns\x22:1,\x22menuSections\x22:[{\x22span\x22:1,\x22items\x22:[{\x22title\x22:\x22分析\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/analytics\x22},{\x22title\x22:\x22人工智能 (AI)\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/artificial\u002Dintelligence\x22},{\x22title\x22:\x22资产管理\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/asset\u002Dmanagement\x22},{\x22title\x22:\x22业务自动化\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/business\u002Dautomation\x22},{\x22title\x22:\x22业务运营\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/business\u002Doperations\x22},{\x22title\x22:\x22云\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/cloud\x22},{\x22title\x22:\x22计算和服务器\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/compute\x22},{\x22title\x22:\x22数据管理\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/data\u002Dmanagement\x22},{\x22title\x22:\x22DevOps\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/devops\x22},{\x22title\x22:\x22IT 自动化\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/it\u002Dautomation\x22},{\x22title\x22:\x22IT 基础架构\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/it\u002Dinfrastructure\x22},{\x22title\x22:\x22领导力\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/leadership\x22},{\x22title\x22:\x22中间件\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/middleware\x22},{\x22title\x22:\x22网络\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/network\x22},{\x22title\x22:\x22量子\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/quantum\x22},{\x22title\x22:\x22存储\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/storage\x22},{\x22title\x22:\x22可持续性发展\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/sustainability\x22},{\x22title\x22:\x22查看所有主题\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/search\x22}]}]}},{\x22title\x22:\x22行业\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/news\x22,\x22submenu\x22:{\x22columns\x22:1,\x22menuSections\x22:[{\x22span\x22:1,\x22items\x22:[{\x22title\x22:\x22汽车\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/automotive\x22},{\x22title\x22:\x22银行业\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/banking\u002Dfinancial\u002Dmarkets\x22},{\x22title\x22:\x22消费品\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/consumer\u002Dgoods\x22},{\x22title\x22:\x22能源与公用事业\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/energy\x22},{\x22title\x22:\x22政府\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/government\x22},{\x22title\x22:\x22医疗保健\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/healthcare\x22},{\x22title\x22:\x22制造业\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/manufacturing\x22},{\x22title\x22:\x22零售业物联网\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/retail\x22},{\x22title\x22:\x22电信业\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/telecommunications\x22},{\x22title\x22:\x22旅游\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/travel\u002Dtransportation\x22},{\x22title\x22:\x22查看所有主题\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/search\x22}]}]}},{\x22title\x22:\x22播客\x22,\x22submenu\x22:{\x22columns\x22:1,\x22menuSections\x22:[{\x22span\x22:1,\x22items\x22:[{\x22title\x22:\x22概述\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/podcasts\x22},{\x22title\x22:\x22Mixture of Experts\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/podcasts\/mixture\u002Dof\u002Dexperts\x22},{\x22title\x22:\x22Security Intelligence\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/podcasts\/security\u002Dintelligence\x22},{\x22title\x22:\x22Smart Talks with IBM\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/podcasts\/smart\u002Dtalks\x22},{\x22title\x22:\x22Techsplainers\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/podcasts\/techsplainers\x22},{\x22title\x22:\x22The Coherence Times\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/podcasts\/the\u002Dcoherence\u002Dtimes\x22}]}]}},{\x22title\x22:\x22报告\x22,\x22submenu\x22:{\x22columns\x22:1,\x22menuSections\x22:[{\x22span\x22:1,\x22items\x22:[{\x22title\x22:\x22IBM 2026 年 X\u002DForce Threat Intelligence Index\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/reports\/threat\u002Dintelligence\x22},{\x22title\x22:\x22数据泄露成本报告\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/reports\/data\u002Dbreach\x22},{\x22title\x22:\x22CEO 研究\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/thought\u002Dleadership\/institute\u002Dbusiness\u002Dvalue\/c\u002Dsuite\u002Dstudy\/ceo\x22},{\x22title\x22:\x22AI 时代的行业\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/thought\u002Dleadership\/institute\u002Dbusiness\u002Dvalue\/report\/industries\u002Dai\u002Dera\x22},{\x22title\x22:\x22借助智能体 AI，从生产力跃升到绩效提升\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/thought\u002Dleadership\/institute\u002Dbusiness\u002Dvalue\/report\/agentic\u002Dprocess\u002Dautomation\x22},{\x22title\x22:\x22扩展供应链弹性：用于自主运营的 智能体式 AI\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/thought\u002Dleadership\/institute\u002Dbusiness\u002Dvalue\/report\/supply\u002Dchain\u002Dai\u002Dautomation\u002Doracle\x22},{\x22title\x22:\x22AI 实际应用报告\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/reports\/ai\u002Din\u002Daction\x22},{\x22title\x22:\x22查看所有 IBV 报告\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/thought\u002Dleadership\/institute\u002Dbusiness\u002Dvalue\x22}]}]}},{\x22title\x22:\x22学习\x22,\x22submenu\x22:{\x22columns\x22:3,\x22menuSections\x22:[{\x22span\x22:1,\x22items\x22:[{\x22title\x22:\x22概述\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/videos\x22},{\x22title\x22:\x22AI Academy\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/videos\/ai\u002Dacademy\x22},{\x22title\x22:\x22Think 2026 点播\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/videos\/think\u002Dkeynotes\x22},{\x22title\x22:\x22网络研讨会\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/webinars\x22}]},{\x22span\x22:1,\x22heading\x22:{\x22headingLevel\x22:2,\x22title\x22:\x22学习基础知识\x22},\x22items\x22:[{\x22title\x22:\x22阅读解释器文章\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/topics\x22},{\x22title\x22:\x22Techsplainers 播客\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/podcasts\/techsplainers\x22}]},{\x22span\x22:1,\x22heading\x22:{\x22headingLevel\x22:2,\x22title\x22:\x22学习指南\x22},\x22items\x22:[{\x22title\x22:\x22人工智能 (AI)\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/topics\/ai\u002Dguide\x22},{\x22title\x22:\x22AI 智能体\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/ai\u002Dagents\x22},{\x22title\x22:\x22网络安全\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/cybersecurity\x22},{\x22title\x22:\x22数据管理\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/topics\/data\u002Dmanagement\u002Dguide\x22},{\x22title\x22:\x22DevOps\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/topics\/devops\u002Dguide\x22},{\x22title\x22:\x22机器学习\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/machine\u002Dlearning\x22},{\x22title\x22:\x22提示工程\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/prompt\u002Dengineering\x22}]},{\x22span\x22:1,\x22heading\x22:{\x22headingLevel\x22:2,\x22title\x22:\x22动手实践\x22},\x22items\x22:[{\x22title\x22:\x22教程\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/tutorials\x22}]},{\x22span\x22:1,\x22heading\x22:{\x22headingLevel\x22:2,\x22title\x22:\x22补充学习资料\x22},\x22items\x22:[{\x22title\x22:\x22网络研讨会\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/webinars\x22},{\x22title\x22:\x22洞察\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/insights\x22},{\x22title\x22:\x22参考架构\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/think\/architectures\x22}]}]}},{\x22title\x22:\x22活动\x22,\x22submenu\x22:{\x22columns\x22:1,\x22menuSections\x22:[{\x22span\x22:1,\x22items\x22:[{\x22title\x22:\x22Think 2026\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/events\/think\x22},{\x22title\x22:\x22Think on Tour\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/events\/think\/on\u002Dtour\x22},{\x22title\x22:\x22TechXchange\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/events\/techxchange\x22},{\x22title\x22:\x22查看所有 IBM 活动\x22,\x22target\x22:\x22_self\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/events\x22}]}]}},{\x22title\x22:\x22时事通讯\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/subscribe\x22}],\x22actions\x22:{\x22login\x22:null,\x22cta\x22:{\x22title\x22:\x22订阅\x22,\x22url\x22:\x22https:\/\/www.ibm.com\/cn\u002Dzh\/forms\/news\u002Dmkt\u002D52954\x22}},\x22optinalCta\x22:true,\x22linkOrContactModule\x22:false}";
+    document.querySelector('c4d-masthead-container').l1Data = JSON.parse(json);
+    document.querySelector('.masthead').classList.add("hasNavigation");
+    document.documentElement.style.setProperty('--anker-navigation-spacing', '-6rem');
+    document.addEventListener('DOMContentLoaded', () => {
+        const mastheadL1 = document.querySelector('c4d-masthead-l1');
+        if (mastheadL1) {
+            mastheadL1.overviewText = '概述';
+        }
+    });
+</script>
+
+    
+
+
+<script type="text/javascript">
+    if (window.location.href.includes("/careers")) {
+        document.querySelector('c4d-masthead-container').setAttribute("has-search","false");
+        document.querySelector('c4d-masthead-container').setAttribute("has-profile","false");
+    }
+    if (window.location.hostname.includes("businessofgovernment") ||  window.location.href.includes("/businessofgovernment")) {
+        // Start the function
+        updateTopNavHrefFromPlatform();
+    }
+
+    function updateTopNavHrefFromPlatform() {
+        // Step 1: get the masthead container
+        var mastheadContainer = document.querySelector('c4d-masthead-container');
+        if (!mastheadContainer) {
+            setTimeout(updateTopNavHrefFromPlatform, 5000); // retry if not yet loaded
+            return;
+        }
+
+        // Step 2: get the platform URL
+        var platformUrl = mastheadContainer.getAttribute('platformurl');
+        if (!platformUrl) {
+            console.log('No platformurl found');
+            return;
+        }
+
+        // Step 3: get the masthead shadow root
+        var masthead = document.querySelector('c4d-masthead');
+        if (!masthead || !masthead.shadowRoot) {
+            setTimeout(updateTopNavHrefFromPlatform, 5000);
+            return;
+        }
+
+        // Step 4: get the nav container inside shadow DOM
+        var navContainer = masthead.shadowRoot.querySelector('.cds--header__nav-container');
+        if (!navContainer) {
+            setTimeout(updateTopNavHrefFromPlatform, 5000);
+            return;
+        }
+
+        // Step 5: get the slot inside nav container
+        var slot = navContainer.querySelector('slot');
+        if (!slot) {
+            setTimeout(updateTopNavHrefFromPlatform, 5000);
+            return;
+        }
+
+        // Step 6: get all assigned nodes to the slot
+        var assignedNodes = slot.assignedNodes();
+        for (var i = 0; i < assignedNodes.length; i++) {
+            var node = assignedNodes[i];
+            if (node.tagName && node.tagName.toLowerCase() === 'c4d-top-nav-name') {
+                // Step 7: set href from platformurl
+                node.setAttribute('href', platformUrl);
+                console.log('Updated href to', platformUrl);
+            }
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const mastheadContainer = document.querySelector("c4d-masthead-container");
+        const langIcon = document.querySelector('.earth-language-icon');
+
+        // Hide locale selector (globe icon) for Take Back Program pages
+        const takeBackPattern = /.*(?:\/[a-zA-Z]{2}(?:[-/][a-zA-Z]{2})?)?\/take-back-programs(\.html)?(\?.*)?$/;
+        function isValidTakeBackUrl(url) {
+            return takeBackPattern.test(url);
+        }
+
+        const handleMastheadLangIcon = () => {
+            if (mastheadContainer) {
+                if (isValidTakeBackUrl(window.location.href)) {
+                    mastheadContainer.setAttribute("has-global", "false");
+                    document.querySelector('.earth-language-icon').style.display = 'none';
+                }
+                mastheadObserver.disconnect();
+            }
+        };
+        const mastheadObserver = new MutationObserver(handleMastheadLangIcon);
+        mastheadObserver.observe(mastheadContainer, { subtree: true, childList: true });
+
+        if (langIcon) {
+            if (mastheadContainer && mastheadContainer.getAttribute("has-global") === "false") {
+                langIcon.style.setProperty('display', 'none', 'important');
+            } else {
+                langIcon.style.setProperty('display', 'block', 'important');
+            }
+        }
+
+        if (mastheadContainer && mastheadContainer.getAttribute("brand") === "businessofgovernment") {
+            const isMobile = window.matchMedia("(max-width: 671px)").matches;
+            if (isMobile) {
+                const langIcon = document.querySelector('.earth-language-icon');
+                if (langIcon) {
+                    langIcon.style.setProperty('display', 'none', 'important');
+                }
+            } else {
+                const globalBar = document.querySelector('c4d-masthead-global-bar');
+                if (globalBar) globalBar.style.display = 'none';
+            }
+        }
+    });
+</script>
+</div>
+<div class="container responsivegrid">
+
+    
+    
+    
+    <div id="container-cdad0d9dc5" class="cmp-container " data-region="content">
+        
+        <div data-component-name="short-banner" class="short-banner">
+
+    
+
+<div class="short-banner banner-expiration">
+    
+    <c4d-promo-banner class="short-banner__promo-banner theme-white theme-short-banner-c10 ">
+        <div class="short-banner__text-container">
+            
+            
+                <span class="productive-heading-03 text-color-solid">IBM 直播网络研讨会—立即注册</span>
+            
+            <span>APM 和可观测性的未来发展方向是什么&#xff1f; </span>
+        </div>
+        <c4d-text-cta class="short-banner__text-cta" cta-type="local" href="https://www.ibm.com/cn-zh/forms/mkt-53914" target="_self" aria-label="IBM 直播网络研讨会—立即注册">
+            
+        </c4d-text-cta>
+    </c4d-promo-banner>
+</div>
+
+    
+    
+
+
+</div>
+
+        
+    </div>
+
+</div>
+<div data-region="hero" class="leadspace-container container responsivegrid" id="mbox-leadspace">
+
+    
+    
+    
+    <div id="leadspace-container-9952372259" class="cmp-container ">
+        
+        <div data-component-name="leadspace-article" class="leadspace-article">
+
+<div class="cds--leadspace-article">
+	<section class="cds--leadspace-article__section cds-row">
+		<div class="cds--leadspace-article__container--col">
+			<div class="cds--leadspace-article__row">
+				
+<nav class="cmp-breadcrumb" aria-label="Breadcrumb" role="navigation">
+    <ol class="cmp-breadcrumb__list" itemscope itemtype="http://schema.org/BreadcrumbList">
+        <li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a class="cmp-breadcrumb__item-link" itemprop="item" href="/cn-zh">
+                <span class="body-short-01" itemprop="name">主页</span>
+            </a>
+            <meta itemprop="position" content="1"/>
+        </li>
+    
+        <li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a class="cmp-breadcrumb__item-link" itemprop="item" href="/cn-zh/think">
+                <span class="body-short-01" itemprop="name">Think</span>
+            </a>
+            <meta itemprop="position" content="2"/>
+        </li>
+    
+        <li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a class="cmp-breadcrumb__item-link" itemprop="item" href="/cn-zh/think/topics">
+                <span class="body-short-01" itemprop="name">主题</span>
+            </a>
+            <meta itemprop="position" content="3"/>
+        </li>
+    
+        <li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            
+                <span class="body-short-01" itemprop="name">什么是智能运维 AIOps (智能运维平台)？ </span>
+            
+            <meta itemprop="position" content="4"/>
+        </li>
+    </ol>
+</nav>
+
+    
+
+
+			</div>
+
+			
+            <div class="cds--leadspace-article__row cds--leadspace-article__row--title">
+                <div class="cds--leadspace-article__title">
+                    <h1 class="article-heading-title" id="mbox-heading">
+                        
+                        
+
+
+  
+  
+    
+    什么是 AIOps?
+
+  
+
+
+
+
+
+    
+
+
+                    </h1>
+                </div>
+            </div>
+            
+            
+
+            <div class="cds--leadspace-article__row cds--leadspace-article__row--full-width" id="mbox-leadspace_visual">
+                <div class="cds--leadspace-article__assets">
+                    <div class="cds--leadspace-article__assets--image">
+                            <div class="image--responsive">
+                                
+                                
+
+    
+
+	
+
+	<div data-cmp-hook-image="imageV3IBM" data-cmp-is="image" data-cmp-widths="256,320,384,512,640,768,960,1024,1152,1280,1536" data-cmp-dmimage data-cmp-src="https://assets.ibm.com/is/image/ibm/82baa807-0749-46fe-bfcb-f7b9fe099a48?ts=1733396416320&amp;dpr=off" data-asset-id="7cd8a758-09e3-4392-9861-7816fd65a0e3" data-cmp-filereference="/content/dam/connectedassets-adobe-cms/worldwide-content/stock-assets/getty/image/photography/ad/73/82baa807-0749-46fe-bfcb-f7b9fe099a48.jpg" id="image-dm-4eb03a17b5" data-cmp-data-layer="{&#34;image-dm-4eb03a17b5&#34;:{&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/image-dm&#34;,&#34;dc:title&#34;:&#34;Man explaing to co-workers, using tablet&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;7cd8a758-09e3-4392-9861-7816fd65a0e3&#34;,&#34;repo:modifyDate&#34;:&#34;2024-12-05T11:00:16Z&#34;,&#34;@type&#34;:&#34;image/jpeg&#34;,&#34;repo:path&#34;:&#34;/content/dam/connectedassets-adobe-cms/worldwide-content/stock-assets/getty/image/photography/ad/73/82baa807-0749-46fe-bfcb-f7b9fe099a48.jpg&#34;}}}" class="cmp-image overlaywatermark">
+		<script type="application/json">
+			{
+				"widths": [256,320,384,512,640,768,960,1024,1152,1280,1536],
+				"maximagesize": "5000",
+				"aspectratio": "",
+				"urls": {
+					"dynamicmedia": "https://assets.ibm.com/is/image/ibm/82baa807-0749-46fe-bfcb-f7b9fe099a48",
+					"adaptiveservlet": "/content/adobe-cms/cn/zh/think/topics/aiops/jcr:content/root/leadspace_container/leadspace_article/image.coreimg.jpeg/1733396416320/82baa807-0749-46fe-bfcb-f7b9fe099a48.jpeg",
+					"assetdelivery": "/adobe/dynamicmedia/deliver/dm-aid--7cd8a758-09e3-4392-9861-7816fd65a0e3/82baa807-0749-46fe-bfcb-f7b9fe099a48.jpg?preferwebp=true"
+				},
+				"usecustomcrop": "false",
+				"customcrops": {
+					"1x1": "",
+					"2x1": "",
+					"3x2": "",
+					"4x3": "",
+					"5x2": "",
+					"16x9": ""
+				}
+			}
+		</script>
+		
+
+            
+                
+                    
+                        
+                        <img src="https://assets.ibm.com/is/image/ibm/82baa807-0749-46fe-bfcb-f7b9fe099a48?ts=1733396416320&dpr=off" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" fetchpriority="high" class="cmp-image__image " itemprop="contentUrl" width="6480" height="4320" alt="在大型创意机构开会的商务人士"/>
+                    
+                
+                
+
+                
+
+            
+        
+        
+
+        
+        
+    </div>
+    
+    
+
+
+
+
+    
+
+
+                            </div>
+                            
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+	
+    
+
+
+</div>
+
+        
+    </div>
+
+</div>
+<div class="table-of-contents container responsivegrid">
+<c4d-table-of-contents data-cmp-is="table-of-contents" data-autoid="c4d--tableofcontents" class="cmp-table-of-contents   cmp-table-of-contents--article-content-slot" stickyoffset="96">
+    
+    
+    <div id="table-of-contents-bddcff21bf" class="cmp-table-of-contents table-of-contents-article cds-row">
+        
+        <div class="body-article-8 container responsivegrid cds--col">
+
+
+    
+    
+    
+    <div id="container-9c7c4e66d7" class="cmp-container " data-region="content">
+        
+        <div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="什么是 AIOps?" name="%E4%BB%80%E4%B9%88%E6%98%AF+AIOps%3F"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        什么是 AIOps?
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext lead-in " id="rich-text-34b8c92ceb" data-dynamic-inner-content="description">
+    <p>IT 运营人工智能 (AIOps) 是指应用<a href="https://www.ibm.com/cn-zh/think/topics/artificial-intelligence" target="_self" rel="noopener noreferrer">人工智能 </a>(AI) 功能&#xff08;如<a href="https://www.ibm.com/cn-zh/think/topics/natural-language-processing" target="_self" rel="noopener noreferrer">自然语言处理</a>和<a href="https://www.ibm.com/cn-zh/think/topics/machine-learning">机器学习</a>模型&#xff09;来自动化、简化和优化 <a href="https://www.ibm.com/cn-zh/topics/it-service-management" target="_self" rel="noopener noreferrer">IT 服务管理</a>与运营工作流程。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="video-dm">
+
+	
+		
+			<c4d-video-player-container-v7 class="overlaywatermark" video-id="1_w0a2q1j1" playing-mode="inline" data-playing-mode-c4d="inline" data-title-c4d="什么是智能运维 AIOps (智能运维平台)？  | IBM" data-last-modified-c4d="Wed Nov 26 21:08:49 UTC 2025" data-last-published-c4d="Wed Nov 26 21:08:49 UTC 2025" data-template-c4d="/conf/adobe-cms-editable/settings/wcm/templates/article">
+				
+                    
+					
+    
+
+				
+                <div slot="cta" class="cta-slot">
+                    
+                    
+                </div>
+			</c4d-video-player-container-v7>
+            
+		
+	
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-a1b75b63b3" data-dynamic-inner-content="description">
+    <p>AIOps 利用大数据、分析和 ML 功能来&#xff1a;</p>
+<ul><li>在企业技术堆栈中采集和聚合由 IT 组件、应用程序需求和性能监控工具以及服务票证系统所生成的大量&#xff08;且不断增加&#xff09;的数据。</li></ul>
+<ul><li>从“噪声”中智能地转换出“信号”&#xff0c;以识别与应用程序性能和可用性问题相关的重要事件和模式。</li></ul>
+<ul><li>诊断根本原因&#xff0c;并将其报告给 IT 和 <a href="https://www.ibm.com/cn-zh/think/topics/devops" target="_self" rel="noopener noreferrer">DevOps</a>&#xff0c;以便实现快速<a href="https://www.ibm.com/cn-zh/think/topics/incident-response" target="_self" rel="noopener noreferrer">事件响应</a>和补救&#xff1b;或在某些情况下自动解决这些问题&#xff0c;而无需人工干预。</li></ul>
+<p>通过将独立的手动 IT 运营工具整合到一个智能、自动化的 <a href="https://www.ibm.com/cn-zh/think/topics/it-operations" target="_self" rel="noopener noreferrer">IT 运营</a> (ITOps) 平台&#xff0c;AIOps 使 IT 运营团队能通过端到端的可见性和上下文快速&#xff08;且通常是主动&#xff09;响应缓慢与中断问题。</p>
+<p>它可帮助企业弥合多样、动态且难以监控的 IT 环境与孤立的 IT 团队与用户对应用程序的性能和可用性的期望之间的差距。随着业务部门<a href="https://www.ibm.com/cn-zh/topics/digital-transformation" target="_self" rel="noopener noreferrer">数字化转型</a>计划的激增&#xff0c;很多专家将 AIOps 视为 IT 运营管理的未来。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="AIOps 组件" name="AIOps+%E7%BB%84%E4%BB%B6"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        AIOps 组件
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-b3bfab35c4" data-dynamic-inner-content="description">
+    <p>AIOps 可整合一系列 AI 战略和功能&#xff0c;包括数据输出和聚合、算法、编排以及可视化。</p>
+<p><strong>算法</strong>可编纂 IT 专业知识、业务逻辑和目标&#xff0c;以便 AIOps 平台能对安全事件进行优先级排序并做出性能决策。算法构成了机器学习 (ML) 的基础&#xff0c;且可让平台建立基线并随着环境数据的变化而进行调整。<strong></strong></p>
+<p><strong>机器学习</strong>使用算法和技术&#xff08;例如监督、无监督、强化和<a href="https://www.ibm.com/cn-zh/think/topics/deep-learning" target="_blank" rel="noopener noreferrer">深度学习</a>&#xff09;来帮助系统从大型数据集中学习并适应新信息。在 AIOps&#xff0c;ML 有助于实现<a href="https://www.ibm.com/cn-zh/think/topics/anomaly-detection" target="_self" rel="noopener noreferrer">异常检测</a>、根本原因分析 (RCA)、事件关联和预测分析。</p>
+<p>AIOps 程序会从各种网络组件和数据源收集数据。<a href="https://www.ibm.com/cn-zh/think/topics/big-data-analytics" target="_self" rel="noopener noreferrer"><strong>分析</strong></a>功能会解读原始数据以创建新的数据和元数据&#xff0c;从而帮助系统和团队识别趋势、隔离问题、预测容量需求和管理事件。</p>
+<p>AIOps 工具中的<a href="https://www.ibm.com/cn-zh/topics/automation" target="_self" rel="noopener noreferrer"><strong>自动化</strong></a>功能有助于 AIOps 系统根据实时洞察分析采取行动。例如&#xff0c;预测分析可预测数据流量的增加&#xff0c;并触发自动化<a href="https://www.ibm.com/cn-zh/think/topics/workflow" target="_self" rel="noopener noreferrer">工作流程</a>以按需分配额外的存储空间&#xff08;与算法规则保持一致&#xff09;。</p>
+<p>AIOps 中的<strong>数据可视化</strong>工具可通过仪表板、报告和图形来呈现数据&#xff0c;以便 IT 团队监控变化并做出超出 AIOps 软件能力范围的决策。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="article-content-slot vertical-spacing-default">
+    
+        
+            <div class="xfpage page basicpage">
+
+    
+
+
+
+<div class="xf-content-height">
+    <div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-8fef150821" class="cmp-container " data-region="content">
+        
+        <div data-component-name="ibm-marketo-form" class="ibm-marketo-form featured-enabled">
+
+
+    
+
+
+    
+
+
+
+
+
+<div class="marketo-form-heading-container">
+  <h2 class="marketo-form-heading">辅以专家洞察分析的最新科技新闻</h2>
+  <div class="marketo-form-subheading"><p>通过 Think 时事通讯&#xff0c;了解有关 AI、自动化、数据等方面最重要且最有趣的行业趋势。请参阅 <a href="https://www.ibm.com/cn-zh/privacy" target="_self" rel="noopener noreferrer">IBM 隐私声明</a>。</p>
+</div>
+</div>
+
+
+<div class="inline-form-modal__thankyou hidden">
+  <h2 class="inline-form-modal__thankyou--title marketo-form-heading">谢谢！您已订阅。</h2>
+  <div class="inline-form-modal__thankyou--subtitle marketo-form-subheading__modal">您的表格已提交。IBM 代表将很快通过电话或电子邮件与您联系。</div>
+  
+</div>
+
+
+
+<div data-cmp-is="MarketoFormTracking" data-tracking-form-start-event="Form Started" data-tracking-form-start-event-name="reg_gated_start" data-tracking-form-complete-event="Form Completed" data-tracking-form-load-event="Form Loaded" data-tracking-form-complete-event-name="reg_gated_complete" data-tracking-form-primary-category="DOWNLOAD" data-tracking-form-error-event="Error Message Presented" data-tracking-form-error-type-event="Form Submission Time Out" data-tracking-form-notice-choice-blocked-event="Notice & Choice Error" data-tracking-form-type-param="form_gated" data-tracking-form-subtype-param="newsletter" data-tracking-form-title="辅以专家洞察分析的最新科技新闻" data-tracking-form-campaign-code="CAAWW" data-form-id="1237" data-marketo-form-locale="zh">
+  <div data-cmp-is="MarketoKnownVisitor" class="marketo-known-visitor-wrapper featured" data-greeting-template="欢迎，{1} {0}" data-not-you-label="不是您？" data-cancel-label="取消" data-author-mode="false" data-has-progressive-profiling="true" data-is-marketing-form="false">
+    <form class="mktoForm" data-cmp-is="IBMMarketoForm" data-marketo-form-url="//lp2.email.ibm.com/js/forms2/js/forms2.min.js" data-marketo-form-base-url="//lp2.email.ibm.com" data-marketo-form-id="1237" data-marketo-form-assetuucid="0e9aff3c6ed03629" data-marketo-form-munchkinid="298-RSE-650" data-marketo-form-campaign-code="CAAWW" data-is-newsletter="true" data-notice-choice-enabled="true" data-is-form-inline="true" data-is-featured="true" data-is-popup-modal="false" data-label-phone-short="电话号码太短" data-label-phone-long="电话号码太长" data-label-phone-invalid="电话号码无效" data-label-mail-invalid="输入有效的企业电子邮件" data-has-business-email-validation="false" data-is-marketing-form="false" data-marketo-form-redirect-url="https://www.ibm.com/cn-zh/subscribe/thank-you-ai" data-marketo-form-language="zh" data-marketo-form-country="CN" data-marketo-form-submit-button-label="提交" data-marketo-form-additional-submit-button-label="发送" data-marketo-form-environment="prod" data-marketo-form-termslink="https://www.ibm.com/legal" data-marketo-form-questionchoices="1" data-marketo-form-lead-source="LSNEWS" data-marketo-form-type="Newsletter">
+      <script type="application/json">
+        {
+            "deniedDomains": ["gmail.com","yahoo.com","hotmail.com","outlook.com","altr.com","baffle.io","comforte.com","immuta.com","plainid.com","primefactors.com","privacera.com","protegrity.com","raito.io","satoricyber.com","secupi.com","securiti.ai","thalesgroup.com","imperva.com","trustlogix.com","varonis.com","cyral.com","velotix.com","onetrust.com","cyera.io","paloaltonetworks.com","rubrik.com","bigid.com","crowdstrike.com","proofpoint.com","symmetry.com","sentra.io","avepoint.com"]
+        }
+      </script>
+      
+    </form>
+    
+    <div data-cmp-hook-marketo="greeting" class="mktoFormRow marketo-greeting hidden">
+      <div class="mktoFieldWrap mktoHtmlText"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.21.0/modal.min.js"></script></div>
+
+        
+    </div>
+
+</div>
+
+</div>
+</div>
+
+        
+        
+    
+    
+
+ 
+
+
+
+</div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="智能运维 AIOps 是如何工作的？" name="%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4+AIOps+%E6%98%AF%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C%E7%9A%84%EF%BC%9F"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        智能运维 AIOps 是如何工作的？
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-9b636bcf3e" data-dynamic-inner-content="description">
+    <p>AIOps 使用大数据平台将孤立的 ITOps 数据、团队和工具聚合到一处。此类数据可能包括&#xff1a;</p>
+<ul><li>历史性能和事件数据</li><li>实时运营事件</li><li>系统日志和指标</li><li>网络数据&#xff0c;包括包数据</li><li>事件相关数据和开单</li><li>应用程序需求数据</li><li>基础架构数据</li></ul>
+<p>然后&#xff0c;AIOps 平台会将针对性的分析和 ML 工具用于&#xff1a;</p>
+<ul><li><strong>将重要事件警报与“噪声”分开。</strong>AIOps 可梳理 ITOps 数据并分离信号&#xff0c;以将异常事件与噪声&#xff08;其他一切&#xff09;区分开来&#xff0c;并识别数据模式。</li></ul>
+<ul><li><strong>确定根本原因并提出解决方案。</strong>AIOps 可将异常事件与其他跨环境的事件数据关联起来&#xff0c;以找出停机或性能问题的原因并提出补救建议。</li></ul>
+<ul><li><strong>自动响应&#xff0c;包括主动实时解决。</strong>AIOps 工具至少能自动将警报和推荐的解决方案传送到适当的 IT 团队&#xff0c;甚至还可根据问题的性质和解决方案创建响应团队。很多情况下&#xff0c;它们还可处理 ML 结果并触发系统自动响应&#xff0c;以便在问题出现时&#xff08;且通常是在用户知道问题发生之前&#xff09;予以解决。</li></ul>
+<ul><li><strong>持续学习&#xff0c;以改进对未来问题的处理。</strong>AI 模型可帮助系统理解和适应环境的变化&#xff08;例如&#xff0c;当 DevOps 团队配置新的基础设施或重新配置现有基础设施时&#xff09;。</li></ul>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="article-content-slot vertical-spacing-default">
+    
+        
+            <div class="xfpage page basicpage">
+
+    
+
+
+
+<div class="xf-content-height">
+    <div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-81d24dc36a" class="cmp-container " data-region="content">
+        
+        <div class="media-player-ad-video">
+
+
+
+<div class="media-player-ad-video__container theme-media-player-ad--image-bkg-light" data-theme="image-bkg-light" data-autoid="" data-cmp-is="MediaPlayerAdVideo" data-cmp-data-layer="{&#34;media-player-ad-video-bead79f416&#34;:{&#34;linkLabel&#34;:&#34;观看 Mixture of Experts 所有剧集&#34;,&#34;linkNumber&#34;:1,&#34;mediaPlayerLink&#34;:&#34;https://www.ibm.com/cn-zh/think/podcasts/mixture-of-experts?utm=XFLatestEpMoE&#34;,&#34;@type&#34;:&#34;adobe-cms/components/content/molecules/media-player-ad-video&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;Enterprise asset management&#34;,&#34;eyebrowLabel&#34;:&#34;Mixture of Experts | 12 月 12 日，第 85 集&#34;,&#34;componentName&#34;:&#34;Media Player Ad - Video&#34;}}" data-attribute2="Enterprise asset management" data-attribute1="media-player">
+    <div class="media-player-ad-video__content">
+        <div class="media-player-ad-video__top">
+            <div class="media-player-ad-video__eyebrow">
+
+
+  
+  
+      Mixture of Experts | 12 月 12 日&#xff0c;第 85 集
+  
+
+
+
+
+    
+
+</div>
+        </div>
+
+        <div class="media-player-ad-video__video" data-cmp-clickable>
+
+	
+		
+			<c4d-video-player-container-v7 class="overlaywatermark" video-id="1_owfvunl6" aspect-ratio="16x9" playing-mode="inline" data-playing-mode-c4d="inline" data-title-c4d="什么是智能运维 AIOps (智能运维平台)？  | IBM" data-last-modified-c4d="Wed Nov 26 21:08:49 UTC 2025" data-last-published-c4d="Wed Nov 26 21:08:49 UTC 2025" data-template-c4d="/conf/adobe-cms-editable/settings/wcm/templates/article" hide-caption>
+				
+                    
+					
+    
+
+				
+                <div slot="cta" class="cta-slot">
+                    
+                    
+                </div>
+			</c4d-video-player-container-v7>
+            
+		
+	
+
+
+    
+
+</div>
+
+        <h3 class="expressive-heading-03 media-player-ad-video__heading">
+            
+
+
+  
+  
+    
+    解码 AI&#xff1a;每周新闻摘要
+
+  
+
+
+
+
+
+    
+
+
+        </h3>
+        <div class="media-player-ad-video__text">
+            
+    <span class="  normal cms-richtext">
+        <p>加入我们世界级的专家小组——工程师、研究人员、产品负责人等将为您甄别 AI 领域的真知灼见&#xff0c;带来最新的 AI 资讯与深度解析。</p>
+
+    </span>
+    
+    
+
+
+
+        </div>
+        <div class="media-player-ad-video__link">
+
+    <!-- NO CARBON -->
+    
+
+    <!-- CARBON -->
+    
+        
+	
+		
+		
+        
+		
+		
+		
+		
+			<a target="_blank" style="display: contents" href="https://www.ibm.com/cn-zh/think/podcasts/mixture-of-experts?utm=XFLatestEpMoE">
+				<c4d-link-with-icon cta-type="local" icon-placement="right" target="_blank" data-dynamic-properties="{&quot;ctaUrl&quot;:&quot;href&quot;}" data-dynamic-inner-content="ctaLabel" data-cmp-clickable data-video-modal-type="media-center" href="https://www.ibm.com/cn-zh/think/podcasts/mixture-of-experts?utm=XFLatestEpMoE">
+					观看 Mixture of Experts 所有剧集
+					
+					
+                    <div slot="cta" class="cta-slot">
+                        
+                        
+                    </div>
+				</c4d-link-with-icon>
+			</a>
+			
+	
+	
+    
+
+
+    
+
+</div>
+    </div>
+
+    <div class="media-player-ad-video__wrapper">
+        <div class="media-player-ad-video__wrapper__background"></div>
+        <div class="media-player-ad-video__wrapper__overlay"></div>
+    </div>
+</div>
+</div>
+
+        
+    </div>
+
+</div>
+
+</div>
+</div>
+
+        
+        
+    
+    
+
+ 
+
+
+
+</div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="实施智能运维 AIOps" name="%E5%AE%9E%E6%96%BD%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4+AIOps"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        实施智能运维 AIOps
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-a4f75a088e" data-dynamic-inner-content="description">
+    <p>每个组织的智能运维 AIOps 之旅都不尽相同。一旦企业领导者提炼出 AIOps 战略&#xff0c;他们便可开始整合用于帮助 IT 团队观察、预测和快速响应 IT 问题的各个工具。</p>
+<p>选择用于改进 AIOps 的工具时&#xff0c;很多团队会考虑以下功能&#xff1a;</p>
+<ul><li><strong>可观测性&#xff1a;</strong><a href="https://www.ibm.com/cn-zh/topics/observability" target="_self" rel="noopener noreferrer">可观测性</a>是指您仅根据对外部输出的了解就能理解复杂系统的内部状态或状况的程度。系统的可观测性越强&#xff0c;团队就能更快、更准确地走完从已识别性能问题到根本原因的路径&#xff0c;而所有这些都无需进行额外的测试或编码。<br />
+<br />
+领先的可观测性工具提供了对现代分布式业务服务和应用程序的深入可见性&#xff0c;以便更快速地自动识别并解决问题。<br />
+<br />
+在 IT 和<a href="https://www.ibm.com/cn-zh/think/topics/cloud-computing" target="_self" rel="noopener noreferrer">云计算</a><span style="	font-family: inherit;
+">领域&#xff0c;可观测性使用先进的软件工具和实践来聚合、关联和分析来自分布式应用程序及其所在的硬件与网络的性能数据流。可观测性有助于实现更有效的应用程序与网络监控、故障排除与调试流程&#xff0c;以便系统继续满足用户体验预期、</span><a href="https://www.ibm.com/cn-zh/topics/service-level-agreement" target="_self" rel="noopener noreferrer">服务级别协议</a><span style="	font-family: inherit;
+"> (SLA) 和其他业务要求。<br />
+</span><br />
+</li><li><strong>预测性分析&#xff1a;</strong><a href="https://www.ibm.com/cn-zh/topics/predictive-analytics" target="_self" rel="noopener noreferrer">预测性分析</a>是<a href="https://www.ibm.com/cn-zh/think/topics/advanced-analytics" target="_self" rel="noopener noreferrer">高级分析</a>的一个分支&#xff0c;它使用历史数据、统计建模、<a href="https://www.ibm.com/cn-zh/topics/data-mining" target="_self" rel="noopener noreferrer">数据挖掘</a>技术和机器学习来预测未来结果。在 AIOps 领域&#xff0c;团队使用预测性分析来查找数据模式并识别风险和机会。<br />
+<br />
+现代企业充斥着来自整个组织的不同数据存储库的数据。预测性分析使用逻辑与<a href="https://www.ibm.com/cn-zh/think/topics/linear-regression" target="_self" rel="noopener noreferrer">线性回归</a><span style="	font-family: inherit;
+">模型、</span><a href="https://www.ibm.com/cn-zh/think/topics/neural-networks" target="_self" rel="noopener noreferrer">神经网络</a>和决策树等工具&#xff0c;以从大量企业数据中获得可操作的洞察分析&#xff0c;并对未来的系统事件进行预测。<br />
+<br />
+</li><li><strong>主动响应&#xff1a;</strong>某些 AIOps 解决方案会主动响应意外事件&#xff08;如速度变慢和中断&#xff09;&#xff0c;以便实时将<a href="https://www.ibm.com/cn-zh/think/topics/application-performance-management" target="_self" rel="noopener noreferrer">应用程序性能</a>和资源管理结合起来。<br />
+<br />
+通过将应用程序性能指标输入到预测算法中&#xff0c;团队可识别出与不同 IT 问题相符的模式和趋势。鉴于 AIOps 工具能在 IT 问题发生之前进行预测&#xff0c;此类工具便可自动解决问题&#xff0c;以及时处理系统问题。<br />
+<br />
+事件响应自动化技术是实现有效 IT 系统管理的必要组成部分。此类技术可帮助企业改善顾客与客户体验&#xff0c;并显著改善平均检测时间 (MTTD) 等关键性能指标。此外&#xff0c;AIOps 系统还为 IT 运营团队提供了一个安全网&#xff0c;从而可解决仅靠人工监督而可能遗漏的问题。<br />
+</li></ul>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="article-content-slot vertical-spacing-default">
+    
+        
+        
+    
+    
+
+ 
+
+
+
+</div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="比较与领域无关以及以领域为中心的 AIOps 工具" name="%E6%AF%94%E8%BE%83%E4%B8%8E%E9%A2%86%E5%9F%9F%E6%97%A0%E5%85%B3%E4%BB%A5%E5%8F%8A%E4%BB%A5%E9%A2%86%E5%9F%9F%E4%B8%BA%E4%B8%AD%E5%BF%83%E7%9A%84+AIOps+%E5%B7%A5%E5%85%B7"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        比较与领域无关以及以领域为中心的 AIOps 工具
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-016c8405b6" data-dynamic-inner-content="description">
+    <p>AIOps 平台可根据组织的 IT 需求和 AIOps 战略为组织提供不同级别的自动化。</p>
+<p>AIOps 软件采用与领域无关的方法&#xff0c;从各种来源收集数据&#xff0c;以解决各个操作领域&#xff08;例如网络、存储和安全&#xff09;的问题。这些工具可提供全面的整体性能视图&#xff0c;从而帮助组织解决多个领域的问题。</p>
+<p>但是&#xff0c;它们可能无法提供 IT 团队解决特定痛点或满足独特行业需求所需的详细洞察分析。与领域无关工具的广泛性意味着它们擅长提供总体概述&#xff0c;但在针对细微挑战提供有针对性的<a href="https://www.ibm.com/cn-zh/topics/incident-management">事件管理</a>解决方案方面则可能会有所欠缺。<strong></strong></p>
+<p>以领域为中心的 AIOps 工具侧重于特定领域&#xff0c;而无论它是 IT 环境还是特定行业。虽然这些工具无法覆盖整个 IT 环境&#xff0c;但它们具有高度专业性&#xff0c;而 AI 模型也会在各自特定领域的对应数据集上进行训练。此专业化可让这些工具提供精确的洞察分析和解决方案。</p>
+<p>例如&#xff0c;在网络环境中&#xff0c;以领域为中心的工具可通过了解标准网络协议和模式来准确出现识别瓶颈的原因。而通过专门的训练和聚焦&#xff0c;它还可确定缓慢问题是由<a href="https://www.ibm.com/cn-zh/think/topics/ddos">分布式拒绝服务</a> (DDoS) 攻击还是简单的系统配置错误造成的。</p>
+<p>无论组织选择哪种类型的工具&#xff0c;团队均须&#xff1a;</p>
+<ul><li>使用全面的代表性数据集对 AI 模型进行训练&#xff0c;以实现最佳可靠性和准确性。</li></ul>
+<ul><li>使用透明、公平的 AI 模型&#xff0c;以便利益相关者能理解基于 AI 的决策。</li></ul>
+<ul><li>培训 IT 团队如何有效地使用工具和洞察分析&#xff0c;以实现 AIOps 平稳过渡。</li></ul>
+<ul><li>指派专人监督和验证 AI 模型的结论&#xff0c;以对团队和系统持续问责。</li></ul>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="AIOps 与 DevOps" name="AIOps+%E4%B8%8E+DevOps"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        AIOps 与 DevOps
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-87a761f282" data-dynamic-inner-content="description">
+    <p>AIOps 和 <a href="https://www.ibm.com/cn-zh/think/topics/devops">DevOps</a> 均为旨在增强 IT 运营的方法&#xff0c;但它们各自侧重于软件生命周期的不同方面。</p>
+<p>DevOps 旨在整合开发与运营团队&#xff0c;以促进整个软件开发流程的协作和效率。它可简化并自动运行编码、测试与部署流程&#xff0c;并加快<a href="https://www.ibm.com/cn-zh/think/topics/continuous-integration">持续整合</a>和<a href="https://www.ibm.com/cn-zh/think/topics/continuous-delivery">持续交付</a> (CI/CD) 管道&#xff0c;从而实现更快、更可靠的软件发布。</p>
+<p>DevOps 还使用<a href="https://www.ibm.com/cn-zh/think/topics/infrastructure-as-code">基础设施即代码</a>等工具和协作平台来打破团队之间的孤岛&#xff0c;并确保可快速交付软件更新而不影响质量。</p>
+<p>DevOps 专注于加快和完善软件开发与部署&#xff0c;而 AIOps 则会使用 AI 来优化企业 IT 环境的性能&#xff0c;从而确保系统平稳、高效地运行。AIOps 平台使用 ML 和大数据分析来分析大量运营数据&#xff0c;以帮助 IT 团队主动检测和解决问题。</p>
+<p>将 DevOps 服务与 AIOps 一起使用时&#xff0c;它们可帮助企业创建一个互补、全面的方法来管理整个软件生命周期。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="智能运维 AIOps 用例" name="%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4+AIOps+%E7%94%A8%E4%BE%8B"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        智能运维 AIOps 用例
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-0f0274e4b6" data-dynamic-inner-content="description">
+    <p>AIOps 服务可帮助企业处理多种用例&#xff0c;其中包括&#xff1a;</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">根本原因分析</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-41c7de6e82" data-dynamic-inner-content="description">
+    <p><a href="https://www.ibm.com/cn-zh/think/topics/root-cause-analysis" target="_self" rel="noopener noreferrer">根本原因分析</a> (RCA) 可确定问题的根本原因&#xff0c;并通过适当的解决方案加以补救。RCA 可帮助团队避免因治标不治本而适得其反。</p>
+<p>例如&#xff0c;AIOps 平台可追踪网络中断的根源并立即予以解决&#xff0c;并设置保障措施以防止将来出现同一问题。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">异常检测</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-27b22d7331" data-dynamic-inner-content="description">
+    <p>异常检测&#xff1a;AIOps 工具可梳理大量历史数据&#xff0c;并发现数据集中的非典型数据点。这些异常值可帮助团队识别和预测存在问题的事件&#xff08;例如数据泄露&#xff09;&#xff0c;并避免这些事件可能带来的代价高昂的后果&#xff08;负面公关、监管罚款和消费者信心下降等问题&#xff09;。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">性能监控</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-aa4705ed3b" data-dynamic-inner-content="description">
+    <p>现代应用程序通常由多层抽象层分隔开来&#xff0c;因此很难了解哪些底层本地服务器、存储资源和<a href="https://www.ibm.com/cn-zh/topics/networking" target="_self" rel="noopener noreferrer">网络</a>资源在支持哪些应用程序。而 AIOps 则有助于弥合此差距。</p>
+<p>它可充当云基础设施、虚拟化和存储系统的监控工具&#xff0c;以报告使用情况、可用性和响应时间等指标。此外&#xff0c;AIOps 使用事件关联功能来整合和聚合信息&#xff0c;以便用户更轻松地使用和理解信息。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">云采用和迁移</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-3e03999e15" data-dynamic-inner-content="description">
+    <p>对于大多数组织来说&#xff0c;云采用是一个渐进而非一蹴而就的活动。这通常会产生混合<a href="https://www.ibm.com/cn-zh/topics/multicloud" target="_self" rel="noopener noreferrer">多云环境</a>&#xff08;包括很多依赖于 <a href="https://www.ibm.com/cn-zh/think/topics/api" target="_self" rel="noopener noreferrer">API</a> 和<a href="https://www.ibm.com/cn-zh/topics/microservices" target="_self" rel="noopener noreferrer">微服务</a>等技术的互连部分&#xff09;以及多个依赖关系&#xff0c;而这些依赖关系可能会变化太快、太频繁&#xff0c;从而导致无法予以记录。通过清晰地了解这些相互依存关系&#xff0c;AIOps 可显著降低与<a href="https://www.ibm.com/cn-zh/topics/cloud-migration" target="_self" rel="noopener noreferrer">云迁移</a>和<a href="https://www.ibm.com/cn-zh/topics/hybrid-cloud" target="_self" rel="noopener noreferrer">混合云</a>方法关联的运营风险。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">DevOps 采用</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-8a993b04a2" data-dynamic-inner-content="description">
+    <p>DevOps 通过赋予开发团队更多配置和重新配置 <a href="https://www.ibm.com/cn-zh/think/topics/infrastructure" style="	background-color: rgb(245,245,245);
+">IT 基础设施</a>的权力&#xff0c;从而加快开发速度。但是&#xff0c;团队仍须管理此架构。AIOps 提供 IT 团队支持 DevOps 所需的可见性和自动化&#xff0c;而无需过多人工监督。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+    
+  
+    
+    <a data-title="智能运维 AIOps 的优点" name="%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4+AIOps+%E7%9A%84%E4%BC%98%E7%82%B9"></a>
+  
+
+
+    <h2 class="expressive-heading-05  ">
+        智能运维 AIOps 的优点
+    </h2>
+    
+
+
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-943af04a5a" data-dynamic-inner-content="description">
+    <p>AIOps 的主要优点在于&#xff0c;它有助于 ITOps 团队比手动筛选来自多个工具和组件的警报更快地识别、应对和解决减缓与中断问题。如此一来&#xff0c;便可支持企业实现&#xff1a;</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">更短的平均修复时间 (MTTR)</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-b8bf9ed26d" data-dynamic-inner-content="description">
+    <p>通过消除 IT 运营噪音并关联来自多个 IT 环境的运营数据&#xff0c;AIOps 可比人类更快、更准确地识别根本原因并提出解决方案。加速后的问题识别与事件解决流程有助于企业设定并实现先前无法想象的 <a href="https://www.ibm.com/cn-zh/topics/mttr" target="_self" rel="noopener noreferrer">MTTR</a> 目标。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">降低运营成本</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-44a19c0455" data-dynamic-inner-content="description">
+    <p>运营问题自动识别和重新编程的响应脚本可降低运营成本&#xff0c;并推动实现更精确的资源分配。它还可减少 IT 人员的工作量&#xff0c;并腾出人力资源来从事更具创新性和复杂性的工作&#xff0c;从而改善员工体验。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">改善可观测性和协作效果</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-68bd06c47e" data-dynamic-inner-content="description">
+    <p>AIOps 监控工具内的集成项有助于跨 DevOps、ITOps、<a href="https://www.ibm.com/cn-zh/topics/data-governance" target="_self" style="	background-color: rgb(255,255,255);
+" rel="noopener noreferrer">治理</a>与安全团队开展更有效的协作。更好的可见性、沟通和透明度有助于这些团队改进决策并更快地响应问题。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="standalone-title enhanced-title text">
+
+<!--  ALN semantic override (h2 → p when eyebrow exists) -->
+
+
+<!-- DEFAULT h2 behavior (non-ALN OR no eyebrow) -->
+
+
+
+    <h3 class="expressive-heading-04  ">预测性 ITop 管理</h3>
+
+
+
+
+
+
+    
+
+</div>
+<div class="rich-text text"><div class="cms-richtext  " id="rich-text-06412688c6" data-dynamic-inner-content="description">
+    <p>借助内置的预测性分析功能&#xff0c;AIOps 平台会不断学习如何识别最紧急的警报&#xff0c;并划分其优先级。此功能有助于 IT 团队在潜在问题导致非计划停机、中断和服务中断之前解决它们。</p>
+
+    
+    
+    
+    
+
+</div></div>
+<div class="share-module">
+	<div class="cds-btn--share-module">
+	    
+	    <div class="cds-btn--share-module__container">
+	        <div class="cds-btn--share-module__copy-button">
+	            <cds-button href="https://www.ibm.com/cn-zh/think/topics/aiops" kind="secondary">
+	                
+    <svg xmlns="http://www.w3.org/2000/svg" slot="icon" width="16" height="16" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M29.25,6.76a6,6,0,0,0-8.5,0l1.42,1.42a4,4,0,1,1,5.67,5.67l-8,8a4,4,0,1,1-5.67-5.66l1.41-1.42-1.41-1.42-1.42,1.42a6,6,0,0,0,0,8.5A6,6,0,0,0,17,25a6,6,0,0,0,4.27-1.76l8-8A6,6,0,0,0,29.25,6.76Z"/>
+        <path d="M4.19,24.82a4,4,0,0,1,0-5.67l8-8a4,4,0,0,1,5.67,0A3.94,3.94,0,0,1,19,14a4,4,0,0,1-1.17,2.85L15.71,19l1.42,1.42,2.12-2.12a6,6,0,0,0-8.51-8.51l-8,8a6,6,0,0,0,0,8.51A6,6,0,0,0,7,28a6.07,6.07,0,0,0,4.28-1.76L9.86,24.82A4,4,0,0,1,4.19,24.82Z"/>
+    </svg>
+
+	            </cds-button>
+	            <div class="cds-btn--share-module__tooltip hide">
+	                复制链接
+	            </div>
+	        </div>
+	
+	        <cds-button target="_blank" href="mailto:?subject=&body=https://www.ibm.com/cn-zh/think/topics/aiops" kind="secondary">
+	            
+    <svg xmlns="http://www.w3.org/2000/svg" slot="icon" width="16" height="16" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M28,6H4A2,2,0,0,0,2,8V24a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V8A2,2,0,0,0,28,6ZM25.8,8,16,14.78,6.2,8ZM4,24V8.91l11.43,7.91a1,1,0,0,0,1.14,0L28,8.91V24Z"/>
+    </svg>
+
+	        </cds-button>
+	
+	        <a href="https://www.linkedin.com/shareArticle?url=https://www.ibm.com/cn-zh/think/topics/aiops&title=" target="_blank">
+	            <cds-button kind="secondary">
+	                
+    <svg xmlns="http://www.w3.org/2000/svg" slot="icon" width="16" height="16" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M26.2,4H5.8C4.8,4,4,4.8,4,5.7v20.5c0,0.9,0.8,1.7,1.8,1.7h20.4c1,0,1.8-0.8,1.8-1.7V5.7C28,4.8,27.2,4,26.2,4z M11.1,24.4 H7.6V13h3.5V24.4z M9.4,11.4c-1.1,0-2.1-0.9-2.1-2.1c0-1.2,0.9-2.1,2.1-2.1c1.1,0,2.1,0.9,2.1,2.1S10.5,11.4,9.4,11.4z M24.5,24.3 H21v-5.6c0-1.3,0-3.1-1.9-3.1c-1.9,0-2.1,1.5-2.1,2.9v5.7h-3.5V13h3.3v1.5h0.1c0.5-0.9,1.7-1.9,3.4-1.9c3.6,0,4.3,2.4,4.3,5.5V24.3z"/>
+    </svg>
+
+	            </cds-button>
+	        </a>
+	
+	        <a href="https://www.facebook.com/share.php?u=https://www.ibm.com/cn-zh/think/topics/aiops" target="_blank">
+	            <cds-button kind="secondary">
+	                
+    <svg xmlns="http://www.w3.org/2000/svg" slot="icon" width="16" height="16" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M26.67,4H5.33A1.34,1.34,0,0,0,4,5.33V26.67A1.34,1.34,0,0,0,5.33,28H16.82V18.72H13.7V15.09h3.12V12.42c0-3.1,1.89-4.79,4.67-4.79.93,0,1.86,0,2.79.14V11H22.37c-1.51,0-1.8.72-1.8,1.77v2.31h3.6l-.47,3.63H20.57V28h6.1A1.34,1.34,0,0,0,28,26.67V5.33A1.34,1.34,0,0,0,26.67,4Z" transform="translate(0 0)"/>
+    </svg>
+
+	            </cds-button>
+	        </a>
+	
+	        <a href="https://x.com/intent/tweet?text=&url=https://www.ibm.com/cn-zh/think/topics/aiops" target="_blank">
+	            <cds-button kind="secondary">
+	                
+    <svg xmlns="http://www.w3.org/2000/svg" slot="icon" width="16" height="16" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="m18.2342,14.1624l8.7424-10.1624h-2.0717l-7.591,8.8238-6.0629-8.8238h-6.9929l9.1684,13.3432-9.1684,10.6568h2.0718l8.0163-9.3183,6.4029,9.3183h6.9929l-9.5083-13.8376h.0005Zm-2.8376,3.2984l-.9289-1.3287L7.0763,5.5596h3.1822l5.9649,8.5323.9289,1.3287,7.7536,11.0907h-3.1822l-6.3272-9.05v-.0005Z"/>
+    </svg>
+
+	            </cds-button>
+	        </a>
+	
+	    </div>
+	</div>
+	
+	    
+    
+
+	
+
+
+</div>
+
+        
+    </div>
+
+</div>
+<div class="body-article-4 container responsivegrid cds--col">
+
+
+    
+    
+    
+    <div id="container-51f220e239" class="cmp-container " data-region="content">
+        
+        <div class="article-content-slot vertical-spacing-default">
+    
+        
+            <div class="xfpage page basicpage">
+
+    
+
+
+
+<div class="xf-content-height">
+    <div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-522f5e9309" class="cmp-container " data-region="content">
+        
+        <div class="card-list-item card link button">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <a target="_self" style="display: contents;" href="https://www.ibm.com/account/reg/signup?formid=urx-52631">
+        <c4d-card target="_self" pictogram-placement="top" cta-type="local" aria-label="alt 文本" data-video-modal-type="media-center" grid-mode="condensed" data-cmp-data-layer="{&#34;card-list-item-102ea7e1fe&#34;:{&#34;linkLabel&#34;:&#34;阅读指南&#34;,&#34;linkNumber&#34;:1,&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/card-list-item&#34;,&#34;containerName&#34;:null,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;指南&#34;,&#34;componentName&#34;:&#34;Card List Item&#34;}}" data-cmp-clickable no-poster="true" data-attribute4="指南" data-attribute2="IT automation" data-attribute1="featuredasset" href="https://www.ibm.com/account/reg/signup?formid=urx-52631">
+
+            
+            <c4d-card-eyebrow slot="eyebrow" aria-hidden="true">
+                指南
+            </c4d-card-eyebrow>
+            <c4d-card-heading role="heading" aria-level="3" slot="heading">
+                AI 和 IT 自动化企业指南
+            </c4d-card-heading>
+            
+                <p>了解如何重新定位您的 IT 团队，并向组织添加 AI 和 IT 自动化功能，促进业务成功。</p>
+            
+            <c4d-card-footer icon-placement="right" cta-type="local" target="_self" data-video-modal-type="media-center" slot="footer" aria-hidden="true" class="cds--card__footer-icon-size" href="https://www.ibm.com/account/reg/signup?formid=urx-52631">
+                
+                    <span>阅读指南</span>
+                    
+                
+                
+    
+    
+    
+    
+
+                
+                    
+                
+                <div slot="cta" class="cta-slot">
+                    
+                    
+                </div>
+            </c4d-card-footer>
+        </c4d-card>
+        
+    </a>
+    
+    
+
+    
+    
+    
+
+    
+
+
+</div>
+
+        
+    </div>
+
+</div>
+
+</div>
+</div>
+
+        
+        
+    
+    
+
+ 
+
+
+
+</div>
+
+        
+    </div>
+
+</div>
+
+        
+    </div>
+
+</c4d-table-of-contents>
+
+    
+    
+</div>
+<div class="body-article-16 container responsivegrid cds--col"><div data-region="content" class="cds--grid">
+    <div class="cds--row">
+        <div class="cds--col-lg-16 cds--no-gutter">
+            <div class="cds--content-section">
+                
+
+    
+    
+    
+    <div id="container-81d12a5701" class="cmp-container vertical-spacing-default" data-region="content">
+        
+        <div class="article-content-slot vertical-spacing-default">
+    
+        
+            <div class="xfpage page basicpage">
+
+    
+
+
+
+<div class="xf-content-height">
+    <div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-5f042f81e9" class="cmp-container " data-region="content">
+        
+        <div class="carousel">
+<div data-component-name="carousel-block-card">
+    <div class="cds--grid ">
+        <div class="cds--row">
+            <div class="cds--col-lg-16 ">
+                <div class="cds--content-block">
+                    
+	
+
+    
+
+    
+
+
+                    
+                        
+
+                        <div class="cds--full-width-intro-container">
+                            
+
+    
+    
+	<div class="intro-section--flex ">
+		
+	
+
+    
+
+    
+
+
+	    <div class="intro-section--heading-wrapper">
+            
+
+            
+
+            <h2 class="expressive-heading-05 no-bottom-space">
+                
+
+
+  
+  
+    
+    资源
+
+  
+
+
+
+
+
+    
+
+
+            </h2>
+	    </div>
+	    <div class="intro-section--content-wrapper">
+	        
+	
+	        
+	            <c4d-link-list type="vertical">
+	                
+	                    
+    
+	
+	
+    
+
+	
+		
+    <script defer src="/apps/adobe-cms/components/content/organisms/carousel/carousel/style-validation.lc-dcbb6be6a3de0adb7dbe12eb456d91af-lc.min.js"></script>
+<script defer src="/etc.clientlibs/adobe-cms/components/content/atoms/link/clientlibs/action.lc-0a6d1e5ddadf4ae03cf28dedd0b0cec6-lc.min.js"></script>
+
+
+	
+
+
+	                
+	                
+	                    
+    
+	
+	
+    
+
+	
+		
+    
+
+	
+
+
+	                
+	            </c4d-link-list>
+	        
+	
+	        
+	    </div>
+	</div>
+
+
+    
+    
+
+
+
+                        </div>
+
+                    
+                    <c4d-carousel class="          c4d--carousel--16-col" data-attribute2="IT automation" data-attribute1="resources">
+                        
+                        
+                            
+
+
+
+     <div class="carousel-item">
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <a target="_blank" style="display: contents;" href="https://www.ibm.com/account/reg/signup?formid=urx-52931">
+        <c4d-card target="_blank" pictogram-placement="top" cta-type="local" aria-label="alt 文本" data-video-modal-type="media-center" grid-mode="condensed" data-cmp-data-layer="{&#34;block-card-1a14d2ffb6&#34;:{&#34;linkLabel&#34;:&#34;阅读指南&#34;,&#34;linkNumber&#34;:1,&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/block-card&#34;,&#34;containerName&#34;:&#34;Carousel&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;指南&#34;,&#34;componentName&#34;:&#34;Block Card&#34;}}" data-cmp-clickable no-poster="true" data-attribute4="指南" data-attribute3="1" data-attribute2="IT automation" data-attribute1="resources" href="https://www.ibm.com/account/reg/signup?formid=urx-52931">
+
+            
+            <c4d-card-eyebrow slot="eyebrow" aria-hidden="true">
+                指南
+            </c4d-card-eyebrow>
+            <c4d-card-heading role="heading" aria-level="3" slot="heading">
+                面向 CEO 的生成式 AI 和 IT 自动化指南
+            </c4d-card-heading>
+            
+                <p>了解 CEO 如何利用生成式 AI 实现 IT 自动化并提高业务绩效。</p>
+            
+            <c4d-card-footer icon-placement="right" cta-type="local" target="_blank" data-video-modal-type="media-center" slot="footer" aria-hidden="true" class="cds--card__footer-icon-size" href="https://www.ibm.com/account/reg/signup?formid=urx-52931">
+                
+                    <span>阅读指南</span>
+                    
+                
+                
+    
+    
+    
+    
+
+                
+                    
+                
+                <div slot="cta" class="cta-slot">
+                    
+                    
+                </div>
+            </c4d-card-footer>
+        </c4d-card>
+        
+    </a>
+    
+    
+
+    
+    
+    
+
+    
+
+
+</div>
+
+     <div class="carousel-item">
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <a target="_self" style="display: contents;" href="https://www.ibm.com/thought-leadership/institute-business-value/report/automation-proactive-it">
+        <c4d-card target="_self" pictogram-placement="top" cta-type="local" aria-label="alt 文本" data-video-modal-type="media-center" grid-mode="condensed" data-cmp-data-layer="{&#34;block-card-d209db4090&#34;:{&#34;linkLabel&#34;:&#34;阅读报告&#34;,&#34;linkNumber&#34;:2,&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/block-card&#34;,&#34;containerName&#34;:&#34;Carousel&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;报告&#34;,&#34;componentName&#34;:&#34;Block Card&#34;}}" data-cmp-clickable no-poster="true" data-attribute4="报告" data-attribute3="2" data-attribute2="IT automation" data-attribute1="resources" href="https://www.ibm.com/thought-leadership/institute-business-value/report/automation-proactive-it">
+
+            
+            <c4d-card-eyebrow slot="eyebrow" aria-hidden="true">
+                报告
+            </c4d-card-eyebrow>
+            <c4d-card-heading role="heading" aria-level="3" slot="heading">
+                AI 与自动化的强大威力：主动式 IT
+            </c4d-card-heading>
+            
+                <p>通过自动化操作，团队可持续动态地确保经济高效的应用程序性能。</p>
+            
+            <c4d-card-footer icon-placement="right" cta-type="local" target="_self" data-video-modal-type="media-center" slot="footer" aria-hidden="true" class="cds--card__footer-icon-size" href="https://www.ibm.com/thought-leadership/institute-business-value/report/automation-proactive-it">
+                
+                    <span>阅读报告</span>
+                    
+                
+                
+    
+    
+    
+    
+
+                
+                    
+                
+                <div slot="cta" class="cta-slot">
+                    
+                    
+                </div>
+            </c4d-card-footer>
+        </c4d-card>
+        
+    </a>
+    
+    
+
+    
+    
+    
+
+    
+
+
+</div>
+
+     <div class="carousel-item">
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <a target="_blank" style="display: contents;" href="https://www.ibm.com/account/reg/signup?formid=urx-52631">
+        <c4d-card target="_blank" pictogram-placement="top" cta-type="local" aria-label="alt 文本" data-video-modal-type="media-center" grid-mode="condensed" data-cmp-data-layer="{&#34;block-card-bffbbe53ba&#34;:{&#34;linkLabel&#34;:&#34;阅读指南&#34;,&#34;linkNumber&#34;:3,&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/block-card&#34;,&#34;containerName&#34;:&#34;Carousel&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;指南&#34;,&#34;componentName&#34;:&#34;Block Card&#34;}}" data-cmp-clickable no-poster="true" data-attribute4="指南" data-attribute3="3" data-attribute2="IT automation" data-attribute1="resources" href="https://www.ibm.com/account/reg/signup?formid=urx-52631">
+
+            
+            <c4d-card-eyebrow slot="eyebrow" aria-hidden="true">
+                指南
+            </c4d-card-eyebrow>
+            <c4d-card-heading role="heading" aria-level="3" slot="heading">
+                AI 和 IT 自动化企业指南
+            </c4d-card-heading>
+            
+                <p>了解如何重新定位您的 IT 团队，并向组织添加 AI 和 IT 自动化功能，促进业务成功。</p>
+            
+            <c4d-card-footer icon-placement="right" cta-type="local" target="_blank" data-video-modal-type="media-center" slot="footer" aria-hidden="true" class="cds--card__footer-icon-size" href="https://www.ibm.com/account/reg/signup?formid=urx-52631">
+                
+                    <span>阅读指南</span>
+                    
+                
+                
+    
+    
+    
+    
+
+                
+                    
+                
+                <div slot="cta" class="cta-slot">
+                    
+                    
+                </div>
+            </c4d-card-footer>
+        </c4d-card>
+        
+    </a>
+    
+    
+
+    
+    
+    
+
+    
+
+
+</div>
+
+     <div class="carousel-item">
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <a target="_self" style="display: contents;" href="https://www.ibm.com/downloads/documents/cn-zh/10c317797ad40f97">
+        <c4d-card target="_self" pictogram-placement="top" cta-type="local" aria-label="alt 文本" data-video-modal-type="media-center" grid-mode="condensed" data-cmp-data-layer="{&#34;block-card-72acf6b419&#34;:{&#34;linkLabel&#34;:&#34;阅读指南&#34;,&#34;linkNumber&#34;:4,&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/block-card&#34;,&#34;containerName&#34;:&#34;Carousel&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;指南&#34;,&#34;componentName&#34;:&#34;Block Card&#34;}}" data-cmp-clickable no-poster="true" data-attribute4="指南" data-attribute3="4" data-attribute2="IT automation" data-attribute1="resources" href="https://www.ibm.com/downloads/documents/cn-zh/10c317797ad40f97">
+
+            
+            <c4d-card-eyebrow slot="eyebrow" aria-hidden="true">
+                指南
+            </c4d-card-eyebrow>
+            <c4d-card-heading role="heading" aria-level="3" slot="heading">
+                2025 年买家指南：IBM 可观测性产品
+            </c4d-card-heading>
+            
+                <p>如何选择正确的可观测性解决方案，实现 IT 与应用程序的主动（甚至是预测式）管理。 </p>
+            
+            <c4d-card-footer icon-placement="right" cta-type="local" target="_self" data-video-modal-type="media-center" slot="footer" aria-hidden="true" class="cds--card__footer-icon-size" href="https://www.ibm.com/downloads/documents/cn-zh/10c317797ad40f97">
+                
+                    <span>阅读指南</span>
+                    
+                
+                
+    
+    
+    
+    
+
+                
+                    
+                
+                <div slot="cta" class="cta-slot">
+                    
+                    
+                </div>
+            </c4d-card-footer>
+        </c4d-card>
+        
+    </a>
+    
+    
+
+    
+    
+    
+
+    
+
+
+</div>
+
+
+                            
+                            
+                            
+                            
+                            
+                        
+                    </c4d-carousel>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+    
+    
+
+</div>
+
+        
+    </div>
+
+</div>
+
+</div>
+</div>
+
+        
+            <div class="xfpage page basicpage">
+
+    
+
+
+
+<div class="xf-content-height">
+    <div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-1876ab505f" class="cmp-container " data-region="content">
+        
+        <div data-component-name="cta-section" class="cta-section thick-stat">
+<div class="cta-section-wrapper">
+    
+	
+
+    
+
+    
+
+
+
+    
+    
+
+    
+  
+    
+    <a data-title="相关解决方案" name="%E7%9B%B8%E5%85%B3%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"></a>
+  
+
+    
+    <c4d-cta-block class="   title-plus-3-items-layout" data-attribute2="IT automation" data-attribute1="solutions" no-border>
+        <c4d-content-block-heading class="">
+            
+            
+
+     
+    相关解决方案
+
+
+
+
+    
+
+
+        </c4d-content-block-heading>
+        
+        
+        
+
+
+
+    <c4d-cta-block-item-row data-cmp-is="CtaBlockItemRow" no-border>
+        
+
+    
+    
+    
+    
+
+<c4d-cta-block-item class="cds--cta-block-item__pictogram-styling" data-cmp-data-layer="{&#34;cta-section-item-e03fafae18&#34;:{&#34;linkLabel&#34;:&#34;深入了解 IBM Terraform&#34;,&#34;linkNumber&#34;:1,&#34;@type&#34;:&#34;adobe-cms/components/content/molecules/cta-section-item&#34;,&#34;containerName&#34;:&#34;CTA Section&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;&#34;,&#34;componentName&#34;:&#34;CTA Section Item&#34;}}" data-attribute3="1" data-attribute2="IT automation" data-attribute1="solutions">
+    
+    
+    <svg fill="currentColor" slot="media" class="world--community--grid  cds--pictogram-item__pictogram" data-autoid="c4d--pictogram-item__pictogram" focusable="false" viewBox="0 0 80 80" height="80" width="80" role="img">
+        <use href="#world--community--grid" height="80" width="80"></use>
+        <defs>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-purple-c47c0e51-b740-42ca-86bd-80539fde89f7" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#8a3ffc"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-dark-to-light-c47c0e51-b740-42ca-86bd-80539fde89f7" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#78a9ff"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-teal-c47c0e51-b740-42ca-86bd-80539fde89f7" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#08bdba"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-magenta-c47c0e51-b740-42ca-86bd-80539fde89f7" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#ff7eb6"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-red-to-purple-c47c0e51-b740-42ca-86bd-80539fde89f7" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#fa4d56"/>
+                <stop offset="100%" stop-color="#a56eff"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-80-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#002d9c"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-80-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#002d9c"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-60-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#0f62fe"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-cyan-50-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#1192E8"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-purple-60-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#8A3FFC"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-green-50-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#24a148"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-teal-50-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#009d9a"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-magenta-50-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#EE5396"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-red-60-c47c0e51-b740-42ca-86bd-80539fde89f7">
+                <stop stop-color="#DA1E28"/>
+            </linearGradient>
+        </defs>
+    </svg>
+    <div class="pictogram-svg-source">
+        <svg xmlns="http://www.w3.org/2000/svg" id="world--community--grid" viewBox="0 0 32 32"><path d="M9.636,28.725c-1.699,0-3.296-0.662-4.497-1.863c-1.202-1.201-1.863-2.799-1.863-4.497 c0-1.699,0.662-3.296,1.863-4.498c2.479-2.478,6.515-2.478,8.994,0c2.479,2.48,2.479,6.516,0,8.995l0,0l0,0 C12.932,28.062,11.335,28.725,9.636,28.725z M9.636,16.727c-1.445,0-2.889,0.55-3.988,1.649c-1.065,1.065-1.652,2.481-1.652,3.988 c0,1.506,0.587,2.923,1.652,3.987c1.065,1.065,2.481,1.652,3.988,1.652c1.506,0,2.923-0.587,3.988-1.652l0,0 c2.198-2.198,2.198-5.776,0-7.976C12.525,17.276,11.08,16.727,9.636,16.727z M12.818,30.042c-2.9,0-5.627-1.13-7.679-3.181 c-4.234-4.234-4.234-11.125,0-15.358c2.051-2.051,4.778-3.181,7.679-3.181s5.627,1.13,7.679,3.181 c4.234,4.234,4.234,11.124,0,15.358l0,0C18.445,28.912,15.719,30.042,12.818,30.042z M12.818,9.042c-2.708,0-5.254,1.055-7.17,2.97 c-3.954,3.954-3.954,10.387,0,14.34c1.916,1.916,4.462,2.971,7.17,2.971s5.254-1.055,7.169-2.971l0,0 c3.954-3.953,3.954-10.386,0-14.34C18.072,10.097,15.526,9.042,12.818,9.042z M16,31.36c-4.103,0-7.96-1.598-10.861-4.499 S0.64,20.103,0.64,16S2.238,8.04,5.139,5.139S11.897,0.64,16,0.64s7.96,1.598,10.861,4.499C29.763,8.04,31.36,11.897,31.36,16 s-1.598,7.96-4.499,10.861l0,0l0,0C23.96,29.763,20.103,31.36,16,31.36z M16,1.36c-3.91,0-7.587,1.522-10.352,4.288 S1.36,12.09,1.36,16c0,3.911,1.522,7.587,4.288,10.352C8.413,29.117,12.09,30.641,16,30.641c3.911,0,7.587-1.523,10.352-4.289l0,0 c2.766-2.765,4.289-6.44,4.289-10.352c0-3.91-1.523-7.587-4.289-10.352C23.587,2.883,19.911,1.36,16,1.36z"/></svg>
+    </div>
+
+
+
+    
+
+    
+    
+
+    
+    <c4d-content-item-heading>
+        
+
+
+  
+  
+    
+    IBM Terraform
+
+  
+
+
+
+
+
+    
+
+
+    </c4d-content-item-heading>
+    <c4d-content-item-copy>
+        <c4d-content-item-paragraph>
+            <div class="cms-richtext  " id="rich-text-7367522b91" data-dynamic-inner-content="description">
+    <p>IBM® Terraform 为组织提供统一工作流&#xff0c;用于配置云、私有数据中心与 SaaS 基础设施&#xff0c;并在全生命周期内持续进行管理。</p>
+
+    
+    
+    
+    
+
+</div>
+        </c4d-content-item-paragraph>
+    </c4d-content-item-copy>
+    
+    
+	
+		
+		
+        
+		
+		
+		
+		
+			<a slot="footer" target="_self" style="display: contents" href="https://www.hashicorp.com/en/products/terraform">
+				<c4d-text-cta cta-type="external" icon-placement="right" target="_self" aria-label="alt 文本" data-dynamic-properties="{&quot;ctaUrl&quot;:&quot;href&quot;}" data-dynamic-inner-content="ctaLabel" data-cmp-clickable data-video-modal-type="media-center" href="https://www.hashicorp.com/en/products/terraform">
+					深入了解 IBM Terraform
+					
+					
+                    <div slot="cta" class="cta-slot">
+                        
+                        
+                    </div>
+				</c4d-text-cta>
+			</a>
+			
+	
+	
+    
+
+
+
+    
+</c4d-cta-block-item>
+
+    
+    
+
+    
+    <script defer src="/etc.clientlibs/adobe-cms/components/content/molecules/cta-section-item/clientlibs.lc-91f654c9cd5d4d1638362746cf767166-lc.min.js"></script>
+
+
+
+
+<c4d-cta-block-item class="cds--cta-block-item__pictogram-styling" data-cmp-data-layer="{&#34;cta-section-item-74eeea3c21&#34;:{&#34;linkLabel&#34;:&#34;探索自动化解决方案&#34;,&#34;linkNumber&#34;:2,&#34;@type&#34;:&#34;adobe-cms/components/content/molecules/cta-section-item&#34;,&#34;containerName&#34;:&#34;CTA Section&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;&#34;,&#34;componentName&#34;:&#34;CTA Section Item&#34;}}" data-attribute3="2" data-attribute2="IT automation" data-attribute1="solutions">
+    
+    
+    <svg fill="currentColor" slot="media" class="systems-devops--analyze  cds--pictogram-item__pictogram" data-autoid="c4d--pictogram-item__pictogram" focusable="false" viewBox="0 0 80 80" height="80" width="80" role="img">
+        <use href="#systems-devops--analyze" height="80" width="80"></use>
+        <defs>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-purple-7b555cad-4b40-4e67-bef2-a384dec3b6c4" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#8a3ffc"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-dark-to-light-7b555cad-4b40-4e67-bef2-a384dec3b6c4" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#78a9ff"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-teal-7b555cad-4b40-4e67-bef2-a384dec3b6c4" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#08bdba"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-magenta-7b555cad-4b40-4e67-bef2-a384dec3b6c4" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#ff7eb6"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-red-to-purple-7b555cad-4b40-4e67-bef2-a384dec3b6c4" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#fa4d56"/>
+                <stop offset="100%" stop-color="#a56eff"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-80-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#002d9c"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-80-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#002d9c"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-60-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#0f62fe"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-cyan-50-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#1192E8"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-purple-60-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#8A3FFC"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-green-50-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#24a148"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-teal-50-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#009d9a"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-magenta-50-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#EE5396"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-red-60-7b555cad-4b40-4e67-bef2-a384dec3b6c4">
+                <stop stop-color="#DA1E28"/>
+            </linearGradient>
+        </defs>
+    </svg>
+    <div class="pictogram-svg-source">
+        <svg xmlns="http://www.w3.org/2000/svg" id="systems-devops--analyze" viewBox="0 0 32 32"><path d="M15.819,30.311l-12-7C3.708,23.246,3.64,23.128,3.64,23V9h0.72v13.793l11.821,6.896 L15.819,30.311z M28.36,27h-0.72v-6h0.721L28.36,27L28.36,27z M23.36,27h-0.72V17h0.721L23.36,27L23.36,27z M18.36,27h-0.72v-8 h0.721L18.36,27L18.36,27z M8.36,16H7.64V6h0.72V16z M28.36,15h-0.72V9.207L16,2.417l-3.64,2.116V13h-0.72V4.325 c0-0.128,0.068-0.247,0.179-0.311l4-2.325c0.112-0.065,0.251-0.065,0.362,0l12,7C28.292,8.753,28.36,8.872,28.36,9V15z"/></svg>
+    </div>
+
+
+
+    
+
+    
+    
+
+    
+    <c4d-content-item-heading>
+        
+
+
+  
+  
+    
+    自动化解决方案
+
+  
+
+
+
+
+
+    
+
+
+    </c4d-content-item-heading>
+    <c4d-content-item-copy>
+        <c4d-content-item-paragraph>
+            <div class="cms-richtext  " id="rich-text-aa4ca38e6d" data-dynamic-inner-content="description">
+    <p>利用 AI 和基础设施即代码 (IaC)&#xff0c;实现跨混合云环境的配置、网络、身份治理和应用工作流的自动化。</p>
+
+    
+    
+    
+    
+
+</div>
+        </c4d-content-item-paragraph>
+    </c4d-content-item-copy>
+    
+    
+	
+		
+		
+        
+		
+		
+		
+		
+			<a slot="footer" target="_self" style="display: contents" href="https://www.ibm.com/cn-zh/solutions/automation">
+				<c4d-text-cta cta-type="local" icon-placement="right" target="_self" aria-label="alt 文本" data-dynamic-properties="{&quot;ctaUrl&quot;:&quot;href&quot;}" data-dynamic-inner-content="ctaLabel" data-cmp-clickable data-video-modal-type="media-center" href="https://www.ibm.com/cn-zh/solutions/automation">
+					探索自动化解决方案
+					
+					
+                    <div slot="cta" class="cta-slot">
+                        
+                        
+                    </div>
+				</c4d-text-cta>
+			</a>
+			
+	
+	
+    
+
+
+
+    
+</c4d-cta-block-item>
+
+    
+    
+
+    
+    
+
+
+
+<c4d-cta-block-item class="cds--cta-block-item__pictogram-styling" data-cmp-data-layer="{&#34;cta-section-item-496be4bfb4&#34;:{&#34;linkLabel&#34;:&#34;深入了解我们的云咨询服务&#34;,&#34;linkNumber&#34;:3,&#34;@type&#34;:&#34;adobe-cms/components/content/molecules/cta-section-item&#34;,&#34;containerName&#34;:&#34;CTA Section&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;&#34;,&#34;componentName&#34;:&#34;CTA Section Item&#34;}}" data-attribute3="3" data-attribute2="IT automation" data-attribute1="solutions">
+    
+    
+    <svg fill="currentColor" slot="media" class="agility-with-hybrid-multicloud  cds--pictogram-item__pictogram" data-autoid="c4d--pictogram-item__pictogram" focusable="false" viewBox="0 0 80 80" height="80" width="80" role="img">
+        <use href="#agility-with-hybrid-multicloud" height="80" width="80"></use>
+        <defs>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-purple-824516a5-cde8-4ef5-b2aa-e230878842fc" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#8a3ffc"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-dark-to-light-824516a5-cde8-4ef5-b2aa-e230878842fc" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#78a9ff"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-teal-824516a5-cde8-4ef5-b2aa-e230878842fc" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#08bdba"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-blue-to-magenta-824516a5-cde8-4ef5-b2aa-e230878842fc" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#0f62fe"/>
+                <stop offset="100%" stop-color="#ff7eb6"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-gradient-180-red-to-purple-824516a5-cde8-4ef5-b2aa-e230878842fc" gradientTransform="rotate(90)">
+                <stop offset="0%" stop-color="#fa4d56"/>
+                <stop offset="100%" stop-color="#a56eff"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-80-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#002d9c"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-80-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#002d9c"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-blue-60-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#0f62fe"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-cyan-50-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#1192E8"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-purple-60-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#8A3FFC"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-green-50-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#24a148"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-teal-50-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#009d9a"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-magenta-50-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#EE5396"/>
+            </linearGradient>
+            <linearGradient id="pictogram-color-red-60-824516a5-cde8-4ef5-b2aa-e230878842fc">
+                <stop stop-color="#DA1E28"/>
+            </linearGradient>
+        </defs>
+    </svg>
+    <div class="pictogram-svg-source">
+        <svg xmlns="http://www.w3.org/2000/svg" id="agility-with-hybrid-multicloud" viewBox="0 0 32 32"><path d="M28,5.5 c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5s0.5,0.224,0.5,0.5S28.276,5.5,28,5.5z M28.5,9c0-0.276-0.224-0.5-0.5-0.5 S27.5,8.724,27.5,9s0.224,0.5,0.5,0.5S28.5,9.276,28.5,9z M5.36,28c0-0.042-0.002-0.083-0.005-0.124l3.609-1.354 C9.947,27.648,11.392,28.36,13,28.36h14.5c2.128,0,3.86-1.732,3.86-3.86c0-2.01-1.544-3.666-3.508-3.844 c-0.083-1.779-0.8-3.396-1.93-4.627l3.467-3.813c0.184,0.092,0.391,0.145,0.61,0.145c0.75,0,1.36-0.61,1.36-1.36 c0-0.625-0.425-1.153-1-1.312V3c0-0.199-0.161-0.36-0.36-0.36H19c-0.199,0-0.36,0.161-0.36,0.36v5.64h-0.599 c-1.255-2.438-3.798-4-6.541-4c-3.943,0-7.171,3.117-7.352,7.016C2.184,11.834,0.64,13.49,0.64,15.5c0,2.128,1.731,3.86,3.86,3.86H7 v-0.72H4.5c-1.731,0-3.14-1.408-3.14-3.14s1.409-3.14,3.14-3.14c0.199,0,0.36-0.161,0.36-0.36c0-3.661,2.979-6.64,6.64-6.64 c2.543,0,4.895,1.49,5.992,3.795c0.06,0.125,0.187,0.205,0.325,0.205h0.822V11c0,0.199,0.161,0.36,0.36,0.36h9.688 c0.037,0.134,0.094,0.259,0.167,0.374l-3.445,3.789c-1.303-1.17-3.025-1.882-4.91-1.882c-1.945,0-3.791,0.786-5.146,2.113 l-3.245-3.966c0.158-0.222,0.251-0.494,0.251-0.787c0-0.75-0.61-1.36-1.36-1.36S9.64,10.25,9.64,11s0.61,1.36,1.36,1.36 c0.196,0,0.383-0.042,0.552-0.117l3.308,4.043c-0.346,0.413-0.649,0.865-0.9,1.354H13c-2.956,0-5.36,2.405-5.36,5.36 c0,1.078,0.32,2.083,0.87,2.924l-3.409,1.278C4.854,26.861,4.452,26.64,4,26.64c-0.75,0-1.36,0.61-1.36,1.36S3.25,29.36,4,29.36 S5.36,28.75,5.36,28z M4.64,28c0,0.353-0.287,0.64-0.64,0.64S3.36,28.353,3.36,28S3.647,27.36,4,27.36S4.64,27.647,4.64,28z M17.942,23.155c0.405,0.719,1.176,1.205,2.058,1.205c1.302,0,2.36-1.059,2.36-2.36c0-0.559-0.195-1.073-0.521-1.479l3.598-3.958 C26.495,17.74,27.14,19.297,27.14,21c0,0.199,0.161,0.36,0.36,0.36c1.731,0,3.14,1.408,3.14,3.14s-1.408,3.14-3.14,3.14H13 c-1.294,0-2.466-0.532-3.309-1.39L17.942,23.155z M14.183,18.36c0.139,0,0.266-0.08,0.325-0.206 c1.097-2.305,3.449-3.794,5.992-3.794c1.699,0,3.251,0.642,4.427,1.695l-3.619,3.981c-0.375-0.25-0.824-0.396-1.308-0.396 c-1.302,0-2.36,1.059-2.36,2.36c0,0.165,0.018,0.326,0.05,0.481l-8.486,3.183C8.672,24.91,8.36,23.99,8.36,23 c0-2.559,2.082-4.64,4.64-4.64H14.183z M21.64,22c0,0.904-0.735,1.64-1.64,1.64s-1.64-0.735-1.64-1.64s0.735-1.64,1.64-1.64 S21.64,21.096,21.64,22z M30.64,11c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64s0.287-0.64,0.64-0.64S30.64,10.647,30.64,11 z M11.64,11c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64s0.287-0.64,0.64-0.64S11.64,10.647,11.64,11z M19.36,7.36h10.28 v2.329c-0.461,0.126-0.824,0.491-0.951,0.952H19.36V7.36z M19.36,3.36h10.28v3.28H19.36V3.36z M26,8.64h-5v0.72h5V8.64z M26,4.64h-5 v0.72h5V4.64z"/></svg>
+    </div>
+
+
+
+    
+
+    
+    
+
+    
+    <c4d-content-item-heading>
+        
+
+
+  
+  
+    
+    云咨询服务
+
+  
+
+
+
+
+
+    
+
+
+    </c4d-content-item-heading>
+    <c4d-content-item-copy>
+        <c4d-content-item-paragraph>
+            <div class="cms-richtext  " id="rich-text-1150583b78" data-dynamic-inner-content="description">
+    <p>在智能体 AI 时代&#xff0c;释放混合云的全部潜能。</p>
+
+    
+    
+    
+    
+
+</div>
+        </c4d-content-item-paragraph>
+    </c4d-content-item-copy>
+    
+    
+	
+		
+		
+        
+		
+		
+		
+		
+			<a slot="footer" target="_self" style="display: contents" href="https://www.ibm.com/cn-zh/consulting/cloud">
+				<c4d-text-cta cta-type="local" icon-placement="right" target="_self" aria-label="alt 文本" data-dynamic-properties="{&quot;ctaUrl&quot;:&quot;href&quot;}" data-dynamic-inner-content="ctaLabel" data-cmp-clickable data-video-modal-type="media-center" href="https://www.ibm.com/cn-zh/consulting/cloud">
+					深入了解我们的云咨询服务
+					
+					
+                    <div slot="cta" class="cta-slot">
+                        
+                        
+                    </div>
+				</c4d-text-cta>
+			</a>
+			
+	
+	
+    
+
+
+
+    
+</c4d-cta-block-item>
+
+    
+    
+
+    
+    
+
+
+    
+
+
+    </c4d-cta-block-item-row>
+
+
+    
+    
+
+
+
+    </c4d-cta-block>
+</div>
+<!-- Author markup -->
+
+
+    
+    
+
+
+</div>
+
+        
+    </div>
+
+</div>
+
+</div>
+</div>
+
+        
+            <div class="xfpage page basicpage">
+
+    
+
+
+
+<div class="xf-content-height">
+    <div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-ba559342c3" class="cmp-container " data-region="content">
+        
+        <div data-component-name="next-steps" class="next-steps-container" data-section-id="next-steps">
+
+<div data-cmp-is="next-steps-container" class="ibmcom-next-steps" id="mbox-next-steps1">
+    <div class="ibmcom-next-steps__section
+                ibmcom-next-steps__section--g10
+                ibmcom-next-steps__section--non-fw" id="mbox-next-steps1__section" data-dynamic-content-type="ADOBE_TARGET" data-component-name="next-steps" data-region="content" data-component-identifier="next-steps">
+
+        <div class="ibmcom-next-steps__primary" id="mbox-next-steps1__primary">
+
+            
+
+            
+
+                <div class="ibmcom-next-steps__cta
+                            " id="mbox-next-steps1__cta">
+
+                    <div role="heading" aria-level="2" class="ibmcom-next-steps__heading" id="mbox-next-steps1__heading">
+                        
+
+  
+    
+    <a data-title="采取后续步骤" name="%E9%87%87%E5%8F%96%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4"></a>
+  
+
+<span class="enhanced-title ">采取后续步骤</span>
+
+
+
+    
+
+                    </div>
+
+                    <div class="ibmcom-next-steps__body" size="sm">
+                        <div class="ibmcom-next-steps__copy" id="mbox-next-steps1__copy">
+                            <div class="cms-richtext  " id="rich-text-0558b6bbac" data-dynamic-inner-content="description">
+    <p>了解 IBM Terraform 与 IT 自动化解决方案如何融合自动化与实时可观测性&#xff0c;以提升弹性并加速业务增长。</p>
+
+    
+    
+    
+    
+
+</div>
+                        </div>
+                    </div>
+
+                    
+                        
+
+
+    
+    
+
+    
+    <ol class="ibmcom--buttongroup" role="list" style="--cmp--button-group--item-count:2">
+
+        <li class="ibmcom--buttongroup-item" role="listitem">
+            
+
+    
+	
+
+    
+    
+
+    
+    
+   
+	
+	
+	
+		
+		
+		
+		
+		<a target="_self" style="display: contents;" href="https://www.hashicorp.com/en/products/terraform">
+			<a target="_self" kind="primary" class="cds--btn cds--btn--primary" aria-label="alt 文本" data-link-type="external" cta-type="external" data-video-modal-type="media-center" data-cmp-data-layer="{&#34;button-7a0641d1e7&#34;:{&#34;linkLabel&#34;:&#34;了解 IBM Terraform&#34;,&#34;linkNumber&#34;:1,&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/button&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;&#34;,&#34;componentName&#34;:&#34;Next Steps&#34;}}" data-cmp-clickable data-attribute1="next-steps" data-attribute2="IT automation" data-attribute3="1" href="https://www.hashicorp.com/en/products/terraform">
+				<span data-link-text>了解 IBM Terraform</span>
+				
+				
+    <!-- LTR - Left to Right version -->
+    
+    <!-- RTL - Right to Left version -->
+    
+    
+    
+    <svg xmlns="http://www.w3.org/2000/svg" class="cds--card__cta c4d-ce--cta__icon" width="20" height="20" focusable="false" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M26,28H6a2.0027,2.0027,0,0,1-2-2V6A2.0027,2.0027,0,0,1,6,4H16V6H6V26H26V16h2V26A2.0027,2.0027,0,0,1,26,28Z"></path>
+        <path d="M20 2L20 4 26.586 4 18 12.586 19.414 14 28 5.414 28 12 30 12 30 2 20 2z"></path>
+    </svg>
+
+    
+    
+    
+    
+    
+    
+
+            </a>
+		</a>
+		
+	
+
+
+   
+
+
+        </li>
+
+        <li class="ibmcom--buttongroup-item" role="listitem">
+            
+
+    
+	
+
+    
+    
+
+    
+    
+   
+	
+	
+	
+		
+		
+		
+		
+		<a target="_self" style="display: contents;" href="https://www.ibm.com/cn-zh/solutions/automation">
+			<a target="_self" kind="secondary" class="cds--btn cds--btn--tertiary" aria-label="alt 文本" data-link-type="local" cta-type="local" data-video-modal-type="media-center" data-cmp-data-layer="{&#34;button-f740f1a9ef&#34;:{&#34;linkLabel&#34;:&#34;了解自动化解决方案&#34;,&#34;linkNumber&#34;:2,&#34;@type&#34;:&#34;adobe-cms/components/content/atoms/button&#34;,&#34;ctaInXf&#34;:&#34;true&#34;,&#34;topic&#34;:&#34;IT automation&#34;,&#34;eyebrowLabel&#34;:&#34;&#34;,&#34;componentName&#34;:&#34;Next Steps&#34;}}" data-cmp-clickable data-attribute1="next-steps" data-attribute2="IT automation" data-attribute3="2" href="https://www.ibm.com/cn-zh/solutions/automation">
+				<span data-link-text>了解自动化解决方案</span>
+				
+				
+    <!-- LTR - Left to Right version -->
+    
+    <svg xmlns="http://www.w3.org/2000/svg" class="cds--card__cta c4d-ce--cta__icon" width="20" height="20" focusable="false" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+    </svg>
+
+    <!-- RTL - Right to Left version -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+            </a>
+		</a>
+		
+	
+
+
+   
+
+
+        </li>
+    </ol>
+
+    
+        
+    
+
+    
+
+                    
+                </div>
+
+                
+
+            
+        </div>
+
+        
+
+    </div>
+</div></div>
+
+        
+    </div>
+
+</div>
+
+</div>
+</div>
+
+        
+        
+    
+    
+
+ 
+
+
+
+</div>
+
+        
+    </div>
+
+
+            </div>
+        </div>
+    </div>
+</div></div>
+<div data-component-name="footer" data-region="footer" class="footer">
+
+
+    <div>
+
+
+
+
+    
+    
+        
+            <c4d-footer-container selected-language="" size="regular" data-footer-json="{&#34;footerMenu&#34;:[{&#34;title&#34;:&#34;探索&#34;,&#34;links&#34;:[{&#34;title&#34;:&#34;产品&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/products?lnk=flatitem&#34;},{&#34;title&#34;:&#34;咨询服务&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/consulting?lnk=flatitem&#34;},{&#34;title&#34;:&#34;行业&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/industries?lnk=flatitem&#34;},{&#34;title&#34;:&#34;成功案例&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/case-studies?lnk=flatitem&#34;},{&#34;title&#34;:&#34;Financing&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/financing?lnk=flatitem&#34;},{&#34;title&#34;:&#34;研究&#34;,&#34;url&#34;:&#34;https://research.ibm.com/?lnk=flatitem&#34;}]},{&#34;title&#34;:&#34;关注&#34;,&#34;links&#34;:[{&#34;title&#34;:&#34;IBM中国新浪微博&#34;,&#34;url&#34;:&#34;https://weibo.com/ibm100&#34;}]},{&#34;title&#34;:&#34;连接&#34;,&#34;links&#34;:[{&#34;title&#34;:&#34;商业伙伴&#34;,&#34;url&#34;:&#34;https://www.ibm.com/partnerplus/directory/companies?field_keyword_03[0]=China&#34;},{&#34;title&#34;:&#34;文档&#34;,&#34;url&#34;:&#34;https://www.ibm.com/docs/zh?lnk=flathl&#34;},{&#34;title&#34;:&#34;活动&#34;,&#34;url&#34;:&#34;https://www.ibm.com/events/&#34;},{&#34;title&#34;:&#34;时事通讯&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/subscribe/&#34;},{&#34;title&#34;:&#34;支持&#34;,&#34;url&#34;:&#34;https://www.ibm.com/mysupport/s/?language=zh_CN&amp;lnk=flathl&#34;},{&#34;title&#34;:&#34;IBM 社区&#34;,&#34;url&#34;:&#34;https://community.ibm.com/community/user/my-community&#34;}]},{&#34;title&#34;:&#34;简介&#34;,&#34;links&#34;:[{&#34;title&#34;:&#34;概览&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/about/?lnk=flatitem&#34;},{&#34;title&#34;:&#34;招贤纳士&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/careers?lnk=flathl&#34;},{&#34;title&#34;:&#34;投资者关系&#34;,&#34;url&#34;:&#34;https://www.ibm.com/investor?lnk=flatitem&#34;},{&#34;title&#34;:&#34;领导层&#34;,&#34;url&#34;:&#34;https://newsroom.ibm.com/executive-bios&#34;},{&#34;title&#34;:&#34;新闻中心&#34;,&#34;url&#34;:&#34;https://china.newsroom.ibm.com/?lnk=flatitem&#34;},{&#34;title&#34;:&#34;安全、隐私与信任&#34;,&#34;url&#34;:&#34;https://www.ibm.com/trust?lnk=flatitem&#34;},{&#34;title&#34;:&#34;IBM 商业价值研究院&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/services/insights/institute-business-value&#34;}]}],&#34;footerThin&#34;:[{&#34;title&#34;:&#34;联系 IBM&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/contact?lnk=flatitem&#34;},{&#34;title&#34;:&#34;隐私政策&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/privacy&#34;},{&#34;title&#34;:&#34;使用条款&#34;,&#34;url&#34;:&#34;https://www.ibm.com/cn-zh/legal/terms?lnk=flg-tous-usen&#34;},{&#34;title&#34;:&#34;无障碍访问&#34;,&#34;url&#34;:&#34;https://www.ibm.com/able/?lnk=flg-acce-usen&#34;},{&#34;title&#34;:&#34;沪ICP备18004249号-23&#34;,&#34;url&#34;:&#34;https://beian.miit.gov.cn/&#34;}]}"></c4d-footer-container>
+        
+
+
+    
+    
+
+
+    
+<script src="/etc.clientlibs/adobe-cms/components/structure/footer-configuration/clientlibs/site.lc-b4a62f4105057beb9158cca91124e50e-lc.min.js"></script>
+
+
+
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        const localeButton = document.querySelector("c4d-locale-button");
+        if (localeButton) {
+            localeButton.style.display = "none";
+        }
+    });
+
+     if(window.location.hostname.includes("businessofgovernment") ||  window.location.href.includes("/businessofgovernment"))
+        {
+
+              hideCookiePreferencesInSlot();
+        }
+
+     function hideCookiePreferencesInSlot() {
+            // Step 1: get the legal nav component
+            var legalNav = document.querySelector('c4d-legal-nav');
+            if (!legalNav) {
+                setTimeout(hideCookiePreferencesInSlot, 3000);
+                return;
+            }
+
+            // Step 2: get its shadow root
+            var shadow = legalNav.shadowRoot;
+            if (!shadow) {
+                setTimeout(hideCookiePreferencesInSlot, 3000);
+                return;
+            }
+
+            // Step 3: find the slot inside the shadow DOM
+            var slot = shadow.querySelector('slot');
+            if (!slot) {
+                setTimeout(hideCookiePreferencesInSlot, 3000);
+                return;
+            }
+
+            // Step 4: get all assigned nodes from the slot
+            var assignedNodes = slot.assignedNodes({ flatten: true });
+
+            // Step 5: loop through assigned nodes to find the cookie placeholder
+            assignedNodes.forEach(node => {
+                if (node.tagName && node.tagName.toLowerCase() === 'c4d-legal-nav-cookie-preferences-placeholder') {
+                    // Hide the element
+                    node.style.display = 'none';
+                    console.log('Cookie preferences placeholder hidden!');
+                }
+            });
+        }
+</script>
+</div>
+
+
+
+
+    
+    
+</div>
+
+        
+    </div>
+
+</div>
+
+     
+    
+</c4d-video-cta-container>
+<div class="video-modal-overlay" aria-hidden="true">
+    <div class="video-modal-overlay__dialog">
+        <div class="video-modal-overlay__dialog--body">
+            <div class="video-modal-overlay__dialog--body__close-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="24" height="24" fill="white" fill-opacity="0.01" style="mix-blend-mode:multiply"/>
+                    <path id="Vector" d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" fill="#161616"/>
+                </svg>
+            </div>
+            <div class="video-modal-overlay__dialog--body-content">
+
+                <div class="video-modal-overlay__loading-container">
+                    <cds-loading></cds-loading>
+                </div>
+
+                <div class="video-wms hide">
+                    <iframe class="video-modal-content" data-original-src="https://video.ibm.com/embed/$[wmsChanneId]?volume=0&autoplay=true&controls=true" src="about:blank" webkitallowfullscreen allowfullscreen frameborder="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <div class="video-media-center hide">
+                    <c4d-video-player-container-v7 video-id="" aspect-ratio="16x9" auto-play muted playing-mode="inline"></c4d-video-player-container-v7>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    
+    
+
+
+
+
+
+<c4d-lightbox-video-player-container></c4d-lightbox-video-player-container>
+
+    
+    
+
+
+    
+	
+    
+    
+    
+    
+
+    
+    
+    
+<script src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-idlBundle.lc-62caa232cfc44e5c7692ab08b2fb872b-lc.min.js"></script>
+
+
+
+    
+
+
+    
+    <script src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-ibm-logger.lc-36e5d2891df65964c169c81e085bcb76-lc.min.js"></script>
+<script src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-base.lc-c7d8c8a31404fb2a97939ee4096001bf-lc.min.js"></script>
+<script src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-components-main.lc-afc3d6d667e89e80b5a4ba4d575b02e1-lc.min.js"></script>
+<script src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-idlStyles.lc-a92c4bb679d37a8d36cf5a39dfb9a0f4-lc.min.js"></script>
+<script src="/etc.clientlibs/adobe-cms/components/content/atoms/image-dm/clientlibs/site.lc-c69b601a7c9fe6df55ae2abc12cb7f46-lc.min.js"></script>
+
+
+
+
+
+<script src="https://www.ibm.com/common/digitaladvisor/cm-app/latest/cm-app.min.js" defer async></script>
+
+
+
+    
+    
+
+
+    
+    
+    <script defer src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-pdfviewer.lc-8bfe9f0acb55448748772c5b315c99bb-lc.min.js"></script>
+
+
+    
+
+
+    
+    <script async defer src="/etc.clientlibs/adobe-cms/clientlibs/clientlib-adobe-data-layer.lc-a27dd47fa802878abcfd8cfc0ead27f8-lc.min.js"></script>
+
+
+
+    
+
+    
+
+    
+
+
+
+    
+    
+<script src="/etc.clientlibs/core/wcm/components/commons/datalayer/v1/clientlibs/core.wcm.components.commons.datalayer.v1.lc-70264651675213ed7f7cc5a02a00f621-lc.min.js"></script>
+
+
+
+
+    
+
+
+
+
+
+<!-- Added for Adobe analytics implementation ADCMS-5834 & ADCMS-6152 !-->
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+        var templatePath = "\/conf\/adobe\u002Dcms\u002Deditable\/settings\/wcm\/templates\/article";
+        var templateName = templatePath.split('/').pop();
+        var pageType = document.getElementsByName('pageType')[0]?.content?.trim() || '';
+        const currentUrl = document.URL;
+        const [baseUrl, queryString] = currentUrl.split('?');
+        const urlWithoutProtocolAndDomain = baseUrl.replace(/^https?:\/\/[^\/]+\//, '');
+        const segments = urlWithoutProtocolAndDomain.split('/').filter(segment => segment);
+        const localePattern = /^[a-z]{2}-[a-z]{2}$/;
+        const cleanedSegments = segments.filter(segment => !localePattern.test(segment));
+        const firstSegment = cleanedSegments[0] || "";
+        const secondSegment = cleanedSegments[1] || "";
+        const thirdSegment = cleanedSegments[2] || "";
+        const lastModified = "Wed Nov 26 21:08:49 UTC 2025";
+        var isoDate="";
+        if (lastModified.includes("UTC")) {
+               const date = new Date(lastModified);
+               isoDate = date.toISOString();
+        } else {
+                 isoDate = lastModified;
+        }
+
+        if (currentUrl.includes("/products")) {
+            callProductPageLoadEvent();
+        }
+
+        function callProductPageLoadEvent(){
+            adobeDataLayer.push({
+                "event": "productPageLoad",
+                "commerce": {
+                    "productViews": {
+                        "value": 1
+                     }
+                },
+                "productListItems": {
+                    "name": secondSegment,
+                    "productCategories": {
+                        "categoryName": thirdSegment
+                    }
+                },
+                "web": {
+                    "webPageDetails": {
+                        "URL": document.URL,
+                        "name": cleanUrl(window.location.host) + " | " + templateName + " | 什么是智能运维 AIOps (智能运维平台)？  | IBM",
+                        "siteSection": firstSegment
+                    },
+                    "webReferrer": {
+                        "URL": document.referrer
+                    }
+                }
+            });
+        }
+
+        function getCookieByName(name) {
+            const cookieArr = document.cookie.split(';');
+            for (let i = 0; i < cookieArr.length; i++) {
+                const cookie = cookieArr[i].trim();
+                if (cookie.startsWith(name + "=")) {
+                    return cookie.substring(name.length + 1);
+                }
+            }
+            return null;
+        }
+
+        function getContextCookie(name) {
+  		    const cookieArr = document.cookie.split(';');
+            for (let i = 0; i < cookieArr.length; i++) {
+              const cookie = cookieArr[i].trim();
+              if (cookie.startsWith(name + "=")) {
+                  const value = cookie.substring(name.length + 1);
+                  if (value.includes("0:")) return "false";
+                  return (value.includes("2:") || value.includes("1:")) ? "true" : "false";
+              }
+            }
+            return "false";
+        }
+
+        function cleanUrl(url) {
+            let modifiedUrl = url;
+            if (modifiedUrl.startsWith("www")) {
+                modifiedUrl = modifiedUrl.replace(/^www\.?/, "");
+            }
+            return modifiedUrl;
+        }
+
+
+        function getVisitDepth() {
+            let pageVisitCount = sessionStorage.getItem('pageVisitCount');
+            pageVisitCount = pageVisitCount ? parseInt(pageVisitCount, 10) : 0;
+            pageVisitCount++;
+            sessionStorage.setItem('pageVisitCount', pageVisitCount);
+            return pageVisitCount;
+        }
+
+        function getAmPm() {
+            const date = new Date();
+            const hours = date.getHours();
+            return hours >= 12 ? "PM" : "AM";
+        }
+
+        function getCurrentDay() {
+            const date = new Date();
+            return new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(date);
+        }
+
+        function getDayOfMonth() {
+            const date = new Date();
+            return date.getDate();
+        }
+
+        function getDayOfWeekAsInteger() {
+            const date = new Date();
+            return date.getDay();
+        }
+
+        function getDayOfYear() {
+            const date = new Date();
+            const startOfYear = new Date(date.getFullYear(), 0, 1);
+            const diffInMillis = date - startOfYear;
+            const dayOfYear = Math.floor(diffInMillis / (1000 * 60 * 60 * 24)) + 1;
+            return dayOfYear;
+        }
+
+        function getCurrentHour() {
+            var currentHour = new Date().getHours();
+            var formattedHour = (currentHour === 0 ? 24 : currentHour);
+            return formattedHour + ":00";
+        }
+
+        function getCurrentHourInADay() {
+            const date = new Date();
+            let hours = date.getHours();
+            const period = hours >= 12 ? "PM" : "AM";
+            hours = hours % 12 || 12;
+            return hours +":00" +" " + period;
+        }
+
+        function getCurrentMinute() {
+            const date = new Date();
+            return date.getMinutes();
+        }
+
+        function getCurrentMonth() {
+            const date = new Date();
+            return date.getMonth() + 1;
+        }
+
+        function printCurrentMonthName() {
+            const months = ["January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"];
+            const date = new Date();
+            const monthName = months[date.getMonth()];
+            return monthName;
+        }
+
+        function getQuarter(date = new Date()) {
+            var year = date.getFullYear();
+            var quarters = [
+                            { start: "Jan", end: "Mar" },
+                            { start: "Apr", end: "Jun" },
+                            { start: "Jul", end: "Sep" },
+                            { start: "Oct", end: "Dec" }
+                           ];
+
+            var quarterIndex = Math.floor(date.getMonth() / 3);
+            var start = quarters[quarterIndex].start;
+            var end = quarters[quarterIndex].end;
+            return start + " " + year + " - " + end + " " + year;
+        }
+
+        function getCurrentQuarter() {
+            const date = new Date();
+            const month = date.getMonth();
+            const quarter = Math.floor(month / 3) + 1;
+            return quarter;
+        }
+
+        function getCurrentWeek() {
+            const date = new Date();
+            const startOfYear = new Date(date.getFullYear(), 0, 1);
+            const diff = date - startOfYear;
+            const oneWeekInMillis = 1000 * 60 * 60 * 24 * 7;
+            const weekNumber = Math.ceil(diff / oneWeekInMillis);
+            return weekNumber;
+        }
+
+        function getDayType() {
+            const date = new Date();
+            const dayOfWeek = date.getDay();
+             if (dayOfWeek === 0 || dayOfWeek === 6) {
+                return "Weekend";
+             } else {
+                        return "Weekday";
+                    }
+        }
+
+        function getCurrentYear() {
+            const date = new Date();
+            return date.getFullYear();
+        }
+
+        function generateUtCodesObject() {
+            const utCodesMeta = document.querySelector('meta[name="ut-codes"]');
+            const utCodesIdMeta = document.querySelector('meta[name="ut-codes-id"]');
+            if (utCodesMeta && utCodesIdMeta) {
+                const utCodesContent = utCodesMeta.getAttribute('content');
+                const utCodesIdContent = utCodesIdMeta.getAttribute('content');
+                const utCodesArray = utCodesContent.split(" > ");
+                const utCodesIdArray = utCodesIdContent.split(" > ");
+                let utCodes = {};
+                utCodesArray.forEach((code, index) => {
+                    const firstTwoLetters = code.substring(0, 2);
+                    let prefix = '';
+                    switch (firstTwoLetters) {
+                        case '10':
+                        prefix = 'BusinessUnit';
+                        break;
+                        case '15':
+                        prefix = 'LineOfBusiness';
+                        break;
+                        case '17':
+                        prefix = 'Market';
+                        break;
+                        case '20':
+                        prefix = 'OfferingPortfolio';
+                        break;
+                        case '30':
+                        prefix = 'Offering';
+                        break;
+                        default:
+                        prefix = 'Unknown';
+                    }
+
+                    const codeKey = 'ut' + firstTwoLetters + prefix;
+                    const codeName = code + ':' + (utCodesIdArray[index] || "");
+                    utCodes[codeKey] = codeName;
+                });
+
+                return utCodes;
+            }
+
+            return {};
+        }
+
+        function isFirstPageVisited() {
+            const domainKey = 'firstPageVisited_' + window.location.hostname;
+            if (!localStorage.getItem(domainKey)) {
+                localStorage.setItem(domainKey, 'true');
+                return true;
+            }
+            return false;
+        }
+
+        function getQueryParamWithKey(paramName) {
+            const urlObj = new URL(window.location.href);
+            const value = urlObj.searchParams.get(paramName);
+            if (urlObj.searchParams.has(paramName)) {
+                return paramName + '=' + value;
+            }
+            return '';
+        }
+
+        function getQueryParam(name) {
+            const queryString = window.location.search.substring(1);
+            if (name === '?') {
+                return queryString;
+            }
+
+            const urlParams = new URLSearchParams(queryString);
+            return urlParams.get(name);
+        }
+
+        const utCodes = generateUtCodesObject();
+        const pmpDataScript = "{\x22platforms\x22:[]}";
+        let pmpItems = [];
+        if (pmpDataScript) {
+               try {
+                   pmpItems = JSON.parse(pmpDataScript);
+               } catch (e) {
+                      console.error("error: " + e);
+               }
+        }
+
+        var journeyStep = "";
+
+        var pageObj = {
+                    utCodes: utCodes,
+                    "pageQueryString":{
+                            "pageQueryString": getQueryParam('?') || "" ,
+                            "utm_content": getQueryParam('utm_content') || "",
+                            "utm_term": getQueryParam('utm_term') || "",
+                            "utm_medium": getQueryParam('utm_medium') || "",
+                            "utm_source": getQueryParam('utm_source') || "",
+                            "utm_campaign": getQueryParam('utm_campaign') || "",
+                            "utm_id": getQueryParam('utm_id') || "",
+                            "p1": getQueryParam('p1') || "",
+                            "p2": getQueryParam('p2') || "",
+                            "p3": getQueryParam('p3') || "",
+                            "p4": getQueryParam('p4') || "",
+                            "p5": getQueryParam('p5') || "",
+                            "p6": getQueryParam('p6') || "",
+                            "p7": getQueryParam('p7') || "",
+                            "p8": getQueryParam('p8') || "",
+                            "p9": getQueryParam('p9') || "",
+                    },
+                    "firstPageFlag": isFirstPageVisited(),
+                    "internalCampaign": getQueryParamWithKey("intcmp"),
+                    "siteSection2": secondSegment,
+                    "siteSection3": thirdSegment,
+                    "pageType": pageType,
+                    "domain": cleanUrl(window.location.host),
+                    "siteLanguage": "zh",
+                    "pageName": "什么是智能运维 AIOps (智能运维平台)？  | IBM",
+                    "siteCountry": "cn"
+        };
+
+        if (journeyStep) {
+            pageObj.journeyStep = journeyStep;
+        }
+
+        adobeDataLayer.push({
+            "event": "pageLoad",
+            "_ibm": {
+                "page": pageObj,
+
+                "siteActivity": {
+                    "visitDepth": getVisitDepth()
+        	    },
+                "timeParting": {
+                    "t_AmPM": getAmPm(),
+                    "t_Day": getCurrentDay(),
+                    "t_DayOfMonth": getDayOfMonth(),
+                    "t_DayOfWeek": getDayOfWeekAsInteger(),
+                    "t_DayOfYear": getDayOfYear(),
+                    "t_Hour": getCurrentHour(),
+ 		            "t_HourOfDay": getCurrentHourInADay(),
+                    "t_Minute": getCurrentMinute(),
+                    "t_Month": getCurrentMonth(),
+                    "t_MonthOfYear": printCurrentMonthName(),
+                    "t_Quarter": getQuarter(date = new Date()),
+                    "t_QuarterOfYear": getCurrentQuarter(),
+                    "t_Week": getCurrentWeek(),
+                    "t_Weekday_Weekend": getDayType(),
+                    "t_Year": getCurrentYear()
+        	    }
+
+            },
+            paidMediaPlatforms: pmpItems.platforms || [],
+            "web": {
+                "webPageDetails": {
+                    "pageViews": { "value": 1 },
+                    "URL": document.URL,
+                    "name": cleanUrl(window.location.host) + " | " + templateName + " | 什么是智能运维 AIOps (智能运维平台)？  | IBM",
+                    "siteSection": firstSegment
+                },
+                "webReferrer": {
+                    "URL": document.referrer
+                }
+            }
+        });
+
+
+
+        var firstH1 = document.querySelector("h1");
+        if (firstH1) {
+                var h1Content = firstH1.textContent.trim();
+                window.digitalData.page.taxonomy.pageHeading=h1Content;
+        }
+    });
+</script>
+
+    
+
+<script type="text/javascript"  src="/eoL_izhi0m3nT2OSF7_hYWRk/raN7SNLQQhzcX8S1/WSo8YwE/bl8PY/09ucF4"></script><link rel="stylesheet" type="text/css"  href="/eoL_izhi0m3nT2OSF7_hYWRk/cpN7/FkkXYwE/U14GZ/W0rUCRY"><script  src="/eoL_izhi0m3nT2OSF7_hYWRk/cpN7/FkkXYwE/RlU0X/WRULVEo" async defer></script><div id="sec-overlay" style="display:none;"><div id="sec-container"></div></div></body>
+</html>

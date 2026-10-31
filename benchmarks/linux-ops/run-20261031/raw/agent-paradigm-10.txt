@@ -1,0 +1,612 @@
+URL: https://export.arxiv.org/api/query?search_query=all:%22ITBench%22&max_results=3
+FINAL_URL: https://export.arxiv.org/api/query?search_query=all:%22ITBench%22&max_results=3
+CONTENT_TYPE: application/atom+xml; charset=utf-8
+----
+
+  
+https://arxiv.org/api/Mk6tWLz47mmOnzph6lJ2mHYm7h0
+
+  
+arXiv Query: search_query=all:"ITBench"&id_list=&start=0&max_results=3
+
+  
+2026-10-31T06:07:15Z
+
+  
+
+  
+3
+
+  
+5
+
+  
+0
+
+  
+
+    
+http://arxiv.org/abs/2502.05352v1
+
+    
+ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks
+
+    
+2025-02-07T21:46:52Z
+
+    
+
+    
+
+    
+Realizing the vision of using AI agents to automate critical IT tasks depends on the ability to measure and understand effectiveness of proposed solutions. We introduce ITBench, a framework that offers a systematic methodology for benchmarking AI agents to address real-world IT automation tasks. Our initial release targets three key areas: Site Reliability Engineering (SRE), Compliance and Security Operations (CISO), and Financial Operations (FinOps). The design enables AI researchers to understand the challenges and opportunities of AI agents for IT automation with push-button workflows and interpretable metrics. ITBench includes an initial set of 94 real-world scenarios, which can be easily extended by community contributions. Our results show that agents powered by state-of-the-art models resolve only 13.8% of SRE scenarios, 25.2% of CISO scenarios, and 0% of FinOps scenarios. We expect ITBench to be a key enabler of AI-driven IT automation that is correct, safe, and fast.
+
+    
+
+    
+
+    
+
+    
+2025-02-07T21:46:52Z
+
+    
+
+    
+
+      
+Saurabh Jha
+
+      
+IBM
+
+    
+
+    
+
+      
+Rohan Arora
+
+      
+IBM
+
+    
+
+    
+
+      
+Yuji Watanabe
+
+      
+IBM
+
+    
+
+    
+
+      
+Takumi Yanagawa
+
+      
+IBM
+
+    
+
+    
+
+      
+Yinfang Chen
+
+      
+University of Illinois at Urbana-Champaign
+
+    
+
+    
+
+      
+Jackson Clark
+
+      
+University of Illinois at Urbana-Champaign
+
+    
+
+    
+
+      
+Bhavya Bhavya
+
+      
+IBM
+
+    
+
+    
+
+      
+Mudit Verma
+
+      
+IBM
+
+    
+
+    
+
+      
+Harshit Kumar
+
+      
+IBM
+
+    
+
+    
+
+      
+Hirokuni Kitahara
+
+      
+IBM
+
+    
+
+    
+
+      
+Noah Zheutlin
+
+      
+IBM
+
+    
+
+    
+
+      
+Saki Takano
+
+      
+IBM
+
+    
+
+    
+
+      
+Divya Pathak
+
+      
+IBM
+
+    
+
+    
+
+      
+Felix George
+
+      
+IBM
+
+    
+
+    
+
+      
+Xinbo Wu
+
+      
+University of Illinois at Urbana-Champaign
+
+    
+
+    
+
+      
+Bekir O. Turkkan
+
+      
+IBM
+
+    
+
+    
+
+      
+Gerard Vanloo
+
+      
+IBM
+
+    
+
+    
+
+      
+Michael Nidd
+
+      
+IBM
+
+    
+
+    
+
+      
+Ting Dai
+
+      
+IBM
+
+    
+
+    
+
+      
+Oishik Chatterjee
+
+      
+IBM
+
+    
+
+    
+
+      
+Pranjal Gupta
+
+      
+IBM
+
+    
+
+    
+
+      
+Suranjana Samanta
+
+      
+IBM
+
+    
+
+    
+
+      
+Pooja Aggarwal
+
+      
+IBM
+
+    
+
+    
+
+      
+Rong Lee
+
+      
+IBM
+
+    
+
+    
+
+      
+Pavankumar Murali
+
+      
+IBM
+
+    
+
+    
+
+      
+Jae-wook Ahn
+
+      
+IBM
+
+    
+
+    
+
+      
+Debanjana Kar
+
+      
+IBM
+
+    
+
+    
+
+      
+Ameet Rahane
+
+      
+IBM
+
+    
+
+    
+
+      
+Carlos Fonseca
+
+      
+IBM
+
+    
+
+    
+
+      
+Amit Paradkar
+
+      
+IBM
+
+    
+
+    
+
+      
+Yu Deng
+
+      
+IBM
+
+    
+
+    
+
+      
+Pratibha Moogi
+
+      
+IBM
+
+    
+
+    
+
+      
+Prateeti Mohapatra
+
+      
+IBM
+
+    
+
+    
+
+      
+Naoki Abe
+
+      
+IBM
+
+    
+
+    
+
+      
+Chandrasekhar Narayanaswami
+
+      
+IBM
+
+    
+
+    
+
+      
+Tianyin Xu
+
+      
+University of Illinois at Urbana-Champaign
+
+    
+
+    
+
+      
+Lav R. Varshney
+
+      
+University of Illinois at Urbana-Champaign
+
+    
+
+    
+
+      
+Ruchi Mahindru
+
+      
+IBM
+
+    
+
+    
+
+      
+Anca Sailer
+
+      
+IBM
+
+    
+
+    
+
+      
+Laura Shwartz
+
+      
+IBM
+
+    
+
+    
+
+      
+Daby Sow
+
+      
+IBM
+
+    
+
+    
+
+      
+Nicholas C. M. Fuller
+
+      
+IBM
+
+    
+
+    
+
+      
+Ruchir Puri
+
+      
+IBM
+
+    
+
+  
+
+  
+
+    
+http://arxiv.org/abs/2606.08590v1
+
+    
+Auditable Graph-Guided Root Cause Analysis for Kubernetes Incidents
+
+    
+2026-06-07T12:05:09Z
+
+    
+
+    
+
+    
+Kubernetes incidents are diagnosed reliably only when a root-cause system's reported gains come from incident evidence rather than scenario-specific shortcuts. We present Graph Traversal Agent, a graph-guided RCA agent that combines LLM reasoning with specialized tools. The model reasons over a typed evidence graph, while deterministic graph and tool operations collect evidence, bound the search, and check proposed verdicts. We map operational constraints, including read-only evidence collection, propagation-aware diagnosis, bounded execution, and independently validated verdicts, to a typed incident graph, a LangGraph traversal state machine, and a separate validation stage. On ITBench snapshots scored by one fixed qwen-plus judge, the audited system raises root-cause-entity F1 over an earlier iteration of the same system from 0.6087 to 0.9130 on a 23-scenario common subset. A prompt-level ablation separates prompt-tuned gains from gains that survive once scenario-specific hints are removed: the stripped-prompt configuration retains 0.6958 F1 on a 19-scenario subset. The surviving gain concentrates on ChaosMesh scenarios whose ground-truth root cause is the injected fault object already present in the evidence graph, so we report it as benchmark-coupled rather than broad cross-cluster RCA evidence. Lightweight checks, including same-judge comparison, prompt-level ablation, cascade-source checking, and a telemetry no-leak test, mark claims as supported, pending, or out of scope. We scope the work to ITBench OpenTelemetry-demo snapshots. Live-cluster trials served as an engineering stress test, but alert state and trace availability did not stay stable enough for controlled scoring, so we make no production-readiness or mean-time-to-repair claim.
+
+    
+
+    
+
+    
+
+    
+2026-06-07T12:05:09Z
+
+    
+8 pages, 1 figure. Preprint
+
+    
+
+    
+
+      
+Anastasiia Kuvshinova
+
+    
+
+    
+
+      
+Seungmin Jin
+
+    
+
+  
+
+  
+
+    
+http://arxiv.org/abs/2608.24804v1
+
+    
+StarHarness: Evolving Harnesses with Stratified Search for Enterprise Environments
+
+    
+2026-08-25T16:48:05Z
+
+    
+
+    
+
+    
+We present StarHarness, a framework for evolving environment-specific agent harnesses while keeping model weights fixed. The evolved harness can include prompt and task framing, tool interfaces, skills, MCP-backed providers, subagent structure, and agent-loop configuration. StarHarness constructs a compact evolution pool by stratifying tasks according to baseline failure behavior, separates proposer-visible search tasks from proposer-hidden selection tasks, and reserves held-out tasks for evaluating generalization. Across ITBench SRE, EnterpriseOps-Gym ITSM, and AutomationBench Finance, harness evolution improves full-benchmark performance by 20-35 percentage points over the default harness after 4-12 accepted changes per environment. These gains persist on tasks excluded from evolution and transfer without re-evolution across GPT and Qwen model families. Trace analysis links the improvements to interface repairs, environment conventions, and operational knowledge that compresses search, with fewer false-positive diagnoses and shorter trajectories in several settings. StarHarness therefore offers a practical way to reduce persistent model-environment mismatch in tool-rich enterprise tasks.
+
+    
+
+    
+
+    
+2026-08-25T16:48:05Z
+
+    
+
+    
+
+      
+Esakkivel Esakkiraja
+
+    
+
+    
+
+      
+Denis Akhiyarov
+
+    
+
+    
+
+      
+Vikas Yadav
+
+    
+
+    
+
+      
+Sai Rajeswar
+
+    
+
+    
+
+      
+Patrice Bechard
+
+    
+
+    
+
+      
+Sridhar Nemala
+
+    
+
+    
+
+      
+Sagar Davasam
+
+    
+
+  
+

@@ -1,0 +1,7 @@
+[留档说明] sogou-weixin 检索快照留证（2026-10-31, research.py 抓取, 原始数据在 scratch/trends-search.json）。搜狗跳转链接为时效链接；微信正文整页因搜狗反爬未取得（见 scratch/trends-resolved.json 的 NOPARSE 记录）。
+[文章A] 【2026年智能运维产品选型指南】暨2026年中国智能运维监控市场AI大模型应用综合分析——以Agentic AIOps为视角的厂商能力评估与趋势研判
+[文章A URL] https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrr-ruolOF583BWa6stpMpD1qXa8Fplpd9L6e652PcVdSMJpufvObM0QxCFEUKC0DTQO2OoyYPXQyftqPCFq6EYZx1hhTb72MtHiIAqabgQugoPV7uP3mF5yI7TK_oafSqeotXtpkF0Q0cTsdRv8Z2mv311h7EMEihTXLTWgaqJLIVB-RRPGao39qoGa5O1_b-1vnqg-0cLHj2CsG6-xMgzQ..&type=2 (原始串含空格/控制符, 须还原后访问)
+[文章A 快照] 行业趋势判断Gartner预测:到2028年,15%的运维领域决策将由 （其后为引擎截断） 另见: 运维大模型开发平台V2.0产品介绍.[7] 华为. (2026). AI-Native新
+[文章B] 2026年企业智能运维平台选型指南:谁更适合你的企业?
+[文章B URL] https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrVP3V-iW-bxDBWa6stpMpD1qXa8Fplpd9vwSGN6sHgzmowrDEwnb6QnLa9nKxiiLFQ9sYQeZkZ9cu6hxtALIuULw0_692uv2vm5A_XBT2gOstRpuNRRf0qBRdK2SGG7uyGjeTNbHRgJSzpmCe25Yi3gG4Vudf_-2CL_mpkyRGd5e6Aoa2qoNYTuN4WMNRX3KEBfoPQxCqDT2q3X8EKMKOIA..&type=2
+[文章B 快照] 一、2026年智能运维两大技术趋势趋势一:Agentic AI重塑运维范式 （其后为引擎截断） 另见: LLMOps三大引擎赋能运维场景智能化

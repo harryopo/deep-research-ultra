@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "id": "c-frontier-01",
+      "text": "GitHub 项目 usepr/eva 自述为『Single-file zero-dependency AI agent for Linux/Windows ops』。gh api 一手元数据【原文】：stargazers_count=428、forks_count=58、open_issues_count=2、created_at=2026-04-07T15:32:21Z、pushed_at=2026-10-12T07:35:23Z、archived=false、license=MIT、language=Python。skeptic 提示：star 数不等于生产可用性，该项目无公开评估基准；『单文件零依赖』定位偏个人工具而非企业级运维产品；仓库创建约 7 个月内获 428 star（按 created_at 推算，非源文数字），增速快但缺乏第三方评估载体，维护窗口短。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1 仓库（usepr/eva）；数据源=gh api 元数据+GitHub 仓库页；年份=2026; dual_source=true"
+    },
+    {
+      "id": "c-frontier-02",
+      "text": "GitHub 项目 Eilen6316/LinuxAgent 自述为『LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails.』。gh api 一手元数据【原文】：stargazers_count=55、forks_count=6、open_issues_count=4、created_at=2025-03-16T05:36:35Z、pushed_at=2026-09-19T15:03:17Z、archived=false、license=null（仓库未挂许可证）、language=Python。skeptic 提示：license 为空意味着默认保留所有权利、他人法律上不可复用；55 star 属小众项目，存在约 19 个月（按 created_at 推算）仅 55 star 的低采纳度；其强制 HITL（人在回路）与审计轨迹设计本身反映社区对『让 agent 直接操作生产机』持不信任态度。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1 仓库（Eilen6316/LinuxAgent）；数据源=gh api 元数据+GitHub 仓库页；年份=2025-2026; dual_source=true"
+    },
+    {
+      "id": "c-frontier-03",
+      "text": "GitHub 项目 extractumio/ag3ntum 自述为『Ag3ntum is a self-hosted Ops Engineer (AI-Powered Agent) for Linux servers and websites』并称其操作『inside a 6-layer security sandbox』。gh api 一手元数据【原文】：stargazers_count=23、forks_count=3、open_issues_count=0、created_at=2026-01-14T11:06:57Z、pushed_at=2026-03-23T21:20:33Z、archived=false、license=AGPL-3.0、language=Python。skeptic 提示：按 pushed_at 推算距今（2026-10-31）约 7 个月无新提交，维护活跃性存疑；23 star 的采纳度距离生产验证还很远；『6 层安全沙箱』仅为项目自述，未见独立安全审计。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1 仓库（extractumio/ag3ntum）；数据源=gh api 元数据+GitHub 仓库页；年份=2026; dual_source=true"
+    },
+    {
+      "id": "c-frontier-04",
+      "text": "GitHub 项目 Chieko-Seren/ARIES（AutoOPS）宣传语称『AutoOPS: Provide the chaos brought by language models to the operation and maintenance industry!』『使用 LLM 提供的动力实现全自动运维，支持 Windows Server/Linux/macOS/Cisco IOS』『让我们颠覆运维行业』。gh api 一手元数据【原文】：stargazers_count=101、forks_count=7、created_at=2025-05-22T04:19:20Z、pushed_at=2025-06-11T05:03:09Z、archived=false、license=GPL-2.0、language=Python。skeptic 提示：宣传口径宏大但按 pushed_at 推算约 16 个月无更新；仓库描述自挂『Intel 2025 人工智能创新大赛』标签，star 增长与比赛曝光相关，与可持续维护、生产可用是两回事；『全自动运维』叙事与同期项目普遍内置 HITL 防护的谨慎取向形成反差。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1 仓库（Chieko-Seren/ARIES）；数据源=gh api 元数据+GitHub 仓库页；年份=2025-2026; dual_source=true"
+    },
+    {
+      "id": "c-frontier-05",
+      "text": "论文 Automatic Root Cause Analysis via Large Language Models for Cloud Incidents（RCACopilot，微软）：arXiv 编号 2305.15778【原文】（arXiv API 返回 published=2023-05-25T06:44:50Z），Crossref 收录 DOI 10.1145/3627703.3629553【原文】（题名与 arXiv 完全一致，container 为 EuroSys 2024 论文集，issued=2024-04-22）。摘要自述【摘要】：『We evaluate RCACopilot using a real-world dataset consisting of a year's worth of incidents from Microsoft. Our evaluation demonstrates that RCACopilot achieves RCA accuracy up to 0.766.』『the diagnostic information collection component of RCACopilot has been successfully in use at Microsoft for over four years』。skeptic 提示：0.766 为『up to』最优值而非平均表现，且评估载体是单一企业内部事件数据集，外部无法复现；但『在微软使用超过四年』是本维度少见的真实生产部署背书。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1 论文（RCACopilot）；数据源=arXiv API+Crossref DOI；年份=2023-2024; dual_source=true"
+    },
+    {
+      "id": "c-frontier-06",
+      "text": "论文 In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach：arXiv 编号 2602.13156【原文】（arXiv API 返回 published=2026-02-13T18:09:30Z），Crossref 收录 DOI 10.1609/aaaiss.v9i1.42938【原文】（题名与 arXiv 一致，container 为 Proceedings of the AAAI Symposium Series，issued=2026-06-23）。摘要自述【摘要】：『our agent integrates four functionalities, perception, reasoning, planning, and action, into one lightweight LLM (14b model)』『Our agentic approach is free of modeling and can run on commodity hardware.』skeptic 提示：发表载体为 AAAI Symposium Series（研讨会辑）而非主会，评审强度相对弱；摘要宣称免建模、可跑普通硬件，但摘要未给出与基线的量化对比数字，效果主张需回源正文与实验设置核验。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 论文；数据源=arXiv API+Crossref DOI；年份=2026; dual_source=true"
+    },
+    {
+      "id": "c-frontier-07",
+      "text": "论文 Multi-Agent Collaboration in Incident Response with Large Language Models：arXiv 编号 2412.00652【原文】（arXiv API 返回 published=2024-12-01T03:12:26Z，当前版本 v2）。摘要自述【摘要】：『This paper explores the application of LLM-based multi-agent collaboration using the Backdoors & Breaches framework, a tabletop game designed for cybersecurity training』。Crossref 按 DOI/题名检索未命中本论文（检索前三条为 AutoBnB、TechRxiv 预印本、CAC 会议其他论文，均非本作），即未检出该论文的 DOI 记录【原文，负证据】。skeptic 提示：评估载体是网络安全训练用桌面推演游戏而非真实事故流，结论外推到生产 IR 场景的证据链薄弱；该论文单通道（无 Crossref/DOI），双源互证不成立。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 论文；数据源=arXiv API+Crossref 题名检索（未见本论文 DOI）；年份=2024; dual_source=false"
+    },
+    {
+      "id": "c-frontier-08",
+      "text": "论文 Large Language Models are Autonomous Cyber Defenders：arXiv 编号 2505.04843【原文】（arXiv API 返回 published=2025-05-07T22:42:37Z，其 doi 字段=10.1109/CAI64502.2025.00195），Crossref 收录 DOI 10.1109/cai64502.2025.00195【原文】（题名与 arXiv 一致，container 为 2025 IEEE Conference on Artificial Intelligence，issued=2025-05-05），arXiv 与 Crossref 两条通道的 DOI 互相印证。摘要自述【摘要】：『In this paper, we show the first study on how LLMs perform in multi-agent ACD environments by proposing a new integration to the CybORG CAGE 4 environment』。skeptic 提示：评估载体是 CybORG CAGE 4 仿真靶场而非生产系统；论文自认这是 LLM 在多智能体 ACD 环境的首次评估，结论外推到真实 Linux/SRE 运维场景缺乏直接证据。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1 论文；数据源=arXiv API+Crossref DOI；年份=2025; dual_source=true"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-frontier-01", "url": "https://api.github.com/repos/usepr/eva", "title": "GitHub API (gh api 元数据)", "tier": 1},
+    {"claim_id": "c-frontier-01", "url": "https://github.com/usepr/eva", "title": "GitHub 仓库页", "tier": 1},
+    {"claim_id": "c-frontier-02", "url": "https://api.github.com/repos/Eilen6316/LinuxAgent", "title": "GitHub API (gh api 元数据)", "tier": 1},
+    {"claim_id": "c-frontier-02", "url": "https://github.com/Eilen6316/LinuxAgent", "title": "GitHub 仓库页", "tier": 1},
+    {"claim_id": "c-frontier-03", "url": "https://api.github.com/repos/extractumio/ag3ntum", "title": "GitHub API (gh api 元数据)", "tier": 1},
+    {"claim_id": "c-frontier-03", "url": "https://github.com/extractumio/ag3ntum", "title": "GitHub 仓库页", "tier": 1},
+    {"claim_id": "c-frontier-04", "url": "https://api.github.com/repos/Chieko-Seren/ARIES", "title": "GitHub API (gh api 元数据)", "tier": 1},
+    {"claim_id": "c-frontier-04", "url": "https://github.com/Chieko-Seren/ARIES", "title": "GitHub 仓库页", "tier": 1},
+    {"claim_id": "c-frontier-05", "url": "https://export.arxiv.org/api/query?search_query=ti:%22Automatic+Root+Cause+Analysis+via+Large+Language+Models+for+Cloud+Incidents%22&max_results=5", "title": "arXiv API (Atom)", "tier": 1},
+    {"claim_id": "c-frontier-05", "url": "https://api.crossref.org/works/10.1145/3627703.3629553", "title": "Crossref API (DOI 记录)", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://export.arxiv.org/api/query?id_list=2602.13156", "title": "arXiv API (Atom)", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://api.crossref.org/works/10.1609/aaaiss.v9i1.42938", "title": "Crossref API (DOI 记录)", "tier": 1},
+    {"claim_id": "c-frontier-07", "url": "https://export.arxiv.org/api/query?id_list=2412.00652", "title": "arXiv API (Atom)", "tier": 1},
+    {"claim_id": "c-frontier-07", "url": "https://api.crossref.org/works?query.bibliographic=Multi-Agent+Collaboration+in+Incident+Response+with+Large+Language+Models&rows=3", "title": "Crossref API (题名检索，负证据：未见本论文 DOI)", "tier": 1},
+    {"claim_id": "c-frontier-08", "url": "https://export.arxiv.org/api/query?search_query=ti:%22Large+Language+Models+are+Autonomous+Cyber+Defenders%22&max_results=5", "title": "arXiv API (Atom)", "tier": 1},
+    {"claim_id": "c-frontier-08", "url": "https://api.crossref.org/works/10.1109/cai64502.2025.00195", "title": "Crossref API (DOI 记录)", "tier": 1}
+  ]
+}

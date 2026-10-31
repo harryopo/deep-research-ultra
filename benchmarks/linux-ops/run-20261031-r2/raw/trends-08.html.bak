@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<title>AI SRE: How AI Agents Are Reshaping Site Reliability in 2026 | Nova AI Ops</title>
+<link rel="canonical" href="https://novaaiops.com/ai-sre">
+
+<meta name="description" content="AI SRE in 2026: where AI changes site reliability work, how to evaluate platforms, the tools landscape, ROI math, and a 90-day rollout plan. The complete guide from Nova AI Ops.">
+<meta name="keywords" content="AI SRE, AI for SRE, AI SRE tools, AI incident response, AI on-call, AI for site reliability, best AI SRE platform 2026, AI SRE platform, Nova AI Ops">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nova AI Ops">
+<meta property="og:url" content="https://novaaiops.com/ai-sre">
+<meta property="og:title" content="AI SRE: How AI Agents Are Reshaping Site Reliability in 2026">
+<meta property="og:description" content="The complete guide to AI SRE in 2026. The five places AI is reshaping the work, how to evaluate platforms, the tools landscape, ROI math, and a 90-day rollout plan.">
+<meta property="og:image" content="https://novaaiops.com/aiteam.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@NovaAiOps">
+<meta name="twitter:title" content="AI SRE: How AI Agents Are Reshaping Site Reliability in 2026">
+<meta name="twitter:description" content="The complete guide to AI SRE in 2026. Where AI is reshaping the work, how to evaluate platforms, ROI math, and a 90-day rollout.">
+<meta name="twitter:image" content="https://novaaiops.com/aiteam.png">
+
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/inter/inter.css">
+<link rel="stylesheet" href="/shared.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+ {
+ "@type": "Article",
+ "@id": "https://novaaiops.com/ai-sre#article",
+ "headline": "AI SRE: How AI Agents Are Reshaping Site Reliability in 2026",
+ "description": "The complete guide to AI SRE in 2026. The five places AI is reshaping the work, the tools landscape, ROI math, a 90-day rollout plan, and a 10-point evaluation checklist.",
+ "author": { "@type": "Person", "name": "Dr. Samson Tanimawo" },
+ "publisher": { "@id": "https://novaaiops.com/#organization" },
+ "datePublished": "2026-04-25",
+ "dateModified": "2026-04-25",
+ "mainEntityOfPage": { "@type": "WebPage", "@id": "https://novaaiops.com/ai-sre" },
+ "image": "https://novaaiops.com/aiteam.png",
+ "about": ["Site Reliability Engineering", "Artificial Intelligence", "AIOps", "Incident Response", "On-Call Management"],
+ "articleSection": "AI SRE",
+ "inLanguage": "en-US"
+ },
+ {
+ "@type": "FAQPage",
+ "@id": "https://novaaiops.com/ai-sre#faq",
+ "mainEntity": [
+ { "@type": "Question", "name": "What is AI SRE?", "acceptedAnswer": { "@type": "Answer", "text": "AI SRE is the practice of applying AI, primarily large language models and specialized agents, to the work of site reliability engineering: detection, diagnosis, runbook execution, on-call response, and postmortem authorship. The category covers everything from ML-assisted alerting at one end to fully autonomous agentic platforms at the other." } },
+ { "@type": "Question", "name": "How is AI SRE different from AIOps?", "acceptedAnswer": { "@type": "Answer", "text": "AIOps is a 2010s category focused on machine learning for alert correlation and anomaly detection. AI SRE is the 2024+ category that adds modern LLMs, tool-use, and agentic execution on top of that signal layer. Think of AIOps as 'better alerts for humans' and AI SRE as 'AI that does the work humans were paged for.'" } },
+ { "@type": "Question", "name": "What are the best AI SRE tools in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "The 2026 landscape splits into four lanes: agent-native platforms (Nova AI Ops), AIOps-with-AI retrofits (PagerDuty AIOps, BigPanda, Datadog AI Assistant, Dynatrace Davis CoPilot), incident-response-with-AI (incident.io, Rootly, FireHydrant), and runbook-automation specialists (Shoreline, OpsLevel). The right pick depends on whether you want AI as a feature on top of your existing stack or as the operator of a new stack." } },
+ { "@type": "Question", "name": "Does AI SRE replace SREs?", "acceptedAnswer": { "@type": "Answer", "text": "No. It compresses the routine work, page acknowledgment, log drilldown, runbook execution, postmortem drafting, so the human SREs spend their time on policy, novel failure modes, architecture, and cross-team coordination. The role moves up the stack but does not disappear." } },
+ { "@type": "Question", "name": "What is the ROI of AI SRE?", "acceptedAnswer": { "@type": "Answer", "text": "Two compounding levers: hours returned per week (typically 12 to 25 hours per SRE on a team that adopts AI SRE for triage and routine remediation) and on-call attrition reduction (the cost of replacing one senior SRE who quits is 6 to 12 months of platform cost at most pricing tiers). The ROI is rarely about per-incident savings, it is about the talent retention math." } },
+ { "@type": "Question", "name": "How do I evaluate an AI SRE platform?", "acceptedAnswer": { "@type": "Answer", "text": "A 10-point checklist: (1) what AI tasks does it actually execute autonomously, (2) what is the trust model and revocation path, (3) which clouds and OSes are first-class, (4) what is the audit format, (5) what is the policy graph model, (6) does the platform read or write production state, (7) what is the integration surface, (8) what is the cold-start time on a new service, (9) how does it handle novel incidents, (10) what is the per-engineer pricing at your team size." } },
+ { "@type": "Question", "name": "Is AI SRE safe for production?", "acceptedAnswer": { "@type": "Answer", "text": "Safe AI SRE depends on three controls: a policy envelope enforced at execution time, per-agent per-action trust scores, and an immutable audit ledger. Platforms that ship all three can be safely scaled to autonomous remediation on routine incidents. Platforms that ship none should be kept advisory-only." } },
+ { "@type": "Question", "name": "How long does AI SRE take to deploy?", "acceptedAnswer": { "@type": "Answer", "text": "Time-to-value depends on adoption depth. AI-assisted alerting and chat-based triage can deliver value within a week. Agentic auto-remediation with policy enforcement typically takes 60 to 90 days, because it requires policy authorship, runbook curation, and trust-score warm-up before agents earn autonomous authority." } },
+ { "@type": "Question", "name": "What is the difference between AI SRE and Agentic SRE?", "acceptedAnswer": { "@type": "Answer", "text": "AI SRE is the broad umbrella, any application of AI to SRE work. Agentic SRE is a specific architecture within that category, where specialized AI agents own the full operational loop within a policy envelope. Every Agentic SRE platform is an AI SRE platform; not every AI SRE platform is agentic." } },
+ { "@type": "Question", "name": "What metrics should I track to measure AI SRE success?", "acceptedAnswer": { "@type": "Answer", "text": "Five honest metrics: auto-resolution rate, mean time to triage, engineer-hours returned per week, on-call page count per engineer per week, and rollback rate on autonomous actions. Skip vanity metrics like 'anomalies detected by AI' which measure activity, not outcomes." } }
+ ]
+ },
+ {
+ "@type": "SoftwareApplication",
+ "@id": "https://novaaiops.com/#softwareapplication",
+ "name": "Nova AI Ops",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web, Linux, Windows, macOS",
+ "description": "Nova AI Ops is the Multi Agent Operating System for SRE, DevOps, and Reliability Teams. 100+ specialized AI agents across 12 teams that detect, diagnose, and auto-resolve incidents across AWS, GCP, Azure, Linux, and Windows.",
+ "url": "https://novaaiops.com",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+ },
+ {
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://novaaiops.com/" },
+ { "@type": "ListItem", "position": 2, "name": "AI SRE", "item": "https://novaaiops.com/ai-sre" }
+ ]
+ }
+ ]
+}
+</script>
+
+<style>
+.agentic-sre-page{padding:140px 32px 80px;background:#ffffff;min-height:100vh;}
+.asre-wrap{max-width:880px;margin:0 auto;}
+.asre-breadcrumb{font-size:13px;color:#64748b;margin-bottom:20px;}
+.asre-breadcrumb a{color:#3dbb00;text-decoration:none;font-weight:600;}
+.asre-breadcrumb a:hover{text-decoration:underline;}
+.asre-header{text-align:center;max-width:780px;margin:0 auto 48px;}
+.asre-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:0;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;background:#ffffff;color:#3dbb00;margin-bottom:18px;border:1px solid rgba(88,217,0,0.65);}
+.asre-kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:#15803d;box-shadow:none;}
+.asre-header h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;color:#0f172a;line-height:1.12;margin-bottom:16px;letter-spacing:-0.02em;}
+.asre-header h1 em{font-style:normal;background:linear-gradient(135deg,#58d900 0%,#22c55e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.asre-lede{font-size:18px;color:#475569;line-height:1.6;max-width:680px;margin:0 auto;}
+.asre-meta{display:flex;gap:20px;justify-content:center;margin-top:20px;font-size:13px;color:#64748b;flex-wrap:wrap;}
+.asre-meta span{display:inline-flex;align-items:center;gap:6px;}
+.asre-meta span::before{content:'•';color:#58d900;}
+.asre-meta span:first-child::before{content:'';}
+.asre-hero-img{max-width:880px;margin:0 auto 56px;border-radius:0;overflow:hidden;border:1px solid rgba(88,217,0,0.2);box-shadow:0 24px 60px rgba(15,23,42,0.08);}
+.asre-hero-img img{width:100%;height:auto;display:block;}
+.asre-toc{background:#fff;border:2px solid rgba(88,217,0,0.25);border-radius:0;padding:24px 28px;margin-bottom:48px;}
+.asre-toc h2{font-size:13px;font-weight:800;color:#3dbb00;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;}
+.asre-toc ol{list-style:none;counter-reset:toc;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;}
+.asre-toc li{counter-increment:toc;font-size:14px;padding-left:28px;position:relative;}
+.asre-toc li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;top:2px;font-size:11px;font-weight:800;color:#58d900;background:#ffffff;border-radius:0;padding:2px 6px;}
+.asre-toc a{color:#334155;text-decoration:none;line-height:1.5;}
+.asre-toc a:hover{color:#22c55e;}
+.asre-body h2{font-size:clamp(24px,3vw,32px);font-weight:800;color:#0f172a;line-height:1.2;margin:56px 0 18px;letter-spacing:-0.01em;scroll-margin-top:90px;}
+.asre-body h2::before{content:'';display:block;width:44px;height:4px;background:#58d900;border-radius:0;margin-bottom:16px;}
+.asre-body h3{font-size:20px;font-weight:700;color:#0f172a;margin:32px 0 10px;}
+.asre-body p{font-size:16.5px;color:#334155;line-height:1.75;margin-bottom:16px;}
+.asre-body p strong{color:#0f172a;font-weight:700;}
+.asre-body a{color:#22c55e;font-weight:600;text-decoration:underline;text-decoration-color:rgba(34,197,94,0.3);text-underline-offset:3px;}
+.asre-body a:hover{text-decoration-color:#22c55e;}
+.asre-body ul,.asre-body ol{margin:12px 0 20px 0;padding-left:22px;}
+.asre-body li{font-size:16.5px;color:#334155;line-height:1.7;margin-bottom:8px;}
+.asre-body li strong{color:#0f172a;}
+.asre-callout{background:#fff;border-left:4px solid #58d900;padding:20px 24px;border-radius:0;margin:24px 0;box-shadow:0 2px 8px rgba(15,23,42,0.04);}
+.asre-callout p{margin-bottom:0;font-size:15.5px;color:#334155;}
+.asre-callout strong{color:#0f172a;}
+.asre-table{width:100%;border-collapse:separate;border-spacing:0;margin:24px 0 28px;font-size:14.5px;background:#fff;border-radius:0;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.05);border:1px solid rgba(15,23,42,0.08);}
+.asre-table th,.asre-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(15,23,42,0.06);}
+.asre-table thead th{background:#ffffff;color:#0f172a;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;}
+.asre-table thead th:first-child{background:#ffffff;}
+.asre-table tbody tr:last-child td{border-bottom:none;}
+.asre-table tbody td:first-child{font-weight:700;color:#0f172a;width:22%;}
+.asre-table tbody tr:nth-child(even){background:#ffffff;}
+.asre-table .good{color:#15803d;font-weight:600;}
+.asre-table .bad{color:#b91c1c;font-weight:600;}
+.asre-table .mid{color:#a16207;font-weight:600;}
+.asre-cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0 32px;}
+.asre-cap{background:#fff;border:1px solid rgba(88,217,0,0.25);border-radius:0;padding:20px 22px;}
+.asre-cap h4{font-size:15px;font-weight:800;color:#0f172a;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.asre-cap h4 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:#58d900;color:#000;font-size:12px;font-weight:900;border-radius:0;flex-shrink:0;}
+.asre-cap p{font-size:14px;color:#475569;line-height:1.65;margin:0;}
+.asre-teams{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 28px;}
+.asre-team{background:#fff;border:1px solid rgba(88,217,0,0.2);border-radius:0;padding:12px 14px;}
+.asre-team .name{font-size:13px;font-weight:700;color:#0f172a;}
+.asre-team .count{font-size:11px;color:#64748b;margin-top:2px;}
+.asre-team .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+.asre-eval{background:#fff;border:2px solid rgba(88,217,0,0.3);border-radius:0;padding:28px 32px;margin:24px 0;}
+.asre-eval ol{counter-reset:eval;list-style:none;padding:0;margin:0;}
+.asre-eval li{counter-increment:eval;padding-left:40px;position:relative;font-size:15.5px;color:#334155;line-height:1.65;margin-bottom:14px;}
+.asre-eval li::before{content:counter(eval);position:absolute;left:0;top:0;width:26px;height:26px;background:#58d900;color:#000;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;border-radius:0;}
+.asre-final-cta{background:#ffffff;border-radius:0;padding:56px 48px;text-align:center;margin:72px 0 40px;color:#0f172a;}
+.asre-final-cta h2{font-size:clamp(22px,2.7vw,30px);font-weight:800;color:#0f172a;line-height:1.2;margin:0 0 14px;letter-spacing:-0.01em;}
+.asre-final-cta h2::before{display:none;}
+.asre-final-cta p{font-size:16.5px;color:#475569;line-height:1.6;max-width:560px;margin:0 auto 28px;}
+.asre-final-cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.asre-final-cta a{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:0;font-size:14px;font-weight:700;text-decoration:none;transition:transform 0.2s,filter 0.2s;}
+.asre-final-cta a.primary{background:#58d900;color:#000;}
+.asre-final-cta a.secondary{background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;}
+.asre-final-cta a:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.asre-midcta{background:#ffffff;border:1px solid rgba(88,217,0,0.9);border-radius:0;padding:20px 24px;margin:32px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.asre-midcta p{margin:0;font-size:14.5px;color:#0f172a;font-weight:600;}
+.asre-midcta a{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:0;background:#ffffff;color:#0f172a;font-size:13px;font-weight:700;text-decoration:none;transition:transform 0.2s;}
+.asre-midcta a:hover{transform:translateY(-2px);}
+.asre-faq{margin:24px 0;}
+.asre-faq details{background:#fff;border:1px solid rgba(88,217,0,0.65);border-radius:0;margin-bottom:10px;overflow:hidden;}
+.asre-faq details[open]{border-color:rgba(88,217,0,0.4);box-shadow:0 2px 8px rgba(15,23,42,0.05);}
+.asre-faq summary{padding:18px 22px;cursor:pointer;font-weight:700;color:#0f172a;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.asre-faq summary::-webkit-details-marker{display:none;}
+.asre-faq summary::after{content:'+';color:#58d900;font-size:20px;font-weight:600;transition:transform 0.2s;flex-shrink:0;}
+.asre-faq details[open] summary::after{content:'–';}
+.asre-faq .faq-a{padding:0 22px 20px;color:#475569;font-size:15.5px;line-height:1.7;}
+.asre-share{display:flex;gap:12px;justify-content:center;margin-top:32px;}
+.asre-share a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:0;background:#fff;color:#475569;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(15,23,42,0.1);transition:all 0.2s;}
+.asre-share a:hover{color:#22c55e;border-color:rgba(88,217,0,0.4);}
+@media (max-width:768px){
+ .asre-toc ol{grid-template-columns:1fr;}
+ .asre-cap-grid{grid-template-columns:1fr;}
+ .asre-teams{grid-template-columns:repeat(2,1fr);}
+ .asre-table{font-size:13px;}
+ .asre-table th,.asre-table td{padding:10px 12px;}
+ .asre-final-cta{padding:40px 28px;}
+}
+
+/* ─── Dark theme override (matches /blog editorial palette) ─────────── */
+.agentic-sre-page{
+  background:#ffffff !important;
+  color:#0f172a !important;
+  position:relative;
+  isolation:isolate;
+}
+.agentic-sre-page::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:none; /* green washes removed 2026-07-03: page stays white like the homepage */
+}
+.asre-breadcrumb{color:#64748b !important;}
+.asre-breadcrumb a{color:#15803d !important;}
+.asre-kicker{background:#ffffff !important;color:#15803d !important;border-color:rgba(15,23,42,0.12) !important;}
+.asre-header h1{color:#0f172a !important;}
+.asre-header h1 em{background:none !important;-webkit-text-fill-color:#15803d !important;color:#15803d !important;}
+.asre-lede{color:#475569 !important;}
+.asre-meta{color:#64748b !important;}
+.asre-hero-img{border:1px solid rgba(15,23,42,0.10) !important;box-shadow:none !important;}
+.asre-toc{background:#ffffff !important;border:1px solid rgba(15,23,42,0.10) !important;box-shadow:none !important;}
+.asre-toc h2{color:#15803d !important;}
+.asre-toc li::before{color:#15803d !important;background:#ffffff !important;}
+.asre-toc a{color:#1e293b !important;}
+.asre-toc a:hover{color:#15803d !important;}
+.asre-body h2{color:#0f172a !important;}
+.asre-body h2::before{background:#15803d !important;box-shadow:none;}
+.asre-body h3{color:#0f172a !important;}
+.asre-body p{color:#475569 !important;}
+.asre-body p strong{color:#0f172a !important;}
+.asre-body li{color:#475569 !important;}
+.asre-body li strong{color:#0f172a !important;}
+.asre-body a{color:#15803d !important;text-decoration-color:#16a34a !important;}
+.asre-body a:hover{color:#15803d !important;text-decoration-color:#15803d !important;}
+.asre-callout{background:#ffffff !important;border:1px solid rgba(15,23,42,0.10) !important;border-left:3px solid #15803d !important;box-shadow:none !important;}
+.asre-callout p{color:#1e293b !important;}
+.asre-callout strong{color:#0f172a !important;}
+.asre-table{background:#ffffff !important;border:1px solid rgba(15,23,42,0.10) !important;box-shadow:none !important;}
+.asre-table thead th{background:#ffffff !important;color:#15803d !important;}
+.asre-table th,.asre-table td{border-bottom-color:rgba(15,23,42,0.08) !important;color:#1e293b !important;}
+.asre-table tbody td:first-child{color:#0f172a !important;}
+.asre-table tbody tr:nth-child(even){background:#ffffff !important;}
+.asre-table .good{color:#15803d !important;}
+.asre-table .bad{color:#b91c1c !important;}
+.asre-table .mid{color:#a16207 !important;}
+.asre-cap{background:#ffffff !important;border:1px solid rgba(15,23,42,0.10) !important;box-shadow:none !important;}
+.asre-cap h4{color:#0f172a !important;}
+.asre-cap h4 .num{background:#15803d !important;color:#ffffff !important;box-shadow:none;}
+.asre-cap p{color:#475569 !important;}
+.asre-teams .asre-team{background:#ffffff !important;border:1px solid rgba(88,217,0,0.20) !important;}
+.asre-team .name{color:#0f172a !important;}
+.asre-team .count{color:#64748b !important;}
+.asre-eval{background:#ffffff !important;border:1px solid rgba(15,23,42,0.10) !important;box-shadow:none !important;}
+.asre-eval li{color:#1e293b !important;}
+.asre-midcta{background:#ffffff !important;border:1px solid rgba(88,217,0,0.9) !important;}
+.asre-midcta p{color:#0f172a !important;}
+.asre-midcta a{background:#58d900 !important;color:#04140a !important;}
+.asre-final-cta{background:#ffffff !important;border:1px solid rgba(15,23,42,0.10) !important;box-shadow:none !important;}
+.asre-faq details{background:#ffffff !important;border:1px solid rgba(88,217,0,0.65) !important;}
+.asre-faq details[open]{border-color:rgba(15,23,42,0.16) !important;box-shadow:none !important;}
+.asre-faq summary{color:#0f172a !important;}
+.asre-faq summary::after{color:#15803d !important;}
+.asre-faq .faq-a{color:#475569 !important;}
+.asre-share a{background:#ffffff !important;color:#475569 !important;border:1px solid rgba(88,217,0,0.20) !important;}
+.asre-share a:hover{color:#15803d !important;border-color:rgba(88,217,0,0.50) !important;}
+</style>
+<style id="final-cta-dark-revert">
+/* Founder request 2026-06-12: the final CTA container keeps its original
+   dark green-gradient design on the white pages (reverted from the white
+   theme pass; rest of each page stays light). Skin rules lifted verbatim
+   from the pre-batch-1 dark theme block. Structural rules (padding, .btns
+   layout, button shape) are theme-independent and still come from the
+   light theme block above; only the colors are re-pinned here. */
+.asre-final-cta{background:#ffffff !important;border:1px solid rgba(15,23,42,0.10) !important;box-shadow:none !important;color:#0f172a !important;}
+.asre-final-cta h2{color:#0f172a !important;}
+.asre-final-cta p{color:#475569 !important;}
+.asre-final-cta a.primary{background:#58d900 !important;color:#000 !important;}
+.asre-final-cta a.secondary{background:#ffffff !important;color:#0f172a !important;border:1px solid #e2e8f0 !important;}
+</style>
+<style id="footer-canonical-synced">
+/* Footer CSS synced from src/index.html. Do not edit here; edit homepage inline styles */
+nav img,.nav img,.navbar img,.footer img,.footer-social img,.proof-logos img,.unified-card.with img,#promoBannerImg,img[width="1"],img[height="1"],svg{transition: none !important;cursor: auto !important;}
+nav img:hover,.nav img:hover,.navbar img:hover,.footer img:hover,.footer-social img:hover,.proof-logos img:hover,.unified-card.with img:hover,#promoBannerImg:hover{transform: none !important;box-shadow: 0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(88,217,0,0.15) !important;}
+.footer-top-half{padding: 0;background: #0f172a;}
+.footer-inner{max-width: 100%;margin: 0;padding: 0;display: grid;grid-template-columns: minmax(280px,5fr) 7fr;gap: 0;align-items: stretch;}
+.footer-image-half{position: relative;background: #000;overflow: hidden;border-right: 4px solid #58d900;box-shadow: none;}
+.footer-image-half img{width: 100%;height: 100%;display: block;object-fit: contain;object-position: center;max-width: 100%;max-height: 100%;}
+.footer-image-half::after{content: '';position: absolute;inset: 0;background: linear-gradient(90deg,transparent 70%,rgba(15,23,42,0.4) 100%);pointer-events: none;}
+.footer-links-half{padding: 48px 56px 40px;display: flex;flex-direction: column;gap: 14px;align-content: start;justify-content: flex-start;overflow: visible;background: radial-gradient(ellipse at top right,rgba(88,217,0,0.08) 0%,transparent 50%),#0f172a;position: relative;}
+.footer-links-eyebrow{font-size: 11px;font-weight: 800;text-transform: uppercase;letter-spacing: 0.15em;color: #58d900;margin: 0 0 8px;display: flex;align-items: center;gap: 10px;}
+.footer-links-eyebrow::before{content: '';width: 24px;height: 2px;background: #58d900;border-radius: 0;}
+.footer-links-headline{font-family: 'Helvetica Neue',Arial,sans-serif;font-size: 18px;font-weight: 900;color: #fff;margin: 0 0 0;line-height: 1.15;letter-spacing: -0.02em;max-width: 520px;}
+.footer-links-headline span{color: #58d900;}
+.footer-links-grid{display: grid;grid-template-columns: repeat(3,1fr);gap: 24px;}
+.footer-col h5{font-size: 11px;font-weight: 800;text-transform: uppercase;letter-spacing: 0.18em;color: #58d900;margin: 0 0 20px;padding: 0 0 12px;border-bottom: 1px solid rgba(88,217,0,0.2);position: relative;}
+.footer-col h5::after{content: '';position: absolute;bottom: -1px;left: 0;width: 24px;height: 2px;background: #58d900;border-radius: 0;}
+.footer-col a{display: flex;align-items: center;font-size: 14px;color: rgba(255,255,255,0.65);text-decoration: none;padding: 8px 0;transition: all 0.25s cubic-bezier(0.4,0,0.2,1);font-weight: 500;position: relative;gap: 8px;}
+.footer-col a::before{content: '→';color: #58d900;opacity: 0;transform: translateX(-8px);transition: all 0.25s cubic-bezier(0.4,0,0.2,1);font-weight: 700;font-size: 13px;}
+.footer-col a:hover{color: #fff;transform: translateX(4px);}
+.footer-col a:hover::before{opacity: 1;transform: translateX(0);}
+.footer-divider{height: 1px;background: #58d900;max-width: 100%;margin: 0;}
+.footer-bottom-half{background: #ffffff;padding: 24px 48px;}
+.footer-bottom{max-width: 1100px;margin: 0 auto;padding: 0;border-top: none;display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 16px;}
+.footer-bottom p{font-size: 13px;color: #0f172a;}
+.footer-social{display: flex;gap: 16px;}
+.footer-social a{color: #58d900;transition: color 0.2s,transform 0.2s;display: flex;}
+.footer-social a:hover{color: #4cc200;transform: translateY(-2px);}
+.footer-image-half{display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr;}
+.footer-image-half > .footer-slide{grid-column: 1; grid-row: 1;
+ width: 100%; height: 100%;
+ object-fit: contain; object-position: center;}
+.footer-compare-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:0;background:linear-gradient(135deg,rgba(159,232,112,0.08),rgba(88,217,0,0.04));border:1px solid rgba(159,232,112,0.35);color:#9fe870 !important;font-size:13px;font-weight:800;letter-spacing:0.02em;text-decoration:none;transition:transform 0.35s cubic-bezier(.2,.7,.2,1),border-color 0.35s ease,background 0.35s ease,box-shadow 0.35s ease;}
+.footer-compare-btn svg{width:14px;height:14px;transition:transform 0.3s ease;}
+.footer-compare-btn:hover{transform:translateY(-2px);border-color:rgba(159,232,112,0.65);background:linear-gradient(135deg,rgba(159,232,112,0.14),rgba(88,217,0,0.07));box-shadow:none;}
+.footer-compare-btn:hover svg{transform:translateX(3px);}
+.footer-community-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:0;background:linear-gradient(135deg,rgba(88,217,0,0.10),rgba(88,217,0,0.04));border:1px solid rgba(88,217,0,0.45);color:#9fe870 !important;font-size:13px;font-weight:800;letter-spacing:0.02em;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);transition:transform 0.35s cubic-bezier(.2,.7,.2,1),border-color 0.3s ease,background 0.3s ease,box-shadow 0.3s ease,color 0.3s ease;overflow:hidden;}
+.footer-community-btn::before{content:"";position:absolute;inset:-1px;border-radius:0;padding:1px;background:linear-gradient(135deg,rgba(88,217,0,0.55),rgba(159,232,112,0.15) 40%,rgba(88,217,0,0.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity 0.3s ease;pointer-events:none;}
+.footer-community-btn:hover::before{opacity:1;}
+.footer-community-btn:hover{transform:translateY(-2px);border-color:rgba(88,217,0,0.7);background:linear-gradient(135deg,rgba(88,217,0,0.18),rgba(88,217,0,0.08));color:#ceff9a !important;box-shadow:0 0 0 1px rgba(88,217,0,0.25),inset 0 1px 0 rgba(255,255,255,0.08);}
+.footer-community-btn .fc-ico{width:15px;height:15px;transition:transform 0.35s ease;}
+.footer-community-btn:hover .fc-ico{transform:scale(1.08);}
+.footer-community-btn .arrow{width:14px;height:14px;transition:transform 0.3s ease;}
+.footer-community-btn:hover .arrow{transform:translateX(3px);}
+.footer-community-btn .fc-live-dot{width:7px;height:7px;border-radius:50%;background:#58d900;box-shadow:0 0 0 0 rgba(88,217,0,0.7);animation:fc-live-pulse 1.8s ease-in-out infinite;flex-shrink:0;margin-left:-2px;}
+.footer-col h5{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.18em;margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid rgba(88,217,0,0.18);position:relative;}
+.footer-col h5 span{background:linear-gradient(135deg,#ceff9a 0%,#9fe870 40%,#58d900 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+.footer-col h5 svg{width:14px;height:14px;color:#58d900;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(88,217,0,0.35));}
+.footer-col h5::after{content:'';position:absolute;bottom:-1px;left:0;width:28px;height:2px;background:linear-gradient(90deg,#9fe870,#58d900);border-radius:0;box-shadow:none;}
+.footer-col a{font-size:13.5px;letter-spacing:-0.003em;font-weight:500;line-height:1.35;}
+.footer-col a .ext-ico{width:10px;height:10px;opacity:0.45;transition:opacity 0.25s ease,transform 0.25s ease;margin-left:2px;flex-shrink:0;}
+.footer-col a:hover .ext-ico{opacity:1;transform:translate(2px,-2px);}
+.footer-col a.footer-signin{display:inline-flex;align-self:flex-start;margin-top:10px;padding:7px 15px;border-radius:0;border:1px solid rgba(88,217,0,0.38);background:linear-gradient(135deg,rgba(88,217,0,0.10),rgba(88,217,0,0.03));color:#9fe870;font-weight:700;font-size:12.5px;letter-spacing:0.01em;gap:0;transition:transform 0.3s ease,border-color 0.3s ease,background 0.3s ease,color 0.3s ease;}
+.footer-col a.footer-signin::before{display:none;}
+.footer-col a.footer-signin:hover{transform:translateY(-1px);border-color:rgba(88,217,0,0.75);background:linear-gradient(135deg,rgba(88,217,0,0.20),rgba(88,217,0,0.07));color:#fff;}
+.footer-plan-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;font-family:'Inter',-apple-system,sans-serif;}
+@media (max-width: 900px){.footer-inner{grid-template-columns: 1fr;min-height: auto;}.footer-image-half{border-right: none;border-bottom: 4px solid #58d900;}.footer-image-half img{height: 280px;}.footer-links-half{padding: 48px 32px;grid-template-columns: 1fr 1fr;}}
+@media (max-width: 480px){body{overflow-x: hidden;}.nav{padding: 0 12px;}.nav-inner{height: 60px;}.nav-logo-block img{height: 40px;}.nav-logo-wordmark em,.nav-logo-wordmark strong{font-size: 22px;}.nav-cta{padding:7px 14px;font-size:0;gap:0;}.nav-cta::before{content:"Try Nova";font-size:11px;font-weight:700;letter-spacing:0;color:inherit;}.nav-cta svg{display:none;}.nav-btn-demo{padding: 6px 12px;font-size: 10px;}.nav-btn-demo svg{display: none;}.nav-links.open{padding: 70px 16px 24px;}section{padding-left: 16px;padding-right: 16px;}.hero{padding: 110px 16px 60px;}.hero .section-title{font-size: clamp(24px,7vw,32px);}.unified-signal{padding: 60px 16px;}.unified-signal-heading{font-size: clamp(22px,5.5vw,32px);margin-bottom: 32px;}.unified-compare{gap: 16px;}.unified-card-label{font-size: 11px;padding: 4px 12px;}.tool-rows{gap: 6px;}.tool-row{gap: 6px;padding: 5px 8px;}.tool-pill{font-size: 9px;padding: 3px 8px;}.features{padding: 60px 16px;}.feature-row{padding: 32px 0;}.feature-timeline::before{display: none;}.feature-row::before{display: none;}.section-title{font-size: clamp(22px,5vw,32px);}.section-desc{font-size: 14px;}.capabilities-grid{grid-template-columns: 1fr;gap: 16px;}.capability-card{padding: 24px 20px;}.gallery{padding: 60px 16px;}.gallery-item{width: 80vw;max-width: 300px;}.gallery-item img{height: 180px;}.one-button-grid{gap: 24px;}.one-button-card img{border-radius: 0;}.stats .stats-grid{grid-template-columns: 1fr 1fr;gap: 16px;padding: 40px 16px;}.stat-item .stat-number{font-size: 32px;}.cta-banner{padding: 48px 20px;}.cta-banner h2{font-size: clamp(20px,5vw,28px);}.footer-bottom{flex-direction: column;gap: 8px;text-align: center;}.prod-panel-inner{gap: 24px;}.prod-panel-text h3{font-size: clamp(22px,5vw,30px);}.prod-benefits li{font-size: 13px;}.prod-screen-frame.large{max-width: 100%;}.live-dashboard-wrap{margin: 0 -16px;}.live-dashboard-frame{border-radius: 0;}.severity-meter{margin-top: 8px;}.scan-badge{font-size: 11px;padding: 6px 14px;}}
+@media (max-width: 1280px){
+ .sre-hero { padding: 90px 48px; }
+ .sre-hero-inner { gap: 0; }
+ .sre-hero-copy { padding: 36px 32px; }
+ .sre-hero-console { font-size: 11px; }
+ .features { padding: 80px 24px; }
+ .features-header { margin-bottom: 60px; }
+ .footer-links-half { padding: 60px 40px 48px; }
+}
+@media (max-width: 1024px){
+ .sre-hero { padding: 72px 32px; }
+ .sre-hero-copy { padding: 32px 24px; }
+ .unified-compare { gap: 24px; }
+ .unified-arrow svg { width: 80px; }
+ .features { padding: 64px 20px; }
+ .footer-links-grid { gap: 32px; }
+ .footer-links-half { padding: 48px 32px; }
+ .hero-v2-live { max-width: 100%; }
+ .hero-v2-live-row { font-size: 11px; gap: 8px; padding: 8px 10px; }
+ .proof-logos img { height: 28px !important; }
+ .nav-dropdown.platform-dd { min-width: 900px; }
+}
+@media (max-width: 1100px){
+ .footer-inner { grid-template-columns: 1fr; min-height: auto; }
+ .footer-image-half { border-right: none; border-bottom: 4px solid #58d900; }
+ .footer-image-half,
+ .footer-image-half .footer-slide { height: 240px; }
+ .footer-image-half .footer-slide { width: 100%; object-fit: cover; }
+ .footer-links-half { padding: 40px 24px; }
+ .footer-links-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+ .footer-links-headline { font-size: 22px; }
+}
+@media (max-width: 768px){
+ /* Hero section */
+ .hero.hero-v2 { padding: 100px 16px 80px; }
+ .hero.hero-v2 h1#heroHeadline { font-size: clamp(36px, 10vw, 56px); }
+ .hero.hero-v2 p#heroSubtitle.hero-sub { font-size: 15px; }
+ .hero.hero-v2 .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+ .hero.hero-v2 .hero-actions .btn-primary,
+ .hero.hero-v2 .hero-actions .btn-secondary,
+ .hero.hero-v2 .hero-actions .watch-demo-btn { width: 100%; justify-content: center; padding: 14px 20px; font-size: 14px; }
+ .hero-signup-inline { flex-direction: column !important; }
+ .hero-signup-inline input, .hero-signup-inline button { width: 100% !important; }
+
+ /* Trust bar */
+ .hero-v2-trust { flex-direction: column; align-items: center; gap: 10px; padding: 14px 20px; }
+ .hero-v2-trust-sep { display: none; }
+ .hero-v2-trust-item { gap: 6px; }
+
+ /* Live incident feed */
+ .hero-v2-live { padding: 14px 16px 10px; }
+ .hero-v2-live-row { font-size: 10px; gap: 6px; padding: 8px 10px; }
+ .hero-v2-live-svc { display: none; }
+ .hero-v2-live-msg { display: none; }
+
+ /* Unified Signal */
+ .unified-signal { padding: 48px 16px; }
+ .unified-signal-heading { font-size: clamp(28px, 8vw, 48px); margin-bottom: 32px; }
+
+ /* SRE Hero */
+ .sre-hero { padding: 48px 18px; margin-bottom: 48px; }
+ .sre-hero-title { font-size: clamp(24px, 7vw, 36px) !important; }
+ .sre-hero-copy { padding: 28px 20px; }
+ .sre-hero-console-title { font-size: 10px; }
+ .sre-hero-console-fleet-top { font-size: 9px; }
+
+ /* Features section */
+ .features { padding: 56px 16px; }
+ .features-header { margin-bottom: 40px; }
+ .features-header h2 { font-size: clamp(28px, 7vw, 42px); }
+ .features-header p { font-size: 15px; }
+
+ /* Feature dashboard frames */
+ .feat-dash-frame, .ai-fleet-frame { border-radius: 0; }
+ .feat-dash-chrome, .ai-fleet-chrome { padding: 8px 12px; gap: 8px; }
+ .feat-dash-url, .ai-fleet-url { font-size: 8px; padding: 3px 6px; }
+ .feat-dash-stats, .ai-fleet-stats { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 8px 12px; }
+ .feat-dash-stat-sep, .ai-fleet-stat-sep { display: none; }
+
+ /* Footer */
+ .footer-links-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+ .footer-links-headline { font-size: 20px; }
+ .footer-bottom { flex-direction: column; text-align: center; padding: 16px 20px; }
+ .footer-bottom-half { padding: 20px 24px; }
+ .footer-social { flex-wrap: wrap; justify-content: center; gap: 12px; }
+ .footer-status-row { padding: 14px 20px 0 !important; }
+ .hf-founder-cta { font-size: 12px; padding: 10px 18px; }
+
+ /* Feature split sections */
+ .features-split { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+ .features-split-visual { order: 2; }
+ .features-split-stats { justify-content: center; }
+}
+@media (max-width: 600px){
+ /* Global */
+ .container { padding: 0 14px; }
+ .container-lg { padding: 0 14px; }
+
+ /* Hero */
+ .hero.hero-v2 { padding: 90px 14px 60px; }
+ .hero.hero-v2 h1#heroHeadline { font-size: clamp(32px, 9vw, 48px); letter-spacing: -0.03em; }
+ .hero.hero-v2 p#heroSubtitle.hero-sub { font-size: 14px; margin-bottom: 28px; }
+ .hero-v2-eyebrow { font-size: 9px; padding: 7px 14px; }
+
+ /* Unified section */
+ .unified-compare { gap: 16px; }
+ .unified-card-label { font-size: 10px; padding: 5px 12px; }
+ .scan-counters { gap: 6px !important; }
+ .scan-counters > div { padding: 4px 8px !important; }
+ .scan-counters span[style*="font-size:11px"] { font-size: 9px !important; }
+ .scan-badge { font-size: 10px !important; padding: 6px 14px !important; }
+
+ /* SRE Hero */
+ .sre-hero { padding: 40px 14px; }
+ .sre-hero-chips { gap: 6px; }
+ .sre-hero-chips li { font-size: 10px; padding: 6px 10px; }
+ .sre-hero-quote { padding: 16px; }
+ .sre-hero-desc { font-size: 13px; }
+ .sre-hero-ctas { flex-direction: column; gap: 10px; }
+ .sre-hero-cta { width: 100%; justify-content: center; padding: 12px 20px; font-size: 13px; }
+
+ /* SRE Hero Console */
+ .sre-hero-console { font-size: 9px; }
+ .sre-hero-console-head { padding: 8px 10px; }
+ .sre-hero-console-title { font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .sre-hero-console-body { padding: 12px; }
+ .sre-hero-console-fleet-row { font-size: 9px; }
+ .sre-hero-agents i { font-size: 16px; width: 32px; height: 32px; }
+
+ /* Timeline steps */
+ .sre-hero-timeline-steps { gap: 4px; }
+ .sre-hero-timeline-label { font-size: 8px; }
+ .sre-hero-timeline-time { font-size: 8px; }
+
+ /* Feature rows */
+ .feature-row { padding: 24px 0; }
+ .feature-content h3 { font-size: clamp(22px, 6vw, 30px); }
+ .feature-content p { font-size: 14px; }
+
+ /* Footer */
+ .footer-links-grid { grid-template-columns: 1fr; gap: 24px; }
+ .footer-col a { font-size: 13px; }
+ .footer-bottom p { font-size: 11px; }
+ .footer-bottom-half { padding: 16px 16px; }
+ .footer-social { gap: 10px; }
+ .footer-social a[href^="tel"] { font-size: 10px; padding: 3px 10px; }
+ .footer-links-eyebrow { font-size: 10px; }
+ .footer-image-half img { height: 180px !important; }
+ .hf-founder-cta { font-size: 11px; padding: 10px 16px; }
+ .footer-status-row { padding: 12px 16px 0 !important; }
+ .nova-status-pill { font-size: 11px; padding: 7px 14px; gap: 8px; }
+
+ /* Cookie banner */
+ .cookie-banner { padding: 14px 16px; gap: 10px; }
+}
+@media (max-width: 400px){
+ .hero.hero-v2 { padding: 80px 10px 48px; }
+ .hero.hero-v2 h1#heroHeadline { font-size: clamp(28px, 8.5vw, 42px); }
+ .hero.hero-v2 p#heroSubtitle.hero-sub { font-size: 13px; }
+
+ .hero-v2-trust-item strong { font-size: 16px; }
+ .hero-v2-trust-item span { font-size: 10px; }
+
+ .hero-v2-live { padding: 10px 12px 8px; }
+ .hero-v2-live-row { font-size: 9px; padding: 6px 8px; gap: 4px; }
+ .hero-v2-live-id { display: none; }
+
+ .unified-signal-heading { font-size: clamp(24px, 7vw, 36px); }
+
+ .sre-hero { padding: 32px 10px; }
+ .sre-hero-copy { padding: 20px 14px; }
+ .sre-hero-title { font-size: clamp(22px, 6.5vw, 30px) !important; }
+ .sre-hero-desc { font-size: 12px; }
+ .sre-hero-chips li { font-size: 9px; padding: 5px 8px; }
+
+ .sre-hero-console-fleet-top { flex-direction: column; gap: 4px; align-items: flex-start; }
+ .sre-hero-agents { gap: 4px; }
+ .sre-hero-agents i { font-size: 14px; width: 28px; height: 28px; }
+
+ .features { padding: 40px 10px; }
+ .feat-dash-chrome, .ai-fleet-chrome { padding: 6px 8px; gap: 6px; }
+ .feat-dash-dots span, .ai-fleet-dots span { width: 8px; height: 8px; }
+
+ .footer-links-half { padding: 24px 14px; gap: 24px; }
+ .footer-links-headline { font-size: 18px; }
+ .footer-links-grid { gap: 18px; }
+ .footer-bottom-half { padding: 14px 12px; }
+ .footer-bottom p { font-size: 10px; }
+ .footer-bottom p a { display: block; margin: 6px 0 0 0 !important; }
+ .footer-social { gap: 8px; }
+ .footer-social svg { width: 16px; height: 16px; }
+ .footer-social a[href^="tel"] { font-size: 9px; padding: 3px 8px; }
+ .footer-image-half img { height: 150px !important; }
+
+ /* Prevent horizontal overflow everywhere */
+ .sre-hero-link { display: none; }
+ .sre-hero-bridge { display: none; }
+ .sre-to-agents-link { display: none; }
+}
+@media (max-width: 340px){
+ .hero.hero-v2 h1#heroHeadline { font-size: 26px; }
+ .hero.hero-v2 .hero-actions .btn-primary,
+ .hero.hero-v2 .hero-actions .btn-secondary,
+ .hero.hero-v2 .hero-actions .watch-demo-btn { padding: 12px 16px; font-size: 13px; }
+ .nav-logo-wordmark em,
+ .nav-logo-wordmark strong { font-size: 18px; }
+ .nav-logo-block img { height: 36px; }
+ .sre-hero-chips { flex-direction: column; }
+ .sre-hero-cta { font-size: 12px; padding: 10px 16px; }
+ .footer-col h5 { font-size: 10px; }
+}
+</style>
+<style id="tsim-css">
+/* tsim: topic dashboard sims (replace the static hero screenshots). Fully
+   namespaced + self-contained so they can't collide with the article
+   template or the per-page sims used elsewhere on the site. Visual language
+   mirrors the solution-page sims: dark glass screen frame, white browser
+   chrome, terminal-green dashboard. Pure CSS/SVG, no JS. */
+.tsim-figure{max-width:900px;margin:0 auto 56px;padding:0;}
+.tsim-frame{position:relative;background:linear-gradient(180deg,rgba(15,23,42,0.85),rgba(10,15,25,0.94));border:1px solid rgba(88,217,0,0.35);border-radius:0;box-shadow:0 30px 80px -34px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.03) inset;overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s ease;}
+.tsim-frame:hover{transform:translateY(-4px);box-shadow:0 44px 110px -34px rgba(0,0,0,0.92),0 0 0 1px rgba(88,217,0,0.6) inset;}
+.tsim-frame::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(88,217,0,0.85),transparent);z-index:3;}
+.tsim-chrome{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid rgba(15,23,42,0.06);padding:10px 14px;}
+.tsim-dots{display:flex;gap:6px;}
+.tsim-dots span{width:10px;height:10px;border-radius:50%;background:#e2e8f0;}
+.tsim-dots span:nth-child(1){background:#ff5f57;}
+.tsim-dots span:nth-child(2){background:#febc2e;}
+.tsim-dots span:nth-child(3){background:#28c840;}
+.tsim-url{color:#15803d;font-weight:700;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tsim-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(88,217,0,0.14);color:#15803d;border:1px solid rgba(88,217,0,0.45);border-radius:0;padding:3px 10px;font-size:9px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;flex-shrink:0;}
+.tsim-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#58d900;box-shadow:none;animation:tsim-pulse 1.8s ease-in-out infinite;}
+.tsim-screen{position:relative;background:#04080c;color:#e6edf5;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;line-height:1.4;padding:16px 18px;box-sizing:border-box;min-height:320px;}
+.tsim-screen::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:none;background-size:30px 30px;mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 30%,transparent 92%);-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 30%,transparent 92%);}
+.tsim-screen > *{position:relative;z-index:1;}
+.tsim-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.tsim-kpi{background:rgba(15,23,42,0.6);border:1px solid rgba(88,217,0,0.2);border-radius:0;padding:9px 10px;}
+.tsim-kpi .k{font-size:8px;color:rgba(226,232,240,0.5);text-transform:uppercase;letter-spacing:0.07em;}
+.tsim-kpi .v{font-size:17px;font-weight:900;color:#fff;margin-top:3px;font-variant-numeric:tabular-nums;}
+.tsim-kpi.ok .v{color:#9fe870;}
+.tsim-kpi.warn .v{color:#fbbf24;}
+.tsim-kpi.err .v{color:#ff7a87;}
+.tsim-cols{display:grid;gap:10px;}
+.tsim-panel{background:rgba(15,23,42,0.6);border:1px solid rgba(88,217,0,0.2);border-radius:0;padding:11px 12px;min-width:0;}
+.tsim-panel+.tsim-panel-stack,.tsim-stack>.tsim-panel+.tsim-panel{margin-top:10px;}
+.tsim-panel h4{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#9fe870;margin:0 0 9px;font-weight:800;display:flex;align-items:center;gap:7px;}
+.tsim-evt{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:10px;color:rgba(226,232,240,0.82);border-bottom:1px dotted rgba(255,255,255,0.06);animation:tsim-feed 6.5s ease-in-out infinite;}
+.tsim-evt:last-child{border-bottom:none;}
+.tsim-evt .t{color:rgba(226,232,240,0.4);font-size:9px;min-width:38px;flex-shrink:0;}
+.tsim-evt .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tsim-evt .nm b{color:#fff;font-weight:700;}
+.tsim-sev{margin-left:auto;padding:1px 6px;border-radius:0;font-size:8px;font-weight:800;letter-spacing:0.05em;flex-shrink:0;}
+.tsim-sev.crit{background:rgba(255,71,87,0.15);color:#ff7a87;border:1px solid rgba(255,71,87,0.35);}
+.tsim-sev.high{background:rgba(251,146,60,0.12);color:#fb923c;border:1px solid rgba(251,146,60,0.3);}
+.tsim-sev.med{background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);}
+.tsim-sev.ok{background:rgba(88,217,0,0.14);color:#9fe870;border:1px solid rgba(88,217,0,0.4);}
+.tsim-brow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:10px;}
+.tsim-brow .lbl{min-width:88px;color:rgba(226,232,240,0.75);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tsim-track{flex:1;height:7px;border-radius:0;background:rgba(255,255,255,0.06);overflow:hidden;}
+.tsim-fill{display:block;height:100%;border-radius:0;background:linear-gradient(90deg,#3ba800,#58d900);box-shadow:none;}
+.tsim-fill.warn{background:linear-gradient(90deg,#b45309,#fbbf24);box-shadow:0 0 10px rgba(251,191,36,0.45);}
+.tsim-fill.err{background:linear-gradient(90deg,#b91c1c,#ff5f57);box-shadow:0 0 10px rgba(255,71,87,0.45);}
+.tsim-brow .amt{min-width:48px;text-align:right;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;}
+.tsim-heat{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
+.tsim-heat span{aspect-ratio:1/1;border-radius:0;background:rgba(88,217,0,0.16);border:1px solid rgba(88,217,0,0.32);animation:tsim-scan 5s ease-in-out infinite;}
+.tsim-heat span.warn{background:rgba(251,191,36,0.3);border-color:rgba(251,191,36,0.55);}
+.tsim-heat span.err{background:rgba(255,71,87,0.32);border-color:rgba(255,71,87,0.6);}
+.tsim-heat span.idle{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.08);}
+.tsim-wf{display:flex;flex-direction:column;gap:6px;}
+.tsim-wrow{display:flex;align-items:center;gap:8px;font-size:9px;}
+.tsim-wrow .svc{min-width:104px;color:rgba(226,232,240,0.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tsim-wtrack{position:relative;flex:1;height:13px;background:rgba(255,255,255,0.03);border-radius:0;}
+.tsim-wspan{position:absolute;top:2px;height:9px;border-radius:0;background:linear-gradient(90deg,#3ba800,#58d900);box-shadow:none;}
+.tsim-wspan.err{background:linear-gradient(90deg,#b91c1c,#ff5f57);box-shadow:0 0 8px rgba(255,71,87,0.5);}
+.tsim-wrow .ms{min-width:44px;text-align:right;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;}
+.tsim-chain{display:flex;align-items:stretch;gap:6px;}
+.tsim-node{flex:1;min-width:0;text-align:center;background:rgba(15,23,42,0.7);border:1px solid rgba(88,217,0,0.3);border-radius:0;padding:9px 6px;font-size:9px;color:rgba(226,232,240,0.75);display:flex;flex-direction:column;justify-content:center;}
+.tsim-node b{display:block;color:#fff;font-size:10px;font-weight:800;margin-bottom:2px;}
+.tsim-node.err{border-color:rgba(255,71,87,0.55);background:rgba(60,20,26,0.55);}
+.tsim-node.warn{border-color:rgba(251,191,36,0.5);background:rgba(54,42,12,0.5);}
+.tsim-arrow{display:flex;align-items:center;color:#58d900;font-size:13px;flex-shrink:0;}
+.tsim-spark{width:100%;height:auto;display:block;}
+.tsim-d{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.tsim-d.ok{background:#58d900;box-shadow:none;animation:tsim-pulse 2s ease-in-out infinite;}
+.tsim-d.warn{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,0.7);}
+.tsim-d.err{background:#ff4757;box-shadow:0 0 9px rgba(255,71,87,0.85);animation:tsim-blink 1s ease-in-out infinite;}
+@keyframes tsim-pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes tsim-blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes tsim-feed{0%{opacity:0;transform:translateX(-5px)}12%,100%{opacity:1;transform:translateX(0)}}
+@keyframes tsim-scan{0%,100%{opacity:.85}50%{opacity:1}}
+.tsim-evt:nth-child(2){animation-delay:.8s}.tsim-evt:nth-child(3){animation-delay:1.6s}.tsim-evt:nth-child(4){animation-delay:2.4s}.tsim-evt:nth-child(5){animation-delay:3.2s}.tsim-evt:nth-child(6){animation-delay:4s}
+.tsim-heat span:nth-child(3n){animation-delay:.5s}.tsim-heat span:nth-child(4n+1){animation-delay:1.4s}.tsim-heat span:nth-child(5n){animation-delay:2.2s}
+@media (max-width:640px){.tsim-kpis{grid-template-columns:repeat(2,1fr)}.tsim-cols{grid-template-columns:1fr !important}.tsim-url{font-size:10px}.tsim-wrow .svc,.tsim-brow .lbl{min-width:72px}}
+</style>
+
+<!-- nova-marketing-pixels -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCDJ2DN9KM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QCDJ2DN9KM');</script>
+<!-- /nova-marketing-pixels -->
+</head>
+<body>
+<nav class="nav" id="nav">
+ <div class="nav-inner">
+ <a href="/" class="nav-logo">
+ <div class="nav-logo-block">
+ <img src="/ll5.webp" width="200" height="200" alt="Nova AI" fetchpriority="high" decoding="async">
+ <div class="nav-logo-text">
+ <div class="nav-logo-wordmark"><em>Nova</em><strong>AI</strong></div>
+ </div>
+ </div>
+ </a>
+ <!-- Nav typography unified 2026-07-17 (founder): the top-level menu links
+      (Product / Solutions / Pricing) now match the nav CTA buttons
+      (REQUEST A DEMO / Try NOVA Playground) in size, weight and letter-spacing so
+      the whole nav row reads as one type system. CTAs are 12px / 800 / 0.08em uppercase
+      Inter; these links were 13px / 600 / 0.06em. Scoped to `> li > a` so the dropdown
+      sub-links (Monitor, Detect, SRE Teams, etc.) keep their own styling. -->
+ <style>
+   .nav-links > li > a{
+     font-size:12px !important;
+     font-weight:800 !important;
+     letter-spacing:0.08em !important;
+   }
+ </style>
+ <!-- Mobile nav fix 2026-07-17: on <=900px the desktop CTA cluster (.nav-actions:
+      fullscreen button + REQUEST A DEMO + Try Playground) kept its inline
+      margin-right:auto and 12px !important sizing, which pushed the hamburger
+      (#navToggle) off-screen (measured x=725 at a 390px viewport) and collided the
+      "Founders" ::before label with the real "REQUEST A DEMO" text. Fix: hide the
+      desktop cluster on mobile (display:none wins over the inline styles since
+      display is not set inline), park the hamburger at the right edge, and surface
+      the two CTAs INSIDE the slide-out drawer as full-width buttons so the demo /
+      trial conversion path stays reachable on phones. -->
+ <style>
+   @media (max-width: 900px){
+     .nav-actions{ display:none !important; }
+     .nav-toggle{ margin-left:auto !important; }
+     /* Drawer sizing fix: .nav-links.open is a position:fixed child of .nav, but
+        .nav has backdrop-filter (blur), which makes .nav the CONTAINING BLOCK for
+        its fixed descendants. So the drawer's inset:0 sized it to the ~94px nav
+        bar instead of the viewport (a pre-existing latent bug, only surfaced now
+        that the hamburger is reachable again). We can't just drop the filter
+        (that fights .nav's 0.4s transition and any non-zero blur still forms a
+        containing block), so instead we size the drawer in viewport units and
+        center it, which is correct regardless of the containing block. margin:0
+        cancels the inline margin-left:40px on #navLinks; transform does the
+        centering (so navSlideIn's transform is dropped, hence animation:none).
+        The logo + X toggle are lifted above the overlay so it stays closable. */
+     body.nav-open #navLinks.nav-links.open{
+       width:100vw !important; height:100vh !important; height:100dvh !important;
+       max-height:100dvh !important; left:50% !important; top:0 !important;
+       right:auto !important; bottom:auto !important; margin:0 !important;
+       transform:translateX(-50%) !important; animation:none !important;
+     }
+     body.nav-open .nav-logo, body.nav-open .nav-toggle{ z-index:1100 !important; position:relative !important; }
+     .nav-mobile-cta{ display:none; }
+     .nav-links.open .nav-mobile-cta{ display:block !important; border-bottom:none !important; }
+     .nav-links.open .nav-mobile-cta a{
+       display:block !important; text-align:center; padding:15px 0 !important; margin-top:10px;
+       font-size:15px !important; font-weight:800 !important; letter-spacing:0.04em;
+       text-transform:uppercase; border-radius:0;
+     }
+     .nav-links.open .nav-mobile-cta.primary a{ background:#58d900 !important; color:#04140a !important; }
+     .nav-links.open .nav-mobile-cta.ghost a{ background:transparent !important; border:1px solid rgba(88,217,0,0.55) !important; color:#58d900 !important; }
+   }
+   @media (min-width: 901px){ .nav-mobile-cta{ display:none !important; } }
+ </style>
+ <ul class="nav-links" id="navLinks" style="margin-left:40px;">
+ <!-- Product dropdown — consolidated 2026-05-14 from a 19-link 3-column
+      mega-menu into a 5-bucket overview. Each bucket links to its
+      /platform/<bucket> hub page, which in turn links DOWN to the existing
+      /product/<feature> deep pages. Goal per CLAUDE.md: a visitor can
+      describe what Nova does in one sentence after one minute on the site.
+      See /platform/{monitor,detect,investigate,respond,automate}.html. -->
+ <li class="nav-item-dropdown">
+ <a href="#product">Product <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></a>
+ <div class="nav-dropdown product-dd" style="grid-template-columns:1fr 1fr;column-gap:18px;max-width:720px;">
+ <div class="nav-dropdown-col">
+ <div class="nav-dropdown-heading">The Nova lifecycle</div>
+ <a href="/platform/monitor"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 10.5L4 10.5L5.5 7L8 13L10 3L12 8.5L15 8.5" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dd-text"><strong>1. Monitor</strong><span>Every signal, one screen</span></span></a>
+ <a href="/platform/detect"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L14 12.5H2L8 1.5Z" stroke="#58d900" stroke-width="1.5" stroke-linejoin="round"/><line x1="8" y1="6" x2="8" y2="9.5" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r="0.7" fill="#58d900"/></svg></span><span class="dd-text"><strong>2. Detect</strong><span>94% less alert noise</span></span></a>
+ <a href="/platform/investigate"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="2.5" width="14" height="10" rx="1.75" stroke="#58d900" stroke-width="1.5"/><polyline points="4.5,7 7.5,9.5 4.5,12" stroke="#58d900" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="9" y1="12" x2="13" y2="12" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="dd-text"><strong>3. Investigate</strong><span>Ask anything, answer in seconds</span></span></a>
+ <a href="/platform/respond"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2C5.79 2 4 3.79 4 6V10L2.5 12H13.5L12 10V6C12 3.79 10.21 2 8 2Z" stroke="#58d900" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 12C6.5 12.83 7.17 13.5 8 13.5C8.83 13.5 9.5 12.83 9.5 12" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="2" r="1.2" fill="#58d900"/></svg></span><span class="dd-text"><strong>4. Respond</strong><span>From page to peace, in minutes</span></span></a>
+ <a href="/platform/automate"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="4" y="4" width="8" height="8" rx="2" stroke="#58d900" stroke-width="1.5"/><line x1="0.75" y1="6" x2="4" y2="6" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/><line x1="0.75" y1="10" x2="4" y2="10" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="6" x2="15.25" y2="6" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="10" x2="15.25" y2="10" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="1.5" fill="#58d900"/></svg></span><span class="dd-text"><strong>5. Automate</strong><span>Incidents fixed while you sleep</span></span></a>
+ <a href="/product/integrations"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="6.5" width="5.5" height="5.5" rx="1.2" stroke="#58d900" stroke-width="1.4"/><rect x="9.5" y="4" width="5.5" height="5.5" rx="1.2" stroke="#58d900" stroke-width="1.4"/><line x1="6.5" y1="9.25" x2="9.5" y2="6.75" stroke="#58d900" stroke-width="1.4" stroke-linecap="round"/><circle cx="3.75" cy="9.25" r="1" fill="#58d900"/><circle cx="12.25" cy="6.75" r="1" fill="#58d900"/></svg></span><span class="dd-text"><strong>6. Integrations</strong><span>500 connectors, 5-min setup</span></span></a>
+ </div>
+ <div class="nav-dropdown-col" style="border-right:none;"><div class="nav-dropdown-heading">Under the hood</div><a href="/platform/incident-response/correlation-engine"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="3.5" stroke="#58d900" stroke-width="1.4"/><circle cx="11" cy="5" r="3.5" stroke="#58d900" stroke-width="1.4" opacity="0.6"/></svg></span><span class="dd-text"><strong>7. Incident Response</strong><span>Correlation, postmortems, war rooms</span></span></a>
+<a href="/platform/ai-automation/ai-audit-trail"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="2" stroke="#58d900" stroke-width="1.4"/><path d="M5 5h6M5 8h4" stroke="#58d900" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="dd-text"><strong>8. AI &amp; Automation</strong><span>Audit trail, cost optimizer, approvals</span></span></a>
+<a href="/platform/data-databases/query-hub"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="4" rx="6" ry="2.5" stroke="#58d900" stroke-width="1.4"/><path d="M2 4v8c0 1.38 2.69 2.5 6 2.5s6-1.12 6-2.5V4" stroke="#58d900" stroke-width="1.4"/></svg></span><span class="dd-text"><strong>9. Data &amp; Databases</strong><span>Postgres, Mongo, Redis, query hub</span></span></a>
+<a href="/platform/analytics/health-dashboard"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="14" height="12" rx="2" stroke="#58d900" stroke-width="1.4"/><rect x="3" y="5" width="3" height="3" rx="0.5" fill="#58d900" opacity="0.7"/></svg></span><span class="dd-text"><strong>10. Analytics &amp; Insights</strong><span>Health, trends, SLO burn</span></span></a>
+<a href="/platform/security-ops/secrets-manager"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="2" stroke="#58d900" stroke-width="1.4"/><path d="M5 7V5a3 3 0 016 0v2" stroke="#58d900" stroke-width="1.4"/></svg></span><span class="dd-text"><strong>11. Security &amp; Ops</strong><span>Secrets, certs, Nova Connect/Notes</span></span></a></div>
+ <a href="/features" style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:10px 12px;border-top:1px solid rgba(88,217,0,0.12);color:#58d900;font-size:13px;font-weight:700;">See all features <span aria-hidden="true">&rarr;</span></a>
+ </div>
+ </li>
+ <!-- Solutions dropdown — consolidated 2026-05-14 from a 3-column 9-link
+      mega-menu (Industry / Role / Technology) into a single-column 7-page
+      list. Kubernetes and OpenTelemetry were removed since they're
+      integrations (now reachable through /product/integrations), not
+      solutions targeted at a buyer segment. -->
+ <li class="nav-item-dropdown">
+ <a href="#solutions">Solutions <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></a>
+ <div class="nav-dropdown solutions-dd">
+ <div class="nav-dropdown-col">
+ <div class="nav-dropdown-heading">Who Nova is for</div>
+ <a href="/solutions/sre"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="10.5" cy="5.5" r="3" stroke="#58d900" stroke-width="1.4"/><line x1="10.5" y1="2.5" x2="10.5" y2="1" stroke="#58d900" stroke-width="1.4" stroke-linecap="round"/><line x1="13.6" y1="3.4" x2="14.7" y2="2.3" stroke="#58d900" stroke-width="1.4" stroke-linecap="round"/><line x1="13.5" y1="5.5" x2="15" y2="5.5" stroke="#58d900" stroke-width="1.4" stroke-linecap="round"/><path d="M2 13.5C2 11.5 3.5 10 5.5 10H8L7 8H5C4 8 2 9 2 11V13.5" stroke="#58d900" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dd-text"><strong>SRE Teams</strong><span>Cut MTTR from hours to minutes</span></span></a>
+ <a href="/solutions/devsecops"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L13.5 4V9C13.5 11.8 11 14.2 8 15C5 14.2 2.5 11.8 2.5 9V4L8 1.5Z" stroke="#58d900" stroke-width="1.5" stroke-linejoin="round"/><rect x="5.5" y="7" width="5" height="4" rx="1" stroke="#58d900" stroke-width="1.3"/><path d="M6.5 7V5.5C6.5 4.67 7.17 4 8 4C8.83 4 9.5 4.67 9.5 5.5V7" stroke="#58d900" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="dd-text"><strong>DevSecOps</strong><span>Security + observability unified</span></span></a>
+ <a href="/solutions/platform-engineering"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polyline points="1.5,12.5 5,8 8,10.5 11,5 14.5,7" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dd-text"><strong>Platform Engineering</strong><span>IDP, DORA metrics, cost mgmt</span></span></a>
+ <a href="/solutions/financial-services"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L15 5H1L8 1Z" fill="#58d900"/><rect x="3" y="5" width="2" height="7" fill="#58d900" opacity="0.8"/><rect x="7" y="5" width="2" height="7" fill="#58d900" opacity="0.8"/><rect x="11" y="5" width="2" height="7" fill="#58d900" opacity="0.8"/></svg></span><span class="dd-text"><strong>Financial Services</strong><span>High-availability SLA, compliance-ready</span></span></a>
+ <a href="/solutions/healthcare"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="2" stroke="#58d900" stroke-width="1.5"/><path d="M8 4.5V11.5M4.5 8H11.5" stroke="#58d900" stroke-width="2" stroke-linecap="round"/></svg></span><span class="dd-text"><strong>Healthcare</strong><span>HIPAA-aligned architecture</span></span></a>
+ <a href="/solutions/retail"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 5H13L12 13H4L3 5Z" stroke="#58d900" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 5C5.5 3.07 6.57 2 8 2C9.43 2 10.5 3.07 10.5 5" stroke="#58d900" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="dd-text"><strong>Retail & E-Commerce</strong><span>Peak traffic, cart reliability</span></span></a>
+ <a href="/solutions/cloud-providers"><span class="dd-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12.5 10.5A3 3 0 0 0 10 5.2 4 4 0 1 0 3.5 10.5Z" stroke="#58d900" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg></span><span class="dd-text"><strong>AWS / Azure / GCP</strong><span>Cloud-native, instant setup</span></span></a>
+ </div>
+ </div>
+ </li>
+ 
+ <li><a href="/pricing">Pricing</a></li>
+ <!-- Mobile-only CTAs: shown only inside the open drawer (styled by the nav mobile
+      fix above); hidden on desktop and until the hamburger opens. Keeps the demo /
+      trial conversion path reachable on phones now that .nav-actions is hidden there. -->
+ <!-- MOBILE SIGNUP CTA — ADDED 2026-07-20.
+      WHY: .nav-actions (which holds the desktop "Start Your Free Trial" pill) is
+      display:none below 768px, so when that CTA was "moved to the top nav" it
+      moved into a container that mobile never renders. Combined with the deleted
+      hero button above, the mobile drawer's only routes were a sales call (/book)
+      and the sandbox — meaning 89.8% of all traffic had NO path to signup
+      anywhere on the page. This <li> is that path.
+
+      Same two wiring contracts as the hero CTA: the absolute app.novaaiops.com
+      /signup href is required for nova-attribution.js to stamp nv_session (and
+      because novaaiops.com/signup 404s — signup is only served on the app
+      subdomain). "Request a Demo" is demoted primary -> ghost so the drawer has
+      exactly one visually primary action rather than two competing pills. -->
+ <!-- Relabelled "Start Your Free Trial" -> "SIGNUP" on 2026-07-23 so the mobile drawer
+      matches the new desktop SIGNUP button. Destination is unchanged (it already pointed
+      at the product signup route); .nav-actions is display:none below 900px, so this
+      drawer item IS the top-nav signup affordance on phones. Its data-nova-cta stays
+      "mobile-signup" so the shared handler below can record desktop vs drawer separately
+      inside one nav_signup_click event type. -->
+ <li class="nav-mobile-cta primary"><a href="https://app.novaaiops.com/signup" data-nova-cta="mobile-signup">SIGNUP</a></li>
+ <!-- Drawer counterpart of the desktop LOGIN button. .nav-actions is
+      display:none below 900px, so without this entry there is no way to log
+      in from a phone. `ghost` keeps the drawer to a single primary action,
+      matching the desktop rule. -->
+ <li class="nav-mobile-cta ghost"><a href="https://app.novaaiops.com/" data-nova-cta="mobile-login">Login</a></li>
+ <!-- Drawer counterpart of the desktop BOOK A DEMO button, since the desktop CTA row is hidden at phone widths. Title case matches the Login entry beside it. -->
+ <li class="nav-mobile-cta ghost"><a href="/book/nova-demo" data-nova-cta="mobile-book-demo">Book a Demo</a></li>
+ <!-- Playground CTA commented out 2026-07-29 (founder ask). It now lives in the footer PRODUCT column only, where it already had its own tracking key. Restore by removing the comment delimiters around the markup that follows. --><!-- <li class="nav-mobile-cta ghost"><a href="https://demo.novaaiops.com/">Playground</a></li> -->
+ </ul>
+ <div class="nav-actions" style="margin-left:32px;margin-right:auto;">
+ <button class="nav-icon-btn" onclick="toggleFullscreen()" id="fullscreenBtn" title="Fullscreen (F)">
+ <svg id="fullscreenIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+ </button>
+ 
+ <!-- Points at /book/nova-demo (the team booking page, "Book a demo with the Nova
+      AI team") rather than /book/samson (single-founder page) since the CTA went
+      plural 2026-07-20. Kept host-relative on purpose: an absolute
+      https://novaaiops.com/... would bounce dev/blue/green testers to prod. -->
+ <!-- BOOK A DEMO restored to the nav 2026-07-30 (founder ask). Same destination this CTA always had; it had been moved to the footer COMPANY column on 2026-07-25 and is now in both places by request. Label is the founder's wording. No primary marker, so it renders like the other two CTAs in this row instead of competing with them. -->
+ <a href="/book/nova-demo" class="nav-cta" id="ctaNavBookDemo" data-nova-cta="nav-book-demo" aria-label="Book a demo with the Nova AI team" style="margin-right:12px;font-size:12px !important;">BOOK A DEMO</a>
+ <!-- SIGNUP added 2026-07-23 (founder ask: "add a SIGNUP button at the top navigation
+      bar"). It points at the PRODUCT app's signup route, so unlike the two CTAs to its
+      left this one is deliberately absolute (app.novaaiops.com is a different host, not
+      a path on this site) and therefore correct from dev/blue/green too.
+
+      WHY IT TOOK THE FILLED-GREEN SLOT AND "TRY LIVE DEMO" DID NOT:
+      `.nav-cta:not(.nav-cta-trial)` (line ~1047) forces every nav CTA WITHOUT the
+      .nav-cta-trial marker to the outlined treatment. That marker is the site's
+      single-primary rule: exactly one filled green button in the nav, a deliberate
+      founder decision from 2026-07-20. Signup is now the highest-intent action in the
+      row, so it takes the marker and TRY LIVE DEMO falls back to outlined. Adding a
+      second filled button instead would have left the nav with two competing primaries.
+
+      data-nova-cta="nav-signup" is the tracking hook, read by the click handler at the
+      bottom of this nav block. Do not rename it without updating that handler AND the
+      navSignupClicks queries in server.mjs (/api/admin/analytics). --><!-- Playground CTA commented out 2026-07-29 (founder ask). It now lives in the footer PRODUCT column only, where it already had its own tracking key. Restore by removing the comment delimiters around the markup that follows. --><!-- <a href="https://demo.novaaiops.com/" class="nav-cta" id="ctaTrySandbox" data-nova-cta="try-sandbox" aria-label="Playground, no signup required" style="margin-right:12px;font-size:12px !important;">PLAYGROUND</a> --><a href="https://app.novaaiops.com/signup" class="nav-cta nav-cta-signup" id="ctaNavSignup" data-nova-cta="nav-signup" aria-label="Sign up for Nova AI Ops" style="margin-right:12px;font-size:12px !important;">SIGNUP</a>
+   <!-- LOGIN added 2026-07-25 (founder ask). Points at the product app root,
+        which is where an existing customer signs in. Absolute because
+        app.novaaiops.com is a different host, so this stays correct from
+        dev/blue/green. Deliberately WITHOUT the .nav-cta-trial marker: that
+        marker is the single-primary rule (exactly one filled green button in
+        the nav), GET STARTED holds it, so LOGIN inherits the outlined
+        treatment and the row keeps one visual primary. It also takes over the
+        row-ending 28px margin that GET STARTED used to carry. -->
+   <a href="https://app.novaaiops.com/" class="nav-cta nav-cta-login" id="ctaNavLogin" data-nova-cta="nav-login" aria-label="Log in to Nova AI Ops" style="margin-right:28px;font-size:12px !important;">LOGIN</a>
+ </div>
+ <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+ <span></span><span></span><span></span>
+ </button>
+ </div>
+ <!-- ── SIGNUP CTA click tracking (2026-07-23) ─────────────────────────────
+      Founder ask: "make sure you're tracking the clicks ... in the admin page".
+
+      WHY THE HANDLER LIVES INSIDE THE NAV ELEMENT AND NOT IN A SHARED .js FILE:
+      scripts/sync-navs.mjs stamps this entire nav element onto every main-nav page, so
+      keeping the listener here means the tracking travels with the button. Putting it in
+      shared-nav.js would have missed the homepage and blog, which deliberately do not
+      load that file.
+
+      DO NOT write a literal closing nav tag anywhere inside this block, not even in a
+      comment. sync-navs.mjs slices the canonical nav from the opening tag to the FIRST
+      closing nav tag it finds, so one in a comment silently truncates the stamp: every
+      other page then gets a nav that ends mid-comment (unclosed comment, no real close
+      tag) while the homepage still looks fine. That exact mistake was made and caught
+      here on 2026-07-23.
+
+      WHY A DEDICATED EVENT TYPE AND NOT THE EXISTING type='click' ROWS:
+      both trackers (the homepage's inline one and /components/nova-beacon.js, which
+      server.mjs auto-injects on every other page) already log a generic 'click' row for
+      every anchor. Those rows are one undifferentiated bucket, and the admin CTA stat
+      pulls signup-ish clicks out of it with fuzzy LIKE '%sign up%' / '%signup%' matching
+      on link text and href. That is fine as a rollup but it cannot answer "how is the
+      NAV button doing" and it silently breaks the day someone rewords a button. A
+      distinct 'nav_signup_click' type is an exact count that survives copy edits.
+
+      window.novaTrack is published by whichever tracker the page ships, and we resolve it
+      lazily AT CLICK TIME (not at parse time) because both trackers boot at end-of-body,
+      after this inline script runs. The fallback path posts the identical payload shape
+      straight to /api/track and reuses the SAME sessionStorage key ('nova_sid') both
+      trackers use, so the event still joins to the visitor's session rather than
+      orphaning itself under a fresh id.
+
+      useCapture=true so the beacon is queued before the browser begins unloading the page
+      for the navigation; sendBeacon is specified to survive unload, fetch+keepalive is
+      the fallback for the handful of browsers without it. Everything is wrapped in
+      try/catch: analytics must never be able to block a click through to signup. -->
+ <script>
+ (function(){
+   // One listener per page. The nav is stamped once per page, but this guard means a
+   // future page that somehow inlines the nav twice cannot double-count a click.
+   if (window.__novaSignupCtaTracked) return;
+   window.__novaSignupCtaTracked = true;
+   document.addEventListener('click', function(e){
+     try {
+       if (!e.target || !e.target.closest) return;
+       var el = e.target.closest('[data-nova-cta="nav-signup"],[data-nova-cta="mobile-signup"]');
+       if (!el) return;
+       var payload = {
+         text: (el.textContent || 'SIGNUP').trim().slice(0, 80),
+         target: el.href || '',
+         // section carries the variant so one event type still separates the desktop
+         // nav button from the mobile drawer item in the admin breakdown.
+         section: el.getAttribute('data-nova-cta') || ''
+       };
+       if (typeof window.novaTrack === 'function') { window.novaTrack('nav_signup_click', payload); return; }
+       var sid = '';
+       try {
+         sid = sessionStorage.getItem('nova_sid') || '';
+         if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('nova_sid', sid); }
+       } catch (err) {}
+       var body = JSON.stringify(Object.assign({
+         type: 'nav_signup_click', sessionId: sid,
+         page: location.pathname, referrer: document.referrer || ''
+       }, payload));
+       navigator.sendBeacon ? navigator.sendBeacon('/api/track', body)
+         : fetch('/api/track', { method: 'POST', body: body, keepalive: true });
+     } catch (err) {}
+   }, true);
+ })();
+ </script>
+</nav>
+
+<main class="agentic-sre-page">
+ <div class="asre-wrap">
+
+ <nav class="asre-breadcrumb" aria-label="Breadcrumb">
+ <a href="/">Home</a> <span aria-hidden="true">/</span> <span>AI SRE</span>
+ </nav>
+
+ <header class="asre-header">
+ <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:0;background:#58d900;border:1px solid #58d900;color:#000;font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:22px;backdrop-filter:blur(10px);">
+ <span style="width:7px;height:7px;border-radius:50%;background:#000;display:inline-block;flex-shrink:0;"></span>
+ The Multi Agent Operating System for SRE, DevOps, and Reliability Teams
+ </div>
+ <h1>AI SRE: How AI Agents Are Reshaping <em>Site Reliability</em> in 2026</h1>
+ <p class="asre-lede">AI is changing what an SRE actually does day to day, not by making the dashboards prettier, but by taking over the routine work that used to require a human at 3 a.m. This is the complete 2026 guide to AI SRE: where AI is reshaping the work, the tools landscape, the ROI math, a 90-day rollout plan, and a 10-point evaluation checklist for picking a platform.</p>
+ <div class="asre-meta">
+ <span>16 min read</span>
+ <span>Published April 2026</span>
+ <span>Nova AI Ops Team</span>
+ </div>
+ </header>
+
+ <figure class="tsim-figure" role="img" aria-label="Nova AI Ops AI SRE: autonomous AI agents working through real production tasks in real time, every action logged with its confidence and outcome">
+ <!-- Hero visual (2026-07-06, founder): swapped the static KPI / AI-suggestions
+      mockup for the live AI Activity Timeline video (aiactvideo.mp4) so the page
+      opens on real agents working in real time. Reuses the existing .tsim-frame
+      browser chrome. The media is a <video> (not an <img>), so shared-lightbox.js
+      leaves it alone; muted+loop+playsinline autoplays silently in place on every
+      browser including iOS Safari, and preload="metadata" keeps first paint cheap. -->
+ <div class="tsim-frame">
+  <div class="tsim-chrome"><div class="tsim-dots"><span></span><span></span><span></span></div><div class="tsim-url">app.novaaiops.com/ai-timeline &middot; live</div><div class="tsim-badge">LIVE</div></div>
+  <video src="/aiactvideo.mp4"
+         poster="/aiactvideo-poster.jpg"
+         autoplay loop muted playsinline
+         preload="metadata"
+         width="2072" height="1080"
+         aria-label="Nova AI Activity Timeline: AI agents working through real tasks, over 24,000 actions with per-action success rate, confidence, and duration"
+         style="display:block;width:100%;height:auto;background:#000;"></video>
+ </div>
+ <figcaption style="margin-top:14px;text-align:center;font-size:14px;font-weight:600;color:#475569;letter-spacing:0.005em;">AI agents at work. Every action, in real time.</figcaption>
+</figure>
+
+ <aside class="asre-toc" aria-label="Table of contents">
+ <h2>On this page</h2>
+ <ol>
+ <li><a href="#what">What is AI SRE?</a></li>
+ <li><a href="#vs">AI SRE vs traditional SRE: where AI changes the work</a></li>
+ <li><a href="#five">The five places AI is reshaping site reliability</a></li>
+ <li><a href="#landscape">The AI SRE tools landscape in 2026</a></li>
+ <li><a href="#evaluate">How to evaluate an AI SRE platform: 10-point checklist</a></li>
+ <li><a href="#economics">The economics: ROI and the talent-retention math</a></li>
+ <li><a href="#rollout">A 90-day rollout plan</a></li>
+ <li><a href="#faq">Frequently asked questions</a></li>
+ </ol>
+ </aside>
+
+ <article class="asre-body">
+
+ <h2 id="what">What is AI SRE?</h2>
+ <p><strong>AI SRE is the practice of applying AI, primarily large language models and specialized agents, to the work of site reliability engineering.</strong> The category covers a wide spectrum: at one end, ML-assisted alerting and chat-based log search; at the other, fully autonomous agentic platforms that detect, diagnose, decide, remediate, and audit incidents within a policy envelope. Calling all of this "AI SRE" obscures real differences in capability and risk profile, so the rest of this guide draws those distinctions explicitly.</p>
+ <p>The phrase only became common in 2024. Before that, the field was called AIOps, a 2010s term for ML-driven alert correlation and anomaly detection. AIOps worked, but it had a structural ceiling: better-ranked alerts still required a human to acknowledge, investigate, and execute the fix. AI SRE is the broader 2024+ category that adds modern LLMs, tool-use, and autonomous execution on top of the AIOps signal layer. The shift is from "AI that helps humans see problems" to "AI that does the work humans were paged for."</p>
+ <p>If you want the architectural deep-dive on the autonomous end of this spectrum, see our full guide to <a href="/agentic-sre"><strong>Agentic SRE</strong> as the operating system for autonomous reliability</a>. AI SRE is the umbrella; Agentic SRE is one (high-leverage) implementation pattern within it.</p>
+
+ <h2 id="vs">AI SRE vs traditional SRE: where AI changes the work</h2>
+ <p>The job of a site reliability engineer is fundamentally the same with or without AI: keep production healthy, manage incidents, automate toil, run blameless postmortems, evolve architecture toward resilience. AI does not replace that mandate. It changes <em>what fraction of the work the human personally executes versus what they orchestrate</em>.</p>
+
+ <table class="asre-table">
+ <thead>
+ <tr>
+ <th>Activity</th>
+ <th>Traditional SRE</th>
+ <th>AI SRE</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr><td>Alert triage</td><td>Human acknowledges, opens dashboards</td><td class="good">Agent triages, surfaces only escalations</td></tr>
+ <tr><td>Log analysis</td><td>Human writes Splunk/Loki queries</td><td class="good">Natural-language query, auto-summary</td></tr>
+ <tr><td>Root-cause diagnosis</td><td>30+ minutes of dashboard hopping</td><td class="good">Agent produces causal graph in seconds</td></tr>
+ <tr><td>Runbook execution</td><td>Human reads + executes manually</td><td class="good">Agent executes within policy envelope</td></tr>
+ <tr><td>Postmortem drafting</td><td>~3 hours of writing</td><td class="good">Auto-drafted from incident timeline</td></tr>
+ <tr><td>On-call rotation</td><td>Engineer paged at 3 a.m.</td><td class="good">Agent first; engineer for true escalations</td></tr>
+ <tr><td>Capacity planning</td><td>Quarterly spreadsheet exercise</td><td class="mid">Continuous, AI-assisted forecasting</td></tr>
+ <tr><td>Architecture review</td><td>Human-led, judgment-heavy</td><td class="bad">Stays human, AI provides priors only</td></tr>
+ <tr><td>Policy authorship</td><td>Human-led</td><td class="bad">Stays human (this becomes more of the job)</td></tr>
+ </tbody>
+ </table>
+
+ <p>Read top-to-bottom, the table says: <strong>routine, executable, well-understood work shifts to AI</strong>. Novel, judgment-heavy, and policy work stays with humans, and in fact <em>becomes more of the human's job</em>. The SRE role does not shrink. It moves up the stack.</p>
+
+ <div class="asre-callout">
+ <p><strong>The honest caveat.</strong> Most teams adopting AI SRE in 2026 are not running fully autonomous remediation yet. The most common starting point is AI-assisted triage and log search, which deliver value within a week, then graduating to autonomous remediation on the simplest 10–15 runbook patterns over the following quarter. That phasing is healthy; it is what trust scoring is for.</p>
+ </div>
+
+ <h2 id="five">The five places AI is reshaping site reliability</h2>
+ <p>Marketing pages will tell you AI is changing "everything." It is not. Five specific surfaces are where the actual leverage sits.</p>
+
+ <div class="asre-cap-grid">
+ <div class="asre-cap">
+ <h4><span class="num">1</span>Detection</h4>
+ <p>LLM-aware anomaly detection that understands context, not just statistical outliers. A 5x latency spike during a known deploy is not the same as a 5x spike at 3 a.m. AI detection learns those distinctions, fires on the second case, and stays quiet on the first. Result: a 60–90% reduction in noisy pages without missing real incidents.</p>
+ </div>
+ <div class="asre-cap">
+ <h4><span class="num">2</span>Diagnosis</h4>
+ <p>Causal-graph reasoning across logs, metrics, traces, and recent deploys. The agent reads the same telemetry the SRE would, in parallel, in seconds. The output is a ranked hypothesis list with provenance: which signals supported which conclusion. Eliminates the 15–30 minute "open dashboards, search logs, check Git" phase that dominates MTTR.</p>
+ </div>
+ <div class="asre-cap">
+ <h4><span class="num">3</span>Runbook execution</h4>
+ <p>Agent-driven runbook execution within a policy envelope. The human writes the policy ("scale this replica set, but never beyond 20% of total in one minute"), the agent executes the action when the diagnosis matches a known pattern. Rollbacks, replica scaling, IAM rotations, certificate renewals, cache flushes, these are 60–80% of nightly pages, and they are now execution-grade automatable.</p>
+ </div>
+ <div class="asre-cap">
+ <h4><span class="num">4</span>Knowledge work (postmortems, runbooks, docs)</h4>
+ <p>Auto-drafted postmortems from the incident timeline. Auto-generated runbook drafts from "what we just did to fix it." These do not replace human review, but they cut the writing time from 3 hours to 20 minutes. The compounding effect: teams that adopt AI for knowledge work actually <em>finish</em> their postmortems instead of skipping them, which closes the learning loop traditional SRE often loses.</p>
+ </div>
+ <div class="asre-cap">
+ <h4><span class="num">5</span>On-call</h4>
+ <p>Agent-first on-call. The page goes to the agent first; only escalations reach a human. This is the highest-leverage change of the five because it directly attacks on-call burnout, the #1 cause of senior SRE attrition. Teams that ship agent-first on-call typically see 60–80% of routine pages closed without a human ever seeing them.</p>
+ </div>
+ </div>
+
+ <p>Notice what is <em>not</em> on this list: AI doesn't replace your architecture decisions, your team's culture, your error budgets, or your SLO design. Those remain human, judgment-heavy work. AI SRE is a force multiplier on the executable parts of the job, not a replacement for the judgment.</p>
+
+ <div class="asre-midcta">
+ <p>See AI SRE in action across all five surfaces, end to end.</p>
+ <a href="https://app.novaaiops.com/signup">Try Nova →</a>
+ </div>
+
+ <h2 id="landscape">The AI SRE tools landscape in 2026</h2>
+ <p>The 2026 market splits cleanly into four lanes. Vendors will market themselves into all four. The architectural test below is how to actually tell them apart.</p>
+
+ <h3>Lane 1: Agent-native platforms</h3>
+ <p>Built AI-first from day one. Agents are first-class objects with identity, memory, trust scores, and bounded authority. Examples: <strong>Nova AI Ops</strong>. The architectural strength is that autonomy is granular and revocable, the audit ledger is first-class, and the platform is designed around the assumption that agents will execute against production. The tradeoff is shorter operational track record than the AIOps incumbents, so risk-averse buyers may want to start with a non-critical service.</p>
+
+ <h3>Lane 2: AIOps-with-AI retrofits</h3>
+ <p>Traditional AIOps platforms that have added LLM features on top of an existing alert-correlation engine. Examples: PagerDuty AIOps, BigPanda, Datadog AI Assistant, Dynatrace Davis CoPilot. The strength is operational maturity and broad integrations. The tradeoff is the AI is a layer, not the architecture. Agent autonomy, when it exists, is bolted on rather than built in. For many teams this is the right starting point because the rest of the platform is already integrated; for teams pursuing autonomous remediation, the architecture eventually constrains how far you can go.</p>
+
+ <h3>Lane 3: Incident-response with AI</h3>
+ <p>Modern incident-management platforms that have added AI features for triage, comms, and postmortems. Examples: incident.io, Rootly, FireHydrant. The strength is the human-coordination layer (Slack, status pages, post-incident reviews) is excellent. The tradeoff is they don't typically execute remediation; they orchestrate humans more efficiently. Often complementary to a Lane 1 or Lane 2 platform rather than a replacement.</p>
+
+ <h3>Lane 4: Runbook automation specialists</h3>
+ <p>Tools focused on the execution layer: take an alert, run a deterministic runbook, report results. Examples: Shoreline, OpsLevel automations. The strength is reliability and predictability of the runbook execution. The tradeoff is the diagnosis and decision-making layers are minimal; the runbook is selected by either rule-based matching or human approval, not by an agent reasoning over the incident state.</p>
+
+ <p>The right pick depends on whether you want AI as a feature on top of your existing stack (Lanes 2–3) or as the operator of a new stack (Lane 1). For a deeper architectural comparison of the two paradigms, see our breakdown of <a href="/blog/agentic-sre-vs-aiops">Agentic SRE vs AIOps and the architectural differences that matter</a>.</p>
+
+ <h2 id="evaluate">How to evaluate an AI SRE platform: 10-point checklist</h2>
+ <p>Use this in the first vendor demo. A platform that answers all 10 concretely is worth a pilot. A platform that needs to "circle back on the details" is almost certainly not as far along as the marketing claims.</p>
+
+ <div class="asre-eval">
+ <ol>
+ <li><strong>What AI tasks does it actually execute autonomously?</strong> "Surfaces insights" is not autonomous. Ask for the list of action types the platform writes against production.</li>
+ <li><strong>What is the trust model and revocation path?</strong> Per-agent, per-action trust scores or a single global toggle? Atomic revocation when an agent misbehaves, or only prospective?</li>
+ <li><strong>Which clouds and OSes are first-class?</strong> "Supports AWS, GCP, Azure, Linux, Windows" should mean a uniform intent layer, not five separate integrations with different feature parity.</li>
+ <li><strong>What is the audit format and retention?</strong> Can you replay an action from 90 days ago and see the prompt, plan, API calls, and outcome?</li>
+ <li><strong>What is the policy graph model?</strong> Policy-as-code (versioned, reviewable, rollback-able) or policy-by-prompt (jailbreakable)?</li>
+ <li><strong>Does the platform read or write production state?</strong> Read-only AI is advisory. Write-capable AI is operational. The risk profile is completely different.</li>
+ <li><strong>What is the integration surface?</strong> Does it work with the observability stack you already have, or does it require ripping it out?</li>
+ <li><strong>What is the cold-start time on a new service?</strong> How long before agents have enough context to make accurate decisions? Days, weeks, or never?</li>
+ <li><strong>How does it handle novel incidents?</strong> Does it escalate cleanly to humans, or does it improvise and write a bad action to production?</li>
+ <li><strong>What is the per-engineer pricing at your team size?</strong> Many platforms have step-function pricing at 25/50/100 engineers; verify against your actual roadmap, not just today's headcount.</li>
+ </ol>
+ </div>
+
+ <h2 id="economics">The economics: ROI and the talent-retention math</h2>
+ <p>Most AI SRE pitches lead with per-incident savings. That is the wrong frame. The two compounding levers are different.</p>
+
+ <p><strong>Lever 1: Hours returned per engineer per week.</strong> A typical SRE on a busy team spends 12–25 hours per week on triage, drilldown, and routine remediation. AI SRE compresses that to 3–8 hours by automating the executable parts. The team gets back roughly the equivalent of 0.4 SREs per current SRE in capacity, without hiring. At a fully-loaded cost of $200K per SRE, that is $80K of returned capacity per engineer per year.</p>
+
+ <p><strong>Lever 2: On-call attrition reduction.</strong> The dominant cost of bad on-call is not the minutes spent paging; it is that your senior SREs eventually quit. The cost to replace one senior SRE (recruiting, onboarding, time-to-productivity, and the lost institutional knowledge) is $300K–$600K. Most AI SRE platforms cost $30K–$150K per year for a 10-engineer team. The retention math alone justifies the spend if you prevent <em>one</em> attrition event per year.</p>
+
+ <p>The honest framing: AI SRE is a talent-retention tool that happens to also cut MTTR. Lead with the retention number when you make the internal case. The minute savings are easier to skeptics-question; the burnout math is not.</p>
+
+ <h2 id="rollout">A 90-day AI SRE rollout plan</h2>
+ <p>Tested pattern that minimizes risk while still showing value early.</p>
+
+ <h3>Days 1–14: AI-assisted triage and chat-based log search</h3>
+ <p>Read-only AI on top of your existing observability stack. No write access. Goal: get the team comfortable with AI in the loop, validate that the diagnosis quality is real, and identify the 10 most common runbooks (which become candidates for autonomous execution later). Time-to-value: roughly one week.</p>
+
+ <h3>Days 15–45: Pilot autonomous remediation on one runbook</h3>
+ <p>Pick one well-understood runbook, ideally a pod restart or replica scale, on a non-critical service. Tight policy envelope: small blast radius, business-hours only, automatic rollback if validation fails. Watch the agent's accuracy for 4 weeks. If it is at 95%+ with zero rollbacks, move to step three. If not, iterate the policy.</p>
+
+ <h3>Days 46–75: Expand to 5 runbooks across 3 services</h3>
+ <p>Once one runbook is reliably autonomous, scale across runbook types and services. By the end of this phase the agent should be closing 30–50% of routine pages without a human. The team's on-call shift should be visibly easier already.</p>
+
+ <h3>Days 76–90: Agent-first on-call on a non-critical service</h3>
+ <p>Flip on-call to agent-first on one service: pages go to the agent, escalate to humans only on failed remediation or novel incidents. This is the moment the platform's ROI becomes legible to leadership. Document the auto-resolution rate and engineer-hours returned for the quarterly review. Use that data to justify expanding to critical services in months 4–6.</p>
+
+ <p>Skipping any step compresses the learning curve and increases the chance of a high-blast-radius mistake. The discipline pays off later.</p>
+
+ <h2 id="faq">Frequently asked questions</h2>
+ <div class="asre-faq">
+ <details open>
+ <summary>What is AI SRE?</summary>
+ <div class="faq-a">AI SRE is the practice of applying AI, primarily LLMs and specialized agents, to the work of site reliability engineering. The category covers everything from ML-assisted alerting at one end to fully autonomous agentic platforms at the other.</div>
+ </details>
+ <details>
+ <summary>How is AI SRE different from AIOps?</summary>
+ <div class="faq-a">AIOps is a 2010s category focused on ML for alert correlation and anomaly detection. AI SRE is the 2024+ category that adds modern LLMs, tool-use, and agentic execution on top of that signal layer. AIOps is "better alerts for humans"; AI SRE is "AI that does the work humans were paged for."</div>
+ </details>
+ <details>
+ <summary>What are the best AI SRE tools in 2026?</summary>
+ <div class="faq-a">Four lanes: agent-native platforms (Nova AI Ops), AIOps-with-AI retrofits (PagerDuty AIOps, BigPanda, Datadog AI Assistant, Dynatrace Davis CoPilot), incident-response-with-AI (incident.io, Rootly, FireHydrant), and runbook-automation specialists (Shoreline, OpsLevel). The right pick depends on whether you want AI as a feature on top of your stack or as the operator of a new one.</div>
+ </details>
+ <details>
+ <summary>Does AI SRE replace SREs?</summary>
+ <div class="faq-a">No. It compresses the routine work, page acknowledgment, log drilldown, runbook execution, postmortem drafting, so human SREs spend their time on policy, novel failure modes, architecture, and cross-team coordination. The role moves up the stack but does not disappear.</div>
+ </details>
+ <details>
+ <summary>What is the ROI of AI SRE?</summary>
+ <div class="faq-a">Two compounding levers: hours returned per week (12–25 per SRE on a team that adopts AI SRE for triage and routine remediation) and on-call attrition reduction (the cost of replacing one senior SRE who quits is 6–12 months of platform cost at most pricing tiers). The ROI is rarely about per-incident savings; it is about talent retention.</div>
+ </details>
+ <details>
+ <summary>How do I evaluate an AI SRE platform?</summary>
+ <div class="faq-a">Ten questions: (1) what does it execute autonomously, (2) trust model and revocation, (3) which clouds and OSes are first-class, (4) audit format, (5) policy graph model, (6) read or write to production, (7) integration surface, (8) cold-start time on new services, (9) novel-incident handling, (10) per-engineer pricing at your team size.</div>
+ </details>
+ <details>
+ <summary>Is AI SRE safe for production?</summary>
+ <div class="faq-a">Safe AI SRE depends on three controls: a policy envelope enforced at execution time, per-agent per-action trust scores, and an immutable audit ledger. Platforms that ship all three can be safely scaled to autonomous remediation on routine incidents. Platforms that ship none should be kept advisory-only.</div>
+ </details>
+ <details>
+ <summary>How long does AI SRE take to deploy?</summary>
+ <div class="faq-a">Time-to-value depends on adoption depth. AI-assisted alerting and chat-based triage can deliver value within a week. Agentic auto-remediation with policy enforcement typically takes 60–90 days because it requires policy authorship, runbook curation, and trust-score warm-up before agents earn autonomous authority.</div>
+ </details>
+ <details>
+ <summary>What is the difference between AI SRE and Agentic SRE?</summary>
+ <div class="faq-a">AI SRE is the broad umbrella, any application of AI to SRE work. Agentic SRE is a specific architecture within that category, where specialized AI agents own the full operational loop within a policy envelope. Every Agentic SRE platform is an AI SRE platform; not every AI SRE platform is agentic.</div>
+ </details>
+ <details>
+ <summary>What metrics should I track to measure AI SRE success?</summary>
+ <div class="faq-a">Five honest metrics: auto-resolution rate, mean time to triage, engineer-hours returned per week, on-call page count per engineer per week, and rollback rate on autonomous actions. Skip vanity metrics like "anomalies detected by AI" which measure activity, not outcomes.</div>
+ </details>
+ </div>
+
+ <h2 id="related">Related guides</h2>
+ <p>Go deeper into the agentic reliability stack: <a href="/agentic-sre">Agentic SRE</a> (the architecture), <a href="/aiops">AIOps</a>, <a href="/ai-incident-response">AI incident response</a>, <a href="/incident-management">incident management</a>, <a href="/root-cause-analysis">root cause analysis</a>, and <a href="/self-healing-infrastructure">self-healing infrastructure</a>. On the operational metrics and practices: <a href="/mttr">MTTR</a>, <a href="/alert-fatigue">alert fatigue</a>, <a href="/on-call">on-call management</a>, and <a href="/devops-automation">DevOps automation</a>. On the SRE foundations: <a href="/site-reliability-engineering">site reliability engineering</a>, <a href="/slo">SLOs and error budgets</a>, <a href="/blameless-postmortem">blameless postmortems</a>, and <a href="/chaos-engineering">chaos engineering</a>. On telemetry and operations: <a href="/observability">observability</a>, <a href="/monitoring">monitoring</a>, the four <a href="/golden-signals">golden signals</a>, <a href="/anomaly-detection">anomaly detection</a>, <a href="/capacity-planning">capacity planning</a>, <a href="/runbooks">runbooks</a>, and eliminating <a href="/toil">toil</a>. On the practice and platform: <a href="/devops">DevOps</a>, <a href="/platform-engineering">platform engineering</a>, <a href="/ci-cd">CI/CD</a>, and <a href="/infrastructure-as-code">infrastructure as code</a>. On the telemetry deep-dives: <a href="/distributed-tracing">distributed tracing</a>, <a href="/log-management">log management</a>, <a href="/kubernetes-monitoring">Kubernetes monitoring</a>, <a href="/microservices-monitoring">microservices monitoring</a>, and <a href="/cloud-cost-optimization">cloud cost optimization</a>. For teams shipping AI systems: the <a href="/ai-engineer">AI engineer's guide to production reliability</a>, <a href="/llmops">LLMOps</a>, and <a href="/ai-observability">AI observability</a>.</p>
+
+ <section class="asre-final-cta">
+ <h2>See AI SRE running on your real production telemetry.</h2>
+ <p>Nova AI Ops is the Multi Agent Operating System for SRE, DevOps, and Reliability Teams. 100+ specialized AI agents across 12 teams, running on AWS, GCP, Azure, Linux, and Windows. Plans from $20/month.</p>
+ <div class="btns">
+ <a href="https://app.novaaiops.com/signup" class="primary">Try Nova →</a>
+ <a href="/agentic-sre" class="secondary">Read the Agentic SRE guide</a>
+ </div>
+ </section>
+
+ </article>
+ </div>
+</main>
+<footer class="footer">
+<style id="footer-reset-scoped">
+/* ════════════════════════════════════════════════════════════════════════════
+   FOOTER BASELINE RESET (added 2026-07-28) — scoped to .footer only.
+
+   Nearly every page loads /shared.css, which opens with a global
+   `*{margin:0;padding:0;box-sizing:border-box}`. The whole footer is built on
+   the assumption that reset is in force. src/community/*.html do NOT load
+   shared.css, so there the footer inherited UA defaults instead: content-box
+   sizing plus browser margins on <h5>, and it rendered 86px shorter than the
+   same markup everywhere else.
+
+   Rather than add shared.css to those pages — which would restyle their whole
+   body, not just the footer — the footer carries the slice of the reset it
+   actually depends on. On the ~2900 pages that already load shared.css this is
+   a no-op: identical declarations, identical result.
+
+   MUST STAY FIRST inside <footer>. Everything below is the footer's real
+   styling and has to out-cascade this; these selectors are deliberately weak
+   (0,1,1 and lower) so any later footer rule wins on specificity alone.
+   ════════════════════════════════════════════════════════════════════════════ */
+.footer,.footer *,.footer *::before,.footer *::after{box-sizing:border-box;}
+.footer h1,.footer h2,.footer h3,.footer h4,.footer h5,.footer h6,
+.footer p,.footer ul,.footer ol,.footer li,.footer figure{margin:0;padding:0;}
+.footer ul,.footer ol{list-style:none;}
+</style>
+<style>
+/* Footer proof pill — added 2026-07-27, moved beside Follow us and promoted
+   to a chip the same day. Chrome matches the approved .nova-status-pill look. */
+.ftr-proofline{
+  display:inline-flex;align-items:center;gap:13px;
+  margin:0;padding:13px 22px;
+  color:#15803d;text-decoration:none;
+  font-size:clamp(15px,2.1vw,20px);font-weight:800;letter-spacing:0.01em;
+  white-space:nowrap;border-radius:0;
+  background:#ffffff;
+  border:1px solid rgba(21,128,61,0.22);
+  box-shadow:
+    inset 0 -1px 0 rgba(21,128,61,0.10),
+    0 1px 2px rgba(0,0,0,0.35),
+    0 10px 26px -14px rgba(34,197,94,0.45);
+  transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,background .25s ease;
+}
+/* No :hover lift and no focus ring: the chip is a static readout, not a
+   control. It was a video link until 2026-07-27. */
+/* "LIVE" affordance. Without it the counter reads as just another static
+   stat: it only moves every minute or so, which nobody notices in passing.
+   Reuses the site's existing pulsing-dot idiom (see .live-dot / livePulse)
+   rather than inventing one, recoloured for the white card because the brand
+   #58d900 fails contrast on white; #15803d is the established on-white green. */
+.ftr-live{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;font-size:14px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#15803d;}
+.ftr-live-dot{width:11px;height:11px;border-radius:50%;background:#15803d;animation:ftrLivePulse 1.4s ease-in-out infinite;flex-shrink:0;}
+@keyframes ftrLivePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(21,128,61,0.65);}50%{opacity:0.7;box-shadow:0 0 0 11px rgba(21,128,61,0);}}
+/* Second signal: the digits themselves flash when they change, so an
+   increment is visible even to someone not watching the dot. box-shadow, not
+   padding or background, so the highlight cannot shift the row's layout. */
+[data-ai-actions-count].is-bumped{animation:ftrCountBump 0.9s ease-out;}
+@keyframes ftrCountBump{0%{box-shadow:0 0 0 5px rgba(21,128,61,0.22);}100%{box-shadow:0 0 0 5px rgba(21,128,61,0);}}
+@media (prefers-reduced-motion:reduce){
+  .ftr-live-dot{animation:none;}
+  [data-ai-actions-count].is-bumped{animation:none;}
+}
+
+.ftr-proofline svg{flex:0 0 auto;width:19px;height:19px;}
+/* Below the row's stacking breakpoint it centres under the icons instead, and
+   the chip is allowed to wrap rather than overflow the viewport. */
+@media (max-width:900px){.ftr-proofline{white-space:normal;text-align:center;justify-content:center;padding:12px 18px;}}
+</style>
+
+ <div class="footer-top-half">
+ <!--
+   ════════════════════════════════════════════════════════════════════
+   FOOTER REDESIGN v4 (replaces v3). Layered dark surface with five
+   stacked stages: mega-CTA banner, metrics tiles, brand + newsletter,
+   link grid, and status + copyright. Visual vocabulary borrowed from
+   the blog hero (bv2-grid-pan animated grid, dual ambient orbs,
+   glassmorphism cards, gradient-text accents, staggered reveal).
+   See note before v3 block below for context on legacy design.
+
+   LEGACY v3 NOTES (preserved for context):
+   Layout:
+     1. Brand band: logo + tagline + blurb on the left, mission
+        headline + plan badges + CTA cluster on the right.
+     2. Link grid: 4 columns - Product, Resources, Company, Legal & Trust.
+     3. (Below, untouched) divider, status banner, copyright + social.
+   Why this shape:
+     - The previous design had a full-bleed black logo panel on the left
+       that stretched to match the right column's height. After expanding
+       the link inventory the panel rendered ~700px tall and dominated
+       the page. The "logo getting bigger" complaint was really about
+       that whole left wall.
+     - This layout sizes the wordmark intrinsically (~200px) inside a
+       single max-width content container, so neither the image nor the
+       brand area can grow unexpectedly when columns are added.
+     - 4-column link grid promotes Privacy and Terms from the copyright
+       bar to top-level surface area and gives Legal/Trust its own
+       column, which is the standard B2B SaaS footer shape.
+   ════════════════════════════════════════════════════════════════════ -->
+ <style>
+  /* ════════════════════════════════════════════════════════════════════
+     FOOTER v4 STYLES
+     The footer becomes its own design moment. Five stages stack on a
+     deep green-black canvas with an animated grid backdrop and two
+     ambient orbs, mirroring the visual vocabulary used by the blog
+     hero (bv2-grid-pan) and the agentic-sre page. Every interactive
+     surface uses glassmorphism: rgba green border, blurred backdrop,
+     soft inner highlight. Hover lifts everything by 2-4px and adds a
+     green-tinted box-shadow.
+     ──────────────────────────────────────────────────────────────────── */
+
+  /* ── Stage 0: canvas + ambient ─────────────────────────────────── */
+  /* Deep navy-green gradient with the green channel slightly dominant
+     in the lower-right corner so the eye drifts there toward the
+     status pill and copyright. Background-attachment fixed gives the
+     section a stable feel as the user scrolls past. */
+  .footer .footer-top-half{padding:0;background:#000000;position:relative;isolation:isolate;overflow:hidden;}
+  .ftv4-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  /* Grid lines: 64px squares, faint green, slowly panning. Same
+     keyframes shape as the blog hero (.blog-grid-bg) so the visual
+     language carries across pages. The radial mask softens the edges
+     so the grid fades into the canvas instead of butting up against
+     the next section. */
+  .ftv4-grid{position:absolute;inset:-2px 0;background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 60% at 50% 30%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 30%,#000 30%,transparent 85%);animation:ftv4-grid-pan 40s linear infinite;}
+  @keyframes ftv4-grid-pan{to{background-position:64px 64px,64px 64px;}}
+  /* Two slow-breathing orbs. The top-left one is the brand green; the
+     bottom-right is a cooler emerald so the canvas reads as layered
+     rather than monochromatic. mix-blend-mode:screen lets the lower
+     orb light through the grid. */
+  .ftv4-orb{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen;pointer-events:none;}
+  .ftv4-orb-a{top:-100px;left:-80px;width:520px;height:520px;background:radial-gradient(circle,rgba(88,217,0,0.55),transparent 70%);opacity:0.55;animation:ftv4-orb-a 18s ease-in-out infinite;}
+  .ftv4-orb-b{bottom:-180px;right:-120px;width:640px;height:640px;background:radial-gradient(circle,rgba(34,197,94,0.4),transparent 70%);opacity:0.5;animation:ftv4-orb-b 22s ease-in-out infinite;}
+  @keyframes ftv4-orb-a{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(80px,40px) scale(1.08);}}
+  @keyframes ftv4-orb-b{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-80px,-50px) scale(1.06);}}
+  /* Subtle film-grain noise to break up the gradient banding on
+     wider screens. Pulled from a tiny 2x2 SVG so we don't ship a
+     bitmap. */
+  .ftv4-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6  0 0 0 0 0.85  0 0 0 0 0.4  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:0.4;mix-blend-mode:overlay;pointer-events:none;}
+
+  /* Container shared by all five stages. Position:relative + z-index:1
+     keeps content above the ambient layer. */
+  .footer .footer-top-half > .footer-inner-v3{max-width:1320px;margin:0 auto;padding:24px 40px 40px;position:relative;z-index:1;}
+
+  /* ════════════════════════════════════════════════════════════════════
+     v5.1 LAYOUT
+     The earlier v5 had a multi-tile bento (live incident feed + metric
+     tiles + hero). Per the latest design pass those tiles were removed,
+     leaving the hero as a single full-width pane. The grid wrapper is
+     kept (now display:block) so margins, reveal animation, and tablet
+     overrides hook the same way as v5.0.
+     ──────────────────────────────────────────────────────────────────── */
+
+  /* After removing the live feed and metric tiles, the bento collapses
+     to a single full-width hero pane. The grid wrapper stays so the
+     surrounding margins/animation hooks behave consistently with the
+     rest of v5 styling. */
+  .ftv5-bento{display:block;margin-bottom:24px;opacity:0;transform:translateY(16px);animation:ftv5-up 0.9s cubic-bezier(.2,.7,.2,1) 0.05s forwards;}
+  /* Hero tile is split into two columns on desktop: copy on the left
+     (eyebrow + headline + sub), action stack on the right (CTAs + plan
+     pills). Below 900px wide the columns collapse back to a single
+     stack so the CTAs sit under the copy on phones/tablets. */
+  /* COMPACT PASS (2026-06-11, founder request): the hero pane read as a
+     second full-bleed page hero and pushed the sitemap below the fold.
+     Paddings/gaps/type were scaled down ~30% across the pane, the logo
+     lockup shrank 380px→260px, and the action-card CTA pills tightened,
+     so the whole top-half sits noticeably shorter while keeping the same
+     glass chrome and layout. Responsive overrides further down were
+     re-proportioned to match. */
+  .ftv5-hero{position:relative;padding:36px 40px;border-radius:0;background:linear-gradient(165deg,rgba(15,33,21,0.82) 0%,rgba(8,20,12,0.92) 100%);border:1px solid #E3E6E9;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 30px 70px -28px rgba(0,0,0,0.7),0 0 80px -32px rgba(88,217,0,0.45),inset 0 1px 0 rgba(255,255,255,0.06);overflow:hidden;isolation:isolate;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:32px;}
+  .ftv5-hero-left{display:flex;flex-direction:column;align-items:flex-start;gap:16px;flex:1 1 460px;min-width:0;}
+  .ftv5-hero-right{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:0 1 360px;min-width:0;}
+  /* Top-edge gradient hairline + ambient corner glow inside the tile. */
+  .ftv5-hero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(159,232,112,0.7),transparent);pointer-events:none;}
+  .ftv5-hero::after{content:"";position:absolute;bottom:-160px;right:-120px;width:520px;height:520px;background:radial-gradient(circle,rgba(88,217,0,0.18),transparent 65%);filter:blur(40px);pointer-events:none;z-index:0;}
+  .ftv5-hero > *{position:relative;z-index:1;}
+  .ftv5-eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:8px 16px;border-radius: 0;background:rgba(88,217,0,0.1);border:1px solid rgba(88,217,0,0.4);color:#9fe870;font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .ftv5-eyebrow-dot{width:8px;height:8px;border-radius:50%;background:#58d900;box-shadow:0 0 0 0 rgba(88,217,0,0.7);animation:ftv5-pulse 1.6s ease-out infinite;}
+  @keyframes ftv5-pulse{0%{box-shadow:0 0 0 0 rgba(88,217,0,0.7);}70%{box-shadow:0 0 0 10px rgba(88,217,0,0);}100%{box-shadow:0 0 0 0 rgba(88,217,0,0);}}
+  .ftv5-headline{font-family:'Inter',-apple-system,sans-serif;font-size:clamp(28px,3.4vw,42px);font-weight:900;letter-spacing:-0.04em;line-height:1.02;color:#f4fff0;margin:0;text-shadow:0 4px 60px rgba(88,217,0,0.18);}
+  .ftv5-grad{background:linear-gradient(135deg,#9fe870 0%,#58d900 45%,#3ba800 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;display:inline-block;position:relative;}
+  .ftv5-grad::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;border-radius: 0;background:linear-gradient(90deg,transparent,rgba(88,217,0,0.85),transparent);box-shadow:0 0 24px rgba(88,217,0,0.7);transform:scaleX(0);transform-origin:left;animation:ftv5-underline 1.2s cubic-bezier(.2,.7,.2,1) 0.8s forwards;}
+  @keyframes ftv5-underline{to{transform:scaleX(1);}}
+  .ftv5-sub{font-size:15px;line-height:1.5;color:rgba(236,242,230,0.78);max-width:540px;margin:0;font-weight:500;}
+  /* CTAs share their hover/transition tokens with the previous flat row;
+     they're now consumed by the action-card stack instead of a flex
+     row, so each button stretches full-width inside the card. */
+  .ftv5-cta-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius: 0;background:linear-gradient(135deg,#9fe870 0%,#58d900 100%);color:#04140a !important;font-size:14px;font-weight:800;letter-spacing:-0.005em;text-decoration:none;box-shadow:0 14px 40px -10px rgba(88,217,0,0.6),0 0 0 1px rgba(159,232,112,0.6),inset 0 1px 0 rgba(255,255,255,0.3);transition:transform 0.35s cubic-bezier(.2,.7,.2,1),box-shadow 0.35s ease,filter 0.3s ease;}
+  .ftv5-cta-primary:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 22px 56px -10px rgba(88,217,0,0.75),0 0 0 1px rgba(159,232,112,0.85),inset 0 1px 0 rgba(255,255,255,0.4);}
+  .ftv5-cta-primary svg{width:15px;height:15px;transition:transform 0.3s ease;}
+  .ftv5-cta-primary:hover svg{transform:translateX(3px);}
+  .ftv5-cta-ghost{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius: 0;background:rgba(255,255,255,0.04);border:1px solid rgba(159,232,112,0.32);color:#f4fff0 !important;font-size:13.5px;font-weight:700;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform 0.35s cubic-bezier(.2,.7,.2,1),border-color 0.35s ease,background 0.35s ease;}
+  .ftv5-cta-ghost:hover{transform:translateY(-2px);border-color:rgba(159,232,112,0.7);background:rgba(159,232,112,0.08);}
+  .ftv5-cta-ghost svg{width:13px;height:13px;transition:transform 0.3s ease;}
+  .ftv5-cta-ghost:hover svg{transform:translateX(3px);}
+
+  /* ── Right-column action card ──────────────────────────────────
+     Inset glass panel that holds the CTA stack + plan checklist. The
+     card chrome (dark gradient + green border + green inner glow)
+     mirrors the site's standard card pattern (see CLAUDE.md "Card
+     chrome"). Inside the card:
+       1. Eyebrow chip with pulsing dot ("Start in 60 seconds")
+       2. Vertical CTA stack — each button is full-width, label left
+          and arrow right via space-between
+       3. Hairline gradient divider
+       4. Plan-benefit checklist with a circular green check per row
+     The card itself stretches to fill .ftv5-hero-right's flex basis
+     (~360px on desktop) and 100% width when the hero collapses. */
+  .ftv5-action-card{display:flex;flex-direction:column;gap:10px;padding:18px 16px;border-radius:0;background:linear-gradient(165deg,rgba(8,22,14,0.85) 0%,rgba(4,14,9,0.95) 100%);border:1px solid rgba(88,217,0,0.32);box-shadow:0 20px 50px -20px rgba(0,0,0,0.6),0 0 60px -28px rgba(88,217,0,0.4),inset 0 1px 0 rgba(255,255,255,0.04);width:100%;}
+  .ftv5-action-eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:5px 12px;border-radius: 0;background:rgba(88,217,0,0.1);border:1px solid rgba(88,217,0,0.32);color:#9fe870;font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;}
+  .ftv5-action-cta-stack{display:flex;flex-direction:column;gap:8px;}
+  /* Inside the action card the buttons stretch full width; the
+     space-between alignment puts the arrow on the far right of the
+     pill so the row reads as a clear "go here" affordance. */
+  .ftv5-action-cta-stack .ftv5-cta-primary,
+  .ftv5-action-cta-stack .ftv5-cta-ghost{width:100%;justify-content:space-between;padding:9px 16px;font-size:13px;}
+  /* 2-line variant: "Get Started" with a small reassurance line
+     subtext line. Mirrors the hero's .hero-cta-primary-2line pattern so the
+     footer's primary CTA carries the same trust microcopy as the hero. Slightly
+     tighter padding because two stacked lines need more vertical headroom than
+     a single-line CTA, but the outer button still uses .ftv5-cta-primary chrome
+     so it visually anchors the stack the same way the existing primary did. */
+  .ftv5-action-cta-stack .ftv5-cta-primary-2line{padding:8px 16px 9px;}
+  .ftv5-cta-label-stack{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.1;text-align:left;}
+  .ftv5-cta-label-main{font-size:13.5px;font-weight:800;letter-spacing:-0.005em;}
+  .ftv5-cta-label-sub{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;opacity:0.82;letter-spacing:0;text-transform:none;}
+  .ftv5-cta-label-sub svg{width:10px;height:10px;flex-shrink:0;}
+  .ftv5-action-divider{height:1px;background:linear-gradient(90deg,transparent 0%,rgba(88,217,0,0.32) 50%,transparent 100%);margin:2px 0;}
+  .ftv5-plan-list{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0;margin:0;}
+  .ftv5-plan-list li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:rgba(236,242,230,0.86);letter-spacing:0.005em;line-height:1.3;}
+  .ftv5-plan-check{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,rgba(88,217,0,0.22) 0%,rgba(88,217,0,0.06) 100%);border:1px solid rgba(88,217,0,0.5);color:#9fe870;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04);}
+  .ftv5-plan-check svg{width:11px;height:11px;}
+
+  /* ── Link grid (full-width row at the bottom) ─────────────────── */
+  /* The footer link grid lives inside the dark .footer surface, but the
+     grid itself is rendered as a WHITE full-bleed band so the sitemap
+     reads as a distinct, premium "directory" panel that spans the entire
+     viewport width. Negative margins escape the parent .footer-inner-v3
+     max-width:1320px container; viewport-width sizing pulls the band edge
+     to edge regardless of parent padding. Square corners keep it reading
+     as a band, not a card. */
+  .ftv5-links{
+    /* 7-column grid (Product, Resources, Solutions, Platform, Company, Legal
+       & Trust). Bumped from 4 to 6 when Solutions and Platform were added so
+       the new columns mirror the same megamenu structure visible in the top
+       nav. Column gap tightened (40→24px) because 6 cols at the 1240px max
+       content width gives ~180px per column; the original 40px would have
+       eaten too much of that width and forced labels to wrap. */
+    display:grid;grid-template-columns:repeat(5,1fr);gap:40px 16px;
+    padding:64px max(48px,calc((100vw - 1140px) / 2)) 56px;
+    margin:56px calc(50% - 50vw) 0;
+    width:100vw;
+    background:#ffffff;/* was a #ffffff to #f6fdf3 gradient; founder 2026-07-25: pure white */
+    border-top:1px solid rgba(88,217,0,0.22);
+    border-bottom:1px solid rgba(88,217,0,0.22);
+    /* Green glow shadow removed 2026-07-20 (founder). It was
+       0 0 80px -40px rgba(88,217,0,0.45)
+     drawn AROUND this light band, so it bled down into the 40px dark gap
+     between the band and the status row and read as a dark green wash on
+     that near-black surface. Isolated by disabling candidates in-page and
+     diffing the strip: this shadow was the only contributor, the status
+     banner background and its border-top were not. The neutral drop
+     shadow below is kept so the band still lifts off the footer. */
+    box-shadow:0 24px 56px -28px rgba(0,0,0,0.45);
+    position:relative;overflow:hidden;
+    opacity:0;transform:translateY(16px);
+    animation:ftv5-up 0.9s cubic-bezier(.2,.7,.2,1) 0.55s forwards;
+  }
+  /* Top accent: 2px green gradient line that fades at the edges, signalling
+     "this is the brand-tied directory band". Spans the full viewport width
+     now that the band itself is full-bleed; the gradient stops keep the
+     bright section near the centre. */
+  .ftv5-links::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,#9fe870 25%,#58d900 50%,#9fe870 75%,transparent);
+    box-shadow:0 0 16px rgba(88,217,0,0.55);
+    pointer-events:none;
+  }
+  /* Subtle inner highlight along the top edge for premium polish. */
+  .ftv5-links::after{
+    content:"";position:absolute;top:1px;left:0;right:0;height:80px;
+    background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(88,217,0,0.05),transparent);
+    pointer-events:none;
+  }
+  .ftv5-links::before{content:"";position:absolute;top:-1.5px;left:50%;transform:translateX(-50%);width:96px;height:2px;background:linear-gradient(90deg,#9fe870 0%,#58d900 100%);border-radius:0;box-shadow:0 0 14px rgba(88,217,0,0.55);}
+  .ftv5-col{display:flex;flex-direction:column;gap:11px;min-width:0;position:relative;z-index:1;}
+  /* Column heading: dark gradient text on white, with a thin slate hairline
+     under the row and a 32px green underbar accent. Switched gradient stops
+     from #ceff9a/#9fe870/#58d900 (designed for dark bg) to a deeper green
+     ramp (#3ba800/#2d8500) so the heading still reads as brand-green but
+     has enough contrast to be legible on the white card. */
+  .ftv5-col h5{display:flex;align-items:center;gap:10px;margin:0 0 4px;padding:0 0 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;border-bottom:1px solid rgba(15,23,42,0.10);position:relative;white-space:nowrap;}
+  /* Gradient-text treatment for the column heading label only. The
+     :not(.ftv5-col-icon) exclusion is load-bearing: without it, this
+     selector also matches the icon span (since .ftv5-col-icon is a
+     <span> inside .ftv5-col h5) and clobbers `color` to transparent,
+     which kills the SVG stroke (stroke=currentColor) and renders the
+     icon glyph invisible. */
+  .ftv5-col h5 span:not(.ftv5-col-icon){background:linear-gradient(135deg,#3ba800 0%,#2d8500 50%,#58d900 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+  .ftv5-col h5::after{content:"";position:absolute;left:0;bottom:-1.5px;width:32px;height:2px;background:linear-gradient(90deg,#58d900,#3ba800);border-radius:0;}
+  /* Column icon tile: solid green chip with white glyph, designed to pop on
+     the white card surface (the previous translucent green didn't read on
+     white). */
+  /* Tile is intentionally dark so the bright-green SVG stroke
+     (stroke=currentColor, color:#9fe870) reads with strong contrast.
+     The previous lime gradient + #58d900 stroke ended up green-on-
+     green and the glyph effectively disappeared. Dark gradient + green
+     border + green glow matches the site's "card chrome" pattern. */
+  .ftv5-col-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:0;background:linear-gradient(135deg,#04140a 0%,#0a2614 100%);border:1px solid rgba(88,217,0,0.55);color:#9fe870;flex-shrink:0;box-shadow:0 2px 8px -2px rgba(88,217,0,0.35),inset 0 0 0 1px rgba(88,217,0,0.08);}
+  .ftv5-col-icon svg{width:13px;height:13px;}
+  /* Links: dark slate on white for max contrast, hover lifts to brand-green
+     plus a subtle 3px translate to keep the existing micro-interaction. */
+  .ftv5-col a{color:#475569;text-decoration:none;font-size:13.5px;font-weight:500;line-height:1.35;letter-spacing:-0.003em;display:inline-flex;align-items:center;gap:6px;width:fit-content;transition:color 0.2s ease,transform 0.2s ease;}
+  .ftv5-col a:hover{color:#3ba800;transform:translateX(3px);}
+  .ftv5-col a .ext-ico{width:10px;height:10px;opacity:0.45;color:#64748b;transition:opacity 0.2s ease,transform 0.2s ease,color 0.2s ease;flex-shrink:0;}
+  .ftv5-col a:hover .ext-ico{opacity:1;color:#3ba800;transform:translate(2px,-2px);}
+  /* Sign In CTA: solid green pill on white so it visually anchors the
+     Product column as the strongest action in the directory card. Keeps the
+     existing 999px / 8px-16px chrome, just inverts the surface. */
+  .ftv5-signin{display:inline-flex !important;align-self:flex-start;margin-top:10px;padding:9px 18px;border-radius: 0;border:1px solid #3ba800 !important;background:linear-gradient(135deg,#9fe870 0%,#58d900 50%,#3ba800 100%) !important;color:#04140a !important;font-weight:800 !important;font-size:12.5px !important;letter-spacing:0.01em;gap:6px !important;box-shadow:0 6px 18px -6px rgba(88,217,0,0.55),inset 0 1px 0 rgba(255,255,255,0.30) !important;transition:transform 0.25s ease,box-shadow 0.25s ease,filter 0.25s ease !important;}
+  .ftv5-signin:hover{transform:translateY(-1px) !important;filter:brightness(1.05);color:#04140a !important;box-shadow:0 10px 24px -6px rgba(88,217,0,0.70),inset 0 1px 0 rgba(255,255,255,0.35) !important;}
+
+  /* ── Reveal + reduced motion ───────────────────────────────────── */
+  @keyframes ftv5-up{to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){
+    .ftv5-bento,.ftv5-links{opacity:1 !important;transform:none !important;animation:none !important;}
+    .ftv4-grid,.ftv4-orb-a,.ftv4-orb-b,.ftv5-eyebrow-dot,.ftv5-grad::after{animation:none !important;}
+  }
+
+  /* ── Responsive collapses ──────────────────────────────────────── */
+  @media (max-width: 1100px){
+    .footer .footer-top-half > .footer-inner-v3{padding:48px 32px 40px;}
+    .ftv5-hero{padding:28px 24px;gap:28px;}
+    /* Tablet: 6 desktop cols collapse to 3 so the sitemap reads as a tidy
+       two-row grid instead of stacking awkwardly into 6 tall single columns. */
+    .ftv5-links{grid-template-columns:repeat(3,1fr);gap:36px 24px;padding:48px 32px 40px;margin:48px calc(50% - 50vw) 0;}
+  }
+  /* Below 900px the two-column hero collapses to a single stack so the
+     CTAs/plan pills fall back under the copy instead of squeezing into
+     a too-narrow right gutter. */
+  @media (max-width: 900px){
+    .ftv5-hero{flex-direction:column;align-items:flex-start;gap:22px;}
+    .ftv5-hero-left,.ftv5-hero-right{flex:1 1 auto;width:100%;}
+  }
+  @media (max-width: 640px){
+    .footer .footer-top-half > .footer-inner-v3{padding:44px 20px 36px;}
+    .ftv5-hero{padding:22px 18px;}
+    .ftv5-headline{font-size:28px;line-height:1.05;}
+    .ftv5-links{grid-template-columns:1fr;gap:28px;padding:36px 20px 32px;margin:36px calc(50% - 50vw) 0;}
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     Legacy v4 layout CSS retained below as dead code; the v5 markup
+     uses .ftv5-* classes so v4 selectors no longer match anything in
+     the DOM. Kept for reference until v4 is fully purged.
+     ──────────────────────────────────────────────────────────────────── */
+  .ftv4-cta-banner{text-align:center;max-width:920px;margin:0 auto 80px;display:flex;flex-direction:column;align-items:center;gap:24px;opacity:0;transform:translateY(16px);animation:ftv4-up 0.9s cubic-bezier(.2,.7,.2,1) 0.05s forwards;}
+  .ftv4-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius: 0;background:rgba(88,217,0,0.1);border:1px solid rgba(88,217,0,0.4);color:#9fe870;font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .ftv4-eyebrow-dot{width:8px;height:8px;border-radius:50%;background:#58d900;box-shadow:0 0 0 0 rgba(88,217,0,0.7);animation:ftv4-dot-pulse 1.6s ease-out infinite;}
+  @keyframes ftv4-dot-pulse{0%{box-shadow:0 0 0 0 rgba(88,217,0,0.7);}70%{box-shadow:0 0 0 10px rgba(88,217,0,0);}100%{box-shadow:0 0 0 0 rgba(88,217,0,0);}}
+  .ftv4-headline{font-family:'Inter',-apple-system,sans-serif;font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-0.04em;line-height:1.02;color:#f4fff0;margin:0;text-shadow:0 4px 60px rgba(88,217,0,0.18);}
+  .ftv4-grad{background:linear-gradient(135deg,#9fe870 0%,#58d900 45%,#3ba800 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;display:inline-block;position:relative;}
+  /* Gradient underline that sweeps in once on load. The same animation
+     as the blog hero accent underline. */
+  .ftv4-grad::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;border-radius: 0;background:linear-gradient(90deg,transparent,rgba(88,217,0,0.85),transparent);box-shadow:0 0 24px rgba(88,217,0,0.7);transform:scaleX(0);transform-origin:left;animation:ftv4-underline 1.2s cubic-bezier(.2,.7,.2,1) 0.8s forwards;}
+  @keyframes ftv4-underline{to{transform:scaleX(1);}}
+  .ftv4-sub{font-size:17px;line-height:1.55;color:rgba(236,242,230,0.78);max-width:640px;margin:0;font-weight:500;}
+  .ftv4-plan-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0;}
+  .ftv4-plan-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius: 0;background:linear-gradient(135deg,rgba(88,217,0,0.12),rgba(88,217,0,0.04));border:1px solid rgba(88,217,0,0.32);font-size:12.5px;font-weight:600;color:rgba(236,242,230,0.92);letter-spacing:-0.005em;line-height:1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform 0.3s ease,border-color 0.3s ease,background 0.3s ease;}
+  .ftv4-plan-badge:hover{transform:translateY(-1px);border-color:rgba(88,217,0,0.55);background:linear-gradient(135deg,rgba(88,217,0,0.18),rgba(88,217,0,0.07));}
+  .ftv4-plan-check{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#9fe870,#58d900);box-shadow:0 0 8px rgba(88,217,0,0.55),inset 0 0 0 1px rgba(255,255,255,0.25);flex-shrink:0;}
+  .ftv4-plan-check svg{width:8px;height:8px;color:#04140a;}
+  /* Three CTAs with deliberate visual hierarchy. Primary fills with
+     the brand gradient and casts the strongest green glow. Ghost is a
+     subtle pill the user can click without competing for attention.
+     Community has a pulsing dot to flag a real-time destination. */
+  .ftv4-cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+  .ftv4-cta-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius: 0;background:linear-gradient(135deg,#9fe870 0%,#58d900 100%);color:#04140a !important;font-size:14.5px;font-weight:800;letter-spacing:-0.005em;text-decoration:none;box-shadow:0 14px 40px -10px rgba(88,217,0,0.6),0 0 0 1px rgba(159,232,112,0.6),inset 0 1px 0 rgba(255,255,255,0.3);transition:transform 0.35s cubic-bezier(.2,.7,.2,1),box-shadow 0.35s ease,filter 0.3s ease;}
+  .ftv4-cta-primary:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 22px 56px -10px rgba(88,217,0,0.75),0 0 0 1px rgba(159,232,112,0.85),inset 0 1px 0 rgba(255,255,255,0.4);}
+  .ftv4-cta-primary svg{width:16px;height:16px;transition:transform 0.3s ease;}
+  .ftv4-cta-primary:hover svg{transform:translateX(3px);}
+  .ftv4-cta-ghost{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius: 0;background:rgba(255,255,255,0.04);border:1px solid rgba(159,232,112,0.32);color:#f4fff0 !important;font-size:14px;font-weight:700;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform 0.35s cubic-bezier(.2,.7,.2,1),border-color 0.35s ease,background 0.35s ease;}
+  .ftv4-cta-ghost:hover{transform:translateY(-2px);border-color:rgba(159,232,112,0.7);background:rgba(159,232,112,0.08);}
+  .ftv4-cta-ghost svg{width:14px;height:14px;transition:transform 0.3s ease;}
+  .ftv4-cta-ghost:hover svg{transform:translateX(3px);}
+  .ftv4-cta-community{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius: 0;background:linear-gradient(135deg,rgba(88,217,0,0.14),rgba(88,217,0,0.05));border:1px solid rgba(88,217,0,0.45);color:#9fe870 !important;font-size:14px;font-weight:700;letter-spacing:0.01em;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 32px -14px rgba(88,217,0,0.5);transition:transform 0.35s cubic-bezier(.2,.7,.2,1),border-color 0.35s ease,background 0.35s ease,box-shadow 0.35s ease,color 0.35s ease;}
+  .ftv4-cta-community:hover{transform:translateY(-2px);border-color:rgba(88,217,0,0.7);background:linear-gradient(135deg,rgba(88,217,0,0.22),rgba(88,217,0,0.1));color:#ceff9a !important;box-shadow:0 18px 42px -14px rgba(88,217,0,0.7);}
+  .ftv4-cta-community-dot{width:8px;height:8px;border-radius:50%;background:#58d900;box-shadow:0 0 0 0 rgba(88,217,0,0.7);animation:ftv4-dot-pulse 1.6s ease-out infinite;flex-shrink:0;}
+
+  /* ── Stage 2: Metrics tiles ─────────────────────────────────────
+     Four glassmorphic tiles in a row at desktop, two columns on
+     tablet, single on mobile. Each tile has a corner accent (the
+     small green diamond) that nods to the agent-orchestration motif
+     used elsewhere on the site, plus a gradient-clipped numeral. */
+  .ftv4-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 80px;opacity:0;transform:translateY(16px);animation:ftv4-up 0.9s cubic-bezier(.2,.7,.2,1) 0.25s forwards;}
+  .ftv4-metric{position:relative;padding:28px 26px;border-radius:0;background:linear-gradient(180deg,rgba(15,23,42,0.55) 0%,rgba(10,15,25,0.85) 100%);border:1px solid rgba(88,217,0,0.22);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);overflow:hidden;transition:transform 0.4s cubic-bezier(.2,.7,.2,1),border-color 0.4s ease,box-shadow 0.4s ease;isolation:isolate;}
+  /* Top edge highlight: 1px gradient strip that catches the eye. */
+  .ftv4-metric::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(159,232,112,0.7),transparent);z-index:2;pointer-events:none;}
+  /* Corner accent: small rotated diamond top-right with a subtle glow. */
+  .ftv4-metric::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;background:linear-gradient(135deg,#9fe870,#58d900);transform:rotate(45deg);box-shadow:0 0 12px rgba(88,217,0,0.7);}
+  .ftv4-metric:hover{transform:translateY(-6px);border-color:rgba(159,232,112,0.55);box-shadow:0 30px 60px -20px rgba(0,0,0,0.7),0 0 50px -16px rgba(88,217,0,0.45),0 0 0 1px rgba(88,217,0,0.18) inset;}
+  .ftv4-metric .num{display:block;font-family:'Inter',-apple-system,sans-serif;font-size:clamp(32px,3.4vw,44px);font-weight:900;letter-spacing:-0.03em;line-height:1;background:linear-gradient(135deg,#ceff9a 0%,#9fe870 50%,#58d900 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:0 0 18px rgba(88,217,0,0.25);margin-bottom:10px;}
+  .ftv4-metric .lbl{display:block;font-size:13px;font-weight:700;color:rgba(236,242,230,0.85);letter-spacing:-0.005em;line-height:1.35;}
+  .ftv4-metric .sub{display:block;font-size:11.5px;font-weight:600;color:rgba(236,242,230,0.5);margin-top:4px;letter-spacing:0.02em;}
+
+  /* ── Stage 3: Brand band + Newsletter ──────────────────────────── */
+  .ftv4-brand-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:stretch;margin-bottom:80px;opacity:0;transform:translateY(16px);animation:ftv4-up 0.9s cubic-bezier(.2,.7,.2,1) 0.4s forwards;}
+  .ftv4-brand-side{display:flex;flex-direction:column;gap:18px;}
+  .ftv4-logo-link{display:inline-block;width:fit-content;line-height:0;}
+  .ftv4-logo{width:auto;height:auto;max-width:200px;max-height:120px;display:block;filter:drop-shadow(0 6px 24px rgba(88,217,0,0.32));transition:filter 0.3s ease,transform 0.3s ease;}
+  .ftv4-logo-link:hover .ftv4-logo{filter:drop-shadow(0 10px 36px rgba(88,217,0,0.55));transform:translateY(-2px);}
+  .ftv4-tagline{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.22em;color:#9fe870;line-height:1;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}
+  .ftv4-blurb{font-size:14.5px;line-height:1.6;color:rgba(236,242,230,0.7);max-width:420px;margin:0;font-weight:500;}
+  .ftv4-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .ftv4-trust-mark{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius: 0;border:1px solid #E3E6E9;background:rgba(88,217,0,0.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:11.5px;font-weight:600;color:rgba(236,242,230,0.85);letter-spacing:0.01em;transition:border-color 0.3s ease,background 0.3s ease,transform 0.3s ease;}
+  .ftv4-trust-mark:hover{border-color:rgba(88,217,0,0.5);background:rgba(88,217,0,0.1);transform:translateY(-1px);}
+  .ftv4-trust-mark svg{width:11px;height:11px;color:#58d900;flex-shrink:0;}
+
+  /* Newsletter card. Glass card with a green-tinted backdrop. The
+     form posts to the same /api/subscribe endpoint as the blog hero
+     so the existing backend handles it. Status text appears below the
+     form and is styled by JS based on response. */
+  .ftv4-newsletter{position:relative;padding:32px 32px 28px;border-radius:0;background:linear-gradient(165deg,rgba(10,22,16,0.85) 0%,rgba(4,12,7,0.92) 100%);border:1px solid #E3E6E9;box-shadow:0 28px 70px -28px rgba(0,0,0,0.7),0 0 70px -32px rgba(88,217,0,0.36),inset 0 1px 0 rgba(255,255,255,0.06);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);display:flex;flex-direction:column;gap:14px;overflow:hidden;}
+  .ftv4-newsletter::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(159,232,112,0.65),transparent);pointer-events:none;}
+  .ftv4-newsletter-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#9fe870;font-size:10.5px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;}
+  .ftv4-newsletter-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#58d900;box-shadow:0 0 0 0 rgba(88,217,0,0.7);animation:ftv4-dot-pulse 1.6s ease-out infinite;}
+  .ftv4-newsletter h3{font-family:'Inter',-apple-system,sans-serif;font-size:24px;font-weight:800;color:#f4fff0;letter-spacing:-0.025em;line-height:1.15;margin:0;}
+  .ftv4-newsletter h3 span{background:linear-gradient(135deg,#9fe870 0%,#58d900 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+  .ftv4-newsletter p{font-size:13.5px;line-height:1.55;color:rgba(236,242,230,0.65);margin:0;font-weight:500;}
+  .ftv4-newsletter form{display:flex;gap:8px;margin-top:4px;}
+  .ftv4-newsletter input[type="email"]{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(88,217,0,0.25);border-radius:0;padding:11px 16px;color:#f1f5f9;font-family:inherit;font-size:13.5px;outline:none;transition:border-color 0.2s ease,background 0.2s ease;font-weight:500;}
+  .ftv4-newsletter input[type="email"]::placeholder{color:rgba(236,242,230,0.4);}
+  .ftv4-newsletter input[type="email"]:focus{border-color:rgba(159,232,112,0.7);background:rgba(255,255,255,0.07);}
+  .ftv4-newsletter button{background:linear-gradient(135deg,#9fe870,#58d900);color:#04140a;border:none;border-radius:0;padding:11px 20px;font-family:inherit;font-weight:800;font-size:13px;letter-spacing:0.01em;cursor:pointer;transition:transform 0.2s ease,box-shadow 0.2s ease,filter 0.2s ease;}
+  .ftv4-newsletter button:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 14px 28px -12px rgba(88,217,0,0.7);}
+  .ftv4-newsletter button:disabled{opacity:0.7;cursor:wait;}
+  .ftv4-newsletter-msg{font-size:12px;font-weight:600;color:rgba(236,242,230,0.7);min-height:14px;letter-spacing:0.01em;}
+  .ftv4-newsletter-micro{font-size:11.5px;color:rgba(236,242,230,0.45);font-weight:500;display:flex;align-items:center;gap:6px;letter-spacing:0.01em;}
+  .ftv4-newsletter-micro::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(159,232,112,0.5);box-shadow:0 0 6px rgba(159,232,112,0.6);}
+
+  /* ── Stage 4: Link grid ────────────────────────────────────────── */
+  /* Four columns of links with gradient-clipped column heads, each
+     prefixed by a small SVG icon in a tinted square. Hover states
+     translate links by 3px and brighten them, like the blog cards. */
+  .ftv4-links{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 32px;padding-top:64px;border-top:1px solid rgba(88,217,0,0.18);position:relative;opacity:0;transform:translateY(16px);animation:ftv4-up 0.9s cubic-bezier(.2,.7,.2,1) 0.55s forwards;}
+  /* Decorative top-border accent: 96px gradient bar centered above the grid. */
+  .ftv4-links::before{content:"";position:absolute;top:-1.5px;left:50%;transform:translateX(-50%);width:96px;height:2px;background:linear-gradient(90deg,#9fe870 0%,#58d900 100%);border-radius:0;box-shadow:0 0 14px rgba(88,217,0,0.55);}
+  .ftv4-col{display:flex;flex-direction:column;gap:11px;min-width:0;}
+  .ftv4-col h5{display:flex;align-items:center;gap:10px;margin:0 0 4px;padding:0 0 10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.18em;border-bottom:1px solid rgba(88,217,0,0.16);position:relative;}
+  .ftv4-col h5 span{background:linear-gradient(135deg,#ceff9a 0%,#9fe870 40%,#58d900 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+  .ftv4-col h5::after{content:"";position:absolute;left:0;bottom:-1.5px;width:32px;height:2px;background:linear-gradient(90deg,#9fe870,#58d900);border-radius:0;box-shadow:0 0 10px rgba(88,217,0,0.6);}
+  .ftv4-col-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:0;background:rgba(88,217,0,0.12);border:1px solid rgba(88,217,0,0.32);color:#9fe870;flex-shrink:0;}
+  .ftv4-col-icon svg{width:13px;height:13px;}
+  .ftv4-col a{color:rgba(236,242,230,0.65);text-decoration:none;font-size:13.5px;font-weight:500;line-height:1.3;letter-spacing:-0.003em;display:inline-flex;align-items:center;gap:6px;width:fit-content;transition:color 0.25s ease,transform 0.25s ease;}
+  .ftv4-col a:hover{color:#fff;transform:translateX(3px);}
+  .ftv4-col a .ext-ico{width:10px;height:10px;opacity:0.45;transition:opacity 0.25s ease,transform 0.25s ease;flex-shrink:0;}
+  .ftv4-col a:hover .ext-ico{opacity:1;transform:translate(2px,-2px);}
+  /* Sign In as a CTA pill closing the Product column. */
+  .ftv4-signin{display:inline-flex !important;align-self:flex-start;margin-top:8px;padding:8px 16px;border-radius: 0;border:1px solid rgba(88,217,0,0.4) !important;background:linear-gradient(135deg,rgba(88,217,0,0.12),rgba(88,217,0,0.04));color:#9fe870 !important;font-weight:700 !important;font-size:12.5px !important;letter-spacing:0.01em;gap:6px !important;transition:transform 0.3s ease,border-color 0.3s ease,background 0.3s ease,color 0.3s ease !important;}
+  .ftv4-signin:hover{transform:translateY(-1px) !important;border-color:rgba(88,217,0,0.75) !important;background:linear-gradient(135deg,rgba(88,217,0,0.22),rgba(88,217,0,0.08)) !important;color:#fff !important;}
+
+  /* ── Reveal animation (shared across stages) ───────────────────── */
+  @keyframes ftv4-up{to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){
+    .ftv4-cta-banner,.ftv4-metrics,.ftv4-brand-band,.ftv4-links{opacity:1 !important;transform:none !important;animation:none !important;}
+    .ftv4-grid,.ftv4-orb-a,.ftv4-orb-b,.ftv4-eyebrow-dot,.ftv4-newsletter-eyebrow::before,.ftv4-cta-community-dot,.ftv4-grad::after{animation:none !important;}
+  }
+
+  /* ── Responsive ────────────────────────────────────────────────── */
+  @media (max-width: 1100px){
+    .footer .footer-top-half > .footer-inner-v3{padding:80px 32px 56px;}
+    .ftv4-metrics{grid-template-columns:repeat(2,1fr);}
+    .ftv4-brand-band{grid-template-columns:1fr;gap:36px;}
+    .ftv4-links{grid-template-columns:repeat(2,1fr);gap:36px 24px;}
+  }
+  @media (max-width: 640px){
+    .footer .footer-top-half > .footer-inner-v3{padding:64px 20px 48px;}
+    .ftv4-cta-banner{margin-bottom:56px;gap:20px;}
+    .ftv4-headline{font-size:34px;line-height:1.05;}
+    .ftv4-metrics{grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:56px;}
+    .ftv4-metric{padding:22px 20px;}
+    .ftv4-brand-band{margin-bottom:56px;}
+    .ftv4-newsletter{padding:26px 22px 22px;}
+    .ftv4-newsletter form{flex-direction:column;gap:10px;}
+    .ftv4-links{grid-template-columns:1fr;gap:28px;padding-top:48px;}
+    .ftv4-cta-row{width:100%;}
+    .ftv4-cta-row > a{flex:1 1 auto;justify-content:center;}
+  }
+
+  /* ── Legacy v3 surface (kept for the unused .footer-top-half:first
+     style hook so older external CSS that targets it still works,
+     but the inner .footer-inner-v3 markup itself is overridden). ── */
+  .footer .footer-top-half-legacy{padding:0;background:linear-gradient(180deg,#050a08 0%,#0a1410 60%,#0d1b14 100%);}
+  .footer .footer-inner-v3{max-width:1320px;margin:0 auto;padding:72px 40px 56px;position:relative;}
+  .footer .footer-inner-v3::before{content:'';position:absolute;top:-40px;right:-80px;width:520px;height:280px;background:none;pointer-events:none;z-index:0;}
+  .footer .footer-inner-v3 > *{position:relative;z-index:1;}
+
+  /* ── Brand band: logo+blurb (left) + mission+CTAs (right) ── */
+  .footer-brand-band{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.55fr);gap:56px;align-items:start;padding-bottom:52px;margin-bottom:52px;border-bottom:1px solid rgba(88,217,0,0.16);position:relative;}
+  /* Short green underline accent at the band's bottom-left, matches the
+     section-eyebrow underline pattern used elsewhere on the site. */
+  .footer-brand-band::after{content:'';position:absolute;left:0;bottom:-1.5px;width:96px;height:2px;background:linear-gradient(90deg,#9fe870 0%,#58d900 100%);border-radius:0;box-shadow:0 0 14px rgba(88,217,0,0.55);}
+
+  .footer-brand-side{display:flex;flex-direction:column;gap:20px;}
+  .footer-logo-link{display:inline-block;width:fit-content;line-height:0;}
+  /* Image is intrinsically sized (max 200x120). The drop-shadow gives the
+     wordmark a green halo so it does not feel orphaned without the old
+     full-bleed black panel behind it. */
+  .footer-logo-mark{width:auto;height:auto;max-width:200px;max-height:120px;display:block;filter:drop-shadow(0 6px 24px rgba(88,217,0,0.22));transition:filter 0.3s ease;}
+  .footer-logo-link:hover .footer-logo-mark{filter:drop-shadow(0 8px 32px rgba(88,217,0,0.4));}
+  .footer-brand-tagline{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.22em;color:#9fe870;line-height:1;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}
+  .footer-brand-blurb{font-size:14px;line-height:1.55;color:rgba(236,242,230,0.62);max-width:380px;margin:0;font-weight:500;}
+  /* Compact trust-signal pills under the blurb. SOC 2 status is
+     intentionally "in progress" per CLAUDE.md compliance memo - not a
+     completed badge. */
+  .footer-trust-marks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+  .footer-trust-mark{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius: 0;border:1px solid rgba(88,217,0,0.22);background:rgba(88,217,0,0.06);font-size:11px;font-weight:600;color:rgba(236,242,230,0.78);letter-spacing:0.02em;}
+  .footer-trust-mark svg{width:11px;height:11px;color:#58d900;flex-shrink:0;}
+
+  .footer-mission-side{display:flex;flex-direction:column;gap:20px;align-items:flex-start;}
+  .footer-mission-headline{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-0.026em;line-height:1.05;color:#f4fff0;margin:0;text-shadow:0 2px 24px rgba(88,217,0,0.08);}
+  .footer-mission-headline span{background:linear-gradient(135deg,#9fe870 0%,#58d900 50%,#3ba800 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+
+  /* ── Plan-promise badges (preserved from previous footer) ── */
+  .footer-plan-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-family:'Inter',-apple-system,sans-serif;}
+  .fp-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius: 0;background:linear-gradient(135deg,rgba(88,217,0,0.10),rgba(88,217,0,0.04));border:1px solid #E3E6E9;font-size:12px;font-weight:600;color:rgba(236,242,230,0.92);letter-spacing:-0.005em;line-height:1;backdrop-filter:blur(6px);transition:border-color .3s ease,background .3s ease,transform .3s ease;}
+  .fp-badge:hover{border-color:rgba(88,217,0,0.55);background:linear-gradient(135deg,rgba(88,217,0,0.18),rgba(88,217,0,0.08));transform:translateY(-1px);}
+  .fp-badge-check{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#9fe870,#58d900);box-shadow:0 0 8px rgba(88,217,0,0.55),inset 0 0 0 1px rgba(255,255,255,0.25);flex-shrink:0;}
+  .fp-badge-check svg{width:8px;height:8px;color:#04140a;}
+
+  /* ── CTA cluster (Start Trial / Compare / Community) ── */
+  .footer-cta-cluster{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .footer-compare-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius: 0;background:linear-gradient(135deg,rgba(159,232,112,0.08),rgba(88,217,0,0.04));border:1px solid rgba(159,232,112,0.35);color:#9fe870 !important;font-size:13px;font-weight:800;letter-spacing:0.02em;text-decoration:none;transition:transform 0.35s cubic-bezier(.2,.7,.2,1),border-color 0.35s ease,background 0.35s ease,box-shadow 0.35s ease;}
+  .footer-compare-btn svg{width:14px;height:14px;transition:transform 0.3s ease;}
+  .footer-compare-btn:hover{transform:translateY(-2px);border-color:rgba(159,232,112,0.65);background:linear-gradient(135deg,rgba(159,232,112,0.14),rgba(88,217,0,0.07));box-shadow:0 14px 28px -14px rgba(88,217,0,0.5);}
+  .footer-compare-btn:hover svg{transform:translateX(3px);}
+  /* Community CTA: same shape as Compare Nova but visually flagged with
+     a pulsing live dot + gradient-border ring so it reads as a social,
+     real-time destination. */
+  .footer-community-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius: 0;background:linear-gradient(135deg,rgba(88,217,0,0.10),rgba(88,217,0,0.04));border:1px solid rgba(88,217,0,0.45);color:#9fe870 !important;font-size:13px;font-weight:800;letter-spacing:0.02em;text-decoration:none;box-shadow:0 10px 28px -14px rgba(88,217,0,0.45),inset 0 1px 0 rgba(255,255,255,0.04);transition:transform 0.35s cubic-bezier(.2,.7,.2,1),border-color 0.3s ease,background 0.3s ease,box-shadow 0.3s ease,color 0.3s ease;overflow:hidden;}
+  .footer-community-btn::before{content:"";position:absolute;inset:-1px;border-radius:0;padding:1px;background:linear-gradient(135deg,rgba(88,217,0,0.55),rgba(159,232,112,0.15) 40%,rgba(88,217,0,0.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity 0.3s ease;pointer-events:none;}
+  .footer-community-btn:hover::before{opacity:1;}
+  .footer-community-btn:hover{transform:translateY(-2px);border-color:rgba(88,217,0,0.7);background:linear-gradient(135deg,rgba(88,217,0,0.18),rgba(88,217,0,0.08));color:#ceff9a !important;box-shadow:0 16px 34px -14px rgba(88,217,0,0.65),0 0 0 1px rgba(88,217,0,0.25),inset 0 1px 0 rgba(255,255,255,0.08);}
+  .footer-community-btn .fc-ico{width:15px;height:15px;transition:transform 0.35s ease;}
+  .footer-community-btn:hover .fc-ico{transform:scale(1.08);}
+  .footer-community-btn .arrow{width:14px;height:14px;transition:transform 0.3s ease;}
+  .footer-community-btn:hover .arrow{transform:translateX(3px);}
+  .footer-community-btn .fc-live-dot{width:7px;height:7px;border-radius:50%;background:#58d900;box-shadow:0 0 0 0 rgba(88,217,0,0.7),0 0 12px rgba(88,217,0,0.7);animation:fc-live-pulse 1.8s ease-in-out infinite;flex-shrink:0;margin-left:-2px;}
+  @keyframes fc-live-pulse{0%,100%{box-shadow:0 0 0 0 rgba(88,217,0,0.7),0 0 10px rgba(88,217,0,0.6);}70%{box-shadow:0 0 0 6px rgba(88,217,0,0),0 0 18px rgba(88,217,0,0.9);}}
+
+  /* ── Link grid: 4 columns, gradient-title eyebrow, terse rhythm ── */
+  .footer-links-grid-v3{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;}
+  .footer-links-grid-v3 .footer-col{display:flex;flex-direction:column;gap:10px;min-width:0;}
+  .footer-links-grid-v3 .footer-col h5{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.18em;margin:0 0 8px;padding:0 0 12px;border-bottom:1px solid rgba(88,217,0,0.18);position:relative;color:transparent;}
+  .footer-links-grid-v3 .footer-col h5 span{background:linear-gradient(135deg,#ceff9a 0%,#9fe870 40%,#58d900 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+  .footer-links-grid-v3 .footer-col h5 svg{width:14px;height:14px;color:#58d900;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(88,217,0,0.35));}
+  .footer-links-grid-v3 .footer-col h5::after{content:'';position:absolute;bottom:-1px;left:0;width:28px;height:2px;background:linear-gradient(90deg,#9fe870,#58d900);border-radius:0;box-shadow:0 0 8px rgba(88,217,0,0.55);}
+  .footer-links-grid-v3 .footer-col a{color:rgba(236,242,230,0.62);text-decoration:none;transition:color 0.25s ease,transform 0.25s ease;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;line-height:1.35;letter-spacing:-0.003em;width:fit-content;}
+  .footer-links-grid-v3 .footer-col a:hover{color:#fff;transform:translateX(3px);}
+  .footer-links-grid-v3 .footer-col a .ext-ico{width:10px;height:10px;opacity:0.45;transition:opacity 0.25s ease,transform 0.25s ease;margin-left:2px;flex-shrink:0;}
+  .footer-links-grid-v3 .footer-col a:hover .ext-ico{opacity:1;transform:translate(2px,-2px);}
+  /* Sign In is a CTA pill that closes out the Product column. */
+  .footer-links-grid-v3 a.footer-signin{display:inline-flex;align-self:flex-start;margin-top:6px;padding:7px 15px;border-radius: 0;border:1px solid rgba(88,217,0,0.38);background:linear-gradient(135deg,rgba(88,217,0,0.10),rgba(88,217,0,0.03));color:#9fe870;font-weight:700;font-size:12.5px;letter-spacing:0.01em;gap:0;transition:transform 0.3s ease,border-color 0.3s ease,background 0.3s ease,color 0.3s ease;}
+  .footer-links-grid-v3 a.footer-signin:hover{transform:translateY(-1px);border-color:rgba(88,217,0,0.75);background:linear-gradient(135deg,rgba(88,217,0,0.20),rgba(88,217,0,0.07));color:#fff;}
+
+  /* ── Responsive collapses ── */
+  @media (max-width: 1100px){
+    .footer .footer-inner-v3{padding:64px 32px 48px;}
+    .footer-brand-band{grid-template-columns:1fr;gap:36px;padding-bottom:40px;margin-bottom:40px;}
+    .footer-links-grid-v3{grid-template-columns:repeat(2,1fr);gap:36px 24px;}
+  }
+  @media (max-width: 560px){
+    .footer .footer-inner-v3{padding:48px 20px 36px;}
+    .footer-brand-band{gap:28px;padding-bottom:32px;margin-bottom:32px;}
+    .footer-mission-headline{font-size:26px;}
+    .footer-links-grid-v3{grid-template-columns:1fr;gap:28px;}
+    .footer-brand-band::after{width:64px;}
+    .footer-cta-cluster{width:100%;}
+    .footer-cta-cluster > a{flex:1 1 auto;justify-content:center;}
+  }
+ </style>
+
+ <style>
+  /* ════════════════════════════════════════════════════════════════════
+     v4 STATUS + BOTTOM SURFACE TUNING
+     The status banner and bottom strip live below the v4 inner stack.
+     Make their surfaces match the same deep gradient so the footer
+     reads as one continuous canvas, not three stitched bands.
+     ──────────────────────────────────────────────────────────────────── */
+  .footer .status-banner{background:linear-gradient(180deg,#04120a 0%,#031008 100%);border-top:1px solid rgba(88,217,0,0.14);}
+  /* ── Status pill + social icons on ONE row (2026-07-20, founder request) ──
+     The social icons used to sit in their own full-width strip below this
+     banner (.footer-bottom-half > .footer-bottom). That strip is gone: once
+     "Follow us" and the duplicated Privacy/Terms links were removed, the
+     icons were the only thing left in it, so an entire bordered band was
+     being rendered to hold five icons.
+
+     .status-banner is still the full-bleed dark surface. This inner row is
+     what got narrower: it is capped and centred, with the pill pushed left
+     and the icons right, so the two groups read as one compact bar instead
+     of two stacked full-width rows. Adjust --status-row-max to taste; it is
+     the single knob for the container width. */
+  .footer .status-banner{--status-row-max:1240px;padding-top:18px;padding-bottom:18px;}
+  .footer .status-banner-row{position:relative;z-index:1;width:100%;max-width:var(--status-row-max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  /* Below the cap the row would otherwise push the pill and icons hard
+     against opposite edges of a narrow screen, so centre and stack them. */
+  @media(max-width:700px){
+    .footer .status-banner-row{justify-content:center;gap:16px;}
+  }
+
+  /* ══ Status pill polish (2026-07-20, founder: "make this button beautiful") ══
+     Geometry is deliberately UNCHANGED: square corners (border-radius:0;
+    gap:13px;
+    padding:13px 22px;
+    background:
+      linear-gradient(180deg,rgba(88,217,0,0.10) 0%,rgba(88,217,0,0.03) 45%,rgba(88,217,0,0.07) 100%),
+      rgba(4,18,10,0.72);
+    border:1px solid #E3E6E9;
+    backdrop-filter:blur(10px) saturate(140%);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(159,232,112,0.16),
+      0 1px 2px rgba(0,0,0,0.40),
+      0 10px 26px -14px rgba(88,217,0,0.35);
+    transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,background .25s ease;
+  }
+  .footer .nova-status-pill:hover{
+    transform:translateY(-2px);
+    border-color:rgba(88,217,0,0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(159,232,112,0.28),
+      0 2px 4px rgba(0,0,0,0.45),
+      0 16px 36px -16px rgba(88,217,0,0.55);
+  }
+  .footer .nova-status-pill:focus-visible{outline:2px solid #58d900;outline-offset:3px;}
+
+  /* Breathing halo around the dot. inset:-5px keeps it clear of the 11px dot;
+     scale+opacity only, so no reflow and no repaint of siblings. */
+  .footer .nova-status-ring{width:11px;height:11px;}
+  .footer .nova-status-ring::after{
+    content:'';position:absolute;inset:-5px;border-radius:50%;
+    border:1px solid rgba(88,217,0,0.55);opacity:0;transform:scale(.55);pointer-events:none;
+  }
+  .footer .nova-status-pill[data-state="ok"] .nova-status-ring::after{animation:nova-status-pulse 2.8s cubic-bezier(.22,.61,.36,1) infinite;}
+  .footer .nova-status-pill[data-state="degraded"] .nova-status-ring::after{border-color:rgba(245,158,11,0.55);animation:nova-status-pulse 2.2s cubic-bezier(.22,.61,.36,1) infinite;}
+  .footer .nova-status-pill[data-state="down"] .nova-status-ring::after{border-color:rgba(239,68,68,0.6);animation:nova-status-pulse 1.6s cubic-bezier(.22,.61,.36,1) infinite;}
+  @keyframes nova-status-pulse{
+    0%{opacity:.55;transform:scale(.55);}
+    70%{opacity:0;transform:scale(1.55);}
+    100%{opacity:0;transform:scale(1.55);}
+  }
+
+  /* Typography: slightly firmer label, and an uptime line lifted out of the
+     old rgba(255,255,255,0.35) which was too faint to read at 10px. */
+  .footer .nova-status-label{font-size:13.5px;font-weight:700;letter-spacing:-0.005em;}
+  .footer .nova-status-uptime{
+    font-size:9.5px;font-weight:700;letter-spacing:0.14em;
+    color:rgba(159,232,112,0.78);font-variant-numeric:tabular-nums;
+  }
+  .footer .nova-status-arrow{opacity:.35;transition:transform .28s cubic-bezier(.22,.61,.36,1),opacity .28s ease;}
+  .footer .nova-status-pill:hover .nova-status-arrow{opacity:.9;transform:translate(3px,-3px);}
+
+  @media (prefers-reduced-motion: reduce){
+    .footer .nova-status-pill,
+    .footer .nova-status-arrow{transition:none;}
+    .footer .nova-status-pill:hover{transform:none;}
+    .footer .nova-status-ring::after{animation:none !important;opacity:0;}
+  }
+  .footer .footer-bottom-half{background:#020805;}
+  .footer .footer-bottom{background:transparent !important;border-top:1px solid rgba(88,217,0,0.10);}
+  .footer .footer-bottom p{color:rgba(236,242,230,0.55);}
+  .footer .footer-bottom p a{color:#9fe870 !important;transition:color 0.25s ease;}
+  .footer .footer-bottom p a:hover{color:#fff !important;}
+  /* Social icons: SVGs use fill=currentColor, so colouring the <a> retints
+     the icon. Translucent off-white at rest, full white on hover; brand
+     green ring appears around each icon on hover for polish. */
+  .footer .footer-social a{color:rgba(236,242,230,0.55);transition:color 0.25s ease,transform 0.25s ease,box-shadow 0.25s ease,filter 0.25s ease;}
+  /* Per-platform brand colours (requested 2026-06-02 "bigger and colorful"). These carry .footer specificity so they beat the translucent default above. Instagram is back 2026-07-26: the founder confirmed the page and supplied the link. It had been pulled on 2026-07-25 because the URL served a login wall, which was read as broken, but that is simply what Instagram shows logged-out visitors and the handle was correct all along. Its icon still needs no rule here, because the SVG paints itself with the footerIgGrad gradient rather than currentColor. Hover now keeps the brand colour and adds a brightness lift + the green ring, instead of flattening every icon to white. */
+  .footer .footer-social a[aria-label="X (Twitter)"]{color:#ffffff;}
+  .footer .footer-social a[aria-label="LinkedIn"]{color:#0a66c2;}
+  .footer .footer-social a[aria-label="YouTube"]{color:#ff0000;}
+  .footer .footer-social a[aria-label="Facebook"]{color:#1877f2;}
+  .footer .footer-social a:hover{transform:translateY(-2px);filter:brightness(1.2);box-shadow:0 0 0 1px rgba(88,217,0,0.4),0 8px 20px -8px rgba(88,217,0,0.5);border-radius:50%;}
+  /* Status pill on the v4 dark surface. Border + text tuned for contrast
+     against the deep gradient. */
+  .footer .nova-status-pill{border-color:rgba(88,217,0,0.18);color:rgba(236,242,230,0.85);}
+  .footer .nova-status-pill:hover{border-color:rgba(88,217,0,0.55);color:#fff;background:linear-gradient(135deg,rgba(88,217,0,0.12),rgba(88,217,0,0.04));}
+ </style>
+
+ <div class="footer-inner-v3">
+
+  <!-- Ambient green backdrop removed 2026-06-22 (founder ask: no empty green band) -->
+
+  <!-- ═══ STAGE 3: footer-top CTA REMOVED SITE-WIDE 2026-07-28 (founder ask) ═══
+       The "Get started in minutes. Plans from $20/month." band and its
+       Get Started Free / Request a Demo buttons are gone from every page,
+       matching the treatment the founder approved on /services. What remains is
+       a thin dark rule between the page and the white link grid.
+
+       The black is .footer-top-half showing through above .ftv5-links, which has
+       its own white background. With no content in between, the strip height is
+       just footer-inner-v3 padding-top plus the link grid margin-top, so both
+       are pinned below.
+
+       The (0,3,0) selector is required, not stylistic: padding is set by
+       ".footer .footer-top-half > .footer-inner-v3" near the top of the footer,
+       so anything less specific silently loses no matter how late it appears.
+
+       This supersedes the 2026-07-20 site-wide restore of the band. -->
+  <style>
+    .footer .footer-top-half > .footer-inner-v3{padding-top:6px;}
+    .footer .footer-inner-v3 > .ftv5-links{margin-top:0;}
+  </style>
+
+  <!-- ═══ STAGE 4: Link grid ═══ -->
+  <section class="ftv5-links" aria-label="Sitemap">
+   <!-- Footer column order, set 2026-05-28:
+        1. Product           — what to do next (signup, demo, tour, evaluate)
+        2. Agentic SRE Platform — what it actually is (platform pillars)
+        3. Solutions         — who it's for (verticals + personas)
+        4. Resources         — learn more (blog, guides, docs, tools)
+        5. Company           — who we are (about, team, careers, founder)
+        6. Legal & Trust     — fine print (privacy, terms, security)
+        Product and Platform sit next to each other because both answer
+        the same buyer intent ("tell me about the product"). Earlier
+        ordering had Resources between them, which split the product
+        story across two non-adjacent columns. -->
+
+   <div class="ftv5-col">
+    <h5><span>Product</span></h5>
+    <a href="/features">Features</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/agentic-sre">Agentic SRE</a>
+    <!-- Playground added 2026-07-26 (founder). Same destination as the nav CTA;
+         its own data-nova-cta so footer clicks are separable in /api/track. -->
+    <a href="https://demo.novaaiops.com/" data-nova-cta="footer-playground">Playground</a>
+    <a href="https://youtu.be/RPiTsvZqcjE" data-video-open data-video-target="footer-playground-video" data-nova-cta="footer-playground-video">Playground Video</a>
+    <!-- Nova Analytics link is intentionally commented out: src/nova-analytics.html
+         is an internal, password-protected traffic dashboard for the
+         marketing site itself (signup funnel, geo, scroll depth) with
+         noindex/nofollow set. It is NOT a customer-facing product. Linking
+         it from the Product column misleads visitors into a login screen.
+         Re-enable only when a real public Nova Analytics product page
+         exists at this URL. -->
+    
+    <a href="/install">Install Guide</a>
+    <a href="/integrations">Integrations</a>
+    <a href="/changelog">Release Notes</a>
+    <!-- "Meet the Founder" moved to the Company column 2026-05-28 (founder
+         is part of the company narrative, not a product feature). "AI Ops
+         Use Cases" moved to Resources for the same reason — it is editorial
+         content, not a product surface. -->
+    <!-- Redundant "Signup" link removed 2026-07-01 (founder): it duplicated the
+         "Start Your Free Trial" CTA in the footer's top strip. -->
+   </div>
+   <!-- Agentic SRE Platform column. Mirrors the top nav's Platform megamenu:
+        the five canonical workflow stages (Monitor / Detect / Investigate /
+        Respond / Automate) followed by the six platform buckets (Incident
+        Response, AI & Automation, Data & Databases, Analytics, Security &
+        Ops, Platform Integrations). Hrefs target the /platform/<bucket>
+        hub pages so a future rename of a sub-feature URL does not break
+        this column. Layers icon signals the "platform stack" semantics.
+        Moved into the second slot (next to Product) on 2026-05-28 so both
+        product-intent columns are adjacent. -->
+   <!-- "Platform" footer column removed 2026-07-20 (founder: merge Product+Platform, 7 cols -> 6). Its 10 granular /platform/* pages (Monitor/Detect/Investigate/Respond/Automate + the 5 capability buckets) remain reachable via the top-nav Product mega-menu and stay in the sitemap, so navigation is preserved; only the duplicate footer surface is gone. SEO note: drops ~10 internal links per page. Restore by re-adding a .ftv5-col and bumping .ftv5-links to repeat(6,1fr). -->
+   <div class="ftv5-col">
+    <h5><span>Solutions</span></h5>
+    <!-- Solutions link labels use a "For [audience]" pattern so each item
+         reads as an explicit handoff to the visitor's role or industry.
+         Pattern also strengthens long-tail SEO ("for site reliability
+         engineers", "for financial services") because the anchor text now
+         carries the audience keyword Google's vertical entity graph maps
+         to the destination page. -->
+    <a href="/solutions/sre">Site Reliability Engineers</a>
+    <a href="/solutions/devsecops">DevSecOps Teams</a>
+    <a href="/solutions/platform-engineering">Platform Engineers</a>
+    <a href="/solutions/financial-services">Financial Services</a>
+    <a href="/solutions/healthcare">Healthcare</a>
+    <a href="/solutions/retail">Retail &amp; E-Commerce</a>
+    <a href="/solutions/cloud-providers">AWS / Azure / GCP Teams</a>
+   </div>
+   <div class="ftv5-col">
+    <h5><span>Resources</span></h5>
+    <a href="https://novaaiops.com/blog">Blog</a>
+    <a href="/how-to">How-To</a>
+    <a href="/glossary">Glossary</a>
+    <!-- "AI Ops Use Cases" moved here from the Product column 2026-05-28.
+         Sits between Guides and Glossary because all three are editorial
+         content rather than product surfaces. Path /use-cases unchanged. -->
+    <a href="/api">API Documentation</a>
+    <a href="/cli">CLI</a>
+    <a href="/contact-support">Help Center</a>
+    <!-- "System Status" relocated here from Legal & Trust 2026-05-28.
+         It is an operational/learning reference (where to check live
+         service health), not a legal artifact, so Resources is the more
+         honest home. External link kept with target=_blank + ext-ico
+         arrow so it still reads as off-site. -->
+    <a href="https://status.novaaiops.com" target="_blank" rel="noopener noreferrer">System Status<svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+   </div>
+   <div class="ftv5-col">
+    <h5><span>Company</span></h5>
+    <!-- Added 2026-07-27 (founder): the AI agent services the team delivers.
+         Placed first in this column because it is the only commercial offer
+         here and should not sit below Careers. -->
+    <a href="/services">Services</a>
+    <a href="/about">About Nova</a>
+    <a href="/meet-the-team">Meet the Team</a>
+    <!-- Restored 2026-07-26 (founder: "show the founder intro at the footer").
+         The 2026-07-01 removal left /founder-introduction reachable only through
+         sitemap.xml: not one page on the site linked to it, so the video had no
+         click path at all. Labelled "Founder Intro" rather than the original
+         "Meet the Founder" because this column already carries "Talk to
+         Founders" just below, and two near-identical founder labels pointing at
+         different things (a video vs a booking form) is the worse of the two
+         options. -->
+    <a href="/founder-introduction">Founder Intro</a>
+    <a href="/faq">Frequently Asked Questions</a>
+    <a href="/careers">Careers at Nova</a>
+    <!-- Moved here from the top nav 2026-07-25 (founder ask). Same destination,
+         /book/nova-demo, still host-relative so dev/blue/green testers stay on
+         the environment they are viewing. -->
+    <a href="/book/nova-demo">Talk to Founders</a>
+    <!-- Partners link removed 2026-07-20 (founder). The /partners page is a
+         three-lane program (SI/consulting, MSP/reseller, co-marketing) with an
+         application form and no partners signed yet, so a sitewide footer link
+         promises more scale than it can pay off. The PAGE IS STILL LIVE and
+         still receives applications at /partners; only the footer entry is
+         gone. Restore this line when there is a partner to name. -->
+   </div>
+   <div class="ftv5-col">
+    <!-- Legal & Trust column. Privacy and Terms promoted here from the
+         copyright bar so procurement-stage visitors find the full
+         compliance set (Privacy, Terms, Security, SLA) in one place.
+         "System Status" was previously listed here as the 8th item but
+         moved to Resources on 2026-05-28 — see comment above. -->
+    <h5><span>Legal &amp; Trust</span></h5>
+    <a href="/trust">Trust Center</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/dpa">Data Processing Agreement</a>
+    <a href="/sub-processors">Sub-processors</a>
+    <a href="/security">Security Overview</a>
+    <a href="/sla">Service Level Agreement</a>
+   </div>
+  </section>
+
+ </div>
+ </div>
+ <div class="footer-divider"></div>
+
+ <!-- ═══ Animated Status Banner ═══ -->
+ <div class="status-banner" id="statusBanner">
+ <!-- .status-banner-glow removed 2026-07-20 (founder): the wide radial
+      green wash bleeding out behind the status row. The banner keeps
+      its own gradient background, so the surface is unchanged; only
+      the overflowing glow is gone. -->
+  <div class="status-banner-row">
+   <!-- status pill removed 2026-07-25 (founder): footer no longer shows live status/uptime -->
+   <div class="footer-social">
+   <span class="footer-social-label">Follow us</span>
+
+   <a href="https://x.com/NovaAiOps" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+   </a>
+   <a href="https://www.linkedin.com/company/novaaiops" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+   </a>
+   <a href="https://www.instagram.com/novaaiops/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="url(#footerIgGrad)"><defs><linearGradient id="footerIgGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset="0.25" stop-color="#fa7e1e"/><stop offset="0.5" stop-color="#d62976"/><stop offset="0.75" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+   </a>
+   <a href="https://www.youtube.com/@NovaAiOps" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+   </a>
+   </div>
+   <div class="ftr-proofline" data-ai-actions-chip><span class="ftr-live"><span class="ftr-live-dot" aria-hidden="true"></span>Live</span><span><span data-ai-actions-count>753,687</span> autonomous actions completed by Nova AI Agents in production</span></div>
+<script src="/ai-actions-live.js" defer></script>
+  </div>
+ 
+ </div>
+
+ <style>
+ .status-banner{position:relative;padding:24px 32px;display:flex;justify-content:center;overflow:hidden;}
+ 
+ /* "Status bar" treatment, border-radius removed per request. The pill
+ becomes a flat horizontal strip, widened slightly so the text +
+ uptime + arrow lock into a console-status-bar rhythm. A green
+ accent line hairs the bottom for polish. */
+ .nova-status-pill{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:0;background:linear-gradient(180deg,rgba(88,217,0,0.05) 0%,rgba(88,217,0,0.02) 50%,rgba(88,217,0,0.05) 100%);border:1px solid rgba(255,255,255,0.08);border-left:2px solid rgba(88,217,0,0.55);font-family:'Inter',-apple-system,sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);text-decoration:none;transition:all .4s cubic-bezier(0.16,1,0.3,1);letter-spacing:0.01em;position:relative;overflow:hidden;opacity:0;transform:translateY(8px);animation:statusSlideIn 0.6s ease 0.3s forwards;}
+ .nova-status-pill::before{content:"";position:absolute;inset:-1px;border-radius:0;padding:1px;background:linear-gradient(135deg,rgba(88,217,0,0.4),transparent 40%,transparent 60%,rgba(88,217,0,0.2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity 0.4s;pointer-events:none;}
+ /* Subtle green underline hair so the flat bar has a terminal-status feel. */
+ .nova-status-pill::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(88,217,0,0.55),transparent);opacity:0.6;}
+ .nova-status-pill[data-state="ok"]::before{opacity:1;}
+ .nova-status-pill:hover{border-color:rgba(88,217,0,0.5);color:#fff;background:linear-gradient(135deg,rgba(88,217,0,0.1),rgba(88,217,0,0.04));transform:translateY(-2px);box-shadow:0 12px 32px rgba(88,217,0,0.2),0 0 0 1px rgba(88,217,0,0.15);}
+ .nova-status-pill:hover .nova-status-arrow{transform:translate(2px,-2px);opacity:1;}
+ @keyframes statusSlideIn{to{opacity:1;transform:translateY(0);}}
+
+ .nova-status-ring{position:relative;width:10px;height:10px;flex-shrink:0;}
+ .nova-status-dot{position:absolute;inset:0;border-radius:50%;background:#64748b;transition:background 0.6s,box-shadow 0.6s;}
+ .nova-status-ring::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid transparent;transition:border-color 0.6s;animation:statusRingSpin 3s linear infinite;}
+ .nova-status-pill[data-state="ok"] .nova-status-dot{background:#58d900;box-shadow:0 0 12px rgba(88,217,0,0.6);}
+ .nova-status-pill[data-state="ok"] .nova-status-ring::before{border-color:rgba(88,217,0,0.4) transparent rgba(88,217,0,0.4) transparent;}
+ .nova-status-pill[data-state="ok"] .nova-status-ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:transparent;box-shadow:0 0 0 0 rgba(88,217,0,0.5);animation:statusPulseOk 2.4s ease-out infinite;}
+ .nova-status-pill[data-state="degraded"] .nova-status-dot{background:#f59e0b;box-shadow:0 0 12px rgba(245,158,11,0.6);}
+ .nova-status-pill[data-state="degraded"] .nova-status-ring::before{border-color:rgba(245,158,11,0.4) transparent rgba(245,158,11,0.4) transparent;}
+ .nova-status-pill[data-state="degraded"] .nova-status-ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:transparent;box-shadow:0 0 0 0 rgba(245,158,11,0.5);animation:statusPulseWarn 1.8s ease-out infinite;}
+ .nova-status-pill[data-state="outage"] .nova-status-dot{background:#ef4444;box-shadow:0 0 12px rgba(239,68,68,0.6);}
+ .nova-status-pill[data-state="outage"] .nova-status-ring::before{border-color:rgba(239,68,68,0.5) transparent rgba(239,68,68,0.5) transparent;animation-duration:1s;}
+ .nova-status-pill[data-state="outage"] .nova-status-ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:transparent;box-shadow:0 0 0 0 rgba(239,68,68,0.6);animation:statusPulseErr 1.2s ease-out infinite;}
+
+ @keyframes statusRingSpin{to{transform:rotate(360deg);}}
+ @keyframes statusPulseOk{0%{box-shadow:0 0 0 0 rgba(88,217,0,0.5);}70%{box-shadow:0 0 0 8px rgba(88,217,0,0);}100%{box-shadow:0 0 0 0 rgba(88,217,0,0);}}
+ @keyframes statusPulseWarn{0%{box-shadow:0 0 0 0 rgba(245,158,11,0.5);}70%{box-shadow:0 0 0 8px rgba(245,158,11,0);}100%{box-shadow:0 0 0 0 rgba(245,158,11,0);}}
+ @keyframes statusPulseErr{0%{box-shadow:0 0 0 0 rgba(239,68,68,0.6);}70%{box-shadow:0 0 0 10px rgba(239,68,68,0);}100%{box-shadow:0 0 0 0 rgba(239,68,68,0);}}
+
+ .nova-status-content{display:flex;flex-direction:column;gap:1px;}
+ .nova-status-label{font-size:13px;font-weight:600;line-height:1.2;transition:color 0.4s;}
+ .nova-status-pill[data-state="ok"] .nova-status-label{color:#9fe870;}
+ .nova-status-pill[data-state="degraded"] .nova-status-label{color:#fbbf24;}
+ .nova-status-pill[data-state="outage"] .nova-status-label{color:#f87171;}
+ .nova-status-uptime{font-size:10px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:0.06em;text-transform:uppercase;line-height:1;}
+ .nova-status-arrow{opacity:0.5;transition:transform 0.3s,opacity 0.3s;flex-shrink:0;}
+ </style>
+ 
+ 
+ <!-- .footer-bottom-half / .footer-bottom REMOVED 2026-07-20: the social
+      icons moved up into .status-banner-row, and after the earlier removal
+      of "Follow us" and the duplicated Privacy/Terms links there was
+      nothing else in this strip. Leaving it would render an empty
+      bordered band under the status row. -->
+<style id="footer-motion-calm">
+/* Design pass 2026-07-04: decorative footer loops (aurora orbs, grid pan,
+   pulsing eyebrow dots) are stilled; the status pill's live dot stays, it is
+   informative. (The dark sitemap-grid treatment was reverted per founder.) */
+.ftv4-orb-a,.ftv4-orb-b,.ftv4-grid,.ftv5-eyebrow-dot,.ftv4-eyebrow-dot,
+.ftv4-newsletter-eyebrow::before,.footer-community-btn .fc-live-dot{animation:none !important;}
+</style>
+<style id="footer-chrome-selfcontained">
+/* ════════════════════════════════════════════════════════════════════════════
+   FOOTER CHROME — SELF-CONTAINED (added 2026-07-28)
+
+   scripts/sync-footers.mjs makes the <footer> ELEMENT byte-identical on every
+   page, but parts of its chrome were only ever declared in src/index.html's
+   page-level CSS, which the sync does not copy (it replaces the footer element
+   and nothing else). So pages shipped identical footer markup styled by
+   whatever their own CSS happened to say. Measured differences:
+
+     "Follow us"    13px/600 on the homepage vs 16px/400 elsewhere
+     .footer-social display:flex vs display:block on some pages, so the icon
+                    row fell back to inline flow
+     social icons   28px vs 20px (the svg width= attribute showing through)
+     line-height    inherited from the host page, so the bottom bar wrapped to
+                    two rows on some pages and one on others
+
+   STRUCTURE ONLY — deliberately no colours or backgrounds. The light/dark
+   footer theming ("clean white footer site-wide, dark only where the page is
+   dark", 0b60b218e8) is owned by the page-level design system, and pinning
+   colours here would override it and force one theme onto all ~2900 pages.
+   Everything below is layout/metrics, which is what actually differed.
+
+   .footer-social-label takes `color:inherit` for the same reason: the homepage
+   still carries a leftover `rgba(255,255,255,0.5)` from the dark-footer era,
+   which on the new white footer renders white-on-white. Inheriting follows
+   whatever theme the page sets, and matches how the other ~2900 pages (which
+   have no such rule) already render it.
+   ════════════════════════════════════════════════════════════════════════════ */
+.footer{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;}
+/* ── SAME FOOTER ON EVERY PAGE AS THE HOMEPAGE (founder, 2026-10-08) ──────────
+   Founder: "I want all the pages on this website to have the same footer as
+   the homepage". Two things made child pages look different even though this
+   markup is stamped byte-for-byte onto every page by sync-footers.mjs:
+
+   1. COLOUR. A 2026-07-28 block here painted the footer black on every page
+      except the homepage (keyed off the homepage-only body class). It is
+      deleted, so every page now gets the homepage's light footer: white link
+      grid, light-grey social/status bar, dark "Follow us" label and X mark.
+      Those light values come from the redesign's .footer:not(.footer-dark)
+      rules, which both the homepage and shared.css already carry.
+
+   2. SIZE. The homepage renders at 125% (html{zoom:1.25}, founder 2026-08-06),
+      so its footer is 25% larger than the same footer on a 100% page. Zooming
+      only the footer on other pages makes them match pixel for pixel. It is
+      keyed off the same homepage body class so the homepage is not zoomed
+      twice (1.25 x 1.25). CSS zoom reflows (unlike transform:scale), so the
+      footer still fits the viewport at every width; measured at 1440px and
+      390px against the homepage before shipping.
+
+   To undo the size match, delete the zoom rule. To bring back the dark footer
+   on child pages, restore the block from git history (commit before this). */
+body:not(.nv-home) footer.footer{zoom:1.25;}
+/* Full-bleed link grid, corrected for the 125% zoom above (2026-10-08).
+   .ftv5-links breaks out of its container with width:100vw and
+   margin:0 calc(50% - 50vw). vw units are not scaled by CSS zoom, so inside a
+   1.25x footer 100vw lays out 25% wider than the screen: the first column was
+   cut off by 25px on phones, 57px on tablets and 89px at 1024px, on the
+   homepage too. Every page with this footer is now at an effective 1.25x
+   (homepage via html zoom, others via the rule above), so the true
+   viewport width in footer CSS px is 100vw / 1.25 = 80vw. */
+footer.footer .footer-inner-v3 > .ftv5-links{width:80vw;margin-left:calc(50% - 40vw);margin-right:calc(50% - 40vw);}
+/* Both of these are declared outside the footer on pages that load shared.css,
+   so only the two community pages saw the defaults: the divider reappeared as a
+   visible rule and the status bar sat 21px taller. Geometry only — the divider's
+   colour and the bar's background stay with the page theme. */
+.footer .footer-divider{display:none;}
+.footer .status-banner{padding-top:8px;padding-bottom:8px;}
+.footer .footer-social{display:flex;align-items:center;gap:30px;}
+.footer .footer-social-label{font-size:13px;font-weight:600;letter-spacing:0.01em;white-space:nowrap;color:inherit;}
+.footer .footer-social a{display:flex;width:28px;height:28px;}
+.footer .footer-social a svg{display:block;width:28px;height:28px;}
+/* Wrap threshold, not a spacing change. .status-banner-row is
+   justify-content:space-between, so this gap is only ever a MINIMUM — where the
+   row has slack (everywhere it already fitted) nothing moves. The row tipped
+   onto a second line by ~5px on pages that load Inter, while the homepage
+   stayed on one line: src/index.html has its Inter <link> inside <noscript>, so
+   the homepage alone renders in the -apple-system fallback and measures ~14px
+   narrower. That font bug is real but out of scope here; 12px of headroom keeps
+   the bar one row either way. */
+.footer .status-banner-row{gap:12px;}
+/* Sitemap link hit-area. Declared outside the footer on pages that load
+   shared.css (as `footer.footer .ftv5-col a`, with !important), so the two
+   community pages — which do not load it — rendered flush 18px rows instead of
+   28px ones. Same values, so this is a no-op wherever that rule already wins. */
+footer.footer .ftv5-col a{padding:5px 6px;margin:0 -6px;}
+@media (max-width:768px){.footer .footer-social{flex-wrap:wrap;justify-content:center;}}
+</style>
+</footer>
+
+
+
+<script>
+var hamburger = document.getElementById('hamburger');
+var navLinks = document.getElementById('navLinks');
+if (hamburger && navLinks) {
+ hamburger.addEventListener('click', function() {
+ navLinks.classList.toggle('open');
+ hamburger.classList.toggle('open');
+ });
+}
+
+// Headline word reveal
+(function() {
+ var h1 = document.querySelector('.fv2-headline');
+ if (!h1) return;
+ requestAnimationFrame(function() { h1.classList.add('is-words-shown'); });
+})();
+
+// Feature card staggered fade-up on scroll-into-view
+(function() {
+ var cards = document.querySelectorAll('.feat-card');
+ if (!cards.length) return;
+ cards.forEach(function(c, i) {
+ c.style.animationDelay = (0.08 * (i % 3)) + 's';
+ });
+})();
+</script>
+
+<!-- Search Overlay + Fullscreen -->
+<div id="searchOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);z-index:10000;align-items:flex-start;justify-content:center;padding-top:min(15vh,140px);">
+ <div style="width:100%;max-width:780px;margin:0 24px;">
+ <div style="background:rgba(15,23,42,0.95);border:1px solid #58d900;border-radius:0;box-shadow:0 24px 80px rgba(0,0,0,0.5),0 0 0 1px rgba(88,217,0,0.55);overflow:hidden;">
+ <div style="position:relative;border-bottom:1px solid rgba(255,255,255,0.06);">
+ <svg style="position:absolute;left:24px;top:50%;transform:translateY(-50%);color:#58d900;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+ <input id="searchInput" type="text" placeholder="Search pages, features, guides..." autocomplete="off" style="width:100%;padding:20px 80px 20px 60px;background:transparent;border:none;color:#fff;font-size:18px;outline:none;box-sizing:border-box;letter-spacing:-0.01em;">
+ <kbd style="position:absolute;right:20px;top:50%;transform:translateY(-50%);padding:4px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:0;font-size:11px;color:rgba(255,255,255,0.25);">ESC</kbd>
+ </div>
+ <div id="searchResults" style="max-height:min(50vh,420px);overflow-y:auto;padding:8px;"></div>
+ </div>
+ <div style="text-align:center;margin-top:16px;font-size:11px;color:rgba(255,255,255,0.15);">
+ <kbd style="padding:2px 6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:0;font-size:10px;margin:0 2px;">/</kbd> to search &nbsp;&nbsp;
+ <kbd style="padding:2px 6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:0;font-size:10px;margin:0 2px;">F</kbd> fullscreen &nbsp;&nbsp;
+ <kbd style="padding:2px 6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:0;font-size:10px;margin:0 2px;">ESC</kbd> close
+ </div>
+ </div>
+</div>
+<script src="/nav-search.js"></script>
+<script src="/nova-extras.js"></script>
+<script src="/shared-lightbox.js" defer></script>
+<script src="/nova-attribution.js" defer></script>
+<script src="/shared-sim-anims.js" defer></script>
+<script src="/shared-nav.js" defer></script>
+<style id="asre-table-contrast">
+/* Founder design 2026-06-12 (rolled out from /on-call): table header row in
+   the readable toc-label green, all body cells solid black. Out-specifies
+   the theme block's slate td, navy first-child, and green/amber/red
+   .good/.mid/.bad tints (all !important) via the table-prefixed selectors,
+   from the end of <body>. */
+table.asre-table tbody td,table.asre-table tbody td:first-child,table.asre-table tbody td.good,table.asre-table tbody td.mid,table.asre-table tbody td.bad{color:#000 !important;}
+/* Header row lightened 2026-07-03 (founder: match homepage white): bg is now #f0fdf4, so the readable green is the dark #15803d. */
+table.asre-table thead th{color:#15803d !important;}
+/* Zebra rows pinned light (2026-06-12): a leftover dark-theme striping rule
+   rendered odd rows murky grey under the black text. */
+table.asre-table tbody tr:nth-child(odd) td{background:#ffffff !important;}
+table.asre-table tbody tr:nth-child(even) td{background:#ffffff !important;}
+</style>
+<link rel="stylesheet" href="/svcx-cleanup.css">
+
+<script src="/components/nova-beacon.js" defer></script>
+</body>
+</html>

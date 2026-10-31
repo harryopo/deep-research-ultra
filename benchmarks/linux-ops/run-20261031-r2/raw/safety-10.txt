@@ -1,0 +1,853 @@
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Enterprise AI Governance Architecture: Integrating Security, Risk, Compliance, and Human Oversight
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+International Journal of Science and Research (IJSR)
+Call for Papers | Fully Refereed | Open Access | Double Blind Peer Reviewed
+
+ISSN: 2319-7064
+
+ 
+
+ 
+
+ 
+IJSR
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Home
+
+ 
+
+ 
+Explore Research
+
+ 
+
+ 
+Current Issue
+
+ 
+Recent Publications
+
+ 
+Search Published Research
+
+ 
+Journal Archive
+
+ 
+Research e-Presentations
+
+ 
+
+ 
+
+ 
+
+ 
+Publish
+
+ 
+
+ 
+Submit Your Article
+
+ 
+Article Processing Charges
+
+ 
+Author Guidelines
+
+ 
+Peer Review Process
+
+ 
+Download Article Template
+
+ 
+Frequently Asked Questions
+
+ 
+
+ 
+
+ 
+
+ 
+Author Resources
+
+ 
+
+ 
+Researcher's Guide
+
+ 
+Generate Certificate
+
+ 
+Order Certificate Copy
+
+ 
+Track Despatch Status
+
+ 
+Download Journal Cover
+
+ 
+Download Editorial Board
+
+ 
+Report Copyright
+
+ 
+Submit Testimonial
+
+ 
+Useful Utilities
+
+ 
+Frequently Asked Questions
+
+ 
+
+ 
+
+ 
+
+ 
+Member Area
+
+ 
+
+ 
+Member Login
+
+ 
+Register (Free)
+
+ 
+
+ 
+Reviewer Community
+
+ 
+Reviewers Panel
+
+ 
+Top Ten Reviewers
+
+ 
+High Performance Reviewers
+
+ 
+Eligibility Details
+
+ 
+
+ 
+
+ 
+
+ 
+About IJSR
+
+ 
+
+ 
+Journal Statistics
+
+ 
+Aim & Scope
+
+ 
+Editorial Board
+
+ 
+Indexing Information
+
+ 
+Author Testimonials
+
+ 
+IJSR in Media
+
+ 
+
+ 
+
+ 
+
+ 
+Policies
+
+ 
+
+ 
+Terms & Conditions
+
+ 
+Disclaimer Policy
+
+ 
+Privacy Policy
+
+ 
+Cancellation Policy
+
+ 
+Shipping Policy
+
+ 
+Plagiarism Policy
+
+ 
+
+ 
+
+ 
+
+ 
+More
+
+ 
+
+ 
+Reader Engagement
+
+ 
+Live Leaderboard
+
+ 
+Award Winners
+
+ 
+Recent Article Ratings
+
+ 
+
+ 
+Services
+
+ 
+Copy Editing & Proofreading
+
+ 
+Plagiarism Check
+
+ 
+Language Translation
+
+ 
+
+ 
+Recent Slide Shares
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Explore Research
+
+ 
+
+ 
+
+ 
+
+ 
+Current Issue
+
+ 
+Recent Publications
+
+ 
+Most Cited Articles
+
+ 
+Search Published Research
+
+ 
+Journal Archive
+
+ 
+Research e-Presentations
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Publish with IJSR
+
+ 
+
+ 
+
+ 
+
+ 
+Submit Your Article
+
+ 
+Article Processing Charge
+
+ 
+Author Guidelines
+
+ 
+Peer Review Process
+
+ 
+Researcher's Guide
+
+ 
+Ultimate Guide to Publishing
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Member's Area
+
+ 
+
+ 
+
+ 
+
+ 
+Member Login
+
+ 
+Register (Free)
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Reader's Choice & Ratings
+
+ 
+
+ 
+
+ 
+
+ 
+Live Leaderboard
+
+ 
+Award Winners
+
+ 
+Recent Article Ratings
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+About IJSR
+
+ 
+
+ 
+
+ 
+
+ 
+Journal Statistics
+
+ 
+Aim & Scope
+
+ 
+Editorial Board
+
+ 
+Journal Policies
+
+ 
+Author Testimonials
+
+ 
+IJSR Blogs
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Indexing
+
+ 
+
+ 
+
+ 
+
+ 
+Indexing Information
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Sponsored
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+Enterprise AI Governance Architecture: Integrating Security, Risk, Compliance, and Human Oversight
+
+ 
+
+ 
+Kishan Raj Bellala
+ 
+
+ 
+
+ 
+Abstract: 
+Large Language Models (LLMs) and other generative forms of artificial intelligence are rapidly moving into enterprise environments. Challenges surround ensuring the security of such models, managing risks associated with their use, ensuring that all use meets organizational and external compliance requirements, and ensuring adequate human oversight and accountability of the resulting automated decision making. Work to develop AI governance in the enterprise environment has generally taken a variety of approaches (technical, organizational, and in the form of compliance) and has not formed part of a unified and integrated system. As such, while a large amount of work exists addressing various aspects of the challenges above, considerable opportunity remains to address many of the issues that arise across the entirety of the AI system lifecycle. This paper presents an architecture for an Enterprise AI Governance framework that integrates AI security, risk management, compliance, and human oversight. The proposed architecture presents a unified view for the governance of all forms of AI, across all phases of the AI system lifecycle (use cases, data and prompts, models, deployment and operationalization, access control, monitoring and audit, model updates and retirement). The architecture encompasses identity and access management, data security and protection, AI-specific security controls, risk assessment and management, compliance, explainability, human-in-the-loop decision making, and ongoing monitoring of AI systems in production. A corresponding reference enterprise architecture is presented, detailing how such a governance framework integrates with a cloud-based platform supporting enterprise applications, data stores, cybersecurity operations, and business processes. The proposed architecture is illustrated and evaluated using a number of AI-related scenarios with differing levels of inherent risk. The work ultimately aims to present a unified and sufficiently flexible Enterprise AI Governance Architecture that enables the secure, responsible, accountable, and continuously auditable use of LLMs and other forms of AI in the enterprise, as well as providing a foundation for future work addressing the additional challenges of autonomous systems. 
+
+ 
+
+ 
+Keywords: 
+Enterprise AI Governance; Large Language Models; Generative AI; AI Security; AI Risk Management; Regulatory Compliance; Human Oversight; Responsible AI; AI Lifecycle Management; AI Governance Architecture; Explainable AI; Continuous Monitoring; Enterprise Architecture; AI Accountability 
+
+ 
+
+ 
+How to Cite?: 
+Kishan Raj Bellala, "Enterprise AI Governance Architecture: Integrating Security, Risk, Compliance, and Human Oversight", Volume 15 Issue 9, September 2026, International Journal of Science and Research (IJSR), Pages: 1202-1210, https://www.ijsr.net/getabstract.php?paperid=SR26919094233, DOI: https://dx.doi.org/10.21275/SR26919094233 
+
+ 
+
+ 
+Download Citation: 
+APA
+ | 
+MLA
+ | 
+BibTeX
+ | 
+EndNote
+ | 
+RefMan
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Downloads
+
+ 
+23
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Article Type
+Research Paper
+
+ 
+Subject
+Information Technology
+
+ 
+Issue
+Volume 15 Issue 9, September 2026
+
+ 
+
+ 
+
+ 
+Pages
+1202–1210
+
+ 
+Country
+United States
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Share This Research
+Help this article reach readers, researchers and professionals.
+
+ 
+
+ 
+Facebook
+X
+LinkedIn
+WhatsApp
+Email
+More Apps
+Copy Link
+ 
+Share activity is measured for research-engagement analytics. Only verified, unique public shares can support award tie-breaking.
+
+×
+Confirm Your Share
+Enter your details so IJSR can confirm this sharing activity.
+Your name
+Your email
+Public post URL 
+Your details are used to validate this share and protect the award process from duplicate or false activity.
+Confirm Share
+
+ 
+
+ 
+
+ 
+
+ 
+Download Article PDF
+
+ 
+
+ 
+
+ 
+
+ 
+Rate This Article!
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Content Links
+
+ 
+
+ 
+Feedback
+
+ 
+Join Us
+
+ 
+Privacy Policy
+
+ 
+
+ 
+
+ 
+
+ 
+Contact Us
+
+ 
+International Journal of Science and Research (IJSR)
+
+ 
+Email:
+ 
+editor.ijsrnet@gmail.com
+
+ 
+
+ 
+
+ 
+Connect
+
+ 
+
+ 
+ Facebook
+
+ 
+ Linkedin
+
+ 
+ Twitter
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Creative Commons: CC-BY | Open Access
+
+ 
+
+ 
+
+ 
+
+ 
+
+© 2012-2026 International Journal of Science and Research (IJSR) - All Rights Reserved
+
+The Source Code and Contents of this Website are protected by Copyright Laws and May Not Be Reproduced, Distributed, or Transmitted in Any Form or by Any Means without the Prior Written Permission of International Journal of Science and Research (IJSR). Unauthorized Copying, Reproduction, Distribution, or Transmission of this Website's Source Code and Contents is Strictly Prohibited and May Result in Severe Legal Action.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Top
+
+ 
+
+ 
+
+ 
+
+ 
+
+Share
+Facebook
+X
+LinkedIn
+WhatsApp
+Email
+More Apps
+Copy Link
+
+×
+Confirm Your Share
+Enter your details so IJSR can confirm this sharing activity.
+Your name
+Your email
+Public post URL 
+Your details are used to validate this share and protect the award process from duplicate or false activity.
+Confirm Share
+
+ 

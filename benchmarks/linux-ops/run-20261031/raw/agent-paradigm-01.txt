@@ -1,0 +1,137 @@
+URL: https://learn.microsoft.com/en-us/azure/sre-agent/incident-response
+FINAL_URL: https://learn.microsoft.com/en-us/azure/sre-agent/incident-response
+CONTENT_TYPE: text/html
+----
+Automate Incident Response in Azure SRE Agent | Microsoft Learn 
+ Skip to main content
+ Skip to Ask Learn chat experience
+ This browser is no longer supported.
+ Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+ Download Microsoft Edge
+ More info about Internet Explorer and Microsoft Edge
+ Table of contents 
+ Exit editor mode 
+ Ask Learn 
+ Ask Learn 
+ Reading mode 
+ Table of contents 
+ Read in English 
+ Add 
+ Add to Plans 
+ Edit 
+ Copy Markdown 
+ Print 
+ Note 
+ Access to this page requires authorization. You can try signing in or changing directories .
+ Access to this page requires authorization. You can try changing directories .
+ Automate incident response in Azure SRE Agent
+ Feedback 
+ Summarize this article for me
+ In this article
+ Your agent monitors, investigates, and resolves incidents while you sleep. It learns from every fix to get smarter over time. Stop switching context at 3 AM.
+ Tip
+ Your agent acknowledges incidents and starts investigating within seconds.
+ It automatically correlates logs, metrics, deployments, and past incidents.
+ It proposes fixes or resolves autonomously based on your run mode .
+ Knowledge captured in memory improves future incident handling.
+ Shares investigation threads with teammates via deep links.
+ The problem: 3 AM, five tabs, one exhausted engineer
+ When an alert fires at 3 AM, you don't just wake up - you switch context. You open PagerDuty to see what's wrong, then Grafana for metrics, then Log Analytics for errors, then Slack to see if anyone else knows anything, then a runbook that was last updated six months ago.
+ Meanwhile, the clock is ticking on your mean time to resolution (MTTR). The knowledge of how to fix this issue exists either in a past incident, in a teammate's head, or in a runbook nobody reads. But at 3 AM, you can't find it.
+ How your agent solves this problem
+ Your agent starts working within seconds when an incident occurs.
+ The agent follows these steps:
+ Acknowledges the alert in your incident platform (PagerDuty, ServiceNow, or Azure Monitor).
+ Queries your observability tools - Azure Monitor, Application Insights, plus any connected sources like Kusto or non-Microsoft tools via MCP.
+ Correlates with deployment history - if you connected source control or built a deployment-aware custom agent .
+ Checks memory for similar issues - "We saw this exact error three weeks ago. Here's what fixed it."
+ Forms hypotheses about what went wrong and validates each one with evidence.
+ Proposes a fix or resolves autonomously based on your run mode .
+ By the time you wake up, the incident is either resolved with a full reasoning trail, or you have a clear recommendation waiting for your approval.
+ What makes this approach different
+ Your agent improves traditional approaches in several key ways.
+ Unlike runbooks , your agent learns from every incident. When a fix works, it remembers. When you add a runbook to the knowledge base , your agent references it automatically. Runbooks go stale; your agent's memory grows smarter.
+ Unlike scripts , your agent adapts. A script runs the same steps regardless of context. Your agent reasons about the specific situation and works to correlate evidence across all connected sources to understand what's wrong.
+ Unlike dashboards , your agent acts. Dashboards surface data for you to interpret. Your agent interprets the data, forms hypotheses, and proposes solutions. Once this work is complete, you're reviewing conclusions, not raw metrics.
+ Before and after
+ The following table compares manual incident response with agent-assisted incident response.
+ Area 
+ Before 
+ After 
+ Acknowledgment 
+ Wait for human to wake up 
+ Agent acknowledges immediately 
+ Tools opened 
+ 5+ tabs 
+ 0 (agent handles it) 
+ Investigation 
+ Manual correlation across tools 
+ Agent queries all sources automatically 
+ Knowledge captured 
+ In engineer's head 
+ Saved to memory 
+ Sleep interrupted 
+ Yes 
+ No 
+ Sharing findings 
+ Screenshot or describe the navigation path 
+ Copy thread link, paste in Teams 
+ Share investigation threads
+ During an active incident, you need your team aligned on what the agent found. Every investigation thread has a Copy link to thread option that generates a shareable deep link. Paste it in Teams or Slack.
+ To copy a thread link:
+ Open any incident investigation thread.
+ Select the ⋯ (more options) button next to the thread title.
+ Select Copy link to thread .
+ The copied URL works across access methods. Recipients with access to your agent select the link and land directly on the investigation thread.
+ When to share thread links: 
+ During an incident bridge, share the agent's root cause analysis with the team.
+ In post-incident reviews, link directly to the investigation thread as evidence.
+ Send a specific finding to a teammate for a second opinion.
+ Get started
+ Resource 
+ What you'll learn 
+ Automate incident response 
+ Connect your incident platform, create response plans, and watch your agent handle a real incident 
+ Next step
+ Step 5: Automate actions 
+ Related content
+ Incident response plans - Control which incidents your agent handles by using filters, severity routing, and infrastructure as code.
+ Deep investigation - Extended hypothesis-driven analysis for complex incidents.
+ Root cause analysis - Hypothesis-driven investigation.
+ Diagnose with Azure observability tools - Built-in Azure diagnostic tools.
+ Run modes - Control agent autonomy level.
+ Feedback
+ Was this page helpful?
+ Yes 
+ No 
+ No 
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn 
+ Ask Learn 
+ Suggest a fix? 
+ Additional resources
+ Last updated on 
+ 2026-03-27
+ In this article
+ Was this page helpful?
+ Need help with this topic?
+ Want to try using Ask Learn to clarify or guide you through this topic?
+ Ask Learn 
+ Ask Learn 
+ Suggest a fix? 
+ en-us 
+ Your Privacy Choices 
+ Theme 
+ Light 
+ Dark 
+ High contrast 
+ AI Disclaimer 
+ Previous Versions 
+ Blog 
+ Contribute 
+ Privacy 
+ Consumer Health Privacy 
+ Terms of Use 
+ Trademarks 
+ &copy; Microsoft 2026

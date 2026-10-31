@@ -10,3 +10,4 @@ dist/
 
 # 本机MCP 运行时配置（setup-mcp.sh 生成，按机器不同）
 .mcp.json
+.mimosa/

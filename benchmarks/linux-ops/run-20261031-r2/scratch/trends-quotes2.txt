@@ -1,0 +1,17 @@
+##### raw/trends-05.txt
+ ... ns By use case SRE agent for root cause AI-ready context engineering OTel Migrations By role Site reliability engineers Platform engineers Developers Resources Mezmo Docs AURA Docs Support Blog Recipes Learn Demos Events Resource Library About Pricing Company Events News Customers Culture Partners Sign in Get started T
+ ... which is the capacity these projects quietly assume you have ( apmdigest.com ). Pick this category if you run a strong platform engineering team with a mandate to avoid proprietary tooling and the headcount to maintain an agent the way you maintain any other internal service. Vendor comparison: architecture, openness, 
+##### raw/trends-07.txt
+ ... tor pipelines are being used as the universal telemetry router, replacing vendor-specific agents in most organizations. Platform Engineering Becomes the Default The Platform Engineering movement — building internal developer platforms (IDPs) that abstract infrastructure complexity — is now the default operating model f
+ ... telemetry router, replacing vendor-specific agents in most organizations. Platform Engineering Becomes the Default The Platform Engineering movement — building internal developer platforms (IDPs) that abstract infrastructure complexity — is now the default operating model for orgs with more than ~50 engineers. Key tool
+ ... fic agents in most organizations. Platform Engineering Becomes the Default The Platform Engineering movement — building internal developer platforms (IDPs) that abstract infrastructure complexity — is now the default operating model for orgs with more than ~50 engineers. Key tooling: Backstage (Spotify) with the new Te
+##### raw/trends-08.txt
+ ... es &rarr; Solutions Who Nova is for SRE Teams Cut MTTR from hours to minutes DevSecOps Security + observability unified Platform Engineering IDP, DORA metrics, cost mgmt Financial Services High-availability SLA, compliance-ready Healthcare HIPAA-aligned architecture Retail & E-Commerce Peak traffic, cart reliability AW
+ ... nals , anomaly detection , capacity planning , runbooks , and eliminating toil . On the practice and platform: DevOps , platform engineering , CI/CD , and infrastructure as code . On the telemetry deep-dives: distributed tracing , log management , Kubernetes monitoring , microservices monitoring , and cloud cost optimi
+##### raw/trends-15.txt
+---mezmo 13 agents verbatim---
+ ... four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses.
+ ... four categories.
+---datadog page title---
+ ... State of AI Engineering 
+ ... 2026, our analysis showed that 5% of all LLM call spans reported an error and 60% of those errors were caused by exceeded rate limits.

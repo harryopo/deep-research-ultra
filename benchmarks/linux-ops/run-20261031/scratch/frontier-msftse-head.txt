@@ -1,0 +1,14 @@
+# Azure SRE Agent Closed-Loop Demo
+Internal project tracker for a deterministic, end-to-end Azure SRE Agent incident response demonstration.
+## Project Structure
+```text
+.
+├── .github/
+│   ├── pull_request_template.md
+│   └── workflows/
+│       ├── deliver-demo.yml
+│       └── start-demo.yml
+├── .editorconfig
+├── .gitignore
+├── AGENT.md
+├── CHANGELOG.md

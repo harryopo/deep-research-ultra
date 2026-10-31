@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Just a moment... | Gartner</title>
+<style>
+        body {
+            margin: 0;
+            font-family: "Graphik Web", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            color: #333;
+            background-color: #002856;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        * {
+            font-family: "Graphik Web", Arial, sans-serif;
+            -moz-font-feature-settings: "ss05";
+            -webkit-font-feature-settings: "ss05";
+            font-feature-settings: "ss05" on;
+            margin: 0;
+        }
+
+        a {
+            color: #0000d3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 56px;
+            line-height: 60px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+            .backgroundText p {
+                font-size: 18px !important;
+            }
+        }
+
+        header {
+            padding-top: 30px;
+            height: 120px;
+            margin-bottom: 15px;
+            background-color: #FFFFFF;
+        }
+
+        .gartner-logo {
+            margin-left: 56px;
+        }
+
+        .logo {
+            height: auto;
+        }
+
+        .backgroundText {
+            color: #FFFFFF;
+            border: solid 1px #002856;
+            padding: 56px 56px;
+            border: 0;
+            font-size: 14px;
+            height: 80vh;
+        }
+
+        .backgroundText .description {
+            margin-bottom: 62px;
+        }
+
+        .backgroundText p {
+            font-size: 22px;
+            line-height: 34px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        article {
+            margin-top: 110px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em 0;
+            font-size: 14px;
+            background-color: #FFFFFF;
+            align-self: flex-end;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        code {
+            padding: 2px 4px;
+            font-size: 90%;
+            color: #c7254e;
+            background-color: #f9f2f4;
+            border-radius: 4px;
+            font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+        }
+    </style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+<header>
+<div class="gartner-logo">
+<a href="/en" class>
+<img class="logo img-responsive" width="116" height="27" alt src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI1LjIuMywgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCAxMDgwIDYxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgMTA4MCA2MTI7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMDAyODU2O30KPC9zdHlsZT4KPHBhdGggY2xhc3M9InN0MCIgZD0iTTEwNjQuNCwyNjMuOGwtMy4xLDM2LjZoLTE1Yy0yMy45LDAtMzYuMywxOS4xLTM2LjMsMzcuNXY4Mi43aC00Mi4yVjI2My44aDQwLjFsMC45LDE5LjYKCWM4LjQtMTMuNCwyMy4xLTE5LjYsNDEuMy0xOS42SDEwNjQuNHoiLz4KPHBhdGggY2xhc3M9InN0MCIgZD0iTTc3MS4xLDQyMC42aC00Mi4zdi04Mi45YzAtMTcuNC0xLjYtMzkuMi0yNS45LTM5LjJjLTIzLjUsMC0zMi45LDE3LTMyLjksMzYuN3Y4NS4zaC00Mi4zVjI2My44SDY2N2wwLjksMjAKCWM4LjQtMTMuNCwyNC4xLTIzLjksNDcuMi0yMy45YzQyLjcsMCw1Ni4xLDMwLjUsNTYuMSw2Mi4xTDc3MS4xLDQyMC42eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNjA5LjIsMzg0bC0zLDM1LjdjLTkuOCwyLjYtMTkuOSwzLjktMzAuMSwzLjdjLTM5LjksMC01MS41LTE4LjMtNTEuNS01NS4xVjIxOS42SDU2N3Y0NC4yaDQyLjFsLTIuOSwzNi42SDU2NwoJVjM2NWMwLDE0LjgsNCwyMi43LDE5LjIsMjIuN0M1OTQsMzg3LjgsNjAxLjgsMzg2LjUsNjA5LjIsMzg0eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTEwLjgsMjYzLjhsLTMuMywzNi42SDQ5NmMtMjMuOCwwLTM1LjcsMTkuMS0zNS43LDM3LjV2ODIuN0g0MThWMjYzLjhoNDBsMC44LDE5LjYKCWM4LjUtMTMuMywyMy4yLTE5LjYsNDEuNC0xOS42SDUxMC44eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI2LjksNDAzLjJjLTI4LjcsMTUuNC01Ny40LDI0LjItOTUuMywyMy4xYy03MC4yLTIuMS0xMjAuOS00NS44LTEyMC45LTExOS40YzAtNzMuMyw1MS4yLTEyMC4yLDEyMS0xMjEuMwoJYzM1LjQtMC41LDY3LDguNCw5MS44LDMwLjNMMTkzLjYsMjQ2Yy0xNS4zLTEzLjEtMzcuOC0yMC43LTY0LjgtMTkuNWMtNDMuOSwyLTcwLjQsMzQtNzEsNzcuOGMtMC42LDQ3LjUsMjguNiw4MC4zLDc0LjIsODEuNQoJYzIxLjUsMC41LDM2LjgtMi4zLDUwLjEtOC4zVjMyOWgtNDcuNGwzLjItMzkuOWg4OC45TDIyNi45LDQwMy4yeiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNOTQ4LjksMzU3LjJIODMyLjhjMy4zLDIwLDE5LjEsMzIuMSwzOC43LDMyLjdjMTkuMSwwLjUsMjkuNy01LjIsNDMuNy0xOS40bDI3LjYsMjAuOQoJYy0xOS42LDI0LjItNDMuMiwzMy03MC4xLDMzYy00Ny4yLDAtODIuNS0zMy04Mi41LTgyLjJTODI1LjQsMjYwLDg3MSwyNjBjNTAuMywwLDc3LjgsMzAuNSw3Ny44LDg0LjVMOTQ4LjksMzU3LjJ6IE05MDYuNSwzMjQuMwoJYy0xLjMtMTkuOC0xNi4xLTMyLjMtMzYuNi0zMS41Yy0yMC40LDAuOC0zNC4zLDE0LjItMzcuMSwzMS41SDkwNi41eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzkxLjMsMzE3Ljl2MTAyLjdoLTM3LjRsLTAuOS0xNS41Yy0xMS40LDE0LjItMzAsMTkuMy00OS4yLDE5LjNjLTI4LjgsMC01Ni0xNC4yLTU2LjYtNDcuMwoJYy0wLjgtNTIsNTguNi01NS43LDk1LjktNTUuN2g3LjV2LTIuMWMwLTE3LjItMTEuNC0yNi41LTMyLjgtMjYuNWMtMTUuNiwwLjEtMzAuNSw2LTQxLjksMTYuN2wtMjQuNC0yNC44CgljMTkuNi0xNi4zLDQ0LjQtMjUuMSw2OS44LTI0LjdDMzY5LjksMjYwLDM5MS4zLDI4Mi40LDM5MS4zLDMxNy45eiBNMzUwLjYsMzUyLjJoLTUuOWMtMjAsMC01NS4yLDEtNTUuMSwyMgoJYzAuMiwyOS42LDYxLDIwLjEsNjEtMTUuNUwzNTAuNiwzNTIuMnoiLz4KPHBhdGggY2xhc3M9InN0MCIgZD0iTTEwMzEuNCw0MDIuM2MwLjMtOS41LDguMi0xNi45LDE3LjYtMTYuNmM5LjUsMC4zLDE2LjksOC4yLDE2LjYsMTcuNmMtMC4zLDkuMy03LjksMTYuNi0xNy4xLDE2LjYKCWMtOS41LDAtMTcuMS03LjctMTcuMS0xNy4xQzEwMzEuNCw0MDIuNywxMDMxLjQsNDAyLjUsMTAzMS40LDQwMi4zeiBNMTA0OC41LDQyMy41YzExLjYtMC4yLDIxLTkuNywyMC44LTIxLjQKCWMtMC4yLTExLjYtOS43LTIxLTIxLjQtMjAuOGMtMTEuNSwwLjItMjAuOCw5LjUtMjAuOCwyMWMtMC4xLDExLjYsOS4zLDIxLjEsMjAuOSwyMS4yQzEwNDguMiw0MjMuNSwxMDQ4LjQsNDIzLjUsMTA0OC41LDQyMy41CglMMTA0OC41LDQyMy41eiBNMTA0NCw0MDRoNC4zbDYuNCwxMC41aDQuMWwtNi44LTEwLjdjMy42LTAuNCw2LjItMi40LDYuMi02LjdjMC00LjgtMi44LTYuOS04LjYtNi45aC05LjJ2MjQuM2gzLjdMMTA0NCw0MDR6CgkgTTEwNDQsNDAwLjl2LTcuNWg1YzIuNiwwLDUuMywwLjUsNS4zLDMuNmMwLDMuNy0yLjgsNC01LjksNEwxMDQ0LDQwMC45eiIvPgo8L3N2Zz4K">
+</a>
+</div>
+</header>
+<div class="backgroundText">
+<h1>
+Gartner.com
+</h1>
+<div class="description">
+<p class="p-intro" style="color: rgb(6,196,176);">To ensure a secure connection and verify you're human, please complete the validation process, if prompted.
+<br>
+</p>
+</div>
+<div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'P_BizCXdW385UEjWmP.zzAVKDsYBG8oecgCDvAF9h58-1793428397-1.2.1.1-JUhCeYjLahzMGOT_SGMO4WK4NDhsKO23EAmvuVnWhIYH_eb1BCQNa17DI518LkSR',cITimeS: '1793428397',cRay: 'a530a09e794bae9e',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/en/newsroom/press-releases/2025-10-21-gartner-unveils-top-predictions-for-it-organizations-and-users-in-2026-and-beyond?__cf_chl_tk=ZZMTfcAshSKVW_9QTxXnjJijatK2xQ5oUeo9QQXnG5c-1793428397-1.0.1.1-6OX72gAaMEaF5Ji8fvYaFL0yilNjX8RrJEdv1szhCaA",cvId: '3',cZone: 'www.gartner.com',fa:"/en/newsroom/press-releases/2025-10-21-gartner-unveils-top-predictions-for-it-organizations-and-users-in-2026-and-beyond?__cf_chl_f_tk=ZZMTfcAshSKVW_9QTxXnjJijatK2xQ5oUeo9QQXnG5c-1793428397-1.0.1.1-6OX72gAaMEaF5Ji8fvYaFL0yilNjX8RrJEdv1szhCaA",md: 'a67l6IhGV4T7aveHRFf8RTqakagvXmSxiDsFIbTGcL0-1793428397-1.2.1.1-WbWclBEQcu23Z3kEomhkFvp6jZE3pyYMPs3Ys0BuwRT5sfZO20fTCPN7qS55hWtPEMQNIim98IJi3K9V2rK.uVL15Tkb9e5Jk6aDJcyO2u8PFUAUjkBIecpXwTppTA83htKU5Zmhj2IVlKc9U34mdGGWkfuckhGprc_W5Mk._yUaK.xz55Ig.6d3NiHnPTOh5GZynEGQ.wKZ9hSkDcutA84ACgWZd7WJivaENktacOz9K9tpayfYuxJbO5uCYnqGPVuZ_vbmihHJeZShv5KfL189vcpSOkchh4knJYPdUZpa8Tjy.rjqAmPty9oLbTr9pRCzAyCyXsN5eDEM390IIlu4f2_02_ZmC4.sjWwKvu3WX6oEwyZXSUrtYpuGoVvC1WyJHjiNpzF_dt.9KXYi3r8gC3ngvsH9l3hm_0LW4NEoA4a788WHiDt8XzWXD3n6e25ab6YicaChlwSkpUz70KHstXt4ZEaeuP_5gMG_ND6wYzUymeyqBvXQuH2inWwol8G54MQybcurub.MUOIWvhAK4rbZEBMaht9DursGMYjkFQF_Ig3qrVOeahLV5HQIoRkA2YfJEe6wDZMrG2O7AYcW9YsS1eskcndJ4tA0DhEM0ketjfC_97OMq7GlcmDj000lzu5xBdRFJ8smulzwXv_VgEXh4finFqP7mYE29S6X68uJ5rJPUTe4zC6GHXlAsaHngbzMQERhDjWr7eO0BnlChGJd3_N0Oonx7okgIPKXV.lLj3zsTXtHc_m7HVXRA3yCtgqzbLgogn5UZcr1P.ttdY1KRh_zQHBr0ZrmyqNHLaPlohnYRGfQNgkDtXaZdPVXhyaKlHDXeD0Den1wWCqcRIVGqXI4dMbt4qQnDqqepps99U8lCSzg6.nq87aswyBKUW6auLJCX1uwQ04GuYhgR2jKAdm9ek2yrTXcJ5XiSfVxT1FQAR1IMyi8PCHh_ZIZsgz9s0gd546_y.8u9rfTdxPmWbNsLTb7QEz4hDWrokkZ.E0o4O9W5o.4aRnZJkxIV1ld8izin_KJMPalh3j.hT9UmS_m_Ik2_QdBCwDZueD8FmQ1LhAG.OFRYSMSGFerqI4lWMrUrhBZ4QxF3jXPPZp.4WIjjPNLmcRCKFbPgiy5nL2JHTSrMmzD.nlnUj5Elz7AFzVHJt9aXyMXa5A2i1GgDRIGR1ckKqqOMFU13S5_E56xJ2MTz0ARKgli7oKuHwmtI77U8hRhJOU44e2V6_cPhT9zut41j0hRHudlQlqnmkjBwYI6FXHhqPgfVKUWKAAQChwcjD1QF.Vzc7hjuI8KRJpKN8zxQKpBZbbTmE0G3BG_S_BkU0nPJ8j2',mdrd: 'hbzdTPcFK6whv9K4wyt4rr_IK0kUfOHEAKga_InIrmk-1793428397-1.2.1.1-fDwWM_rzwN7IxBAsVNDhf8hwzcx6ahM.TVRWBhzXCfgUYmkUByIbHEQF5Y2kGONIYWMMnF7ER05OKDzIukdlDmPALmFXi0ADMi3q2oidMQSXo_5KSShSq6hsvX2OhQX.BhfkBqua29Cw5Chd8RtOt8gD3470fCrrGareXDlQr__mgaLuNa5zoEwkOOgx99LXR8._hjKuFcoqPgi0746dYyo4bxfgUWc90BFFMM_6.zhemyHaV7dqJjpQLPwmqvIhEnm3LuUZh3q_FdT6RQOvYDs3aFeM5F2h9pYcEdWN69rm9n3aVLboAbOyKzyH4h21s9TXPXxIwcJu6hUBOvg_tw',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a530a09e794bae9e';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/en/newsroom/press-releases/2025-10-21-gartner-unveils-top-predictions-for-it-organizations-and-users-in-2026-and-beyond?__cf_chl_rt_tk=ZZMTfcAshSKVW_9QTxXnjJijatK2xQ5oUeo9QQXnG5c-1793428397-1.0.1.1-6OX72gAaMEaF5Ji8fvYaFL0yilNjX8RrJEdv1szhCaA"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script>
+</div>
+<footer>
+<p>
+Ray ID: <code>a530a09e794bae9e</code>
+</p>
+</footer>
+</body>
+</html>

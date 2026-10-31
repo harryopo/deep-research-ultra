@@ -1,0 +1,61 @@
+URL: https://dora.dev/research/ai/
+FINAL_URL: https://dora.dev/ai/
+CONTENT_TYPE: text/html; charset=utf-8
+----
+DORA | Artificial Intelligence 
+ AI 
+ Research 
+ Capabilities 
+ Guides 
+ Insights 
+ Quick Check 
+ search 
+ Community open_in_new 
+ menu 
+ close 
+ AI 
+ Research 
+ Capabilities 
+ Guides 
+ Insights 
+ Quick Check 
+ Search 
+ Community open_in_new 
+ Download the ROI of AI-assisted Software Development report. 
+ Artificial Intelligence 
+ our latest report
+ ROI of AI-assisted Software Development
+ DORA&rsquo;s ROI of AI-assisted Software Development report provides a practical framework to help you navigate the complexities of AI adoption. Whether you are managing the initial &ldquo;productivity dip&rdquo; of a new rollout or looking to defend your budget for the next fiscal year, this guide provides the calculations and conversation starters you need.
+ Get the report View all reports 
+ Explore the DORA AI Capabilities Model
+ Read the reports
+ ROI of AI
+ AI Capabilities Model
+ 2025 DORA report
+ Impact of Gen AI
+ DORA’s AI Research
+ Generative AI Insights
+ Report: DORA ROI of AI-assisted Software Development 
+ Report: DORA AI Capabilities Model 
+ Report: State of AI-assisted Software Development 
+ Report: Impact of Gen AI in Software Development 
+ Finding balance in the era of tokenmaxxing 
+ Balancing AI tensions: Moving from AI adoption to effective SDLC use 
+ Managing AI dependency: How students are establishing guardrails with AI 
+ AI as a tutor 
+ Understanding builder intent in the AI era 
+ Choosing measurement frameworks to fit your organizational goals 
+ Concerns beyond the accuracy of AI output 
+ Helping developers adopt generative AI: Four practical strategies 
+ How gen AI affects the value of development work 
+ Fostering developers&rsquo; trust in generative artificial intelligence 
+ The 2024 DORA report includes deep dives into the adoption, attitudes, and downstream impacts of AI.
+ Generative AI Guide
+ How to enable your software delivery teams to innovate with generative AI 
+ Resources 
+ FAQ 
+ Contact Us 
+ DORA is a program run by Google Cloud. All content on this site is licensed by Google LLC under CC BY 4.0 , unless otherwise specified.
+ post_linkedin 
+ post_youtube 
+ github

@@ -1,0 +1,126 @@
+{
+  "claims": [
+    {
+      "id": "c-adoption-01",
+      "text": "学术案例集（金融/电商零售/MSP/云服务商/医疗五个匿名案例）给出AIOps落地收益：金融机构案例『Within the first year of implementation, the financial institution achieved a 40% reduction in unplanned outages.』；结论段汇总『Organizations adopting AIOps have reported: Up to 40% reduction in unplanned outages 60% faster incident resolution 90% fewer irrelevant alerts 25% infrastructure cost savings 3x faster security threat detection』。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=5个匿名行业案例（无客户名）；数据源=ResearchGate自出版PDF（作者Matthew Benjamin，非同行评审）；年份=2025-04发布；读到正文=全文（RG页面内嵌）。质量警示：RG页面明示 ResearchGate has not been able to resolve any citations for this publication，且参考文献与主题错位，全部收益数字为作者自述【未复核】。raw=raw/adoption-01.txt"
+    },
+    {
+      "id": "c-adoption-02",
+      "text": "厂商一手案例：全球半导体企业在混合IT存储运维中引入 NetApp AIOps（Active IQ/Digital Advisor）+ Jade OpsWatcher + Agentic AI，按『Reactive』『Predictive』『Autonomous』三阶段转型，部署形态为『The enterprise operates across a hybrid IT landscapecombining high-performance on-premises storage with cloudenvironments, making operational visibility and control essential.』（上游PDF换行粘连照抄）；量化收益『Availability: 28% fewer unplanned storage incidents.』『Support tickets reduced by 54%.』『Mean Time to Detect reduced by 42%.』『Mean Time to Resolve reduced by 40%』；Agentic AI 以治理护栏约束：前置定义自动化边界、责任保留、持续监督。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1家匿名全球半导体企业；数据源=Jade Global官网客户案例PDF（厂商一手联合案例）；年份=版权页2026；读到正文=全文。数字为厂商自述【原文】；客户匿名不可独立核验。raw=raw/adoption-02.txt"
+    },
+    {
+      "id": "c-adoption-03",
+      "text": "博客案例（匿名Fortune 500零售企业，混合云）：实施结果『Reduced Mean Time to Detection (MTTD) by 70%.』『Achieved a 60% reduction in Mean Time to Resolution (MTTR), minimizing downtime and business impact.』『Automated 75% of repetitive IT tasks, enabling teams to focus on strategic projects.』『Delivered 99.99% uptime』；并转引Gartner称『85% of IT operations leaders report that the increasing volume of data from IT infrastructure monitoring tools is their biggest challenge』。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.4,
+      "status": "pending",
+      "scope": "样本=1家匿名零售企业；数据源=theaiops.com培训/营销博客（案例无客户名、无一手出处）；年份=2024-11发布；读到正文=全文。Gartner 85%为二手转引【未复核】；全部数字为博客自述【未复核】。raw=raw/adoption-03.txt"
+    },
+    {
+      "id": "c-adoption-04",
+      "text": "落地失败率与首要挑战（从业者视角）：『行业里有个统计，说只有15%的企业AIOps落地效果好，剩下的要么效果一般，要么干脆做不下去。其中很大一部分原因就是数据基础太差。』作者主张落地第一步不是选模型买平台，而是先做数据治理（指标标准化、日志结构化、拓扑自动化、告警规范化）；另列三大坑：冷启动（故障样本不足）、信任（很多公司AIOps最终做成『只看不碰』，依赖确定性护栏Deterministic Guardrails）、成本（大模型Token开销需算经济账）。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=无（作者行业观察，基于乾颐堂教主视频课程+行业动态）；数据源=CSDN个人技术文章；年份=2026-07-12发布；读到正文=全文。15%为作者转引的无出处统计【未复核】。conflict：与本分片c-adoption-02/03的厂商高收益叙事存在张力（厂商报28%-70%改善 vs 此处称仅15%企业效果好）——视角冲突，待核。raw=raw/adoption-04.txt"
+    },
+    {
+      "id": "c-adoption-05",
+      "text": "成本与人力结构变化（从业者分层实践）：大模型多智能体模式单次排查多次调用、Token消耗大，行业最佳实践是分层处理：『第一层：规则和传统算法处理80%的简单场景，成本低速度快』『第二层：大模型处理剩下20%的复杂场景，保证效果』『第三层：人工处理AI也搞不定的疑难杂症』『这样分层下来，既能享受到AI的好处，又不至于成本爆炸。』作者另估：重复性运维人力『原来一个团队十个人干这些活儿，以后可能两三个加上AI助手就够了。』",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=无（作者经验总结）；数据源=同c-adoption-04（CSDN文章）；年份=2026-07；读到正文=全文。80%/20%分层与十人减至两三人均为作者观点【摘要】。raw共用=raw/adoption-04.txt"
+    },
+    {
+      "id": "c-adoption-06",
+      "text": "厂商官方定义中的成本与人力结构变化：『虽然初始构建和开发AIOps系统成本较高，但一旦投入使用，可节省大量维护人力，可将这些人力解放出来投入到更高级的创新性工作中去。随着时间的推移，对整个组织而言，运营成本更低，性价比更高。』概念溯源：『Gartner于2016年提出了AIOps（智能运维）的概念』。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=无（华为官方百科条目）；年份=2024-07-16发布、2026-06-17修改；读到正文=全文。Gartner 2016溯源为华为转述【摘要】，未直接核对Gartner原文。raw=raw/adoption-05.txt"
+    },
+    {
+      "id": "c-adoption-07",
+      "text": "中国信通院AIOps成熟度标准与评估结果（运营商/电信为最大落地群体）：『自2019年以来，联合运营商、银行、证券、能源、互联网等众多行业80余家企业，牵头编写并发布智能运维系列标准』『截至目前参与AIOps系列评估企业覆盖7大行业，超过30家、50余个项目。』通用能力评估『从L1-L5给出指导的建设路径』（感知、分析、决策、执行、知识更新五维度）；2024-12-17公布的最新批次包括『中国移动通信集团有限公司：网络云运维智能体【故障自愈】（卓越级）』（【】为原页模块名括号）及中国联通、湖北移动、江苏移动、联想等项目。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=80余家企业参编标准、约30家企业50余项目过评；数据源=dbaplus社群（知乎专栏）转载信通院2025评估启动稿（媒体转载；信通院一手公告未直接取得）；年份=2025-01发布；读到正文=转载全文。源内口径不一：先称超过30家、后称近30家企业参与【摘要】。2023-12国际标准ITU-T Y.3550同页提及【原文】。raw=raw/adoption-06.txt"
+    },
+    {
+      "id": "c-adoption-08",
+      "text": "部署形态案例（本地数据中心/私有化形态）：IT运维分析软件公司Resolve（具名客户）的数据中心部署企业应用管理平台——『Resolve defined a multi-tiered implementation architecture comprising four tiers. Tier-1 focused on UI and ecosystem connectivity, Tier-2 for analytics, Tier-3 for data-collection and Tier-4 was for the underlying enterprise data centers, wherein we delivered FCAPS monitoring services.』关键成果『Scaled Resolve AIOps platform for enterprise-scale with many branch offices.』",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1家具名客户（Resolve）；数据源=Zymr官网客户案例（厂商一手，开发服务视角）；年份=页面未标注（站点版权2026）；读到正文=全文。无量化收益数字。raw=raw/adoption-07.txt"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-adoption-01",
+      "url": "https://www.researchgate.net/publication/390886796_Real-World_Use_Cases_of_AIOps_Success_Stories_from_the_Field",
+      "title": "Real-World Use Cases of AIOps: Success Stories from the Field (Matthew Benjamin, 2025-04)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-adoption-02",
+      "url": "https://www.jadeglobal.com/themes/custom/jade_subtheme/pdf/AIOps-Infra-Casestudy.pdf",
+      "title": "Jade Global Case Study: A Global Semiconductor Enterprise Transforms Storage Operations with Autonomous AIOps",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-03",
+      "url": "https://www.theaiops.com/case-study-successful-aiops-implementation-in-a-fortune-500-company/",
+      "title": "Case Study: Successful AiOps Implementation in a Fortune 500 Company (theaiops.com, 2024-11-28)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-04",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "title": "从概念到落地：2026年AIOps实战观察与思考（CSDN, 2026-07-12）",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-05",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "title": "从概念到落地：2026年AIOps实战观察与思考（CSDN, 2026-07-12）",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-06",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+      "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为（2024-07-16）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-07",
+      "url": "https://zhuanlan.zhihu.com/p/18379315144",
+      "title": "2025年中国信通院智能运维(AIOps)能力成熟度系列评估正式启动！（dbaplus社群转载）",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-08",
+      "url": "https://www.zymr.com/case-study/aiops-itops-apm-platform",
+      "title": "AIOps, ITOps, and APM Enterprise Infrastructure - Case Study | Zymr (客户: Resolve)",
+      "tier": 2
+    }
+  ]
+}

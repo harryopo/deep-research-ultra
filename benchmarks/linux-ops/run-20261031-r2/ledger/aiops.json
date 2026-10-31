@@ -1,0 +1,124 @@
+{
+  "claims": [
+    {
+      "id": "c-aiops-01",
+      "text": "AIOps（智能运维）指将大数据与机器学习应用于生产遥测，核心能力覆盖异常检测、根本原因分析（RCA）、事件关联与预测分析【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=IBM/Coralogix 两家厂商定义页（转述类定义，两源互证）；数据源=厂商知识页；年份=2025-2026; dual_source=true; raw=aiops-01,aiops-02"
+    },
+    {
+      "id": "c-aiops-02",
+      "text": "Gartner 于 2025 年对 AIOps 类目作出调整：Coralogix 称 Gartner 将 AIOps 作为独立市场退役、转向 event intelligence；Mezmo 称 Gartner 将该领域更名为〔Event Intelligence Solutions〕【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2 家厂商博客独立转述；数据源=厂商转引 Gartner，非 Gartner 官方原文（gartner.com 403 未能直接复核）；年份=2025; dual_source=true; 两家措辞不同（retired vs renamed）但均指向 2025 年同一次类目调整，记为一致而非冲突; raw=aiops-02,aiops-03"
+    },
+    {
+      "id": "c-aiops-03",
+      "text": "一家 2026 年平台盘点称 Gartner 对 AIOps 的原始定义出自 2017 年，为〔AI for IT operations〕，用机器学习做降噪、告警关联与异常检测【原文】【未复核：2017 年份仅此单源】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=1（novaaiops 盘点页）；数据源=厂商博客；年份=2017（其余已核页面均未标注该年份）；dual_source=false; raw=aiops-04"
+    },
+    {
+      "id": "c-aiops-04",
+      "text": "Gartner 对 AIOps 平台的定义为：结合大数据与机器学习来自动化 IT 运维流程，涵盖事件关联、异常检测与因果确定【原文（Dynatrace 页面转引 Gartner）】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=2（Dynatrace 转引 + Nova AI Ops 复述，能力清单高度重合）；数据源=厂商转引 Gartner，非一手；年份=未标注; dual_source=true; raw=aiops-14,aiops-04"
+    },
+    {
+      "id": "c-aiops-05",
+      "text": "传统 AIOps 平台定位为识别问题并缓解告警疲劳；新一代平台通过 AI agent 在无人工介入下执行修复，2025 年起 agentic ops 被厂商称为下一前沿；厂商同时承认完全自主修复〔fully autonomous remediation〕在企业环境仍不成熟【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=2 家厂商博客（Mezmo/Coralogix，转述类且有推销倾向）；数据源=厂商立场陈述；年份=2025-2026; dual_source=true; raw=aiops-03,aiops-02"
+    },
+    {
+      "id": "c-aiops-06",
+      "text": "同行评审期刊论文（Computational Intelligence and Neuroscience, 2022，作者 Dong Wei/IBM 深圳）指出：绝大多数 AIOps 应用落在 IT 域，数据中心基础设施域应用稀少，且可用架构或算法因业务场景与数据特征不同而无法直接跨域复制【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1 篇期刊论文（作者观察/观点类）；数据源=PubMed 官方 EFetch 摘要；年份=2022; dual_source=false; raw=aiops-05"
+    },
+    {
+      "id": "c-aiops-07",
+      "text": "2025-2026 年多篇同行评审工作将 LLM 引入 RCA 并做系统评测：ICCS 2025 Workshops（Springer, pp.323-336）在混沌工程框架下评测 GPT-4o、Gemini-1.5、Mistral-small 仅凭可观测指标诊断系统故障（模拟 8 个真实故障场景）；CMC 2026（Tech Science Press）提出图增强多智能体框架，融合图拓扑与 LLM 语义推理；IEEE AIOTC 2026 亦出现 RCAgentOps（证据扎根的 LLM agent RCA）【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=3 篇同行评审论文；数据源=Springer/TechScience 出版商页面 + OpenAlex 记录（IEEE 仅元数据，未抓全文）；年份=2025-2026; dual_source=true; raw=aiops-06,aiops-07"
+    },
+    {
+      "id": "c-aiops-08",
+      "text": "一个 Zenodo 预印本（独立研究者，2026-10-20）报告：在 120 服务、3,600 pods 的 Kubernetes 混沌测试床、420 个注入故障场景下，Top-1 根因定位准确率 AC@1=86.4%、AC@3=95.8%，告警量降 93.8%，MTTD 从 8.40 分钟降至 0.42 分钟，MTTR 从 47.50 分钟降至 4.15 分钟【原文】【未复核：预印本未经同行评审，数字无独立复现】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=120 服务/3,600 pods/420 故障（作者自报）；数据源=Zenodo 记录页摘要；年份=2026; dual_source=false; raw=aiops-08"
+    },
+    {
+      "id": "c-aiops-09",
+      "text": "另一 Zenodo 预印本（2026-10-24）在纯合成遥测基准（5,400 条服务窗口记录、披露随机种子、1,400 条留出评估）上报告：logistic regression ROC-AUC=0.709、PR-AUC=0.611，症状排序 Top-1 定位 0.777、各法 Top-3≈0.991，并明确声明未验证任何真实混合云事故、修复成功或恢复时间缩短【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=5,400 条合成记录（合成-only，作者自述）；数据源=Zenodo 记录页摘要；年份=2026; dual_source=false; 该文的合成数据自白与厂商侧 MTTR 改善宣称形成对照（后者未采信入账）; raw=aiops-11"
+    },
+    {
+      "id": "c-aiops-10",
+      "text": "两篇同行评审论文一致指出：传统 RCA 依赖人工关联碎片化多模态信号（指标/追踪/日志），劳动密集且易错；CMC 2026 进一步指出直接使用 LLM 易产生幻觉、多模态方法常依赖简单时间对齐而丢失语义关系【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2 篇同行评审论文摘要（两源互证）；数据源=出版商页面 meta 描述/摘要；年份=2025-2026; dual_source=true; raw=aiops-07,aiops-06"
+    },
+    {
+      "id": "c-aiops-11",
+      "text": "2026 年厂商盘点将现代 AIOps 平台能力概括为四项：信号关联（把数千告警收敛为少量事件）、根因分析（识别何处坏了及为何）、自动修复（无人工执行 runbook）、预测检测（在告警触发前拦截）；Mezmo 盘点另列异常检测、告警关联、根因分析、自动修复为四项核心能力【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=2 家厂商盘点页（Nova AI Ops/Mezmo，排名类内容营销页面，可能有偏向）；数据源=厂商博客；年份=2026; dual_source=true; raw=aiops-04,aiops-03"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-aiops-01", "url": "https://www.ibm.com/cn-zh/think/topics/aiops", "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM", "tier": 3},
+    {"claim_id": "c-aiops-01", "url": "https://coralogix.com/ai-blog/aiops-tools/", "title": "AIOps Tools And Platforms Compared (2026) - coralogix.com", "tier": 3},
+    {"claim_id": "c-aiops-02", "url": "https://coralogix.com/ai-blog/aiops-tools/", "title": "AIOps Tools And Platforms Compared (2026) - coralogix.com", "tier": 3},
+    {"claim_id": "c-aiops-02", "url": "https://www.mezmo.com/learn/best-aiops-platforms", "title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops", "tier": 3},
+    {"claim_id": "c-aiops-03", "url": "https://novaaiops.com/blog/best-aiops-platforms-2026", "title": "Best AIOps Platforms 2026: Top 10 Ranked and Compared", "tier": 3},
+    {"claim_id": "c-aiops-04", "url": "https://www.dynatrace.com/news/blog/what-is-aiops/", "title": "What is AIOps? - Dynatrace news blog", "tier": 3},
+    {"claim_id": "c-aiops-04", "url": "https://novaaiops.com/blog/best-aiops-platforms-2026", "title": "Best AIOps Platforms 2026: Top 10 Ranked and Compared", "tier": 3},
+    {"claim_id": "c-aiops-05", "url": "https://www.mezmo.com/learn/best-aiops-platforms", "title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops", "tier": 3},
+    {"claim_id": "c-aiops-05", "url": "https://coralogix.com/ai-blog/aiops-tools/", "title": "AIOps Tools And Platforms Compared (2026) - coralogix.com", "tier": 3},
+    {"claim_id": "c-aiops-06", "url": "https://pubmed.ncbi.nlm.nih.gov/35909833/", "title": "AIOps Architecture in Data Center Site Infrastructure Monitoring. (Comput Intell Neurosci 2022; Dong W, IBM)", "tier": 1},
+    {"claim_id": "c-aiops-07", "url": "https://link.springer.com/chapter/10.1007/978-3-031-97564-6_25", "title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering (Szandala, ICCS 2025 Workshops, Springer)", "tier": 1},
+    {"claim_id": "c-aiops-07", "url": "https://www.techscience.com/cmc/v88n1/67280", "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps (CMC 2026, Tech Science Press)", "tier": 1},
+    {"claim_id": "c-aiops-07", "url": "https://doi.org/10.1109/aiotc71250.2026.11689122", "title": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs (IEEE AIOTC 2026)", "tier": 1},
+    {"claim_id": "c-aiops-08", "url": "https://zenodo.org/records/23513239", "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters (Zenodo preprint, Sonu Kumar Singh)", "tier": 2},
+    {"claim_id": "c-aiops-09", "url": "https://zenodo.org/records/23620933", "title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure (Zenodo preprint, Answer Mushedhe)", "tier": 2},
+    {"claim_id": "c-aiops-10", "url": "https://www.techscience.com/cmc/v88n1/67280", "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps (CMC 2026, Tech Science Press)", "tier": 1},
+    {"claim_id": "c-aiops-10", "url": "https://link.springer.com/chapter/10.1007/978-3-031-97564-6_25", "title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering (Szandala, ICCS 2025 Workshops, Springer)", "tier": 1},
+    {"claim_id": "c-aiops-11", "url": "https://novaaiops.com/blog/best-aiops-platforms-2026", "title": "Best AIOps Platforms 2026: Top 10 Ranked and Compared", "tier": 3},
+    {"claim_id": "c-aiops-11", "url": "https://www.mezmo.com/learn/best-aiops-platforms", "title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops", "tier": 3}
+  ]
+}

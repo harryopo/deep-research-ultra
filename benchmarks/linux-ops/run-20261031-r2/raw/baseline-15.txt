@@ -1,0 +1,6 @@
+URL_ORIG: https://www.businesswire.com/news/home/20260406439955/en/New-Study-Finds-Alert-Fatigue-Has-Become-a-Production-Reliability-Risk-and-Incident-Response-Alone-Is-N
+PROVENANCE: duckduckgo 检索结果快照（research.py search-baseline-02.json）；直接抓取两次均被拒（WebFetch HTTP 403、urllib HTTPError 403）
+DATE_SHOWN: Apr 6, 2026
+SNIPPET_VERBATIM:
+New Study Finds Alert Fatigue Has Become a Production Reliability Risk and Incident Response Alone Is N[ot Enough]...
+Seventy-seven percent of on-call teams receive at least ten alerts per day, and 57% report that fewer than 30% of those alerts are actionable. Engineers have adapted accordingly, with 83[...]（快照在此截断，83% 的完整表述经由 infrazen.io 全文取得）

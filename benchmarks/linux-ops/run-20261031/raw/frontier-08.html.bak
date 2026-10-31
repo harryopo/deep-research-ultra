@@ -1,0 +1,51 @@
+===== SOURCE FILE: arxiv-batch.xml =====
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/1F9co60nScUB3FMgNcSt9WrC+yI</id>
+  <title>arXiv Query: search_query=&amp;id_list=2602.13156,2412.00652&amp;start=0&amp;max_results=10</title>
+  <updated>2026-10-31T06:05:38Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2602.13156,2412.00652" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2412.00652v2</id>
+    <title>Multi-Agent Collaboration in Incident Response with Large Language Models</title>
+    <updated>2024-12-27T05:32:11Z</updated>
+    <link href="https://arxiv.org/abs/2412.00652v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.00652v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Incident response (IR) is a critical aspect of cybersecurity, requiring rapid decision-making and coordinated efforts to address cyberattacks effectively. Leveraging large language models (LLMs) as intelligent agents offers a novel approach to enhancing collaboration and efficiency in IR scenarios. This paper explores the application of LLM-based multi-agent collaboration using the Backdoors &amp; Breaches framework, a tabletop game designed for cybersecurity training. We simulate real-world IR dynamics through various team structures, including centralized, decentralized, and hybrid configurations. By analyzing agent interactions and performance across these setups, we provide insights into optimizing multi-agent collaboration for incident response. Our findings highlight the potential of LLMs to enhance decision-making, improve adaptability, and streamline IR processes, paving the way for more effective and coordinated responses to cyber threats.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-01T03:12:26Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zefang Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.13156v2</id>
+    <title>In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach</title>
+    <updated>2026-04-15T02:45:06Z</updated>
+    <link href="https://arxiv.org/abs/2602.13156v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.13156v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful semantics from raw system logs and alerts. To address these limitations, we propose to leverage large language models' (LLM) pre-trained security knowledge and in-context learning to create an end-to-end agentic solution for incident response planning. Specifically, our agent integrates four functionalities, perception, reasoning, planning, and action, into one lightweight LLM (14b model). Through fine-tuning and chain-of-thought reasoning, our LLM agent is capable of processing system logs and inferring the underlying network state (perception), updating its conjecture of attack models (reasoning), simulating consequences under different response strategies (planning), and generating an effective response (action). By comparing LLM-simulated outcomes with actual observations, the LLM agent repeatedly refines its attack conjecture and corresponding response, thereby demonstrating in-context adaptation. Our agentic approach is free of modeling and can run on commodity hardware. When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-13T18:09:30Z</published>
+    <arxiv:comment>2026 AAAI Summer Symposium on Human-Aware AI Agents for the Cyber Battlefield</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Yiran Gao</name>
+    </author>
+    <author>
+      <name>Kim Hammar</name>
+    </author>
+    <author>
+      <name>Tao Li</name>
+    </author>
+  </entry>
+</feed>
+
+===== SOURCE FILE: crossref-aaaiss.json =====
+{"status":"ok","message-type":"work","message-version":"1.0.0","message":{"indexed":{"date-parts":[[2026,10,14]],"date-time":"2026-10-14T16:46:15Z","timestamp":1791996375203,"version":"4.4.0"},"reference-count":0,"publisher":"Association for the Advancement of Artificial Intelligence (AAAI)","issue":"1","content-domain":{"domain":[],"crossmark-restriction":false},"short-container-title":["AAAI-SS"],"abstract":"<jats:p>Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful semantics from raw system logs and alerts. To address these limitations, we propose to leverage large language models' (LLMs) pre-trained security knowledge and in-context learning to create an end-to-end agentic solution for incident response planning. Specifically, our agent integrates four functionalities, perception, reasoning, planning, and action, into one lightweight LLM (14b model). Through fine-tuning and chain-of-thought reasoning, our LLM agent is capable of processing system logs and inferring the underlying network state (perception), updating its conjecture of attack models (reasoning), simulating consequences under different response strategies (planning), and generating an effective response (action). By comparing LLM-simulated outcomes with actual observations, the LLM agent repeatedly refines its attack conjecture and corresponding response, thereby demonstrating in-context adaptation. Our agentic approach is free of modeling and can run on commodity hardware. When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs.<\/jats:p>","DOI":"10.1609\/aaaiss.v9i1.42938","type":"journal-article","created":{"date-parts":[[2026,6,23]],"date-time":"2026-06-23T16:32:33Z","timestamp":1782232353000},"page":"246-254","source":"Crossref","is-referenced-by-count":2,"title":["In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach"],"prefix":"10.1609","volume":"9","author":[{"given":"Yiran","family":"Gao","sequence":"first","affiliation":[],"role":[{"vocabulary":"crossref","role":"author"}]},{"given":"Kim","family":"Hammar","sequence":"additional","affiliation":[],"role":[{"vocabulary":"crossref","role":"author"}]},{"given":"Tao","family":"Li","sequence":"additional","affiliation":[],"role":[{"vocabulary":"crossref","role":"author"}]}],"member":"9382","published-online":{"date-parts":[[2026,6,23]]},"container-title":["Proceedings of the AAAI Symposium Series"],"original-title":[],"link":[{"URL":"https:\/\/ojs.aaai.org\/index.php\/AAAI-SS\/article\/download\/42938\/50498","content-type":"application\/pdf","content-version":"vor","intended-application":"text-mining"},{"URL":"https:\/\/ojs.aaai.org\/index.php\/AAAI-SS\/article\/download\/42938\/50498","content-type":"unspecified","content-version":"vor","intended-application":"similarity-checking"}],"deposited":{"date-parts":[[2026,6,23]],"date-time":"2026-06-23T16:32:33Z","timestamp":1782232353000},"score":1,"resource":{"primary":{"URL":"https:\/\/ojs.aaai.org\/index.php\/AAAI-SS\/article\/view\/42938"}},"subtitle":[],"short-title":[],"issued":{"date-parts":[[2026,6,23]]},"references-count":0,"journal-issue":{"issue":"1","published-online":{"date-parts":[[2026,6,23]]}},"URL":"https:\/\/doi.org\/10.1609\/aaaiss.v9i1.42938","relation":{},"ISSN":["2994-4317"],"issn-type":[{"value":"2994-4317","type":"electronic"}],"subject":[],"published":{"date-parts":[[2026,6,23]]}}}

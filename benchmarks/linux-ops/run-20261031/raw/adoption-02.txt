@@ -1,0 +1,67 @@
+[archived] url=https://www.jadeglobal.com/themes/custom/jade_subtheme/pdf/AIOps-Infra-Casestudy.pdf
+fetched=2026-10-31 via webReader (engine=duckduckgo) | raw for claim c-adoption-02
+以下为 PDF 全文文本（上游排版粘连照原样，如 chipdesign / landscapecombining 为 PDF 换行粘连）：
+
+Case Study A Global Semiconductor Enterprise Transforms Storage Operations with Autonomous, AIOps reducing detection & resolution time by 40%
+
+About the client
+A global semiconductor enterprise operating at the forefront of chipdesign and manufacturing runs a highly data-intensive infrastructure. Its environment supports mission-critical workloads, including electronic design automation (EDA) simulations, chip verification, tape-out, test data processing, and long-term data retention for analytics.
+
+Business Challenge
+With tight product timelines and revenue directly linked to infrastructure performance, storage availability, predictability, and scalability are non-negotiable. The enterprise operates across a hybrid IT landscapecombining high-performance on-premises storage with cloudenvironments, making operational visibility and control essential. This environment demanded an AIOps grounded in real operational complexity rather than isolated tooling.
+
+Reactive operations model
+Monitoring was largely alert-driven. Troubleshooting was manual. Issues were typically addressed after impact, which led to avoidable disruptions and longer recovery times.
+
+Limited hybrid visibility
+The lack of unified insight across on-premises and cloud storage environments made it difficult to correlate issues, understand dependencies, and proactively manage risks within a hybrid infrastructure.
+
+Manual processes that did not scale
+Operational effort increased disproportionately with data growth, placing heavy dependency on storage administrators and increasing operational overhead.
+
+Industry: Semiconductor design and manufacturing
+Key Technologies and Platforms: NetApp AIOps (Active IQ, Digital Advisor), Jade OpsWatcher, Agentic AI, Hybrid IT Infrastructure
+www.jadeglobal.com info@jadeglobal.com Copyright 2026 Jade Global. All Rights Reserved.
+
+Why was this change needed?
+The semiconductor enterprise recognized the need to move beyond conventional monitoring toward an autonomous IT operations strategy, while maintaining governance, accountability, and control.
+
+Jade Global's AI-led Approach
+Observability and AIOps convergence
+Using Jade OpsWatcher, Jade Global brings visibility across storage, compute, and network components in the hybrid environment. Metrics, logs, and events were collected in one place to understand how key semiconductor workloads behaved and where dependencies existed.
+
+NetApp AIOps as the intelligence foundation
+NetApp Active IQ and Digital Advisor were used during operations to track storage-related risks and performance conditions.
+
+From reactive to autonomous operations
+Jade Global helped the customer with a structured three-stage transformation:
+• Reactive Operations were handled through alerts and manual troubleshooting. Storage administrators investigated issues as they occurred and resolved them case by case.
+• Predictive AIOps was used to identify potential incidents and capacity concerns earlier. This allowed teams to review risks ahead of impact and plan responses instead of reacting after issues surfaced.
+• Autonomous Automation is used for repetitive tasks. Boundaries defined. Reviewed during operations.
+
+Agentic AI with governance and guardrails
+Jade Global addressed control and oversight through the following measures:
+• Operational limits and compliance rules were defined up front, including where automation could and could not be applied.
+• Responsibility for key measures such as availability, performance consistency, and cost remained clearly assigned.
+• Continuous oversight of AI actions to be sure of accuracy, compliance, and alignment with business objectives.
+
+Business benefits achieved
+• Availability: 28% fewer unplanned storage incidents.
+• Performance: EDA and simulation workloads showed reduced variation during operation.
+• Operations: Support tickets reduced by 54%. Less manual handling by storage administrators.
+• Cost: Capacity usage was more controlled. Growth followed planned thresholds.
+• Agility: Faster response as workload demand and data volume increased.
+
+Key use cases delivered
+Proactive incident prevention
+Performance anomalies affecting EDA workloads were detected early, with automated or guided remediation executed before user impact.
+• Mean Time to Detect reduced by 42%.
+• Mean Time to Resolve reduced by 40%
+
+Capacity and cost optimization
+Forecasting was used as part of storage growth planning. Tiering for cold and inactive data was automated. As a result, emergency capacity additions were no longer required, and cost tracking became more predictable.
+
+Intent-driven automation
+Storage behavior reflected how different workloads were used in practice.
+• Design and simulation workloads were handled with performance as the primary consideration.
+• Archival and long-term data followed tiering approaches focused on cost.

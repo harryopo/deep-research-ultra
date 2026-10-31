@@ -1,0 +1,1264 @@
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+GitHub - Eilen6316/LinuxAgent: LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails. · GitHub
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Skip to content
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+Navigation Menu
+Sign in
+Products
+Platform
+GitHub
+Repository hosting, code review, and collaboration
+Copilot
+AI coding agent for tasks, projects and automated work
+Build & Ship
+Actions
+CI/CD and automation
+Code Quality
+Quality analysis, fixes, and enforcement
+Codespaces
+Cloud development environments
+Secure
+Code Security
+Vulnerability detection and remediation
+Secret Protection
+Secret scanning and leak prevention
+All Features
+Developers
+Learn
+Documentation
+Training
+Certifications
+Build
+Build with Copilot
+Customize Copilot
+Integrations
+Explore
+Trending repos
+GitHub Sponsors
+Events
+Changelog
+Changelog
+Your source for the latest features, improvements, and fixes across GitHub products, all in one place.
+Businesses
+By Stage
+Enterprises
+Team
+Startups
+Nonprofits
+By Industry
+Healthcare
+Financial services
+Manufacturing
+Government
+See all industries
+Evaluate GitHub
+Why GitHub
+Customer Stories
+Business insights
+Trust Center
+Add-ons
+GitHub Advanced Security
+Enterprise-grade code security
+Copilot for business
+Enterprise-grade AI features
+Premium Support
+Enterprise-grade 24/7 support
+Resources
+Learn & Connect
+Documentation
+Resource center
+Blog
+Events & webinars
+Community Forum
+Customer Stories
+Integrations
+Support
+Customer support
+Training
+GitHub Status
+Company
+About
+Partners
+Changelog
+GitHub Universe
+GitHub Universe
+The event for developers, by developers — talks, workshops, and what’s next for GitHub.
+Pricing
+Search
+/
+Sign in
+Sign up
+Appearance settings
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+You signed in with another tab or window. 
+Reload
+ to refresh your session.
+
+ 
+You signed out in another tab or window. 
+Reload
+ to refresh your session.
+
+ 
+You switched accounts on another tab or window. 
+Reload
+ to refresh your session.
+
+ 
+ 
+
+ 
+
+Dismiss alert
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+{{ message }}
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+Eilen6316
+LinuxAgent
+Repository navigation
+Code
+Issues
+4
+ (
+4
+)
+Pull requests
+Discussions
+Actions
+Projects
+Security and quality
+Insights
+More
+ items
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+LinuxAgent
+Public
+Notifications
+You must be signed in to change notification settings
+Fork
+6
+ (
+6
+)
+Star
+55
+ (
+55
+)
+You must be signed in to star a repository
+About
+LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails.
+Topics
+agent
+audit
+cli
+hitl
+langgraph
+linux
+llm
+ops
+python
+runbooks
+ssh
+Resources
+Readme
+Code of conduct
+Code of conduct
+Contributing
+Contributing
+Security policy
+Security policy
+Activity
+Stars
+55
+ stars
+Watchers
+1
+ watching
+Forks
+6
+ forks
+Report repository
+master
+Branches
+Tags
+Go to file
+Code
+Open more actions menu
+Latest commit
+ 
+History
+526 Commits
+526 Commits
+Folders and files
+Name
+Name
+Last commit message
+Last commit date
+.github
+.github
+ 
+ 
+benchmarks
+benchmarks
+ 
+ 
+configs
+configs
+ 
+ 
+docs
+docs
+ 
+ 
+prompts
+prompts
+ 
+ 
+scripts
+scripts
+ 
+ 
+src/
+linuxagent
+src/
+linuxagent
+ 
+ 
+tests
+tests
+ 
+ 
+ts
+ts
+ 
+ 
+.gitignore
+.gitignore
+ 
+ 
+.pre-commit-config.yaml
+.pre-commit-config.yaml
+ 
+ 
+CHANGELOG.md
+CHANGELOG.md
+ 
+ 
+CODE_OF_CONDUCT.md
+CODE_OF_CONDUCT.md
+ 
+ 
+CONTRIBUTING.md
+CONTRIBUTING.md
+ 
+ 
+Makefile
+Makefile
+ 
+ 
+README.md
+README.md
+ 
+ 
+SECURITY.md
+SECURITY.md
+ 
+ 
+blog.md
+blog.md
+ 
+ 
+constraints.txt
+constraints.txt
+ 
+ 
+logo.jpg
+logo.jpg
+ 
+ 
+pyproject.toml
+pyproject.toml
+ 
+ 
+View all files
+Repository files navigation
+README
+Code of conduct
+Contributing
+Security
+More
+ items
+
+ 
+LinuxAgent
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+A Linux ops CLI where LLM-generated commands must pass deterministic policy and human approval before execution.
+
+ 
+
+ 
+Quick Start
+ ·
+ 
+中文快速开始
+ ·
+ 
+English manual
+ ·
+ 
+中文手册
+ ·
+ 
+v4.1.0 release notes
+ ·
+ 
+share feedback
+
+ 
+
+LinuxAgent is not a free-form shell chatbot and not an autonomous remediator. It
+lets an LLM propose Linux operations, but execution stays behind deterministic
+policy checks, Human-in-the-Loop confirmation, SSH safety guards, output
+redaction, and a hash-chained audit log.
+
+The default runtime is Python v4. LangGraph remains the old Python runtime and
+rollback anchor. A TypeScript v5 rewrite is in progress under 
+ts/
+, with
+
+@earendil-works/pi-agent-core
+ as the target TS ReAct loop, but
+
+linuxagent-ts
+ remains experimental until the parity gates in
+
+TypeScript v5
+ pass and maintainers approve a
+separate cutover release.
+
+Why It Exists
+
+LLM command agents usually fail at the exact point operators care about: trust.
+LinuxAgent keeps that trust boundary outside the model.
+
+Principle
+
+What LinuxAgent does
+
+The model is not trusted
+
+First-time LLM-generated commands require confirmation
+
+Safety is policy, not substring matching
+
+Commands are tokenized and evaluated by a capability-based policy engine
+
+Output may contain secrets
+
+Tool output is guarded and redacted before model-facing analysis
+
+SSH must not silently trust hosts
+
+Remote execution uses known-host verification and shell-syntax guards
+
+Every approval should be reviewable
+
+HITL decisions are written to a 
+0o600
+ hash-chained audit log
+
+One-Minute Start
+
+From a source checkout:
+
+git clone https://github.com/Eilen6316/LinuxAgent.git
+
+cd
+ LinuxAgent
+./scripts/bootstrap.sh
+
+Create or edit 
+~/.config/linuxagent/config.yaml
+:
+
+api
+:
+ 
+provider
+: 
+deepseek
+
+ 
+api_key
+: 
+"
+replace-me
+"
+
+For local Ollama:
+
+api
+:
+ 
+provider
+: 
+ollama
+
+ 
+base_url
+: 
+http://127.0.0.1:11434/v1
+
+ 
+model
+: 
+llama3.1
+
+ 
+api_key
+: 
+"
+"
+
+ 
+token_parameter
+: 
+max_tokens
+
+Then validate and start:
+
+linuxagent check
+linuxagent
+
+Try a read-only request:
+
+check the Linux version
+
+config.yaml
+ must be owned by the current user and 
+chmod 600
+; real secrets
+are not loaded from 
+.env
+. More provider paths are in the
+
+Provider Matrix
+.
+
+First Confirmation
+
+When a first LLM-generated command appears, LinuxAgent shows the command,
+policy result, matched rules, sandbox metadata, and risk summary before
+execution.
+
+Choose:
+
+Choice
+
+Meaning
+
+Yes
+ / 
+[y]
+
+Run this command once
+
+Yes, don't ask again
+ / 
+[a]
+
+Allow the same argv command shape only in this conversation and the same 
+/resume
+ thread
+
+No
+ / 
+[n]
+
+Refuse this operation
+
+Destructive commands, 
+never_whitelist
+ policy matches, and SSH batch
+operations are never covered by conversation approval. Non-TTY confirmation
+requests fail closed.
+
+Use 
+!uname -a
+ for operator-authored direct command mode. Use 
+/resume
+ to
+resume a saved conversation or pending HITL checkpoint, and 
+/new
+ to start a
+fresh context.
+
+What A Turn Looks Like
+
+you: find services listening on port 8080
+
+intent -> LLM classifies the request
+plan -> LLM proposes: ss -tlnp sport = :8080
+policy -> CONFIRM (LLM_FIRST_RUN)
+confirm -> operator approves in terminal
+execute -> subprocess argv, no shell=True
+analyze -> concise operator summary
+audit.log -> hash-chained JSONL decision record
+
+The status line keeps active task plans visible during long turns, including
+when commands are being confirmed or executed.
+
+Safety Boundaries
+
+Operation
+
+Default behavior
+
+User-authored read-only command
+
+May run when policy returns 
+SAFE
+
+First LLM-generated command
+
+CONFIRM
+
+Conversation-approved LLM command
+
+May skip repeat confirmation only for the same argv command shape in the same conversation thread
+
+Destructive command
+
+CONFIRM
+ every time; never conversation-whitelisted
+
+Command targeting root or protected paths
+
+BLOCK
+ when matched by policy
+
+SSH batch across two or more hosts
+
+Explicit batch confirmation with target hosts and remote profiles
+
+Non-TTY confirmation request
+
+Auto-deny
+
+Unknown SSH host
+
+Reject by default
+
+Default sandbox runner
+
+Records profile metadata only; no process isolation
+
+Enabled safe sandbox profile unavailable
+
+Fail closed before spawning
+
+LinuxAgent is intended for controlled operator-in-the-loop use. For deployment
+boundaries, read 
+Operator Safety
+,
+
+Threat Model
+, and
+
+Production Readiness
+.
+
+Core Capabilities
+
+Capability
+
+Why it matters
+
+Capability-based policy engine
+
+Produces 
+SAFE
+ / 
+CONFIRM
+ / 
+BLOCK
+, risk scores, capabilities, and matched rules
+
+Structured command plans
+
+LLM output must validate before policy or execution paths
+
+File patch workflow
+
+Script/code/config edits use reviewed unified diffs and transactional apply
+
+Read-only workspace tools
+
+The planner can inspect allowed files before proposing changes
+
+Explicit resume control
+
+New sessions do not inherit previous chats unless 
+/resume
+ is used
+
+Direct 
+!
+ command mode
+
+Runs operator-authored commands without an AI-generated reply
+
+SSH cluster guard
+
+Batch confirmation, remote shell metacharacter blocking, and remote profile audit
+
+Output protection
+
+Command results are redacted and bounded before model-facing analysis
+
+Hash-chained audit
+
+linuxagent audit verify
+ detects in-place edits, tail truncation, and deletion of the local audit log (via a tip-hash anchor sidecar)
+
+Local advisory memory
+
+Optional local memory can guide planning but never changes policy or HITL
+
+Read-only MCP prototype
+
+linuxagent mcp
+ exposes policy classify and audit verify tools only
+
+Install Paths
+
+Path
+
+Use when
+
+./scripts/bootstrap.sh
+
+You are working from a source checkout and want 
+linuxagent
+ available from any directory
+
+pip install -c constraints.txt https://github.com/Eilen6316/LinuxAgent/releases/download/v4.1.0/linuxagent-4.1.0-py3-none-any.whl
+
+You want the GitHub Release wheel
+
+pip install linuxagent
+
+You want the PyPI package after release publication
+
+pip install -e ".[dev]"
+
+You are developing or running the full local gate
+
+pip install -e ".[anthropic]"
+
+You need the optional Anthropic provider
+
+Documentation
+
+Start here
+
+Purpose
+
+Quick Start
+ / 
+中文快速开始
+
+Install, configure, and run the first safe request
+
+Documentation index
+
+Main navigation for all long-form docs
+
+English manual
+ / 
+中文手册
+
+User workflow overview
+
+Provider Matrix
+
+Provider setup paths and compatibility status
+
+Operator Safety
+
+Plain-language safety boundaries
+
+Security Policy
+
+Vulnerability reporting and supported versions
+
+Development Guide
+
+Local validation, architecture boundaries, and contribution checks
+
+TypeScript v5
+
+Experimental rewrite status
+
+Release Notes
+
+Latest released changes
+
+Mirrors And Community
+
+Link
+
+Notes
+
+GitHub
+
+Primary repository
+
+GitCode
+
+Mirror
+
+Gitee
+
+Mirror
+
+QQ Group 281392454
+
+Community
+
+CSDN intro
+
+Project article
+
+License
+
+MIT
+
+About
+LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails.
+Topics
+agent
+audit
+cli
+hitl
+langgraph
+linux
+llm
+ops
+python
+runbooks
+ssh
+Resources
+Readme
+Code of conduct
+Code of conduct
+Contributing
+Contributing
+Security policy
+Security policy
+Activity
+Stars
+55
+ stars
+Watchers
+1
+ watching
+Forks
+6
+ forks
+Report repository
+Releases
+Packages
+Used by
+Contributors
+Languages
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Footer
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ © 2026 GitHub, Inc.
+ 
+
+ 
+
+ 
+
+ 
+Footer navigation
+
+ 
+
+ 
+
+ 
+Terms
+
+ 
+
+ 
+
+ 
+Privacy
+
+ 
+
+ 
+
+ 
+Security
+
+ 
+
+ 
+
+ 
+Status
+
+ 
+
+ 
+
+ 
+Community
+
+ 
+
+ 
+
+ 
+Docs
+
+ 
+
+ 
+
+ 
+Contact
+
+ 
+
+ 
+
+ 
+
+ 
+
+ Manage cookies
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ Do not share my personal information
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ You can’t perform that action at this time.
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

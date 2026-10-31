@@ -1,0 +1,136 @@
+{
+  "claims": [
+    {
+      "id": "c-baseline-01",
+      "text": "传统 Linux 运维工程师的日常工作由固定环节构成：〔操作系统状况检查与告警〕〔操作系统故障处理〕〔服务器性能分析和优化〕〔备份与备份数据检查〕〔紧急故障处理〕。一手经验贴原文：『1.操作系统状况检查与告警 登录系统或者通过监控报警平台查看系统运转的负载 磁盘空间状态，内存使用状态，有无报错日记，查看报警记录等。』『5.紧急故障处理 服务器内存故障，硬盘故障，机房网络故障，每天都在发生』；组织侧职责定义同样覆盖同组要素：『应用运维负责线上服务的变更、服务状态监控、服务容灾和数据备份等工作，对服务进行例行排查、故障应急处理等工作』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=单篇一线运维经验贴（转述多位知乎答主）+ 单篇运维组织结构长文；数据源=掘金与博客园两个独立作品分别覆盖同类工作流要素；年份=2022(掘金)/2020(博客园); dual_source=true"
+    },
+    {
+      "id": "c-baseline-02",
+      "text": "备份及备份校验是运维日常最常见操作之一，且重点在校验：『数据库备份和恢复，是运维日常操作中最常见的操作了，一般是写计划任务对数据进行备份 但是更重要的是需要对备份的数据定期进行检查，计划任务是否成功执行，数据库份是否完整等』（原文「数据库份」为原文笔误照抄）；组织侧对应要求：『（6）数据备份 制定数据备份策略，按规范进行数据备份工作。保证数据备份的可用性和完整性，定期开展数据恢复性测试』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=两篇经验/职责文各自独立表述备份与校验环节；数据源=掘金+博客园（不同域名不同作品）；年份=2022/2020; dual_source=true"
+    },
+    {
+      "id": "c-baseline-03",
+      "text": "成熟互联网公司运维按对象分工，应用运维的职责清单把〔变更〕〔监控〕〔容灾〕〔备份〕〔例行排查〕〔故障应急〕作为一组固定动作，并延伸出监控阈值/预案管理与数据恢复测试：『应用运维负责线上服务的变更、服务状态监控、服务容灾和数据备份等工作，对服务进行例行排查、故障应急处理等工作』『（5）预案管理 确定服务所需的各项监控、系统指标的阈值或临界点，以及出现该情况后的处理预案。』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=单篇系统性职责分类长文（社区转载的运维体系复盘类内容）；数据源=博客园单作品；年份=2020; dual_source=false"
+    },
+    {
+      "id": "c-baseline-04",
+      "text": "人力结构随业务成熟度细分：『随着业务规模的不断发展，越成熟的互联网公司，运维岗位会划分得越细。当前很多大型的互联网公司，在初创时期只有系统运维，随着业务规模、服务质量的要求，也逐渐进行了工作细分。』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=单篇运维组织结构长文（含系统运维/应用运维/数据库运维/运维研发等分类）；数据源=博客园单作品；年份=2020; dual_source=false"
+    },
+    {
+      "id": "c-baseline-05",
+      "text": "传统运维痛点被从业者概括为〔重复、琐碎、被动、不可控〕与 7×24 待命：『放在五年前，我的工作常态就是7×24小时待命。工作日盯着监控大屏不敢松懈，深夜手机告警铃声随时会响起，周末、节假日更是提心吊胆。』『传统监控都是固定阈值告警，CPU80%、内存90%、磁盘85%，阈值一成不变。业务低峰期频繁触发无效告警，深夜频繁吵醒运维』『出现问题后需要逐台登录服务器、逐行筛查日志，没有统一的分析工具。新人不会排查，老人通宵扛压』；另一作品记录的一线答主日况：『早上起来打开nagios，看到一串的报警，比如日志空间不足80%，某个备份没成功，某个计划任务执行失败，某个数据库的索引建立失败』『手动全部解决大约11点』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=观点/回忆类（非统计调查）；数据源=腾讯云开发者社区+掘金两个独立作品的现象互证（非同一数字）；年份=2026(腾讯云)/2022(掘金); dual_source=true"
+    },
+    {
+      "id": "c-baseline-06",
+      "text": "告警哲学的一手权威定义（Google《Site Reliability Engineering》第 6 章）：『Every time the pager goes off, I should be able to react with a sense of urgency. I can only react with a sense of urgency a few times a day before I become fatigued. Every page should be actionable. Every page response should require intelligence. If a page merely merits a robotic response, it shouldn’t be a page.』『When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts, sometimes even ignoring a “real” page that’s masked by the noise. Outages can be prolonged because other noise interferes with a rapid diagnosis and fix. Effective alerting systems have good signal and very low noise.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=官方书页一手文本；数据源=sre.google 一手原文+pingfatigue 引用页同义转述（every alert must be actionable, urgent, and require human judgment）互证；年份=2016(书)/2026(引用页); dual_source=true"
+    },
+    {
+      "id": "c-baseline-07",
+      "text": "NeuBird AI《2026 State of Production Reliability and AI Adoption Report》（2026-02 调研，n=1,039 名 SRE/DevOps/IT 运维人员）：『77% of on-call teams received 10 or more alerts a day, 57% said fewer than 30% were actionable, and 83% admitted to ignoring alerts at least occasionally.』【原文】；Businesswire 新闻稿检索快照同口径：『Seventy-seven percent of on-call teams receive at least ten alerts per day, and 57% report that fewer than 30% of those alerts are actionable.』【摘要】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=n=1,039 从业者调研；数据源=infrazen.io 全文原文+Businesswire 检索快照（直抓 HTTP 403，以快照登记）；注意两作品为同一底层调研（NeuBird 2026）的不同报道，属双作品互证而非两份独立调研；年份=2026; dual_source=true"
+    },
+    {
+      "id": "c-baseline-08",
+      "text": "告警疲劳已造成实际事故：『44% of organizations experienced incidents tied to suppressed or ignored alerts. 78% experienced at least one incident where no alert fired at all, so engineers discovered the failure only after customers were already affected.』（NeuBird 调研）【原文】；另一作品独立给出『44% experienced an outage directly linked to a suppressed alert』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=两作品同报 44% 这一量级；数据源=infrazen.io(归属 NeuBird 2026 调研 n=1,039)+axiometica.com(图卡归属 Vectra AI 2026)；年份=2026; dual_source=true; conflict=44% 的调研归属矛盾：infrazen 归 NeuBird 2026，axiometica 图卡归 Vectra AI 2026，未复核到一手报告，可能为同一调研被错误归属；78% 仅 infrazen 单源"
+    },
+    {
+      "id": "c-baseline-09",
+      "text": "burnout 与告警量：『65% of engineers report currently experiencing burnout. The average on-call shift surfaces more than 30 alerts, with industry data suggesting up to 67% of those require no action — meaning the majority of on-call interruptions are wasted cognitive load.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=单篇博客（其数字自称引 Pingfatigue.com Alert Fatigue Cost Index 2026 与 Arisant 分析，未复核一手）；数据源=axiometica 单作品；年份=2026; dual_source=false"
+    },
+    {
+      "id": "c-baseline-10",
+      "text": "toil 不降反升（转述 Runframe 报告）：『According to Runframe's State of Incident Management 2026 report, operational toil rose 30% in 2025 — the first increase in five years, despite unprecedented investment in AIOps and automation tooling. Organizations receive an average of nearly 3,000 monitoring and security alerts per day. Forty percent of those alerts are never investigated.』【原文】(转述)",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=单篇转述 Runframe《State of Incident Management 2026》，未取得一手报告；数据源=axiometica 单作品；年份=2026; dual_source=false"
+    },
+    {
+      "id": "c-baseline-11",
+      "text": "多份独立作品收敛于同一现象：值班告警大多数为噪音、可行动比例很低——『The average on-call shift surfaces more than 30 alerts, with industry data suggesting up to 67% of those require no action』（axiometica）；『57% said fewer than 30% were actionable』（infrazen）；『Alert fatigue comes from high volumes of low-signal notifications that desensitize engineers and increase burnout risk. Teams often receive thousands of weekly alerts, yet only about 3% require immediate action, so noise reduction becomes essential』（struct.ai）；『Documents that more than half of SOC alerts are typically false positives, similar to DevOps, and links sustained alert load to analyst attrition intent』（pingfatigue 引 Devo SOC Performance Report 2023）【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=四个不同域名独立作品/不同调研，数值口径不同（67% 无需行动/57% 可行动<30%/3% 需立即行动/SOC 过半误报），属现象级互证而非同一数字复现；年份=2026/2023; dual_source=true"
+    },
+    {
+      "id": "c-baseline-12",
+      "text": "中文社区对行业现状与人力供需的口径：『运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大』【摘要】（知乎专栏 2022-11 文，经 sogou 快照与宿主 WebSearch 摘要双重取到）；另一培训体系作品同方向覆盖『运维的职业现状、工作内容、晋升空间（初级→中级→高级→资深）』【摘要】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=两篇中文社区/培训内容（疑同源于运维培训教材体系，互证强度打折）；数据源=知乎专栏+CSDN（直抓分别 HTTP 403/404 被拒，均以检索快照登记）；年份=2022/2023【未复核】; dual_source=true"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-baseline-01", "url": "https://juejin.cn/post/7120108576999211022", "title": "运维工程师一天的日常都在做什么?（掘金，2022-07-14，作者：用户8610121618003）", "tier": 3, "raw": "raw/baseline-03.txt"},
+    {"claim_id": "c-baseline-01", "url": "https://www.cnblogs.com/you-men/p/14170040.html", "title": "做运维的感悟(做运维需要考虑事,运维组织结构,运维学习地图....)（博客园，2020-12-21，作者：youmen）", "tier": 3, "raw": "raw/baseline-02.txt"},
+    {"claim_id": "c-baseline-02", "url": "https://juejin.cn/post/7120108576999211022", "title": "运维工程师一天的日常都在做什么?（掘金）", "tier": 3, "raw": "raw/baseline-03.txt"},
+    {"claim_id": "c-baseline-02", "url": "https://www.cnblogs.com/you-men/p/14170040.html", "title": "做运维的感悟（博客园）", "tier": 3, "raw": "raw/baseline-02.txt"},
+    {"claim_id": "c-baseline-03", "url": "https://www.cnblogs.com/you-men/p/14170040.html", "title": "做运维的感悟（博客园）", "tier": 3, "raw": "raw/baseline-02.txt"},
+    {"claim_id": "c-baseline-04", "url": "https://www.cnblogs.com/you-men/p/14170040.html", "title": "做运维的感悟（博客园）", "tier": 3, "raw": "raw/baseline-02.txt"},
+    {"claim_id": "c-baseline-05", "url": "https://developer.cloud.tencent.com/article/2705535", "title": "智能运维时代，运维人再也不用无休止熬夜值班（腾讯云开发者社区，2026-07-09，作者：大盘鸡拌面）", "tier": 3, "raw": "raw/baseline-01.txt"},
+    {"claim_id": "c-baseline-05", "url": "https://juejin.cn/post/7120108576999211022", "title": "运维工程师一天的日常都在做什么?（掘金，含知乎答主引文）", "tier": 3, "raw": "raw/baseline-03.txt"},
+    {"claim_id": "c-baseline-06", "url": "https://sre.google/sre-book/monitoring-distributed-systems/", "title": "Site Reliability Engineering — Chapter 6: Monitoring Distributed Systems（Google 官方）", "tier": 1, "raw": "raw/baseline-11.txt"},
+    {"claim_id": "c-baseline-06", "url": "https://pingfatigue.com/research", "title": "Alert Fatigue Research: 20+ DevOps and SRE Citations (2026)（pingfatigue.com，independent vendor-neutral reference，updated June 2026）", "tier": 2, "raw": "raw/baseline-07.txt"},
+    {"claim_id": "c-baseline-07", "url": "https://infrazen.io/blog/alert-fatigue-trap-2026", "title": "The alert fatigue trap: 44% of organizations had incidents tied to suppressed or ignored alerts（InfraZen Engineering，2026-01-28，updated 2026-10-03）", "tier": 2, "raw": "raw/baseline-05.txt"},
+    {"claim_id": "c-baseline-07", "url": "https://www.businesswire.com/news/home/20260406439955/en/New-Study-Finds-Alert-Fatigue-Has-Become-a-Production-Reliability-Risk-and-Incident-Response-Alone-Is-N", "title": "New Study Finds Alert Fatigue Has Become a Production Reliability Risk...（Businesswire，2026-04-06，仅检索快照，直抓 403）", "tier": 2, "raw": "raw/baseline-15.txt"},
+    {"claim_id": "c-baseline-08", "url": "https://infrazen.io/blog/alert-fatigue-trap-2026", "title": "The alert fatigue trap（InfraZen，引 NeuBird AI 2026 State of Production Reliability，n=1,039）", "tier": 2, "raw": "raw/baseline-05.txt"},
+    {"claim_id": "c-baseline-08", "url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026", "title": "The On-Call Crisis: Why Alert Fatigue Is Getting Worse Despite $19 Billion in AIOps Spending（Axiometica，2026-07-06）", "tier": 2, "raw": "raw/baseline-04.txt"},
+    {"claim_id": "c-baseline-09", "url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026", "title": "The On-Call Crisis（Axiometica）", "tier": 2, "raw": "raw/baseline-04.txt"},
+    {"claim_id": "c-baseline-10", "url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026", "title": "The On-Call Crisis（Axiometica，转述 Runframe State of Incident Management 2026）", "tier": 2, "raw": "raw/baseline-04.txt"},
+    {"claim_id": "c-baseline-11", "url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026", "title": "The On-Call Crisis（Axiometica）", "tier": 2, "raw": "raw/baseline-04.txt"},
+    {"claim_id": "c-baseline-11", "url": "https://infrazen.io/blog/alert-fatigue-trap-2026", "title": "The alert fatigue trap（InfraZen）", "tier": 2, "raw": "raw/baseline-05.txt"},
+    {"claim_id": "c-baseline-11", "url": "https://struct.ai/articles/reduce-on-call-alert-fatigue/", "title": "How to Reduce On-Call Alert Fatigue for Engineers（struct.ai，2026-06-25）", "tier": 2, "raw": "raw/baseline-06.txt"},
+    {"claim_id": "c-baseline-11", "url": "https://pingfatigue.com/research", "title": "Alert Fatigue Research（pingfatigue.com，引 Devo SOC Performance Report 2023）", "tier": 2, "raw": "raw/baseline-07.txt"},
+    {"claim_id": "c-baseline-12", "url": "https://zhuanlan.zhihu.com/p/587380195", "title": "运维的职业现状发展好吗？晋升空间在哪？（知乎专栏，2022-11，仅检索快照，直抓 403）", "tier": 3, "raw": "raw/baseline-16.txt"},
+    {"claim_id": "c-baseline-12", "url": "https://blog.csdn.net/oldboyedu1/article/details/133378698", "title": "什么是Linux运维？有发展前途吗？（CSDN，仅检索快照，直抓 404）", "tier": 3, "raw": "raw/baseline-13.txt"}
+  ]
+}

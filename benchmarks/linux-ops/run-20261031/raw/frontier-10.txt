@@ -1,0 +1,2027 @@
+===== SOURCE FILE: crossref-cai.json =====
+{"status":"ok","message-type":"work","message-version":"1.0.0","message":{"indexed":{"date-parts":[[2026,10,30]],"date-time":"2026-10-30T15:04:30Z","timestamp":1793372670637,"version":"4.5.0"},"reference-count":32,"publisher":"IEEE","license":[{"start":{"date-parts":[[2025,5,5]],"date-time":"2025-05-05T00:00:00Z","timestamp":1746403200000},"content-version":"stm-asf","delay-in-days":0,"URL":"https:\/\/doi.org\/10.15223\/policy-029"},{"start":{"date-parts":[[2025,5,5]],"date-time":"2025-05-05T00:00:00Z","timestamp":1746403200000},"content-version":"stm-asf","delay-in-days":0,"URL":"https:\/\/doi.org\/10.15223\/policy-037"}],"content-domain":{"domain":[],"crossmark-restriction":false},"short-container-title":[],"published-print":{"date-parts":[[2025,5,5]]},"DOI":"10.1109\/cai64502.2025.00195","type":"proceedings-article","created":{"date-parts":[[2025,7,7]],"date-time":"2025-07-07T17:47:34Z","timestamp":1751910454000},"page":"1125-1132","source":"Crossref","is-referenced-by-count":16,"title":["Large Language Models are Autonomous Cyber Defenders"],"prefix":"10.1109","author":[{"given":"Sebasti\u00e1n R.","family":"Castro","sequence":"first","affiliation":[{"name":"University of California,Santa Cruz"}],"role":[{"vocabulary":"crossref","role":"author"}]},{"given":"Roberto","family":"Campbell","sequence":"additional","affiliation":[{"name":"University of California,Santa Cruz"}],"role":[{"vocabulary":"crossref","role":"author"}]},{"given":"Nancy","family":"Lau","sequence":"additional","affiliation":[{"name":"University of California,Santa Cruz"}],"role":[{"vocabulary":"crossref","role":"author"}]},{"given":"Octavio","family":"Villalobos","sequence":"additional","affiliation":[{"name":"University of California,Santa Cruz"}],"role":[{"vocabulary":"crossref","role":"author"}]},{"given":"Jiaqi","family":"Duan","sequence":"additional","affiliation":[{"name":"University of California,Santa Cruz"}],"role":[{"vocabulary":"crossref","role":"author"}]},{"given":"Alvaro A.","family":"Cardenas","sequence":"additional","affiliation":[{"name":"University of California,Santa Cruz"}],"role":[{"vocabulary":"crossref","role":"author"}]}],"member":"263","reference":[{"key":"ref1","volume-title":"A Closer Look at Q3 2024: 75% Surge in Cyber 2024: Attacks Worldwide","year":"2024"},{"key":"ref2","doi-asserted-by":"publisher","DOI":"10.1145\/3689934.3690839"},{"key":"ref3","volume-title":"Beyond cage: Investigating generalization of learned autonomous network defense policies","author":"Wolk","year":"2022"},{"key":"ref4","author":"Standen","year":"2021","journal-title":"CybORG: A Gym for the Development of Autonomous Cyber Agents"},{"key":"ref5","doi-asserted-by":"crossref","DOI":"10.1007\/978-3-031-29269-9","volume-title":"Autonomous intelligent cyber-defense agent: Introduction and overview","author":"Kott","year":"2023"},{"key":"ref6","doi-asserted-by":"publisher","DOI":"10.1007\/978-3-031-29269-9_2"},{"key":"ref7","doi-asserted-by":"crossref","DOI":"10.2139\/ssrn.5076836","volume-title":"Design and evaluation of an autonomous cyber defence agent using drl and an augmented llm","author":"Loevenich","year":"2024"},{"key":"ref8","volume-title":"Deep reinforcement learning for autonomous cyber defence: A survey","author":"Palmer","year":"2024"},{"key":"ref9","article-title":"Autonomous cyber defence: a roadmap from lab to ops","author":"Lohn","year":"2023","journal-title":"Center for Emerging Technology and Security"},{"key":"ref10","volume-title":"Cyberbattlesim","author":"Seifert","year":"2021"},{"key":"ref11","doi-asserted-by":"publisher","DOI":"10.1007\/978-3-031-54129-2_35"},{"key":"ref12","volume-title":"Network environment design for autonomous cyberdefense","author":"Molina-Markham","year":"2021"},{"key":"ref13","volume-title":"Ttcp cage challenge 4","year":"2023"},{"key":"ref14","volume-title":"Hierarchical Multi-agent Reinforcement Learning for Cyber Network Defense","author":"Singh","year":"2024"},{"key":"ref15","article-title":"Proximal policy optimization algorithms","volume-title":"CoRR","volume":"abs\/1707.06347","author":"Schulman","year":"2017"},{"key":"ref16","volume-title":"KEEP: A GNN-based PPO Model for MARL","year":"2025"},{"key":"ref17","doi-asserted-by":"publisher","DOI":"10.5220\/0012391800003636"},{"key":"ref18","volume-title":"Depending on yourself when you should: Mentoring 11 m with rl agents to become the master in cybersecurity games","author":"Yan","year":"2024"},{"key":"ref19","volume-title":"OpenAI Models and Research","year":"2024"},{"key":"ref20","first-page":"1877","article-title":"Language Models are Few-Shot Learners","volume":"33","author":"Brown","year":"2020","journal-title":"Advances in Neural Information Processing Systems"},{"key":"ref21","doi-asserted-by":"publisher","DOI":"10.18653\/v1\/2024.naacl-long.228"},{"key":"ref22","volume-title":"DeepSeek: Advanced AI Language Models and Enterprise Solutions","year":"2025"},{"key":"ref23","volume-title":"LLaMA: Open and Efficient Foundation Language Models","year":"2023"},{"key":"ref24","volume-title":"OpenRouter: A Unified Interface for Large Language Models","year":"2025"},{"key":"ref25","volume-title":"Hugging Face: Democratizing Machine Learning","year":"2024"},{"key":"ref26","volume-title":"Weights & Biases: Machine Learning Experiment Tracking","year":"2025"},{"key":"ref27","doi-asserted-by":"publisher","DOI":"10.1007\/978-0-387-30164-8_425"},{"key":"ref28","first-page":"226","article-title":"A density-based algorithm for discovering clusters in large spatial databases with noise","volume-title":"Proceedings of the Second International Conference on Knowledge Discovery and Data Mining, ser. KDD\u201996","author":"Ester","year":"1996"},{"key":"ref29","doi-asserted-by":"publisher","DOI":"10.4108\/eai.24-1-2018.2292388"},{"key":"ref30","doi-asserted-by":"crossref","first-page":"53","DOI":"10.1016\/0377-0427(87)90125-7","article-title":"Silhouettes: A graphical aid to the interpretation and validation of cluster analysis","volume":"20","author":"Rousseeuw","year":"1987","journal-title":"Journal of Computational and Applied Mathematics"},{"issue":"2","key":"ref31","doi-asserted-by":"crossref","first-page":"31","DOI":"10.1061\/JSEDAI.0000430","article-title":"Kinetic models of sorption processes","volume":"89","author":"Weber","year":"1963","journal-title":"Journal of the Sanitary Engineering Division"},{"key":"ref32","volume-title":"Large Language Models as Analogical Reasoners","author":"Yasunaga","year":"2024"}],"event":{"name":"2025 IEEE Conference on Artificial Intelligence (CAI)","location":"Santa Clara, CA, USA","start":{"date-parts":[[2025,5,5]]},"end":{"date-parts":[[2025,5,7]]}},"container-title":["2025 IEEE Conference on Artificial Intelligence (CAI)"],"original-title":[],"link":[{"URL":"http:\/\/xplorestaging.ieee.org\/ielx8\/11050443\/11050446\/11050539.pdf?arnumber=11050539","content-type":"unspecified","content-version":"vor","intended-application":"similarity-checking"}],"deposited":{"date-parts":[[2025,7,8]],"date-time":"2025-07-08T04:53:29Z","timestamp":1751950409000},"score":1,"resource":{"primary":{"URL":"https:\/\/ieeexplore.ieee.org\/document\/11050539\/"}},"subtitle":[],"short-title":[],"issued":{"date-parts":[[2025,5,5]]},"references-count":32,"URL":"https:\/\/doi.org\/10.1109\/cai64502.2025.00195","relation":{},"subject":[],"published":{"date-parts":[[2025,5,5]]}}}
+===== SOURCE FILE: research-main.json =====
+{
+  "query": "AI Agent 运维 开源项目 论文 盘点",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "url": "https://arxiv.org/abs/2409.01907v1",
+      "content": "In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory efforts. This study introduces the ``Focus Agent,'' a Large Language Model (LLM) powered framework that simulates both the focus group (for data collection) and acts as a moderator in a focus group setting with human participants. To assess the data quality derived from the Focus Agent, we ran five focus group sessions with a total of 23 human participants as well as deploying the Focus Agent to simulate these discussions with AI participants. Quantitative analysis indicates that Focus Agent can generate opinions similar to those of human participants. Furthermore, the research exposes some improvements associated with LLMs acting as moderators in focus group discussions that include human participants.\n[Comment] 8 pages, the 24th Intelligent Virtual Agent Conference\n[Categories] cs.HC\n[DOI] 10.1145/3652988.3673918\n[PDF] https://arxiv.org/pdf/2409.01907v1\n[HTML] https://arxiv.org/abs/2409.01907v1\n[LaTeX] https://arxiv.org/e-print/2409.01907",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 100,
+        "purpose": 80.0,
+        "total": 90.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-09-03",
+      "author": "Taiyu Zhang; Xuesong Zhang; Robbe Cools; Adalberto L. Simeone",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+      "url": "https://arxiv.org/abs/2512.21309v2",
+      "content": "Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT devices. Such assistants are also termed LLM-driven agents. Upon receiving user requests, the LLM-driven agent generates plans using an LLM, executes these plans through various tools, and then returns the response to the user. During this process, the latency for generating a plan with an LLM can reach tens of seconds, significantly degrading user experience. Real-world dataset analysis shows that about 30% of the requests received by LLM-driven agents are identical or similar, which allows the reuse of previously generated plans to reduce latency. However, it is difficult to accurately define the similarity between the request texts received by the LLM-driven agent through directly evaluating the original request texts. Moreover, the diverse expressions of natural language and the unstructured format of plan texts make implementing plan reuse challenging. To address these issues, we present and implement a plan reuse mechanism for LLM-driven agents called AgentReuse. AgentReuse leverages the similarities and differences among requests' semantics and uses intent classification to evaluate the similarities between requests and enable the reuse of plans. Experimental results based on a real-world dataset demonstrate that AgentReuse achieves a 93% effective plan reuse rate, an F1 score of 0.9718, and an accuracy of 0.9459 in evaluating request similarities, reducing latency by 93.12% compared with baselines without using the reuse mechanism.\n[Comment] This paper is an English version of A Plan Reuse Mechanism for LLM-Driven Agent published in 2024 in the Journal of Computer Research and Development\n[Categories] cs.MA\n[PDF] https://arxiv.org/pdf/2512.21309v2\n[HTML] https://arxiv.org/abs/2512.21309v2\n[LaTeX] https://arxiv.org/e-print/2512.21309",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 95.0,
+        "purpose": 70.0,
+        "total": 90.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-12-24",
+      "author": "Guopeng Li; Ruiqi Wu; Haisheng Tan",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "url": "https://arxiv.org/abs/2410.12532v3",
+      "content": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with complex medical intents, leading to severe hallucinations and performance bottlenecks. To this end, we propose MedAide, an LLM-based medical multi-agent collaboration framework designed to enable intent-aware information fusion and coordinated reasoning across specialized healthcare domains. Specifically, we introduce a regularization-guided module that combines syntactic constraints with retrieval augmented generation to decompose complex queries into structured representations, facilitating fine-grained clinical information fusion and intent resolution. Additionally, a dynamic intent prototype matching module is proposed to utilize dynamic prototype representation with a semantic similarity matching mechanism to achieve adaptive recognition and updating of the agent's intent in multi-round healthcare dialogues. Ultimately, we design a rotation agent collaboration mechanism that introduces dynamic role rotation and decision-level information fusion across specialized medical agents. Extensive experiments are conducted on four medical benchmarks with composite intents. Experimental results from automated metrics and expert doctor evaluations show that MedAide outperforms current LLMs and improves their medical proficiency and strategic reasoning.\n[Comment] LLM-based Multi-Agent Collaboration for Medical Applications\n[Categories] cs.CL\n[PDF] https://arxiv.org/pdf/2410.12532v3\n[HTML] https://arxiv.org/abs/2410.12532v3\n[LaTeX] https://arxiv.org/e-print/2410.12532",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 61.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 100,
+        "purpose": 75.0,
+        "total": 90.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-10-16",
+      "author": "Dingkang Yang; Jinjie Wei; Mingcheng Li; Jiyao Liu; Lihao Liu; Ming Hu; Junjun He; Yakun Ju; Wei Zhou; Yang Liu et al. (11 authors)",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "url": "https://arxiv.org/abs/2401.07324v3",
+      "content": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance limitations become apparent, particularly with smaller models. To overcome these challenges, we propose a novel approach that decomposes the aforementioned capabilities into a planner, caller, and summarizer. Each component is implemented by a single LLM that focuses on a specific capability and collaborates with others to accomplish the task. This modular framework facilitates individual updates and the potential use of smaller LLMs for building each capability. To effectively train this framework, we introduce a two-stage training paradigm. First, we fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, providing the model with a comprehensive understanding of the task. Second, the fine-tuned LLM is used to instantiate the planner, caller, and summarizer respectively, which are continually fine-tuned on respective sub-tasks. Evaluation across various tool-use benchmarks illustrates that our proposed multi-LLM framework surpasses the traditional single-LLM approach, highlighting its efficacy and advantages in tool learning.\n[Comment] On progress, github repo: https://github.com/X-PLUG/Multi-LLM-Agent\n[Categories] cs.AI\n[PDF] https://arxiv.org/pdf/2401.07324v3\n[HTML] https://arxiv.org/abs/2401.07324v3\n[LaTeX] https://arxiv.org/e-print/2401.07324",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 87.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-01-14",
+      "author": "Weizhou Shen; Chenliang Li; Hongzhan Chen; Ming Yan; Xiaojun Quan; Hehong Chen; Ji Zhang; Fei Huang",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+      "url": "https://arxiv.org/abs/2609.21267v1",
+      "content": "Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of thousands of monthly active users and report first-hand deployment experience. Using 574 historical runs of the production benchmark, split chronologically into calibration and held-out periods, we compare random sampling, historical caching, fixed representative subsets, and IRT-based adaptive testing. The results show that multidimensional 2PL adaptive testing achieves the best overall score fidelity: executing 200 questions, 38.5% of a full run, yields 1.03 pp of MAE. We nevertheless deployed difficulty-stratified fixed subsets because of their operational simplicity, and show they transfer without recalibration to five other agent families and remain stable across calibration windows as short as one day. Drawing on this deployment experience, we report practical recommendations for recurring production-agent evaluation.\n[Comment] A study of efficient recurring evaluation of a production LLM agent based on real-world historical data\n[Categories] cs.AI\n[PDF] https://arxiv.org/pdf/2609.21267v1\n[HTML] https://arxiv.org/abs/2609.21267v1\n[LaTeX] https://arxiv.org/e-print/2609.21267",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 95.0,
+        "purpose": 70.0,
+        "total": 92.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-18",
+      "author": "Yining She; Lei Lin",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "A reinforcement learning agent for maintenance of deteriorating systems with increasingly imperfect repairs",
+      "url": "https://arxiv.org/abs/2505.20725v1",
+      "content": "Efficient maintenance has always been essential for the successful application of engineering systems. However, the challenges to be overcome in the implementation of Industry 4.0 necessitate new paradigms of maintenance optimization. Machine learning techniques are becoming increasingly used in engineering and maintenance, with reinforcement learning being one of the most promising. In this paper, we propose a gamma degradation process together with a novel maintenance model in which repairs are increasingly imperfect, i.e., the beneficial effect of system repairs decreases as more repairs are performed, reflecting the degradational behavior of real-world systems. To generate maintenance policies for this system, we developed a reinforcement-learning-based agent using a Double Deep Q-Network architecture. This agent presents two important advantages: it works without a predefined preventive threshold, and it can operate in a continuous degradation state space. Our agent learns to behave in different scenarios, showing great flexibility. In addition, we performed an analysis of how changes in the main parameters of the environment affect the maintenance policy proposed by the agent. The proposed approach is demonstrated to be appropriate and to significatively improve long-run cost as compared with other common maintenance strategies.\n[Comment] Cite as: Marugán, A. P., Pinar-Pérez, J. M., & Márquez, F. P. G. (2024). A reinforcement learning agent for maintenance of deteriorating systems with increasingly imperfect repairs. Reliability Engineering & System Safety, 252, 110466\n[Categories] cs.LG\n[DOI] 10.1016/j.ress.2024.110466\n[PDF] https://arxiv.org/pdf/2505.20725v1\n[HTML] https://arxiv.org/abs/2505.20725v1\n[LaTeX] https://arxiv.org/e-print/2505.20725",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 54.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 87.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-05-27",
+      "author": "Alberto Pliego Marugán; Jesús M. Pinar-Pérez; Fausto Pedro García Márquez",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "url": "https://arxiv.org/abs/2508.08322v1",
+      "content": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literature retrieval for injecting domain knowledge, NotebookLM-based document synthesis for contextual understanding, and a Claude Code multi-agent system for code generation and validation. Our integrated approach leverages intent clarification, retrieval-augmented generation, and specialized sub-agents orchestrated via Claude's agent framework. We demonstrate that this method significantly improves the accuracy and reliability of code assistants in real-world repositories, yielding higher single-shot success rates and better adherence to project context than baseline single-agent approaches. Qualitative results on a large Next.js codebase show the multi-agent system effectively plans, edits, and tests complex features with minimal human intervention. We compare our system with recent frameworks like CodePlan, MASAI, and HyperAgent, highlighting how targeted context injection and agent role decomposition lead to state-of-the-art performance. Finally, we discuss the implications for deploying LLM-based coding assistants in production, along with lessons learned on context management and future research directions.\n[Comment] 15 pages, 5 figures, research paper on multi-agent LLM systems for code generation\n[Categories] cs.SE\n[PDF] https://arxiv.org/pdf/2508.08322v1\n[HTML] https://arxiv.org/abs/2508.08322v1\n[LaTeX] https://arxiv.org/e-print/2508.08322",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 61.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 90.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-08-09",
+      "author": "Muhammad Haseeb",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+      "url": "https://arxiv.org/abs/2403.04960v2",
+      "content": "Large language models (LLMs) extended as systems, such as ChatGPT, have begun supporting third-party applications. These LLM apps leverage the de facto natural language-based automated execution paradigm of LLMs: that is, apps and their interactions are defined in natural language, provided access to user data, and allowed to freely interact with each other and the system. These LLM app ecosystems resemble the settings of earlier computing platforms, where there was insufficient isolation between apps and the system. Because third-party apps may not be trustworthy, and exacerbated by the imprecision of natural language interfaces, the current designs pose security and privacy risks for users. In this paper, we evaluate whether these issues can be addressed through execution isolation and what that isolation might look like in the context of LLM-based systems, where there are arbitrary natural language-based interactions between system components, between LLM and apps, and between apps. To that end, we propose IsolateGPT, a design architecture that demonstrates the feasibility of execution isolation and provides a blueprint for implementing isolation, in LLM-based systems. We evaluate IsolateGPT against a number of attacks and demonstrate that it protects against many security, privacy, and safety issues that exist in non-isolated LLM-based systems, without any loss of functionality. The performance overhead incurred by IsolateGPT to improve security is under 30% for three-quarters of tested queries.\n[Comment] Accepted by the Network and Distributed System Security (NDSS) Symposium 2025\n[Categories] cs.CR\n[PDF] https://arxiv.org/pdf/2403.04960v2\n[HTML] https://arxiv.org/abs/2403.04960v2\n[LaTeX] https://arxiv.org/e-print/2403.04960",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 72.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 95.0,
+        "purpose": 70.0,
+        "total": 92.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-03-08",
+      "author": "Yuhao Wu; Franziska Roesner; Tadayoshi Kohno; Ning Zhang; Umar Iqbal",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "Thucy: An LLM-based Multi-Agent System for Claim Verification across Relational Databases",
+      "url": "https://arxiv.org/abs/2512.03278v2",
+      "content": "In today's age, it is becoming increasingly difficult to decipher truth from lies. Every day, politicians, media outlets, and public figures make conflicting claims -- often about topics that can, in principle, be verified against structured data. For instance, statements about crime rates, economic growth or healthcare can all be verified against official public records and structured datasets. Building a system that can automatically do that would have sounded like science fiction just a few years ago. Yet, with the extraordinary progress in LLMs and agentic AI, this is now within reach. Still, there remains a striking gap between what is technically possible and what is being demonstrated by recent work. Most existing verification systems operate only on small, single-table databases -- typically a few hundred rows -- that conveniently fit within an LLM's context window. In this paper we report our progress on Thucy, the first cross-database, cross-table multi-agent claim verification system that also provides concrete evidence for each verification verdict. Thucy remains completely agnostic to the underlying data sources before deployment and must therefore autonomously discover, inspect, and reason over all available relational databases to verify claims. Importantly, Thucy also reports the exact SQL queries that support its verdict (whether the claim is accurate or not) offering full transparency to expert users familiar with SQL. When evaluated on the TabFact dataset -- the standard benchmark for fact verification over structured data -- Thucy surpasses the previous state of the art by 5.6 percentage points in accuracy (94.3% vs. 88.7%).\n[Comment] Accepted at AAAI 2026 Workshop on LLM-based Multi-Agent Systems (LaMAS)\n[Categories] cs.DB\n[PDF] https://arxiv.org/pdf/2512.03278v2\n[HTML] https://arxiv.org/abs/2512.03278v2\n[LaTeX] https://arxiv.org/e-print/2512.03278",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 74.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 100,
+        "purpose": 85.0,
+        "total": 97.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-12-02",
+      "author": "Michael Theologitis; Dan Suciu",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent system administration"
+    },
+    {
+      "title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+      "url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+      "content": "Cloud computing has become the backbone of modern digital infrastructures; however, its dynamic, distributed, and multi-tenant nature has significantly increased the complexity of cybersecurity incident detection and response. Traditional Security Information and Event Management (SIEM) systems and Security Orchestration, Automation, and Response (SOAR) platforms primarily depend on predefined rules and manual intervention, making them less effective against sophisticated multi-stage cyberattacks and zero-day threats. To address these challenges, this research proposes an Autonomous AI Incident Commander using Large Language Models (AAICR-LLM), a cloud security incident response framework integrating LLMs with autonomous multi-agent collaboration. The architecture combines data ingestion, incident understanding, knowledge management, decision-making, automated response, continuous learning, monitoring, and human supervision. It interprets security events, correlates attacks, and autonomously performs response actions. The framework was evaluated using CICIDS2017, UNSW-NB15, HDFS, Blue Gene/L, and multi-cloud security datasets. Experimental results demonstrate that the proposed AAICR-LLM framework substantially outperforms conventional cloud security approaches across multiple evaluation metrics. The framework achieved a Detection Accuracy of 99.2%, Precision of 98.9%, Recall of 99.0%, F1-score of 98.9%, Mean Time to Detect (MTTD) of 8 seconds, Mean Time to Respond (MTTR) of 6 minutes, False Positive Rate of 1.1%, and Recovery Success Rate of 99.3%, while maintaining lower CPU and memory utilization than baseline methods. The autonomous collaboration among specialized AI agents significantly accelerated incident handling and minimized manual intervention by achieving an automation rate of 98%. Furthermore, the Continuous Learning Module continuously enhanced detection performance by incorporating operational feedback and newly observed threat intelligence into the knowledge repository. These findings demonstrate that integrating Large Language Models with autonomous AI agents provides a scalable, adaptive, and highly efficient solution for intelligent cloud security incident response, offering improved resilience against evolving cyber threats and reducing operational costs for enterprise cloud infrastructures.\n[Concepts] Cloud computing, Computer science, Incident response, Security information and event management, Automation",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 97.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-08",
+      "author": "Hirenkumar Mistry; Chirag Mavani",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+      "url": "https://arxiv.org/abs/2602.13156",
+      "content": "Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful semantics from raw system logs and alerts. To address these limitations, we propose to leverage large language models' (LLM) pre-trained security knowledge and in-context learning to create an end-to-end agentic solution for incident response planning. Specifically, our agent integrates four functionalities, perception, reasoning, planning, and action, into one lightweight LLM (14b model). Through fine-tuning and chain-of-thought reasoning, our LLM agent is capable of processing system logs and inferring the underlying network state (perception), updating its conjecture of attack models (reasoning), simulating consequences under different response strategies (planning), and generating an effective response (action). By comparing LLM-simulated outcomes with actual observations, the LLM agent repeatedly refines its attack conjecture and corresponding response, thereby demonstrating in-context adaptation. Our agentic approach is free of modeling and can run on commodity hardware. When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs.\n[Concepts] Computer science, Leverage (statistics), Reinforcement learning, Semantics (computer science), Artificial intelligence",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 98.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-02-13",
+      "author": "Yiran Gao; Kim Hammar; Tao Li",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+      "url": "https://doi.org/10.1609/aaaiss.v9i1.42938",
+      "content": "Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful semantics from raw system logs and alerts. To address these limitations, we propose to leverage large language models' (LLMs) pre-trained security knowledge and in-context learning to create an end-to-end agentic solution for incident response planning. Specifically, our agent integrates four functionalities, perception, reasoning, planning, and action, into one lightweight LLM (14b model). Through fine-tuning and chain-of-thought reasoning, our LLM agent is capable of processing system logs and inferring the underlying network state (perception), updating its conjecture of attack models (reasoning), simulating consequences under different response strategies (planning), and generating an effective response (action). By comparing LLM-simulated outcomes with actual observations, the LLM agent repeatedly refines its attack conjecture and corresponding response, thereby demonstrating in-context adaptation. Our agentic approach is free of modeling and can run on commodity hardware. When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs.\n[Concepts] Computer science, Leverage (statistics), Reinforcement learning, Semantics (computer science), Artificial intelligence",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 96.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-06-23",
+      "author": "Yiran Gao; Kim Hammar; T K L Li",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+      "url": "https://doi.org/10.48550/arxiv.2602.13156",
+      "content": "Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful semantics from raw system logs and alerts. To address these limitations, we propose to leverage large language models' (LLM) pre-trained security knowledge and in-context learning to create an end-to-end agentic solution for incident response planning. Specifically, our agent integrates four functionalities, perception, reasoning, planning, and action, into one lightweight LLM (14b model). Through fine-tuning and chain-of-thought reasoning, our LLM agent is capable of processing system logs and inferring the underlying network state (perception), updating its conjecture of attack models (reasoning), simulating consequences under different response strategies (planning), and generating an effective response (action). By comparing LLM-simulated outcomes with actual observations, the LLM agent repeatedly refines its attack conjecture and corresponding response, thereby demonstrating in-context adaptation. Our agentic approach is free of modeling and can run on commodity hardware. When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs.\n[Concepts] Computer science, Leverage (statistics), Reinforcement learning, Semantics (computer science), Artificial intelligence",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 96.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-02-13",
+      "author": "Yiran Gao; Kim Hammar; Tao Li",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "Autonomous Alert Triage and Incident Response Pipeline Using Endpoint Telemetry, Wazuh SIEM, and Large Language Models",
+      "url": "https://doi.org/10.5281/zenodo.22900791",
+      "content": "Modern Security Operations Centers (SOCs) face operational bottlenecks driven by high alert volumes, alert fatigue, and delayed triage across Tier-1 analyst queues. Traditional rule-based Security Information and Event Management (SIEM) systems produce substantial noise and require manual correlation against threat intelligence frameworks. In this paper, we design, implement, and evaluate an autonomous 5-layer SOC triage pipeline that integrates granular kernel-level endpoint telemetry via Windows System Monitor (Sysmon), Wazuh SIEM detection, custom orchestration middleware, and Large Language Model (LLM) inference for sub-second incident evaluation. The pipeline leverages custom XML detection rules mapped to the MITRE ATT&CK matrix, forwards alert payloads via asynchronous webhooks, and employs generative AI to provide structured threat verdicts, technique classification, and recommended containment steps. To mitigate alert flooding, a dynamic deduplication window and threshold filtering layer suppress non-critical telemetry, reducing noise before triage processing. We validate the system against simulated Living-off-the-Land Binaries and Scripts (LOLBAS) and credential-access attacks, measuring detection latency, classification accuracy, and false-positive suppression. Our findings demonstrate that integrating lightweight LLM reasoning with open-source SIEM infrastructure substantially reduces triage latency while maintaining high precision in technique mapping.\n[Concepts] Computer science, Triage, Pipeline (software), Scripting language, Real-time computing",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 89.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 96.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-22",
+      "author": "Tarunroshan AD",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "Advancing Autonomous Cyber Threat Detection and Incident Response Using Explainable Artificial Intelligence and Large Language Models in Enterprise Computer Networks",
+      "url": "https://ijtmh.com/index.php/ijtmh/article/view/377",
+      "content": "The rapid evolution of enterprise cyber threats has exposed the limitations of conventional security systems that rely heavily on static rules and signature-based detection. This study explores the integration of Explainable Artificial Intelligence (XAI) and Large Language Models (LLMs) to advance autonomous cyber threat detection and incident response in enterprise computer networks. The proposed framework combines explainable machine learning, intelligent threat correlation, natural language reasoning, and automated incident response to improve the accuracy, transparency, and timeliness of cybersecurity operations. By enabling interpretable decision-making and contextual analysis of security logs, network traffic, and threat intelligence, the framework enhances analyst trust while reducing response time to sophisticated cyberattacks. Furthermore, the study examines the role of XAI in mitigating black-box limitations and investigates how LLMs support security operations through automated threat analysis, root cause identification, and adaptive defense strategies. The findings suggest that integrating explainable intelligence with autonomous cybersecurity systems strengthens enterprise resilience, improves operational efficiency, and provides a scalable foundation for next-generation cyber defense in increasingly complex digital environments.\n[Concepts] Computer science, Computer security, Enterprise private network, Scalability, Situation awareness",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 60.0,
+        "total": 71.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2023-01-10",
+      "author": "Milind Cherukuri",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "An AI-Driven Hybrid Cloud Security Framework Integrating Machine Learning and Large Language Models for Intelligent Threat Detection and Autonomous Incident Response",
+      "url": "https://doi.org/10.5281/zenodo.20508290",
+      "content": "The widespread adoption of cloud computing infrastructure has brought unprecedented scalability and operational flexibility, while simultaneously introducing a complex and expanding attack surface. Conventional cloud security mechanisms— predominantly relying on signature-based intrusion detection and static rule engines—exhibit fundamental inadequacies when confronted with sophisticated threat vectors such as zero-day exploits, advanced persistent threats (APTs), and polymorphic malware. This study proposes a novel AI-driven hybrid security framework that synergistically integrates classical Machine Learning (ML) algorithms with transformer- based Large Language Models (LLMs) to achieve intelligent, context-aware threat detection and automated incident response. The ML component— employing Random Forest, XGBoost, and Support Vector Machines—handles structured network traffic classification, while an LLM-powered reasoning layer interprets unstructured security logs, synthesizes threat intelligence, and generates actionable response directives. A weighted hybrid decision engine fuses probabilistic outputs from both subsystems to minimize false positives and maximize detection coverage. Empirical evaluation on NSL-KDD, CICIDS2017, UNSW-NB15, and CICIoT2023 benchmark datasets demonstrates 98.7% classification accuracy, a 41% false positive rate reduction versus standalone ML, and sub-50ms detection latency under high-throughput conditions.\n[Concepts] Computer science, Intrusion detection system, Cloud computing, Scalability, Machine learning",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 89.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 98.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Yogendra Kumar Vishwakarma; Waseem Ahmad",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "Large Language Models are Autonomous Cyber Defenders",
+      "url": "https://doi.org/10.1109/cai64502.2025.00195",
+      "content": "Fast and effective incident response is essential to prevent adversarial cyberattacks. Autonomous Cyber Defense (ACD) aims to automate incident response through Artificial Intelligence (AI) agents that plan and execute actions. Most ACD approaches focus on single-agent scenarios and leverage Reinforcement Learning (RL). However, ACD RL-trained agents depend on costly training, and their reasoning is not always explainable or transferable. Large Language Models (LLMs) can address these concerns by providing explainable actions in general security contexts. Researchers have explored LLM agents for ACD but have not evaluated them on multi-agent scenarios or interacting with other ACD agents. In this paper, we show the first study on how LLMs perform in multi-agent ACD environments by proposing a new integration to the CybORG CAGE 4 environment. We examine how ACD teams of LLM and RL agents can interact by proposing a novel communication protocol. Our results highlight the strengths and weaknesses of LLMs and RL and help us identify promising research directions to create, train, and deploy future teams of ACD agents.\n[Concepts] Computer science, Computer security, Programming language\n[Cited by 11]",
+      "source": "openalex",
+      "score": 0.11,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 83.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 92.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-05-05",
+      "author": "Sebastián R. Castro; Roberto Campbell; Nancy Lau; Octavio Villalobos; Jiaqi Duan; Álvaro A. Cárdenas",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "Multi-Agent Collaboration in Incident Response with Large Language Models",
+      "url": "http://arxiv.org/abs/2412.00652",
+      "content": "Incident response (IR) is a critical aspect of cybersecurity, requiring rapid decision-making and coordinated efforts to address cyberattacks effectively. Leveraging large language models (LLMs) as intelligent agents offers a novel approach to enhancing collaboration and efficiency in IR scenarios. This paper explores the application of LLM-based multi-agent collaboration using the Backdoors & Breaches framework, a tabletop game designed for cybersecurity training. We simulate real-world IR dynamics through various team structures, including centralized, decentralized, and hybrid configurations. By analyzing agent interactions and performance across these setups, we provide insights into optimizing multi-agent collaboration for incident response. Our findings highlight the potential of LLMs to enhance decision-making, improve adaptability, and streamline IR processes, paving the way for more effective and coordinated responses to cyber threats.\n[Concepts] Computer science, Incident response, Business, Computer security",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 86.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 86.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2024-12-01",
+      "author": "Zefang Liu",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents",
+      "url": "https://doi.org/10.1145/3627703.3629553",
+      "content": "Ensuring the reliability and availability of cloud services necessitates efficient root cause analysis (RCA) for cloud incidents. Traditional RCA methods, which rely on manual investigations of data sources such as logs and traces, are often laborious, error-prone, and challenging for on-call engineers. In this paper, we introduce RCACopilot, an innovative on-call system empowered by the large language model for automating RCA of cloud incidents. RCACopilot matches incoming incidents to corresponding incident handlers based on their alert types, aggregates the critical runtime diagnostic information, predicts the incident's root cause category, and provides an explanatory narrative. We evaluate RCACopilot using a real-world dataset consisting of a year's worth of incidents from Microsoft. Our evaluation demonstrates that RCACopilot achieves RCA accuracy up to 0.766. Furthermore, the diagnostic information collection component of RCACopilot has been successfully in use at Microsoft for over four years.\n[Concepts] Computer science, Cloud computing, Root cause analysis, Root (linguistics), Root cause\n[Cited by 190]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 86.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-04-18",
+      "author": "Yinfang Chen; Huaibing Xie; Minghua Ma; Yu Kang; Xin Gao; Liu Shi; Yunjie Cao; Xuedong Gao; Hao Fan; Ming Wen et al. (18 authors)",
+      "engine": "openalex",
+      "query": "autonomous incident response large language model"
+    },
+    {
+      "title": "usepr/eva (⭐428)",
+      "url": "https://github.com/usepr/eva",
+      "content": "单文件智能体，Single-file zero-dependency AI agent for Linux/Windows ops\n[Stars] 428\n[Forks] 58\n[Language] Python\n[License] MIT\n[Topics] agent, ai, ai-agent, automation, cli\n[Pushed] 2026-10-12",
+      "source": "github-deep-search",
+      "score": 428.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 72.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-04-07",
+      "author": "usepr",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "Chieko-Seren/ARIES (⭐101)",
+      "url": "https://github.com/Chieko-Seren/ARIES",
+      "content": "顺便一提，我们支持 RWKV | 「Intel 2025 人工智能创新大赛」🚀AutoOPS: Provide the chaos brought by language models to the operation and maintenance industry! 🏆使用 LLM 提供的动力实现全自动运维，支持 Windows Server/Linux/macOS/Cisco IOS，可进行全网自动管理，让我们颠覆运维行业【带外管理/自动运维/IoT设备管理/WebHook监控/任意平台/全模态Workflow】\n[Stars] 101\n[Forks] 7\n[Language] Python\n[License] GPL-2.0\n[Topics] agent, ai, bert, cisco, deepseek\n[Pushed] 2025-06-11",
+      "source": "github-deep-search",
+      "score": 101.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 72.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-05-22",
+      "author": "Chieko-Seren",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "Eilen6316/LinuxAgent (⭐55)",
+      "url": "https://github.com/Eilen6316/LinuxAgent",
+      "content": "LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails.\n[Stars] 55\n[Forks] 6\n[Language] Python\n[Topics] agent, audit, cli, hitl, langgraph\n[Pushed] 2026-09-19",
+      "source": "github-deep-search",
+      "score": 55.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 80.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-03-16",
+      "author": "Eilen6316",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "OpsMaxx/OpsMaxx (⭐33)",
+      "url": "https://github.com/OpsMaxx/OpsMaxx",
+      "content": "Free, open-source SSH client, SFTP, tunnels, database GUI and a secure AI-agent (MCP) bridge in one app  a MobaXterm,   PuTTY and Termius alternative for Windows, macOS and Linux.\n[Stars] 33\n[Forks] 3\n[Language] TypeScript\n[License] MIT\n[Topics] ai-agents, claude-code, codex, cross-platform, database-client\n[Pushed] 2026-10-31",
+      "source": "github-deep-search",
+      "score": 33.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 77.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-08-21",
+      "author": "OpsMaxx",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "suoten/ServerGuard (⭐16)",
+      "url": "https://github.com/suoten/ServerGuard",
+      "content": "让服务器自己照顾自己 — 自动自愈的服务器运维与安全 Agent，磁盘/内存/证书/防暴力破解/挖矿查杀，16MB 单二进制零依赖\n[Stars] 16\n[Forks] 5\n[Language] Go\n[License] Apache-2.0\n[Topics] aiops, baota, devops, golang, linux\n[Pushed] 2026-10-24",
+      "source": "github-deep-search",
+      "score": 16.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 72.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-08-30",
+      "author": "suoten",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "extractumio/ag3ntum (⭐23)",
+      "url": "https://github.com/extractumio/ag3ntum",
+      "content": "Ag3ntum is a self-hosted Ops Engineer (AI-Powered Agent) for Linux servers and websites. It performs server configuration, security hardening, log analysis, website troubleshooting, and routine maintenance — methodically, traceably, and inside a 6-layer security sandbox.\n[Stars] 23\n[Forks] 3\n[Language] Python\n[License] AGPL-3.0\n[Topics] agentic-ai, devops, ops-admin, sysadmin-tool, webhosting\n[Pushed] 2026-03-23",
+      "source": "github-deep-search",
+      "score": 23.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 72.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-01-14",
+      "author": "extractumio",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "fok666/azure-devops-agent (⭐0)",
+      "url": "https://github.com/fok666/azure-devops-agent",
+      "content": "Azure Dev Ops Self-Hosted Linux Agent\n[Stars] 0\n[Forks] 3\n[Language] Dockerfile\n[License] MIT\n[Pushed] 2026-10-24",
+      "source": "github-deep-search",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 83.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 75.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2021-07-26",
+      "author": "fok666",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "hridesh-net/OpsIntelligence (⭐7)",
+      "url": "https://github.com/hridesh-net/OpsIntelligence",
+      "content": "OpsIntelligence is a multi-agent autonomous intelligence platform for DevOps—coordinating specialized agents to monitor systems, analyze context, and execute workflows across infrastructure, repos, and delivery pipelines.\n[Stars] 7\n[Forks] 0\n[Language] Go\n[License] MIT\n[Topics] agentic-ai, autonomous-agents, cloud, devops, devsecops\n[Pushed] 2026-06-16",
+      "source": "github-deep-search",
+      "score": 7.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 75.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-04-17",
+      "author": "hridesh-net",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "opsi-org/opsi-deploy-client-agent (⭐4)",
+      "url": "https://github.com/opsi-org/opsi-deploy-client-agent",
+      "content": "Script to deploy opsi-client-agent / opsi-linux-client-agent from an opsi server.\n[Stars] 4\n[Forks] 2\n[Language] Python\n[Topics] opsi\n[Pushed] 2026-10-29",
+      "source": "github-deep-search",
+      "score": 4.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 83.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 72.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2016-09-06",
+      "author": "opsi-org",
+      "engine": "github-deep-search",
+      "query": "linux ops agent"
+    },
+    {
+      "title": "agent-base (npm)",
+      "url": "https://www.npmjs.com/package/agent-base",
+      "content": "[Registry] npm；Turn a function into an `http.Agent` instance；[月下载] 1134857803；[被依赖数] 1112；v9.0.0",
+      "source": "oss-registry",
+      "score": 1134857803.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 61.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "Srinivasa Buggala / AIOPS-buzz-Obs-agent",
+      "url": "https://gitlab.com/buggalasri/aiops-buzz-obs-agent",
+      "content": "[Registry] GitLab；[Stars] 0；[Last activity] 2026-08-21",
+      "source": "oss-registry",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 73.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "https-proxy-agent (npm)",
+      "url": "https://www.npmjs.com/package/https-proxy-agent",
+      "content": "[Registry] npm；An HTTP(s) proxy `http.Agent` implementation for HTTPS；[月下载] 1073164271；[被依赖数] 5709；v9.1.0",
+      "source": "oss-registry",
+      "score": 1073164271.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 61.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "saleh vashi / AIOPS_Obs_agent_project",
+      "url": "https://gitlab.com/svashi2003/AIOPS_Obs_agent_project",
+      "content": "[Registry] GitLab；AIOPS_Obs_agent_project；[Stars] 0；[Last activity] 2026-08-24",
+      "source": "oss-registry",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 100,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 84.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "proxy-agent (npm)",
+      "url": "https://www.npmjs.com/package/proxy-agent",
+      "content": "[Registry] npm；Maps proxy protocols to `http.Agent` implementations；[月下载] 104981559；[被依赖数] 1310；v8.0.2",
+      "source": "oss-registry",
+      "score": 104981559.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 61.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "nikolai  s. / vmware-aiops-agent",
+      "url": "https://gitlab.com/nikosa/vmware-aiops-agent",
+      "content": "[Registry] GitLab；AI-powered proactive maintenance agent for VMware vROps and vRLI；[Stars] 0；[Last activity] 2025-12-28",
+      "source": "oss-registry",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 85.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 77.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "@aws-sdk/client-aiops (npm)",
+      "url": "https://www.npmjs.com/package/@aws-sdk/client-aiops",
+      "content": "[Registry] npm；AWS SDK for JavaScript Aiops Client for Node.js, Browser and React Native；[月下载] 5649；[被依赖数] 0；v3.1161.0",
+      "source": "oss-registry",
+      "score": 5649.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 61.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "http-proxy-agent (npm)",
+      "url": "https://www.npmjs.com/package/http-proxy-agent",
+      "content": "[Registry] npm；An HTTP(s) proxy `http.Agent` implementation for HTTP；[月下载] 592503391；[被依赖数] 1773；v9.1.0",
+      "source": "oss-registry",
+      "score": 592503391.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 61.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "oss-registry",
+      "query": "aiops agent"
+    },
+    {
+      "title": "msftse-org/sre-agent-demo: AGENT.md",
+      "url": "https://github.com/msftse-org/sre-agent-demo/blob/d28892917c3f074593f82f7482f5ec0260901e2d/AGENT.md",
+      "content": "在 msftse-org/sre-agent-demo 仓库中找到代码: AGENT.md",
+      "source": "github-code-search",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 40.0,
+        "purpose": 70.0,
+        "total": 67.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "github-code-search",
+      "query": "SRE agent runbook"
+    },
+    {
+      "title": "medzin/sre-runbook-agent-skills: AGENTS.md",
+      "url": "https://github.com/medzin/sre-runbook-agent-skills/blob/44ab3d87293788036013098868563f82a3369b81/AGENTS.md",
+      "content": "在 medzin/sre-runbook-agent-skills 仓库中找到代码: AGENTS.md",
+      "source": "github-code-search",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 100,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 80.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "github-code-search",
+      "query": "SRE agent runbook"
+    }
+  ],
+  "verification": {
+    "query": "AI Agent 运维 开源项目 论文 盘点",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Focus Agent: LLM-Powered Virtual Focus Group",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2409.01907v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Focus Agent: LLM-Powered Virtual Focus Group",
+            "source_author": "Taiyu Zhang; Xuesong Zhang; Robbe Cools; Adalberto L. Simeone",
+            "quote": "In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory",
+            "reasoning": "",
+            "craap_score": 90.2,
+            "published_date": "2024-09-03"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2512.21309v2",
+            "source_domain": "arxiv.org",
+            "source_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+            "source_author": "Guopeng Li; Ruiqi Wu; Haisheng Tan",
+            "quote": "Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT device",
+            "reasoning": "",
+            "craap_score": 90.5,
+            "published_date": "2025-12-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Real-world dataset analysis shows that about 30% of the requests received by LLM-driven agents are identical or similar, which allows the reuse of previously generated plans to reduce latency",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2512.21309v2",
+            "source_domain": "arxiv.org",
+            "source_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+            "source_author": "Guopeng Li; Ruiqi Wu; Haisheng Tan",
+            "quote": "Real-world dataset analysis shows that about 30% of the requests received by LLM-driven agents are identical or similar, which allows the reuse of previously generated plans to reduce latency",
+            "reasoning": "",
+            "craap_score": 90.5,
+            "published_date": "2025-12-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Experimental results based on a real-world dataset demonstrate that AgentReuse achieves a 93% effective plan reuse rate, an F1 score of 0",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2512.21309v2",
+            "source_domain": "arxiv.org",
+            "source_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+            "source_author": "Guopeng Li; Ruiqi Wu; Haisheng Tan",
+            "quote": "Experimental results based on a real-world dataset demonstrate that AgentReuse achieves a 93% effective plan reuse rate, an F1 score of 0",
+            "reasoning": "",
+            "craap_score": 90.5,
+            "published_date": "2025-12-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "12% compared with baselines without using the reuse mechanism",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2512.21309v2",
+            "source_domain": "arxiv.org",
+            "source_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+            "source_author": "Guopeng Li; Ruiqi Wu; Haisheng Tan",
+            "quote": "12% compared with baselines without using the reuse mechanism",
+            "reasoning": "",
+            "craap_score": 90.5,
+            "published_date": "2025-12-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2410.12532v3",
+            "source_domain": "arxiv.org",
+            "source_title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+            "source_author": "Dingkang Yang; Jinjie Wei; Mingcheng Li; Jiyao Liu; Lihao Liu; Ming Hu; Junjun He; Yakun Ju; Wei Zhou; Yang Liu et al. (11 authors)",
+            "quote": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model ",
+            "reasoning": "",
+            "craap_score": 90.3,
+            "published_date": "2024-10-16"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2401.07324v3",
+            "source_domain": "arxiv.org",
+            "source_title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+            "source_author": "Weizhou Shen; Chenliang Li; Hongzhan Chen; Ming Yan; Xiaojun Quan; Hehong Chen; Ji Zhang; Fei Huang",
+            "quote": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self",
+            "reasoning": "",
+            "craap_score": 87.2,
+            "published_date": "2024-01-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.21267v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+            "source_author": "Yining She; Lei Lin",
+            "quote": "Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of t",
+            "reasoning": "",
+            "craap_score": 92.0,
+            "published_date": "2026-09-18"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "5% of a full run, yields 1",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.21267v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+            "source_author": "Yining She; Lei Lin",
+            "quote": "5% of a full run, yields 1",
+            "reasoning": "",
+            "craap_score": 92.0,
+            "published_date": "2026-09-18"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "A reinforcement learning agent for maintenance of deteriorating systems with increasingly imperfect repairs",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2505.20725v1",
+            "source_domain": "arxiv.org",
+            "source_title": "A reinforcement learning agent for maintenance of deteriorating systems with increasingly imperfect repairs",
+            "source_author": "Alberto Pliego Marugán; Jesús M. Pinar-Pérez; Fausto Pedro García Márquez",
+            "quote": "Efficient maintenance has always been essential for the successful application of engineering systems. However, the challenges to be overcome in the implementation of Industry 4.0 necessitate new para",
+            "reasoning": "",
+            "craap_score": 87.4,
+            "published_date": "2025-05-27"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2508.08322v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+            "source_author": "Muhammad Haseeb",
+            "quote": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and k",
+            "reasoning": "",
+            "craap_score": 90.0,
+            "published_date": "2025-08-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2403.04960v2",
+            "source_domain": "arxiv.org",
+            "source_title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+            "source_author": "Yuhao Wu; Franziska Roesner; Tadayoshi Kohno; Ning Zhang; Umar Iqbal",
+            "quote": "Large language models (LLMs) extended as systems, such as ChatGPT, have begun supporting third-party applications. These LLM apps leverage the de facto natural language-based automated execution parad",
+            "reasoning": "",
+            "craap_score": 92.6,
+            "published_date": "2024-03-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "The performance overhead incurred by IsolateGPT to improve security is under 30% for three-quarters of tested queries",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2403.04960v2",
+            "source_domain": "arxiv.org",
+            "source_title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+            "source_author": "Yuhao Wu; Franziska Roesner; Tadayoshi Kohno; Ning Zhang; Umar Iqbal",
+            "quote": "The performance overhead incurred by IsolateGPT to improve security is under 30% for three-quarters of tested queries",
+            "reasoning": "",
+            "craap_score": 92.6,
+            "published_date": "2024-03-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "Thucy: An LLM-based Multi-Agent System for Claim Verification across Relational Databases",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2512.03278v2",
+            "source_domain": "arxiv.org",
+            "source_title": "Thucy: An LLM-based Multi-Agent System for Claim Verification across Relational Databases",
+            "source_author": "Michael Theologitis; Dan Suciu",
+            "quote": "In today's age, it is becoming increasingly difficult to decipher truth from lies. Every day, politicians, media outlets, and public figures make conflicting claims -- often about topics that can, in ",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2025-12-02"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "Cloud computing has become the backbone of modern digital infrastructures; however, its dynamic, distributed, and multi-tenant nature has significantly increased the complexity of cybersecurity incide",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "2%, Precision of 98",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "2%, Precision of 98",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "9%, Recall of 99",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "9%, Recall of 99",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "0%, F1-score of 98",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "0%, F1-score of 98",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "9%, Mean Time to Detect (MTTD) of 8 seconds, Mean Time to Respond (MTTR) of 6 minutes, False Positive Rate of 1",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "9%, Mean Time to Detect (MTTD) of 8 seconds, Mean Time to Respond (MTTR) of 6 minutes, False Positive Rate of 1",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_20",
+        "statement": "1%, and Recovery Success Rate of 99",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "1%, and Recovery Success Rate of 99",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_21",
+        "statement": "3%, while maintaining lower CPU and memory utilization than baseline methods",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "3%, while maintaining lower CPU and memory utilization than baseline methods",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_22",
+        "statement": "The autonomous collaboration among specialized AI agents significantly accelerated incident handling and minimized manual intervention by achieving an automation rate of 98%",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.65521/ijasret.v10i7.3757",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models",
+            "source_author": "Hirenkumar Mistry; Chirag Mavani",
+            "quote": "The autonomous collaboration among specialized AI agents significantly accelerated incident handling and minimized manual intervention by achieving an automation rate of 98%",
+            "reasoning": "",
+            "craap_score": 97.9,
+            "published_date": "2026-07-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_23",
+        "statement": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2602.13156",
+            "source_domain": "arxiv.org",
+            "source_title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+            "source_author": "Yiran Gao; Kim Hammar; Tao Li",
+            "quote": "Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-02-13"
+          },
+          {
+            "source_url": "https://doi.org/10.1609/aaaiss.v9i1.42938",
+            "source_domain": "doi.org",
+            "source_title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+            "source_author": "Yiran Gao; Kim Hammar; T K L Li",
+            "quote": "Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which",
+            "reasoning": "",
+            "craap_score": 96.9,
+            "published_date": "2026-06-23"
+          },
+          {
+            "source_url": "https://doi.org/10.48550/arxiv.2602.13156",
+            "source_domain": "doi.org",
+            "source_title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+            "source_author": "Yiran Gao; Kim Hammar; Tao Li",
+            "quote": "Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which",
+            "reasoning": "",
+            "craap_score": 96.9,
+            "published_date": "2026-02-13"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_24",
+        "statement": "When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2602.13156",
+            "source_domain": "arxiv.org",
+            "source_title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+            "source_author": "Yiran Gao; Kim Hammar; Tao Li",
+            "quote": "When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-02-13"
+          },
+          {
+            "source_url": "https://doi.org/10.1609/aaaiss.v9i1.42938",
+            "source_domain": "doi.org",
+            "source_title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+            "source_author": "Yiran Gao; Kim Hammar; T K L Li",
+            "quote": "When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs",
+            "reasoning": "",
+            "craap_score": 96.9,
+            "published_date": "2026-06-23"
+          },
+          {
+            "source_url": "https://doi.org/10.48550/arxiv.2602.13156",
+            "source_domain": "doi.org",
+            "source_title": "In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach",
+            "source_author": "Yiran Gao; Kim Hammar; Tao Li",
+            "quote": "When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs",
+            "reasoning": "",
+            "craap_score": 96.9,
+            "published_date": "2026-02-13"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_29",
+        "statement": "Autonomous Alert Triage and Incident Response Pipeline Using Endpoint Telemetry, Wazuh SIEM, and Large Language Models",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.22900791",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous Alert Triage and Incident Response Pipeline Using Endpoint Telemetry, Wazuh SIEM, and Large Language Models",
+            "source_author": "Tarunroshan AD",
+            "quote": "Modern Security Operations Centers (SOCs) face operational bottlenecks driven by high alert volumes, alert fatigue, and delayed triage across Tier-1 analyst queues. Traditional rule-based Security Inf",
+            "reasoning": "",
+            "craap_score": 96.2,
+            "published_date": "2026-09-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_30",
+        "statement": "Advancing Autonomous Cyber Threat Detection and Incident Response Using Explainable Artificial Intelligence and Large Language Models in Enterprise Computer Networks",
+        "evidence": [
+          {
+            "source_url": "https://ijtmh.com/index.php/ijtmh/article/view/377",
+            "source_domain": "ijtmh.com",
+            "source_title": "Advancing Autonomous Cyber Threat Detection and Incident Response Using Explainable Artificial Intelligence and Large Language Models in Enterprise Computer Networks",
+            "source_author": "Milind Cherukuri",
+            "quote": "The rapid evolution of enterprise cyber threats has exposed the limitations of conventional security systems that rely heavily on static rules and signature-based detection. This study explores the in",
+            "reasoning": "",
+            "craap_score": 71.9,
+            "published_date": "2023-01-10"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_31",
+        "statement": "An AI-Driven Hybrid Cloud Security Framework Integrating Machine Learning and Large Language Models for Intelligent Threat Detection and Autonomous Incident Response",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.20508290",
+            "source_domain": "doi.org",
+            "source_title": "An AI-Driven Hybrid Cloud Security Framework Integrating Machine Learning and Large Language Models for Intelligent Threat Detection and Autonomous Incident Response",
+            "source_author": "Yogendra Kumar Vishwakarma; Waseem Ahmad",
+            "quote": "The widespread adoption of cloud computing infrastructure has brought unprecedented scalability and operational flexibility, while simultaneously introducing a complex and expanding attack surface. Co",
+            "reasoning": "",
+            "craap_score": 98.2,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_32",
+        "statement": "7% classification accuracy, a 41% false positive rate reduction versus standalone ML, and sub-50ms detection latency under high-throughput conditions",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.20508290",
+            "source_domain": "doi.org",
+            "source_title": "An AI-Driven Hybrid Cloud Security Framework Integrating Machine Learning and Large Language Models for Intelligent Threat Detection and Autonomous Incident Response",
+            "source_author": "Yogendra Kumar Vishwakarma; Waseem Ahmad",
+            "quote": "7% classification accuracy, a 41% false positive rate reduction versus standalone ML, and sub-50ms detection latency under high-throughput conditions",
+            "reasoning": "",
+            "craap_score": 98.2,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_33",
+        "statement": "Large Language Models are Autonomous Cyber Defenders",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/cai64502.2025.00195",
+            "source_domain": "doi.org",
+            "source_title": "Large Language Models are Autonomous Cyber Defenders",
+            "source_author": "Sebastián R. Castro; Roberto Campbell; Nancy Lau; Octavio Villalobos; Jiaqi Duan; Álvaro A. Cárdenas",
+            "quote": "Fast and effective incident response is essential to prevent adversarial cyberattacks. Autonomous Cyber Defense (ACD) aims to automate incident response through Artificial Intelligence (AI) agents tha",
+            "reasoning": "",
+            "craap_score": 92.7,
+            "published_date": "2025-05-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_34",
+        "statement": "Multi-Agent Collaboration in Incident Response with Large Language Models",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2412.00652",
+            "source_domain": "arxiv.org",
+            "source_title": "Multi-Agent Collaboration in Incident Response with Large Language Models",
+            "source_author": "Zefang Liu",
+            "quote": "Incident response (IR) is a critical aspect of cybersecurity, requiring rapid decision-making and coordinated efforts to address cyberattacks effectively. Leveraging large language models (LLMs) as in",
+            "reasoning": "",
+            "craap_score": 86.6,
+            "published_date": "2024-12-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_35",
+        "statement": "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3627703.3629553",
+            "source_domain": "doi.org",
+            "source_title": "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents",
+            "source_author": "Yinfang Chen; Huaibing Xie; Minghua Ma; Yu Kang; Xin Gao; Liu Shi; Yunjie Cao; Xuedong Gao; Hao Fan; Ming Wen et al. (18 authors)",
+            "quote": "Ensuring the reliability and availability of cloud services necessitates efficient root cause analysis (RCA) for cloud incidents. Traditional RCA methods, which rely on manual investigations of data s",
+            "reasoning": "",
+            "craap_score": 86.9,
+            "published_date": "2024-04-18"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_36",
+        "statement": "usepr/eva (⭐428)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/usepr/eva",
+            "source_domain": "github.com",
+            "source_title": "usepr/eva (⭐428)",
+            "source_author": "usepr",
+            "quote": "单文件智能体，Single-file zero-dependency AI agent for Linux/Windows ops\n[Stars] 428\n[Forks] 58\n[Language] Python\n[License] MIT\n[Topics] agent, ai, ai-agent, automation, cli\n[Pushed] 2026-10-12",
+            "reasoning": "",
+            "craap_score": 72.5,
+            "published_date": "2026-04-07"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_37",
+        "statement": "Chieko-Seren/ARIES (⭐101)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/Chieko-Seren/ARIES",
+            "source_domain": "github.com",
+            "source_title": "Chieko-Seren/ARIES (⭐101)",
+            "source_author": "Chieko-Seren",
+            "quote": "顺便一提，我们支持 RWKV | 「Intel 2025 人工智能创新大赛」🚀AutoOPS: Provide the chaos brought by language models to the operation and maintenance industry! 🏆使用 LLM 提供的动力实现全自动运维，支持 Windows Server/Linux/macOS/Cisco IOS，可进行",
+            "reasoning": "",
+            "craap_score": 72.0,
+            "published_date": "2025-05-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_38",
+        "statement": "Eilen6316/LinuxAgent (⭐55)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/Eilen6316/LinuxAgent",
+            "source_domain": "github.com",
+            "source_title": "Eilen6316/LinuxAgent (⭐55)",
+            "source_author": "Eilen6316",
+            "quote": "LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails.\n[Stars] 55\n[Forks] 6\n[Language] Python\n[Topics] agent, audit, cli, hitl, la",
+            "reasoning": "",
+            "craap_score": 80.2,
+            "published_date": "2025-03-16"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_39",
+        "statement": "OpsMaxx/OpsMaxx (⭐33)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/OpsMaxx/OpsMaxx",
+            "source_domain": "github.com",
+            "source_title": "OpsMaxx/OpsMaxx (⭐33)",
+            "source_author": "OpsMaxx",
+            "quote": "Free, open-source SSH client, SFTP, tunnels, database GUI and a secure AI-agent (MCP) bridge in one app  a MobaXterm,   PuTTY and Termius alternative for Windows, macOS and Linux.\n[Stars] 33\n[Forks] 3",
+            "reasoning": "",
+            "craap_score": 77.8,
+            "published_date": "2026-08-21"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_40",
+        "statement": "suoten/ServerGuard (⭐16)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/suoten/ServerGuard",
+            "source_domain": "github.com",
+            "source_title": "suoten/ServerGuard (⭐16)",
+            "source_author": "suoten",
+            "quote": "让服务器自己照顾自己 — 自动自愈的服务器运维与安全 Agent，磁盘/内存/证书/防暴力破解/挖矿查杀，16MB 单二进制零依赖\n[Stars] 16\n[Forks] 5\n[Language] Go\n[License] Apache-2.0\n[Topics] aiops, baota, devops, golang, linux\n[Pushed] 2026-10-24",
+            "reasoning": "",
+            "craap_score": 72.5,
+            "published_date": "2026-08-30"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_41",
+        "statement": "extractumio/ag3ntum (⭐23)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/extractumio/ag3ntum",
+            "source_domain": "github.com",
+            "source_title": "extractumio/ag3ntum (⭐23)",
+            "source_author": "extractumio",
+            "quote": "Ag3ntum is a self-hosted Ops Engineer (AI-Powered Agent) for Linux servers and websites. It performs server configuration, security hardening, log analysis, website troubleshooting, and routine mainte",
+            "reasoning": "",
+            "craap_score": 72.5,
+            "published_date": "2026-01-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_42",
+        "statement": "fok666/azure-devops-agent (⭐0)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/fok666/azure-devops-agent",
+            "source_domain": "github.com",
+            "source_title": "fok666/azure-devops-agent (⭐0)",
+            "source_author": "fok666",
+            "quote": "Azure Dev Ops Self-Hosted Linux Agent\n[Stars] 0\n[Forks] 3\n[Language] Dockerfile\n[License] MIT\n[Pushed] 2026-10-24",
+            "reasoning": "",
+            "craap_score": 75.9,
+            "published_date": "2021-07-26"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_43",
+        "statement": "hridesh-net/OpsIntelligence (⭐7)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/hridesh-net/OpsIntelligence",
+            "source_domain": "github.com",
+            "source_title": "hridesh-net/OpsIntelligence (⭐7)",
+            "source_author": "hridesh-net",
+            "quote": "OpsIntelligence is a multi-agent autonomous intelligence platform for DevOps—coordinating specialized agents to monitor systems, analyze context, and execute workflows across infrastructure, repos, an",
+            "reasoning": "",
+            "craap_score": 75.8,
+            "published_date": "2026-04-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_44",
+        "statement": "opsi-org/opsi-deploy-client-agent (⭐4)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/opsi-org/opsi-deploy-client-agent",
+            "source_domain": "github.com",
+            "source_title": "opsi-org/opsi-deploy-client-agent (⭐4)",
+            "source_author": "opsi-org",
+            "quote": "Script to deploy opsi-client-agent / opsi-linux-client-agent from an opsi server.\n[Stars] 4\n[Forks] 2\n[Language] Python\n[Topics] opsi\n[Pushed] 2026-10-29",
+            "reasoning": "",
+            "craap_score": 72.9,
+            "published_date": "2016-09-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_45",
+        "statement": "agent-base (npm)",
+        "evidence": [
+          {
+            "source_url": "https://www.npmjs.com/package/agent-base",
+            "source_domain": "npmjs.com",
+            "source_title": "agent-base (npm)",
+            "source_author": "",
+            "quote": "[Registry] npm；Turn a function into an `http.Agent` instance；[月下载] 1134857803；[被依赖数] 1112；v9.0.0",
+            "reasoning": "",
+            "craap_score": 61.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_46",
+        "statement": "Srinivasa Buggala / AIOPS-buzz-Obs-agent",
+        "evidence": [
+          {
+            "source_url": "https://gitlab.com/buggalasri/aiops-buzz-obs-agent",
+            "source_domain": "gitlab.com",
+            "source_title": "Srinivasa Buggala / AIOPS-buzz-Obs-agent",
+            "source_author": "",
+            "quote": "[Registry] GitLab；[Stars] 0；[Last activity] 2026-08-21",
+            "reasoning": "",
+            "craap_score": 73.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_47",
+        "statement": "https-proxy-agent (npm)",
+        "evidence": [
+          {
+            "source_url": "https://www.npmjs.com/package/https-proxy-agent",
+            "source_domain": "npmjs.com",
+            "source_title": "https-proxy-agent (npm)",
+            "source_author": "",
+            "quote": "[Registry] npm；An HTTP(s) proxy `http.Agent` implementation for HTTPS；[月下载] 1073164271；[被依赖数] 5709；v9.1.0",
+            "reasoning": "",
+            "craap_score": 61.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_48",
+        "statement": "saleh vashi / AIOPS_Obs_agent_project",
+        "evidence": [
+          {
+            "source_url": "https://gitlab.com/svashi2003/AIOPS_Obs_agent_project",
+            "source_domain": "gitlab.com",
+            "source_title": "saleh vashi / AIOPS_Obs_agent_project",
+            "source_author": "",
+            "quote": "[Registry] GitLab；AIOPS_Obs_agent_project；[Stars] 0；[Last activity] 2026-08-24",
+            "reasoning": "",
+            "craap_score": 84.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_49",
+        "statement": "proxy-agent (npm)",
+        "evidence": [
+          {
+            "source_url": "https://www.npmjs.com/package/proxy-agent",
+            "source_domain": "npmjs.com",
+            "source_title": "proxy-agent (npm)",
+            "source_author": "",
+            "quote": "[Registry] npm；Maps proxy protocols to `http.Agent` implementations；[月下载] 104981559；[被依赖数] 1310；v8.0.2",
+            "reasoning": "",
+            "craap_score": 61.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_50",
+        "statement": "nikolai  s. / vmware-aiops-agent",
+        "evidence": [
+          {
+            "source_url": "https://gitlab.com/nikosa/vmware-aiops-agent",
+            "source_domain": "gitlab.com",
+            "source_title": "nikolai  s. / vmware-aiops-agent",
+            "source_author": "",
+            "quote": "[Registry] GitLab；AI-powered proactive maintenance agent for VMware vROps and vRLI；[Stars] 0；[Last activity] 2025-12-28",
+            "reasoning": "",
+            "craap_score": 77.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_51",
+        "statement": "@aws-sdk/client-aiops (npm)",
+        "evidence": [
+          {
+            "source_url": "https://www.npmjs.com/package/@aws-sdk/client-aiops",
+            "source_domain": "npmjs.com",
+            "source_title": "@aws-sdk/client-aiops (npm)",
+            "source_author": "",
+            "quote": "[Registry] npm；AWS SDK for JavaScript Aiops Client for Node.js, Browser and React Native；[月下载] 5649；[被依赖数] 0；v3.1161.0",
+            "reasoning": "",
+            "craap_score": 61.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_52",
+        "statement": "http-proxy-agent (npm)",
+        "evidence": [
+          {
+            "source_url": "https://www.npmjs.com/package/http-proxy-agent",
+            "source_domain": "npmjs.com",
+            "source_title": "http-proxy-agent (npm)",
+            "source_author": "",
+            "quote": "[Registry] npm；An HTTP(s) proxy `http.Agent` implementation for HTTP；[月下载] 592503391；[被依赖数] 1773；v9.1.0",
+            "reasoning": "",
+            "craap_score": 61.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_53",
+        "statement": "msftse-org/sre-agent-demo: AGENT.md",
+        "evidence": [
+          {
+            "source_url": "https://github.com/msftse-org/sre-agent-demo/blob/d28892917c3f074593f82f7482f5ec0260901e2d/AGENT.md",
+            "source_domain": "github.com",
+            "source_title": "msftse-org/sre-agent-demo: AGENT.md",
+            "source_author": "",
+            "quote": "在 msftse-org/sre-agent-demo 仓库中找到代码: AGENT.md",
+            "reasoning": "",
+            "craap_score": 67.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_54",
+        "statement": "medzin/sre-runbook-agent-skills: AGENTS.md",
+        "evidence": [
+          {
+            "source_url": "https://github.com/medzin/sre-runbook-agent-skills/blob/44ab3d87293788036013098868563f82a3369b81/AGENTS.md",
+            "source_domain": "github.com",
+            "source_title": "medzin/sre-runbook-agent-skills: AGENTS.md",
+            "source_author": "",
+            "quote": "在 medzin/sre-runbook-agent-skills 仓库中找到代码: AGENTS.md",
+            "reasoning": "",
+            "craap_score": 80.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 38,
+    "total_claims": 50,
+    "verification_rate": 0.0,
+    "created_at": "2026-10-31T14:03:05.331088"
+  },
+  "reflections": [],
+  "used_engines": [
+    "arxiv-fulltext",
+    "openalex",
+    "github-deep-search",
+    "oss-registry",
+    "github-code-search"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}
+

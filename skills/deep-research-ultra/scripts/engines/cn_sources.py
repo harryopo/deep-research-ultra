@@ -31,6 +31,57 @@ from .fallback import (_http_get, _decode_html, DEFAULT_USER_AGENT,
                       _text_of, _cn_date_of, BaiduHtmlEngine)
 
 
+def _sogou_expand_links(results: List[SearchResult], search_url: str,
+                        proxy: Optional[str] = None,
+                        max_expand: int = 10) -> List[SearchResult]:
+    """把搜狗 `/link?url=` 转链当场展开为真实文章 URL（2026-10-31 基准实跑抓到的缺陷）。
+
+    转链页是 JS 拼接跳转（真实 URL 拆成 `url += '片段'` 行），且**需要搜索时种下的
+    会话 cookie**（SNUID/SUID）——裸 curl 只会拿到 fankui 反爬反馈页。等取证时再去
+    打开转链，token 已过期＝"搜狗跳转链接已失效"，中文正文永远取不到。
+
+    所以在 search() 内部、用同一个 curl_cffi Session（同 cookie）逐条展开。单条失败
+    静默保留原转链 URL（不因展开失败丢结果）；无 curl_cffi 时整体跳过（引擎仍可用）。
+    """
+    if not results:
+        return results
+    link_results = [r for r in results if '/link?url=' in (r.url or '')]
+    if not link_results:
+        return results
+    try:
+        from curl_cffi import requests as _cffi
+    except ImportError:
+        return results   # 无 TLS 指纹库：保留转链原样，行为同旧版
+    session = _cffi.Session(impersonate="chrome124")
+    session.get(search_url.split('?')[0], timeout=8, proxy=proxy)   # 种 cookie（SNUID/SUID）
+    expanded = 0
+    for r in link_results[:max_expand]:
+        try:
+            resp = session.get(r.url, timeout=8, proxy=proxy,
+                               allow_redirects=False)
+            if resp.status_code != 200:
+                continue
+            html = resp.text
+            pieces = re.findall(r"url\s*\+=\s*'([^']*)'", html)
+            real = ''.join(pieces).strip()
+            if real.startswith('http') and _is_http_url(real):
+                r.url = real
+                expanded += 1
+                continue
+            m = re.search(r'window\.location\.replace\("([^"]+)"\)', html)
+            if m and _is_http_url(m.group(1)):
+                r.url = m.group(1)
+                expanded += 1
+        except Exception:
+            continue   # 展开失败保留转链原样
+    if expanded:
+        for r in results:
+            if '/link?url=' in (r.url or ''):
+                r.content = (r.content + '\n' if r.content else '') + '[转链未展开——token 失效，取证请走标题搜索]'
+                break   # 只提示一次
+    return results
+
+
 # ============================================================
 # 1. 百度搜索 SERP 引擎
 # ============================================================
@@ -235,7 +286,7 @@ class SogouWeixinEngine(SearchEngine):
             return self._fallback_baidu(query, max_results, proxy)
 
         results = self._parse_weixin_results(html, max_results)
-        return results   # 取数成功但一条没解析出来＝0 结果，不是通道故障；None 会让断路器把引擎记成不可用
+        return _sogou_expand_links(results, self.SEARCH_URL, proxy)
 
     def _parse_weixin_results(self, html: str, max_results: int) -> List[SearchResult]:
         """解析搜狗微信搜索结果"""
@@ -368,7 +419,7 @@ class SogouZhihuEngine(SearchEngine):
             return self._fallback_baidu(query, max_results, proxy)
 
         results = self._parse_zhihu_results(html, max_results)
-        return results   # 取数成功但一条没解析出来＝0 结果，不是通道故障；None 会让断路器把引擎记成不可用
+        return _sogou_expand_links(results, self.SEARCH_URL, proxy)
 
     def _parse_zhihu_results(self, html: str, max_results: int) -> List[SearchResult]:
         """解析搜狗知乎搜索结果"""

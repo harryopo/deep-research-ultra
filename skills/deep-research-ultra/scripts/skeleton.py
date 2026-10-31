@@ -98,8 +98,56 @@ def _reusable(block: str) -> bool:
     return bool(block.strip()) and PLACEHOLDER not in block
 
 
+def _build_human_skeleton(data: dict, title: str) -> str:
+    """--audience human：直出人读版草稿（v6.113，2026-10-31 双版形态固化）。
+
+    与审计版的分工：人读版给"结论与逻辑"，零审计噪音——无 [N] 编号、无登记表、
+    无 scope/状态标记/⚠️；每主题给要点短句（引文折叠）＋本章来源清单，叙事段
+    留【待写】由 Lead 润色。润色纪律：不得引入账本没有的数字。
+    """
+    claims, sources = data['claims'], data['sources']
+    grouped: Dict[str, list] = {}
+    for s in sources:
+        grouped.setdefault(s.get('claim_id'), []).append(s)
+    by_topic: Dict[str, list] = {}
+    for c in claims:
+        by_topic.setdefault(c.get('topic') or '其他', []).append(c)
+    verified_n = sum(1 for c in claims if c['status'] == 'verified')
+    lines = [f'# {title or "调研结论"}（人读版草稿）', '',
+             '> 由 `skeleton.py --audience human` 直出，供 Lead 润色为 report-human.md。',
+             '> 全部事实出自同一账本的审计版（report.md）；润色时**不得引入账本没有的数字**。',
+             f'> 账本规模：{len(claims)} 条证据（{verified_n} 条已验证），润色后在本节写清可信度结构。',
+             '', '## 30 秒结论', '【待写：不超过 3 条最重要判断，每条一句人话】', '']
+    for topic, cs in by_topic.items():
+        lines.append(f'## {topic}')
+        lines.append('【待写：本维度叙事段——关键发现、矛盾与解读，读者视角】')
+        lines.append('')
+        lines.append('要点：')
+        for c in sorted(cs, key=lambda x: 0 if x.get('status') == 'verified' else 1):
+            text = re.sub(r'『[^』]*』', '（引文见审计版）', str(c.get('text', '')))
+            text = re.sub(r'(（引文见审计版）[\s，、]*)+', '（引文见审计版）', text)   # 连续折叠合并，不堆叠
+            text = re.sub(r'【原文】|【摘要】|【未复核】', '', text)
+            text = re.sub(r'\s+', ' ', text).strip()
+            if len(text) > 140:
+                text = text[:140] + '…'
+            mark = '〔已验证〕' if c.get('status') == 'verified' else ''
+            lines.append(f'- {mark}{text}' if mark else f'- {text}')
+        srcs: Dict[str, str] = {}
+        for c in cs:
+            for s in grouped.get(c['id'], []):
+                srcs.setdefault(s.get('url', ''), s.get('title', '') or s.get('url', ''))
+        if srcs:
+            lines.append('')
+            lines.append('本章来源：')
+            for u, t in list(srcs.items())[:8]:
+                lines.append(f'- {t}（{u}）')
+        lines.append('')
+    lines += ['## 结论与建议', '【待写：分层建议——按角色给行动清单；冲突裁决讲成"口径怎么理解"】', '']
+    return '\n'.join(lines) + '\n'
+
+
 def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
-                   intent: str = '') -> str:
+                   intent: str = '', audience: str = 'agent') -> str:
     """读账本 → 出报告骨架（章节齐、引用齐、来源登记表齐，正文留【待写】）。
 
     intent='compare'（v6.54 对比/优化类）：主题命名约定——`本项目*`=基线，
@@ -114,6 +162,8 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
     led = ResearchLedger(ledger_dir)
     led.require()
     data = led.export_json()
+    if audience == 'human':
+        return _build_human_skeleton(data, title)
     claims, sources = data['claims'], data['sources']
     grouped = _sources_by_claim(sources)
     verified = sum(1 for c in claims if c['status'] == 'verified')
@@ -305,7 +355,7 @@ def _main(argv: Optional[List[str]] = None) -> int:
         print(__doc__)
         print('用法:\n  python skeleton.py <ledger_dir> [-o report_skeleton.md] '
               '（或 --ledger <ledger_dir>，与其它脚本统一）'
-              '[--title "报告标题"] [--merge-from 旧报告.md] [--intent compare]')
+              '[--title "报告标题"] [--merge-from 旧报告.md] [--intent compare] [--audience agent|human]')
         return 0
     # v6.72：账本目录现在两种写法都收——位置参数（旧，照跑）与 --ledger（新）。
     # 收 --ledger 不是为了改约定，是因为只有位置参数时，"我明明按 --ledger 写了
@@ -339,13 +389,18 @@ def _main(argv: Optional[List[str]] = None) -> int:
     if '--intent' in args:
         i = args.index('--intent')
         intent = args[i + 1] if i + 1 < len(args) else ''
+    audience = 'agent'
+    if '--audience' in args:
+        i = args.index('--audience')
+        audience = args[i + 1] if i + 1 < len(args) else 'agent'
     merge_from = ''
     if '--merge-from' in args:
         i = args.index('--merge-from')
         merge_from = args[i + 1] if i + 1 < len(args) else ''
 
     try:
-        md = build_skeleton(ledger_dir, title, merge_from=merge_from, intent=intent)
+        md = build_skeleton(ledger_dir, title, merge_from=merge_from, intent=intent,
+                            audience=audience)
     except FileNotFoundError as exc:
         print(f'❌ {exc}', file=sys.stderr)
         return 2

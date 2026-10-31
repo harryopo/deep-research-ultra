@@ -179,11 +179,13 @@ def cmd_mcp_check(registry):
         print()
         print("💡 建议运行一键配置脚本（免费 MCP）：")
         print("   bash scripts/setup-mcp.sh --core")
+        print("   无 bash/Windows：python scripts/mcp_config_writer.py --out ./.mcp.json 逐条注册（§13.1）")
         print("   首次跑要下载包，配好后先 --mcp-check 预热再 --probe")
     elif available_count < len(mcp_engines):
         print()
         print("💡 如需解锁全部 MCP，运行：")
         print("   bash scripts/setup-mcp.sh --all")
+        print("   无 bash/Windows：python scripts/mcp_config_writer.py --out ./.mcp.json 逐条注册（§13.1）")
 
 
 # ============================================================
@@ -1020,7 +1022,8 @@ def cmd_search(args, registry):
             chain = [e for e in registry.get_configured_chain() if e.get_name() in mapped]
             if chain:
                 print(f"⚠️ v3 引擎名自动映射到 v4 Layer 4（建议配置 MCP）", file=sys.stderr)
-                print(f"💡 运行 setup-mcp.sh --core 配置免费 MCP", file=sys.stderr)
+                print("💡 运行 setup-mcp.sh --core 配置免费 MCP（无 bash/Windows："
+                  "scripts/mcp_config_writer.py 逐条注册，见 SKILL.md §13.1）", file=sys.stderr)
     elif getattr(args, 'auto_route', False):
         # v5.0 智能路由：自动根据查询意图选择引擎链
         try:
@@ -1460,7 +1463,8 @@ def _degrade_notice(chain) -> str:
     names = ', '.join(sorted(_name(e) for e in engines))
     return (f"⚠️ 本轮用的是**降级链**（Layer {min(known)}+：{names}）—— "
             "MCP / 学术直连层没就绪，覆盖面比配好 MCP 时窄；"
-            "想要那部分资料就跑 setup-mcp.sh --core。")
+            "想要那部分资料就跑 setup-mcp.sh --core"
+            "（无 bash/Windows：scripts/mcp_config_writer.py 逐条注册，见 SKILL.md §13.1）。")
 
 
 def _report_relevance_spread(results, threshold) -> None:

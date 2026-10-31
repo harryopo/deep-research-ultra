@@ -142,6 +142,12 @@ DEFAULT_ALLOW = (
     # MCP 的 ledger_dir 就是会话目录本身（实测 drux_claim_add 之后根下有 ledger.jsonl）。
     # 少了这两个名字，任何一次正常调研都会被判成越权写入，门必红
     'ledger.jsonl', 'evidence.jsonl',
+    # canary.txt 是 canary.py init 的产物（v6.53），guard 门自己要扫它查外泄，
+    # 却把它当未申报文件报——自指（2026-10-31 基准实跑抓到）
+    'canary.txt',
+    # 宿主钩子状态（.mimosa/）与 --audience human 骨架产物（v6.113）都是
+    # 工具/流程自己的产物——与 SELF_FILES 同理不报未申报（R2 基准实跑第二例自指）
+    '.mimosa', 'report-human-draft.md',
 )
 # 本工具自己的产物：留痕账按定义要抄攻击原文，门的重跑输出会叫 gate2/gate3…
 # 不豁免就是两处自指——给留痕要留痕、跑一次门就多一个越权文件，两轮之后没人肯跑门。

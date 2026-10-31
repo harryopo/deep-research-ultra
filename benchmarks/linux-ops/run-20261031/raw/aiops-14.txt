@@ -1,0 +1,7 @@
+TITLE: RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs
+DOI: https://doi.org/10.1109/aiotc71250.2026.11689122
+VENUE: International Conference on Artificial Intelligence, Internet of Things and Cloud Computing Technology (AIoTC)
+PUBDATE: 2026-07-01
+CITED_BY: 0
+
+ABSTRACT: None

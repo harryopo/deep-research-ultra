@@ -1,0 +1,229 @@
+AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering | Springer Nature Link 
+ Skip to main content 
+ Advertisement
+ AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering
+ Conference paper
+ First Online: 06 July 2025 
+ pp 323–336 
+ Cite this conference paper 
+ Save conference paper 
+ View saved research 
+ Computational Science – ICCS 2025 Workshops 
+ (ICCS 2025) 
+ Abstract
+ As modern IT infrastructures grow in complexity, root cause analysis (RCA) is becoming increasingly crucial for Site Reliability Engineering (SRE). Traditional RCA relies heavily on human expertise, making incident resolution time-consuming and error-prone. With the rise of AIOps (Artificial Intelligence for IT Operations), Large Language Models (LLMs) have emerged as potential tools for automating incident detection and diagnosis.
+ This study evaluates the capability of GPT-4o, Gemini-1.5, and Mistral-small in diagnosing system failures purely from observability metrics within a chaos engineering framework. We simulate eight real-world failure scenarios in a controlled e-commerce environment and assess LLMs’ performance in zero-shot and few-shot settings compared with Site Reliability Engineers. While LLMs can identify common failure patterns, their accuracy is highly dependent on prompt engineering. In zero-shot settings, models achieve moderate accuracy (44–58%), often misattributing harmless load spikes as security threats. However, few-shot prompting improves performance (60–74% accuracy), suggesting that LLMs require structured guidance for reliable RCA.
+ Despite their potential, LLMs are not yet ready to replace human SREs, who achieved over 80% accuracy due to hallucinations, misclassification biases, and lack of explainability. The findings highlight that LLMs can be co-pilots in incident response, but human oversight remains essential.GitHub with code and dataset: https://github.com/szandala/llms-chaos-engineering 
+ This is a preview of subscription content, log in via an institution 
+ to check access.
+ Access this chapter
+ Log in via an institution 
+ Subscribe and save
+ Springer+ 
+ from €37.37 /Month
+ Starting from 10 chapters or articles per month
+ Access and download chapters and articles from more than 300k books and 2,500 journals
+ Cancel anytime
+ View plans 
+ Buy Now
+ Chapter
+ EUR 29.95
+ Price includes VAT (China (P.R.)) 
+ Available as PDF
+ Read on any device
+ Instant download
+ Own it forever
+ Buy Chapter 
+ eBook
+ EUR 74.89 
+ Price includes VAT (China (P.R.)) 
+ Available as EPUB and PDF
+ Read on any device
+ Instant download
+ Own it forever
+ Buy eBook 
+ Softcover Book
+ EUR 89.99 
+ Price excludes VAT (China (P.R.)) 
+ Compact, lightweight edition
+ Free shipping worldwide - view details 
+ Buy Softcover Book 
+ Tax calculation will be finalised at checkout
+ Purchases are for personal use only
+ Institutional subscriptions
+ Similar content being viewed by others
+ LLMSentinel: An Automatic and Efficient Toxicity Evaluation Scheme for Chinese Human-AI Conversations with Large Language Models
+ Chapter 
+ © 2025 
+ Large Language Models and R Programming
+ Chapter 
+ © 2026 
+ Stars, Stripes, and Silicon: Unravelling the ChatGPT’s All-American, Monochrome, Cis-centric Bias
+ Chapter 
+ © 2025 
+ Explore related subjects
+ Discover the latest articles, books and news in related subjects, suggested using machine learning. 
+ Artificial Intelligence 
+ Symbolic AI 
+ Automation 
+ Machine Learning 
+ Computational Intelligence 
+ Software Engineering 
+ Anomaly Detection Techniques in Aviation Safety Systems 
+ References
+ Ahmed, T., Ghosh, S., Bansal, C., Zimmermann, T., Zhang, X., Rajmohan, S.: Recommending root-cause and mitigation steps for cloud incidents using large language models. In: 2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE), pp. 1737–1749. IEEE (2023)
+ Google Scholar 
+ Akhtar, S., Khan, S., Parkinson, S.: LLM-based event log analysis techniques: a survey. arXiv preprint arXiv:2502.00677 (2025)
+ Ali, T., Kostakos, P.: HuntGPT: integrating machine learning-based anomaly detection and explainable AI with large language models (LLMs). arXiv preprint arXiv:2309.16021 (2023)
+ Almanasra, S., Suwais, K.: Analysis of ChatGPT-generated codes across multiple programming languages. IEEE Access (2025)
+ Google Scholar 
+ Almodovar, C., Sabrina, F., Karimi, S., Azad, S.: LogFiT: log anomaly detection using fine-tuned language models. IEEE Trans. Netw. Serv. Manage. 21 (2), 1715–1723 (2024)
+ Article 
+ Google Scholar 
+ Andersen, K., Vasiliou, L.: The SRE report 2025 (2025). https://www.catchpoint.com/ , independent research report on Site Reliability Engineering (SRE)
+ Basiri, A., et al.: Chaos engineering. IEEE Softw. 33 (3), 35–41 (2016)
+ Article 
+ Google Scholar 
+ Beyer, B., Murphy, N.R., Rensin, D.K., Kawahara, K., Thorne, S.: The site reliability workbook: practical ways to implement SRE. O’Reilly Media, Inc." (2018)
+ Google Scholar 
+ Breneman, J.E., Sahay, C., Lewis, E.E.: Introduction to Reliability Engineering. John Wiley & Sons (2022)
+ Google Scholar 
+ Carnat, I.: Human, all too human: accounting for automation bias in generative large language models. Int. Data Priv. Law, ipae018 (2024)
+ Google Scholar 
+ Chen, M., et al.: Evaluating large language models trained on code. arXiv preprint arXiv:2107.03374 (2021)
+ Cloud, G.: Gemini AI (2025). https://cloud.google.com/products/gemini?hl=en . Accessed 28 Feb 2025
+ De Nadai, C.: The inherent predisposition of popular LLM services: analysis of classification bias in GPT-4o mini, mistral nemo and Gemini 1.5 flash (2024)
+ Google Scholar 
+ Diaz-De-Arcaya, J., Torre-Bastida, A.I., Zárate, G., Miñón, R., Almeida, A.: A joint study of the challenges, opportunities, and roadmap of MLOps and AIOps: a systematic survey. ACM Comput. Surv. 56 (4), 1–30 (2023)
+ Article 
+ Google Scholar 
+ Dubovoi, O.: It job market in 2025: trends, roles, and opportunities. DEV Community (2025). https://dev.to/empiree/it-job-market-in-2025-trends-roles-and-opportunities-bf . Accessed 28 Feb 2025
+ Fan, A., Gokkaya, B., Harman, M., Lyubarskiy, M., Sengupta, S., Yoo, S., Zhang, J.M.: Large language models for software engineering: survey and open problems. In: 2023 IEEE/ACM International Conference on Software Engineering: Future of Software Engineering (ICSE-FoSE), pp. 31–53. IEEE (2023)
+ Google Scholar 
+ Half, R.: Data reveals which technology roles are in highest demand (2025). https://www.roberthalf.com/us/en/insights/research/data-reveals-which-technology-roles-are-in-highest-demand . Accessed 28 Feb 2025
+ Jayaram, V., Sankiti, S.R., Sughaturu Krishnappa, M., Veerapaneni, P.K., Carimireddy, P.K.: Accelerated cloud infrastructure development using terraform. Int. J. Emerg. Technol. Innov. Res. 11 (9), f382–f387 (2024)
+ Google Scholar 
+ Jernberg, H., Runeson, P., Engström, E.: Getting started with chaos engineering-design of an implementation framework in practice. In: Proceedings of the 14th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM), pp. 1–10 (2020)
+ Google Scholar 
+ Kahles, J., Törrönen, J., Huuhtanen, T., Jung, A.: Automating root cause analysis via machine learning in agile software testing environments. In: 2019 12th IEEE Conference on Software Testing, Validation and Verification (ICST), pp. 379–390. IEEE (2019)
+ Google Scholar 
+ Khojah, R., Mohamad, M., Leitner, P., de Oliveira Neto, F.G.: Beyond code generation: an observational study of ChatGPT usage in software engineering practice. Proc. ACM Softw. Eng. 1 (FSE), 1819–1840 (2024)
+ Google Scholar 
+ Kikuta, D., Ikeuchi, H., Tajiri, K., Nakano, Y.: ChaoSeater: fully automating chaos engineering with large language models. arXiv preprint arXiv:2501.11107 (2025)
+ Kon, P., et al.: IaC-EvaL: a code generation benchmark for cloud infrastructure-as-code programs. Adv. Neural. Inf. Process. Syst. 37 , 134488–134506 (2025)
+ Google Scholar 
+ Kwon, S., Lee, S., Kim, T., Ryu, D., Baik, J.: Exploring the feasibility of ChatGPT for improving the quality of ansible scripts in edge-cloud infrastructures through code recommendation. In: International Conference on Web Engineering, pp. 75–83. Springer (2023)
+ Google Scholar 
+ Notaro, P., Cardoso, J., Gerndt, M.: A survey of AIOps methods for failure management. ACM Trans. Intell. Syst. Technol. (TIST) 12 (6), 1–45 (2021)
+ Article 
+ Google Scholar 
+ Pujar, S., et al.: Automated code generation for information technology tasks in yaml through large language models. In: 2023 60th ACM/IEEE Design Automation Conference (DAC), pp. 1–4. IEEE (2023)
+ Google Scholar 
+ Rangapur, A., Rangapur, A.: The battle of LLMs: a comparative study in conversational QA tasks. arXiv preprint arXiv:2405.18344 (2024)
+ Rasheed, Z., et al.: Large language models for code generation: the practitioners perspective. arXiv preprint arXiv:2501.16998 (2025)
+ Reddy, G.P., Kumar, Y.P., Prakash, K.P.: Hallucinations in large language models (LLMs). In: 2024 IEEE Open Conference of Electrical, Electronic and Information Sciences (eStream), pp. 1–6. IEEE (2024)
+ Google Scholar 
+ Shen, Z., Liu, Z., Qin, J., Savvides, M., Cheng, K.T.: Partial is better than all: revisiting fine-tuning strategy for few-shot learning. In: Proceedings of the AAAI Conference on Artificial Intelligence, vol. 35, pp. 9594–9602 (2021)
+ Google Scholar 
+ Siddiq, M.L., Roney, L., Zhang, J., Santos, J.C.D.S.: Quality assessment of ChatGPT generated code and their use by developers. In: Proceedings of the 21st International Conference on Mining Software Repositories, pp. 152–156 (2024)
+ Google Scholar 
+ Song, D., et al.: An empirical study of code generation errors made by large language models. In: 7th Annual Symposium on Machine Programming (2023)
+ Google Scholar 
+ Spadaccini, A., Guliani, K.: Being an on-call engineer. Operating Systems and Sysadmin, p. 43
+ Google Scholar 
+ Srivatsa, K.G., Mukhopadhyay, S., Katrapati, G., Shrivastava, M.: A survey of using large language models for generating infrastructure as code. arXiv preprint arXiv:2404.00227 (2024)
+ Szandała, T.: ChatGPT vs human expertise in the context of it recruitment. Expert Syst. Appl. 264 , 125868 (2025)
+ Article 
+ Google Scholar 
+ VM, K., Warrier, H., Gupta, Y., et al.: Fine tuning LLM for enterprise: practical guidelines and recommendations. arXiv preprint arXiv:2404.10779 (2024)
+ Wang, S.K., Ma, S.P., Chao, C.H., Lai, G.H.: Low-code ChatOps for microservices systems using service composition. In: 2023 IEEE International Conference on e-Business Engineering (ICEBE), pp. 55–62. IEEE (2023)
+ Google Scholar 
+ Download references 
+ Author information
+ Authors and Affiliations
+ Wroclaw University of Science and Technology, Wroclaw, Poland
+ Tomasz Szandała
+ The University of Applied Sciences and Arts of Southern Switzerland (SUPSI), Lugano, Switzerland
+ Tomasz Szandała
+ Authors Tomasz Szandała View author publications 
+ Search author on: PubMed Google Scholar 
+ Corresponding author
+ Correspondence to
+ Tomasz Szandała .
+ Editor information
+ Editors and Affiliations
+ AGH University of Krakow, Krakow, Poland
+ Maciej Paszynski
+ Australian National University, Canberra, ACT, Australia
+ Amanda S. Barnard
+ Carnegie Mellon University, Pittsburgh, PA, USA
+ Yongjie Jessica Zhang
+ Rights and permissions
+ Reprints and permissions 
+ Copyright information
+ © 2025 The Author(s), under exclusive license to Springer Nature Switzerland AG
+ About this paper
+ Cite this paper
+ Szandała, T. (2025). AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering.
+ In: Paszynski, M., Barnard, A.S., Zhang, Y.J. (eds) Computational Science – ICCS 2025 Workshops. ICCS 2025. Lecture Notes in Computer Science, vol 15909. Springer, Cham. https://doi.org/10.1007/978-3-031-97564-6_25
+ Download citation
+ .RIS 
+ .ENW 
+ .BIB 
+ DOI : https://doi.org/10.1007/978-3-031-97564-6_25 
+ Published : 06 July 2025 
+ Publisher Name : Springer, Cham 
+ Print ISBN : 978-3-031-97563-9 
+ Online ISBN : 978-3-031-97564-6 
+ eBook Packages : Computer Science Computer Science (R0) Springer Nature Proceedings Computer Science 
+ Share this paper
+ Anyone you share the following link with will be able to read this content:
+ Get shareable link Sorry, a shareable link is not currently available for this article.
+ Copy shareable link to clipboard 
+ Provided by the Springer Nature SharedIt content-sharing initiative
+ Keywords
+ AIOps 
+ DevOps 
+ Large Language Models 
+ Chaos Engineering 
+ Root Cause Analysis 
+ Publish with us
+ Policies and ethics 
+ Profiles
+ Tomasz Szandała 
+ View author profile 
+ Access this chapter
+ Log in via an institution 
+ Subscribe and save
+ Springer+ 
+ from €37.37 /Month
+ Starting from 10 chapters or articles per month
+ Access and download chapters and articles from more than 300k books and 2,500 journals
+ Cancel anytime
+ View plans 
+ Buy Now
+ Chapter
+ EUR 29.95
+ Price includes VAT (China (P.R.)) 
+ Available as PDF
+ Read on any device
+ Instant download
+ Own it forever
+ Buy Chapter 
+ eBook
+ EUR 74.89 
+ Price includes VAT (China (P.R.)) 
+ Available as EPUB and PDF
+ Read on any device
+ Instant download
+ Own it forever
+ Buy eBook 
+ Softcover Book
+ EUR 89.99 
+ Price excludes VAT (China (P.R.)) 
+ Compact, lightweight edition
+ Free shipping worldwide - view details 
+ Buy Softcover Book 
+ Tax calculation will be finalised at checkout
+ Purchases are for personal use only
+ Institutional subscriptions

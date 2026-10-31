@@ -1,0 +1,1408 @@
+{
+  "query": "AIOps 智能运维格局 异常检测 根因分析",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+      "url": "https://doi.org/10.32604/cmc.2026.077908",
+      "content": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reliability of complex micros... | Find, read and cite all the research you need on Tech Science Press\n[Concepts] Computer science, Observability, Adversarial system, Root cause analysis, Graph\n[Cited by 2]",
+      "source": "openalex",
+      "score": 0.02,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 92.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 95.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+      "url": "https://doi.org/10.5281/zenodo.23513238",
+      "content": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber's uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes. Research Domain & Specialization Track Master of Science in Information Technology (MSIT) — Site Reliability Engineering and Cloud Observability. Core Technical Highlights Empirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments. Four-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools. Mathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification. Multi-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling. Author Information Author: Sonu Kumar SinghRole: Senior Consultant Affiliation: Independent Researcher Publication Status: Preprint / Working Paper (MSIT AI & Cloud Systems Research Series) Reproducibility & Open Science All included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.\n[Concepts] Computer science, Testbed, Real-time computing, Reliability (semiconductor), Anomaly detection",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 98.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-20",
+      "author": "Sonu Kumar Singh",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering",
+      "url": "https://doi.org/10.1007/978-3-031-97564-6_25",
+      "content": "[Concepts] CHAOS (operating system), Computer science, Root (linguistics), Root cause analysis, Reliability (semiconductor)\n[Cited by 4]",
+      "source": "openalex",
+      "score": 0.04,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 86.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 65.0,
+        "purpose": 80.0,
+        "total": 91.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-01-01",
+      "author": "Tomasz Szandała",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs",
+      "url": "https://doi.org/10.1109/aiotc71250.2026.11689122",
+      "content": "[Concepts] Root cause analysis, Medicine, Chemistry, Identification (biology), Action (physics)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 92.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 93.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-01",
+      "author": "Feng Fu; Hong Ding; Kewei Huang; Lezheng Cheng; Hua Wang",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "Knowledge Graph Enhanced AIOps Framework for Root Cause Analysis in Network Slice Service Degradation",
+      "url": "https://www.jaair.org/index.php/index/article/view/153",
+      "content": "The provisioning of network slices in fifth-generation and beyond communication systems introduces unprecedented flexibility in delivering tailored services with distinct performance guarantees. However, the inherent complexity of virtualized infrastructures and the tight coupling between logical slices and shared physical resources significantly complicate the detection and diagnosis of service degradation. Artificial intelligence for IT operations has emerged as a promising paradigm to automate operational tasks, yet conventional data-driven root cause analysis often suffers from a lack of semantic context, leading to ambiguous fault localization and reactive remediation. This paper proposes a knowledge graph enhanced AIOps framework specifically designed for root cause analysis in network slice service degradation. By integrating heterogeneous telemetry data, topological models, service level agreement policies, and historical incident records into a unified knowledge graph, the framework enables context-aware reasoning over complex dependencies. We examine architectural considerations, including the layered design of the ingestion, knowledge graph persistence, inference engine, and decision support subsystems. The discussion extends to structural trade-offs between centralized and distributed knowledge graph deployments, the balance between model interpretability and diagnostic accuracy, and the integration of graph neural networks for anomaly propagation tracing. Furthermore, we address operational governance aspects such as federated knowledge sharing across domains, zero-trust security principles, and the policy implications of AI-driven decision-making in regulated telecommunications environments. The framework emphasizes sustainability through resource-efficient knowledge maintenance and fairness in cross-tenant diagnostics. A comprehensive cross-domain comparison situates the proposed approach within the broader landscape of intelligent network management. The paper concludes with a forward-looking perspective on the role of knowledge graphs in achieving autonomous and trustworthy network operations.\n[Concepts] Interpretability, Computer science, Distributed computing, Graph, Knowledge-based systems",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 80.0,
+        "purpose": 65.0,
+        "total": 80.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-07-09",
+      "author": "Jiank Leawis; Pavel May; Ole Woods",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "A Framework For Real-Time Root Cause Analysis In Connected Vehicle Iot Data Streams Using Aiops",
+      "url": "https://doi.org/10.63282/3050-9246.ijetcsit-v6i1p117",
+      "content": "The development of connected vehicles is generating unprecedented volumes of IoT data, which in turn impacts the functionalities of modern transportation systems. This puts pressure on conventional IT Operations Management (ITOM) frameworks. In this paper, we propose a novel, multi-layered architecture that integrates AIOps (Artificial Intelligence for IT Operations) for real-time fault prediction and autonomous Root Cause Analysis (RCA) within the context of a connected vehicle ecosystem. The architecture integrates vehicle onboard diagnostics, edge computing, and cloud computing to manage efficient data and workload analytics. It contains a hybrid predictive engine that applies lightweight statistical models for low-latency anomaly detection and advanced cloud deep learning models for recognizing complex failure patterns. For diagnostics, we propose a graph-based RCA engine that dynamically models the V2X system's interrelationships to determine the rapid and precise origin of failures. We address the challenges of latency, data scalability, and model explainability, proposing solutions for each. This study aims to propose an operational intelligence framework for connected mobility solutions\n[Concepts] Cloud computing, Computer science, Context (archaeology), Anomaly detection, Root cause",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 94.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-01-01",
+      "author": "Naresh  Kalimuthu",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+      "url": "https://doi.org/10.22399/ijcesen.4996",
+      "content": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and complexity of containerized microservices architectures. This article presents an advanced AIOps framework that leverages unsupervised machine learning techniques through BigQuery ML to automate anomaly detection and root cause analysis in distributed cloud systems. The framework aggregates heterogeneous telemetry data from container orchestration platforms, application traces, and network flow logs into unified analytics pipelines that establish dynamic operational baselines without requiring labeled training datasets. The implementation employs clustering algorithms and statistical deviation detection mechanisms to identify anomalous patterns across multiple system layers while suppressing operational noise and false positive alerts. Experimental evaluation in production environments demonstrates substantial improvements in detection accuracy, significant reductions in mean time to detection and resolution, and enhanced operational efficiency for site reliability engineering teams. The SQL-based machine learning implementation enables operations teams to deploy sophisticated analytics without specialized data science expertise, providing scalable anomaly detection capabilities that adapt to evolving operational patterns in dynamic cloud environments.\n[Concepts] Cloud computing, Anomaly detection, Computer science, Scalability, Orchestration",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 95.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-03-05",
+      "author": "Arun Harikrishnan",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "KubeAIOps: An AIOps Framework for Proactive Anomaly and Incident Detection and Root Cause Analysis in Kubernetes",
+      "url": "https://doi.org/10.1109/conit69683.2026.11621638",
+      "content": "[Concepts] Computer science, Anomaly detection, Root cause analysis, Data mining, Root cause",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 86.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 91.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-06-01",
+      "author": "Bhumesh Masram; Samir Wankhede; Shreenath Bandivadekar; Nirbhay Shah; Yashraj Badhe",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+      "url": "https://doi.org/10.5281/zenodo.18912019",
+      "content": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and complexity of containerized microservices architectures. This article presents an advanced AIOps framework that leverages unsupervised machine learning techniques through BigQuery ML to automate anomaly detection and root cause analysis in distributed cloud systems. The framework aggregates heterogeneous telemetry data from container orchestration platforms, application traces, and network flow logs into unified analytics pipelines that establish dynamic operational baselines without requiring labeled training datasets. The implementation employs clustering algorithms and statistical deviation detection mechanisms to identify anomalous patterns across multiple system layers while suppressing operational noise and false positive alerts. Experimental evaluation in production environments demonstrates substantial improvements in detection accuracy, significant reductions in mean time to detection and resolution, and enhanced operational efficiency for site reliability engineering teams. The SQL-based machine learning implementation enables operations teams to deploy sophisticated analytics without specialized data science expertise, providing scalable anomaly detection capabilities that adapt to evolving operational patterns in dynamic cloud environments.\n[Concepts] Cloud computing, Anomaly detection, Computer science, Scalability, Orchestration",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 95.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-03-05",
+      "author": "Arun Harikrishnan",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+      "url": "https://doi.org/10.5281/zenodo.23620932",
+      "content": "Hybrid-cloud platforms generate interdependent metrics, logs, traces, deployment events, and service-level objectives, challenging isolated threshold-based operations. This article specifies and tests an integrated artificial-intelligence-for-IT-operations (AIOps) workflow for incident prediction, root-cause ranking, and risk-aware response. A completely synthetic telemetry benchmark containing 5,400 service-window records was generated with a disclosed seed; chronological separation retained 1,400 records for held-out evaluation. Logistic regression, random forest, and histogram gradient boosting were compared using receiver-operating-characteristic area (ROC-AUC), average precision (PR-AUC), and Brier score. Three diagnostic rankings and four remediation policies were evaluated on the same synthetic incident outcomes. Logistic regression achieved ROC-AUC 0.709 and PR-AUC 0.611, exceeding the nonlinear baselines in this simulation. Raw symptom ranking achieved Top-1 localization of 0.777, exceeding the context-adjusted alternatives; all approaches had Top-3 scores close to 0.991. A risk-calibrated response reduced constructed scenario costs from 298,546 to 261,239 units but increased false interventions. The study therefore emphasizes calibrated decision costs, auditable root-cause hypotheses, rollback gates, and the distinction between simulation consistency and verified service reliability. No real hybrid-cloud incident, remediation success, or recovery-time reduction is claimed.\n[Concepts] Computer science, Data mining, Benchmark (surveying), Real-time computing, Consistency (knowledge bases)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 86.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 93.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-24",
+      "author": "Answer Mushedhe",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps 智能运维经验分享",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwA79s1kiYy_iKumN6pNHJLDwsviHOcMdiW5jrMFUiMqudSCqu3z5Khv2UJDlmhthENcS0l6k4VoDx1h0VKd423yN9UCLW5efnudfLiQPaiRIBq3p3daSlvdOJBjQH7pCxQ..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "AIOps 智能运维建设实践经验2233128862AIOps中统一监控体系的实践2233128850DevOps、DevSecOps、AIOps、DataOps、...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 78.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 62.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "每周一课丨AIOps智能运维应用实践-基于企业真实项目案例",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9tTJYiACzi0BHV-7oKAVUZgWJWtJ95DkCrkrYSfnEpgr_tvpOYujbN1OBRf-DUlZHTVrWPKLBM-YdW22CJ039jfc6dnkO7PY18wa5pZzrj6_cBdC3RYYnIOxuxcQhrpG21K3MmMBYIndRR42h51qcd1XBx0F2-_cGslOA7GwaNgTzAjcIGepUqA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "51CTO学堂      每周一课    2026年 AIOps智能运维应用实践-基于企业真实项目案例云原生 > AIOps“课程概要课程难度:高级学习人数...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 86.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 65.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "云智慧AIOps智能运维应用实战之智能关联分析",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9T4nCc74_zZXu-aIDPrOTMnWUdwY3m-s-uUfuvjVQHvl9esZN7s3fdzruFtqsuWtW-gegIScgOQWqt23VDkJ8e5f_wpk3OombWQokrM7DW42UNvhukFSpekDy9E_RtGJI4wdkY8gGOavfVnlPSUH1IVENAYCdqgErwjqSahOZ_93P28temKTOwg..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "智能运维AIOps:数据与场景的突破智能业务运维DOCP 数字化转型最佳实践AIOps智能运维应用实战之告警抑制",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 78.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 61.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "《中国智能运维实践年度报告(2020)》发布,必示科技助力AIOps高质量发展",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9mbp7QX7Zy9xUffqLF859X9htlR6ZWVaip3tZZYGokUYQ4Eft57x74-KrEVQMEy1BOd4SPmt43C2Teeedb384bMrfF6xfWVgNaAs_Xz-wnXwxlxRuG3jMUFxLpyPGOyNf3-gp_BLthNpfL0LfXIrg3IVNRMFV0aQWnzezdSt0XCJ6VKrzu_4XKA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "希望本报告能够为各家企业提供智能运维实践的参考,为我国AIOps智能运维行业的高质量发展贡献一份力量.”作为深耕智能运维行...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 100,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 69.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "智能运维AIOps关键技术概览",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9T4nCc74_zZXu-aIDPrOTMnWUdwY3m-s-uUfuvjVQHvl9esZN7s3fd09uYvlgcxdKzoMalKBO2esVPh2hn31zl--58c0BMRMj7TO8ZkddUwNhhaxmfmwLnmOLnW5UX_r3WLCvTQa7dUxovVHR72XUpljN-L3FHWwmo1szIUAOQsxhWLv6O878UA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "算法体系建设在智能运维(AIOps)落地实践中,算法体系的建设是至关重要的一个环节.算法体系建设方面,应从三个角度来去考虑...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 78.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 61.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "华为AIOps加持RPA,网络智能运维论坛抢先看",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9y4Kzjr2lBm6ixudOPYdA3pAMbFPMRIzvlqQLzGzXhXmYIdbv0xshQET8KPCzm6fytxZN_WPO7NbVmLgXibY9wdJ6CtSd0Tik6IOsz8X1DZihEami9nXhWklq6OES4INC5XpEouC-7XQV_wxd5ew_PslcyjrKm60m30Qpt-7-CTbS-e4Yz84xMA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "在这里,您将收获:网络智能运维挑战与趋势获取AIOps应用实践RPA机器人企业运维智能化最佳实践扫码观看直播",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 78.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 61.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "AIOps智能运维2018全解析",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9uKl0ICFiEVndLxCfltE9qcsDzLfDLjOJWXToum7YcRsFbn3v-W7s1uwLMw662g-cI8eYE0Bc8Np5fQfOCtvhD8OKVHes112t2xHBpI89Vfr5uxmxQbWBkb5TIE93n4J0YN470dJaU8XF3ePbJWLCjqdGzACxIRKcOB-pFfxQyZ_I3OTRHYU2og..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "AIOps智能运维这个公众号,从2017年7月27日开篇,已经陪伴大... (睡好,黎明,春天三部曲)《故障定位场景下的数据可视化实践...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 78.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 60.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2017-07-27",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "智能运维AIOps在京东的落地和实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwMcIy6QP34qv39s36Ohze3ezu2OaikkYXsGy6cXgrRm05o3IswPQHUjT_zqi8NASVCfcWyEO_K6_Kp03aPKH4UFQP25bmfH_mNzTiMeJ-NTcOrY5ft9NVHsNGbbB75bUeA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "【关键字回复推荐: AIOps 智能运维】延伸阅读AIOps在传统金融行业的落地探索以数据为驱动的AIOps平台浙江移动AIOps实践58集...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 86.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 64.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "AIOps探索:基于 Dify + ElasticSearch MCP 的运维智能体实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9yKy9RC6Oz2zL04_o7aEPRiMGDaQW2vYkB0b2S1dNSfR2EFsrBGogdSfoI68-2pAgJ_2Bw_Mu_RM9WX2NujMN66WUVa13pVEcoLfcdKwvnir871RKmqKjFGo91IfG1t1YyPA4KOlS0yqmFgD9LwpWiyQNfldWPZZ7GPtbUlkqwMNS6t2rFt2rnA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "三、构建智能体1. 在Dify创建Agent应用2. 设置提示词你是一个企业级 AIOps 运维 Agent,通过 MCP 工具操作 Elasticsearch / ...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 57.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "智能运维(AIOps)在IDC的落地实践:如何让数据中心“自动驾驶”?",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9-79LUijSL_shSpwWoyemclBhf7z383p_oQRXKZIAMSadMKw7QY153uEi4Dn4g3-QPhQ1LZSYlYNbOy_x7hVH8hI6GXj-T6q9ykQWsFqHK-6uKt4CE_y-cODBtKWk1iVwPdUsnArELsDuM6owBJnyz5Yv3-EEoshPjoh4GYWNZj1FH6In5Ei3zg..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+      "content": "智能运维(AIOps)的出现,正在改变这一局面.它将人工智能与自动化技术引入运维领域,让数据中心逐步走向“自动驾驶”....",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 81.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 62.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 智能运维 实践"
+    },
+    {
+      "title": "AIOps and AI for DevOps 2026: Automated Incident Response Guide",
+      "url": "https://appscale.blog/en/blog/ai-for-devops-aiops-incident-response-intelligent-monitoring-2026",
+      "content": "It covers what the technology actually does (anomaly detection, event correlation, automated root cause analysis, intelligent alerting, autonomous remediation), the leading platforms (Dynatrace Davis, Datadog Bits AI, PagerDuty AIOps, New Relic AI, Moogsoft, BigPanda, Splunk ITSI), the architecture for inserting AI into an existing ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 57.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "10 best AIOps platforms and tools for 2026 - parseable.com",
+      "url": "https://www.parseable.com/blog/best-aiops-platforms-tools-2026",
+      "content": "Compare 10 AIOps platforms for alert correlation, root-cause analysis, incident automation, integrations, pricing and deployment controls.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 53.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "6 Best AIOps Platforms for Alert Noise Reduction, Anomaly Detection ...",
+      "url": "https://www.sherlocks.ai/discover/best-aiops-platforms",
+      "content": "1. Sherlocks AI Best for: SRE, DevOps, platform engineering, and IT operations teams that want AIOps-driven incident investigation, alert noise reduction, root cause analysis, and Slack-native reliability workflows. Sherlocks AI is an AI-powered SRE and AIOps platform that helps teams turn noisy operational signals into clearer incidents and faster investigations. It ingests context from logs ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 58.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "Core AIOps Use Cases for Integrated Performance, Root Cause Analysis ...",
+      "url": "https://bronson.ai/resources/aiops-use-cases/",
+      "content": "AIOps uses data, machine learning, and automation to keep complex IT systems stable and easier to manage. It helps teams see problems early, cut through noisy alerts, and find the real cause of incidents faster. It also supports smarter scaling, smoother workflows, and stronger links between tech performance and business results.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 57.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 55.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "10 Best AIOps Platforms of 2026 - The CTO Club",
+      "url": "https://thectoclub.com/tools/best-aiops-platforms/",
+      "content": "Improved efficiency: Features like anomaly detection and root cause analysis help teams focus on resolving issues rather than finding them, enhancing productivity.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 53.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "AIOps Tools And Platforms Compared (2026) - coralogix.com",
+      "url": "https://coralogix.com/ai-blog/aiops-tools/",
+      "content": "The best AIOps tools give an on-call engineer a named root cause and the evidence behind it before the second page fires. When correlation, root cause analysis, and remediation line up with how your systems actually run, investigation stops being an exercise in opening dashboards and starts being a decision about what to fix. This guide covers what an AIOps platform does across collection ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 53.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "AIOps Platform Anomaly Detection Accuracy Comparison",
+      "url": "https://sensaka.com/resources/aiops-anomaly-detection-comparison",
+      "content": "Compare AIOps platforms on anomaly detection accuracy, and see how predictive alerts, correlation and root cause analysis cut false positives.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 71.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 59.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops",
+      "url": "https://www.mezmo.com/learn/best-aiops-platforms",
+      "content": "Core capabilities include anomaly detection, alert correlation, root cause analysis, and automated remediation. Traditional AIOps platforms identify problems and reduce alert fatigue.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 64.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 55.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "Best AIOps Platforms 2026: Top 10 Ranked and Compared",
+      "url": "https://novaaiops.com/blog/best-aiops-platforms-2026",
+      "content": "Modern AIOps platforms now span four capabilities: signal correlation (collapsing thousands of alerts into a small number of incidents), root-cause analysis (identifying what failed and why), automated remediation (executing runbooks without human intervention), and predictive detection (catching incidents before they fire alerts).",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "10 Best Root Cause Analysis Tools for 2026 - coralogix.com",
+      "url": "https://coralogix.com/guides/best-root-cause-analysis-tools/",
+      "content": "10 Root Cause Analysis Tools Compared by Category The 10 tools below cover three categories: observability platforms that correlate telemetry on their own, AIOps overlays that layer correlation across existing monitoring tools, and dedicated RCA software built for formal investigation workflows.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platforms"
+    },
+    {
+      "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+      "url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+      "content": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 57.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 63.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-22",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 平台 智能运维 异常检测"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 智能运维格局 异常检测 根因分析",
+    "verified_claims": [
+      {
+        "id": "claim_14",
+        "statement": "AIOps 智能运维经验分享",
+        "evidence": [
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwA79s1kiYy_iKumN6pNHJLDwsviHOcMdiW5jrMFUiMqudSCqu3z5Khv2UJDlmhthENcS0l6k4VoDx1h0VKd423yN9UCLW5efnudfLiQPaiRIBq3p3daSlvdOJBjQH7pCxQ..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "AIOps 智能运维经验分享",
+            "source_author": "",
+            "quote": "AIOps 智能运维建设实践经验2233128862AIOps中统一监控体系的实践2233128850DevOps、DevSecOps、AIOps、DataOps、...",
+            "reasoning": "",
+            "craap_score": 62.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9tTJYiACzi0BHV-7oKAVUZgWJWtJ95DkCrkrYSfnEpgr_tvpOYujbN1OBRf-DUlZHTVrWPKLBM-YdW22CJ039jfc6dnkO7PY18wa5pZzrj6_cBdC3RYYnIOxuxcQhrpG21K3MmMBYIndRR42h51qcd1XBx0F2-_cGslOA7GwaNgTzAjcIGepUqA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "每周一课丨AIOps智能运维应用实践-基于企业真实项目案例",
+            "source_author": "",
+            "quote": "51CTO学堂      每周一课    2026年 AIOps智能运维应用实践-基于企业真实项目案例云原生 > AIOps“课程概要课程难度:高级学习人数...",
+            "reasoning": "",
+            "craap_score": 65.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9tTJYiACzi0BHV-7oKAVUZgWJWtJ95DkCrkrYSfnEpgr_tvpOYujbN1OBRf-DUlZHTVrWPKLBM-YdW22CJ039jfc6dnkO7PY18wa5pZzrj6_cBdC3RYYnIOxuxcQhrpG21K3MmMBYIndRR42h51qcd1XBx0F2-_cGslOA7GwaNgTzAjcIGepUqA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "每周一课丨AIOps智能运维应用实践-基于企业真实项目案例",
+            "source_author": "",
+            "quote": "51CTO学堂      每周一课    2026年 AIOps智能运维应用实践-基于企业真实项目案例云原生 > AIOps“课程概要课程难度:高级学习人数",
+            "reasoning": "",
+            "craap_score": 65.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9T4nCc74_zZXu-aIDPrOTMnWUdwY3m-s-uUfuvjVQHvl9esZN7s3fdzruFtqsuWtW-gegIScgOQWqt23VDkJ8e5f_wpk3OombWQokrM7DW42UNvhukFSpekDy9E_RtGJI4wdkY8gGOavfVnlPSUH1IVENAYCdqgErwjqSahOZ_93P28temKTOwg..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "云智慧AIOps智能运维应用实战之智能关联分析",
+            "source_author": "",
+            "quote": "智能运维AIOps:数据与场景的突破智能业务运维DOCP 数字化转型最佳实践AIOps智能运维应用实战之告警抑制",
+            "reasoning": "",
+            "craap_score": 61.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9mbp7QX7Zy9xUffqLF859X9htlR6ZWVaip3tZZYGokUYQ4Eft57x74-KrEVQMEy1BOd4SPmt43C2Teeedb384bMrfF6xfWVgNaAs_Xz-wnXwxlxRuG3jMUFxLpyPGOyNf3-gp_BLthNpfL0LfXIrg3IVNRMFV0aQWnzezdSt0XCJ6VKrzu_4XKA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "《中国智能运维实践年度报告(2020)》发布,必示科技助力AIOps高质量发展",
+            "source_author": "",
+            "quote": "希望本报告能够为各家企业提供智能运维实践的参考,为我国AIOps智能运维行业的高质量发展贡献一份力量.”作为深耕智能运维行...",
+            "reasoning": "",
+            "craap_score": 69.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9T4nCc74_zZXu-aIDPrOTMnWUdwY3m-s-uUfuvjVQHvl9esZN7s3fd09uYvlgcxdKzoMalKBO2esVPh2hn31zl--58c0BMRMj7TO8ZkddUwNhhaxmfmwLnmOLnW5UX_r3WLCvTQa7dUxovVHR72XUpljN-L3FHWwmo1szIUAOQsxhWLv6O878UA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "智能运维AIOps关键技术概览",
+            "source_author": "",
+            "quote": "算法体系建设在智能运维(AIOps)落地实践中,算法体系的建设是至关重要的一个环节.算法体系建设方面,应从三个角度来去考虑...",
+            "reasoning": "",
+            "craap_score": 61.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9y4Kzjr2lBm6ixudOPYdA3pAMbFPMRIzvlqQLzGzXhXmYIdbv0xshQET8KPCzm6fytxZN_WPO7NbVmLgXibY9wdJ6CtSd0Tik6IOsz8X1DZihEami9nXhWklq6OES4INC5XpEouC-7XQV_wxd5ew_PslcyjrKm60m30Qpt-7-CTbS-e4Yz84xMA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "华为AIOps加持RPA,网络智能运维论坛抢先看",
+            "source_author": "",
+            "quote": "在这里,您将收获:网络智能运维挑战与趋势获取AIOps应用实践RPA机器人企业运维智能化最佳实践扫码观看直播",
+            "reasoning": "",
+            "craap_score": 61.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9uKl0ICFiEVndLxCfltE9qcsDzLfDLjOJWXToum7YcRsFbn3v-W7s1uwLMw662g-cI8eYE0Bc8Np5fQfOCtvhD8OKVHes112t2xHBpI89Vfr5uxmxQbWBkb5TIE93n4J0YN470dJaU8XF3ePbJWLCjqdGzACxIRKcOB-pFfxQyZ_I3OTRHYU2og..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "AIOps智能运维2018全解析",
+            "source_author": "",
+            "quote": "AIOps智能运维这个公众号,从2017年7月27日开篇,已经陪伴大... (睡好,黎明,春天三部曲)《故障定位场景下的数据可视化实践...",
+            "reasoning": "",
+            "craap_score": 60.2,
+            "published_date": "2017-07-27"
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9uKl0ICFiEVndLxCfltE9qcsDzLfDLjOJWXToum7YcRsFbn3v-W7s1uwLMw662g-cI8eYE0Bc8Np5fQfOCtvhD8OKVHes112t2xHBpI89Vfr5uxmxQbWBkb5TIE93n4J0YN470dJaU8XF3ePbJWLCjqdGzACxIRKcOB-pFfxQyZ_I3OTRHYU2og..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "AIOps智能运维2018全解析",
+            "source_author": "",
+            "quote": "AIOps智能运维这个公众号,从2017年7月27日开篇,已经陪伴大",
+            "reasoning": "",
+            "craap_score": 60.2,
+            "published_date": "2017-07-27"
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwMcIy6QP34qv39s36Ohze3ezu2OaikkYXsGy6cXgrRm05o3IswPQHUjT_zqi8NASVCfcWyEO_K6_Kp03aPKH4UFQP25bmfH_mNzTiMeJ-NTcOrY5ft9NVHsNGbbB75bUeA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "智能运维AIOps在京东的落地和实践",
+            "source_author": "",
+            "quote": "【关键字回复推荐: AIOps 智能运维】延伸阅读AIOps在传统金融行业的落地探索以数据为驱动的AIOps平台浙江移动AIOps实践58集...",
+            "reasoning": "",
+            "craap_score": 64.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9yKy9RC6Oz2zL04_o7aEPRiMGDaQW2vYkB0b2S1dNSfR2EFsrBGogdSfoI68-2pAgJ_2Bw_Mu_RM9WX2NujMN66WUVa13pVEcoLfcdKwvnir871RKmqKjFGo91IfG1t1YyPA4KOlS0yqmFgD9LwpWiyQNfldWPZZ7GPtbUlkqwMNS6t2rFt2rnA..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "AIOps探索:基于 Dify + ElasticSearch MCP 的运维智能体实践",
+            "source_author": "",
+            "quote": "三、构建智能体1. 在Dify创建Agent应用2. 设置提示词你是一个企业级 AIOps 运维 Agent,通过 MCP 工具操作 Elasticsearch / ...",
+            "reasoning": "",
+            "craap_score": 57.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrgOXw3FiY0cCNcLIFxdKbBVqXa8Fplpd9-79LUijSL_shSpwWoyemclBhf7z383p_oQRXKZIAMSadMKw7QY153uEi4Dn4g3-QPhQ1LZSYlYNbOy_x7hVH8hI6GXj-T6q9ykQWsFqHK-6uKt4CE_y-cODBtKWk1iVwPdUsnArELsDuM6owBJnyz5Yv3-EEoshPjoh4GYWNZj1FH6In5Ei3zg..&amp;type=2&amp;query=AIOps %E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5&amp;token=CDE924ECCA99A53B42441D5E98C3CC9B433750BC6AE587BD",
+            "source_domain": "link-shell:weixin",
+            "source_title": "智能运维(AIOps)在IDC的落地实践:如何让数据中心“自动驾驶”?",
+            "source_author": "",
+            "quote": "智能运维(AIOps)的出现,正在改变这一局面.它将人工智能与自动化技术引入运维领域,让数据中心逐步走向“自动驾驶”....",
+            "reasoning": "",
+            "craap_score": 62.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+            "reasoning": "",
+            "craap_score": 63.0,
+            "published_date": "2026-10-22"
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析",
+            "reasoning": "",
+            "craap_score": 63.0,
+            "published_date": "2026-10-22"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 11,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.32604/cmc.2026.077908",
+            "source_domain": "doi.org",
+            "source_title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+            "source_author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+            "quote": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reli",
+            "reasoning": "",
+            "craap_score": 95.4,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchro",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "4% and Top-3 accuracy (AC@3) of 95",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "4% and Top-3 accuracy (AC@3) of 95",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "8%, reducing alert volume by 93",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "8%, reducing alert volume by 93",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "8%, cutting MTTD from 8",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "8%, cutting MTTD from 8",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1007/978-3-031-97564-6_25",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering",
+            "source_author": "Tomasz Szandała",
+            "quote": "[Concepts] CHAOS (operating system), Computer science, Root (linguistics), Root cause analysis, Reliability (semiconductor)\n[Cited by 4]",
+            "reasoning": "",
+            "craap_score": 91.8,
+            "published_date": "2025-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/aiotc71250.2026.11689122",
+            "source_domain": "doi.org",
+            "source_title": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs",
+            "source_author": "Feng Fu; Hong Ding; Kewei Huang; Lezheng Cheng; Hua Wang",
+            "quote": "[Concepts] Root cause analysis, Medicine, Chemistry, Identification (biology), Action (physics)",
+            "reasoning": "",
+            "craap_score": 93.4,
+            "published_date": "2026-07-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Knowledge Graph Enhanced AIOps Framework for Root Cause Analysis in Network Slice Service Degradation",
+        "evidence": [
+          {
+            "source_url": "https://www.jaair.org/index.php/index/article/view/153",
+            "source_domain": "jaair.org",
+            "source_title": "Knowledge Graph Enhanced AIOps Framework for Root Cause Analysis in Network Slice Service Degradation",
+            "source_author": "Jiank Leawis; Pavel May; Ole Woods",
+            "quote": "The provisioning of network slices in fifth-generation and beyond communication systems introduces unprecedented flexibility in delivering tailored services with distinct performance guarantees. Howev",
+            "reasoning": "",
+            "craap_score": 80.4,
+            "published_date": "2026-07-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "A Framework For Real-Time Root Cause Analysis In Connected Vehicle Iot Data Streams Using Aiops",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.63282/3050-9246.ijetcsit-v6i1p117",
+            "source_domain": "doi.org",
+            "source_title": "A Framework For Real-Time Root Cause Analysis In Connected Vehicle Iot Data Streams Using Aiops",
+            "source_author": "Naresh  Kalimuthu",
+            "quote": "The development of connected vehicles is generating unprecedented volumes of IoT data, which in turn impacts the functionalities of modern transportation systems. This puts pressure on conventional IT",
+            "reasoning": "",
+            "craap_score": 94.4,
+            "published_date": "2025-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.22399/ijcesen.4996",
+            "source_domain": "doi.org",
+            "source_title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+            "source_author": "Arun Harikrishnan",
+            "quote": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and",
+            "reasoning": "",
+            "craap_score": 95.9,
+            "published_date": "2026-03-05"
+          },
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.18912019",
+            "source_domain": "doi.org",
+            "source_title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+            "source_author": "Arun Harikrishnan",
+            "quote": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and",
+            "reasoning": "",
+            "craap_score": 95.9,
+            "published_date": "2026-03-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "KubeAIOps: An AIOps Framework for Proactive Anomaly and Incident Detection and Root Cause Analysis in Kubernetes",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/conit69683.2026.11621638",
+            "source_domain": "doi.org",
+            "source_title": "KubeAIOps: An AIOps Framework for Proactive Anomaly and Incident Detection and Root Cause Analysis in Kubernetes",
+            "source_author": "Bhumesh Masram; Samir Wankhede; Shreenath Bandivadekar; Nirbhay Shah; Yashraj Badhe",
+            "quote": "[Concepts] Computer science, Anomaly detection, Root cause analysis, Data mining, Root cause",
+            "reasoning": "",
+            "craap_score": 91.3,
+            "published_date": "2026-06-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23620932",
+            "source_domain": "doi.org",
+            "source_title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+            "source_author": "Answer Mushedhe",
+            "quote": "Hybrid-cloud platforms generate interdependent metrics, logs, traces, deployment events, and service-level objectives, challenging isolated threshold-based operations. This article specifies and tests",
+            "reasoning": "",
+            "craap_score": 93.3,
+            "published_date": "2026-10-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_26",
+        "statement": "AIOps and AI for DevOps 2026: Automated Incident Response Guide",
+        "evidence": [
+          {
+            "source_url": "https://appscale.blog/en/blog/ai-for-devops-aiops-incident-response-intelligent-monitoring-2026",
+            "source_domain": "appscale.blog",
+            "source_title": "AIOps and AI for DevOps 2026: Automated Incident Response Guide",
+            "source_author": "",
+            "quote": "It covers what the technology actually does (anomaly detection, event correlation, automated root cause analysis, intelligent alerting, autonomous remediation), the leading platforms (Dynatrace Davis,",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_27",
+        "statement": "10 best AIOps platforms and tools for 2026 - parseable.com",
+        "evidence": [
+          {
+            "source_url": "https://www.parseable.com/blog/best-aiops-platforms-tools-2026",
+            "source_domain": "parseable.com",
+            "source_title": "10 best AIOps platforms and tools for 2026 - parseable.com",
+            "source_author": "",
+            "quote": "Compare 10 AIOps platforms for alert correlation, root-cause analysis, incident automation, integrations, pricing and deployment controls.",
+            "reasoning": "",
+            "craap_score": 53.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_28",
+        "statement": "6 Best AIOps Platforms for Alert Noise Reduction, Anomaly Detection ...",
+        "evidence": [
+          {
+            "source_url": "https://www.sherlocks.ai/discover/best-aiops-platforms",
+            "source_domain": "sherlocks.ai",
+            "source_title": "6 Best AIOps Platforms for Alert Noise Reduction, Anomaly Detection ...",
+            "source_author": "",
+            "quote": "1. Sherlocks AI Best for: SRE, DevOps, platform engineering, and IT operations teams that want AIOps-driven incident investigation, alert noise reduction, root cause analysis, and Slack-native reliabi",
+            "reasoning": "",
+            "craap_score": 58.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_29",
+        "statement": "Core AIOps Use Cases for Integrated Performance, Root Cause Analysis ...",
+        "evidence": [
+          {
+            "source_url": "https://bronson.ai/resources/aiops-use-cases/",
+            "source_domain": "bronson.ai",
+            "source_title": "Core AIOps Use Cases for Integrated Performance, Root Cause Analysis ...",
+            "source_author": "",
+            "quote": "AIOps uses data, machine learning, and automation to keep complex IT systems stable and easier to manage. It helps teams see problems early, cut through noisy alerts, and find the real cause of incide",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_30",
+        "statement": "10 Best AIOps Platforms of 2026 - The CTO Club",
+        "evidence": [
+          {
+            "source_url": "https://thectoclub.com/tools/best-aiops-platforms/",
+            "source_domain": "thectoclub.com",
+            "source_title": "10 Best AIOps Platforms of 2026 - The CTO Club",
+            "source_author": "",
+            "quote": "Improved efficiency: Features like anomaly detection and root cause analysis help teams focus on resolving issues rather than finding them, enhancing productivity.",
+            "reasoning": "",
+            "craap_score": 53.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_31",
+        "statement": "AIOps Tools And Platforms Compared (2026) - coralogix.com",
+        "evidence": [
+          {
+            "source_url": "https://coralogix.com/ai-blog/aiops-tools/",
+            "source_domain": "coralogix.com",
+            "source_title": "AIOps Tools And Platforms Compared (2026) - coralogix.com",
+            "source_author": "",
+            "quote": "The best AIOps tools give an on-call engineer a named root cause and the evidence behind it before the second page fires. When correlation, root cause analysis, and remediation line up with how your s",
+            "reasoning": "",
+            "craap_score": 53.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_32",
+        "statement": "AIOps Platform Anomaly Detection Accuracy Comparison",
+        "evidence": [
+          {
+            "source_url": "https://sensaka.com/resources/aiops-anomaly-detection-comparison",
+            "source_domain": "sensaka.com",
+            "source_title": "AIOps Platform Anomaly Detection Accuracy Comparison",
+            "source_author": "",
+            "quote": "Compare AIOps platforms on anomaly detection accuracy, and see how predictive alerts, correlation and root cause analysis cut false positives.",
+            "reasoning": "",
+            "craap_score": 59.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_33",
+        "statement": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops",
+        "evidence": [
+          {
+            "source_url": "https://www.mezmo.com/learn/best-aiops-platforms",
+            "source_domain": "mezmo.com",
+            "source_title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops",
+            "source_author": "",
+            "quote": "Core capabilities include anomaly detection, alert correlation, root cause analysis, and automated remediation. Traditional AIOps platforms identify problems and reduce alert fatigue.",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_34",
+        "statement": "Best AIOps Platforms 2026: Top 10 Ranked and Compared",
+        "evidence": [
+          {
+            "source_url": "https://novaaiops.com/blog/best-aiops-platforms-2026",
+            "source_domain": "novaaiops.com",
+            "source_title": "Best AIOps Platforms 2026: Top 10 Ranked and Compared",
+            "source_author": "",
+            "quote": "Modern AIOps platforms now span four capabilities: signal correlation (collapsing thousands of alerts into a small number of incidents), root-cause analysis (identifying what failed and why), automate",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_35",
+        "statement": "10 Best Root Cause Analysis Tools for 2026 - coralogix.com",
+        "evidence": [
+          {
+            "source_url": "https://coralogix.com/guides/best-root-cause-analysis-tools/",
+            "source_domain": "coralogix.com",
+            "source_title": "10 Best Root Cause Analysis Tools for 2026 - coralogix.com",
+            "source_author": "",
+            "quote": "10 Root Cause Analysis Tools Compared by Category The 10 tools below cover three categories: observability platforms that correlate telemetry on their own, AIOps overlays that layer correlation across",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 31,
+    "total_claims": 23,
+    "verification_rate": 0.04,
+    "created_at": "2026-10-31T14:16:35.176648"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "sogou-weixin",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

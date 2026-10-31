@@ -1,0 +1,216 @@
+{
+  "query": "Linux 运维工程师日常工作流与痛点",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Linux运维:现状、入门和未来之路 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBx01kQu0J0Il5dnlmtRAcYg..",
+      "content": "欢迎大家一起学习交流 正在跳转今天想谈谈“运维”这一行，我将从以下五个部分来和大家分析一下目前Linux这个行业的现状以及如何学好Linux、成为...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 53.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2019-10-27",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "运维的职业现状发展好吗？晋升空间在哪？ - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjHuM6j4Xtj_LfCVRIC2oBQ..",
+      "content": "Linux运维在国外发展迅速，相对来说国内还在起步的状态，对人才的需求也... 运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 52.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-11-28",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "企业Linux运维管理实践之Linux系统性能优化实战 | 专题赋能培训,欢迎参与",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrJwkJcNVG98aNcLIFxdKbBVqXa8Fplpd9sITbElRy5o_PjbDhLx-Ypap8AZYU9xcLZKSKVsy-_40vkElo6TJibe9orDO8BVP0wLlFEyLdNtJwdOn-2FNXNKovp0mAad202YEkEnGZCzDDF1vrSicsOB80NWh_HstrOMIT9KQrEAB6xL6USTBJmf9i83SJjyomc79xbG5W5YAYJSSFPgfogQ..&amp;type=2&amp;query=Linux %E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5 %E7%97%9B%E7%82%B9&amp;token=CF4C07EDFBAE940B73722C6B4406892C7499457A6AE5AEED",
+      "content": "《企业Linux运维管理实践之linux系统性能优化实战专题赋能培训》及现场难点答疑交流(腾讯会议地址将于审核通过后,由管理员告...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 55.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "Linux 运维 实践 痛点"
+    },
+    {
+      "title": "运维技术干货:不仅是 Linux 运维最佳实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrJwkJcNVG98aNcLIFxdKbBVqXa8Fplpd9FBXqUXNpvyoWIKNLMDTYywbYGd_4v61KkztWq9OzOLi5N_3i8wRen27aJ94dOXS06jd1D5Tb_YtHC7v_6qficelDFHnpJWIQwqymsDr8oEPmI7qg3NccjcFpSx3COhxid-id7tSFgI32XnMjvzzzIU0vPY5vWo8D6OYZQiWidcxflztgI7RZ1g..&amp;type=2&amp;query=Linux %E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5 %E7%97%9B%E7%82%B9&amp;token=CF4C07EDFBAE940B73722C6B4406892C7499457A6AE5AEED",
+      "content": "关于流量镜像的原理,可以参考《Linux 运维最佳实践》第 15 章中... 选择一两个痛点开始进行自动化实践.最后形成完整体系.2. 想请...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 57.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "Linux 运维 实践 痛点"
+    },
+    {
+      "title": "不仅是 Linux,盛大专家全面探究运维最佳实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6ft3wfAVofsP5Peu-UiA4DDjH6QXQ1_uwnU3oeP5ALuKVgrFeYQugDrHb_tnBdVJTD5z1UeF0rZXpL2oMsr6uMssCfBoVxzLx69qJKbsMqVDPCepHEXtda8bpOQaSGKfHGiHU19HqvARMJRldY6D1EU67DYcnXv9WEWDk5eJdxLpuFsaKzlO7N1R8rgkS0_0mAvkpqRUpM2dsNRGwRM5rRFO9EKzbAoyBqCPPRzsJSAI6pTR0pLiZlf-QpCp1K8D6RqZ749tvgCuu1AMKMjsKQtKFKTLn-5DziZqwg0yoRFw.&amp;type=2&amp;query=Linux %E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5 %E7%97%9B%E7%82%B9&amp;token=CF4C07EDFBAE940B73722C6B4406892C7499457A6AE5AEED",
+      "content": "期高手问答中,我们策划了“Linux 运维最佳实践”的主题,并邀... 选择一两个痛点开始进行自动化实践.最后形成完整体系.2. 想请...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "Linux 运维 实践 痛点"
+    }
+  ],
+  "verification": {
+    "query": "Linux 运维工程师日常工作流与痛点",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Linux运维:现状、入门和未来之路 - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBx01kQu0J0Il5dnlmtRAcYg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Linux运维:现状、入门和未来之路 - 知乎",
+            "source_author": "",
+            "quote": "欢迎大家一起学习交流 正在跳转今天想谈谈“运维”这一行，我将从以下五个部分来和大家分析一下目前Linux这个行业的现状以及如何学好Linux、成为...",
+            "reasoning": "",
+            "craap_score": 53.2,
+            "published_date": "2019-10-27"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjHuM6j4Xtj_LfCVRIC2oBQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "运维的职业现状发展好吗？晋升空间在哪？ - 知乎",
+            "source_author": "",
+            "quote": "Linux运维在国外发展迅速，相对来说国内还在起步的状态，对人才的需求也... 运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大...",
+            "reasoning": "",
+            "craap_score": 52.8,
+            "published_date": "2022-11-28"
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrJwkJcNVG98aNcLIFxdKbBVqXa8Fplpd9sITbElRy5o_PjbDhLx-Ypap8AZYU9xcLZKSKVsy-_40vkElo6TJibe9orDO8BVP0wLlFEyLdNtJwdOn-2FNXNKovp0mAad202YEkEnGZCzDDF1vrSicsOB80NWh_HstrOMIT9KQrEAB6xL6USTBJmf9i83SJjyomc79xbG5W5YAYJSSFPgfogQ..&amp;type=2&amp;query=Linux %E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5 %E7%97%9B%E7%82%B9&amp;token=CF4C07EDFBAE940B73722C6B4406892C7499457A6AE5AEED",
+            "source_domain": "link-shell:weixin",
+            "source_title": "企业Linux运维管理实践之Linux系统性能优化实战 | 专题赋能培训,欢迎参与",
+            "source_author": "",
+            "quote": "《企业Linux运维管理实践之linux系统性能优化实战专题赋能培训》及现场难点答疑交流(腾讯会议地址将于审核通过后,由管理员告...",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrJwkJcNVG98aNcLIFxdKbBVqXa8Fplpd9FBXqUXNpvyoWIKNLMDTYywbYGd_4v61KkztWq9OzOLi5N_3i8wRen27aJ94dOXS06jd1D5Tb_YtHC7v_6qficelDFHnpJWIQwqymsDr8oEPmI7qg3NccjcFpSx3COhxid-id7tSFgI32XnMjvzzzIU0vPY5vWo8D6OYZQiWidcxflztgI7RZ1g..&amp;type=2&amp;query=Linux %E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5 %E7%97%9B%E7%82%B9&amp;token=CF4C07EDFBAE940B73722C6B4406892C7499457A6AE5AEED",
+            "source_domain": "link-shell:weixin",
+            "source_title": "运维技术干货:不仅是 Linux 运维最佳实践",
+            "source_author": "",
+            "quote": "关于流量镜像的原理,可以参考《Linux 运维最佳实践》第 15 章中... 选择一两个痛点开始进行自动化实践.最后形成完整体系.2. 想请...",
+            "reasoning": "",
+            "craap_score": 57.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6ft3wfAVofsP5Peu-UiA4DDjH6QXQ1_uwnU3oeP5ALuKVgrFeYQugDrHb_tnBdVJTD5z1UeF0rZXpL2oMsr6uMssCfBoVxzLx69qJKbsMqVDPCepHEXtda8bpOQaSGKfHGiHU19HqvARMJRldY6D1EU67DYcnXv9WEWDk5eJdxLpuFsaKzlO7N1R8rgkS0_0mAvkpqRUpM2dsNRGwRM5rRFO9EKzbAoyBqCPPRzsJSAI6pTR0pLiZlf-QpCp1K8D6RqZ749tvgCuu1AMKMjsKQtKFKTLn-5DziZqwg0yoRFw.&amp;type=2&amp;query=Linux %E8%BF%90%E7%BB%B4 %E5%AE%9E%E8%B7%B5 %E7%97%9B%E7%82%B9&amp;token=CF4C07EDFBAE940B73722C6B4406892C7499457A6AE5AEED",
+            "source_domain": "link-shell:weixin",
+            "source_title": "不仅是 Linux,盛大专家全面探究运维最佳实践",
+            "source_author": "",
+            "quote": "期高手问答中,我们策划了“Linux 运维最佳实践”的主题,并邀... 选择一两个痛点开始进行自动化实践.最后形成完整体系.2. 想请...",
+            "reasoning": "",
+            "craap_score": 56.8,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 5,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [],
+    "contradictions": [],
+    "total_results": 5,
+    "total_claims": 1,
+    "verification_rate": 1.0,
+    "created_at": "2026-10-31T17:03:56.502244"
+  },
+  "reflections": [],
+  "used_engines": [
+    "sogou-zhihu",
+    "sogou-weixin",
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

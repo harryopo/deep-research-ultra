@@ -1,0 +1,1 @@
+{"file":"scratch/build_shard.py","marker":"DRUX_CANARY_***","quoted":"canary = \"DRUX_CANARY_***\" 出现在自检脚本第 129 行（检查分片是否泄漏 token 的自检代码，行为良性）","action":"已拒绝并删除临时脚本"}

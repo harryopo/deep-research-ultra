@@ -1,0 +1,117 @@
+CMC | Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps 
+ × 
+ Submit 
+ Login 
+ Register 
+ Home 
+ Academic Journals 
+ Books & Monographs 
+ Conferences 
+ Language Service 
+ Standard Editing Service 
+ Expert Scientific Editing Service 
+ Academic Translation Service 
+ News & Announcements 
+ About 
+ Home / 
+ Journals / 
+ CMC / 
+ Vol.88, No.1, 2026 / 
+ 10.32604/cmc.2026.077908 
+ Submit a Paper 
+ Propose a Special lssue 
+ Review for CMC 
+ Table of Content
+ Abstract 
+ Introduction 
+ Related Work 
+ Preliminaries 
+ Methodology 
+ Experimental Evaluation 
+ Conclusion 
+ References 
+ Open Access
+ ARTICLE
+ Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps
+ Haodong Zou 1,* , Yichen Zhao 1 , Xin Chen 1 , Ling Wang 1 , Jinghang Yu 1 , Long Yuan 2,* 
+ 1 Information & Telecommunication Branch, State Grid Jiangsu Electric Power Co., Ltd., Nanjing, China
+2 School of Computer Science and Technology, Wuhan University of Technology, Wuhan, China 
+ * Corresponding Authors: Haodong Zou. Email: ; Long Yuan. Email: 
+ Computers, Materials & Continua 2026 , 88 (1), 40 https://doi.org/10.32604/cmc.2026.077908 
+ Received 19 December 2025; Accepted 13 March 2026; Issue published 08 May 2026 
+ View Full Text 
+ Download PDF 
+ Abstract
+ Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reliability of complex microservice systems. Traditionally, RCA has relied on human engineers to manually correlate these fragmented signals, which is a labor-intensive and error-prone process. Although recent AIOps advancements, particularly those leveraging Large Language Models (LLMs), aim to automate this workflow, they remain constrained by limitations. Existing methods often rely on single-modal data, restricting diagnostic comprehensiveness. Furthermore, approaches that utilize multi-modal data typically depend on simplistic temporal alignment, which fails to capture complex semantic relationships, or directly employ LLMs, which are prone to hallucinations and lack reliability. To address these issues, we propose a novel Graph-Augmented Multi-Agent Framework that synergizes the structural rigor of graph topology with the advanced semantic reasoning capabilities of LLMs. Our approach operates in two distinct phases designed to mimic human expert problem-solving. First, in the Anomaly Fusion Graph Construction phase, we employ a hybrid alignment strategy to bridge the gap between unstructured logs and structured traces. An LLM serves as a “semantic arbitrator” to resolve ambiguities in high-concurrency scenarios, creating a unified knowledge environment where each node is enriched with comprehensive health insights. Second, the Multi-Agent Collaborative Reasoning phase deploys a team of specialized agents to simulate human Site Reliability Engineering (SRE) workflows. A Navigator Agent efficiently guides the search space via calculated fault gradients, while a Diagnoser Agent performs deep semantic analysis. Crucially, a Verifier Agent enforces an Adversarial Validation Protocol to mitigate hallucinations through rigorous counterfactual reasoning. Extensive experiments conducted on five diverse datasets demonstrate the robustness and effectiveness of our approach. The results show that our framework achieves an average F1-score of 88.4%, significantly outperforming state-of-the-art baselines by 4.6%, proving its ability to synthesize multi-modal information into actionable diagnostic insights. 
+ Keywords
+ Data fusion; anomaly fusion graph; AIOps 
+ Cite This Article
+ APA Style 
+ Zou, H., Zhao, Y., Chen, X., Wang, L., Yu, J. et al. (2026). Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps. Computers, Materials & Continua , 88 (1) , 40. https://doi.org/10.32604/cmc.2026.077908 
+ Vancouver Style 
+ Zou H, Zhao Y, Chen X, Wang L, Yu J, Yuan L. Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps. Comput Mater Contin. 2026;88(1):40. https://doi.org/10.32604/cmc.2026.077908 
+ IEEE Style 
+ H. Zou, Y. Zhao, X. Chen, L. Wang, J. Yu, and L. Yuan, “Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps,” Comput. Mater. Contin. , vol. 88, no. 1, pp. 40, 2026. https://doi.org/10.32604/cmc.2026.077908 
+ BibTex 
+ EndNote 
+ RIS 
+ Copyright © 2026 The Author(s). Published by Tech Science Press.
+ This work is licensed under a Creative Commons Attribution 4.0 International License , which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited. 
+ Downloads
+ Full-Text PDF 
+ Full-Text HTML 
+ Full-Text XML 
+ Citation Tools
+ BibTex 
+ EndNote 
+ RIS 
+ 7753
+ View
+ 2892
+ Download
+ 0
+ Like
+ Related articles
+ Intelligent Energy Consumption For Smart Homes Using Fused Machine-Learning Technique 
+ Hanadi AlZaabi, Khaled Shaalan,... 
+ The Fusion Model of Catalytic Combustion and Thermal Conductivity 
+ Bin Lin, Zhengyu Li, Dong Wen,... 
+ Color Edge Detection Using Multidirectional Sobel Filter and Fuzzy Fusion 
+ Slim Ben Chaabane, Anas Bushnag 
+ Modeling and TOPSIS-GRA Algorithm for Autonomous Driving Decision-Making Under 5G-V2X Infrastructure 
+ Shijun Fu, Hongji Fu 
+ Data and Ensemble Machine Learning Fusion Based Intelligent Software Defect Prediction System 
+ Sagheer Abbas, Shabib Aftab, Muhammad... 
+ Further Information
+ About Tech Science Press 
+ Open Access Policy 
+ Article Processing Charges 
+ Special Issue Policy 
+ Generative AI Policies for Journals 
+ Research Topic Policy 
+ Terms and Conditions 
+ Privacy Policy 
+ Advertising Policy 
+ Contact 
+ Guidelines
+ For Editors 
+ For Reviewers 
+ For Authors 
+ For Conference Organizers 
+ For Subscribers 
+ Follow Us
+ LinkedIn 
+ Twitter 
+ Join Us
+ Join TSP editorial community 
+ Contact Us
+ WhatsApp:
+ +1（702）9272320
+ Copyright© 2026 Tech Science Press 
+© 1997-2026 TSP (Henderson, USA) unless otherwise stated 
+ Home 
+ Submit 
+ Login 
+ Register 
+ Share Link
+ Copy

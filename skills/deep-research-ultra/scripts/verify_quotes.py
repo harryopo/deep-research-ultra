@@ -37,6 +37,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 # 只用于"给建议"，不用于判定命中：判定必须逐字
 _SUGGEST_TABLE = str.maketrans({
@@ -227,6 +228,67 @@ def check_quotes(ledger_dir, raw, claim_ids=None, min_len=15, report=None,
             'overlong': overlong}
 
 
+def _demote_in(text: str, miss_folds, note: str):
+    """统一游标推进：命中降级名单的『』段原位改〔〕，其余原样——不吞任何文本。"""
+    out, n, i = [], 0, 0
+    for m in re.finditer(r'『([^』]*)』', text):
+        out.append(text[i:m.start()])
+        if _fold(m.group(1)) in miss_folds:
+            out.append('〔' + m.group(1) + '——' + note + '〕')
+            n += 1
+        else:
+            out.append(m.group(0))
+        i = m.end()
+    out.append(text[i:])
+    return ''.join(out), n
+
+
+def _demote_misses(ledger_dir, report_path, misses):
+    """--demote：把 MISS 段在账本与报告里原位降级为〔〕，并写留痕。
+
+    v6.114：首轮/二轮基准实跑里 Lead 手写降级脚本两次翻车（正则替换吞游标、
+    命中段之间整段文本被丢，账本被迫从分片重建）——把这件事收进 skill 自己的
+    代码：折叠形态比对定位、统一游标、逐处留痕。
+    """
+    note = '存档通道错配，待补档'
+    miss_folds = set()
+    for m in misses:
+        miss_folds.add(m['fragment'])
+        if m.get('suggest'):
+            miss_folds.add(m['suggest'])
+    n_led = n_rep = 0
+    if ledger_dir:
+        p = Path(ledger_dir) / 'ledger.jsonl'
+        out = []
+        for ln in p.read_text(encoding='utf-8').splitlines():
+            if not ln.strip():
+                out.append(ln); continue
+            try:
+                e = json.loads(ln)
+            except Exception:
+                out.append(ln); continue
+            if e.get('type') == 'claim':
+                t2, k = _demote_in(e.get('text', ''), miss_folds, note)
+                if k:
+                    n_led += k
+                    e['text'] = t2
+                    e['scope'] = (e.get('scope') or '') +                         '; 部分引文降级〔〕（--demote：存档通道错配）'
+                    out.append(json.dumps(e, ensure_ascii=False))
+                    continue
+            out.append(ln)
+        p.write_text(chr(10).join(out) + chr(10), encoding='utf-8')
+        with (Path(ledger_dir) / 'injection-regrade.jsonl').open('a', encoding='utf-8') as f:
+            f.write(json.dumps({'file': 'raw/*', 'marker': '(无 canary)',
+                                'quoted': 'verify_quotes --demote 降级 %d 段' % n_led,
+                                'action': '降级〔〕并留痕（存档通道错配）'},
+                               ensure_ascii=False) + chr(10))
+    if report_path:
+        rp = Path(report_path)
+        t2, n_rep = _demote_in(rp.read_text(encoding='utf-8'), miss_folds, note)
+        rp.write_text(t2, encoding='utf-8')
+    return n_led, n_rep
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='verify_quotes.py', description=__doc__.split('\n')[0])
     ap.add_argument('--ledger', default='', help='账本目录（里面有 ledger.jsonl）；与 --report 至少给一个')
@@ -237,6 +299,8 @@ def main(argv=None):
     ap.add_argument('--max-len', type=int, default=1200,
                     help='单段引文长度上限（L2 建议 ≤1200 字，超出告警不阻断）')
     ap.add_argument('--json', action='store_true', help='机器可读输出')
+    ap.add_argument('--demote', action='store_true',
+                    help='把 MISS 段在账本与报告里原位降级为〔〕并留痕（--demote 后自动复核；防手写降级脚本再犯游标错）')
     args = ap.parse_args(argv)
 
     if not args.ledger and not args.report:
@@ -251,6 +315,18 @@ def main(argv=None):
     res = check_quotes(args.ledger or None, args.raw,
                        [c.strip() for c in args.claim_id.split(',') if c.strip()],
                        args.min_len, report=args.report or None, max_len=args.max_len)
+    if getattr(args, 'demote', False) and res.get('misses'):
+        n_led, n_rep = _demote_misses(args.ledger or None, args.report or None,
+                                      res['misses'])
+        print('降级完成：账本 %d 段、报告 %d 段 『』→〔——存档通道错配，待补档〕'
+              % (n_led, n_rep))
+        res = check_quotes(args.ledger or None, args.raw,
+                           [c.strip() for c in args.claim_id.split(',') if c.strip()],
+                           args.min_len, report=args.report or None,
+                           max_len=args.max_len)
+        print('复核：%d 段对账，剩余 MISS %d 处'
+              % (res['checked'], len(res['misses'])), file=sys.stderr)
+        return 0 if not res['misses'] else 1
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:

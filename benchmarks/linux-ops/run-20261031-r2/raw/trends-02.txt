@@ -1,0 +1,5 @@
+[来源页: https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027]
+[抓取方式: 直接 curl 被 403 拦截(Gartner Akamai 防护)；以下为 WebFetch 于 2026-10-31 对该页提取的逐字段落留档]
+[标题/日期] Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027 — Sydney, Australia, June 25, 2025
+[预测原句] Over 40% of agentic AI projects will be canceled by the end of 2027, due to escalating costs, unclear business value or inadequate risk controls
+[分析师原话] Anushree Verma, Senior Director Analyst at Gartner: "Most agentic AI projects right now are early stage experiments or proof of concepts that are mostly driven by hype" / "Most agentic AI propositions lack significant value or return on investment (ROI)"
