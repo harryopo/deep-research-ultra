@@ -107,10 +107,10 @@ CLAIMED = [
     ("research.py", 421, "compare", ">"),        # len(strong) >= needed
     ("research.py", 835, "not", ""),             # elif not auto_claim
     # cmd_search 里的两道门：要真跑一遍检索流程才观察得到（夹具见测试文件）
-    ("research.py", 1164, "compare", ">="),       # args.min_score > 0
-    ("research.py", 1166, "compare", ">"),       # craap_score['total'] >= min_score
-    ("research.py", 1651, "compare", ">="),      # len(content) > 500
-    ("research.py", 1651, "const", "501"),       # content[:500]
+    ("research.py", 1170, "compare", ">="),       # args.min_score > 0
+    ("research.py", 1172, "compare", ">"),       # craap_score['total'] >= min_score
+    ("research.py", 1704, "compare", ">="),      # len(content) > 500
+    ("research.py", 1704, "const", "501"),       # content[:500]
     ("ledger.py", 973, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
     ("ledger.py", 973, "boolop", "and"),         # ... or ... -> and
     ("ledger.py", 1422, "compare", ">="),        # len(val) > 1 -> >= 1
@@ -139,9 +139,9 @@ CLAIMED = [
     # 也就是说：**边界清单有分母，随机抽样没有；两者互补，不是替代。**
     # 逐条实测过的可观察差异见 test_v688_boundary_pins.py 第十七节。
     ("research.py", 604, "boolop", "and"),    # goal=args.goal or ''  -> and
-    ("research.py", 1078, "compare", "in"),   # name not in explicit_sources -> in
-    ("research.py", 1108, "compare", "in"),   # 同上（降级链那份拷贝）
-    ("research.py", 1225, "compare", "is"),   # ledger is not None -> is None
+    ("research.py", 1084, "compare", "in"),   # name not in explicit_sources -> in
+    ("research.py", 1114, "compare", "in"),   # 同上（降级链那份拷贝）
+    ("research.py", 1231, "compare", "is"),   # ledger is not None -> is None
     ("ledger.py", 587, "const", "3"),         # max_retries=2 -> 3
     ("ledger.py", 1017, "boolop", "or"),      # type=='source' and claim_id -> or
 ]
@@ -173,7 +173,7 @@ EQUIVALENT = [
     # 而 `Reflector(max_rounds=0)` 构造本身没有副作用（实测可构造）。
     # 跑三次 cmd_search（rr=0/1/2）归一化时间戳后逐字节比对：**全部相同**。
     # 那一圈唯一的输出差异是报告里的「生成时间」，那是墙钟不是行为。
-    ("research.py", 1212, "compare", ">=",
+    ("research.py", 1218, "compare", ">=",
      "`args.reflect_rounds > 0` → `>= 0`：进分支但 range(1,1) 空转，"
      "Reflector(max_rounds=0) 无副作用；rr=0/1/2 三次实跑归一化时间戳后逐字节相同。"),
     # tier.py L135 `if len(parts) >= 2` 的两条：扫 13 个主机全部不变。
@@ -379,17 +379,18 @@ PIN_ANCHORS = {
     ('research.py', 604): "goal=args.goal or '',",
     ('research.py', 733): 'if p.parent and not p.parent.exists():',
     ('research.py', 835): 'elif not auto_claim:',
-    # ⚠️ 1072 与 1102 是**同一行代码的两份拷贝**，指纹必然相同。
+    # ⚠️ 1084 与 1114 是**同一行代码的两份拷贝**，指纹必然相同。
     #   `test_anchors_are_actually_distinctive_enough` 判的是
     #   「命中多行且不含自己」才报错，两行都在 hits 里所以放过 —— 这是对的：
     #   锚点在这里的作用是「别漂到别的算子上」，而这两行本来就该一起动。
-    ('research.py', 1078): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 1108): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 1164): 'if args.min_score > 0:',
-    ('research.py', 1166): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
-    ('research.py', 1212): 'if args.reflect_rounds > 0 and plan:',
-    ('research.py', 1225): 'if ledger is not None:',
-    ('research.py', 1651): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
+    #   （v6.110 并入 dr-016 后整体 +6；尾段函数体另有 +53）
+    ('research.py', 1084): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 1114): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 1170): 'if args.min_score > 0:',
+    ('research.py', 1172): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
+    ('research.py', 1218): 'if args.reflect_rounds > 0 and plan:',
+    ('research.py', 1231): 'if ledger is not None:',
+    ('research.py', 1704): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
     ('score.py', 398): 'if years_ago <= 0:',
     ('score.py', 400): 'elif years_ago == 1:',
     ('score.py', 402): 'elif years_ago == 2:',

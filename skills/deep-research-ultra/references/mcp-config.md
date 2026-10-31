@@ -390,3 +390,16 @@ Phase 3: Synthesize（合成报告）
 ---
 
 *v4.0 MCP 配置指南 · 2026-07-30*
+
+### 13.2 配置场景
+
+| 场景 | 推荐操作 |
+|------|----------|
+| 零配置快速开始 | `bash setup-mcp.sh --core`（免费 MCP）+ 国内源开箱即用 |
+| 国内无 VPN | `--core` + curl_cffi + 国内源（百度/搜狗/百度学术无需 VPN） |
+| 学术深度调研 | `--core` + 配置 `UNPAYWALL_EMAIL` + Semantic Scholar（可选 Key） |
+| 开源项目深搜 | 配置 `GITHUB_TOKEN`（5000/h 速率） |
+| 强反爬场景 | Crawl4AI Docker + Camoufox |
+| 国内调研 | 国内源自动启用（百度/搜狗微信/搜狗知乎/百度学术） |
+
+---

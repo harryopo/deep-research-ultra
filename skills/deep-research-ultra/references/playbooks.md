@@ -837,3 +837,9 @@ python "${SKILL_DIR}/scripts/research.py" "<主题>" --plan-only --effort standa
 
 ---
 
+
+> **降级层的 duckduckgo 别照名字理解**（v6.66）：它是 `ddgs` 聚合库，会在
+> DuckDuckGo / Bing / Brave / **Startpage** 等后端间轮换。`--probe` 报
+> "duckduckgo 超时"时，超时的其实是某个后端（实测抓到的是 startpage.com），
+> 而**某个后端超时不代表引擎不可用**——库会自动换下一个。排查时先看回执里的
+> 域名，别直接去查 DuckDuckGo。

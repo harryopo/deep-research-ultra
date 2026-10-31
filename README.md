@@ -398,7 +398,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
     ├── SKILL.md                      # 接口文档：命令照抄即可，签名表见 §14.3
     ├── requirements.txt              # 唯一第三方依赖 ddgs
     ├── evals/evals.json              # 评测集（40 个场景）
-    ├── references/                   # 5 份操作手册与配置指南
+    ├── references/                   # 9 份操作手册与配置指南
     └── scripts/
         ├── research.py               # 主入口（--probe / --env-check / --plan-only / --source-query…）
         ├── router.py                 # 三级级联路由 Rule → Semantic → LLM
@@ -421,7 +421,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 142 个测试文件 / 1453 个用例
+        └── tests/                    # 144 个测试文件 / 1464 个用例
 ```
 
 ## 测试
@@ -437,7 +437,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **1503 项**（内核 1453 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **1514 项**（内核 1464 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
