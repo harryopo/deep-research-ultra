@@ -59,8 +59,8 @@ def test_demote_downgrades_only_misses_and_leaves_trace(tmp_path):
     # 报告同步
     rep = report.read_text(encoding='utf-8')
     assert '〔this fragment never existed' in rep and '『this quote exists' in rep
-    # 留痕
-    trace = led / 'injection-regrade.jsonl'
+    # 留痕（v6.115：工程降级走 ops 留账，与注入留痕分 schema）
+    trace = led / 'ops-regrade.jsonl'
     assert trace.exists() and '--demote' in trace.read_text(encoding='utf-8')
     # scope 注记
     assert '存档通道错配' in e.get('scope', '')

@@ -5,7 +5,75 @@
 
 ---
 
-## v6.114.0（2026-10-31）— 第二轮基准缺陷收口：--demote 收进 skill + guard 自指第二例 + B9 引文通道=存档通道
+## v6.116.0（2026-10-31）— 审计遗留收口：来源表 URL 去重复用编号 + 同底层调研拒升
+
+**背景**：专项审计 P2/P1 各一条，收口最后两项可机械实现的遗留。
+
+### ①primary_index 按 URL 复用（ledger.export_json）
+
+同一 URL 被多条 claim 各登记一次时（R2 实证：Gartner 40% 新闻稿 [16] verified /
+[106] pending 两行并存、状态互相矛盾），export_json 维护 url→编号映射：**同 URL
+复用首次编号**，后续条目标 `duplicate_of`。skeleton 登记表同 URL 只渲染一行。
+效果：同一事实在登记表只可能有一行一个状态——矛盾不再可能并存。
+
+### ②same_underlying_survey: true 拒升（ledger.set_status 第四拒）
+
+同一份底层调研的两个转载/报道（NeuBird infrazen+Businesswire 例）：数字口径天然
+一致，"两个不同域名的来源"是假的独立互证。scope 标 `same_underlying_survey: true`
+的 claim 拒升 verified（与待办标记拒/注入拒/待补档拒同列），指路：找另一份独立
+调研，或维持 pending 如实标注。派单模板 B8 同步该条款。
+
+### 新增测试
+
+`tests/test_v6116_dedupe_and_survey.py` 3 项：export_json 同 URL 复用编号+duplicate_of
+标记、登记表同 URL 单行、same_underlying_survey 拒升且状态不动。全量 **1527 项**
+（内核 1477＋壳 50）。
+（2026-10-31）— 专项审计收口：档 A 判据缺口修补 + 骨架要素 diff 门 + 六项工程修正
+
+**背景**：专项审计 Agent（skeptic 立场，独立审视两轮基准产物）交回 2 P0 + 7 P1 + 9 P2。
+P0-1（AI Act 日期）经官方源核实为**审计误报驳回**（Art.14 对 Annex III 的适用日正是
+2027-12-02；2026-08-02 是一般适用日）——**元教训：审计结论同样要核实**。其余本轮收口。
+
+### ①档 A 判据缺口修补（审计 P1 实证：c-agent-para-01）
+
+核心引文已降级〔…——存档通道错配，待补档〕的 claim，来源数再多也能升 verified——
+"引文没存档的已核实"。set_status 新增第三拒：text/scope 含"待补档"标记 → 拒升并指路
+（先补存档→--text 移除标记→重跑）。与 v6.42 待办标记拒、v6.56 L3 注入拒同列。
+
+### ②校验门骨架要素 diff（warnings 级）
+
+骨架模板承诺的"时间线"两轮报告均缺失但照盖。时间线可按类型裁剪（v6.51 明文）——
+所以是 **warning 不是阻断**，但"裁剪了要留痕"：缺时间线且无裁剪说明 → warning；
+对比类报告结论段缺成本/风险/优先级 ≥2 项 → warning（四要素）。
+
+### ③human 骨架状态标记（审计 P1：人读版把 pending 写成确定事实）
+
+`--audience human` 的要点行：verified→〔已验证〕、conflict→〔来源冲突〕、
+pending→〔单源待验证〕/〔双源已挂载，待 Lead 交叉裁决〕（按 scope 的 dual_source 区分）。
+润色时状态标记必须保留或如实转述。
+
+### ④六项工程修正
+
+- guard/validate 白名单补 `.mimosa/`（宿主钩子状态）与 `report-human-draft.md`
+  （--audience human 产物）——**自指第二例**（canary.txt 同谱系）
+- --demote 留账改名 `ops-regrade.jsonl`：工程降级操作与注入留痕分 schema
+- session_id 空串修复：`--session ./ledger` 相对路径下 `sess.name` 为空——resolve 后
+  回填 run 目录名（R2 实证 session_id=""）
+- verify_quotes 自带 UTF-8 reconfigure（Windows GBK 控制台直跑必崩，审计实测）
+- SKILL.md schema 区声明 **ledger.jsonl 唯一权威账本**（维度分片 JSON 仅为取证缓存——
+  R2 双写分裂实证：同一 claim 分片 pending / 权威 verified 并存）
+- 派单模板 A5b：0 注入也要建空留痕账（"没创建"≠"没事件"，R2 三维度缺留痕账）
+
+### 新增测试
+
+`tests/test_v6114_demote_and_whitelist.py` 扩至含 guard 白名单/B9 断言；SKILL.md 压回
+**850 行**（852→850，E+F 声明压缩）。全量 **1524 项**（内核 1474＋壳 50）。
+
+### 审计待办（未收口，记 HANDOFF）
+
+④同一底层调研双作品判同（NeuBird 例，需内容级判同）；⑤来源表按 URL 去重（动 [N] 编号
+体系，影响面大）；⑩第三轮派单必答三问（中小企业/成本/中国市场）——随第三轮基准执行。
+（2026-10-31）— 第二轮基准缺陷收口：--demote 收进 skill + guard 自指第二例 + B9 引文通道=存档通道
 
 **背景**：第二轮基准实跑（run-20261031-r2，71 claim 盖章 197a50e6d4c9092a）暴露四个问题，本轮收口。
 

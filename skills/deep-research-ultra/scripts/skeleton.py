@@ -130,8 +130,15 @@ def _build_human_skeleton(data: dict, title: str) -> str:
             text = re.sub(r'\s+', ' ', text).strip()
             if len(text) > 140:
                 text = text[:140] + '…'
-            mark = '〔已验证〕' if c.get('status') == 'verified' else ''
-            lines.append(f'- {mark}{text}' if mark else f'- {text}')
+            st = c.get('status')
+            if st == 'verified':
+                mark = '〔已验证〕'
+            elif st == 'conflict':
+                mark = '〔来源冲突〕'
+            else:
+                # v6.115：pending 不再裸奔——审计发现人读版把单源线索写成确定事实
+                mark = '〔单源待验证〕' if 'dual_source=true' not in (c.get('scope') or '') else '〔双源已挂载，待 Lead 交叉裁决〕'
+            lines.append(f'- {mark}{text}')
         srcs: Dict[str, str] = {}
         for c in cs:
             for s in grouped.get(c['id'], []):
@@ -335,8 +342,15 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
 
     lines += ['## 来源', '', '| 编号 | Tier | 标题 | URL |',
               '|------|------|------|-----|']
-    for s in sources:
+    # v6.116：同 URL 只渲染一行（ledger 已复用 primary_index，duplicate_of 为标记）
+    seen_reg = set()
+    for s in sorted(sources, key=lambda x: x['primary_index']):
+        if s.get('duplicate_of') is not None:
+            continue
         url = str(s.get('url', '')).strip()
+        if url in seen_reg:
+            continue
+        seen_reg.add(url)
         head = str(s.get('title', '')).strip() or url
         lines.append(f"| [{s['primary_index']}] | {s.get('tier', '-')} "
                      f"| {head} | {url} |")

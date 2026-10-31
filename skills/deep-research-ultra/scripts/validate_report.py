@@ -392,6 +392,28 @@ def validate_report(report_md: str,
             f'仍有 {placeholders} 处【待写】占位——这是骨架不是报告（v6.14）：'
             '把该段写掉并删除标记，或按"一个 session 一轮"拆到下一轮')
 
+    # ---------- 校验 3c：骨架要素 diff（v6.115，审计 R2 发现）----------
+    # 骨架模板（references/report-skeleton.md）承诺的要素，报告里两轮都没有
+    # （"时间线"），校验门照盖。时间线可按信息需求类型裁剪（v6.51 明文）——
+    # 所以是 warning 不是阻断；但"裁剪了要留痕"：正文一行说明为什么没有。
+    if '时间线' not in report_md and '按信息需求类型裁剪' not in report_md \
+            and '时间线按类型裁剪' not in report_md:
+        report.warnings.append(
+            '骨架模板含「时间线」章节但报告没有，也没写裁剪说明——'
+            '按类型裁剪是合法的（v6.51），请在调研方法或结构处留一行说明')
+    # 对比类报告（含对比矩阵/基线-候选结构）的建议段须有四要素中的成本与优先级
+    if re.search(r'对比矩阵|候选方案|基线', report_md):
+        concl = ''
+        m = re.search(r'(?:^|\n)#{1,3}\s*结论与建议.*?(?=\n#{1,3}\s*\S|\Z)',
+                      report_md, re.S)
+        if m:
+            concl = m.group(0)
+        missing4 = [kw for kw in ('成本', '风险', '优先级') if kw not in concl]
+        if len(missing4) >= 2:
+            report.warnings.append(
+                f'对比类报告的结论段建议四要素缺 {missing4}——'
+                '每条优化建议应含：改什么/依据/成本与风险/优先级（P0-P2）')
+
     # ---------- 校验 5：执行摘要篇幅 ----------
     m = re.search(r'(?:^|\n)#{1,3}\s*(?:执行摘要|摘要)\s*\n(.*?)(?=\n#{1,3}\s*\S)', report_md, re.S)
     if m:

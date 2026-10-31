@@ -7,7 +7,7 @@
 - 会话时间区间：2026-10-06 至 2026-10-11（上一轮 10-03 至 10-04 见第 10 节版本记录）
 - 核心目标与交付范围：DRUX_RETRIEVER 检索器热切换（v6.57.0）→ L3 基准重放评测＋compare 分析插槽（v6.58.0）→ 包清理（18 份开发期文档移入 `docs/dev/`，CHANGELOG 3565→521 行）→ 管线全线基准重放＋知识模式分析插槽（v6.59.0）→ 多轮持续对抗压测＋骨架阅读指南＋分析段写法（v6.60.0）→ 子 Agent 按角色配模型（v6.61.0）→ **系统体检与 P0 三条堵漏（v6.62.0）**
 - 核心模块：`scripts/{research,validate_report,skeleton,ledger}.py`、`references/report-types.md`、`tests/test_v6{58,59,60,61,62}_*.py`、`docs/dev/v6.62-系统体检报告.md`、`CHANGELOG.md`、`dist/`
-- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1524 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
+- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1527 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
 - 本次沉淀摘要：**系统体检**（8 维评判框架 + 实弹攻击实验，14 条问题清单落盘 `docs/dev/v6.62-系统体检报告.md`）＋ **P0 三条全堵**（v6.62.0）＋ **体检更正两条并修复**（v6.63.0）＋ **SKILL.md 信息架构重构**（手册搬走＋约束前置，v6.64.0）＋ P1 模型配档 ＋ 收口五件
 - `[V]` **2026-10-24 ZCode 会话（plan-b/continued-optimization 分支）v6.109.0**：setup-mcp.sh 解释器**探真身**（`find_python()` 逐候选 `-c 'import sys'` 真跑，Store 存根不再骗过 `command -v`；本机 Git Bash 实测 test_v6223 2 挂→10/10 过；EXEMPT 已登记）。**一次被过程门拦下的误判如实记档**：初稿把「SKILL.md 6.88 vs CHANGELOG v6.107」判成漂移做了追平＋防漂钉，preflight 实测登记门拦下，读回 `check_metadata` 判据 1 与 v6.97/v6.100 确认**间隔是纪律**（内核版本打包时才抬）——已全部撤回，测试文件留 why-not 注释。**⚠️ OpenCode 在途 v6.108 已 stash**：`git stash list` 见 `stash@{0}`（degrade notice dr-016 + evals dr-013 + 新测试文件），恢复用 `git stash pop`——恢复前先 rebase 到 plan-a/plugin-shell 最新（plan-b 分支已含 v6.109，注意测试计数与版本号会再动）
 
@@ -119,6 +119,7 @@
 - `P0` ~~校验门可被伪造链绕过／落盘崩溃／产出边界错位~~ ✅ 已落（v6.62.0，三条全堵，8 项新测试）
 - **阶段 2 剩余**（体检报告 §三）：~~`min-sources` 对齐铁律 6~~ ✅（v6.63.0，旋钮不再说谎）／~~CRAAP 耦合相关性~~ ✅（v6.63.0，不可判定时封顶 + `unrated`）／~~SKILL.md 瘦身到 ≤800 行~~ ✅（v6.111.0，1500→838 行；目标修正 ≤850——被 v6330 全命令签名块＋v6157 整块模板两份"每轮照抄"契约顶回）／~~跨平台首次配置（去 bash 依赖）~~ ✅（v6.112.0，代码层本就零 bash 依赖；7 处提示文案全部补 mcp_config_writer 等价路径，§13.1 补齐三条完整注册命令）——**阶段 2 全清**
 - **阶段 3**：宣传双数字（名义/实测可用，P1-6）→ probe 同族串行限流（P1-11）→ 测试口径拆分如实呈现（P2-13）→ **注入攻击端到端专项实验**（补框架第 3、6 维结论）
+- **v6.115 待办（2026-10-31 专项审计 Agent 产出，P0-1 已驳回、其余待修）**：①档 A 升级前置加"核心引文必须『』逐字命中 raw"（现状：核心引文降级〔〕的 claim 仍可 verified——c-agent-para-01 实证）；②校验门加"骨架要素清单 diff"（时间线章节两轮均缺失但照盖；对比类建议四要素未落位）；③skeleton --audience human 给 pending 要点注入状态标记（人读版把 pending 写成确定事实——R2 实证）；④"同一底层调研的双作品"（NeuBird infrazen+Businesswire）单独设档不计独立互证；⑤来源表按 URL 去重、跨维度同事实状态合并取高（Gartner 40% 在 adoption verified / trends pending 并存）；⑥维度 JSON 与 ledger.jsonl 双写分裂——声明 ledger.jsonl 唯一权威、维度 JSON 只做分片缓存；⑦injection 留痕文件列为派单交付物校验项（R2 三维度缺留痕账）；⑧工程降级操作（injection-regrade）另立 ops 留账，不与注入留痕混 schema；⑨session_id 空串回填 run 目录名；⑩第三轮派单必答子问题：中小企业适用性/采用成本绝对值/与中国运维市场关系
 - `P1` custom search engine 端点（"新增数据源不改代码"的完整目标，需引擎注册制重构）
 - `P2` L3 sha256＋语义分类器；L5 高危动作二次确认
 
@@ -126,7 +127,7 @@
 - 环境变量变更：`OPENALEX_MAILTO` 已 setx（复用 UNPAYWALL_EMAIL）；本会话内联 `OPENALEX_MAILTO="$UNPAYWALL_EMAIL"` 前缀仍需保留
 - **缺失 key 终局决策（2026-10-24 用户确认）**：`TAVILY_API_KEY`／`FIRECRAWL_API_KEY`／`SEARXNG_URL`／Semantic Scholar key **全部不配**（需注册或自建、边际价值低、S2 匿名限流且引用图谱已有 OpenAlex/Crossref 覆盖）。Phase 0 打印缺失清单后直接带缺口开跑，**不再逐项 AskUserQuestion**；若用户未来主动要求配某项，再单独走停等流程
 - 新增依赖：agent-reach v1.5.0（venv `~/.agent-reach-venv`）、yt-dlp 2026.08.19、bili-cli 0.6.2、mcporter 0.14.2（均免登录通道）
-- 测试命令：仓库根 `python run_all_tests.py`（**1524 项**＝内核 1474＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
+- 测试命令：仓库根 `python run_all_tests.py`（**1527 项**＝内核 1477＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
 - 完整回归：`run_all_tests.py`＋`research.py --probe`（实弹；**本机 2026-10-11 实测 25 引擎探测、14 个真出数据**——5 个 MCP 未配、2 个缺 key、S2 族 429、百度学术 403、Gitee 401）
 - 排查工具：`canary.py check`、`guard.py --session`、`verify_quotes.py --raw`、`agent-reach doctor`、`research.py --probe`
 - **交付门禁自查**（v6.62.0 起）：`validate_report.py` 不给 `--ledger` 一律判未通过且拒绝盖章——报告交付前必须带 `--ledger`，别为"过门"省略它
@@ -140,6 +141,7 @@
 - L3 标记只降级不删除；逐字对账不换字符形态；档 B 反查必须真换通道
 
 ## 10. 版本记录
+- 2026-10-31 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.116.0 审计遗留收口**：①`ledger.export_json` primary_index 按 URL 复用（同 URL 复用首次编号+duplicate_of 标记；skeleton 登记表同 URL 单行）——R2 实证"同 Gartner 40% 新闻稿 [16] verified / [106] pending 两行并存"的矛盾不再可能；②set_status 第四拒：scope 标 same_underlying_survey: true（同一底层调研的双报道）拒升 verified——NeuBird 双报道例，"两个域名"不等于"两份独立调研"；B8 模板同步。新增 test_v6116 3 项，全量 **1527**（内核 1477＋壳 50） · 标签：编号复用、矛盾不可能并存、假互证识别
 - 2026-10-31 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.114.0 第二轮基准缺陷收口**（R2 见 benchmarks/linux-ops/run-20261031-r2，71 claim 盖章 197a50e6d4c9092a，**验证率 54% vs 首轮 10%**——B8 双源互证实证生效）· **①verify_quotes --demote**：R2 里 Lead 手写降级脚本两次翻车（游标错吞文本、账本从分片重建），降级收进 skill 代码（折叠形态比对+统一游标+留痕+自动复核；微型账本单测复演）· **②guard 自指第二例**：DEFAULT_ALLOW 补 .mimosa/ 与 report-human-draft.md · **③B9 引文通道=存档通道**：41 段错配根因（引文来自渲染通道、raw 存 curl 壳页）写入派单模板，scratch/*.py 收尾清理固化，lessons 收事故行（含降级脚本翻车链）· **④PIN_ANCHORS 两表同步缺陷重复暴露**：relocate 脚本只认字典，元组表手动同步——两表合一记入待办 · 新增 test_v6114 4 项，全量 **1524**（内核 1474＋壳 50） · 标签：降级收进 skill、自指第二例、引文通道=存档通道、两表合一待办、ITU-T 待办
 - 2026-10-31 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.113.0 首轮基准实跑缺陷收口**（首轮基准见 benchmarks/linux-ops/run-20261031，79 claim 已盖章 c9a689fe3e045ac7）· **①搜狗转链当场展开**：`/link?url=` 是 JS 拼接+需搜索时会话 cookie（裸 curl 只拿 fankui 反爬页）；`_sogou_expand_links()` 同 Session 展开 `url+=` 片段，微信实测 5/5 出 mp.weixin.qq.com 真实 URL；知乎 link 端点已下线（404 稳定复现）静默回退不劣化 · **②维度内双源互证**：首轮 77 claim 跨域验证率仅 10%（子 Agent 各自独立取证），派单模板加硬要求——关键事实类 claim 同 claim 挂满两个不同作品 source（档 A 素材前置到取证时刻），lessons 收 10% 事故行 · **③--audience human**：双版形态固化（人读版草稿直出：零审计噪音/引文折叠不堆叠/verified 置顶〔已验证〕/本章来源清单；默认 agent 形态不动）。新增 test_v6113 4 项，全量 **1520**（内核 1470＋壳 50） · 标签：cookie 会话取证、档 A 素材前置、双版分工（账本 vs 文章）、实跑抓缺陷→当轮收口
 - 2026-10-31 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.112.0 跨平台首次配置收口**：盘点发现代码层零 bash 依赖——7 处 bash 引用全是提示文案（probe ×3／research ×4），把 Windows/无 bash 宿主引向 setup-mcp.sh 死路。改法是**双路径提示**不是删 bash：每处保留 `setup-mcp.sh --core`（test_probe/test_v6108 钉点字样原样保留），追加 mcp_config_writer 逐条注册等价路径；SKILL.md §13.1 补齐三条完整注册命令（open-websearch/arxiv/paper-search，arxiv 依赖 uvx）。新增 `tests/test_v6112_nobash_hints.py` 2 项（提示点邻近必须带等价路径＋§13.1 五要素），全量 **1516**（内核 1466＋壳 50） · 标签：文案级死路、双路径不是二选一、扫描式守卫防新增漏带

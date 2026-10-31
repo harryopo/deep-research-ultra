@@ -631,6 +631,9 @@ class ResearchLedger:
         已存在就不覆盖：init 幂等，started_at 不能被重跑刷成"刚刚"。
         """
         sess = self.root.parent if self.root.name == 'ledger' else self.root
+        sess = Path(sess).resolve()
+        # v6.115：resolve 防相对路径（--session ./ledger）下 sess.name 为空串——
+        # session_id 落成 ""，run 可追溯性全靠目录名硬撑（R2 基准实跑审计发现）
         marker = sess / 'session.json'
         if marker.exists():
             return
@@ -812,6 +815,18 @@ class ResearchLedger:
                                     '先去核实，再用 set-status --text 重写原文'
                                     '（去掉该标记），然后重跑本命令'))
                     continue
+                # v6.115：--demote 降级（〔…——存档通道错配，待补档〕）的 claim
+                # 不得升 verified——核心引文连 raw 都对不上，来源数再多也是
+                # "引文没存档的已核实"，审计 R2 抓到的判据缺口（c-agent-para-01 实证）。
+                # 补档后 scope/text 里的"待补档"消失，可重新升级。
+                _joint = (e.get('text', '') + ' ' + (e.get('scope') or ''))
+                if status == 'verified' and '待补档' in _joint:
+                    refused.append((e.get('id'),
+                                    '存在降级引文〔…——存档通道错配，待补档〕：'
+                                    '核心引文还没在 raw 里逐字落档。先按引文通道补存档'
+                                    '（引文通道=存档通道），再用 set-status --text 移除'
+                                    '待补档标记，然后重跑本命令'))
+                    continue
                 if status == 'verified':
                     # v6.56 L3/I4：命中注入模式的 claim 不得升 verified——注入内容
                     # 不能靠来源数洗白成已核实。只降级不删除：甄别后用 --text 重写
@@ -824,6 +839,16 @@ class ResearchLedger:
                                         '甄别后用 set-status --text 重写原文'
                                         '（重扫干净）再升级'))
                         continue
+                # v6.116：同一底层调研的双报道（scope 标 same_underlying_survey: true）
+                # 不算独立互证——两个作品转述同一份问卷/报告，数字口径天然一致，
+                # "来源数"是假的。第二手要是另一份独立调研。
+                if status == 'verified' and 'same_underlying_survey: true' in (
+                        (e.get('scope') or '')):
+                    refused.append((e.get('id'),
+                                    'scope 标了 same_underlying_survey: true：两个来源'
+                                    '是同一份底层调研的不同报道，不算独立互证。'
+                                    '找另一份独立调研，或维持 pending 如实标注'))
+                    continue
                 if status is not None:
                     e['status'] = status
                     e['promoted_at'] = _now()
@@ -1341,10 +1366,20 @@ class ResearchLedger:
         all_entries = self._all()
         claims = [e for e in all_entries if e.get('type') == 'claim']
         sources = []
-        for idx, e in enumerate(
-                (e for e in all_entries if e.get('type') == 'source'), start=1):
+        url_num: Dict[str, int] = {}
+        for e in (e for e in all_entries if e.get('type') == 'source'):
             e = dict(e)
-            e['primary_index'] = idx
+            key = (e.get('url') or '').strip()
+            # v6.116：同 URL 复用同一编号——同一新闻稿被两条 claim 各登记一次时，
+            # 登记表不再出现两行同 URL、状态互相矛盾的编号（R2 审计实证：
+            # Gartner 40% 一侧 verified 一侧 pending）。
+            if key and key in url_num:
+                e['primary_index'] = url_num[key]
+                e['duplicate_of'] = url_num[key]
+            else:
+                e['primary_index'] = len(url_num) + 1
+                if key:
+                    url_num[key] = e['primary_index']
             sources.append(e)
         data = {
             'exported_at': _now(),

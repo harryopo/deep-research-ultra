@@ -111,11 +111,11 @@ CLAIMED = [
     ("research.py", 1175, "compare", ">"),       # craap_score['total'] >= min_score
     ("research.py", 1708, "compare", ">="),      # len(content) > 500
     ("research.py", 1708, "const", "501"),       # content[:500]
-    ("ledger.py", 973, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
-    ("ledger.py", 973, "boolop", "and"),         # ... or ... -> and
-    ("ledger.py", 1422, "compare", ">="),        # len(val) > 1 -> >= 1
-    ("ledger.py", 1422, "const", "2"),           # len(val) > 1 -> > 2
-    ("ledger.py", 1422, "boolop", "or"),         # and -> or
+    ("ledger.py", 998, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
+    ("ledger.py", 998, "boolop", "and"),         # ... or ... -> and
+    ("ledger.py", 1457, "compare", ">="),        # len(val) > 1 -> >= 1
+    ("ledger.py", 1457, "const", "2"),           # len(val) > 1 -> > 2
+    ("ledger.py", 1457, "boolop", "or"),         # and -> or
     # validate_report.py：13 个边界一次没被跑过（v6.91 掐断在 67/87，
     # 掐掉的正是这个文件）。v6.92 加 --only 才第一次跑出 50.0%。
     # 未钉住的 7 条按类型：incl 4/5、thresh 2/3、len 1/2；guard 0/3。
@@ -124,8 +124,8 @@ CLAIMED = [
     ("validate_report.py", 231, "const", "3"),       # level > 2
     ("validate_report.py", 251, "compare", ">"),     # chars >= MIN_OWN_SECTION_CHARS
     ("validate_report.py", 257, "compare", "!="),    # key == 'bluf'
-    ("validate_report.py", 686, "const", "2"),       # sum(1 for ...)
-    ("validate_report.py", 689, "compare", ">"),     # low_ratio >= 0.3
+    ("validate_report.py", 708, "const", "2"),       # sum(1 for ...)
+    ("validate_report.py", 711, "compare", ">"),     # low_ratio >= 0.3
     # tier.py：全量实跑 87 个变异跑完后剩下的 5 条未钉，其中 4 条在这里。
     # 逐条实测之后：L133 与 L250 是真缺口，L135 两条是等价变异。
     ("tier.py", 133, "compare", ">"),        # len(parts) >= 3
@@ -143,7 +143,7 @@ CLAIMED = [
     ("research.py", 1117, "compare", "in"),   # 同上（降级链那份拷贝）
     ("research.py", 1234, "compare", "is"),   # ledger is not None -> is None
     ("ledger.py", 587, "const", "3"),         # max_retries=2 -> 3
-    ("ledger.py", 1017, "boolop", "or"),      # type=='source' and claim_id -> or
+    ("ledger.py", 1042, "boolop", "or"),      # type=='source' and claim_id -> or
 ]
 
 # 等价变异：改了但行为不变，**不该**被任何测试抓到。
@@ -369,9 +369,9 @@ PIN_ANCHORS = {
     ('ledger.py', 219): "sub = host[:-len('.stackexchange.com')] if len(host) > len('stackexchange.com') else ''",
     ('ledger.py', 366): "if seg[0] in ('blob', 'tree', 'raw', 'resolve') and len(seg) > 1:",
     ('ledger.py', 587): 'raw = _http_get(url, timeout=45, max_retries=2)',
-    ('ledger.py', 973): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
-    ('ledger.py', 1017): "if e.get('type') == 'source' and e.get('claim_id'):",
-    ('ledger.py', 1422): "if len(val) > 1 and val.startswith('-'):",
+    ('ledger.py', 998): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
+    ('ledger.py', 1042): "if e.get('type') == 'source' and e.get('claim_id'):",
+    ('ledger.py', 1457): "if len(val) > 1 and val.startswith('-'):",
     ('research.py', 405): 'if min_relevance <= 0:',
     ('research.py', 412): 'strong = [r for r in results if _relevance(r) >= min_relevance]',
     ('research.py', 422): 'needed = max(1, min(target_count, 5))',
@@ -418,8 +418,8 @@ PIN_ANCHORS = {
     ('validate_report.py', 231): 'if level > 2:',
     ('validate_report.py', 251): 'if chars >= MIN_OWN_SECTION_CHARS and cites == 0:',
     ('validate_report.py', 257): "if key == 'bluf' and chars >= MIN_OWN_SECTION_CHARS:",
-    ('validate_report.py', 686): "low = sum(1 for s in sources if s.get('tier') == 4)",
-    ('validate_report.py', 689): 'if low_ratio >= 0.3:',
+    ('validate_report.py', 708): "low = sum(1 for s in sources if s.get('tier') == 4)",
+    ('validate_report.py', 711): 'if low_ratio >= 0.3:',
     ('verify_quotes.py', 61): 'def quoted_spans(text, floor=2):',
     ('verify_quotes.py', 69): 'if frag and frag not in out:',
     ('verify_quotes.py', 75): 'return [f for f in quoted_spans(text) if len(f) >= min_len]',
