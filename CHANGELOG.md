@@ -5,6 +5,105 @@
 
 ---
 
+## v6.114.0（2026-10-31）— 第二轮基准缺陷收口：--demote 收进 skill + guard 自指第二例 + B9 引文通道=存档通道
+
+**背景**：第二轮基准实跑（run-20261031-r2，71 claim 盖章 197a50e6d4c9092a）暴露四个问题，本轮收口。
+
+### ①verify_quotes --demote：降级收进 skill 自己的代码
+
+R2 里 41 段引文因"引文来自渲染通道、raw 存 curl 壳页"逐字 MISS，Lead 手写降级脚本
+**两次翻车**（正则替换游标错吞命中段之间的整段文本，账本被迫从分片重建）——同一条教训
+v6.111 的迁移事故刚记过档。修法：`--demote` 参数把降级收进 verify_quotes 自己——折叠
+形态比对定位 MISS 段、统一游标推进（每段先带段前文本）、原位 `『X』→〔X——存档通道错配，
+待补档〕`、写 injection-regrade.jsonl 留痕、自动复核并报告剩余 MISS。**命中段零误伤、
+零文本丢失**（微型账本单测复演全流程）。
+
+### ②guard 自指第二例：白名单补 .mimosa 与 report-human-draft.md
+
+canary.txt 自指（v6.113 修过）之后第二例：宿主钩子状态目录 `.mimosa/` 与
+`--audience human` 的骨架产物 `report-human-draft.md` 每次 validate 都被报"未申报文件"。
+guard DEFAULT_ALLOW 补两项。
+
+### ③B9 引文通道=存档通道（派单模板）+ scratch 收尾固化
+
+41 段错配的根因。派单模板 B 段新增：**『』引文取自哪个通道（curl/WebFetch/WebSearch
+快照），raw 就存同一通道的输出**；收尾清空 scratch/*.py（R2 的 9 个遗留取证脚本被
+Mimosa 收尾复查点名路径穿越/SSRF）。lessons 收通道错配事故行（含降级脚本翻车链）。
+
+### 其他
+
+- PIN_ANCHORS 字典+元组表 8 条随 verify_quotes 行号平移重定位（relocate 脚本只认字典的
+  缺陷再次确认——元组表要手动同步，v6.112 教训重复暴露，两表合一记入待办）。
+- ITU-T Y.3550 标准号两轮基准均未一手复核（webdesk.itu.int 不可公网解析）——首轮
+  verified 结论在 R2 如实降级为线索。待办：ITU 官方目录页接入引擎。
+
+### 新增测试
+
+`tests/test_v6114_demote_and_whitelist.py` 4 项：--demote 全流程（MISS 降级/命中零误伤/
+留痕/scope 注记）、不带 --demote 文件不动、guard 白名单两断言、模板 B9+scratch 清理。
+全量 **1524 项**（内核 1474＋壳 50）。
+（2026-10-31）— 首轮基准实跑缺陷收口：搜狗转链展开 + 维度内双源互证 + --audience human
+
+**背景**：2026-10-31 首轮基准实跑（Linux 运维主题，7 维度 79 claim，见 benchmarks/linux-ops/）
+暴露四个管线缺陷，本轮收口三个（第四个"维度内验证率低"由②根治）。
+
+### ①搜狗转链当场展开（engines/cn_sources.py）
+
+根因：`/link?url=` 转链是 JS 拼接跳转且**需要搜索时种下的会话 cookie**（SNUID/SUID）——
+裸 curl 只会拿到 fankui 反爬反馈页；等取证时再去打开，token 已过期＝"搜狗跳转链接已失效"，
+中文正文永远取不到（首轮基准的中文面证据短板即此）。修法：`_sogou_expand_links()` 在
+search() 内部用同一 curl_cffi Session 逐条展开 `url += '片段'` 拼接；单条失败静默保留
+转链原样；无 curl_cffi 时整体跳过（引擎仍可用）。**实测：微信 5/5 展开出 mp.weixin.qq.com
+真实 URL**；知乎的 link 端点已下线（404 稳定复现，cookie/Referer 齐全仍拒）——知乎静默
+回退不劣化，如实记录。
+
+### ②维度内双源互证（派单模板 + 事故档案）
+
+根因：7 个子 Agent 各自独立取证，维度内一源一证，77 条 claim 跨域验证率仅 10%——
+归并阶段 Lead 无源可交叉（v6.44 的 110 条卡 pending 同款教训）。修法：派单模板
+【任务：四步】筛选步加硬要求——**关键事实类 claim（数字/日期/排名/厂商宣称）登记时
+同 claim 挂满两个不同作品的 source**（档 A 素材前置到取证时刻）；做不到的 scope 标
+`dual_source: false`。lessons 纪律表收 10% 事故行。
+
+### ③--audience human：双版形态固化进骨架
+
+首轮交付的人读版（report-human.md）为手写；本轮把形态固化：`skeleton.py --audience human`
+直出人读版草稿——无 [N] 编号/登记表/scope/⚠️，按主题给要点短句（『引文』折叠为
+"（引文见审计版）"且**连续折叠合并不堆叠**）＋本章来源清单＋【待写：叙事】标记；
+verified 条目标〔已验证〕置顶。润色纪律写进骨架头：不得引入账本没有的数字。
+默认 agent 形态一字不动。
+
+### 新增测试
+
+`tests/test_v6113_benchmark_fixes.py` 4 项：转链接线（两引擎×2）/双源要求在模板与事故档案/
+human 骨架零审计噪音+折叠不堆叠+默认形态回归。全量 **1520 项**（内核 1470＋壳 50）。
+
+---
+（2026-10-31）— 跨平台首次配置收口：7 处 setup-mcp.sh 提示全部补无 bash 等价路径
+
+**触发这次改动的事实**：体检阶段 2 最后一项「跨平台首次配置（去 bash 依赖）」。盘点发现
+**代码层从来没有一处"调用 bash 执行"的依赖**——7 处 bash 引用全是**提示文案**
+（probe.py ×3、research.py ×4），把 Windows / 无 bash 宿主的用户引向
+`setup-mcp.sh` 这条跑不通的路；而 `mcp_config_writer.py` 本来就是完整等价物
+（直接写 .mcp.json，不依赖任何宿主 CLI，v6.1 立项的理由正是这个）。
+
+### 改法：双路径提示，不是删 bash
+
+每处提示保留 `setup-mcp.sh --core`（有 bash 时仍是最快路径，test_probe/test_v6108
+的钉点字样原样保留），追加"无 bash/Windows：用 scripts/mcp_config_writer.py
+逐条注册（等价命令见 SKILL.md §13.1）"。SKILL.md §13.1 补齐三条完整注册命令
+（open-websearch/arxiv/paper-search，arxiv 依赖 uvx 缺 uv 跳过该条而非失败），
+无 bash 用户在 SKILL.md 里就能抄到全套。
+
+### 新增测试
+
+`tests/test_v6112_nobash_hints.py` 2 项：①扫描 probe.py/research.py 源码，
+每个 `setup-mcp.sh` 出现点的邻近窗口必须带 `mcp_config_writer`（将来新增提示
+漏带等价路径会红）；②SKILL.md §13.1 保有完整等价命令五要素。
+全量 **1516 项**（内核 1466＋壳 50）。
+
+---
+
 ## v6.111.0（2026-10-31）— SKILL.md 瘦身 1500→850 行：查阅型内容全部落 references/，执行约束一寸不动
 
 **触发这次改动的事实**：体检报告阶段 2 点名「SKILL.md 瘦身到 ≤800 行」。v6.64 那轮把 1942 搬到 1500（搬手册＋约束前置），本轮把剩下的"查阅型内容"全部搬完：**1500 → 838 行**。目标原定 ≤800，实测被两份"每轮照抄"契约顶回（详见下），修正为 **≤850**——削足适履去凑一个整数，比多 38 行更坏。v6.64 立下的全部结构性钉点（〇.5/〇.6/〇.7 前 200 行＋不减一行、playbooks ≥5 处引用）实测无一破坏。

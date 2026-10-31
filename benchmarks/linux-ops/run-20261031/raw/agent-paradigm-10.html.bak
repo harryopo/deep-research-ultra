@@ -1,0 +1,252 @@
+URL: https://export.arxiv.org/api/query?search_query=all:%22ITBench%22&max_results=3
+FINAL_URL: https://export.arxiv.org/api/query?search_query=all:%22ITBench%22&max_results=3
+CONTENT_TYPE: application/atom+xml; charset=utf-8
+----
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Mk6tWLz47mmOnzph6lJ2mHYm7h0</id>
+  <title>arXiv Query: search_query=all:"ITBench"&amp;id_list=&amp;start=0&amp;max_results=3</title>
+  <updated>2026-10-31T06:07:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22ITBench%22&amp;start=0&amp;max_results=3&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <opensearch:totalResults>5</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2502.05352v1</id>
+    <title>ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks</title>
+    <updated>2025-02-07T21:46:52Z</updated>
+    <link href="https://arxiv.org/abs/2502.05352v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.05352v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Realizing the vision of using AI agents to automate critical IT tasks depends on the ability to measure and understand effectiveness of proposed solutions. We introduce ITBench, a framework that offers a systematic methodology for benchmarking AI agents to address real-world IT automation tasks. Our initial release targets three key areas: Site Reliability Engineering (SRE), Compliance and Security Operations (CISO), and Financial Operations (FinOps). The design enables AI researchers to understand the challenges and opportunities of AI agents for IT automation with push-button workflows and interpretable metrics. ITBench includes an initial set of 94 real-world scenarios, which can be easily extended by community contributions. Our results show that agents powered by state-of-the-art models resolve only 13.8% of SRE scenarios, 25.2% of CISO scenarios, and 0% of FinOps scenarios. We expect ITBench to be a key enabler of AI-driven IT automation that is correct, safe, and fast.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-07T21:46:52Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Saurabh Jha</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Rohan Arora</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yuji Watanabe</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Takumi Yanagawa</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yinfang Chen</name>
+      <arxiv:affiliation>University of Illinois at Urbana-Champaign</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jackson Clark</name>
+      <arxiv:affiliation>University of Illinois at Urbana-Champaign</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Bhavya Bhavya</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Mudit Verma</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Harshit Kumar</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hirokuni Kitahara</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Noah Zheutlin</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Saki Takano</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Divya Pathak</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Felix George</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Xinbo Wu</name>
+      <arxiv:affiliation>University of Illinois at Urbana-Champaign</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Bekir O. Turkkan</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Gerard Vanloo</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Michael Nidd</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ting Dai</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Oishik Chatterjee</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pranjal Gupta</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Suranjana Samanta</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pooja Aggarwal</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Rong Lee</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pavankumar Murali</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jae-wook Ahn</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Debanjana Kar</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ameet Rahane</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Carlos Fonseca</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Amit Paradkar</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yu Deng</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pratibha Moogi</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Prateeti Mohapatra</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Naoki Abe</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Chandrasekhar Narayanaswami</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tianyin Xu</name>
+      <arxiv:affiliation>University of Illinois at Urbana-Champaign</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Lav R. Varshney</name>
+      <arxiv:affiliation>University of Illinois at Urbana-Champaign</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ruchi Mahindru</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anca Sailer</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Laura Shwartz</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Daby Sow</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nicholas C. M. Fuller</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ruchir Puri</name>
+      <arxiv:affiliation>IBM</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.08590v1</id>
+    <title>Auditable Graph-Guided Root Cause Analysis for Kubernetes Incidents</title>
+    <updated>2026-06-07T12:05:09Z</updated>
+    <link href="https://arxiv.org/abs/2606.08590v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.08590v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Kubernetes incidents are diagnosed reliably only when a root-cause system's reported gains come from incident evidence rather than scenario-specific shortcuts. We present Graph Traversal Agent, a graph-guided RCA agent that combines LLM reasoning with specialized tools. The model reasons over a typed evidence graph, while deterministic graph and tool operations collect evidence, bound the search, and check proposed verdicts. We map operational constraints, including read-only evidence collection, propagation-aware diagnosis, bounded execution, and independently validated verdicts, to a typed incident graph, a LangGraph traversal state machine, and a separate validation stage. On ITBench snapshots scored by one fixed qwen-plus judge, the audited system raises root-cause-entity F1 over an earlier iteration of the same system from 0.6087 to 0.9130 on a 23-scenario common subset. A prompt-level ablation separates prompt-tuned gains from gains that survive once scenario-specific hints are removed: the stripped-prompt configuration retains 0.6958 F1 on a 19-scenario subset. The surviving gain concentrates on ChaosMesh scenarios whose ground-truth root cause is the injected fault object already present in the evidence graph, so we report it as benchmark-coupled rather than broad cross-cluster RCA evidence. Lightweight checks, including same-judge comparison, prompt-level ablation, cascade-source checking, and a telemetry no-leak test, mark claims as supported, pending, or out of scope. We scope the work to ITBench OpenTelemetry-demo snapshots. Live-cluster trials served as an engineering stress test, but alert state and trace availability did not stay stable enough for controlled scoring, so we make no production-readiness or mean-time-to-repair claim.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-07T12:05:09Z</published>
+    <arxiv:comment>8 pages, 1 figure. Preprint</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Anastasiia Kuvshinova</name>
+    </author>
+    <author>
+      <name>Seungmin Jin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.24804v1</id>
+    <title>StarHarness: Evolving Harnesses with Stratified Search for Enterprise Environments</title>
+    <updated>2026-08-25T16:48:05Z</updated>
+    <link href="https://arxiv.org/abs/2608.24804v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.24804v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present StarHarness, a framework for evolving environment-specific agent harnesses while keeping model weights fixed. The evolved harness can include prompt and task framing, tool interfaces, skills, MCP-backed providers, subagent structure, and agent-loop configuration. StarHarness constructs a compact evolution pool by stratifying tasks according to baseline failure behavior, separates proposer-visible search tasks from proposer-hidden selection tasks, and reserves held-out tasks for evaluating generalization. Across ITBench SRE, EnterpriseOps-Gym ITSM, and AutomationBench Finance, harness evolution improves full-benchmark performance by 20-35 percentage points over the default harness after 4-12 accepted changes per environment. These gains persist on tasks excluded from evolution and transfer without re-evolution across GPT and Qwen model families. Trace analysis links the improvements to interface repairs, environment conventions, and operational knowledge that compresses search, with fewer false-positive diagnoses and shorter trajectories in several settings. StarHarness therefore offers a practical way to reduce persistent model-environment mismatch in tool-rich enterprise tasks.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-25T16:48:05Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Esakkivel Esakkiraja</name>
+    </author>
+    <author>
+      <name>Denis Akhiyarov</name>
+    </author>
+    <author>
+      <name>Vikas Yadav</name>
+    </author>
+    <author>
+      <name>Sai Rajeswar</name>
+    </author>
+    <author>
+      <name>Patrice Bechard</name>
+    </author>
+    <author>
+      <name>Sridhar Nemala</name>
+    </author>
+    <author>
+      <name>Sagar Davasam</name>
+    </author>
+  </entry>
+</feed>

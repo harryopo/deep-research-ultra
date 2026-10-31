@@ -1,0 +1,1706 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+  
+    
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="5fPGCLllnWrvFxH9QWI0l1TadV7byeEvfPcyK2VkS_s"/>
+    <meta name="google-site-verification" content="Rp5zp04IKW-s1IbpTOGB7Z6XY60oloZD5C3kTM-AiY4"/>
+
+    
+    
+    <meta name="generator" content="InvenioRDM 15.0"/>
+
+    
+    
+    
+      <meta  name="robots" content="noindex, nofollow">
+    
+  
+    <meta name="description" content="Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber&#39;s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes. Research Domain &amp; Specialization Track Master of Science in Information Technology (MSIT) — Site Reliability Engineering and Cloud Observability. Core Technical Highlights Empirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments. Four-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools. Mathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification. Multi-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling. Author Information Author: Sonu Kumar SinghRole: Senior Consultant Affiliation: Independent Researcher Publication Status: Preprint / Working Paper (MSIT AI &amp; Cloud Systems Research Series) Reproducibility &amp; Open Science All included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." />
+    <meta name="citation_title" content="AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters" />
+    <meta name="citation_author" content="Sonu Kumar Singh" />
+    <meta name="citation_doi" content="10.5281/zenodo.23513239" />
+    <meta name="citation_keywords" content="AIOps" />
+    <meta name="citation_keywords" content="causal root-cause analysis" />
+    <meta name="citation_keywords" content="Kubernetes observability" />
+    <meta name="citation_keywords" content="eBPF kernel telemetry" />
+    <meta name="citation_keywords" content="OpenTelemetry" />
+    <meta name="citation_keywords" content="structural causal models" />
+    <meta name="citation_keywords" content="alert storm suppression" />
+    <meta name="citation_keywords" content="autonomous remediation" />
+    <meta name="citation_keywords" content="Cloud Computing" />
+    <meta name="citation_keywords" content="Artificial Intelligence" />
+    <meta name="citation_keywords" content="MSIT" />
+    <meta name="citation_keywords" content="Enterprise Systems" />
+    <meta name="citation_abstract_html_url" content="https://zenodo.org/records/23513239" />
+    <meta property="og:title" content="AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters" />
+    <meta property="og:description" content="Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber&#39;s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes. Research Domain &amp; Specialization Track Master of Science in Information Technology (MSIT) — Site Reliability Engineering and Cloud Observability. Core Technical Highlights Empirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments. Four-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools. Mathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification. Multi-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling. Author Information Author: Sonu Kumar SinghRole: Senior Consultant Affiliation: Independent Researcher Publication Status: Preprint / Working Paper (MSIT AI &amp; Cloud Systems Research Series) Reproducibility &amp; Open Science All included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." />
+    <meta property="og:url" content="https://zenodo.org/records/23513239" />
+    <meta property="og:site_name" content="Zenodo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@zenodo_org" />
+    <meta name="twitter:title" content="AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters" />
+    <meta name="twitter:description" content="Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber&#39;s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes. Research Domain &amp; Specialization Track Master of Science in Information Technology (MSIT) — Site Reliability Engineering and Cloud Observability. Core Technical Highlights Empirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments. Four-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools. Mathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification. Multi-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling. Author Information Author: Sonu Kumar SinghRole: Senior Consultant Affiliation: Independent Researcher Publication Status: Preprint / Working Paper (MSIT AI &amp; Cloud Systems Research Series) Reproducibility &amp; Open Science All included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." />
+    
+      <meta name="citation_pdf_url" content="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf"/>
+    <link rel="alternate" type="application/pdf" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf">
+    <link rel="item" type="application/pdf" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf">
+    
+    <link rel="alternate" type="image/png" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png">
+    <link rel="item" type="image/png" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png">
+    
+    <link rel="alternate" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx">
+    <link rel="item" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx">
+    
+    <link rel="alternate" type="image/png" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png">
+    <link rel="item" type="image/png" href="https://zenodo.org/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png">
+
+
+<link rel="canonical" href="https://zenodo.org/records/23513239">
+      
+      
+      <title>AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters | Zenodo</title>
+      <link rel="shortcut icon" type="image/x-icon" href="/static/favicon.ico"/>
+          <link rel="apple-touch-icon" sizes="120x120" href="/static/apple-touch-icon-120.png"/>
+          <link rel="apple-touch-icon" sizes="152x152" href="/static/apple-touch-icon-152.png"/>
+          <link rel="apple-touch-icon" sizes="167x167" href="/static/apple-touch-icon-167.png"/>
+          <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png"/>
+    
+      <link rel="stylesheet" href="/static/dist/css/6874.190253af05cded53.css" />
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+    
+  </head>
+
+  <body data-invenio-config='{"isMathJaxEnabled": "//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"}'  itemscope itemtype="http://schema.org/WebPage" data-spy="scroll" data-target=".scrollspy-target">
+      <a id="skip-to-main" class="ui button primary ml-5 mt-5 skip-link" href="#main">Skip to main</a>
+      <!--[if lt IE 8]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+      <![endif]-->
+    
+
+<div>
+  <header class="theme header">
+
+    <div class="outer-navbar">
+      <div class="ui container invenio-header-container">
+        <nav id="invenio-nav" class="ui inverted menu borderless p-0">
+          <div class="item logo p-0">
+                      <a class="logo-link" href="https://zenodo.org/">
+                      <img class="ui image rdm-logo"
+                            src="/static/images/invenio-rdm.svg"
+                            alt="Zenodo home"/>
+                    </a>
+          </div>
+
+          <div id="rdm-burger-toggle">
+            <button
+              id="rdm-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Menu"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="invenio-menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <nav
+            id="invenio-menu"
+            aria-labelledby="rdm-burger-menu-icon"
+            class="ui fluid menu borderless mobile-hidden"
+          >
+            <button
+              id="rdm-close-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Close menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+
+    
+    
+    
+      <div class="item p-0 search-bar">
+        <div id="header-search-bar" data-options='[{"key": "records", "text": "All Zenodo", "value": "/search"}]'>
+          <div class="ui fluid search">
+            <div class="ui icon input">
+              <input
+                autocomplete="off"
+                aria-label="Search records"
+                placeholder="Search records..."
+                type="text"
+                tabindex="0"
+                class="prompt"
+                value=""
+              >
+              <button class="ui icon button right-floated search" aria-label="Search">
+                <i aria-hidden="true" class="search icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+                  <div class="item">
+                    <a href="/communities">Communities</a>
+                  </div>
+
+              
+                <div class="item">
+                  <a href="/me/uploads">My dashboard</a>
+                </div>
+              
+              <div class="right menu item">
+    <form>
+      <a
+        href="/login/?next=/records/23513239"
+        class="ui button auth-button" aria-busy="false" aria-live="polite" aria-label="Log in"
+      >
+        <i class="sign-in icon auth-icon" aria-hidden="true"></i>
+        Log in
+      </a>
+      
+        <a href="/signup/" class="ui button signup">
+          <i class="edit outline icon"></i>
+          Sign up
+        </a>
+      
+    </form>
+              </div>
+          </nav>
+        </nav>
+      </div>
+    </div>
+      
+      
+    
+      
+    
+    
+      
+        <div class="ui info message top attached m-0 inv-banner" id="banner-100">
+          <div class="ui container">
+              <p><strong>Scheduled maintenance:</strong> On Tuesday, November 3rd, Zenodo will be unavailable between 08:00 and 08:15 UTC for an infrastructure upgrade.</p>
+          </div>
+        </div>
+      
+    
+  </header>
+</div>
+
+  <main id="main">
+    <div class="invenio-page-body">
+<span id="detail-share-btn-require-link-expiration"
+        data-share-btn-require-link-expiration='false'>
+
+  <section id="banners" class="banners" aria-label="Information banner">
+    <!-- COMMUNITY HEADER: hide it when displaying the submission request -->
+    
+      
+    
+    <!-- /COMMUNITY HEADER -->
+
+    <!-- PREVIEW HEADER -->
+    
+    <!-- /PREVIEW HEADER -->
+
+    
+  </section>
+
+
+  <div class="ui container">
+    <div class="ui relaxed grid mt-5">
+      <div class="two column row top-padded">
+
+        
+        <article
+          class="sixteen wide tablet eleven wide computer column main-record-content">
+          
+
+              
+
+              
+
+              <section id="record-info"
+                       aria-label="Publication date and version number">
+                <div class="ui grid middle aligned">
+                  <div class="two column row">
+                    <div class="left floated left aligned column">
+                      <span class="ui" title="Publication date">
+                        Published October 20, 2026
+                      </span>
+                      <span
+                        class="label text-muted"> | Version 1.0.0</span>
+                    </div>
+                    <div class="right floated right aligned column">
+
+                      
+                      
+                        
+                          
+                        
+                        
+                          
+                        
+                        <a href="/search?q=&amp;f=resource_type%3Apublication%2Binner%3Apublication-preprint"
+                           role="note"
+                           class="ui label horizontal small neutral mb-5"
+                           aria-label="Resource type"
+                        >
+                          Preprint
+                        </a>
+                      
+
+                      <span role="note"
+                            class="ui label horizontal small access-status open mb-5"
+                            data-tooltip="The record and files are publicly accessible."
+                            data-inverted=""
+                            aria-label="Access status"
+                      >
+                        
+                          <i class="icon unlock"
+                             aria-hidden="true"></i>
+                        
+                        <span
+                          aria-label="The record and files are publicly accessible.">
+                          Open
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="ui divider hidden"></div><section id="record-title-section"
+                       aria-label="Record title, authors and contributors">
+                <h1 id="record-title"
+                    class="wrap-overflowing-text">AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters</h1>
+
+                
+                  <section id="creatibutors"
+                           aria-label="Authors and contributors"><div class="ui grid">
+
+  
+    <div id="creators-section" class="row ui accordion affiliations">
+      <div class="sixteen wide mobile twelve wide tablet thirteen wide computer column">
+        <h3 class="sr-only">Authors/Creators</h3>
+        <ul class="creatibutors">
+          
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Independent Researcher">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Independent Researcher"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Sonu+Kumar+Singh%22"
+    >
+      <span class="creatibutor-name">Sonu Kumar Singh</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+        </ul>
+      </div>
+
+      
+        
+<div id="creators-affiliations-title"
+     class="ui sixteen wide tablet three wide computer column title right aligned bottom aligned">
+  <button class="ui affiliations-button trigger button mini mr-0"
+          aria-controls="creators-affiliations"
+          data-open-text="Show affiliations"
+          data-close-text="Hide affiliations"
+          aria-expanded="false"
+  >
+    Show affiliations
+  </button>
+</div>
+
+<section class="ui sixteen wide column content" id="creators-affiliations" aria-label="Affiliations for creators">
+  
+  <ul>
+    
+    <li data-affiliation-ref="1">
+      1.
+
+      
+
+      Independent Researcher
+    </li>
+    
+  </ul>
+
+</section>
+
+      
+    </div>
+  
+
+  
+
+</div>
+                  </section>
+                
+              </section>
+
+
+
+  <section id="description" class="rel-mt-2 rich-input-content" aria-label="Record description">
+    <h2 id="description-heading" class="sr-only">Description</h2>
+    
+    <div style="word-wrap: break-word;">
+      <p><strong>Abstract:</strong> Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber's uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes.</p>
+<h3>Research Domain &amp; Specialization Track</h3>
+<p>Master of Science in Information Technology (MSIT) &mdash; <em>Site Reliability Engineering and Cloud Observability</em>.</p>
+<h3>Core Technical Highlights</h3>
+<ul>
+  <li><strong>Empirical Production Case Studies:</strong> Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments.</li>
+  <li><strong>Four-Tier Reference Architecture:</strong> Formal specification from edge ingress to distributed hardware execution pools.</li>
+  <li><strong>Mathematical Formulation:</strong> Formally derived algorithmic and optimization models with closed-loop verification.</li>
+  <li><strong>Multi-Modal Benchmarking:</strong> Comparative empirical baselines under fault-injection and synthetic workload scaling.</li>
+</ul>
+<h3>Author Information</h3>
+<p><strong>Author:</strong> Sonu Kumar Singh<br><strong>Role:</strong> Senior Consultant<br>
+<strong>Affiliation:</strong> Independent Researcher<br>
+<strong>Publication Status:</strong> Preprint / Working Paper (MSIT AI &amp; Cloud Systems Research Series)</p>
+<h3>Reproducibility &amp; Open Science</h3>
+<p>All included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.</p>
+    </div>
+  </section>
+
+
+
+  
+    
+    
+    <section
+      id="additional-description-1"
+      class="rel-mt-2 rich-input-content"
+      aria-label="Notes"
+    >
+      <h2>
+        Notes
+        <span class="text-muted language">
+          
+        </span>
+      </h2>
+      
+      
+        <div class="ui message warning">
+          MSIT AI &amp; Cloud Systems Research Series. Track: Site Reliability Engineering and Cloud Observability.
+        </div>
+      
+    </section>
+  
+<section
+      id="record-files" class="rel-mt-2 rel-mb-3"
+      aria-label="Files"
+    ><h2 id="files-heading">Files</h2>
+            
+  <div class="ui accordion panel mb-10 open" href="#files-preview-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div
+        role="button"
+        id="files-preview-accordion-trigger"
+        aria-controls="files-preview-accordion-panel"
+        aria-expanded="true"
+        tabindex="0"
+        class="trigger"
+        aria-label="File preview"
+      >
+        <span id="preview-file-title">AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf</span>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+    <div
+      role="region"
+      id="files-preview-accordion-panel"
+      aria-labelledby="files-preview-accordion-trigger"
+      class="active content preview-container pt-0 open"
+    >
+      <div>
+        
+  
+  <iframe
+    title="Preview"
+    class="preview-iframe"
+    id="preview-iframe"
+    name="preview-iframe"
+    src="/records/23513239/preview/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf?include_deleted=0"
+    tabindex="-1"
+  >
+  </iframe>
+      </div>
+    </div>
+  </div>
+  <div class="ui accordion panel mb-10 open" href="#files-list-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div role="button" id="files-list-accordion-trigger" aria-controls="files-list-accordion-panel" aria-expanded="true" tabindex="0" class="trigger">
+        Files
+        <small class="text-muted"> (1.4 MB)</small>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+
+    <div role="region" id="files-list-accordion-panel" aria-labelledby="files-list-accordion-trigger" class="active content pt-0">
+      
+      <div>
+        
+  <table id="file-list-table" class="ui striped table files fluid open">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Size</th>
+        <th class>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx?download=1">AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:32d96876ef511c7695f13fe0d6625e7d
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>314.4 kB</td>
+          <td class="right aligned">
+            <span>
+              
+              <a role="button" class="ui compact mini button" href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf?download=1">AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:f25303fd390d95c52575539dabec9d3b
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>815.3 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/23513239/preview/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf?include_deleted=0" target="preview-iframe" data-file-key="AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png?download=1">AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:3a0bc4f4113142a3ea7e0a0ad088aba7
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>189.3 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/23513239/preview/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png?include_deleted=0" target="preview-iframe" data-file-key="AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png?download=1">AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:cfe531e97cf6d9426eec3188ed19dff0
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>82.8 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/23513239/preview/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png?include_deleted=0" target="preview-iframe" data-file-key="AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+    </tbody>
+  </table>
+      </div>
+    </div>
+  </div>
+
+    </section>
+              
+
+  <section id="additional-details" class="rel-mt-2" aria-label="Additional record details">
+
+
+
+
+
+
+  
+    
+      
+    
+      
+    
+      
+    
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+  
+    
+    
+    
+      <h2 id="record-details-heading">Additional details</h2>
+      <div class="ui divider"></div>
+    
+
+    
+      <div class="ui grid">
+        <div class="sixteen wide mobile four wide tablet three wide computer column">
+          <h3 class="ui header">Subjects</h3>
+        </div>
+        <div class="sixteen wide mobile twelve wide tablet thirteen wide computer column">
+          
+  <dl class="details-list">
+    
+      <dt class="ui tiny header">
+        Cloud Computing
+      </dt>
+      <dd>
+         http://id.loc.gov/authorities/subjects/sh2008004883
+      </dd>
+    
+      <dt class="ui tiny header">
+        Artificial Intelligence
+      </dt>
+      <dd>
+         http://id.loc.gov/authorities/subjects/sh85008180
+      </dd>
+    
+  </dl>
+
+        </div>
+      </div>
+    
+    <div class="ui divider"></div>
+  
+
+  </section>
+    
+    <section
+      id="citations-search"
+      data-record-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.23513239", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:23513239", "provider": "oai"}}'
+      data-record-parent-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.23513238", "provider": "datacite"}}'
+      data-citations-endpoint="https://zenodo-broker.web.cern.ch/api/relationships"
+      aria-label="Record citations"
+      class="rel-mb-1"
+    >
+    </section>
+  
+        </article>
+
+        
+        <aside class="sixteen wide tablet five wide computer column sidebar"
+               aria-label="Record details">
+          
+
+
+
+
+<section id="metrics" aria-label="Metrics" class="ui segment rdm-sidebar sidebar-container">
+
+
+<div class="ui tiny two statistics rel-mt-1">
+  
+  
+
+  <div class="ui statistic">
+    <div class="value">3</div>
+    <div class="label">
+      <i aria-hidden="true" class="eye icon"></i>
+      Views
+    </div>
+  </div>
+
+  <div class="ui statistic">
+    <div class="value">9</div>
+    <div class="label">
+      <i aria-hidden="true" class="download icon"></i>
+      Downloads
+    </div>
+  </div>
+</div>
+
+<div class="ui accordion rel-mt-1 centered">
+  <div class="title trigger" tabindex="0">
+    <i class="caret right icon" aria-hidden="true"></i>
+    <span
+      data-open-text="Show more details"
+      data-close-text="Show less details"
+    >
+      Show more details
+    </span>
+  </div>
+
+  <div class="content">
+    <table id="record-statistics" class="ui definition table fluid">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="right aligned">All versions</th>
+          <th class="right aligned">This version</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Views
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total views
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    3
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    3
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Downloads
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total downloads
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    9
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    9
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Data volume
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total data volume
+            </p>
+          </td>
+
+          <td data-label="All versions" class="right aligned">5.0 MB</td>
+          <td data-label="This version" class="right aligned">5.0 MB</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="text-align-center rel-mt-1">
+      <small>
+        <a href="https://zenodo.org/help/statistics">More info on how stats are collected....</a>
+      </small>
+    </p>
+  </div>
+
+</div>
+
+</section>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Versions</h2>
+  <div id="record-versions" class="ui segment rdm-sidebar bottom attached pl-0 pr-0 pt-0">
+    <div class="versions">
+      <div id="recordVersions" data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2026-10-20T21:21:44.887213+00:00", "custom_fields": {"legacy:subjects": [{"identifier": "http://id.loc.gov/authorities/subjects/sh2008004883", "term": "Cloud Computing"}, {"identifier": "http://id.loc.gov/authorities/subjects/sh85008180", "term": "Artificial Intelligence"}]}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "1868822", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/1868822/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:1868822", "self": "https://zenodo.org/api/users/1868822"}, "profile": {"affiliations": "Capgemini US LLC", "full_name": "Sonu Kumar Singh"}, "username": "sonukumar-singh", "verified_at": null}}}}, "files": {"count": 4, "enabled": true, "entries": {"AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx": {"access": {"hidden": false}, "checksum": "md5:32d96876ef511c7695f13fe0d6625e7d", "ext": "docx", "id": "d89483f9-3c70-4c04-a4b1-b80e2bfc52e5", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx"}, "metadata": {}, "mimetype": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "size": 314441, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf": {"access": {"hidden": false}, "checksum": "md5:f25303fd390d95c52575539dabec9d3b", "ext": "pdf", "id": "5eb28ebb-f089-4410-b9d2-cfac26b8e883", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/content", "iiif_api": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf", "iiif_canvas": "https://zenodo.org/api/iiif/record:23513239/canvas/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf", "iiif_info": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/info.json", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf"}, "metadata": {"height": 792, "width": 612}, "mimetype": "application/pdf", "size": 815309, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png": {"access": {"hidden": false}, "checksum": "md5:3a0bc4f4113142a3ea7e0a0ad088aba7", "ext": "png", "id": "b664b0a5-2bb9-43f0-95c9-1597effe1297", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png/content", "iiif_api": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png", "iiif_canvas": "https://zenodo.org/api/iiif/record:23513239/canvas/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png", "iiif_info": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png/info.json", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png"}, "metadata": {"height": 1420, "width": 2200}, "mimetype": "image/png", "size": 189315, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png": {"access": {"hidden": false}, "checksum": "md5:cfe531e97cf6d9426eec3188ed19dff0", "ext": "png", "id": "ba561cd3-7058-4a05-82fa-238199a083aa", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png/content", "iiif_api": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png", "iiif_canvas": "https://zenodo.org/api/iiif/record:23513239/canvas/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png", "iiif_info": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png/info.json", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png"}, "metadata": {"height": 1180, "width": 2100}, "mimetype": "image/png", "size": 82792, "storage_class": "L"}}, "order": [], "total_bytes": 1401857}, "id": "23513239", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/23513239/access", "access_grants": "https://zenodo.org/api/records/23513239/access/grants", "access_links": "https://zenodo.org/api/records/23513239/access/links", "access_request": "https://zenodo.org/api/records/23513239/access/request", "access_users": "https://zenodo.org/api/records/23513239/access/users", "communities": "https://zenodo.org/api/records/23513239/communities", "communities-suggestions": "https://zenodo.org/api/records/23513239/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.23513239", "draft": "https://zenodo.org/api/records/23513239/draft", "file_modification": "https://zenodo.org/api/records/23513239/file-modification", "files": "https://zenodo.org/api/records/23513239/files", "latest": "https://zenodo.org/api/records/23513239/versions/latest", "latest_html": "https://zenodo.org/records/23513239/latest", "media_files": "https://zenodo.org/api/records/23513239/media-files", "parent": "https://zenodo.org/api/records/23513238", "parent_doi": "https://doi.org/10.5281/zenodo.23513238", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.23513238", "parent_html": "https://zenodo.org/records/23513238", "preview_html": "https://zenodo.org/records/23513239?preview=1", "quota_increase": "https://zenodo.org/api/records/23513239/quota-increase", "request_deletion": "https://zenodo.org/api/records/23513239/request-deletion", "requests": "https://zenodo.org/api/records/23513239/requests", "reserve_doi": "https://zenodo.org/api/records/23513239/draft/pids/doi", "self": "https://zenodo.org/api/records/23513239", "self_doi": "https://doi.org/10.5281/zenodo.23513239", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.23513239", "self_html": "https://zenodo.org/records/23513239", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:23513239/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:23513239/sequence/default", "thumbnails": {"10": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E10,/0/default.jpg", "100": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E100,/0/default.jpg", "1200": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E1200,/0/default.jpg", "250": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E250,/0/default.jpg", "50": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E50,/0/default.jpg", "750": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E750,/0/default.jpg"}, "versions": "https://zenodo.org/api/records/23513239/versions"}, "media_files": {"count": 3, "enabled": true, "entries": {"AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "78dfc12d-102b-4c1a-b3d4-7d597522d3bb", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "5eb28ebb-f089-4410-b9d2-cfac26b8e883", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "5cd87827-996f-443b-83ff-c16c200e7fb1", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "b664b0a5-2bb9-43f0-95c9-1597effe1297", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "e28c9e12-d276-4954-9015-c6aeab4d4f75", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "ba561cd3-7058-4a05-82fa-238199a083aa", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}}, "order": [], "total_bytes": 0}, "metadata": {"additional_descriptions": [{"description": "MSIT AI \u0026amp; Cloud Systems Research Series. Track: Site Reliability Engineering and Cloud Observability.", "type": {"id": "notes", "title": {"de": "Anmerkungen", "en": "Notes"}}}], "creators": [{"affiliations": [{"name": "Independent Researcher"}], "person_or_org": {"family_name": "Sonu Kumar Singh", "name": "Sonu Kumar Singh", "type": "personal"}}], "description": "\u003cp\u003e\u003cstrong\u003eAbstract:\u003c/strong\u003e Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber\u0027s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes.\u003c/p\u003e\n\u003ch3\u003eResearch Domain \u0026amp; Specialization Track\u003c/h3\u003e\n\u003cp\u003eMaster of Science in Information Technology (MSIT) \u0026mdash; \u003cem\u003eSite Reliability Engineering and Cloud Observability\u003c/em\u003e.\u003c/p\u003e\n\u003ch3\u003eCore Technical Highlights\u003c/h3\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003cstrong\u003eEmpirical Production Case Studies:\u003c/strong\u003e Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eFour-Tier Reference Architecture:\u003c/strong\u003e Formal specification from edge ingress to distributed hardware execution pools.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eMathematical Formulation:\u003c/strong\u003e Formally derived algorithmic and optimization models with closed-loop verification.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eMulti-Modal Benchmarking:\u003c/strong\u003e Comparative empirical baselines under fault-injection and synthetic workload scaling.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003eAuthor Information\u003c/h3\u003e\n\u003cp\u003e\u003cstrong\u003eAuthor:\u003c/strong\u003e Sonu Kumar Singh\u003cbr\u003e\u003cstrong\u003eRole:\u003c/strong\u003e Senior Consultant\u003cbr\u003e\n\u003cstrong\u003eAffiliation:\u003c/strong\u003e Independent Researcher\u003cbr\u003e\n\u003cstrong\u003ePublication Status:\u003c/strong\u003e Preprint / Working Paper (MSIT AI \u0026amp; Cloud Systems Research Series)\u003c/p\u003e\n\u003ch3\u003eReproducibility \u0026amp; Open Science\u003c/h3\u003e\n\u003cp\u003eAll included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.\u003c/p\u003e", "languages": [{"id": "eng", "title": {"en": "English"}}], "publication_date": "2026-10-20", "publisher": "Zenodo", "resource_type": {"id": "publication-preprint", "title": {"de": "Preprint", "en": "Preprint"}}, "rights": [{"description": {"en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."}, "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title": {"en": "Creative Commons Attribution 4.0 International"}}], "subjects": [{"subject": "AIOps"}, {"subject": "causal root-cause analysis"}, {"subject": "Kubernetes observability"}, {"subject": "eBPF kernel telemetry"}, {"subject": "OpenTelemetry"}, {"subject": "structural causal models"}, {"subject": "alert storm suppression"}, {"subject": "autonomous remediation"}, {"subject": "Cloud Computing"}, {"subject": "Artificial Intelligence"}, {"subject": "MSIT"}, {"subject": "Enterprise Systems"}], "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters", "version": "1.0.0"}, "parent": {"access": {"owned_by": {"user": "1868822"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "23513238", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.23513238", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.23513239", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:23513239", "provider": "oai"}}, "revision_id": 5, "stats": {"all_versions": {"data_volume": 4977534.0, "downloads": 9, "unique_downloads": 9, "unique_views": 3, "views": 3}, "this_version": {"data_volume": 4977534.0, "downloads": 9, "unique_downloads": 9, "unique_views": 3, "views": 3}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "additional_descriptions": [{"description": "MSIT AI \u0026amp; Cloud Systems Research Series. Track: Site Reliability Engineering and Cloud Observability.", "type": {"id": "notes", "title_l10n": "Notes"}}], "created_date_l10n_long": "October 20, 2026", "creators": {"affiliations": [[1, "Independent Researcher", null]], "creators": [{"affiliations": [[1, "Independent Researcher"]], "person_or_org": {"family_name": "Sonu Kumar Singh", "name": "Sonu Kumar Singh", "type": "personal"}}]}, "custom_fields": {"legacy:subjects": [{"identifier": "http://id.loc.gov/authorities/subjects/sh2008004883", "term": "Cloud Computing"}, {"identifier": "http://id.loc.gov/authorities/subjects/sh85008180", "term": "Artificial Intelligence"}]}, "description_stripped": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber\u0027s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes.\n\nResearch Domain \u0026 Specialization Track\n\nMaster of Science in Information Technology (MSIT) \u2014 Site Reliability Engineering and Cloud Observability.\n\nCore Technical Highlights\n\n\n  \nEmpirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments.\n  \nFour-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools.\n  \nMathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification.\n  \nMulti-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling.\n\n\nAuthor Information\n\nAuthor: Sonu Kumar SinghRole: Senior Consultant\nAffiliation: Independent Researcher\nPublication Status: Preprint / Working Paper (MSIT AI \u0026 Cloud Systems Research Series)\n\nReproducibility \u0026 Open Science\n\nAll included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.", "is_draft": false, "languages": [{"id": "eng", "title_l10n": "English"}], "publication_date_l10n_long": "October 20, 2026", "publication_date_l10n_medium": "Oct 20, 2026", "resource_type": {"id": "publication-preprint", "title_l10n": "Preprint"}, "rights": [{"description_l10n": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.", "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title_l10n": "Creative Commons Attribution 4.0 International"}], "updated_date_l10n_long": "October 20, 2026", "version": "1.0.0"}, "updated": "2026-10-20T21:21:45.898401+00:00", "versions": {"index": 1, "is_latest": true}}' data-preview='false'>
+        <div class="rel-p-1"></div>
+        <div class="ui fluid placeholder rel-mr-1 rel-ml-1"></div>
+        <div class="header">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="sidebar-container">
+  <h2 class="ui small top attached header">External resources</h2>
+  <dl id="external-resource" aria-label="External resources" class="ui bottom attached segment rdm-sidebar external resource details-list">
+
+    <dt class="ui tiny header">Indexed in</dt>
+      <ul class="ui list no-bullet m-0">
+              <li class="item flex align-items-center">
+
+                
+                  <img class="ui image" src="/static/images/openaire.svg" alt="" width="32">
+                
+
+                <div class="content">
+                  <a
+                    class="header"
+                    href="https://explore.openaire.eu/search/result?pid=10.5281/zenodo.23513239"
+                    target="_blank"
+                    rel="noreferrer"
+                  >OpenAIRE
+                  </a>
+
+                  </div>
+              </li></ul></dl>
+</div>
+<div
+  id="sidebar-communities-manage"
+  data-user-communities-memberships='{}'
+  data-record-community-endpoint='https://zenodo.org/api/records/23513239/communities'
+  data-record-community-search-endpoint='https://zenodo.org/api/records/23513239/communities-suggestions'
+  data-record-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": [{"sortBy": "newest"}], "initialQueryState": {"filters": [], "hiddenParams": null, "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/23513239/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-record-user-community-search-endpoint=''
+  data-record-user-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordUserCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": [{"sortBy": "newest"}], "initialQueryState": {"filters": [], "hiddenParams": [["membership", "true"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/23513239/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-pending-communities-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "status", "field": "status", "title": "Status"}], "appId": "InvenioAppRdm.RecordRequests", "defaultSortingOnEmptyQueryString": [{"sortBy": "newest"}], "initialQueryState": {"filters": [], "hiddenParams": [["expand", "1"], ["is_open", "true"], ["type", "community-inclusion"], ["type", "community-submission"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}, {"text": "50", "value": 50}]}, "searchApi": {"axios": {"headers": {"Accept": "application/json"}, "url": "https://zenodo.org/api/records/23513239/requests", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}, {"sortBy": "newestactivity", "text": "Newest activity"}, {"sortBy": "oldestactivity", "text": "Oldest activity"}], "sortOrderDisabled": true}'
+  data-permissions='{"can_edit": false, "can_immediately_delete": false, "can_manage": false, "can_media_read_files": true, "can_moderate": false, "can_new_version": false, "can_read_files": true, "can_remove_community_from_record": false, "can_request_deletion": false, "can_review": false, "can_update_draft": false, "can_view": false, "removable_community_ids": []}'
+  data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2026-10-20T21:21:44.887213+00:00", "custom_fields": {"legacy:subjects": [{"identifier": "http://id.loc.gov/authorities/subjects/sh2008004883", "term": "Cloud Computing"}, {"identifier": "http://id.loc.gov/authorities/subjects/sh85008180", "term": "Artificial Intelligence"}]}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "1868822", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/1868822/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:1868822", "self": "https://zenodo.org/api/users/1868822"}, "profile": {"affiliations": "Capgemini US LLC", "full_name": "Sonu Kumar Singh"}, "username": "sonukumar-singh", "verified_at": null}}}}, "files": {"count": 4, "enabled": true, "entries": {"AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx": {"access": {"hidden": false}, "checksum": "md5:32d96876ef511c7695f13fe0d6625e7d", "ext": "docx", "id": "d89483f9-3c70-4c04-a4b1-b80e2bfc52e5", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.docx"}, "metadata": {}, "mimetype": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "size": 314441, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf": {"access": {"hidden": false}, "checksum": "md5:f25303fd390d95c52575539dabec9d3b", "ext": "pdf", "id": "5eb28ebb-f089-4410-b9d2-cfac26b8e883", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/content", "iiif_api": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf", "iiif_canvas": "https://zenodo.org/api/iiif/record:23513239/canvas/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf", "iiif_info": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/info.json", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf"}, "metadata": {"height": 792, "width": 612}, "mimetype": "application/pdf", "size": 815309, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png": {"access": {"hidden": false}, "checksum": "md5:3a0bc4f4113142a3ea7e0a0ad088aba7", "ext": "png", "id": "b664b0a5-2bb9-43f0-95c9-1597effe1297", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png/content", "iiif_api": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png", "iiif_canvas": "https://zenodo.org/api/iiif/record:23513239/canvas/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png", "iiif_info": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png/info.json", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png"}, "metadata": {"height": 1420, "width": 2200}, "mimetype": "image/png", "size": 189315, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png": {"access": {"hidden": false}, "checksum": "md5:cfe531e97cf6d9426eec3188ed19dff0", "ext": "png", "id": "ba561cd3-7058-4a05-82fa-238199a083aa", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png/content", "iiif_api": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png", "iiif_canvas": "https://zenodo.org/api/iiif/record:23513239/canvas/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png", "iiif_info": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png/info.json", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png"}, "metadata": {"height": 1180, "width": 2100}, "mimetype": "image/png", "size": 82792, "storage_class": "L"}}, "order": [], "total_bytes": 1401857}, "id": "23513239", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/23513239/access", "access_grants": "https://zenodo.org/api/records/23513239/access/grants", "access_links": "https://zenodo.org/api/records/23513239/access/links", "access_request": "https://zenodo.org/api/records/23513239/access/request", "access_users": "https://zenodo.org/api/records/23513239/access/users", "communities": "https://zenodo.org/api/records/23513239/communities", "communities-suggestions": "https://zenodo.org/api/records/23513239/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.23513239", "draft": "https://zenodo.org/api/records/23513239/draft", "file_modification": "https://zenodo.org/api/records/23513239/file-modification", "files": "https://zenodo.org/api/records/23513239/files", "latest": "https://zenodo.org/api/records/23513239/versions/latest", "latest_html": "https://zenodo.org/records/23513239/latest", "media_files": "https://zenodo.org/api/records/23513239/media-files", "parent": "https://zenodo.org/api/records/23513238", "parent_doi": "https://doi.org/10.5281/zenodo.23513238", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.23513238", "parent_html": "https://zenodo.org/records/23513238", "preview_html": "https://zenodo.org/records/23513239?preview=1", "quota_increase": "https://zenodo.org/api/records/23513239/quota-increase", "request_deletion": "https://zenodo.org/api/records/23513239/request-deletion", "requests": "https://zenodo.org/api/records/23513239/requests", "reserve_doi": "https://zenodo.org/api/records/23513239/draft/pids/doi", "self": "https://zenodo.org/api/records/23513239", "self_doi": "https://doi.org/10.5281/zenodo.23513239", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.23513239", "self_html": "https://zenodo.org/records/23513239", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:23513239/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:23513239/sequence/default", "thumbnails": {"10": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E10,/0/default.jpg", "100": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E100,/0/default.jpg", "1200": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E1200,/0/default.jpg", "250": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E250,/0/default.jpg", "50": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E50,/0/default.jpg", "750": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E750,/0/default.jpg"}, "versions": "https://zenodo.org/api/records/23513239/versions"}, "media_files": {"count": 3, "enabled": true, "entries": {"AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "78dfc12d-102b-4c1a-b3d4-7d597522d3bb", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "5eb28ebb-f089-4410-b9d2-cfac26b8e883", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "5cd87827-996f-443b-83ff-c16c200e7fb1", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Architecture.png.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "b664b0a5-2bb9-43f0-95c9-1597effe1297", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}, "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "e28c9e12-d276-4954-9015-c6aeab4d4f75", "key": "AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif", "links": {"content": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif/content", "self": "https://zenodo.org/api/records/23513239/files/AIOps_Autonomous_Incident_Detection_Kubernetes_RCA_Benchmarks.png.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "ba561cd3-7058-4a05-82fa-238199a083aa", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}}, "order": [], "total_bytes": 0}, "metadata": {"additional_descriptions": [{"description": "MSIT AI \u0026amp; Cloud Systems Research Series. Track: Site Reliability Engineering and Cloud Observability.", "type": {"id": "notes", "title": {"de": "Anmerkungen", "en": "Notes"}}}], "creators": [{"affiliations": [{"name": "Independent Researcher"}], "person_or_org": {"family_name": "Sonu Kumar Singh", "name": "Sonu Kumar Singh", "type": "personal"}}], "description": "\u003cp\u003e\u003cstrong\u003eAbstract:\u003c/strong\u003e Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber\u0027s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes.\u003c/p\u003e\n\u003ch3\u003eResearch Domain \u0026amp; Specialization Track\u003c/h3\u003e\n\u003cp\u003eMaster of Science in Information Technology (MSIT) \u0026mdash; \u003cem\u003eSite Reliability Engineering and Cloud Observability\u003c/em\u003e.\u003c/p\u003e\n\u003ch3\u003eCore Technical Highlights\u003c/h3\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003cstrong\u003eEmpirical Production Case Studies:\u003c/strong\u003e Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eFour-Tier Reference Architecture:\u003c/strong\u003e Formal specification from edge ingress to distributed hardware execution pools.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eMathematical Formulation:\u003c/strong\u003e Formally derived algorithmic and optimization models with closed-loop verification.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eMulti-Modal Benchmarking:\u003c/strong\u003e Comparative empirical baselines under fault-injection and synthetic workload scaling.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003eAuthor Information\u003c/h3\u003e\n\u003cp\u003e\u003cstrong\u003eAuthor:\u003c/strong\u003e Sonu Kumar Singh\u003cbr\u003e\u003cstrong\u003eRole:\u003c/strong\u003e Senior Consultant\u003cbr\u003e\n\u003cstrong\u003eAffiliation:\u003c/strong\u003e Independent Researcher\u003cbr\u003e\n\u003cstrong\u003ePublication Status:\u003c/strong\u003e Preprint / Working Paper (MSIT AI \u0026amp; Cloud Systems Research Series)\u003c/p\u003e\n\u003ch3\u003eReproducibility \u0026amp; Open Science\u003c/h3\u003e\n\u003cp\u003eAll included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.\u003c/p\u003e", "languages": [{"id": "eng", "title": {"en": "English"}}], "publication_date": "2026-10-20", "publisher": "Zenodo", "resource_type": {"id": "publication-preprint", "title": {"de": "Preprint", "en": "Preprint"}}, "rights": [{"description": {"en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."}, "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title": {"en": "Creative Commons Attribution 4.0 International"}}], "subjects": [{"subject": "AIOps"}, {"subject": "causal root-cause analysis"}, {"subject": "Kubernetes observability"}, {"subject": "eBPF kernel telemetry"}, {"subject": "OpenTelemetry"}, {"subject": "structural causal models"}, {"subject": "alert storm suppression"}, {"subject": "autonomous remediation"}, {"subject": "Cloud Computing"}, {"subject": "Artificial Intelligence"}, {"subject": "MSIT"}, {"subject": "Enterprise Systems"}], "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters", "version": "1.0.0"}, "parent": {"access": {"owned_by": {"user": "1868822"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "23513238", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.23513238", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.23513239", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:23513239", "provider": "oai"}}, "revision_id": 5, "stats": {"all_versions": {"data_volume": 4977534.0, "downloads": 9, "unique_downloads": 9, "unique_views": 3, "views": 3}, "this_version": {"data_volume": 4977534.0, "downloads": 9, "unique_downloads": 9, "unique_views": 3, "views": 3}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "additional_descriptions": [{"description": "MSIT AI \u0026amp; Cloud Systems Research Series. Track: Site Reliability Engineering and Cloud Observability.", "type": {"id": "notes", "title_l10n": "Notes"}}], "created_date_l10n_long": "October 20, 2026", "creators": {"affiliations": [[1, "Independent Researcher", null]], "creators": [{"affiliations": [[1, "Independent Researcher"]], "person_or_org": {"family_name": "Sonu Kumar Singh", "name": "Sonu Kumar Singh", "type": "personal"}}]}, "custom_fields": {"legacy:subjects": [{"identifier": "http://id.loc.gov/authorities/subjects/sh2008004883", "term": "Cloud Computing"}, {"identifier": "http://id.loc.gov/authorities/subjects/sh85008180", "term": "Artificial Intelligence"}]}, "description_stripped": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber\u0027s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes.\n\nResearch Domain \u0026 Specialization Track\n\nMaster of Science in Information Technology (MSIT) \u2014 Site Reliability Engineering and Cloud Observability.\n\nCore Technical Highlights\n\n\n  \nEmpirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments.\n  \nFour-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools.\n  \nMathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification.\n  \nMulti-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling.\n\n\nAuthor Information\n\nAuthor: Sonu Kumar SinghRole: Senior Consultant\nAffiliation: Independent Researcher\nPublication Status: Preprint / Working Paper (MSIT AI \u0026 Cloud Systems Research Series)\n\nReproducibility \u0026 Open Science\n\nAll included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.", "is_draft": false, "languages": [{"id": "eng", "title_l10n": "English"}], "publication_date_l10n_long": "October 20, 2026", "publication_date_l10n_medium": "Oct 20, 2026", "resource_type": {"id": "publication-preprint", "title_l10n": "Preprint"}, "rights": [{"description_l10n": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.", "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title_l10n": "Creative Commons Attribution 4.0 International"}], "updated_date_l10n_long": "October 20, 2026", "version": "1.0.0"}, "updated": "2026-10-20T21:21:45.898401+00:00", "versions": {"index": 1, "is_latest": true}}'
+  data-record-requests='{}'
+  class='sidebar-container'
+>
+
+  <h2 class="ui medium top attached header">Communities</h2>
+
+  <div class="ui segment bottom attached rdm-sidebar">
+    <div class="ui fluid placeholder">
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Keywords and subjects</h2>
+    <div id="keywords-and-subjects" aria-label="Keywords and subjects"
+            class="ui segment bottom attached rdm-sidebar">
+  
+  
+  <h3 class="hidden">Keywords</h3>
+  <ul class="ui horizontal list no-bullets subjects">
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22AIOps%22"
+          class="subject"
+          title="Search results for AIOps"
+      >
+        AIOps
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22causal+root-cause+analysis%22"
+          class="subject"
+          title="Search results for causal root-cause analysis"
+      >
+        causal root-cause analysis
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22Kubernetes+observability%22"
+          class="subject"
+          title="Search results for Kubernetes observability"
+      >
+        Kubernetes observability
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22eBPF+kernel+telemetry%22"
+          class="subject"
+          title="Search results for eBPF kernel telemetry"
+      >
+        eBPF kernel telemetry
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22OpenTelemetry%22"
+          class="subject"
+          title="Search results for OpenTelemetry"
+      >
+        OpenTelemetry
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22structural+causal+models%22"
+          class="subject"
+          title="Search results for structural causal models"
+      >
+        structural causal models
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22alert+storm+suppression%22"
+          class="subject"
+          title="Search results for alert storm suppression"
+      >
+        alert storm suppression
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22autonomous+remediation%22"
+          class="subject"
+          title="Search results for autonomous remediation"
+      >
+        autonomous remediation
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22Cloud+Computing%22"
+          class="subject"
+          title="Search results for Cloud Computing"
+      >
+        Cloud Computing
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22Artificial+Intelligence%22"
+          class="subject"
+          title="Search results for Artificial Intelligence"
+      >
+        Artificial Intelligence
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22MSIT%22"
+          class="subject"
+          title="Search results for MSIT"
+      >
+        MSIT
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22Enterprise+Systems%22"
+          class="subject"
+          title="Search results for Enterprise Systems"
+      >
+        Enterprise Systems
+      </a>
+    </li>
+  </ul>
+  
+
+    </div>
+  </div>
+
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Details</h2>
+  <div id="record-details" class="ui segment bottom attached rdm-sidebar">
+
+    <dl class="details-list">
+      
+
+ 
+  <dt class="ui tiny header">DOI
+    
+  </dt>
+  <dd>
+    <span class="get-badge details-doi-section" data-toggle="tooltip" data-placement="bottom">
+      <img id='record-doi-badge' data-target="[data-modal='10.5281/zenodo.23513239']" title="Get the DOI badge!"
+        src="/badge/DOI/10.5281/zenodo.23513239.svg" alt="10.5281/zenodo.23513239" />
+      <div id="copy-button-record-doi-badge" class="copy-doi-button" data-value=https://doi.org/10.5281/zenodo.23513239 data-size="mini"></div>
+    </span>
+
+    <div id="doi-modal" class="ui modal fade badge-modal" data-modal="10.5281/zenodo.23513239">
+      <div class="header">DOI Badge</div>
+      <div class="content">
+        <h4>
+          <small>DOI</small>
+        </h4>
+        <h4>
+          <pre>10.5281/zenodo.23513239</pre>
+        </h4>
+        
+        
+
+    <h3 class="ui small header">
+      Markdown
+    </h3>
+    <div class="ui message code">
+      <pre>[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23513239.svg)](https://doi.org/10.5281/zenodo.23513239)</pre>
+    </div>
+
+    <h3 class="ui small header">
+      reStructuredText
+    </h3>
+      <div class="ui message code">
+        <pre>.. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.23513239.svg
+  :target: https://doi.org/10.5281/zenodo.23513239</pre>
+      </div>
+
+    <h3 class="ui small header">
+      HTML
+    </h3>
+    <div class="ui message code">
+      <pre>&lt;a href="https://doi.org/10.5281/zenodo.23513239"&gt;&lt;img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23513239.svg" alt="DOI"&gt;&lt;/a&gt;</pre>
+    </div>
+
+    <h3 class="ui small header">
+      Image URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://zenodo.org/badge/DOI/10.5281/zenodo.23513239.svg</pre>
+    </div>
+
+    <h3 class="ui small header">
+    Target URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://doi.org/10.5281/zenodo.23513239</pre>
+    </div>
+      </div>
+    </div>
+  </dd>
+
+      
+      
+  <dt class="ui tiny header">Resource type</dt>
+  <dd>Preprint</dd>
+      
+      
+  <dt class="ui tiny header">Publisher</dt>
+  <dd>Zenodo</dd>
+      
+      
+      
+      
+      
+  <dt class="ui tiny header">Languages</dt>
+  <dd>
+  
+    English
+  
+</dd>
+      
+      
+    </dl>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Rights</h2>
+    <div id="licenses" class="ui segment bottom attached rdm-sidebar">
+      <dl class="details-list">
+      
+        <dt class="ui tiny header">License</dt><dd id="license-cc-by-4.0-1" class="has-popup">
+              <div id="title-cc-by-4.0-1"
+                   class="license clickable"
+                   tabindex="0"
+                   aria-haspopup="dialog"
+                   aria-expanded="false"
+                   role="button"
+                   aria-label="Creative Commons Attribution 4.0 International"
+              >
+                
+                  
+                  <span class="icon-wrap">
+                  <img class="icon" src="/static/icons/licenses/cc-by-icon.svg"
+                       alt="cc-by-4.0 icon"/>
+                </span>
+                
+                <span class="title-text">
+                Creative Commons Attribution 4.0 International
+              </span>
+              </div>
+              <div id="description-cc-by-4.0-1"
+                   class="licenses-description ui flowing popup transition hidden"
+                   role="dialog"
+                   aria-labelledby="title-cc-by-4.0-1"
+              >
+                <i role="button" tabindex="0" class="close icon text-muted"
+                   aria-label="Close"></i>
+                <div id="license-description-1" class="description">
+                <span class="text-muted">
+                  The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.
+                </span>
+                  
+  
+    <a class="license-link" href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank"
+       title="Opens in new tab">Read more</a>
+  
+
+                </div>
+              </div>
+            </dd>
+          
+      
+      
+      </dl>
+    </div>
+  </div>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Citation</h2>
+  <div id="citation" class="ui segment bottom attached rdm-sidebar">
+
+<div id="recordCitation" data-record-links='{"access": "https://zenodo.org/api/records/23513239/access", "access_grants": "https://zenodo.org/api/records/23513239/access/grants", "access_links": "https://zenodo.org/api/records/23513239/access/links", "access_request": "https://zenodo.org/api/records/23513239/access/request", "access_users": "https://zenodo.org/api/records/23513239/access/users", "communities": "https://zenodo.org/api/records/23513239/communities", "communities-suggestions": "https://zenodo.org/api/records/23513239/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.23513239", "draft": "https://zenodo.org/api/records/23513239/draft", "file_modification": "https://zenodo.org/api/records/23513239/file-modification", "files": "https://zenodo.org/api/records/23513239/files", "latest": "https://zenodo.org/api/records/23513239/versions/latest", "latest_html": "https://zenodo.org/records/23513239/latest", "media_files": "https://zenodo.org/api/records/23513239/media-files", "parent": "https://zenodo.org/api/records/23513238", "parent_doi": "https://doi.org/10.5281/zenodo.23513238", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.23513238", "parent_html": "https://zenodo.org/records/23513238", "preview_html": "https://zenodo.org/records/23513239?preview=1", "quota_increase": "https://zenodo.org/api/records/23513239/quota-increase", "request_deletion": "https://zenodo.org/api/records/23513239/request-deletion", "requests": "https://zenodo.org/api/records/23513239/requests", "reserve_doi": "https://zenodo.org/api/records/23513239/draft/pids/doi", "self": "https://zenodo.org/api/records/23513239", "self_doi": "https://doi.org/10.5281/zenodo.23513239", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.23513239", "self_html": "https://zenodo.org/records/23513239", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:23513239/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:23513239/sequence/default", "thumbnails": {"10": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E10,/0/default.jpg", "100": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E100,/0/default.jpg", "1200": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E1200,/0/default.jpg", "250": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E250,/0/default.jpg", "50": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E50,/0/default.jpg", "750": "https://zenodo.org/api/iiif/record:23513239:AIOps_Autonomous_Incident_Detection_Kubernetes_RCA.pdf/full/%5E750,/0/default.jpg"}, "versions": "https://zenodo.org/api/records/23513239/versions"}'
+  data-styles='[["apa", "APA"], ["harvard-cite-them-right", "Harvard"], ["modern-language-association", "MLA"], ["nlm-citation-sequence", "Vancouver"], ["chicago-notes-bibliography", "Chicago"], ["ieee", "IEEE"]]'
+  data-defaultstyle='"apa"'
+  data-include-deleted='false'>
+</div>
+  </div>
+</div>
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Export</h2>
+    <div id="export-record" class="ui segment bottom attached exports rdm-sidebar">
+
+      
+      
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        <div id="recordExportDownload" data-formats='[{"export_url": "/records/23513239/export/json", "name": "JSON"}, {"export_url": "/records/23513239/export/json-ld", "name": "JSON-LD"}, {"export_url": "/records/23513239/export/csl", "name": "CSL"}, {"export_url": "/records/23513239/export/datacite-json", "name": "DataCite JSON"}, {"export_url": "/records/23513239/export/datacite-xml", "name": "DataCite XML"}, {"export_url": "/records/23513239/export/dublincore", "name": "Dublin Core XML"}, {"export_url": "/records/23513239/export/marcxml", "name": "MARCXML"}, {"export_url": "/records/23513239/export/bibtex", "name": "BibTeX"}, {"export_url": "/records/23513239/export/geojson", "name": "GeoJSON"}, {"export_url": "/records/23513239/export/dcat-ap", "name": "DCAT"}, {"export_url": "/records/23513239/export/codemeta", "name": "Codemeta"}, {"export_url": "/records/23513239/export/cff", "name": "Citation File Format"}, {"export_url": "/records/23513239/export/datapackage", "name": "Data Package JSON"}]'></div>
+    </div>
+  </div>
+
+<section
+  id="upload-info"
+  role="note"
+  aria-label="Upload information"
+  class="sidebar-container ui segment rdm-sidebar text-muted"
+>
+  <h2 class="ui small header text-muted p-0 mb-5"><small>Technical metadata</small></h2>
+  <dl class="m-0">
+    <dt class="inline"><small>Created</small></dt>
+    <dd class="inline">
+      <small>October 20, 2026</small>
+    </dd>
+    <div>
+      <dt class="rel-mt-1 inline"><small>Modified</small></dt>
+      <dd class="inline">
+        <small>October 20, 2026</small>
+      </dd>
+    </div>
+  </dl>
+</section>
+          
+        </aside>
+      </div>
+    </div>
+
+    <div class="ui container">
+      <div class="ui relaxed grid">
+        <div class="two column row">
+          <div class="sixteen wide tablet eleven wide computer column">
+            <div class="ui grid">
+                <div class="centered row rel-mt-1">
+                  <button id="jump-btn" class="jump-to-top ui button labeled icon"
+                          aria-label="Jump to top of page">
+                    <i class="arrow alternate circle up outline icon"></i>
+                    Jump up
+                  </button>
+                </div>
+              </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </main>
+    <footer id="rdm-footer-element">
+        
+
+  <div class="footer-top">
+    <div class="ui container app-rdm-footer">
+<div class="ui equal width stackable grid zenodo-footer">
+  <div class="column">
+    <h2 class="ui inverted tiny header">About</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://about.zenodo.org">About</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/policies">Policies</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/infrastructure">Infrastructure</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/principles">Principles</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/projects/">Projects</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/roadmap/">Roadmap</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/contact">Contact</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Blog</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://blog.zenodo.org">Blog</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Support</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://help.zenodo.org/">Help</a>
+      </li>
+      <li class="item">
+        <a href="https://support.zenodo.org/help/">FAQ</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Developers</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://developers.zenodo.org">REST API</a>
+      </li>
+      <li class="item">
+        <a href="https://developers.zenodo.org#oai-pmh">OAI-PMH</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Contribute</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://github.com/zenodo/zenodo-rdm">
+          <i class="icon external" aria-hidden="true"></i>
+          GitHub
+        </a>
+      </li>
+      <li class="item">
+        <a href="/donate">
+          <i class="icon external" aria-hidden="true"></i>
+          Donate
+        </a>
+      </li>
+    </ul>
+  </div>
+      <div class="six wide column right aligned">
+  <h2 class="ui inverted tiny header">Funded by</h2>
+  <ul class="ui horizontal link list">
+    <li class="item">
+      <a href="https://home.cern" aria-label="CERN">
+        <img src="/static/images/cern.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://www.openaire.eu" aria-label="OpenAIRE">
+        <img src="/static/images/openaire.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://commission.europa.eu/index_en" aria-label="European Commission">
+        <img src="/static/images/eu.png" width="88" height="60" alt="" />
+      </a>
+    </li>
+  </ul>
+      </div>
+      </div>
+    </div>
+
+  </div>
+        
+<div class="footer-bottom">
+  <div class="ui inverted container">
+    <div class="ui grid">
+      <div class="eight wide column left middle aligned">
+        <p class="m-0">
+          Powered by
+          <a href="https://home.cern/science/computing/data-centre">CERN Data Centre</a> & <a href="https://inveniordm.docs.cern.ch/">InvenioRDM</a>
+        </p>
+      </div>
+      <div class="eight wide column right aligned">
+        <ul class="ui inverted horizontal link list">
+          <li class="item">
+            <a href="https://stats.uptimerobot.com/vlYOVuWgM/">Status</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/privacy-policy">Privacy policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/cookie-policy">Cookie policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/terms">Terms of Use</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+    </footer>
+  
+  
+    
+
+        
+          <script type="text/javascript">
+            window.MathJax = {
+              tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                processEscapes: true // Allows escaping $ signs if needed
+              }
+            };
+          </script>
+          <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        
+
+        
+<script src="/static/dist/js/manifest.74af14a633682ed0.js"></script>
+<script src="/static/dist/js/2210.927045c5842e144f.js"></script>
+<script src="/static/dist/js/6874.62964fb23ef06a36.js"></script>
+<script src="/static/dist/js/theme.baaff2a62f570ec3.js"></script>
+<script src="/static/dist/js/9516.bc0a99f010b76af1.js"></script>
+<script src="/static/dist/js/4993.9b6c5ad959265314.js"></script>
+<script src="/static/dist/js/2766.1b99024cbed716f7.js"></script>
+<script src="/static/dist/js/1514.21769a54699f6711.js"></script>
+<script src="/static/dist/js/2129.447d2fbedd1ee9c8.js"></script>
+<script src="/static/dist/js/6555.29e4b8a5876fdd5d.js"></script>
+<script src="/static/dist/js/2028.06cef4fb71d62607.js"></script>
+<script src="/static/dist/js/8357.57c5c846196d7762.js"></script>
+<script src="/static/dist/js/240.a771ab8d945631f9.js"></script>
+<script src="/static/dist/js/1242.e6c7a37fd9c1d834.js"></script>
+<script src="/static/dist/js/1930.a74559fb3ee11c3d.js"></script>
+<script src="/static/dist/js/700.9df83bd2e46c12ab.js"></script>
+<script src="/static/dist/js/8532.4c319e0b8377b195.js"></script>
+<script src="/static/dist/js/1246.b396fa28f0972a35.js"></script>
+<script src="/static/dist/js/2620.cf785df0e2426647.js"></script>
+<script src="/static/dist/js/7954.70fdbe77932d6bf9.js"></script>
+<script src="/static/dist/js/base-theme-rdm.aefaeeadffed1a17.js"></script>
+<script src="/static/dist/js/i18n_app.1236e0b632f0b16b.js"></script>
+<script src="/static/dist/js/1273.0e9a1e369533175f.js"></script>
+<script src="/static/dist/js/1947.988c4158df45a81f.js"></script>
+<script src="/static/dist/js/5250.40ef85abdffada44.js"></script>
+<script src="/static/dist/js/overridable-registry.547d03a537181eef.js"></script>
+  
+    
+      <script type='application/ld+json'>{"@context": "http://schema.org", "@id": "https://doi.org/10.5281/zenodo.23513239", "@type": "https://schema.org/ScholarlyArticle", "author": [{"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Independent Researcher"}], "familyName": "Sonu Kumar Singh", "name": "Sonu Kumar Singh"}], "contentSize": "1.34 MB", "creator": [{"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Independent Researcher"}], "familyName": "Sonu Kumar Singh", "name": "Sonu Kumar Singh"}], "dateCreated": "2026-10-20T21:21:44.887213+00:00", "dateModified": "2026-10-20T21:21:45.898401+00:00", "datePublished": "2026-10-20", "description": "\u003cp\u003e\u003cstrong\u003eAbstract:\u003c/strong\u003e Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber\u0027s uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes.\u003c/p\u003e\n\u003ch3\u003eResearch Domain \u0026amp; Specialization Track\u003c/h3\u003e\n\u003cp\u003eMaster of Science in Information Technology (MSIT) \u0026mdash; \u003cem\u003eSite Reliability Engineering and Cloud Observability\u003c/em\u003e.\u003c/p\u003e\n\u003ch3\u003eCore Technical Highlights\u003c/h3\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003cstrong\u003eEmpirical Production Case Studies:\u003c/strong\u003e Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eFour-Tier Reference Architecture:\u003c/strong\u003e Formal specification from edge ingress to distributed hardware execution pools.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eMathematical Formulation:\u003c/strong\u003e Formally derived algorithmic and optimization models with closed-loop verification.\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003eMulti-Modal Benchmarking:\u003c/strong\u003e Comparative empirical baselines under fault-injection and synthetic workload scaling.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003eAuthor Information\u003c/h3\u003e\n\u003cp\u003e\u003cstrong\u003eAuthor:\u003c/strong\u003e Sonu Kumar Singh\u003cbr\u003e\u003cstrong\u003eRole:\u003c/strong\u003e Senior Consultant\u003cbr\u003e\n\u003cstrong\u003eAffiliation:\u003c/strong\u003e Independent Researcher\u003cbr\u003e\n\u003cstrong\u003ePublication Status:\u003c/strong\u003e Preprint / Working Paper (MSIT AI \u0026amp; Cloud Systems Research Series)\u003c/p\u003e\n\u003ch3\u003eReproducibility \u0026amp; Open Science\u003c/h3\u003e\n\u003cp\u003eAll included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.\u003c/p\u003e", "identifier": "https://doi.org/10.5281/zenodo.23513239", "inLanguage": {"@type": "Language", "alternateName": "eng", "name": "English"}, "keywords": "AIOps, causal root-cause analysis, Kubernetes observability, eBPF kernel telemetry, OpenTelemetry, structural causal models, alert storm suppression, autonomous remediation, Cloud Computing, Artificial Intelligence, MSIT, Enterprise Systems", "license": "https://creativecommons.org/licenses/by/4.0/legalcode", "name": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters", "publisher": {"@type": "Organization", "name": "Zenodo"}, "size": "1.34 MB", "url": "https://zenodo.org/records/23513239", "version": "1.0.0"}</script>
+
+  <script src="/static/dist/js/invenio-app-rdm-landing-page-theme.d297449c9bc62233.js"></script>
+  <script src="/static/dist/js/4505.ab7a1eca17d759c0.js"></script>
+<script src="/static/dist/js/3536.86076ba3bc3b1b39.js"></script>
+<script src="/static/dist/js/2716.f8086db402b2cfd3.js"></script>
+<script src="/static/dist/js/8397.cfb5fcd1f9045cd0.js"></script>
+<script src="/static/dist/js/6437.71df7d82b290cac2.js"></script>
+<script src="/static/dist/js/9530.c929789152b8afde.js"></script>
+<script src="/static/dist/js/3646.f9960a96ae80e501.js"></script>
+<script src="/static/dist/js/8193.1d01fea3d1edd6f4.js"></script>
+<script src="/static/dist/js/5261.76aa1779083cb6e9.js"></script>
+<script src="/static/dist/js/8646.9c4236586d5d39ca.js"></script>
+<script src="/static/dist/js/9150.a1df7bd0283c1788.js"></script>
+<script src="/static/dist/js/1030.2bd7ba0097a92ffb.js"></script>
+<script src="/static/dist/js/invenio-app-rdm-landing-page.37af3b753704bb31.js"></script>
+  <script src="/static/dist/js/previewer_theme.acc158ceaae454a2.js"></script>
+  <script src="/static/dist/js/zenodo-rdm-citations.ea10f4c3b5878dd5.js"></script>
+  
+
+        <div class="ui container info message cookie-banner hidden">
+  <i class="close icon"></i>
+  <div>
+    <i aria-hidden="true" class="info icon"></i>
+    <p class="inline">This site uses cookies. Find out more on <a href="https://about.zenodo.org/cookie-policy">how we use cookies</a></p>
+  </div>
+  <div class="buttons">
+    <button class="ui button small primary" id="cookies-all">Accept all cookies</button>
+    <button class="ui button small" id="cookies-essential">Accept only essential cookies</button>
+  </div>
+</div>
+
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['requireCookieConsent']);
+
+  (function() {
+    var u="https://webanalytics.web.cern.ch/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '366']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+
+  const cookieConsent = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("cookie_consent="))
+    ?.split("=")[1];
+
+  if (cookieConsent) {
+    if (cookieConsent === "all") {
+      matomo();
+    }
+  } else {
+    document.querySelector(".cookie-banner").classList.remove("hidden")
+    _paq.push(['forgetConsentGiven']);
+  }
+
+  $('.cookie-banner .close')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-essential')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-all')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","all");
+      _paq.push(['rememberCookieConsentGiven']);
+      matomo();
+    });
+
+  function matomo() {
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+  }
+
+  function setCookie(cname, cvalue) {
+    var d = new Date();
+    d.setTime(d.getTime() + (365 * 24 * 60 * 60 * 1000)); // one year
+    var expires = "expires=" + d.toUTCString();
+    var cookie = cname + "=" + cvalue + ";" + expires + ";"
+    cookie += "Domain=zenodo.org;Path=/;SameSite=None; Secure";
+    document.cookie = cookie;
+  }
+</script>
+  </body>
+</html>

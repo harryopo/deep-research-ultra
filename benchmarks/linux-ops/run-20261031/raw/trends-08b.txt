@@ -1,0 +1,12 @@
+URL: https://www.gartner.com/en/newsroom/press-releases/2025-10-21-gartner-unveils-top-predictions-for-it-organizations-and-users-in-2026-and-beyond
+Archived: 2026-10-31, via host WebFetch (direct curl blocked by Cloudflare challenge page, see raw/trends-08.txt)
+Fetcher note: long sentences returned as consecutive verbatim fragments (marked with +).
+
+Excerpt 1 (prediction sentence, two consecutive verbatim fragments):
+"Through 2026, atrophy of critical-thinking skills, due to GenAI use, will push 50% of the global" + "organizations to require “AI-free” skills assessments"
+
+Excerpt 2 (dateline):
+"ORLANDO, Fla., October 21, 2025" - announced at "Gartner IT Symposium/Xpo 2025, October 20-23 in Orlando"
+
+Excerpt 3 (agentic AI mentions on page):
+"By 2027, the cost-to-value gap for process-centric service contracts will be reduced by at least 50%" + "due to agentic AI reinvention" - and "By 2028, 90% of B2B buying will be AI agent intermediated, pushing over $15 trillion of B2B" + "spend through AI agent exchanges". No sentence mentioning "IT operations" appears on the page.

@@ -1,0 +1,152 @@
+--- 0 arxiv-fulltext
+T: Focus Agent: LLM-Powered Virtual Focus Group
+U: https://arxiv.org/abs/2409.01907v1
+S: In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory efforts. This study introduces the ``Focus Agent,'' a Large Language Model (LLM) powered framework that simulates both the focus group (for data collection) and acts as a moderator in a focus group s
+--- 1 arxiv-fulltext
+T: A Plan Reuse Mechanism for LLM-Driven Agent
+U: https://arxiv.org/abs/2512.21309v2
+S: Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT devices. Such assistants are also termed LLM-driven agents. Upon receiving user requests, the LLM-driven agent generates plans using an LLM, executes these plans through various tools, and then returns the 
+--- 2 arxiv-fulltext
+T: MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration
+U: https://arxiv.org/abs/2410.12532v3
+S: In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with co
+--- 3 arxiv-fulltext
+T: Small LLMs Are Weak Tool Learners: A Multi-LLM Agent
+U: https://arxiv.org/abs/2401.07324v3
+S: Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarizati
+--- 4 arxiv-fulltext
+T: Efficient Benchmarking in Production: A Study of an Evolving LLM Agent
+U: https://arxiv.org/abs/2609.21267v1
+S: Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of thousands of monthly active users and report first-hand deployment experience. Using 574 historical runs of the production benchmark, split chronologically into calibration and held-out periods, we com
+--- 5 arxiv-fulltext
+T: A reinforcement learning agent for maintenance of deteriorating systems with increasingly imperfect repairs
+U: https://arxiv.org/abs/2505.20725v1
+S: Efficient maintenance has always been essential for the successful application of engineering systems. However, the challenges to be overcome in the implementation of Industry 4.0 necessitate new paradigms of maintenance optimization. Machine learning techniques are becoming increasingly used in engineering and maintenance, with reinforcement learning being one of the most promising. In this paper
+--- 6 arxiv-fulltext
+T: Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code
+U: https://arxiv.org/abs/2508.08322v1
+S: Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literatur
+--- 7 arxiv-fulltext
+T: IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems
+U: https://arxiv.org/abs/2403.04960v2
+S: Large language models (LLMs) extended as systems, such as ChatGPT, have begun supporting third-party applications. These LLM apps leverage the de facto natural language-based automated execution paradigm of LLMs: that is, apps and their interactions are defined in natural language, provided access to user data, and allowed to freely interact with each other and the system. These LLM app ecosystems
+--- 8 arxiv-fulltext
+T: Thucy: An LLM-based Multi-Agent System for Claim Verification across Relational Databases
+U: https://arxiv.org/abs/2512.03278v2
+S: In today's age, it is becoming increasingly difficult to decipher truth from lies. Every day, politicians, media outlets, and public figures make conflicting claims -- often about topics that can, in principle, be verified against structured data. For instance, statements about crime rates, economic growth or healthcare can all be verified against official public records and structured datasets. B
+--- 9 openalex
+T: Autonomous AI Agents for Cloud Security Incident Response Using Large Language Models
+U: https://doi.org/10.65521/ijasret.v10i7.3757
+S: Cloud computing has become the backbone of modern digital infrastructures; however, its dynamic, distributed, and multi-tenant nature has significantly increased the complexity of cybersecurity incident detection and response. Traditional Security Information and Event Management (SIEM) systems and Security Orchestration, Automation, and Response (SOAR) platforms primarily depend on predefined rul
+--- 10 openalex
+T: In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach
+U: https://arxiv.org/abs/2602.13156
+S: Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful seman
+--- 11 openalex
+T: In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach
+U: https://doi.org/10.1609/aaaiss.v9i1.42938
+S: Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful seman
+--- 12 openalex
+T: In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach
+U: https://doi.org/10.48550/arxiv.2602.13156
+S: Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful seman
+--- 13 openalex
+T: Autonomous Alert Triage and Incident Response Pipeline Using Endpoint Telemetry, Wazuh SIEM, and Large Language Models
+U: https://doi.org/10.5281/zenodo.22900791
+S: Modern Security Operations Centers (SOCs) face operational bottlenecks driven by high alert volumes, alert fatigue, and delayed triage across Tier-1 analyst queues. Traditional rule-based Security Information and Event Management (SIEM) systems produce substantial noise and require manual correlation against threat intelligence frameworks. In this paper, we design, implement, and evaluate an auton
+--- 14 openalex
+T: Advancing Autonomous Cyber Threat Detection and Incident Response Using Explainable Artificial Intelligence and Large Language Models in Ent
+U: https://ijtmh.com/index.php/ijtmh/article/view/377
+S: The rapid evolution of enterprise cyber threats has exposed the limitations of conventional security systems that rely heavily on static rules and signature-based detection. This study explores the integration of Explainable Artificial Intelligence (XAI) and Large Language Models (LLMs) to advance autonomous cyber threat detection and incident response in enterprise computer networks. The proposed
+--- 15 openalex
+T: An AI-Driven Hybrid Cloud Security Framework Integrating Machine Learning and Large Language Models for Intelligent Threat Detection and Aut
+U: https://doi.org/10.5281/zenodo.20508290
+S: The widespread adoption of cloud computing infrastructure has brought unprecedented scalability and operational flexibility, while simultaneously introducing a complex and expanding attack surface. Conventional cloud security mechanisms— predominantly relying on signature-based intrusion detection and static rule engines—exhibit fundamental inadequacies when confronted with sophisticated threat ve
+--- 16 openalex
+T: Large Language Models are Autonomous Cyber Defenders
+U: https://doi.org/10.1109/cai64502.2025.00195
+S: Fast and effective incident response is essential to prevent adversarial cyberattacks. Autonomous Cyber Defense (ACD) aims to automate incident response through Artificial Intelligence (AI) agents that plan and execute actions. Most ACD approaches focus on single-agent scenarios and leverage Reinforcement Learning (RL). However, ACD RL-trained agents depend on costly training, and their reasoning 
+--- 17 openalex
+T: Multi-Agent Collaboration in Incident Response with Large Language Models
+U: http://arxiv.org/abs/2412.00652
+S: Incident response (IR) is a critical aspect of cybersecurity, requiring rapid decision-making and coordinated efforts to address cyberattacks effectively. Leveraging large language models (LLMs) as intelligent agents offers a novel approach to enhancing collaboration and efficiency in IR scenarios. This paper explores the application of LLM-based multi-agent collaboration using the Backdoors & Bre
+--- 18 openalex
+T: Automatic Root Cause Analysis via Large Language Models for Cloud Incidents
+U: https://doi.org/10.1145/3627703.3629553
+S: Ensuring the reliability and availability of cloud services necessitates efficient root cause analysis (RCA) for cloud incidents. Traditional RCA methods, which rely on manual investigations of data sources such as logs and traces, are often laborious, error-prone, and challenging for on-call engineers. In this paper, we introduce RCACopilot, an innovative on-call system empowered by the large lan
+--- 19 github-deep-search
+T: usepr/eva (⭐428)
+U: https://github.com/usepr/eva
+S: 单文件智能体，Single-file zero-dependency AI agent for Linux/Windows ops [Stars] 428 [Forks] 58 [Language] Python [License] MIT [Topics] agent, ai, ai-agent, automation, cli [Pushed] 2026-10-12
+--- 20 github-deep-search
+T: Chieko-Seren/ARIES (⭐101)
+U: https://github.com/Chieko-Seren/ARIES
+S: 顺便一提，我们支持 RWKV | 「Intel 2025 人工智能创新大赛」🚀AutoOPS: Provide the chaos brought by language models to the operation and maintenance industry! 🏆使用 LLM 提供的动力实现全自动运维，支持 Windows Server/Linux/macOS/Cisco IOS，可进行全网自动管理，让我们颠覆运维行业【带外管理/自动运维/IoT设备管理/WebHook监控/任意平台/全模态Workflow】 [Stars] 101 [Forks] 7 [Language] Python [License] GPL-2.0 [Topics] agent, ai, bert, cisco, deepseek [Pushed] 2025-06-11
+--- 21 github-deep-search
+T: Eilen6316/LinuxAgent (⭐55)
+U: https://github.com/Eilen6316/LinuxAgent
+S: LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails. [Stars] 55 [Forks] 6 [Language] Python [Topics] agent, audit, cli, hitl, langgraph [Pushed] 2026-09-19
+--- 22 github-deep-search
+T: OpsMaxx/OpsMaxx (⭐33)
+U: https://github.com/OpsMaxx/OpsMaxx
+S: Free, open-source SSH client, SFTP, tunnels, database GUI and a secure AI-agent (MCP) bridge in one app  a MobaXterm,   PuTTY and Termius alternative for Windows, macOS and Linux. [Stars] 33 [Forks] 3 [Language] TypeScript [License] MIT [Topics] ai-agents, claude-code, codex, cross-platform, database-client [Pushed] 2026-10-31
+--- 23 github-deep-search
+T: suoten/ServerGuard (⭐16)
+U: https://github.com/suoten/ServerGuard
+S: 让服务器自己照顾自己 — 自动自愈的服务器运维与安全 Agent，磁盘/内存/证书/防暴力破解/挖矿查杀，16MB 单二进制零依赖 [Stars] 16 [Forks] 5 [Language] Go [License] Apache-2.0 [Topics] aiops, baota, devops, golang, linux [Pushed] 2026-10-24
+--- 24 github-deep-search
+T: extractumio/ag3ntum (⭐23)
+U: https://github.com/extractumio/ag3ntum
+S: Ag3ntum is a self-hosted Ops Engineer (AI-Powered Agent) for Linux servers and websites. It performs server configuration, security hardening, log analysis, website troubleshooting, and routine maintenance — methodically, traceably, and inside a 6-layer security sandbox. [Stars] 23 [Forks] 3 [Language] Python [License] AGPL-3.0 [Topics] agentic-ai, devops, ops-admin, sysadmin-tool, webhosting [Pus
+--- 25 github-deep-search
+T: fok666/azure-devops-agent (⭐0)
+U: https://github.com/fok666/azure-devops-agent
+S: Azure Dev Ops Self-Hosted Linux Agent [Stars] 0 [Forks] 3 [Language] Dockerfile [License] MIT [Pushed] 2026-10-24
+--- 26 github-deep-search
+T: hridesh-net/OpsIntelligence (⭐7)
+U: https://github.com/hridesh-net/OpsIntelligence
+S: OpsIntelligence is a multi-agent autonomous intelligence platform for DevOps—coordinating specialized agents to monitor systems, analyze context, and execute workflows across infrastructure, repos, and delivery pipelines. [Stars] 7 [Forks] 0 [Language] Go [License] MIT [Topics] agentic-ai, autonomous-agents, cloud, devops, devsecops [Pushed] 2026-06-16
+--- 27 github-deep-search
+T: opsi-org/opsi-deploy-client-agent (⭐4)
+U: https://github.com/opsi-org/opsi-deploy-client-agent
+S: Script to deploy opsi-client-agent / opsi-linux-client-agent from an opsi server. [Stars] 4 [Forks] 2 [Language] Python [Topics] opsi [Pushed] 2026-10-29
+--- 28 oss-registry
+T: agent-base (npm)
+U: https://www.npmjs.com/package/agent-base
+S: [Registry] npm；Turn a function into an `http.Agent` instance；[月下载] 1134857803；[被依赖数] 1112；v9.0.0
+--- 29 oss-registry
+T: Srinivasa Buggala / AIOPS-buzz-Obs-agent
+U: https://gitlab.com/buggalasri/aiops-buzz-obs-agent
+S: [Registry] GitLab；[Stars] 0；[Last activity] 2026-08-21
+--- 30 oss-registry
+T: https-proxy-agent (npm)
+U: https://www.npmjs.com/package/https-proxy-agent
+S: [Registry] npm；An HTTP(s) proxy `http.Agent` implementation for HTTPS；[月下载] 1073164271；[被依赖数] 5709；v9.1.0
+--- 31 oss-registry
+T: saleh vashi / AIOPS_Obs_agent_project
+U: https://gitlab.com/svashi2003/AIOPS_Obs_agent_project
+S: [Registry] GitLab；AIOPS_Obs_agent_project；[Stars] 0；[Last activity] 2026-08-24
+--- 32 oss-registry
+T: proxy-agent (npm)
+U: https://www.npmjs.com/package/proxy-agent
+S: [Registry] npm；Maps proxy protocols to `http.Agent` implementations；[月下载] 104981559；[被依赖数] 1310；v8.0.2
+--- 33 oss-registry
+T: nikolai  s. / vmware-aiops-agent
+U: https://gitlab.com/nikosa/vmware-aiops-agent
+S: [Registry] GitLab；AI-powered proactive maintenance agent for VMware vROps and vRLI；[Stars] 0；[Last activity] 2025-12-28
+--- 34 oss-registry
+T: @aws-sdk/client-aiops (npm)
+U: https://www.npmjs.com/package/@aws-sdk/client-aiops
+S: [Registry] npm；AWS SDK for JavaScript Aiops Client for Node.js, Browser and React Native；[月下载] 5649；[被依赖数] 0；v3.1161.0
+--- 35 oss-registry
+T: http-proxy-agent (npm)
+U: https://www.npmjs.com/package/http-proxy-agent
+S: [Registry] npm；An HTTP(s) proxy `http.Agent` implementation for HTTP；[月下载] 592503391；[被依赖数] 1773；v9.1.0
+--- 36 github-code-search
+T: msftse-org/sre-agent-demo: AGENT.md
+U: https://github.com/msftse-org/sre-agent-demo/blob/d28892917c3f074593f82f7482f5ec0260901e2d/AGENT.md
+S: 在 msftse-org/sre-agent-demo 仓库中找到代码: AGENT.md
+--- 37 github-code-search
+T: medzin/sre-runbook-agent-skills: AGENTS.md
+U: https://github.com/medzin/sre-runbook-agent-skills/blob/44ab3d87293788036013098868563f82a3369b81/AGENTS.md
+S: 在 medzin/sre-runbook-agent-skills 仓库中找到代码: AGENTS.md

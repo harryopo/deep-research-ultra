@@ -1,0 +1,1651 @@
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+	
+
+	
+The Future of IT Operations in the AI Era | Riverbed Global Survey '25
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+ 
+
+		 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ New! AIOps Trends in the Manufacturing Sector 
+
+ 
+
+ AI Confidence vs Reality in the Manufacturing Industry 
+
+ 
+
+ 
+
+ 
+
+ 
+GET THE INFOGRAPHIC
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+English
+
+ 
+
+ 
+
+ 
+
+ 
+Partner Login
+
+Support
+
+Contact Us
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Platform
+
+	
+Riverbed Platform
+
+	
+
+		
+AIOps
+
+		
+
+			
+Riverbed IQ
+
+			
+AI Assurance
+
+			
+Workspaces
+
+		
+
+		
+Digital Experience
+
+		
+
+			
+Aternity Employee Experience
+
+			
+Aternity Mobile Experience
+
+			
+Aternity Customer Experience
+
+			
+Aternity Replay
+
+		
+
+		
+Cloud Observability
+
+		
+
+			
+NPM+
+
+		
+
+		
+Network Observability
+
+		
+
+			
+AppResponse
+
+			
+NetProfiler
+
+		
+
+		
+Infrastructure Observability
+
+		
+
+			
+NetIM
+
+		
+
+		
+Application Observability
+
+		
+
+			
+APM+
+
+		
+
+		
+Data Movement
+
+		
+
+			
+Riverbed Data Express Service
+
+		
+
+		
+Network and Application Acceleration
+
+		
+
+			
+SteelHead and SteelHead Virtual
+
+			
+SteelHead Cloud
+
+			
+SteelHead Mobile
+
+			
+SteelHead RS
+
+			
+SteelHead SaaS
+
+		
+
+		
+All Products
+
+	
+
+	
+Enabling Technologies
+
+	
+
+		
+Adaptive AI
+Causal, Predictive, Generative, Agentic AI for proactive troubleshooting, resolution, forecasting
+
+		
+Automation Tools
+No-code/low-code workflows to enhance IT Ops investigations, remediations, and integrations
+
+		
+Smart OTel
+OTel-compliant export of data from any Riverbed product or 3rd party source to any OTel receiver
+
+		
+Agentic AI
+Governed agents and skills to autonomously investigate and remediate issues, driving disruptions to zero
+
+		
+Data Store
+Solving the distributed data problem to provide fast full-fidelity data required by AI-driven autonomous operations
+
+		
+Smart Visualization
+Real-time dashboarding and troubleshooting canvas with AI-driven insights and analytics
+
+		
+Unified Agent
+Single agent platform to deploy and manage certified modules
+
+		
+Analytics Engine
+Anomaly baselining, anomaly detection, and correlation across data sources for automated remediation
+
+		
+Edge Collector
+Gateway between Riverbed IQ Ops and Riverbed’s on-premises NPM products
+
+		
+Telemetry
+Collection of ​high-quality data ​across all elements of enterprise IT​ landscape
+
+	
+
+	
+Integrations Library
+
+	
+
+		
+Integrations Library
+Integrate the Riverbed platform with best-in-class observability, ITSM and productivity applications
+
+	
+
+	
+
+ 
+
+ 
+
+ 
+Our Approach
+Learn how the The Riverbed Platform provides a fully integrated pathway to AI-enabled zero disruption autonomous operations.
+Discover Zero Disruption
+Explore Riverbed Platform
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+Solutions
+
+	
+Col 1
+
+	
+
+		
+Streamline Digital Transformation
+
+		
+
+			
+Change Management
+
+			
+Cloud Migration
+
+			
+Data Movement
+
+			
+Hybrid Work
+
+		
+
+		
+Reduce Costs
+
+		
+
+			
+IT Asset Cost Reduction
+
+			
+Intelligent IT Automation
+
+			
+Intelligent Service Desk
+
+			
+Sustainable IT
+
+		
+
+	
+
+	
+Col 2
+
+	
+
+		
+Optimize Performance
+
+		
+
+			
+Application Performance
+
+			
+Cloud Performance
+
+			
+Network Performance
+
+			
+Experience Level Agreements
+
+		
+
+		
+Strengthen Security & Compliance
+
+		
+
+			
+Business Resilience
+
+			
+Zero Trust Visibility
+
+			
+Disaster Recovery
+
+			
+Secure Government Operations
+
+		
+
+	
+
+	
+Col 3
+
+	
+
+		
+Eliminate Blind Spots
+
+		
+
+			
+VDI Intelligence
+
+			
+UC Visibility
+
+			
+Intel Peripheral Visibility
+
+		
+
+		
+All Solutions
+
+	
+
+	
+
+ 
+
+ 
+ON-DEMAND WEBCAST
+
+ 
+
+ 
+
+ 
+
+ 
+The Era of Zero Disruption Starts Now
+
+ 
+Watch Now
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Industries
+
+	
+Column One
+
+	
+
+		
+Financial Services
+
+		
+
+			
+Commercial Banking
+
+			
+Investment Services
+
+			
+Insurance Providers
+
+		
+
+	
+
+	
+Column 2
+
+	
+
+		
+Riverbed Platform for Government
+
+		
+
+			
+U.S. Public Sector
+
+			
+Defense and Intelligence
+
+		
+
+		
+Healthcare
+
+		
+Retail
+
+	
+
+	
+Column 3
+
+	
+
+		
+Pharmaceutical
+
+		
+Hospitality
+
+		
+Aviation
+
+		
+Energy & Utility
+
+		
+Oil & Gas
+
+		
+Mining
+
+	
+
+	
+
+ 
+
+ 
+
+ 
+Government & Public Sector
+Riverbed Platform for Government achieves​ FedRAMP Class D (High)
+Authorization​
+Learn more
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Customers
+
+	
+Support Overview
+
+	
+
+		
+Support Overview
+
+		
+
+			
+Support Login
+
+		
+
+	
+
+	
+Services
+
+	
+
+		
+Services, Support, Success
+
+		
+
+			
+Assessment Services
+
+			
+Adoption and Transformation Services
+
+			
+Build Services
+
+		
+
+	
+
+	
+Community
+
+	
+
+		
+Customer Stories
+
+		
+Community
+
+		
+Riverbed Academy
+
+	
+
+	
+
+ 
+
+ 
+EBOOK
+
+ 
+
+ 
+
+ 
+
+ 
+Our Customer Voices
+
+ 
+GET THE EBOOK
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Partners
+
+	
+Partner Overview
+
+	
+
+		
+Partner Overview
+
+		
+
+			
+Become a Partner
+
+			
+Find a Partner
+
+			
+Partner Login
+
+		
+
+	
+
+	
+Technology Partnerships
+
+	
+
+		
+Technology Partnerships
+
+		
+
+			
+Amazon Web Services
+
+			
+Citrix
+
+			
+Gigamon
+
+			
+Intel
+
+			
+Keysight Technologies
+
+		
+
+		
+Tech Part 2
+
+		
+
+			
+Microsoft
+
+			
+Nutanix
+
+			
+ServiceNow
+
+			
+Telchemy
+
+			
+IGEL
+
+		
+
+	
+
+	
+Strategic Alliances
+
+	
+
+		
+Strategic Alliances
+
+		
+
+			
+Fujitsu
+
+			
+Kanari
+
+			
+Kyndryl
+
+		
+
+	
+
+	
+
+ 
+
+ 
+PRESS RELEASE
+
+ 
+
+ 
+
+ 
+
+ 
+Riverbed Delivers Enhanced Value to Customers with Riverbed Data Express Deployed on Oracle Cloud
+
+ 
+READ NOW
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Resources
+
+	
+Engage
+
+	
+
+		
+Engage
+
+		
+
+			
+Resource Library
+
+			
+Ebooks
+
+			
+Videos
+
+			
+Community
+
+		
+
+	
+
+	
+Insights
+
+	
+
+		
+Insights
+
+		
+
+			
+Blogs
+
+			
+Customer Stories
+
+			
+Analyst Reports
+
+			
+FAQ’s
+
+		
+
+	
+
+	
+Maximize
+
+	
+
+		
+Maximize
+
+		
+
+			
+Webcasts & Events
+
+			
+Media Spotlights
+
+			
+Riverbed Academy
+
+			
+Trust Center
+
+		
+
+	
+
+	
+
+ 
+
+ 
+GLOBAL SURVEY 2026
+
+ 
+
+ 
+
+ 
+
+ 
+The State of Autonomous IT Operations
+
+ 
+VIEW FULL REPORT
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Company
+
+	
+About Riverbed
+
+	
+
+		
+About Riverbed
+
+		
+
+			
+Leadership
+
+			
+Global Locations
+
+			
+Community Connect
+
+		
+
+	
+
+	
+Careers
+
+	
+
+		
+Careers
+
+		
+Newsroom
+
+		
+
+			
+Press Releases
+
+		
+
+		
+Trust Center
+
+	
+
+	
+
+ 
+
+ 
+ANALYST REPORT
+
+ 
+
+ 
+
+ 
+
+ 
+Riverbed Named a Leader: IDC MarketScape WW DEX 2026 Vendor Assessment
+
+ 
+Learn More
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Search
+
+				
+
+					
+Search for:
+
+					
+
+				
+
+				
+
+			
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+SEE HOW IT WORKS
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+INDUSTRY SECTORS
+
+ 
+ The Future of IT Operations: Trends Across Industries
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Insights from Financial Services
+
+ 
+While there is strong enthusiasm and confidence in AI and AIOps across the Financial Services industry, with the majority reporting ROI from their AIOps investments, the research reveals the level of AI readiness in Financial Services, the challenges with operationalizing AI, and recommendations for success.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+Infographic
+
+ 
+
+ 
+
+ 
+
+ 
+Financial Services
+
+ 
+The Future of IT Operations in the AI Era
+
+ 
+
+ 
+Download
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Manufacturing Sector Insights
+
+ 
+The latest study from Riverbed reveals whilst manufacturing organizations doubled their AI investment, only 37% are fully prepared to operationalize AI. The research on ‘The Future of IT Operations in the AI Era’ examines AI readiness and adoption in the manufacturing industry, as well as present and future trends around tool consolidation, unified communications, OpenTelemetry, and networking for AI data movement.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+Infographic
+
+ 
+
+ 
+
+ 
+
+ 
+Manufacturing
+
+ 
+
+ 
+Download
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Trends in Financial Services
+
+ 
+While there is strong enthusiasm and confidence in AI and AIOps across the Financial Services industry, with the majority reporting ROI from their AIOps investments, Riverbed’s latest research unveils the level of AI readiness in Financial Services, the challenges with operationalizing AI, and recommendations for success.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+Infographic
+
+ 
+
+ 
+
+ 
+
+ 
+Financial Services
+
+ 
+The Future of IT Operations in the AI Era
+
+ 
+
+ 
+Download
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+PRESS RELEASE
+
+ 
+Riverbed Global AIOps Survey 2025
+
+ 
+
+ 
+Riverbed Study Finds 92% of Decision Makers in the Financial Services Industry Agree that Improving Data Quality is Critical to AI Success
+
+ 
+
+ 
+
+ 
+LEARN MORE
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+Is your IT team prepared for an AI-driven future? 
+
+ 
+ Learn more and take the next step with Riverbed 
+
+ 
+
+ 
+Explore AIOps
+Contact Us
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Linkedin
+
+Twitter
+
+Facebook
+
+Youtube
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Connect With Us
+
+	
+Global Locations
+
+	
+Contact Us
+
+	
+Partner Log-in
+
+	
+Community
+
+	
+Press Releases
+
+	
+Events & Webinars
+
+Explore
+
+	
+Solutions
+
+	
+Products
+
+	
+Resources
+
+	
+Riverbed Academy
+
+	
+Support
+
+About Riverbed
+
+	
+Careers
+
+	
+Trust Center
+
+	
+Customer Stories
+
+	
+Corporate Responsibility
+
+	
+Environment and Sustainability
+
+ 
+
+ 
+
+ 
+
+ 
+Always Be The First to Know
+
+ 
+
+ 
+You’re On The List!
+ The latest Riverbed news will now be delivered straight to your email inbox.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+©2026 Riverbed Technology LLC. All rights reserved.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Trust Center
+
+Legal Notices
+
+Privacy Policy
+
+Tax Information
+
+ 
+
+ 
+
+ Cookie Settings
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+English
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+Selected Country/Language: 
+English
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+English
+
+	
+Français
+
+	
+日本語
+
+	
+Deutsch
+
+	
+English – Australia
+
+	
+English – Great Britain
+
+	
+English – United Arab Emirates
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+		
+
+		
+
+		
+

@@ -1,0 +1,761 @@
+{
+  "query": "Agent 化运维 SRE Agent 自愈 自动诊断",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AI Agent学习系列:字节Coze,腾讯元器,百度文心,智能体平台到底...",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBtLUhT02fPnUTn9YPHEo6Kg..",
+      "content": "AI从一开始的大模型之战，已经慢慢开始过渡到应用之战。而智能体作为AI应用的最重要战场，也吸引了众多大厂下场卡位。目前市面上支持创建智能体的...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-08-10",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "什么是Agent?Agent的常见应用场景?如何学习AI Agent? - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB190SmlAAqSZyK65b-fmc6q3mlRzfPLR2",
+      "content": "一、什么是Agent? AI Agent（智能体） 是一种能利用大模型进行自主的任务规划、决策与执行的系统。 它的核心思路是让人工智能不仅能回答问题，还能...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 61.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-01-15",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "细说复旦大学,斯坦福大学智能代理AI-Agent(二更) - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBGsoxt4JOYQ24RAc_UgiO2A..",
+      "content": "Agent就是智能体的意思。 前言最近AI圈很火的一个话题就是AI Agent了！AI创投圈也在密切关注着相关创业公司的进展。很多人说大模型都没搞明白，又...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 62.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-04-24",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "2024AI Agent智能体概念龙头股一览(附人工智能、..._知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBWA8e8eJpz-adFQ-twe6G-g..",
+      "content": "AI Agent智能体是一种人工智能技术,它能够模拟人类智能行为,执行特定任务或服务.它们通过机器学习和自然语言处理技术,与人类进行交互,理解需求并提供帮助.AI Agent智能体广泛应用于客户服务、个人助理、数据分析等领域,旨在提高效率和用户体验.",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 64.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-11-14",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "【AI Agent洞察】01-AI Agent,通往AGI必由之路 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBrRrK3Bggjn7E8_qg_sC_Vw..",
+      "content": "AI Agent（智能体）相继成为各大科技巨头布局的新风口。比如微软推出了AutoGen、谷歌Deepmind推出了Robotic Agent、 亚马逊 推出了Bedrock Agents...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 59.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-06-13",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "【AI Agent洞察】05-Smallville:基于生成式智能体构..._知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBO0UcpOxpsZDiQYj_eWo8bA..",
+      "content": "AI AgentAI Agent()是一种能够感知环境、进行决策和执行动作的智能实体,也可以理解为一种用于实现预定目标的代码或机制.其工作方式类似于人类代...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 60.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2023-12-22",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "AI领域的agent是什么意思?_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9Bul2MezUYXAU5yQdR8YQHuWcKPJqvH80ItwGfCsBp8A84Z3J1tKSNg..",
+      "content": "AI Agent(人工智能代理)是一种能够感知环境、进行决策和执行动作的智能实体.AI Agent也可以称为“智能体”,也可理解为“智能业务助理”,旨在大...更多",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 53.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "AI Agent:5分钟搭建一个智能体,生成毛毡和水彩风格的图片 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBxllgux1DRrB2l-iPBO0fRw..",
+      "content": "大家好，我是如光，一个努力探索副业的职场人，专注AI智能体、AI提示词分享。 今天刷小红书，看到毛毡和水彩风格的图片爆火，也想做个这样的图片...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-10-22",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "AI 行业开卷「智能体」,如何打造自己的「智能体」?_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P91nAMx5j2istNbgQzN3W-gLJHoyzodE74TJU4EnJsC9Br75Xq4Jw2Uw..",
+      "content": "在很多人连智能体是什么都搞不清楚的时候,多个地方政府网信办最近频频发... 卷数据,这一轮比拼还没有结束,下一个节点已经来临:AI厂商开卷Agent,...更多",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 运维 智能体"
+    },
+    {
+      "title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+      "url": "https://github.com/alparn/sre-agent",
+      "content": "SRE Agent Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 69.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE Agents: Autonomous Incident Response Design",
+      "url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+      "content": "AI SRE agents that autonomously resolve production incidents: the diagnose-and-remediate loop (gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done), why the five guardrails ARE the architecture (action allowlist, blast-radius limit, human-in-the-loop gate, immutable audit trail, kill switch), the investigator-to-trusted-autonomy maturity ladder ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 57.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE Incident Response Agent - GitHub",
+      "url": "https://github.com/yaminooo666/ai-sre-incident-response-agent",
+      "content": "A production-style LLM agent for safe and auditable incident remediation.LLM for intelligence. Backend for control. An AI-powered incident response system that retrieves operational knowledge, generates remediation plans, executes constrained tools, and continuously re-evaluates incident state.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 71.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response",
+      "content": "Unlike dashboards, your agent acts. Dashboards surface data for you to interpret. Your agent interprets the data, forms hypotheses, and proposes solutions. Once this work is complete, you're reviewing conclusions, not raw metrics. Before and after The following table compares manual incident response with agent-assisted incident response.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 71.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "PDF Intelligent Site Reliability Engineering: A Multi-agent LLM Framework ...",
+      "url": "https://inass.org/wp-content/uploads/2025/09/2025123128-2.pdf",
+      "content": "This paper presents an Intelligent SRE Agent employing a novel multi-agent Large Language Model (LLM) framework for automated incident analysis, root cause determination, and diagnostic reporting.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 54.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+      "url": "https://secops.qa/blog/llm-agent-incident-response-playbook/",
+      "content": "LLM agent incident response playbook with phase-by-phase steps mapped to NIST IR and MITRE ATLAS - containment, eradication, recovery, forensics.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 58.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+      "url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+      "content": "A deep dive into AI SRE 2026: AI Agents that investigate and remediate production incidents autonomously. Four-layer architecture, autonomous RCA, the autonomy curve, blast-radius guardrails, the agentic AIOps tooling landscape, and the new role of SRE and Project Manager.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+      "url": "https://middleware.io/blog/ai-sre-tools/",
+      "content": "Compare 11 best AI SRE tools/agents in 2026 from OpsAI by Middleware to Datadog Bits AI. See features, pricing, & which tool fits your incident response workflow.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 53.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+      "url": "https://architecturediagram.ai/blog/ai-sre-architecture",
+      "content": "AI SRE Architecture: How to Diagram Autonomous Incident Response Systems (2026) How to diagram an AI SRE (autonomous site reliability) architecture. Covers signal aggregation, root-cause agents, runbook execution, human approval gates, and RBAC for agents — with prompt templates to generate diagrams in seconds.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 75.0,
+        "total": 59.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    }
+  ],
+  "verification": {
+    "query": "Agent 化运维 SRE Agent 自愈 自动诊断",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AI Agent学习系列:字节Coze,腾讯元器,百度文心,智能体平台到底...",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBtLUhT02fPnUTn9YPHEo6Kg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "AI Agent学习系列:字节Coze,腾讯元器,百度文心,智能体平台到底...",
+            "source_author": "",
+            "quote": "AI从一开始的大模型之战，已经慢慢开始过渡到应用之战。而智能体作为AI应用的最重要战场，也吸引了众多大厂下场卡位。目前市面上支持创建智能体的...",
+            "reasoning": "",
+            "craap_score": 63.2,
+            "published_date": "2024-08-10"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB190SmlAAqSZyK65b-fmc6q3mlRzfPLR2",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "什么是Agent?Agent的常见应用场景?如何学习AI Agent? - 知乎",
+            "source_author": "",
+            "quote": "一、什么是Agent? AI Agent（智能体） 是一种能利用大模型进行自主的任务规划、决策与执行的系统。 它的核心思路是让人工智能不仅能回答问题，还能...",
+            "reasoning": "",
+            "craap_score": 61.3,
+            "published_date": "2025-01-15"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBGsoxt4JOYQ24RAc_UgiO2A..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "细说复旦大学,斯坦福大学智能代理AI-Agent(二更) - 知乎",
+            "source_author": "",
+            "quote": "Agent就是智能体的意思。 前言最近AI圈很火的一个话题就是AI Agent了！AI创投圈也在密切关注着相关创业公司的进展。很多人说大模型都没搞明白，又...",
+            "reasoning": "",
+            "craap_score": 62.0,
+            "published_date": "2024-04-24"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBWA8e8eJpz-adFQ-twe6G-g..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "2024AI Agent智能体概念龙头股一览(附人工智能、..._知乎",
+            "source_author": "",
+            "quote": "AI Agent智能体是一种人工智能技术,它能够模拟人类智能行为,执行特定任务或服务.它们通过机器学习和自然语言处理技术,与人类进行交互,理解需求并提供帮助.AI Agent智能体广泛应用于客户服务、个人助理、数据分析等领域,旨在提高效率和用户体验.",
+            "reasoning": "",
+            "craap_score": 64.9,
+            "published_date": "2024-11-14"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBrRrK3Bggjn7E8_qg_sC_Vw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "【AI Agent洞察】01-AI Agent,通往AGI必由之路 - 知乎",
+            "source_author": "",
+            "quote": "AI Agent（智能体）相继成为各大科技巨头布局的新风口。比如微软推出了AutoGen、谷歌Deepmind推出了Robotic Agent、 亚马逊 推出了Bedrock Agents...",
+            "reasoning": "",
+            "craap_score": 59.1,
+            "published_date": "2024-06-13"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBO0UcpOxpsZDiQYj_eWo8bA..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "【AI Agent洞察】05-Smallville:基于生成式智能体构..._知乎",
+            "source_author": "",
+            "quote": "AI AgentAI Agent()是一种能够感知环境、进行决策和执行动作的智能实体,也可以理解为一种用于实现预定目标的代码或机制.其工作方式类似于人类代...",
+            "reasoning": "",
+            "craap_score": 60.9,
+            "published_date": "2023-12-22"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9Bul2MezUYXAU5yQdR8YQHuWcKPJqvH80ItwGfCsBp8A84Z3J1tKSNg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "AI领域的agent是什么意思?_知乎",
+            "source_author": "",
+            "quote": "AI Agent(人工智能代理)是一种能够感知环境、进行决策和执行动作的智能实体.AI Agent也可以称为“智能体”,也可理解为“智能业务助理”,旨在大...更多",
+            "reasoning": "",
+            "craap_score": 53.8,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBxllgux1DRrB2l-iPBO0fRw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "AI Agent:5分钟搭建一个智能体,生成毛毡和水彩风格的图片 - 知乎",
+            "source_author": "",
+            "quote": "大家好，我是如光，一个努力探索副业的职场人，专注AI智能体、AI提示词分享。 今天刷小红书，看到毛毡和水彩风格的图片爆火，也想做个这样的图片...",
+            "reasoning": "",
+            "craap_score": 63.2,
+            "published_date": "2024-10-22"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P91nAMx5j2istNbgQzN3W-gLJHoyzodE74TJU4EnJsC9Br75Xq4Jw2Uw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "AI 行业开卷「智能体」,如何打造自己的「智能体」?_知乎",
+            "source_author": "",
+            "quote": "在很多人连智能体是什么都搞不清楚的时候,多个地方政府网信办最近频频发... 卷数据,这一轮比拼还没有结束,下一个节点已经来临:AI厂商开卷Agent,...更多",
+            "reasoning": "",
+            "craap_score": 56.8,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 9,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_10",
+        "statement": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/alparn/sre-agent",
+            "source_domain": "github.com",
+            "source_title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+            "source_author": "",
+            "quote": "SRE Agent Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.",
+            "reasoning": "",
+            "craap_score": 69.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "AI SRE Agents: Autonomous Incident Response Design",
+        "evidence": [
+          {
+            "source_url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+            "source_domain": "appscale.blog",
+            "source_title": "AI SRE Agents: Autonomous Incident Response Design",
+            "source_author": "",
+            "quote": "AI SRE agents that autonomously resolve production incidents: the diagnose-and-remediate loop (gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done), why ",
+            "reasoning": "",
+            "craap_score": 57.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "AI SRE Incident Response Agent - GitHub",
+        "evidence": [
+          {
+            "source_url": "https://github.com/yaminooo666/ai-sre-incident-response-agent",
+            "source_domain": "github.com",
+            "source_title": "AI SRE Incident Response Agent - GitHub",
+            "source_author": "",
+            "quote": "A production-style LLM agent for safe and auditable incident remediation.LLM for intelligence. Backend for control. An AI-powered incident response system that retrieves operational knowledge, generat",
+            "reasoning": "",
+            "craap_score": 71.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response",
+            "source_domain": "microsoft.com",
+            "source_title": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+            "source_author": "",
+            "quote": "Unlike dashboards, your agent acts. Dashboards surface data for you to interpret. Your agent interprets the data, forms hypotheses, and proposes solutions. Once this work is complete, you're reviewing",
+            "reasoning": "",
+            "craap_score": 71.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "PDF Intelligent Site Reliability Engineering: A Multi-agent LLM Framework ...",
+        "evidence": [
+          {
+            "source_url": "https://inass.org/wp-content/uploads/2025/09/2025123128-2.pdf",
+            "source_domain": "inass.org",
+            "source_title": "PDF Intelligent Site Reliability Engineering: A Multi-agent LLM Framework ...",
+            "source_author": "",
+            "quote": "This paper presents an Intelligent SRE Agent employing a novel multi-agent Large Language Model (LLM) framework for automated incident analysis, root cause determination, and diagnostic reporting.",
+            "reasoning": "",
+            "craap_score": 54.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+        "evidence": [
+          {
+            "source_url": "https://secops.qa/blog/llm-agent-incident-response-playbook/",
+            "source_domain": "secops.qa",
+            "source_title": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+            "source_author": "",
+            "quote": "LLM agent incident response playbook with phase-by-phase steps mapped to NIST IR and MITRE ATLAS - containment, eradication, recovery, forensics.",
+            "reasoning": "",
+            "craap_score": 58.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+        "evidence": [
+          {
+            "source_url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+            "source_domain": "anhtu.dev",
+            "source_title": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+            "source_author": "",
+            "quote": "A deep dive into AI SRE 2026: AI Agents that investigate and remediate production incidents autonomously. Four-layer architecture, autonomous RCA, the autonomy curve, blast-radius guardrails, the agen",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+        "evidence": [
+          {
+            "source_url": "https://middleware.io/blog/ai-sre-tools/",
+            "source_domain": "middleware.io",
+            "source_title": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+            "source_author": "",
+            "quote": "Compare 11 best AI SRE tools/agents in 2026 from OpsAI by Middleware to Datadog Bits AI. See features, pricing, & which tool fits your incident response workflow.",
+            "reasoning": "",
+            "craap_score": 53.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+        "evidence": [
+          {
+            "source_url": "https://architecturediagram.ai/blog/ai-sre-architecture",
+            "source_domain": "architecturediagram.ai",
+            "source_title": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+            "source_author": "",
+            "quote": "AI SRE Architecture: How to Diagram Autonomous Incident Response Systems (2026) How to diagram an AI SRE (autonomous site reliability) architecture. Covers signal aggregation, root-cause agents, runbo",
+            "reasoning": "",
+            "craap_score": 59.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 18,
+    "total_claims": 10,
+    "verification_rate": 0.1,
+    "created_at": "2026-10-31T14:03:51.297968"
+  },
+  "reflections": [],
+  "used_engines": [
+    "sogou-zhihu",
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

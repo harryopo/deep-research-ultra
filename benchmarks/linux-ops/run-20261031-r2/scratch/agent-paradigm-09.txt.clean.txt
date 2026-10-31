@@ -1,0 +1,261 @@
+
+ Huawei to Launch the Industry's First Campus L4 ADN Solution, Redefining Network O&amp;M for the Agentic Era - Huawei 
+ Corporate Worldwide 
+ Back to Main Menu 
+ Corporate 
+ Enterprise 
+ Carrier 
+ Consumer 
+ Huawei Cloud 
+ Digital Power 
+ Intelligent Automotive Solution 
+ Back to Main Menu 
+ Select a Country or Region 
+ Australia - English 
+ Brazil - Português 
+ China - 简体中文 
+ Europe - English 
+ France - Français 
+ Germany - Deutsch 
+ Ireland - English 
+ Italy - Italiano 
+ Japan - 日本語 
+ Kazakhstan - Қазақ тілі 
+ Kazakhstan - Русский 
+ Kenya - English 
+ Korea - 한국어 
+ Malaysia - English 
+ Mexico - Español 
+ Mongolia - Монгол 
+ Netherlands - Nederlands 
+ New Zealand - English 
+ Poland - Polski 
+ Romania - Română 
+ Singapore - English 
+ South Africa - English 
+ Spain - Español 
+ Switzerland - Deutsch 
+ Switzerland - Français 
+ Switzerland - Italiano 
+ Switzerland - English 
+ Tanzania - English 
+ Thailand - ภาษาไทย 
+ Türkiye - Türkçe 
+ Ukraine - Українська 
+ United Kingdom - English 
+ Uzbekistan - Русский 
+ Uzbekistan - O’zbek 
+ Vietnam - Tiếng Việt 
+ Global - English 
+ Toggle Navigation 
+ Consumer Products 
+ Back to Main Menu 
+ Consumer Products 
+ Smartphone 
+ PC 
+ Tablet 
+ Wearable 
+ Audio 
+ Router 
+ EMUI 
+ Accessories 
+ All Products 
+ Consumer Website 
+ Business Products 
+ Back to Main Menu 
+ Business Products 
+ Products 
+ Carrier Network 
+ Enterprise Networking 
+ Enterprise Optical Networking 
+ Enterprise Wireless 
+ Data Storage 
+ Huawei Cloud 
+ Digital Power 
+ Industry Solutions 
+ Telecommunications 
+ Education 
+ Finance 
+ Electric Power 
+ Manufacturing 
+ Airport 
+ Urban Rail 
+ See More 
+ Enterprise 
+ Carrier 
+ Huawei Cloud 
+ Digital Power 
+ Intelligent Automotive Solution 
+ Support 
+ Back to Main Menu 
+ Support 
+ Consumer 
+ Find Service Center 
+ Product Support 
+ Product Environmental Information 
+ Call Us 
+ Email Us 
+ See More 
+ Huawei Cloud 
+ Self Service 
+ Service Assurance 
+ Support Plans 
+ Public Notices 
+ Feedback 
+ See More 
+ Enterprise 
+ Online Support 
+ Product Support 
+ Software Download 
+ O3 Community 
+ Tools 
+ See More 
+ Carrier 
+ Product Support 
+ Group Space 
+ Bulletins 
+ Documentation Express 
+ HedEx Lite 
+ See More 
+ Digital Power 
+ Online Support 
+ After-sales Documentation 
+ Service Hotlines 
+ Create Service Request 
+ Warranty Query 
+ Spare Parts Query 
+ See More 
+ Partners & Developers 
+ Back to Main Menu 
+ Partners & Developers 
+ Partners 
+ Enterprise Partners 
+ Huawei Cloud Partners 
+ Digital Power Partners 
+ Developers 
+ Consumer Developers 
+ Huawei Cloud Developers 
+ Kunpeng Developers 
+ Ascend Developers 
+ See More 
+ Training & Certification 
+ Free ICT Courses 
+ ICT Academy 
+ Huawei Certification 
+ About Huawei 
+ Back to Main Menu 
+ About Huawei 
+ About Us 
+ Our Company 
+ Annual Reports 
+ Corporate Governance 
+ Executives 
+ Contact Us 
+ Sustainability 
+ Trust Center 
+ Open Source 
+ Innovation and Intellectual Property 
+ Compliance and Integrity 
+ Bond Investors 
+ Suppliers 
+ Careers 
+ Public Policy 
+ News & Events 
+ Media Center 
+ Events 
+ Explore More 
+ HuaweiTech 
+ Intelligent World 2035 
+ Striding Towards the Intelligent World 
+ GDII 
+ Huawei Blog 
+ Publications 
+ Quick Links 
+ Phone 
+ PC 
+ Watch 
+ MateBook 
+ Tablet 
+ Huawei Health 
+ AppGallery 
+ IdeaShare 
+ Quick Links 
+ Phone 
+ PC 
+ Watch 
+ MateBook 
+ Tablet 
+ Huawei Health 
+ AppGallery 
+ IdeaShare 
+ This site uses cookies. By continuing to browse the site you are agreeing to our use of cookies. Read our privacy policy 
+ News & Events 
+ Media Center 
+ Events 
+ Huawei to Launch the Industry's First Campus L4 ADN Solution, Redefining Network O&M for the Agentic Era 
+ [Barcelona, Spain, March 1, 2026] Huawei will officially release the industry's first L4 Autonomous Driving Network (ADN) solution for campuses at MWC Barcelona 2026. Powered by four core autonomous capabilities—self-awareness, self-analysis, self-decision-making, and self-handling—the solution is designed to address key challenges in enterprise digital transformation, including slow service rollout, difficult fault locating, lagging experience assurance, and frequent security intrusions. It marks a significant step toward an era where network agents, rather than humans, become the primary entities interacting across enterprise networks. 
+ Huawei to launch the industry's first L4 ADN solution for campuses 
+ The popularization of intelligent campuses and the surge in intelligent terminals are placing new pressures on network O&M and security. Huawei's Xinghe Intelligent Campus L4 ADN solution shifts network O&M from passive response to proactive self-healing, enabling 24/7 autonomous attendance through a "digital employee" model. 
+ Four Autonomous Capabilities Reshaping Campus O&M 
+ Huawei's Xinghe Intelligent Campus L4 ADN solution introduces four key autonomous capabilities that redefine how campus networks are operated and maintained. 
+ Autonomous Service Changes: Zero Error 
+ To address slow service rollout and error-prone service changes, the solution can accurately interpret user intent and perform intelligent analysis based on existing network configurations. This shortens the time to market (TTM) by 75% while preventing configuration errors from entering the network. 
+ Autonomous Fault Handling: Zero User Impact 
+ For wireless teaching and office services in universities and large enterprises, the solution uses intelligent hardware to detect terminal experience in real time. Through three-dimensional analysis of coverage, interference, and capacity, combined with the global optimal decision-making algorithm, it can automatically resolve more than 80% of wireless faults, with no impact on user experience. 
+ Autonomous Experience Optimization: Zero Application Freezing 
+ For key applications, the solution leverages intelligent hardware iFlow technology to proactively detect application quality. It automatically delivers assurance policies based on intent interpretation, performs pre-event simulation, locates root causes during events, and generates post-event reports, ensuring freezing-free performance for key applications. 
+ Autonomous Security Control: Zero Intrusion Risk 
+ To solve frequent security threats, the solution uses the IOA graph-based correlation algorithm to aggregate discrete alarms into a complete kill chain. It automatically isolates compromised devices and learns from historical handling actions to generate optimal strategies, eliminating hidden risks and preventing intrusions. 
+ The launch of Huawei's Xinghe Intelligent Campus L4 ADN solution signals a new chapter in enterprise networking—one where autonomous, always-on "digital employees" take on the core responsibilities of network O&M. By enabling simpler, higher-quality, and more secure campus networks, the solution helps global enterprises unlock new momentum for digital growth. 
+ More News 
+ Learn More 
+ Online Services 
+ Consumer Products 
+ Global Service Hotline 
+ Local Website 
+ Huawei Cloud 
+ Sales: +852-800-931-122 
+ Chatbot 
+ Enterprise 
+ Global Service Hotline 
+ Pricing/Info 
+ Carrier Network 
+ Global Service Hotline 
+ All Contacts 
+ About Huawei 
+ Our Company 
+ Sustainability 
+ Trust Center 
+ Executives 
+ Careers 
+ Suppliers 
+ See More 
+ News & Events 
+ Media Center 
+ Events 
+ Explore Huawei 
+ HuaweiTech 
+ Intelligent World 2035 
+ Striding Towards the Intelligent World 
+ GDII 
+ Huawei Blog 
+ Publications 
+ Products 
+ Consumer 
+ Enterprise 
+ Carrier 
+ Huawei Cloud 
+ Digital Power 
+ Support 
+ Consumer Support 
+ Huawei Cloud Support 
+ Enterprise Support 
+ Carrier Support 
+ Digital Power Support 
+ Security Incident Response 
+ Huawei Cloud 
+ Copyright © @year Huawei Technologies Co., Ltd. 
+ Contact 
+ Terms of Use 
+ Privacy 
+ Cookies 

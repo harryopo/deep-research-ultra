@@ -1,0 +1,817 @@
+{
+  "query": "AIOps 与智能运维 企业落地 部署形态",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "葛晓波:区域银行智能运维生产落地的实践与思考",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9NvX8p5sM5vNq-u1MuregEZZlzSt2d6Ys_5UZPK0ppxxdC8J95a-DksIIT3HmaGsEVBzzkAwimchuiat4u6c3D8f7_QeJkVVPLS7nr6kVs_2SL9WT7cYEbkOUMn8v6jx-OCLI-bsmXRC1vsgWGsHBD_qkPuw2g5KkB1EYVy5zzRH6zvkPgoArRQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "来自政府主管部门,以及金融、IT等行业企业负责人共640多位嘉... 擎创科技CTO葛晓波发表“区域银行智能运维生产落地的实践与思...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 67.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 57.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "智能运维AIOps在京东的落地和实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwMcIy6QP34qv39s36Ohze3ezu2OaikkYXs4LH-Is4NDZjpkZrd2kMtv9T_6rv2O3NGkPU_oWA6gAH9FUlAt3kaYaD6civsU-w1Kt-edXCmVVn6IYsd1P7z4YJSSFPgfogQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "【关键字回复推荐: AIOps 智能运维】延伸阅读AIOps在传统金融... 实践之路214071113传统企业AIOPS的落地与未来发展214071173...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 67.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 58.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "线上交流,欢迎来聊 | 企业自动化运维落地的实践经验及运维工具选型对比分析",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9sITbElRy5o_PjbDhLx-Ypap8AZYU9xcLZKSKVsy-_40vkElo6TJibVWfx3ztxWB_xwpjx7dVEp8qxPY3p9pflTVGRCCMABP7csJJCrxhr8FuURr9Z5nUtH6WoY7Nf0_Nb_IHWYmoaG-dP8hJxZ-e1cbFD1FmBA9AcrFEotjddGsSYTqT4eyLmA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "企业自动化运维落地的实践经验及运维工具选型对比分析本文从五个方面对自动化运维做了一个介绍,其中很多场景也是笔者根据实践...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 64.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "大型企业智能运维的探索与实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwEUw2TgILCTq-y1pY_k3bLxdQzpRPDbJfhiCVoTa3PZDWHnrI7WYVtb-SAi3QQICWTFM8W0zHVcbArS5tj4DZ20wgJE-vJ8-zGHoX9jrB9cPb-mDHkZP88zwdVqCwyPdzA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "延伸阅读58集团在AIOps的实践和整体思路以数据为驱动的AIOps平台AIOps在传统金融行业的落地探索如何打造一个高效智能的运维监...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 55.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "听大咖分享智能运维落地实践,数智化运维私享会与你相约",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9mbp7QX7Zy9xUffqLF859X9htlR6ZWVaip3tZZYGokUYQ4Eft57x743XPBlVf4EADQ2O-_BAOkY7mHpXocPLMnSzYyVM3SBX7Y6v7RSAcXP0OtgNSnaYF2Mdee8WQrD8NM6HeZUOukz2objnbNGwCBxiFn4pmxF7LAV4CNTSLbpF535pjGOOjYg..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "探讨交流企业数字化转型过程中智能运维升级的理念和实践.本次... 分别分享两家企业在各自领域的技术解决方案与工业落地经验,...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 59.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "企业智能运维再加速,科来如何落地Gartner在AIOps关键能力",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9RjooYBA9kXzPTXg4KeUhVA4z3VwwhzbNouMyNks31wZzXocFm7MIrX9tYUYwv9CDswYbW26HIba86q7H2gBcvxuV4L1qBDEAA-z8XEyj2hz1rrsm7EHT6RmFNn-LG91ym_B3hsj-wOvGxDSQImReJ-PnmgY8hn2302HNH2jr0mDS-e4Yz84xMA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "三大核心亮点,落地关键能力 基于企业数字化转型与IT数智升级服... 企业增效前进,新运维成功实践 科来服务于政府、金融、能源、运...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 55.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "计费智能运维落地实践 实时日志异常检测",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9IHmIn6wvTIruyC82C_hWJwME5qhm8ewJ3AieWvOv0dftL3PG5ShYrr2Dbb0kkWp1tou_07GiDA6aRg7lryYnSOGw7PJ2FJR5TVNcwenSpdoHyAv37aLkY3MIPlJfB81AftDdMGuSDqerRFRHs9LLCFfm_35IJbBCzVygLfuZQHF5Nu7CnoSqqg..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "计费智能运维落地实践实时日志异常检测计费结算中心智慧能力运维研发项目组日志在研发运维中发挥着重要的作用.故障发生后,运...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 59.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "辽宁企业AI落地最后一公里:智能体运维实战,让GPT真正变成生产力",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9II58GK8xHJsBgcqOy6CY-gWSTXg6NNLKl5LYugzZVULSrJSJhZvJd8Jqpp5ro52pxxmZU6-V2XxzJGf43C25Vkpm1Wdso0l5-LLN_oQJlblt1zXeCzUHSIP182V4ke7Nkz42vmLaWuM96nQY4oYc61RR27MK0Bt1JwavAvcS3Bqq3X8EKMKOIA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "企业智能体运维落地路径:4步走第一步:选定高价值、低风险场景切入不是所有工作都适合第一时间AI化.建议从以下特征的场景入...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 54.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "基于APM的智能运维体系在京东物流的落地和实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd95MCpoVZ18y4WU33dfbza9Zcug8NX-LiXLNd4AdNnr6ijc2odQs334uv7Pu1H3CSL6zLG4MOKS39alaX4T_1zZbuZwgcKo03V2W527FioNO9z4YcCCcjAgYLkoRNtBTRNmC1IRrJzq7_2geFtP6cMCVp-YGgKMuakjjxFhtUWQLNr1dbZWbKUeQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "在京东物流的落地实践智能运维落地规划智能运维的发展  关于智... 目前多数企业还是处在自动化和平台化的阶段.下一阶段是数据化...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 71.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 58.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "极视角智能体商城 | 机房设备运维智能体落地实践,实现运维效能跃迁",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9nspmL44i8Yzg9vaaLzAaTzgZLg_E6dkO-D7choZmtDUfgPgY0IosOhNBITPiy0N6100kogLq1Yt0XHd-iQRqPo5rJgxIKr_I8kBH8fLxULn1Ksi2TWMC7hAVQFXYmGqUcB-kCnw9y62VI4hiSjE0HkaWY1yGlwp_xhjDhY_KeBnyPfCoem7FzA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+      "content": "其中,机房设备运维智能体已在企业一线业务场景落地应用,下文为该智能体的落地实践案例.后续还将解锁更多智能体行业应用案例...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 54.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "Real-World Use Cases of AIOps: Success Stories from the Field",
+      "url": "https://www.researchgate.net/publication/390886796_Real-World_Use_Cases_of_AIOps_Success_Stories_from_the_Field",
+      "content": "The financial services sector has witnessed significant transformations through AIOps deployments, with documented case studies demonstrating substantial improvements in transaction system ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 52.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 52.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "Case Study: Successful AiOps Implementation in a Fortune 500 Company",
+      "url": "https://www.theaiops.com/case-study-successful-aiops-implementation-in-a-fortune-500-company/",
+      "content": "This case study explores the successful implementation of AiOps in a Fortune 500 retail company, highlighting its impact on operational efficiency, resource optimization, and incident management.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 59.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "Successful AIOps Implementation: A Real-World Case Study",
+      "url": "https://evergopartners.com/2025/09/15/successful-aiops-implementation-case-study/",
+      "content": "Discover the realities of an AIOps implementation. Learn why it takes time, how to overcome data challenges, and the key lessons for IT operations success.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 54.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "Implementing AIOps Real World Use Cases for Enterprise Infrastructure ...",
+      "url": "https://www.devopsroles.com/aiops-in-action-real-world-use-cases/",
+      "content": "Discover how enterprise organizations leverage aiops real world use cases to automate incident management, optimize resources, and detect threats.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 59.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "PDF AIOps Infra Casestudy - jadeglobal.com",
+      "url": "https://www.jadeglobal.com/themes/custom/jade_subtheme/pdf/AIOps-Infra-Casestudy.pdf",
+      "content": "The enterprise operates across a hybrid IT landscape combining high-performance on-premises storage with cloud environments, making operational visibility and control essential. This environment demanded an AIOps grounded in real operational complexity rather than isolated tooling.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40%",
+      "url": "https://medium.com/@alexendrascott01/case-study-how-enterprises-use-aiops-to-cut-mttr-by-40-576600a4215a",
+      "content": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40% Introduction In an era where business continuity is non-negotiable, enterprises are turning to AIOps — artificial intelligence for IT …",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 66.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "AIOps in 2026: Top 11 Use Cases, Examples, and Emerging Trends",
+      "url": "https://tblocks.com/articles/aiops-use-cases-examples/",
+      "content": "Explore top AIOps use cases, real-world examples, and emerging trends for 2026. Learn how enterprises are using AI-driven operations to improve efficiency, reduce costs, and scale intelligently.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 55.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "AiOps Automation in Action: Real-World Case Studies",
+      "url": "https://www.theaiops.com/aiops-automation-in-action-real-world-case-studies/",
+      "content": "The real proof of AiOps' value comes from its deployment in real-world IT environments. In this article, we explore several real-world case studies where AiOps automation has fundamentally improved incident response, reduced downtime, and optimized IT operations.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 52.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    },
+    {
+      "title": "AIOps, ITOps, and APM Enterprise Infrastructure - Case Study | Zymr",
+      "url": "https://www.zymr.com/case-study/aiops-itops-apm-platform",
+      "content": "Explore our case study on AIOps, ITOps, and APM Enterprise Infrastructure. Learn how Zymr's solutions optimized IT operations and application performance management for enhanced enterprise efficiency.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption case study"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 与智能运维 企业落地 部署形态",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "葛晓波:区域银行智能运维生产落地的实践与思考",
+        "evidence": [
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9NvX8p5sM5vNq-u1MuregEZZlzSt2d6Ys_5UZPK0ppxxdC8J95a-DksIIT3HmaGsEVBzzkAwimchuiat4u6c3D8f7_QeJkVVPLS7nr6kVs_2SL9WT7cYEbkOUMn8v6jx-OCLI-bsmXRC1vsgWGsHBD_qkPuw2g5KkB1EYVy5zzRH6zvkPgoArRQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "葛晓波:区域银行智能运维生产落地的实践与思考",
+            "source_author": "",
+            "quote": "来自政府主管部门,以及金融、IT等行业企业负责人共640多位嘉... 擎创科技CTO葛晓波发表“区域银行智能运维生产落地的实践与思...",
+            "reasoning": "",
+            "craap_score": 57.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwMcIy6QP34qv39s36Ohze3ezu2OaikkYXs4LH-Is4NDZjpkZrd2kMtv9T_6rv2O3NGkPU_oWA6gAH9FUlAt3kaYaD6civsU-w1Kt-edXCmVVn6IYsd1P7z4YJSSFPgfogQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "智能运维AIOps在京东的落地和实践",
+            "source_author": "",
+            "quote": "【关键字回复推荐: AIOps 智能运维】延伸阅读AIOps在传统金融... 实践之路214071113传统企业AIOPS的落地与未来发展214071173...",
+            "reasoning": "",
+            "craap_score": 58.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9sITbElRy5o_PjbDhLx-Ypap8AZYU9xcLZKSKVsy-_40vkElo6TJibVWfx3ztxWB_xwpjx7dVEp8qxPY3p9pflTVGRCCMABP7csJJCrxhr8FuURr9Z5nUtH6WoY7Nf0_Nb_IHWYmoaG-dP8hJxZ-e1cbFD1FmBA9AcrFEotjddGsSYTqT4eyLmA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "线上交流,欢迎来聊 | 企业自动化运维落地的实践经验及运维工具选型对比分析",
+            "source_author": "",
+            "quote": "企业自动化运维落地的实践经验及运维工具选型对比分析本文从五个方面对自动化运维做了一个介绍,其中很多场景也是笔者根据实践...",
+            "reasoning": "",
+            "craap_score": 56.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwEUw2TgILCTq-y1pY_k3bLxdQzpRPDbJfhiCVoTa3PZDWHnrI7WYVtb-SAi3QQICWTFM8W0zHVcbArS5tj4DZ20wgJE-vJ8-zGHoX9jrB9cPb-mDHkZP88zwdVqCwyPdzA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "大型企业智能运维的探索与实践",
+            "source_author": "",
+            "quote": "延伸阅读58集团在AIOps的实践和整体思路以数据为驱动的AIOps平台AIOps在传统金融行业的落地探索如何打造一个高效智能的运维监...",
+            "reasoning": "",
+            "craap_score": 55.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9mbp7QX7Zy9xUffqLF859X9htlR6ZWVaip3tZZYGokUYQ4Eft57x743XPBlVf4EADQ2O-_BAOkY7mHpXocPLMnSzYyVM3SBX7Y6v7RSAcXP0OtgNSnaYF2Mdee8WQrD8NM6HeZUOukz2objnbNGwCBxiFn4pmxF7LAV4CNTSLbpF535pjGOOjYg..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "听大咖分享智能运维落地实践,数智化运维私享会与你相约",
+            "source_author": "",
+            "quote": "探讨交流企业数字化转型过程中智能运维升级的理念和实践.本次... 分别分享两家企业在各自领域的技术解决方案与工业落地经验,...",
+            "reasoning": "",
+            "craap_score": 59.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9RjooYBA9kXzPTXg4KeUhVA4z3VwwhzbNouMyNks31wZzXocFm7MIrX9tYUYwv9CDswYbW26HIba86q7H2gBcvxuV4L1qBDEAA-z8XEyj2hz1rrsm7EHT6RmFNn-LG91ym_B3hsj-wOvGxDSQImReJ-PnmgY8hn2302HNH2jr0mDS-e4Yz84xMA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "企业智能运维再加速,科来如何落地Gartner在AIOps关键能力",
+            "source_author": "",
+            "quote": "三大核心亮点,落地关键能力 基于企业数字化转型与IT数智升级服... 企业增效前进,新运维成功实践 科来服务于政府、金融、能源、运...",
+            "reasoning": "",
+            "craap_score": 55.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9IHmIn6wvTIruyC82C_hWJwME5qhm8ewJ3AieWvOv0dftL3PG5ShYrr2Dbb0kkWp1tou_07GiDA6aRg7lryYnSOGw7PJ2FJR5TVNcwenSpdoHyAv37aLkY3MIPlJfB81AftDdMGuSDqerRFRHs9LLCFfm_35IJbBCzVygLfuZQHF5Nu7CnoSqqg..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "计费智能运维落地实践 实时日志异常检测",
+            "source_author": "",
+            "quote": "计费智能运维落地实践实时日志异常检测计费结算中心智慧能力运维研发项目组日志在研发运维中发挥着重要的作用.故障发生后,运...",
+            "reasoning": "",
+            "craap_score": 59.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9II58GK8xHJsBgcqOy6CY-gWSTXg6NNLKl5LYugzZVULSrJSJhZvJd8Jqpp5ro52pxxmZU6-V2XxzJGf43C25Vkpm1Wdso0l5-LLN_oQJlblt1zXeCzUHSIP182V4ke7Nkz42vmLaWuM96nQY4oYc61RR27MK0Bt1JwavAvcS3Bqq3X8EKMKOIA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "辽宁企业AI落地最后一公里:智能体运维实战,让GPT真正变成生产力",
+            "source_author": "",
+            "quote": "企业智能体运维落地路径:4步走第一步:选定高价值、低风险场景切入不是所有工作都适合第一时间AI化.建议从以下特征的场景入...",
+            "reasoning": "",
+            "craap_score": 54.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd95MCpoVZ18y4WU33dfbza9Zcug8NX-LiXLNd4AdNnr6ijc2odQs334uv7Pu1H3CSL6zLG4MOKS39alaX4T_1zZbuZwgcKo03V2W527FioNO9z4YcCCcjAgYLkoRNtBTRNmC1IRrJzq7_2geFtP6cMCVp-YGgKMuakjjxFhtUWQLNr1dbZWbKUeQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "基于APM的智能运维体系在京东物流的落地和实践",
+            "source_author": "",
+            "quote": "在京东物流的落地实践智能运维落地规划智能运维的发展  关于智... 目前多数企业还是处在自动化和平台化的阶段.下一阶段是数据化...",
+            "reasoning": "",
+            "craap_score": 58.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrhP_XTAPLg16NcLIFxdKbBVqXa8Fplpd9nspmL44i8Yzg9vaaLzAaTzgZLg_E6dkO-D7choZmtDUfgPgY0IosOhNBITPiy0N6100kogLq1Yt0XHd-iQRqPo5rJgxIKr_I8kBH8fLxULn1Ksi2TWMC7hAVQFXYmGqUcB-kCnw9y62VI4hiSjE0HkaWY1yGlwp_xhjDhY_KeBnyPfCoem7FzA..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CDEA0A1E2F7D41DFA6A1F9BA7AAE900EA724D4A36AE587D7",
+            "source_domain": "link-shell:weixin",
+            "source_title": "极视角智能体商城 | 机房设备运维智能体落地实践,实现运维效能跃迁",
+            "source_author": "",
+            "quote": "其中,机房设备运维智能体已在企业一线业务场景落地应用,下文为该智能体的落地实践案例.后续还将解锁更多智能体行业应用案例...",
+            "reasoning": "",
+            "craap_score": 54.6,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 10,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_11",
+        "statement": "Real-World Use Cases of AIOps: Success Stories from the Field",
+        "evidence": [
+          {
+            "source_url": "https://www.researchgate.net/publication/390886796_Real-World_Use_Cases_of_AIOps_Success_Stories_from_the_Field",
+            "source_domain": "researchgate.net",
+            "source_title": "Real-World Use Cases of AIOps: Success Stories from the Field",
+            "source_author": "",
+            "quote": "The financial services sector has witnessed significant transformations through AIOps deployments, with documented case studies demonstrating substantial improvements in transaction system ...",
+            "reasoning": "",
+            "craap_score": 52.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "Case Study: Successful AiOps Implementation in a Fortune 500 Company",
+        "evidence": [
+          {
+            "source_url": "https://www.theaiops.com/case-study-successful-aiops-implementation-in-a-fortune-500-company/",
+            "source_domain": "theaiops.com",
+            "source_title": "Case Study: Successful AiOps Implementation in a Fortune 500 Company",
+            "source_author": "",
+            "quote": "This case study explores the successful implementation of AiOps in a Fortune 500 retail company, highlighting its impact on operational efficiency, resource optimization, and incident management.",
+            "reasoning": "",
+            "craap_score": 59.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Successful AIOps Implementation: A Real-World Case Study",
+        "evidence": [
+          {
+            "source_url": "https://evergopartners.com/2025/09/15/successful-aiops-implementation-case-study/",
+            "source_domain": "evergopartners.com",
+            "source_title": "Successful AIOps Implementation: A Real-World Case Study",
+            "source_author": "",
+            "quote": "Discover the realities of an AIOps implementation. Learn why it takes time, how to overcome data challenges, and the key lessons for IT operations success.",
+            "reasoning": "",
+            "craap_score": 54.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "Implementing AIOps Real World Use Cases for Enterprise Infrastructure ...",
+        "evidence": [
+          {
+            "source_url": "https://www.devopsroles.com/aiops-in-action-real-world-use-cases/",
+            "source_domain": "devopsroles.com",
+            "source_title": "Implementing AIOps Real World Use Cases for Enterprise Infrastructure ...",
+            "source_author": "",
+            "quote": "Discover how enterprise organizations leverage aiops real world use cases to automate incident management, optimize resources, and detect threats.",
+            "reasoning": "",
+            "craap_score": 59.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "PDF AIOps Infra Casestudy - jadeglobal.com",
+        "evidence": [
+          {
+            "source_url": "https://www.jadeglobal.com/themes/custom/jade_subtheme/pdf/AIOps-Infra-Casestudy.pdf",
+            "source_domain": "jadeglobal.com",
+            "source_title": "PDF AIOps Infra Casestudy - jadeglobal.com",
+            "source_author": "",
+            "quote": "The enterprise operates across a hybrid IT landscape combining high-performance on-premises storage with cloud environments, making operational visibility and control essential. This environment deman",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40%",
+        "evidence": [
+          {
+            "source_url": "https://medium.com/@alexendrascott01/case-study-how-enterprises-use-aiops-to-cut-mttr-by-40-576600a4215a",
+            "source_domain": "medium.com",
+            "source_title": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40%",
+            "source_author": "",
+            "quote": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40% Introduction In an era where business continuity is non-negotiable, enterprises are turning to AIOps — artificial intelligence for IT …",
+            "reasoning": "",
+            "craap_score": 66.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40% Introduction In an era where business continuity is non-negotiable, enterprises are turning to AIOps — artificial intelligence for IT …",
+        "evidence": [
+          {
+            "source_url": "https://medium.com/@alexendrascott01/case-study-how-enterprises-use-aiops-to-cut-mttr-by-40-576600a4215a",
+            "source_domain": "medium.com",
+            "source_title": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40%",
+            "source_author": "",
+            "quote": "Case Study: How Enterprises Use AIOps to Cut MTTR by 40% Introduction In an era where business continuity is non-negotiable, enterprises are turning to AIOps — artificial intelligence for IT …",
+            "reasoning": "",
+            "craap_score": 66.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "AIOps in 2026: Top 11 Use Cases, Examples, and Emerging Trends",
+        "evidence": [
+          {
+            "source_url": "https://tblocks.com/articles/aiops-use-cases-examples/",
+            "source_domain": "tblocks.com",
+            "source_title": "AIOps in 2026: Top 11 Use Cases, Examples, and Emerging Trends",
+            "source_author": "",
+            "quote": "Explore top AIOps use cases, real-world examples, and emerging trends for 2026. Learn how enterprises are using AI-driven operations to improve efficiency, reduce costs, and scale intelligently.",
+            "reasoning": "",
+            "craap_score": 55.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "AiOps Automation in Action: Real-World Case Studies",
+        "evidence": [
+          {
+            "source_url": "https://www.theaiops.com/aiops-automation-in-action-real-world-case-studies/",
+            "source_domain": "theaiops.com",
+            "source_title": "AiOps Automation in Action: Real-World Case Studies",
+            "source_author": "",
+            "quote": "The real proof of AiOps' value comes from its deployment in real-world IT environments. In this article, we explore several real-world case studies where AiOps automation has fundamentally improved in",
+            "reasoning": "",
+            "craap_score": 53.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_20",
+        "statement": "AIOps, ITOps, and APM Enterprise Infrastructure - Case Study | Zymr",
+        "evidence": [
+          {
+            "source_url": "https://www.zymr.com/case-study/aiops-itops-apm-platform",
+            "source_domain": "zymr.com",
+            "source_title": "AIOps, ITOps, and APM Enterprise Infrastructure - Case Study | Zymr",
+            "source_author": "",
+            "quote": "Explore our case study on AIOps, ITOps, and APM Enterprise Infrastructure. Learn how Zymr's solutions optimized IT operations and application performance management for enhanced enterprise efficiency.",
+            "reasoning": "",
+            "craap_score": 63.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 19,
+    "total_claims": 11,
+    "verification_rate": 0.09,
+    "created_at": "2026-10-31T14:17:02.141234"
+  },
+  "reflections": [],
+  "used_engines": [
+    "sogou-weixin",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

@@ -1,0 +1,297 @@
+URL: https://www.nature.com/articles/s41746-026-02971-1
+Fetched: 2026-10-31 (本会话)
+Method: curl -sL 抓取 HTML 后做纯文本化(去 script/style)，整页文本存档
+用途: 供 ledger/safety.json 中『』逐字引文回源核对；维度=可靠性安全边界
+说明: npj Digital Medicine 全文页 (nature.com)
+------------------------------------------------------------
+Meaningful oversight of medical AI beyond human in the loop | npj Digital Medicine
+Skip to main content
+Thank you for visiting nature.com. You are using a browser version with limited support for CSS. To obtain
+the best experience, we recommend you use a more up to date browser (or turn off compatibility mode in
+Internet Explorer). In the meantime, to ensure continued support, we are displaying the site without styles
+and JavaScript.
+Advertisement
+View all journals
+Saved research
+Search
+Account
+Log in
+Content
+Explore content
+About the journal
+Publish with us
+Sign up for alerts
+RSS feed
+nature
+npj digital medicine
+comments
+article
+Meaningful oversight of medical AI beyond human in the loop
+Download PDF
+Download PDF
+Comment
+Open access
+Published: 23 July 2026
+Meaningful oversight of medical AI beyond human in the loop
+Davy van de Sande1,2,
+Nicoleta Economou-Zavlanos3 &
+Michel E. van Genderen1,4 
+npj Digital Medicine
+volume 9, Article number: 569 (2026) Cite this article
+Save article
+View saved research
+6900 Accesses
+17 Citations
+18 Altmetric
+Metrics details
+Human oversight of medical AI is increasingly required, but clinician presence alone does not make oversight meaningful. We propose four interlocking conditions—epistemic capacity, cognitive space, decisional authority, and intervention effectiveness—that determine whether human judgment can function as a safety mechanism. Embedding these conditions across procurement, deployment, monitoring, and decommissioning can turn oversight into an operational patient-safety capability across predictive, generative, semi-autonomous, and agentic systems.
+Artificial intelligence (AI) increasingly informs diagnosis, triage, risk stratification, and treatment, yet many health systems still lack practical ways to govern it. Recent regulatory efforts, including the European Union’s AI Act, have placed renewed emphasis on meaningful human oversight in high-risk medical AI1. However, clinician presence in the workflow does not, by itself, make oversight meaningful2. Health systems need a way to determine whether oversight is informed, feasible, institutionally supported, and capable of changing the course of AI-mediated care.
+This argument does not rest on the assumption that human judgment is categorically superior to AI. In bounded or well-specified tasks, AI may equal or exceed clinician performance3. Governance challenges emerge when such systems are embedded in clinical workflows where uncertainty, actionability, accountability, reversibility, and downstream consequences matter alongside accuracy. The relevant oversight question is therefore not whether AI can be useful, but how its use should be structured when translated from bounded evaluation settings into clinical workflows. Meaningful oversight is therefore not a rejection of AI capability, but a condition for translating that capability safely into care.
+This challenge intensifies as AI moves from recommendation to action. Our proposed framework applies across a continuum of medical AI systems: predictive tools that estimate risk or suggest actions, generative tools that draft or summarize clinical content, semi-autonomous workflow systems, and agentic systems that may initiate outreach, schedule visits, retrieve information, route messages, or trigger tasks with limited real-time human input4,5. In conventional decision support, oversight often centers on whether a clinician can appraise and override a discrete output. As systems become faster, less reversible, and more tightly coupled to care processes, oversight must extend beyond output review to include workflow governance: predefined constraints, escalation rules, traceable control points, and the ability to pause, redirect, or suspend operation before harm propagates5. In such settings, mandatory human review becomes especially important when uncertainty is high, data are incomplete, or the consequences of error are substantial1,4.
+Without adequate knowledge, time, authority, and technical control, oversight becomes procedural rather than protective. When AI fails, responsibility may collapse onto clinicians expected to catch errors they are not well positioned to detect or correct, a dynamic described as a moral crumple zone6. The central question is not whether a human remains in the loop, but whether the organization enables human judgment to prevent harm. Meaningful oversight depends on four conditions: epistemic capacity, cognitive space, decisional authority, and intervention effectiveness.
+Human factors research shows why oversight cannot rely on individual vigilance alone. Clinicians can be unduly influenced by AI recommendations, a phenomenon often described as automation bias. In a controlled electronic prescribing study, correct decision support reduced omission errors, whereas incorrect recommendations increased omission errors and were frequently accepted7. Similar susceptibility has been observed in mammography, electrocardiogram interpretation, and other clinical settings8. Workload, time pressure, interruptions, and competing alerts further reduce vigilance, making it unrealistic to expect clinicians to offset these risks through individual effort alone7,9. Oversight must therefore be designed into the system, not delegated to a single clinician at the point of care.
+Beyond cognitive limitations at the point of care, systemic oversight is also necessary because AI may reproduce or amplify inequities embedded in healthcare data, proxy labels, or existing care pathways. Such harms may be difficult to recognize in isolated clinical encounters when model outputs appear consistent with familiar clinical patterns or with assumptions already embedded in practice. Meaningful oversight should therefore include scheduled subgroup performance review, equity-sensitive analysis of concerning output patterns, and escalation pathways for harms that may not be visible to individual clinicians in real time10,11,12.
+Operationalizing meaningful oversight
+To move from regulatory expectation to clinical reality, oversight should be treated as a system property that can be designed, assigned, tested, and revised. The four conditions in Table 1 define a minimum operational architecture for asking whether oversight is functionally possible: can a human recognize, question, and alter an AI-mediated trajectory before avoidable harm occurs?
+Table 1 Minimum Operational Architecture for Meaningful Oversight of Medical AI
+Full size table
+The framework translates the abstract requirement for “human oversight” into actionable questions for governance teams. What must users know about intended use, limitations, and subgroup performance? Does the workflow leave time for independent appraisal? Are clinicians supported to disagree with AI outputs? Can AI-mediated actions be paused, modified, or withdrawn when concerns arise? Framed this way, oversight is not a professional virtue expected of individual clinicians. It is a set of clinical, organizational, and technical conditions that can be built and audited.
+First, clinicians need epistemic capacity: an understanding of what a model is designed to do, the populations in which it was validated, how performance varies across subgroups, and where failure is most likely. Transparency artifacts such as model cards can help, but they are insufficient without training, onboarding, technical support, and institutional infrastructure13. Without that epistemic foundation, clinicians face a false choice between blind trust and blanket rejection of AI, neither of which protects patients or supports sustainable adoption.
+Second, clinicians need cognitive space: even well-informed users cannot provide meaningful oversight if the workflow leaves no time to think. Recommendations delivered during compressed decision windows or buried among competing alerts are unlikely to receive careful appraisal. Interface design matters as much as model performance: defaults that make override slower than compliance or present recommendations as mandates push behavior toward automatic acceptance.
+Third, clinicians need decisional authority. Clinicians may hesitate to diverge from AI outputs if organizational policy, performance metrics, peer norms, or medicolegal concern implicitly discourage dissent. Oversight becomes symbolic if disagreement is treated as deviance. Institutions should therefore make clear that justified divergence from AI recommendations is expected, documented, and protected1.
+Fourth, intervention must be effective in practice. Some AI outputs, such as automated order sets, triage decisions, or bed assignments, can trigger downstream actions that are difficult to reverse. Claims that a system can always be overridden are hollow if doing so requires extraordinary effort, delays care, or exposes clinicians to scrutiny. High-consequence outputs should therefore be interruptible before irreversible downstream action occurs.
+These conditions should be operationalized across the AI lifecycle by assigning responsibility according to control1,13. Developers and vendors should provide documentation on intended use, validation populations, known failure modes, update procedures, interface assumptions, and available override, pause, or stop functions. Procurement and governance teams should assess whether this information is sufficient for local adoption, whether local validation is needed, and whether the system fits institutional risk tolerance. Clinical departments and operational leaders should test the tool in workflow, identify points of time pressure or automation bias, define escalation rules, and ensure model-specific training before use. Health IT and interface owners should make override, correction, routing, and suspension functions usable, auditable, and proportionate to the system’s level of actionability. Quality and safety offices should review post-deployment signals, investigate incidents, and be able to recommend reconfiguration, restriction, suspension, or withdrawal. Frontline clinicians should be supported to document overrides, report concerns, and participate in feedback loops, but should not become the default guarantors of safety for systems they cannot meaningfully control.
+Concrete oversight safeguards
+These responsibilities should be translated into governance, workflow, and design safeguards. Override events should be logged and reviewed as safety signals, not as simple noncompliance. A core oversight dashboard could include override frequency, review latency, AI–human concordance and discordance, subgroup-specific performance drift, patterned discordance across patient groups, and AI-associated adverse events or near misses. These indicators should trigger interpretation rather than serve as standalone scorecards. A high override rate may reflect poor calibration, workflow mismatch, low user trust, or appropriate resistance in difficult cases. A low override rate may reflect good performance, but also automation bias, time pressure, or weak authority to disagree.
+Before deployment, institutions should define who reviews these signals, how often, and which patterns trigger audit or intervention13. Review should occur through a multidisciplinary AI oversight or clinical safety process with clinical, technical, workflow, safety, and equity expertise. Follow-up may include case review, subgroup analysis, workflow redesign, interface revision, threshold adjustment, targeted training, temporary restriction, suspension, or decommissioning. Each action should be documented and reassessed to determine whether further control is needed.
+Two common deployment scenarios illustrate how these conditions differ across system types: predictive alerting and generative or semi-agentic patient communication14,15.
+First, consider a predictive AI tool that generates an inpatient deterioration or sepsis alert. Nominal oversight exists if the alert appears in the electronic health record and a clinician can technically ignore or acknowledge it. Meaningful oversight requires more: users must understand the model’s intended use, limitations, uncertainty, and local performance; the alert must arrive when it can be appraised rather than reflexively accepted; clinicians must be supported to disagree when the output conflicts with the clinical picture; and discordant cases or repeated overrides must feed into safety review rather than be treated as individual noncompliance.
+Second, consider a generative or semi-agentic system used in patient communication. Such a system might summarize portal messages, draft patient-facing responses, prioritize messages for review, or trigger follow-up tasks such as outreach or scheduling. Here, the oversight problem differs: the clinician may not be reviewing a single recommendation before action is taken; the system may shape what is seen, when it is seen, and which tasks are initiated. Meaningful oversight therefore requires traceable generation and routing, clear responsibility for configuration rules, protected clinician authority to edit, reject, or escalate generated content, and practical controls to pause, redirect, or suspend downstream actions when safety concerns arise.
+Oversight also depends on the ability to intervene before harm propagates. Systems that influence clinical action should allow recommendations or downstream actions to be paused, modified, or suspended when concerns arise, with each intervention traceable over time13. Without reversible architecture, auditable control points, and feedback loops, oversight remains theoretical. Accountability should therefore match control: clinicians should not carry responsibility for systems they lack the authority, time, or practical means to change.
+Conclusion
+Human oversight of medical AI is meaningful only when the clinical, organizational, and technical environment enables users to understand, question, and interrupt AI-mediated care. As systems move from recommendations to generated content or initiated care processes, oversight must extend from output review to workflow governance. The framework offered here is a practical governance aid for assigning responsibilities, monitoring safeguards, and revising controls as medical AI evolves.
+Explore related subjects
+Discover the latest articles and news in related subjects.
+Business and industry
+Health care
+Psychology
+Scientific community
+Social sciences
+Artificial Intelligence Applications in Healthcare Decision Support
+Data availability
+No datasets were generated or analysed during the current study.
+References
+Artificial Intelligence Act (2024).
+Abulibdeh R., et al. Who’s really in the loop? Rethinking oversight in AI-assisted health care. Lancet. (2026);https://doi.org/10.1016/S0140-6736(26)00204-7
+Brodeur, P. G. et al. Performance of a large language model on the reasoning tasks of a physician. Science 392, 524–527 (2026).
+Article 
+PubMed 
+Google Scholar 
+Zhao, L. et al. AI agent in healthcare: applications, evaluations, and future directions. npj Artificial Intelligence 2, 31 (2026).
+Article 
+Google Scholar 
+Collaco, B. G. et al. The role of agentic artificial intelligence in healthcare: a scoping review. NPJ Digit. Med. 9, 1 (2026).
+Article 
+Google Scholar 
+MC E. Moral Crumple Zones: cautionary tales in human-robot interaction. Engaging STS 2019;(5):40–60. https://doi.org/10.17351/ests2019.260
+Lyell, D. et al. Automation bias in electronic prescribing. BMC Med. Inform Decis Mak 17, 28 (2017).
+Article 
+PubMed 
+PubMed Central 
+Google Scholar 
+Gaube, S. et al. Do as AI say: susceptibility in deployment of clinical decision-aids. NPJ Digit. Med. 4, 31 (2021).
+Article 
+PubMed 
+PubMed Central 
+Google Scholar 
+Khera, R., Simon, M. A. & Ross, J. S. Automation bias and assistive AI: risk of harm from AI-driven clinical decision support. JAMA 330, 2255–2257 (2023).
+Article 
+PubMed 
+Google Scholar 
+Obermeyer, Z., Powers, B., Vogeli, C. & Mullainathan, S. Dissecting racial bias in an algorithm used to manage the health of populations. Science 366, 447–453 (2019).
+Article 
+PubMed 
+Google Scholar 
+Seyyed-Kalantari, L., Zhang, H., McDermott, M. B. A., Chen, I. Y. & Ghassemi, M. Underdiagnosis bias of artificial intelligence algorithms applied to chest radiographs in under-served patient populations. Nat. Med. 27, 2176–2182 (2021).
+Article 
+PubMed 
+PubMed Central 
+Google Scholar 
+Gichoya, J. W. et al. AI recognition of patient race in medical imaging: a modelling study. Lancet Digit. Health 4, e406–e414 (2022).
+Article 
+PubMed 
+PubMed Central 
+Google Scholar 
+Sittig, D. F. & Singh, H. Recommendations to ensure safety of AI in real-world clinical care. JAMA 333, 457–458 (2025).
+Article 
+PubMed 
+Google Scholar 
+Wong, A. et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. JAMA Intern. Med. 181, 1065–1070 (2021).
+Article 
+PubMed 
+PubMed Central 
+Google Scholar 
+Mandal, S. et al. Utilization of generative AI-drafted responses for managing patient-provider communication. NPJ Digit. Med. 8, 591 (2025).
+Article 
+PubMed 
+PubMed Central 
+Google Scholar 
+Download references
+Acknowledgements
+No funding was received for this research.
+Author information
+Authors and Affiliations
+Department of Adult Intensive Care, Erasmus MC University Medical Center, Rotterdam, The Netherlands
+Davy van de Sande & Michel E. van Genderen
+Erasmus MC Datahub, University Center Rotterdam, Rotterdam, The Netherlands
+Davy van de Sande
+Duke University School of Medicine, Durham, NC, USA
+Nicoleta Economou-Zavlanos
+Department of Biostatistics and Bioinformatics, Duke University School of Medicine, Durham, NC, USA
+Michel E. van Genderen
+Authors
+Davy van de Sande
+View author publications
+Search author on:PubMed Google Scholar
+Nicoleta Economou-Zavlanos
+View author publications
+Search author on:PubMed Google Scholar
+Michel E. van Genderen
+View author publications
+Search author on:PubMed Google Scholar
+Contributions
+Dvd.S. and Mv.G. conceptualized and wrote the manuscript. The manuscript was edited and critically reviewed by N.J.E. All authors read and approved the final manuscript and had final responsibility for the decision to submit for publication.
+Corresponding author
+Correspondence to
+Michel E. van Genderen.
+Ethics declarations
+Competing interests
+The authors declare no competing interests.
+Additional information
+Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+Rights and permissions
+Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/.
+Reprints and permissions
+About this article
+Cite this article
+van de Sande, D., Economou-Zavlanos, N. & van Genderen, M.E. Meaningful oversight of medical AI beyond human in the loop.
+npj Digit. Med. 9, 569 (2026). https://doi.org/10.1038/s41746-026-02971-1
+Download citation
+Received: 15 April 2026
+Accepted: 28 June 2026
+Published: 23 July 2026
+Version of record: 23 July 2026
+DOI: https://doi.org/10.1038/s41746-026-02971-1
+Share this article
+Anyone you share the following link with will be able to read this content:Get shareable link
+Sorry, a shareable link is not currently available for this article.
+Copy shareable link to clipboard
+Provided by the Springer Nature SharedIt content-sharing initiative
+Download PDF
+Advertisement
+Explore content
+Research articles
+Reviews & Analysis
+News & Comment
+Collections
+Follow us on X
+Sign up for alerts
+RSS feed
+About the journal
+Aims and scope
+Content types
+Editors
+Journal Information
+Contact
+Journal Metrics
+Calls for Papers
+Editorial Policies
+About the Partner
+Open Access
+Early Career Researcher Editorial Fellowship
+Editorial Team Vacancies
+News and Views Student Editor
+Communication Fellowship
+Publish with us
+For Authors and Referees
+Language editing services
+Open access funding
+Submit manuscript
+Search
+Search articles by subject, keyword or author
+Show results from
+All journals
+This journal
+Search
+Advanced search
+Quick links
+Explore articles by subject
+Find a job
+Guide to authors
+Editorial policies
+npj Digital Medicine
+(npj Digit. Med.)
+ISSN 2398-6352 (online)
+nature.com footer links
+About Nature Portfolio
+About us
+Press releases
+Press office
+Contact us
+Discover content
+Journals A-Z
+Articles by subject
+protocols.io
+Nature Index
+Publishing policies
+Nature portfolio policies
+Open access
+Author & Researcher services
+Reprints & permissions
+Research data
+Language editing
+Scientific editing
+Nature Masterclasses
+Research Solutions
+Libraries & institutions
+Librarian service & tools
+Librarian portal
+Open research
+Recommend to library
+Advertising & partnerships
+Advertising
+Partnerships & Services
+Media kits
+Branded
+content
+Professional development
+Nature Awards
+Nature Careers
+Nature
+Conferences
+Regional websites
+Nature Africa
+Nature China
+Nature India
+Nature Japan
+Nature Middle East
+Privacy
+Policy
+Use
+of cookies
+Your privacy choices/Manage cookies
+Legal
+notice
+Accessibility
+statement
+Terms & Conditions
+Your US state privacy rights
+© 2026 Springer Nature Limited
+Close
+Sign up for the Nature Briefing newsletter — what matters in science, free to your inbox daily.
+Email address
+Sign up
+I agree my information will be processed in accordance with the Nature and Springer Nature Limited Privacy Policy.
+Close
+Get the most important science stories of the day, free in your inbox.
+Sign up for Nature Briefing

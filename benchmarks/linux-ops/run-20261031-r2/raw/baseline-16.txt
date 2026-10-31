@@ -1,0 +1,3 @@
+URL_ORIG: https://zhuanlan.zhihu.com/p/587380195
+PROVENANCE: ①sogou-zhihu 检索快照（research.py search-baseline-01.json，跳转链 token 截断、HTTP 404 无法解析）；②宿主 WebSearch 摘要（2026-10-31）标注该文 2022 年 11 月发布、内容含“运维职业现状国内人才紧缺，特别是互联网公司；小公司的运维工作内容较为杂乱”；③同文片段（sogou 快照原文）：“Linux运维在国外发展迅速，相对来说国内还在起步的状态，对人才的需求也... 运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大...”
+FETCH_NOTE: 知乎直抓 HTTP 403（反爬），故本条只能以【摘要】登记

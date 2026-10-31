@@ -1,0 +1,369 @@
+Linux Troubleshooting Workflow for Beginners: A Step-by-Step Guide - DEV Community
+Skip to content
+Navigation menu
+Search
+Powered by Algolia
+Search
+Log in
+Create account
+DEV Community
+Close
+Add reaction
+Like
+Unicorn
+Exploding Head
+Raised Hands
+Fire
+Jump to Comments
+Save
+Boost
+Pick as gem
+More...
+Copy link
+Copy link
+Copied to Clipboard
+Share to X
+Share to LinkedIn
+Share to Facebook
+Share to Mastodon
+Share Post via...
+Report Abuse
+Sreekanth Kuruba
+Posted on Aug 4
+Linux Troubleshooting Workflow for Beginners: A Step-by-Step Guide
+# devops
+# linux
+# beginners
+# sysadmin
+Most Linux problems aren't actually difficult.
+They're difficult because they're often debugged in the wrong order.
+Many beginners immediately:
+Restart services randomly
+Run commands without a plan
+Change configurations before understanding the problem
+Guess instead of observing
+Experienced engineers do something different.
+They follow a structured troubleshooting process.
+This article isn't about learning new Linux commands.
+It's about knowing when and why to use the commands you've already learned throughout this Linux Beginner Series.
+Think of it as putting everything together into one practical troubleshooting workflow that's used in real Linux and DevOps environments.
+Quick Troubleshooting Workflow
+Observe
+↓
+Check System Health
+↓
+Identify Problem Type
+↓
+Read Logs
+↓
+Verify Service
+↓
+Check Network
+↓
+Check Disk
+↓
+Recent Changes
+↓
+Find the Root Cause
+↓
+Apply the Fix
+Enter fullscreen mode
+Exit fullscreen mode
+Keep this workflow in mind as you read through the guide.
+Step 0: Observe Before You Change Anything
+Before running a single command, pause for a moment.
+Ask yourself:
+What exactly is broken?
+When did the issue start?
+Is everyone affected or only some users?
+Is the problem constant or intermittent?
+What changed recently?
+Many troubleshooting sessions become longer because people try to fix the problem before they understand it.
+Good troubleshooting begins with observation, not commands.
+Step 1: Check Overall System Health
+Your first goal is to understand the overall health of the system—not to fix anything yet.
+Useful commands:
+uptime
+free -h
+top
+Enter fullscreen mode
+Exit fullscreen mode
+Look for:
+High load average
+High CPU usage
+Low available memory
+Signs that the server is under heavy load
+At this stage, you're only gathering evidence.
+A quick system health check often tells you where to investigate next.
+Step 2: Identify the Type of Problem
+Before diving deeper, classify the issue.
+Problem Type
+Common Symptoms
+First Commands to Check
+CPU
+Slow system, high CPU usage
+top , htop
+Memory
+Applications crashing, OOM kills
+free -h
+Disk
+"No space left on device"
+df -h , du -sh
+Network
+Connection failures
+ping , curl , ip a
+Service
+Service unavailable
+systemctl status
+Application
+Errors or exceptions
+Application logs
+Classification narrows your investigation instead of jumping between unrelated commands.
+A well-classified problem is already half solved.
+Step 3: Read the Logs
+Logs are usually the most reliable source of information during troubleshooting.
+System logs:
+journalctl -xe
+Enter fullscreen mode
+Exit fullscreen mode
+Specific service:
+journalctl -u nginx
+Enter fullscreen mode
+Exit fullscreen mode
+Traditional log files:
+tail -f /var/log/nginx/error.log
+Enter fullscreen mode
+Exit fullscreen mode
+Search for errors:
+grep -i error /var/log/syslog
+Enter fullscreen mode
+Exit fullscreen mode
+For large log files, use less to navigate comfortably instead of opening the entire file at once.
+💡 Tip: Replace nginx with the service you're troubleshooting, such as sshd , docker , or apache2 .
+Logs often tell you what failed.
+Your job is to discover why it failed.
+Step 4: Verify the Service
+Never assume a service is healthy just because the application isn't responding.
+Check the service status:
+systemctl status nginx
+Enter fullscreen mode
+Exit fullscreen mode
+Verify the running process:
+ps aux | grep nginx
+Enter fullscreen mode
+Exit fullscreen mode
+A service can be running while still failing to serve requests correctly.
+For example:
+The process may be running.
+The application may have failed during startup.
+The service may be unable to connect to its database.
+Configuration errors may prevent it from serving requests.
+Always verify the service before moving on to other areas.
+Step 5: Check the Network
+If the service looks healthy, verify connectivity.
+Useful commands:
+ping <host>
+curl -I http://localhost:8080
+ip a
+ss -tuln
+Enter fullscreen mode
+Exit fullscreen mode
+These commands help answer questions like:
+Can the server reach other systems?
+Is the application listening on the expected port?
+Is the network interface configured correctly?
+Many "application issues" are actually network or DNS problems.
+Step 6: Check Disk Space and Inodes
+Disk-related problems are among the most common causes of Linux issues.
+Check disk usage:
+df -h
+Enter fullscreen mode
+Exit fullscreen mode
+Check inode usage:
+df -i
+Enter fullscreen mode
+Exit fullscreen mode
+Find large directories:
+du -sh / * 2>/dev/null | sort -hr
+Enter fullscreen mode
+Exit fullscreen mode
+A full disk—or exhausted inodes—can prevent applications from:
+Writing log files
+Creating temporary files
+Saving uploaded data
+Starting correctly
+Even if CPU and memory look healthy, disk issues can bring an application down.
+Step 7: Look for Recent Changes
+Many production issues are caused by something that recently changed.
+Review recent logs:
+journalctl --since "1 hour ago"
+Enter fullscreen mode
+Exit fullscreen mode
+Check recent logins:
+last -10
+Enter fullscreen mode
+Exit fullscreen mode
+Ask yourself:
+Was there a recent deployment?
+Was a configuration changed?
+Was a package updated?
+Did anyone restart the service?
+If you need to locate a configuration file, use tools like find or whereis .
+Before making major configuration changes, consider creating a backup with tar so you can easily restore the original if needed.
+Looking for recent changes often shortens the investigation dramatically.
+Step 8: Find the Root Cause, Not Just the Symptom
+Finding an error doesn't always mean you've found the real problem.
+For example:
+A web application crashes.
+The logs show write failures.
+You check the disk.
+The disk is full.
+The application wasn't the real problem.
+The full disk was.
+Always ask yourself:
+"Is this the root cause, or just another symptom?"
+This habit separates troubleshooting from guessing.
+A Simple Troubleshooting Workflow
+Whenever something breaks, follow the same sequence:
+Observe the problem
+↓
+Check system health
+↓
+Identify the problem type
+↓
+Read the logs
+↓
+Verify the service
+↓
+Check the network
+↓
+Check disk space
+↓
+Look for recent changes
+↓
+Find the root cause
+↓
+Apply the fix
+Enter fullscreen mode
+Exit fullscreen mode
+Following the same workflow every time reduces guesswork and speeds up troubleshooting.
+A Real-World Example
+Imagine a user reports:
+"The website is down."
+Instead of restarting Nginx immediately:
+Check whether the service is running.
+Read the service logs.
+Notice repeated "No space left on device" errors.
+Run:
+df -h
+Enter fullscreen mode
+Exit fullscreen mode
+Discover the disk is full.
+Free up disk space.
+Restart the service if necessary.
+The restart wasn't the solution. Finding the root cause was.
+Common Beginner Mistakes
+Avoid these habits:
+Restarting services without checking logs
+Ignoring CPU, memory, or disk usage
+Running random commands without a plan
+Assuming the first error is the real cause
+Skipping recent changes
+Good troubleshooting isn't about memorizing commands.
+It's about following a consistent process.
+Final Thoughts
+Linux troubleshooting isn't about knowing hundreds of commands.
+It's about asking the right questions in the right order.
+Commands help you collect evidence.
+A structured process helps you solve the problem.
+The faster you narrow down the problem, the faster you'll reach the root cause.
+That's the mindset experienced engineers develop over time.
+Start with a simple process.
+Practice it consistently.
+You'll spend less time guessing and more time solving problems.
+Congratulations!
+If you've followed this Linux Beginner Series from the beginning, you've built a solid foundation in:
+Linux basics
+Filesystem structure
+Users & Permissions
+Processes
+Disk usage
+Networking
+Logs
+Package management
+Finding files & text
+Viewing files efficiently
+File compression
+Troubleshooting workflow
+That's no longer just a collection of Linux commands.
+It's a practical foundation for understanding how Linux systems work and how to troubleshoot them with confidence.
+Remember:
+Good engineers don't memorize every command.
+They know how to investigate problems, gather evidence, and find the root cause.
+The best way to improve at troubleshooting is simple:
+Break things in a safe environment.
+Fix them.
+Learn from them.
+That's where real learning happens.
+Thank you for following this Linux Beginner Series!
+Your Turn
+What's one Linux troubleshooting lesson you learned the hard way?
+Share your experience in the comments—your story might help another beginner avoid the same mistake.
+Happy learning!
+Top comments (0)
+Subscribe
+Personal
+Trusted User
+Create template
+Templates let you quickly answer FAQs or store snippets for re-use.
+Submit
+Preview
+Dismiss
+Code of Conduct
+•
+Report abuse
+Are you sure you want to hide this comment? It will become hidden in your post, but will still be visible via the comment's permalink .
+Hide child comments as well
+Confirm
+For further actions, you may consider blocking this person and/or reporting abuse
+Sreekanth Kuruba
+Follow
+DevOps Engineer (4+ yrs) | AWS • Docker • Kubernetes • CI/CD | Sharing real-world DevOps insights, tools & production troubleshooting
+Pronouns
+He/Him
+Joined
+Jun 23, 2025
+More from Sreekanth Kuruba
+Inside Kubernetes Service Networking: Follow a Packet from ClusterIP to Pod
+# kubernetes
+# cloudnative
+# devops
+# networking
+From Docker to Kubernetes: When Docker Stops Being Enough
+# kubernetes
+# containers
+# docker
+# devops
+DEV Community — A space to discuss and keep up software development and manage your software career
+Home
+DEV Challenges
+DEV++
+Videos
+DEV Education Tracks
+DEV Help
+Advertise on DEV
+Organization Accounts
+DEV Showcase
+About
+Contact
+Free Postgres Database
+DEV Shop
+MLH
+Code of Conduct
+Privacy Policy
+Terms of Use
+Built on Forem — the open source software that powers DEV and other inclusive communities.
+Made with love and Ruby on Rails . DEV Community © 2016 - 2026.
+We're a place where coders share, stay up-to-date and grow their careers.
+Log in
+Create account

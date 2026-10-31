@@ -1,0 +1,255 @@
+URL_FINAL: https://pingfatigue.com/research
+URL_ORIG: https://pingfatigue.com/research
+HTTP: OK
+
+Alert Fatigue Research: 20+ DevOps and SRE Citations (2026) | pingfatigue.com
+ 
+pingfatigue.com is an independent, vendor-neutral reference on alert fatigue. Not affiliated with PagerDuty, Atlassian, Splunk, or any other vendor. Outbound vendor links are plain, unaffiliated URLs.
+~/ 
+pingfatigue
+Definition
+Tuning
+Tools
+Cost
+Research
+Home
+/
+Research
+PRIMARY SOURCES
+Alert Fatigue Research: 20+ DevOps and SRE Citations (2026)
+20+ primary citations. The only page on the internet that aggregates Google SRE, DORA, Honeycomb, The Joint Commission, ECRI, AHRQ, and Gloria Mark in one place.
+Updated June 2026.
+JUMP TO SECTION
+01. Site Reliability and Alert Fatigue
+02. Observability and SLO Research
+03. Security Alert Fatigue (SOC)
+04. Healthcare Alarm Fatigue
+05. Knowledge-Worker Notification Fatigue
+01
+.
+ Site Reliability and Alert Fatigue
+2016
+CANONICAL
+Site Reliability Engineering: How Google Runs Production Systems
+Beyer, Jones, Petoff, Murphy (Google)
+Chapter 6 'Monitoring Distributed Systems' defines the philosophy: every alert must be actionable, urgent, and require human judgment. Establishes the '2 pages per 12-hour on-call shift' target. The canonical reference for alert philosophy in software operations.
+Primary source -->
+2018
+CANONICAL
+The Site Reliability Workbook: Practical Ways to Implement SRE
+Beyer, Murphy, Rensin, Kawahara, Thorne (Google)
+Chapter 5 'Alerting on SLOs' defines multi-window multi-burn-rate alerting. Provides the burn-rate formula and threshold recommendations (14x for 1hr window, 6x for 6hr window). The technical specification for SLO-based alerting.
+Primary source -->
+2024
+2024
+DORA State of DevOps Report 2024
+DORA Research Team (Google Cloud)
+Annual research correlating software delivery practices with organisational performance. MTTR benchmarks by tier: Elite < 1 hour, High < 1 day, Medium 1 day - 1 week, Low > 1 week. Links alert discipline to MTTR and incident management maturity.
+Primary source -->
+2024
+2024
+The SRE Report 2024
+Catchpoint
+Annual SRE practitioner survey (over 400 respondents) covering reliability practice, toil, on-call experience, and tooling adoption. We cite it as a general practitioner-survey reference; specific numeric benchmarks on this site come from the primary sources named alongside each figure, not from a paraphrased Catchpoint statistic.
+Primary source -->
+2023
+SURVEY
+Global Incident Management Study 2023
+PagerDuty
+Industry survey from PagerDuty. MTTA benchmarks: 8-15 minutes median. After-hours page prevalence. Alert volume statistics by company size. Note: vendor-published, treat with appropriate scepticism.
+Primary source -->
+02
+.
+ Observability and SLO Research
+2024
+2024
+Observability Maturity Report 2024
+Honeycomb
+Annual survey on observability adoption. Covers SLO adoption rates, correlation between observability maturity and MTTR. Charity Majors and the Honeycomb team are the primary advocates for symptom-based alerting in the industry.
+Primary source -->
+Ongoing
+THOUGHT LEADERSHIP
+Observability-Driven Alerting Essays
+Charity Majors, Liz Fong-Jones (Honeycomb)
+Series of blog posts and conference talks arguing for SLO-based, symptom-first alerting over threshold-based cause-monitoring. The most widely-read practitioner writing on the subject. Not peer-reviewed but highly influential.
+Primary source -->
+2024
+2024
+Observability Survey 2024
+Grafana Labs
+Annual survey on monitoring and observability tool usage. Covers alert volume, tooling consolidation patterns, and correlation feature adoption. Used for market baseline data.
+Primary source -->
+2023
+SURVEY
+SLO Adoption Research
+Nobl9
+Analysis of SLO adoption patterns across enterprise organisations. Reports adoption rates, common pitfalls, and MTTR impact of SLO adoption. Vendor-published; cross-referenced with DORA data.
+Primary source -->
+03
+.
+ Security Alert Fatigue (SOC)
+2022
+SURVEY
+Cost of a Data Breach Report 2022
+Ponemon Institute / IBM Security
+Annual report documenting data breach costs and contributing factors. SOC alert fatigue cited as a contributing factor to extended breach dwell times. Mean dwell time: 207 days.
+Primary source -->
+2023
+SURVEY
+Devo SOC Performance Report
+Devo Technology
+Annual survey of SOC analysts on alert volume, false-positive rates, and burnout. Documents that more than half of SOC alerts are typically false positives, similar to DevOps, and links sustained alert load to analyst attrition intent.
+Primary source -->
+2021
+INDUSTRY
+M-Trends Report (Mandiant Threat Intelligence)
+Mandiant (Google)
+Annual threat intelligence report. Documents alert-to-incident investigation gap times. Contextually relevant to SOC alert fatigue and missed true positives.
+Primary source -->
+04
+.
+ Healthcare Alarm Fatigue
+2013
+CANONICAL
+Sentinel Event Alert 50: Medical Device Alarm Safety in Hospitals
+The Joint Commission
+Critical safety alert documenting the link between alarm fatigue and patient harm. Cites studies showing 85-99% false-positive ICU alarm rates. Foundation document for NPSG.06.01.01.
+Primary source -->
+2014+
+REGULATORY
+National Patient Safety Goal NPSG.06.01.01: Alarm Safety
+The Joint Commission
+Regulatory mandate requiring accredited US hospitals to establish alarm management programmes. Renewed annually. The only regulatory framework analogous to what DevOps needs voluntarily.
+Primary source -->
+Annual
+ANNUAL
+Top 10 Health Technology Hazards
+ECRI Institute
+Alarm hazards have appeared in the top 10 for multiple consecutive years. ECRI is the leading independent healthcare technology safety research organisation.
+Primary source -->
+Updated 2019
+FREE
+Patient Safety Primer: Alarm Fatigue
+AHRQ PSNet
+Comprehensive summary of the evidence base for alarm fatigue in clinical settings. Free, publicly available. Cites 72-99% false-positive rates across different ICU unit types.
+Primary source -->
+2012
+PEER REVIEWED
+Monitor Alarm Fatigue: An Integrative Review
+Cvach MM, Biomedical Instrumentation and Technology
+Seminal literature review establishing the evidence base across multiple studies. Documents 86-99% false-alarm rate range in ICU environments. Frequently cited in subsequent healthcare research.
+Full cross-domain analysis: What DevOps can learn from ICU alarm fatigue -->
+05
+.
+ Knowledge-Worker Notification Fatigue
+2004 + 2023
+PEER REVIEWED
+The Effect of Interruptions on Focused Work
+Gloria Mark, UC Irvine
+Original 2004 research documenting 23-minute refocus time after an interruption. 2023 work shows this figure has compressed somewhat for digital workers. Core reference for all notification-cost calculators.
+Primary source -->
+2019
+INDUSTRY
+Screen Time and Productivity Report
+RescueTime
+Analysis of 185 million working hours. Workers check email or messaging apps every 6 minutes on average. 28% of the working day is spent on communication apps.
+Primary source -->
+2022
+SURVEY
+Anatomy of Work Global Index 2022
+Asana
+Annual survey of knowledge workers. Reports 60% of time spent on work about work (meetings, emails, notifications) vs actual work.
+Primary source -->
+2023
+2023
+Work Trend Index 2023: Will AI Fix Work?
+Microsoft
+Annual survey of 31,000 workers. 57% report being interrupted by notifications constantly. 68% report lack of uninterrupted focus time as their top challenge.
+Primary source -->
+2023
+2023
+Slack Workforce Index 2023
+Slack / Salesforce
+Survey of 10,000+ knowledge workers. Reports average 32 @mentions per day in Slack. Average response time expected: under 10 minutes.
+Primary source -->
+2009
+PEER REVIEWED
+Cognitive Control in Media Multitaskers
+Ophir, Nass, Wagner (Stanford)
+Stanford research on media multitaskers. Heavy multitaskers are more susceptible to distraction from irrelevant environmental stimuli. Supports the cognitive cost argument for notification reduction.
+Primary source -->
+2019
+INDUSTRY
+The Cost of Continuously Checking Email
+Harvard Business Review
+HBR analysis of the cost of interruptions to knowledge workers. Representative of the mainstream business case for notification management.
+Primary source -->
+Alert Fatigue Calculator
+What is Alert Fatigue?
+Healthcare Parallel
+SLO vs Threshold
+pingfatigue.com
+The definitive vendor-neutral reference on alert fatigue for DevOps and SRE teams.
+Core pages
+What is alert fatigue?
+On-call cost
+MTTR impact
+Alert tuning
+SLO vs threshold
+Correlation & dedup
+More
+Runbooks & on-call
+Tools comparison
+Healthcare parallel
+Notification fatigue
+Research citations
+Case studies
+Site
+About
+Methodology
+Related tools
+outagecost.com
+incidentcost.com
+pagerdutypricing.com
+monitoringcost.com
+techdebtcost.com
+platformengineeringcost.com
+Comparisons
+incident.io vs PagerDuty
+PagerDuty vs OpsGenie
+Rootly vs FireHydrant vs incident.io
+AIOps vendor comparison
+On-call cost models
+Single engineer on-call cost
+Two-tier on-call cost
+Follow-the-sun on-call cost
+Startup (5 engineers)
+Scale-up (50 engineers)
+Enterprise (500 engineers)
+Compliance & postmortems
+PCI DSS 10.6.1
+SOC 2
+Joint Commission NPSG.06.01.01
+Alert fatigue postmortems
+Blameless postmortem template
+Metrics & integrations
+MTTA vs MTTR
+Alert-to-incident ratio
+eNPS on-call
+Scenarios
+Slack integration
+Teams integration
+Email integration
+A 
+Digital Signet
+ site. Updated 
+June 2026
+.
+GA4: G-FGBX6VGRQB
+Privacy
+Cookies
+Terms
+Accessibility
+Updated 
+June 2026
+

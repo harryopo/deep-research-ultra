@@ -252,7 +252,8 @@ def probe_engine(engine, query: str = '', max_results: int = 3) -> Dict[str, Any
             note += '（首轮冷启动超时，重探才出数据＝包已下好，后面会快）'
         else:
             note += (f'（两次都在 {MCP_PROBE_BUDGET}s 预算内超时）'
-                     '先跑 bash scripts/setup-mcp.sh --core 预热再重测')
+                     '先跑 bash scripts/setup-mcp.sh --core 预热再重测（无 bash/Windows：'
+                     '用 scripts/mcp_config_writer.py 逐条注册，见 SKILL.md §13.1）')
     return {'engine': name, 'status': status, 'count': len(results or []),
             'note': note, 'query': q, **_meta_fields(engine)}
 
@@ -534,7 +535,8 @@ def _advice_for(rep: Dict[str, Any]) -> List[str]:
         lines.append(f'MCP server 在 {MCP_PROBE_BUDGET}s 内没答完（上一行 note 里说的是真正'
                      '卡住的那一段：握手还是工具调用）。npx/uvx 首次要下载包，'
                      '先 `bash scripts/setup-mcp.sh --core` 配好、再跑一次 `--mcp-check` 让它把包下完'
-                     '（等于预热）；照旧超就是这台机器到不了该源，改用已连上的 MCP 工具 / 直连引擎')
+                     '（等于预热）；无 bash/Windows 用 `scripts/mcp_config_writer.py` 逐条注册。'
+                     '照旧超就是这台机器到不了该源，改用已连上的 MCP 工具 / 直连引擎')
     elif any(code in note for code in UPSTREAM_REFUSAL_CODES):
         lines.append(UPSTREAM_REFUSAL_ADVICE)
         _eng = str(rep.get('engine') or '').lower()
@@ -550,7 +552,8 @@ def _advice_for(rep: Dict[str, Any]) -> List[str]:
         lines.append(UPSTREAM_PAUSE_ADVICE)
     elif any(k in note for k in MCP_NOTE_KEYS) or rep.get('kind') == 'mcp':
         lines.append('需在当前会话连上对应 MCP server（`research.py --mcp-check` 看连接态，'
-                     '缺的用 `scripts/setup-mcp.sh --core` 配），没连上就等于没有这个源')
+                     '缺的用 `scripts/setup-mcp.sh --core` 配，无 bash/Windows 用 '
+                     '`scripts/mcp_config_writer.py` 逐条注册），没连上就等于没有这个源')
     elif any(k in note for k in NETWORK_NOTE_KEYS):
         lines.append('直连端点今天出不来数据（网络被拦/反爬/契约变更）：'
                      '可加 --proxy、换同层替代源，或在规划里排除它')

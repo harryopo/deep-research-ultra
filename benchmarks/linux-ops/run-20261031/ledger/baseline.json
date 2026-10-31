@@ -1,0 +1,171 @@
+{
+  "claims": [
+    {
+      "id": "c-baseline-01",
+      "text": "传统 Linux 系统管理员的〔核心职责〕为管理、配置与维护主机系统并保证高可用与安全。Splunk 官方学习博客原文：『System administrators (aka sysadmins) are responsible for managing, configuring, and maintaining computer systems, servers, networks, and IT infrastructure to ensure high availability, security, and reliable operation.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=单页（Splunk Learn 博客全文，作者 Leanne Mitton）；数据源=宿主WebSearch补位（baidu-serp 两轮均 0 结果）；年份=2023-11-27；读到正文=是，整页文本存 raw/baseline-01.txt"
+    },
+    {
+      "id": "c-baseline-02",
+      "text": "全天候在线成为常态后，〔on-call〕凌晨响应成为系统管理员的公开记录痛点。Splunk 同页原文（句内语法与句末空格均照原样保留）：『As round-the-clock system uptime is becoming the norm, SysAdmins are the ones who respond to on-call incidents at 4 a.m. fixing incidents that could lead lost revenue and negative customer experiences .』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=单页（同 c-baseline-01 页）；数据源=宿主WebSearch补位；年份=2023-11-27；读到正文=是，整页存 raw/baseline-01.txt"
+    },
+    {
+      "id": "c-baseline-03",
+      "text": "〔告警疲劳〕与〔on-call〕负担是工程团队被公开记录的痛点，且与倦怠直接相关。事故管理厂商 FireHydrant 博客（2024-01-18，作者 Robert Ross）原文：『A constant stream of notifications has turned on-call duty into a source of frustration, stress, and poor work-life balance.』【原文】；同页引述调研数字：『In 2021, 83% percent of software engineers surveyed reported feelings of burnout from high workloads, inefficient processes, and unclear goals and targets.』【原文】（原文即写作 83% percent，照原样抄）",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=单页（FireHydrant 博客全文）；数据源=宿主WebSearch补位；年份=2024-01-18；读到正文=是，整页存 raw/baseline-02.txt；底层 2021 调研原始出处未回源【未复核】"
+    },
+    {
+      "id": "c-baseline-04",
+      "text": "告警噪声与事件量数字：FireHydrant 页面转述两份报告（对本页为原文，底层报告未回源）：『The State of SRE in 2024 Report said 71% of SREs report responding to \"dozens or hundreds of non-ticketed\" incidents a month.』【原文】；『International Data Corporation (IDC) reported that among companies with 500-1,499 employees, a whopping 27% of alerts are ignored or simply not investigated.』【原文】——底层报告数字【未复核】，只进待办不进结论",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=单页（同 c-baseline-03）；数据源=宿主WebSearch补位；年份=2024-01-18；读到正文=是，整页存 raw/baseline-02.txt；State of SRE 2024 与 IDC 原报告未回源【未复核】"
+    },
+    {
+      "id": "c-baseline-05",
+      "text": "传统 Linux 运维〔日常工作流〕中的例行项：磁盘/CPU/内存/日志巡检 + 补丁 + 备份验证 + 容量检查。ITU Online（IT 培训机构编辑内容，2026-06-18）原文：『Tracking disk usage, CPU load, memory consumption, and logs is part of the job every day. Routine maintenance also includes patching, backup verification, and capacity checks.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=单页（ITU Online 博客全文）；数据源=宿主WebSearch补位；年份=2026-06-18；读到正文=是，整页存 raw/baseline-03.txt；培训机构编辑内容，非一手运维数据"
+    },
+    {
+      "id": "c-baseline-06",
+      "text": "传统 Linux 运维的〔变更〕闭环被概括为〔观察-变更-验证-记录〕：ITU Online 原文：『Linux system administration works by combining control, visibility, and repeatable change. The admin first understands the system state, then makes a controlled change, then verifies the result, and finally documents what happened.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=单页（同 c-baseline-05）；数据源=宿主WebSearch补位；年份=2026-06-18；读到正文=是，整页存 raw/baseline-03.txt"
+    },
+    {
+      "id": "c-baseline-07",
+      "text": "角色强度与职业迁移面：Linux 运维被描述为夜间救火加跨方向迁移的岗位。ITU Online 原文：『They provision storage, manage users, tune services, review logs, and respond when something breaks at 2 a.m.』【原文】；同页：『It is also one of the most transferable paths in an IT career because Linux skills show up in server management, networking, cloud operations, and incident response.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=单页（同 c-baseline-05）；数据源=宿主WebSearch补位；年份=2026-06-18；读到正文=是，整页存 raw/baseline-03.txt"
+    },
+    {
+      "id": "c-baseline-08",
+      "text": "〔故障响应〕的公认起点是先观察后动手：DEV 社区文章（作者 Sreekanth Kuruba）原文：『Many troubleshooting sessions become longer because people try to fix the problem before they understand it.』【原文】；『Good troubleshooting begins with observation, not commands.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=单页（dev.to 个人技术博客全文）；数据源=duckduckgo；年份=发布于 Aug 4（页面未标注年份）；读到正文=是，整页存 raw/baseline-05.txt；个人博客 tier3"
+    },
+    {
+      "id": "c-baseline-09",
+      "text": "复杂故障排查的方法论要点（模式识别 + 可复现化）来自 Red Hat 官方博客署名工程师 Chris Evich（2020-12-16）：『For nearly any systemic problem like this, finding behavior patterns is a key element for successful troubleshooting.』【原文】；『When troubleshooting blind, solving the cause-obfuscation aspects is absolutely vital. Second is working with the data to make the problem more reproducible.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=单页（Red Hat 官方博客全文，署名一手工程实践叙述）；数据源=duckduckgo；年份=2020-12-16；读到正文=是，整页存 raw/baseline-04.txt"
+    },
+    {
+      "id": "c-baseline-10",
+      "text": "性能问题的〔分诊〕流程：先定位四类资源瓶颈再深挖。damonsec.com 技术博客（2026-04-21 发布，2026-10-28 更新）原文：『Before anyone adds anything, spend ten minutes finding out which resource is actually the bottleneck. Almost every Linux performance problem ends up in one of four places: CPU, memory, disk I/O or network.』【原文】；方法出处自注：『The checklist is adapted from Brendan Gregg's well-known \"Linux Performance Analysis in 60,000 Milliseconds\"』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=单页（damonsec.com 博客全文）；数据源=duckduckgo；年份=2026（发布 2026-04-21，更新 2026-10-28）；读到正文=是，整页存 raw/baseline-07.txt；个人博客 tier3，转述 Brendan Gregg 原始清单未回源【未复核】"
+    },
+    {
+      "id": "c-baseline-11",
+      "text": "传统 Linux 运维〔高频故障清单〕（六类典型问题）及该来源的转载性质自述。BestHub 转载页（标注 MaGe Linux Operations/马哥教育，页标日期 2018-05-06）原文：『Learn a systematic Linux troubleshooting workflow and detailed solutions for six typical operational problems—including filesystem corruption, disk space exhaustion, inode depletion, lingering deleted files, too‑many‑open‑files errors, and read‑only filesystem issues—complete with command‑line examples and step‑by‑step fixes.』【原文】；同页自述：『This article has been distilled and summarized from source material, then republished for learning and reference.』【原文】——原始出处需登录可见，无法回源，故本条仅作线索",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=单页（BestHub 转载页全文，中文培训内容英文转写）；数据源=duckduckgo；年份=2018-05-06（转载页标注）；读到正文=是，整页存 raw/baseline-06.txt；tier3，原始出处不可回源"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-baseline-01",
+      "url": "https://www.splunk.com/en_us/blog/learn/system-administrator-sysadmin-role.html",
+      "title": "SysAdmins: System Administrator Role, Responsibilities & Salary",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-baseline-02",
+      "url": "https://www.splunk.com/en_us/blog/learn/system-administrator-sysadmin-role.html",
+      "title": "SysAdmins: System Administrator Role, Responsibilities & Salary",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-baseline-03",
+      "url": "https://firehydrant.com/blog/the-alert-fatigue-dilemma-a-call-for-change-in-how-we-manage-on-call",
+      "title": "The alert fatigue dilemma: A call for change in how we manage on-call",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-baseline-04",
+      "url": "https://firehydrant.com/blog/the-alert-fatigue-dilemma-a-call-for-change-in-how-we-manage-on-call",
+      "title": "The alert fatigue dilemma: A call for change in how we manage on-call",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-baseline-05",
+      "url": "https://www.ituonline.com/blogs/what-is-a-linux-system-administrator-and-what-skills-are-required",
+      "title": "What Is a Linux System Administrator and What Skills Are Required",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-baseline-06",
+      "url": "https://www.ituonline.com/blogs/what-is-a-linux-system-administrator-and-what-skills-are-required",
+      "title": "What Is a Linux System Administrator and What Skills Are Required",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-baseline-07",
+      "url": "https://www.ituonline.com/blogs/what-is-a-linux-system-administrator-and-what-skills-are-required",
+      "title": "What Is a Linux System Administrator and What Skills Are Required",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-baseline-08",
+      "url": "https://dev.to/sreekanth_kuruba_91721e5d/linux-troubleshooting-workflow-for-beginners-a-step-by-step-guide-427c",
+      "title": "Linux Troubleshooting Workflow for Beginners: A Step-by-Step Guide",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-baseline-09",
+      "url": "https://www.redhat.com/en/blog/linux-troubleshooting-navigating-perfect-storm",
+      "title": "Linux troubleshooting: Navigating in a perfect storm",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-baseline-10",
+      "url": "https://www.damonsec.com/blog/linux-performance-troubleshooting-guide",
+      "title": "Linux Performance Troubleshooting: The First 10 Minutes",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-baseline-11",
+      "url": "https://www.besthub.dev/articles/6-common-linux-ops-issues-and-how-to-diagnose-fix-them-17ad7b5dedd8",
+      "title": "6 Common Linux Ops Issues and How to Diagnose & Fix Them",
+      "tier": 3
+    }
+  ]
+}

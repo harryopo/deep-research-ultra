@@ -1,0 +1,439 @@
+{
+  "query": "Linux 运维工程师日常工作流与痛点",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "The On-Call Crisis: Why Alert Fatigue Is Getting Worse ...",
+      "url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026",
+      "content": "Jul 6, 2026 · 65% of engineers report currently experiencing burnout. The average on-call shift surfaces more than 30 alerts, with industry data suggesting up to 67% of those require no action — meaning the majority of on-call interruptions are wasted cognitive load.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 60.0,
+        "total": 59.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "on-call engineer alert fatigue survey statistics"
+    },
+    {
+      "title": "New Study Finds Alert Fatigue Has Become a Production ...",
+      "url": "https://www.businesswire.com/news/home/20260406439955/en/New-Study-Finds-Alert-Fatigue-Has-Become-a-Production-Reliability-Risk-and-Incident-Response-Alone-Is-No-Longer-Enough",
+      "content": "Apr 6, 2026 · Seventy-seven percent of on-call teams receive at least ten alerts per day, and 57% report that fewer than 30% of those alerts are actionable. Engineers have adapted accordingly, with 83% ignoring ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 60.0,
+        "total": 56.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "on-call engineer alert fatigue survey statistics"
+    },
+    {
+      "title": "Alert Fatigue: 44% of Orgs Had Ignored-Alert Incidents",
+      "url": "https://infrazen.io/blog/alert-fatigue-trap-2026",
+      "content": "Jan 28, 2026 · The headline finding every on-call engineer will recognise: 44% of organizations experienced incidents tied to suppressed or ignored alerts. 78% experienced at least one incident where no alert fired at all, so engineers discovered the failure only after customers were already affected.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 60.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "on-call engineer alert fatigue survey statistics"
+    },
+    {
+      "title": "How to Reduce On-Call Alert Fatigue for Engineers",
+      "url": "https://struct.ai/articles/reduce-on-call-alert-fatigue/",
+      "content": "Jun 25, 2026 · Alert fatigue comes from high volumes of low-signal notifications that desensitize engineers and increase burnout risk. Teams often receive thousands of weekly alerts, yet only about 3% require immediate action, so noise reduction becomes essential.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 72.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 62.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "on-call engineer alert fatigue survey statistics"
+    },
+    {
+      "title": "How should we manage fatigue in on-call workers? A review of ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1087079224001163",
+      "content": "Feb 1, 2025 · Subsequently, a systematic review identified 17 original studies on the effectiveness of fatigue management strategies in on-call workers. Very little research has been done on fatigue management strategies for on-call workers outside of some prescriptive hours of work limitations.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 65.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "on-call engineer alert fatigue survey statistics"
+    },
+    {
+      "title": "Alert Fatigue Research: 20+ DevOps and SRE Citations (2026)",
+      "url": "https://pingfatigue.com/research",
+      "content": "Annual survey of SOC analysts on alert volume, false-positive rates, and burnout. Documents that more than half of SOC alerts are typically false positives, similar to DevOps, and links sustained alert load to analyst attrition intent.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 54.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "on-call engineer alert fatigue survey statistics"
+    }
+  ],
+  "verification": {
+    "query": "Linux 运维工程师日常工作流与痛点",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "The On-Call Crisis: Why Alert Fatigue Is Getting Worse ...",
+        "evidence": [
+          {
+            "source_url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026",
+            "source_domain": "axiometica.com",
+            "source_title": "The On-Call Crisis: Why Alert Fatigue Is Getting Worse ...",
+            "source_author": "",
+            "quote": "Jul 6, 2026 · 65% of engineers report currently experiencing burnout. The average on-call shift surfaces more than 30 alerts, with industry data suggesting up to 67% of those require no action — meani",
+            "reasoning": "",
+            "craap_score": 59.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Jul 6, 2026 · 65% of engineers report currently experiencing burnout",
+        "evidence": [
+          {
+            "source_url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026",
+            "source_domain": "axiometica.com",
+            "source_title": "The On-Call Crisis: Why Alert Fatigue Is Getting Worse ...",
+            "source_author": "",
+            "quote": "Jul 6, 2026 · 65% of engineers report currently experiencing burnout",
+            "reasoning": "",
+            "craap_score": 59.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "The average on-call shift surfaces more than 30 alerts, with industry data suggesting up to 67% of those require no action — meaning the majority of on-call interruptions are wasted cognitive load",
+        "evidence": [
+          {
+            "source_url": "https://axiometica.com/blog/alert-fatigue-on-call-crisis-2026",
+            "source_domain": "axiometica.com",
+            "source_title": "The On-Call Crisis: Why Alert Fatigue Is Getting Worse ...",
+            "source_author": "",
+            "quote": "The average on-call shift surfaces more than 30 alerts, with industry data suggesting up to 67% of those require no action — meaning the majority of on-call interruptions are wasted cognitive load",
+            "reasoning": "",
+            "craap_score": 59.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "New Study Finds Alert Fatigue Has Become a Production ...",
+        "evidence": [
+          {
+            "source_url": "https://www.businesswire.com/news/home/20260406439955/en/New-Study-Finds-Alert-Fatigue-Has-Become-a-Production-Reliability-Risk-and-Incident-Response-Alone-Is-No-Longer-Enough",
+            "source_domain": "businesswire.com",
+            "source_title": "New Study Finds Alert Fatigue Has Become a Production ...",
+            "source_author": "",
+            "quote": "Apr 6, 2026 · Seventy-seven percent of on-call teams receive at least ten alerts per day, and 57% report that fewer than 30% of those alerts are actionable. Engineers have adapted accordingly, with 83",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Apr 6, 2026 · Seventy-seven percent of on-call teams receive at least ten alerts per day, and 57% report that fewer than 30% of those alerts are actionable",
+        "evidence": [
+          {
+            "source_url": "https://www.businesswire.com/news/home/20260406439955/en/New-Study-Finds-Alert-Fatigue-Has-Become-a-Production-Reliability-Risk-and-Incident-Response-Alone-Is-No-Longer-Enough",
+            "source_domain": "businesswire.com",
+            "source_title": "New Study Finds Alert Fatigue Has Become a Production ...",
+            "source_author": "",
+            "quote": "Apr 6, 2026 · Seventy-seven percent of on-call teams receive at least ten alerts per day, and 57% report that fewer than 30% of those alerts are actionable",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Engineers have adapted accordingly, with 83% ignoring",
+        "evidence": [
+          {
+            "source_url": "https://www.businesswire.com/news/home/20260406439955/en/New-Study-Finds-Alert-Fatigue-Has-Become-a-Production-Reliability-Risk-and-Incident-Response-Alone-Is-No-Longer-Enough",
+            "source_domain": "businesswire.com",
+            "source_title": "New Study Finds Alert Fatigue Has Become a Production ...",
+            "source_author": "",
+            "quote": "Engineers have adapted accordingly, with 83% ignoring",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Alert Fatigue: 44% of Orgs Had Ignored-Alert Incidents",
+        "evidence": [
+          {
+            "source_url": "https://infrazen.io/blog/alert-fatigue-trap-2026",
+            "source_domain": "infrazen.io",
+            "source_title": "Alert Fatigue: 44% of Orgs Had Ignored-Alert Incidents",
+            "source_author": "",
+            "quote": "Jan 28, 2026 · The headline finding every on-call engineer will recognise: 44% of organizations experienced incidents tied to suppressed or ignored alerts. 78% experienced at least one incident where ",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Jan 28, 2026 · The headline finding every on-call engineer will recognise: 44% of organizations experienced incidents tied to suppressed or ignored alerts",
+        "evidence": [
+          {
+            "source_url": "https://infrazen.io/blog/alert-fatigue-trap-2026",
+            "source_domain": "infrazen.io",
+            "source_title": "Alert Fatigue: 44% of Orgs Had Ignored-Alert Incidents",
+            "source_author": "",
+            "quote": "Jan 28, 2026 · The headline finding every on-call engineer will recognise: 44% of organizations experienced incidents tied to suppressed or ignored alerts",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "78% experienced at least one incident where no alert fired at all, so engineers discovered the failure only after customers were already affected",
+        "evidence": [
+          {
+            "source_url": "https://infrazen.io/blog/alert-fatigue-trap-2026",
+            "source_domain": "infrazen.io",
+            "source_title": "Alert Fatigue: 44% of Orgs Had Ignored-Alert Incidents",
+            "source_author": "",
+            "quote": "78% experienced at least one incident where no alert fired at all, so engineers discovered the failure only after customers were already affected",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "How to Reduce On-Call Alert Fatigue for Engineers",
+        "evidence": [
+          {
+            "source_url": "https://struct.ai/articles/reduce-on-call-alert-fatigue/",
+            "source_domain": "struct.ai",
+            "source_title": "How to Reduce On-Call Alert Fatigue for Engineers",
+            "source_author": "",
+            "quote": "Jun 25, 2026 · Alert fatigue comes from high volumes of low-signal notifications that desensitize engineers and increase burnout risk. Teams often receive thousands of weekly alerts, yet only about 3%",
+            "reasoning": "",
+            "craap_score": 62.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "Teams often receive thousands of weekly alerts, yet only about 3% require immediate action, so noise reduction becomes essential",
+        "evidence": [
+          {
+            "source_url": "https://struct.ai/articles/reduce-on-call-alert-fatigue/",
+            "source_domain": "struct.ai",
+            "source_title": "How to Reduce On-Call Alert Fatigue for Engineers",
+            "source_author": "",
+            "quote": "Teams often receive thousands of weekly alerts, yet only about 3% require immediate action, so noise reduction becomes essential",
+            "reasoning": "",
+            "craap_score": 62.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "How should we manage fatigue in on-call workers? A review of ...",
+        "evidence": [
+          {
+            "source_url": "https://www.sciencedirect.com/science/article/pii/S1087079224001163",
+            "source_domain": "sciencedirect.com",
+            "source_title": "How should we manage fatigue in on-call workers? A review of ...",
+            "source_author": "",
+            "quote": "Feb 1, 2025 · Subsequently, a systematic review identified 17 original studies on the effectiveness of fatigue management strategies in on-call workers. Very little research has been done on fatigue m",
+            "reasoning": "",
+            "craap_score": 65.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Alert Fatigue Research: 20+ DevOps and SRE Citations (2026)",
+        "evidence": [
+          {
+            "source_url": "https://pingfatigue.com/research",
+            "source_domain": "pingfatigue.com",
+            "source_title": "Alert Fatigue Research: 20+ DevOps and SRE Citations (2026)",
+            "source_author": "",
+            "quote": "Annual survey of SOC analysts on alert volume, false-positive rates, and burnout. Documents that more than half of SOC alerts are typically false positives, similar to DevOps, and links sustained aler",
+            "reasoning": "",
+            "craap_score": 54.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 6,
+    "total_claims": 13,
+    "verification_rate": 0.0,
+    "created_at": "2026-10-31T17:05:10.519846"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

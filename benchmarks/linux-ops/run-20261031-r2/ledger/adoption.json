@@ -1,0 +1,107 @@
+{
+  "claims": [
+    {
+      "id": "c-adoption-01",
+      "text": "IBM 商业价值研究院（IBV）2026 年 6 月 8 日发布的全球调研（样本 2,000 名 C 级技术高管）：『While 80% of respondents report CEO-driven AI transformation mandates, only 11% believe they are fully ready for the scale of AI agent deployment expected in the next year.』；『Governance is also falling behind, with 77% of organizations surveyed reporting AI adoption is already outpacing current governance capabilities.』；且『two-thirds of surveyed CIOs and CTOs report being held accountable for AI systems they do not fully control』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=IBM 官方新闻稿，2,000 名 C 级技术高管调研（厂商自报）；数据源=newsroom.ibm.com 一手新闻稿；年份=2026；dual_source=false（检索到二级转述 beri.net『67% of CIOs Are Accountable for AI They Can't Control』与 livemint 报道，但前者未获得可点击 URL、后者两次抓取超时，无法点回，按单源登记）；raw=adoption-02"
+    },
+    {
+      "id": "c-adoption-02",
+      "text": "IBM 同一调研给出成本与治理结构变化：『AI spend is projected to grow from just under 15% of IT budgets in 2025 to nearly 25% by 2027 – a 71% increase in two years, raising the stakes for CIOs and CTOs.』；『Yet, 84% of tech CxOs have not fully operationalized AI financial management, and 85% still lack full visibility into real-time AI spend.』；嵌入控制的组织『deliver 18% higher operating margins』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=同一 IBM IBV 调研新闻稿（厂商自报，成本结构数字）；数据源=newsroom.ibm.com；年份=2025-2027（预测区间）；dual_source=false（同 c-adoption-01，二级报道无法点回）；raw=adoption-02"
+    },
+    {
+      "id": "c-adoption-03",
+      "text": "Riverbed Global AIOps Survey 2025 官方页面：金融业『Riverbed Study Finds 92% of Decision Makers in the Financial Services Industry Agree that Improving Data Quality is Critical to AI Success』；制造业『The latest study from Riverbed reveals whilst manufacturing organizations doubled their AI investment, only 37% are fully prepared to operationalize AI.』；金融业态度『While there is strong enthusiasm and confidence in AI and AIOps across the Financial Services industry, with the majority reporting ROI from their AIOps investments』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=Riverbed 官方调研落地页（厂商自报，金融/制造两行业切片）；数据源=riverbed.com/aiops-survey25；年份=2025；dual_source=false（页面为信息图/新闻稿入口，正文数字藏在下载物中，未见可点回的独立二级报道）；raw=adoption-01"
+    },
+    {
+      "id": "c-adoption-04",
+      "text": "51CTO 博文转述 Gartner 2025 年预测：『据Gartner 2025年预测，75%的大规模AI系统将因运维能力不足导致可用性低于99.9%，而采用AIOps的团队可将故障恢复时间缩短85%，资源利用率提升40%。』【原文】【未复核：Gartner 原始出处未查到，仅此单一转述源，博客转引 Gartner 数字常被改写，可信度低】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.35,
+      "status": "pending",
+      "scope": "样本=1（51CTO 博主文章）；数据源=blog.51cto.com/u_15226724/14531638（经 baidu 链接重定向抓取，URL 由页内 blog_id/userid 元数据还原）；年份=2025（转述的 Gartner 预测年）；dual_source=false（48CTO/51CTO 同文另引『Gartner《AIOps技术成熟度曲线》2024』亦为转述）；raw=adoption-10"
+    },
+    {
+      "id": "c-adoption-05",
+      "text": "落地宣传与实际成效存在张力：CSDN 资深架构师（2026 年 6 月成文）观察『大多数宣称“全面落地”的项目，实际上仍停留在告警降噪和日志查询的层面——本质上是一个披着 LLM 外衣的高级搜索框。真正实现“从告警感知到自主闭环执行”的案例，在全球范围内屈指可数。』；同批抓到的 51CTO 落地经验帖同向印证『很多团队想做AIOps，但踩了很多坑：上了AI系统，没人用数据质量差，AI分析不准团队不配合，维护成本高效果不明显，投入产出不匹配』（原页粘连排版照抄）【原文】。此与 c-adoption-03 中金融业『majority reporting ROI』的厂商调研叙事构成张力（从业者观察 vs 自报调研），非同一口径的直接矛盾。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=2（CSDN 实践者长文 + 51CTO 经验帖）；数据源=社区/从业者博客（观点类）；年份=2026；dual_source=true（两个不同作品同向支撑同一 claim，均为观点/经验类）；raw=adoption-08,adoption-10"
+    },
+    {
+      "id": "c-adoption-06",
+      "text": "企业落地 Agentic AI 运维的路径方法论（CSDN 资深架构师）：『以“Shadow Mode → Copilot → 受限自主”的三阶段落地』，前置条件为『首先要做一件基础建设工作：把可观测性做扎实』与『知识体系建设先于 Agent 开发』，并警示『不要低估治理架构的复杂度』、『MCP 协议是基础设施标准化的关键抓手』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1（CSDN 实践者方法论长文，成文 2026 年 6 月）；数据源=blog.csdn.net/kelvin_zhang2011/article/details/161753817；年份=2026；dual_source=false（观点类单源可接受）；raw=adoption-08"
+    },
+    {
+      "id": "c-adoption-07",
+      "text": "信通院 AIOps 能力成熟度分级下的行业现状：CSDN 解读文称『现阶段 AIOps 能力大多集中在L2级别』、『较为领先的能力实践可以达到L3级别』，L4/L5 为发展方向；并引调查数字：54.79% 企业关注质量领域（异常检测、告警收敛、根因分析、故障处置）、45.77% 效率领域、45.49% 成本领域、30.82% 安全领域【原文】【未复核：该文为对信通院《智能化运维（AIOps）能力成熟度模型》的转述，调查原始出处未直接核到；L1-L5 各级完整定义未在可抓取页面获得】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=1（CSDN 对信通院成熟度标准的解读文）；数据源=blog.csdn.net/weixin_41924879/article/details/121430194；年份=2021（标准第 1 部分发布年）-2023；dual_source=false（两轮 WebSearch 均未返回第二个可点回的 L1-L5 页面）；raw=adoption-07"
+    },
+    {
+      "id": "c-adoption-08",
+      "text": "TheAIOps 归纳 AIOps 实施挑战：数据质量『Artificial intelligence systems require clean, structured input data. If your operational logs, performance metrics, and configuration records are formatted inconsistently or contain missing values, your AI models will generate incorrect conclusions.』；ROI 度量难『Quantifying the return on investment (ROI) can be difficult because the primary benefit—outages that were prevented before they occurred—is hard to track financially.』；部署形态相关风险——运营数据流入集中式 AI 引擎『especially cloud-hosted SaaS environments—creates compliance, data privacy, and security risks』；周期参考『An enterprise-wide rollout across complex hybrid cloud environments generally takes 9 to 18 months.』【原文】【未复核：9-18 个月为单源经验值】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1（TheAIOps 实施挑战清单文，11 项挑战）；数据源=theaiops.com（从业者站点）；年份=2025-2026（未标注明确发布日期）；dual_source=false（观点/经验类为主，周期数字单源）；raw=adoption-04"
+    },
+    {
+      "id": "c-adoption-09",
+      "text": "51CTO 大规模 AI 系统 AIOps 落地案例覆盖四行业：『案例一：互联网行业——云原生AI训练平台AIOps实践（日均10万+AI任务）』、『案例二：金融行业——风控AI系统AIOps实践（日均1亿+风控决策）』，同页相关文章摘要称『本文精选互联网、金融、制造、电信四大行业的大规模 AI 系统 AIOps 落地 案例』；部署形态描述『部署环境从单机扩展到混合云+边缘节点，业务链路从“数据-训练-推理”单向流程演变为“持续训练+在线推理+动态调优”的闭环系统』【原文】【未复核：日均任务量等案例数字为博主叙述，未附一手客户案例出处】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.45,
+      "status": "pending",
+      "scope": "样本=1（51CTO 博主案例文，覆盖互联网/金融/制造/电信四行业标题级信息）；数据源=blog.51cto.com/u_15226724/14531638；年份=2025-2026；dual_source=false（案例数字未获第二来源）；raw=adoption-10"
+    },
+    {
+      "id": "c-adoption-10",
+      "text": "国内金融与互联网头部企业的 Agentic 运维实践案例（CSDN 2026 年 6 月深度文选取四案例）：『本文选取四个我认为最具架构参考价值的案例：微软的 Azure SRE Agent、谷歌的 SRE AI 系统、交通银行的“1+1+N”多 Agent 架构，以及字节跳动的 SRE-Copilot 框架。』；谷歌案例含治理约束『Agent 必须有身份，必须有权限边界』、『谷歌要求每个 SRE AI Agent 有明确的角色和权限分配，就像一个真实的工程师一样』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=1（CSDN 实践者长文，案例名为标题级可见+前文引述，正文细节部分被站点折叠未完整抓到）；数据源=blog.csdn.net/kelvin_zhang2011/article/details/161753817；年份=2024-2026（作者自述追踪期）；dual_source=false（四个案例名均为单一作品转述，原始工程博客未抓取）；raw=adoption-08"
+    }
+  ],
+  "sources": [
+    { "claim_id": "c-adoption-01", "url": "https://newsroom.ibm.com/2026-06-08-new-ibm-study-finds-cios-and-ctos-face-growing-ai-control-gap-as-enterprise-deployment-scales", "title": "New IBM Study Finds CIOs and CTOs Face Growing AI Control Gap as Enterprise Deployment Scales (IBM Newsroom, 2026-06-08)", "tier": 1 },
+    { "claim_id": "c-adoption-02", "url": "https://newsroom.ibm.com/2026-06-08-new-ibm-study-finds-cios-and-ctos-face-growing-ai-control-gap-as-enterprise-deployment-scales", "title": "New IBM Study Finds CIOs and CTOs Face Growing AI Control Gap as Enterprise Deployment Scales (IBM Newsroom, 2026-06-08)", "tier": 1 },
+    { "claim_id": "c-adoption-03", "url": "https://www.riverbed.com/aiops-survey25/", "title": "The Future of IT Operations in the AI Era | Riverbed Global Survey '25", "tier": 1 },
+    { "claim_id": "c-adoption-04", "url": "https://blog.51cto.com/u_15226724/14531638", "title": "AI应用架构师收藏：大规模AI系统AIOps智能运维的4个落地案例_51CTO博客", "tier": 3 },
+    { "claim_id": "c-adoption-05", "url": "https://blog.csdn.net/kelvin_zhang2011/article/details/161753817", "title": "企业 IT 运维 Agentic AI 实践深度解析：四个典型案例与落地建议 - CSDN博客", "tier": 3 },
+    { "claim_id": "c-adoption-05", "url": "https://blog.51cto.com/u_15226724/14531638", "title": "AI应用架构师收藏：大规模AI系统AIOps智能运维的4个落地案例（含同页落地经验帖摘要）_51CTO博客", "tier": 3 },
+    { "claim_id": "c-adoption-06", "url": "https://blog.csdn.net/kelvin_zhang2011/article/details/161753817", "title": "企业 IT 运维 Agentic AI 实践深度解析：四个典型案例与落地建议 - CSDN博客", "tier": 3 },
+    { "claim_id": "c-adoption-07", "url": "https://blog.csdn.net/weixin_41924879/article/details/121430194", "title": "智能运维AIOps能力成熟度模型（信通院标准解读）_CSDN博客", "tier": 3 },
+    { "claim_id": "c-adoption-08", "url": "https://www.theaiops.com/top-challenges-in-implementing-aiops-insights-from-theaiops-com/", "title": "Top Challenges in Implementing AIOps: Insights from TheAIOps.com", "tier": 3 },
+    { "claim_id": "c-adoption-09", "url": "https://blog.51cto.com/u_15226724/14531638", "title": "AI应用架构师收藏：大规模AI系统AIOps智能运维的4个落地案例_51CTO博客", "tier": 3 },
+    { "claim_id": "c-adoption-10", "url": "https://blog.csdn.net/kelvin_zhang2011/article/details/161753817", "title": "企业 IT 运维 Agentic AI 实践深度解析：四个典型案例与落地建议 - CSDN博客", "tier": 3 }
+  ]
+}

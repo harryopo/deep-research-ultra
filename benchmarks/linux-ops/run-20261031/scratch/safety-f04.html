@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- inj yui3-seed: --><script type='text/javascript' src='//assets.elseviercdn.cn/vendor/cdnjs/ajax/libs/yui/3.6.0/yui/yui-min.js'></script><script type='text/javascript' src='//assets.elseviercdn.cn/vendor/cdnjs/ajax/libs/jquery/3.7.1/jquery.min.js'></script><!-- Adobe Analytics --><script type='text/javascript' src='https://assets.elseviercdn.cn/vendor/adobe/4a848ae9611a/d0e96722185b/launch-d525bb0064d8.min.js'></script><script type='text/javascript' src=/assets/nr_browser_production.js></script>
+
+<!-- def.1 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>
+"Navigating the Complexities of Human Oversight for AI: Identifying Cha" by Chikaodi Uba and Tilo Böhmann
+</title>
+
+
+<!-- FILE article_meta-tags.inc --><!-- FILE: /srv/sequoia/main/data/assets/site/article_meta-tags.inc -->
+<meta itemprop="name" content="Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities">
+<meta property="og:title" content="Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities">
+<meta name="twitter:title" content="Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities">
+<meta property="article:author" content="Chikaodi Uba">
+<meta name="author" content="Chikaodi Uba">
+<meta property="article:author" content="Tilo Böhmann">
+<meta name="author" content="Tilo Böhmann">
+<meta name="robots" content="noodp, noydir">
+<meta name="description" content="Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant challenges in ensuring safe, accountable, and compliant operation. Human oversight has emerged as a critical measure to mitigate AI risks, further emphasized by regulatory mandates like the EU AI Act; yet effective implementation remains underexplored. Employing a socio-technical lens, this research investigates the key challenges organizations face when establishing human oversight mechanisms and identifies essential system and managerial capabilities required for effective human oversight. Drawing on a systematic literature review, we categorize these challenges and IT governance-related capabilities, providing a framework to guide practitioners and researchers in analysing organizational setups and readiness for the introduction of human oversight as a key AI governance mechanism.">
+<meta itemprop="description" content="Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant challenges in ensuring safe, accountable, and compliant operation. Human oversight has emerged as a critical measure to mitigate AI risks, further emphasized by regulatory mandates like the EU AI Act; yet effective implementation remains underexplored. Employing a socio-technical lens, this research investigates the key challenges organizations face when establishing human oversight mechanisms and identifies essential system and managerial capabilities required for effective human oversight. Drawing on a systematic literature review, we categorize these challenges and IT governance-related capabilities, providing a framework to guide practitioners and researchers in analysing organizational setups and readiness for the introduction of human oversight as a key AI governance mechanism.">
+<meta name="twitter:description" content="Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant challenges in ensuring safe, accountable, and compliant operation. Human oversight has emerged as a critical measure to mitigate AI risks, further emphasized by regulatory mandates like the EU AI Act; yet effective implementation remains underexplored. Employing a socio-technical lens, this research investigates the key challenges organizations face when establishing human oversight mechanisms and identifies essential system and managerial capabilities required for effective human oversight. Drawing on a systematic literature review, we categorize these challenges and IT governance-related capabilities, providing a framework to guide practitioners and researchers in analysing organizational setups and readiness for the introduction of human oversight as a key AI governance mechanism.">
+<meta property="og:description" content="Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant challenges in ensuring safe, accountable, and compliant operation. Human oversight has emerged as a critical measure to mitigate AI risks, further emphasized by regulatory mandates like the EU AI Act; yet effective implementation remains underexplored. Employing a socio-technical lens, this research investigates the key challenges organizations face when establishing human oversight mechanisms and identifies essential system and managerial capabilities required for effective human oversight. Drawing on a systematic literature review, we categorize these challenges and IT governance-related capabilities, providing a framework to guide practitioners and researchers in analysing organizational setups and readiness for the introduction of human oversight as a key AI governance mechanism.">
+<meta name="keywords" content="human oversight
+artificial intelligence
+AI governance
+EU AI act
+socio-technical systems
+resource-based view">
+<meta name="bepress_citation_series_title" content="ACIS 2025 Proceedings">
+<meta name="bepress_citation_author" content="Uba, Chikaodi">
+<meta name="bepress_citation_author_institution" content="University of Hamburg">
+<meta name="bepress_citation_author" content="Böhmann, Tilo">
+<meta name="bepress_citation_author_institution" content="University of Hamburg">
+<meta name="bepress_citation_title" content="Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities">
+<meta name="bepress_citation_date" content="2025">
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_download_link.inc -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/article_meta-tags.inc (cont) -->
+<meta name="bepress_citation_pdf_url" content="https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1237&amp;context=acis2025">
+<meta name="bepress_citation_abstract_html_url" content="https://aisel.aisnet.org/acis2025/238">
+<meta name="bepress_citation_online_date" content="2026/2/9">
+<meta name="viewport" content="width=device-width">
+<!-- Additional Twitter data -->
+<meta name="twitter:card" content="summary">
+<!-- Additional Open Graph data -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aisel.aisnet.org/acis2025/238">
+<meta property="og:site_name" content="AIS Electronic Library (AISeL)">
+
+
+
+
+<!-- FILE: article_meta-tags.inc (cont) -->
+<meta name="bepress_is_article_cover_page" content="1">
+
+
+<!-- sh.1 -->
+<link rel="stylesheet" href="/ir-style.css" type="text/css" media="screen">
+<link rel="stylesheet" href="/ir-custom.css" type="text/css" media="screen">
+<link rel="stylesheet" href="../ir-custom.css" type="text/css" media="screen">
+<link rel="stylesheet" href="/ir-local.css" type="text/css" media="screen">
+<link rel="stylesheet" href="../ir-local.css" type="text/css" media="screen">
+<link rel="stylesheet" href="/ir-print.css" type="text/css" media="print">
+<link type="text/css" rel="stylesheet" href="/assets/floatbox/floatbox.css">
+<link rel="alternate" type="application/rss+xml" title="Site Feed" href="/recent.rss">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<!--[if IE]>
+<link rel="stylesheet" href="/ir-ie.css" type="text/css" media="screen">
+<![endif]-->
+
+<!-- JS  -->
+<script type="text/javascript" src="/assets/jsUtilities.js"></script>
+<script type="text/javascript" src="/assets/footnoteLinks.js"></script>
+<script type="text/javascript" src="/assets/scripts/yui-init.pack.js"></script>
+<script type="text/javascript" src="/assets/scripts/bepress-init.debug.js"></script>
+<script type="text/javascript" src="/assets/scripts/JumpListYUI.pack.js"></script>
+
+<!-- end sh.1 -->
+
+
+
+
+<script type="text/javascript">var pageData = {"page":{"environment":"prod","productName":"bpdg","language":"en","name":"ir_series:article","businessUnit":"els:rp:st"},"visitor":{}};</script>
+
+</head>
+<body id="geo-series">
+<!-- FILE /srv/sequoia/main/data/aisel.aisnet.org/assets/header.pregen --><!-- FILE: /srv/sequoia/main/data/assets/site/mobile_nav.inc --><!--[if !IE]>-->
+<script src="/assets/scripts/dc-mobile/dc-responsive-nav.js"></script>
+
+<header id="mobile-nav" class="nav-down device-fixed-height" style="visibility: hidden;">
+  
+  
+  <nav class="nav-collapse">
+    <ul>
+      <li class="menu-item active device-fixed-width"><a href="https://aisel.aisnet.org" title="Home" data-scroll >Home</a></li>
+      <li class="menu-item device-fixed-width"><a href="https://aisel.aisnet.org/do/search/advanced/" title="Search" data-scroll ><i class="icon-search"></i> Search</a></li>
+      <li class="menu-item device-fixed-width"><a href="https://aisel.aisnet.org/communities.html" title="Browse" data-scroll >Browse All Content</a></li>
+      <li class="menu-item device-fixed-width"><a href="/cgi/myaccount.cgi?context=acis2025" title="My Account" data-scroll >My Account</a></li>
+      <li class="menu-item device-fixed-width"><a href="https://aisel.aisnet.org/about.html" title="About" data-scroll >About</a></li>
+      <li class="menu-item device-fixed-width"><a href="https://network.bepress.com" title="Digital Commons Network" data-scroll ><img width="16" height="16" alt="DC Network" style="vertical-align:top;" src="/assets/md5images/8e240588cf8cd3a028768d4294acd7d3.png"> Digital Commons Network™</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script src="/assets/scripts/dc-mobile/dc-mobile-nav.js"></script>
+<!--<![endif]-->
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/header.pregen (cont) -->
+
+
+
+<div id="ais">
+	<div id="container">
+		<a href="#main" class="skiplink" accesskey="2" >Skip to main content</a>
+
+					
+			<div id="header" role="banner">
+				<a href="https://aisel.aisnet.org" id="banner_link" title="AIS Electronic Library (AISeL)" >
+					<img id="banner_image" alt="AIS Electronic Library (AISeL)" width='1960' height='276' src="/assets/md5images/280c274de42a34f3263149d5e175f83e.png">
+				</a>	
+				
+					<a href="http://ais.site-ym.com/" id="logo_link" title="Association for Information Systems" >
+						<img id="logo_image" alt="Association for Information Systems" width='362' height='140' src="/assets/md5images/6979cf156159b3483ddf6e0614ab67bb.png">
+					</a>	
+				
+			</div>
+					
+			<div id="navigation">
+				<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/ir_navigation.inc -->
+
+
+  <div id="tabs" role="navigation" aria-label="Main">
+    <ul>
+      <li id="tabfive"><a href="https://aisel.aisnet.org" title="eLibrary Home" ><span>eLibrary Home</span></a></li>
+      <li id="tabfour"><a href="https://aisnet.org/" title="AIS Home" ><span>AIS Home</span></a></li>
+      <li id="tabthree"><a href="https://aisel.aisnet.org/cgi/myaccount.cgi?context=acis2025" title="eLibrary Login" ><span>eLibrary Login</span></a></li>
+      <li id="tabtwo"><a href="https://aisnet.org/membership/membership-benefits/" title="Join AIS" ><span>Join AIS</span></a></li>
+      <li id="tabone"><a href="https://aisnet.org/resources/your-elibrary-assistant/" title="<em>New!</em> AI Assistant" ><span><em>New!</em> AI Assistant</span></a></li>
+    </ul>
+  </div>
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/header.pregen (cont) -->
+			</div>
+		
+
+		<div id="wrapper">
+			<div id="content">
+				<div id="main" class="text" role="main">
+
+<script type="text/javascript" src="/assets/floatbox/floatbox.js"></script>  
+<!-- FILE: /srv/sequoia/main/data/assets/site/article_pager.inc -->
+
+<div id="breadcrumb"><ul id="pager">
+
+                
+                 
+        
+        
+
+                
+                 
+        
+        
+<li>&nbsp;</li></ul><div class="crumbs"><!-- FILE: /srv/sequoia/main/data/assets/site/ir_breadcrumb.inc -->
+
+<div class="crumbs" role="navigation" aria-label="Breadcrumb">
+    <ol style="list-style:none;margin:0;padding:0">
+	
+	
+	<li style="display:inline;margin:0">
+		<a href="https://aisel.aisnet.org" class="ignore" >Home</a>
+	</li>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	 <span aria-hidden="true">&gt;</span> 
+	<li style="display:inline;margin:0">
+		<a href="https://aisel.aisnet.org/chapters" class="ignore" >CHAPTERS</a>
+	</li>	
+	
+	
+	
+	
+	
+	
+	 <span aria-hidden="true">&gt;</span> 
+	<li style="display:inline;margin:0">
+		<a href="https://aisel.aisnet.org/acis" class="ignore" >ACIS</a>
+	</li>	
+	
+	
+	
+	
+	
+	
+	 <span aria-hidden="true">&gt;</span> 
+	<li style="display:inline;margin:0">
+		<a href="https://aisel.aisnet.org/acis2025" class="ignore" >ACIS2025</a>
+	</li>	
+	
+	
+	
+	
+	
+	 <span aria-hidden="true">&gt;</span> 
+	<li style="display:inline;margin:0">
+		<a href="https://aisel.aisnet.org/acis2025/238" class="ignore" aria-current="page" >238</a>
+	</li>	
+	
+	
+	
+	</ol>
+</div>
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/article_pager.inc (cont) --></div>
+</div>
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/index.html (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/article_info.inc --><!-- FILE: /srv/sequoia/main/data/assets/site/openurl.inc -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/article_info.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_download_link.inc -->
+
+
+
+
+
+
+
+
+
+	
+	
+	
+    
+    
+    
+	
+		
+		
+		
+	
+	
+	
+	
+	
+	
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/article_info.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/ir_article_header.inc -->
+
+
+<div id="series-header">
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/ir_series_logo.inc -->
+
+
+
+ 
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/ir_article_header.inc (cont) --><h2 id="series-title"><a href="https://aisel.aisnet.org/acis2025" >ACIS 2025 Proceedings</a></h2></div>
+<div style="clear: both">&nbsp;</div>
+
+<div id="sub">
+<div id="alpha">
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/article_info.inc (cont) --><div id='title' class='element'>
+<h1><a href='https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1237&amp;context=acis2025'>Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities</a></h1>
+</div>
+<div class='clear'></div>
+<div id='authors' class='element'>
+<h2 class='visually-hidden'>Authors</h2>
+<ul class="author"><li><a href='https://aisel.aisnet.org/do/search/?q=%28author%3A%22Chikaodi%20Uba%22%20AND%20-bp_author_id%3A%5B%2A%20TO%20%2A%5D%29%20OR%20bp_author_id%3A%28%22ed626cdf-5ea3-4463-a122-eaee2f6bd2a4%22%29&start=0&context=509156'><strong>Chikaodi Uba</strong>, <em>University of Hamburg</em></a><a rel="nofollow" href="https://network.bepress.com/api/follow/subscribe?user=MmEzMGU5ZmY4NmU5Nzg1MA%3D%3D&amp;institution=NWQ1NzUyN2I3ZmY0OTU5NQ%3D%3D&amp;format=html" data-follow-set="user:MmEzMGU5ZmY4NmU5Nzg1MA== institution:NWQ1NzUyN2I3ZmY0OTU5NQ==" title="Follow Chikaodi Uba" class="btn followable">Follow</a></li>
+<li><a href='https://aisel.aisnet.org/do/search/?q=author%3A%22Tilo%20B%C3%B6hmann%22&start=0&context=509156'><strong>Tilo Böhmann</strong>, <em>University of Hamburg</em></a></li>
+</ul></div>
+<div class='clear'></div>
+<div id='abstract' class='element'>
+<h2 class='field-heading'>Abstract</h2>
+<p>Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant challenges in ensuring safe, accountable, and compliant operation. Human oversight has emerged as a critical measure to mitigate AI risks, further emphasized by regulatory mandates like the EU AI Act; yet effective implementation remains underexplored. Employing a socio-technical lens, this research investigates the key challenges organizations face when establishing human oversight mechanisms and identifies essential system and managerial capabilities required for effective human oversight. Drawing on a systematic literature review, we categorize these challenges and IT governance-related capabilities, providing a framework to guide practitioners and researchers in analysing organizational setups and readiness for the introduction of human oversight as a key AI governance mechanism.</p>
+</div>
+<div class='clear'></div>
+<div id='recommended_citation' class='element'>
+<h2 class='field-heading'>Recommended Citation</h2>
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/ir_citation.inc --><p>
+    Uba, Chikaodi and Böhmann, Tilo, "Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities" (2025). <em>ACIS 2025 Proceedings</em>.  238.
+    <br>
+    
+    
+        https://aisel.aisnet.org/acis2025/238
+    
+</p>
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/article_info.inc (cont) --></div>
+<div class='clear'></div>
+</div>
+    </div>
+    <div id='beta_7-3'>
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc --><!-- FILE: /srv/sequoia/main/data/assets/site/openurl.inc -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_download_link.inc -->
+
+
+
+
+
+
+
+
+
+	
+	
+	
+    
+    
+    
+	
+		
+		
+		
+	
+	
+	
+	
+	
+	
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+
+
+	<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_download_button.inc --><div class="aside download-button">
+      <a id="pdf" class="btn" href="https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1237&amp;context=acis2025" title="PDF (487&nbsp;KB) opens in new window" target="_blank" > 
+    	<i class="icon-download-alt" aria-hidden="true"></i>
+        Download
+      </a>
+</div>
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+	<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_embargo.inc -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/ir_series/info_box_custom_upper.inc -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_openurl.inc -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_article_metrics.inc -->
+
+
+
+
+
+
+<div id="article-stats" class="aside hidden">
+
+    <p class="article-downloads-wrapper hidden"><span id="article-downloads"></span> DOWNLOADS</p>
+    <p class="article-stats-date hidden">Since February 09, 2026</p>
+
+
+<script type="text/javascript">
+// magic has trouble rendering macros embedded directly in the the plumx-widget tag
+// so we have to emit the macro value into some js and let js
+// render and append the plumx-widget tag at view time
+const widget = document.createElement('plumx-widget');
+widget.setAttribute('type', 'artifact');
+widget.setAttribute('identifier-type', 'repo_url');
+widget.setAttribute('identifier', 'https://aisel.aisnet.org/acis2025/238');
+widget.setAttribute('display', 'badge');
+widget.setAttribute('theme', 'bigben');
+widget.setAttribute('config', '{"hideWhenEmpty":true}');
+document.querySelector('#article-stats').appendChild(widget);
+</script>
+</div>
+
+
+
+<script src="https://plumx.elsevier.com/widget/plumx-widget.js" defer></script>
+
+
+
+
+
+<!-- Article Download Counts -->
+<script type="text/javascript" src="/assets/scripts/article-downloads.pack.js"></script>
+<script type="text/javascript">
+    insertDownloads(39870788);
+</script>
+
+
+<!-- Add border to Plum badge & download counts when visible -->
+<script>
+// bind to event when PlumX widget loads
+widget.addEventListener('plumx:load', (event) => {
+  jQuery('#article-stats').removeClass('hidden');
+  jQuery('.article-stats-date').addClass('plum-border');
+});
+
+// bind to event when page loads
+jQuery(window).on('load',function(e){
+// if DC downloads are visible
+  if (jQuery('#article-downloads').text().length > 0) {
+// add border to aside
+  jQuery('#article-stats').removeClass('hidden');
+  }
+});
+</script>
+
+
+
+<!-- Adobe Analytics: Download Click Tracker -->
+<script>
+
+$(function() {
+
+  // Download button click event tracker for PDFs
+  $(".aside.download-button").on("click", "a#pdf", function(event) {
+    pageDataTracker.trackEvent('navigationClick', {
+      link: {
+          location: 'aside download-button',
+          name: 'pdf'
+      }
+    });
+  });
+
+  // Download button click event tracker for native files
+  $(".aside.download-button").on("click", "a#native", function(event) {
+    pageDataTracker.trackEvent('navigationClick', {
+        link: {
+            location: 'aside download-button',
+            name: 'native'
+        }
+     });
+  });
+
+});
+
+</script>
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+
+
+
+	<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_disciplines.inc -->
+
+
+
+
+	
+		
+	
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/bookmark_widget.inc -->
+
+<div id="share" class="aside">
+<h2>Share</h2>
+	
+	<div class="a2a_kit a2a_kit_size_24 a2a_default_style">
+    	<a class="a2a_button_facebook"></a>
+    	<a class="a2a_button_linkedin"></a>
+		<a class="a2a_button_whatsapp"></a>
+		<a class="a2a_button_email"></a>
+    	<a class="a2a_dd"></a>
+    	<script async src="https://static.addtoany.com/menu/page.js"></script>
+	</div>
+</div>
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_geolocate.inc --><!-- FILE: /srv/sequoia/main/data/assets/site/ir_geolocate_enabled_and_displayed.inc -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_geolocate.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+
+	<!-- FILE: /srv/sequoia/main/data/assets/site/zotero_coins.inc -->
+
+<span class="Z3988" title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft_id=https%3A%2F%2Faisel.aisnet.org%2Facis2025%2F238&amp;rft.atitle=Navigating%20the%20Complexities%20of%20Human%20Oversight%20for%20AI%3A%0AIdentifying%20Challenges%20and%20IT%20Governance-related%0ACapabilities&amp;rft.aufirst=Chikaodi&amp;rft.aulast=Uba&amp;rft.au=Tilo%20B%C3%B6hmann&amp;rft.jtitle=ACIS%202025%20Proceedings&amp;rft.date=2025-12-01">COinS</span>
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/info_box_custom_lower.inc -->
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/info_box_7_3.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/article_info.inc (cont) --></div>
+
+<div class='clear'>&nbsp;</div>
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_article_custom_fields.inc -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/article_info.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_series/article/index.html (cont) -->
+<!-- FILE /srv/sequoia/main/data/assets/site/footer.pregen --></div>
+	<div class="verticalalign">&nbsp;</div>
+	<div class="clear">&nbsp;</div>
+
+</div>
+
+	<div id="sidebar" role="complementary">
+	<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_7_8.inc -->
+
+	<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc --><!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_custom_upper_7_8.inc -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_search_7_8.inc --><h2>Search</h2>
+
+
+	
+<form method='get' action='https://aisel.aisnet.org/do/search/' id="sidebar-search">
+	<label for="search" accesskey="4">
+		Enter search terms:
+	</label>
+		<div>
+			<span class="border">
+				<input type="text" name='q' class="search" id="search">
+			</span> 
+			<input type="submit" value="Search" class="searchbutton" style="font-size:11px;">
+		</div>
+	<label for="context">
+		Select context to search:
+	</label> 
+		<div>
+			<span class="border">
+				<select name="fq" id="context">
+					
+					
+						<option value='virtual_ancestor_link:"https://aisel.aisnet.org/acis2025"'>in this series</option>
+					
+					
+					
+					<option value='virtual_ancestor_link:"https://aisel.aisnet.org"'>in this repository</option>
+					<option value='virtual_ancestor_link:"http:/"'>across all repositories</option>
+				</select>
+			</span>
+		</div>
+</form>
+
+<p class="advanced">
+	
+	
+		<a href="https://aisel.aisnet.org/do/search/advanced/?fq=virtual_ancestor_link:%22https://aisel.aisnet.org/acis2025%22" >
+			Advanced Search
+		</a>
+	
+</p>
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_notify_7_8.inc -->
+
+
+	<ul id="side-notify">
+		<li class="notify">
+			<a href="https://aisel.aisnet.org/acis2025/announcements.html" title="Email or RSS Notifications" >
+				Notify me via email or <acronym title="Really Simple Syndication">RSS</acronym>
+			</a>
+		</li>
+	</ul>
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/urc_badge.inc -->
+
+
+
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_notify_7_8.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/ir_series/ir_sidebar_custom_middle_7_8.inc -->	<!-- For custom sidebar content, delete the <magic ignore> tags around the <div> below 
+		as well as these instructions.  Use the example formatting below to keep styling consistent. -->
+
+<div id="sb-custom-middle">
+	<h2 class="sb-custom-title"><h2>Links</h2></h2>
+		<ul class="sb-custom-ul">
+			<li class="sb-custom-li">
+				<a href="http://home.aisnet.org/displaycommon.cfm?an=1&subarticlenbr=40" >Join AIS</a>
+			</li>
+			<li class="sb-custom-li">
+			<a href="https://aisel.aisnet.org/acis2025" title="acis2025 Home Page" >ACIS 2025 Website</a>
+			
+			
+			</li>
+		</ul>
+</div>
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/ir_sidebar_browse.inc --><h2>Browse</h2>
+<ul id="side-browse">
+
+
+<li class="collections"><a href="https://aisel.aisnet.org/communities.html" title="Browse by All Content" >All Content</a></li>
+<li class="author"><a href="https://aisel.aisnet.org/authors.html" title="Browse by Author" >Authors</a></li>
+<li><a href="https://aisel.aisnet.org/jais" title="JAIS" >JAIS</a></li>
+<li><a href="https://aisel.aisnet.org/cais" title="CAIS" >CAIS</a></li>
+<li><a href="https://aisel.aisnet.org/trr" title="TRR" >TRR</a></li>
+<li><a href="https://aisel.aisnet.org/thci" title="THCI" >THCI</a></li>
+<li><a href="https://aisel.aisnet.org/misqe" title="MISQE" >MISQE</a></li>
+<li><a href="https://aisel.aisnet.org/pajais" title="PAJAIS" >PAJAIS</a></li>
+<li><a href="https://aisel.aisnet.org/itd" title="PAJAIS" >ITD</a></li>
+
+
+</ul>
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/ir_sidebar_author_7_8.inc --><h2>Author Corner</h2>
+
+
+
+
+
+
+	<ul id="side-author">
+		<li class="faq">
+			<a href="https://aisel.aisnet.org/faq.html" title="eLibrary FAQ" >
+				eLibrary FAQ
+			</a>
+		</li>
+		
+		
+		
+	</ul>
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_custom_lower_7_8.inc --><!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_homepage_links_7_8.inc --><h2>Links</h2>
+	<ul id="homepage-links">
+		<li class="sb-homepage">
+			
+				<a href="https://acis.aaisnet.org/acis2025/" title="acis2025 Home Page" >
+						ACIS 2025 Website
+				</a>
+			
+			
+			
+		</li>
+	</ul>
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_custom_lower_7_8.inc (cont) -->
+	
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sw_links_7_8.inc -->
+
+	
+		
+	
+
+
+	<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_geolocate.inc --><!-- FILE: /srv/sequoia/main/data/assets/site/ir_geolocate_enabled_and_displayed.inc -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_geolocate.inc (cont) -->
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_custom_lowest_7_8.inc -->
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_sort_sba.inc (cont) -->
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_sidebar_7_8.inc (cont) -->
+
+		
+
+
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/footer.pregen (cont) -->
+	<div class="verticalalign">&nbsp;</div>
+	</div>
+
+</div>
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_footer_content.inc --><div id="footer" role="contentinfo">
+	
+	
+	<!-- FILE: /srv/sequoia/main/data/assets/site/ir_bepress_logo.inc --><div id="bepress">
+
+<a href="https://www.elsevier.com/solutions/digital-commons" title="Elsevier - Digital Commons" >
+	<em>Elsevier - Digital Commons</em>
+</a>
+
+</div>
+<!-- FILE: /srv/sequoia/main/data/assets/site/ir_footer_content.inc (cont) -->
+	<p>
+		<a href="https://aisel.aisnet.org" title="Home page" accesskey="1" >Home</a> | 
+		<a href="https://aisel.aisnet.org/about.html" title="About" >About</a> | 
+		<a href="https://aisel.aisnet.org/faq.html" title="FAQ" >FAQ</a> | 
+		<a href="/cgi/myaccount.cgi?context=acis2025" title="My Account Page" accesskey="3" >My Account</a> | 
+		<a href="https://aisel.aisnet.org/accessibility.html" title="Accessibility Statement" accesskey="0" >Accessibility Statement</a>
+	</p>
+	<p>
+	
+	
+		<a class="secondary-link" href="https://www.elsevier.com/legal/privacy-policy" title="Privacy Policy" >Privacy</a>
+	
+		<a class="secondary-link" href="https://www.elsevier.com/legal/elsevier-website-terms-and-conditions" title="Copyright Policy" >Copyright</a>	
+	</p> 
+	
+</div>
+
+<!-- FILE: /srv/sequoia/main/data/assets/site/footer.pregen (cont) -->
+
+</div>
+</div>
+
+<!-- FILE: /srv/sequoia/main/data/aisel.aisnet.org/assets/ir_analytics.inc --><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-5499681-7', 'auto');
+  ga('create', 'UA-19199428-1', 'auto', {'name': 'newTracker'});  // Admin tracker.
+
+  ga('send', 'pageview');
+  ga('newTracker.send', 'pageview'); // Send page view for admin tracker.
+
+
+</script><!-- FILE: /srv/sequoia/main/data/assets/site/footer.pregen (cont) -->
+
+<script type='text/javascript' src='/assets/scripts/bpbootstrap-20160726.pack.js'></script><script type='text/javascript'>BPBootstrap.init({appendCookie:''})</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a530a05fd8efede6',t:'MTc5MzQyODM4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a530a05fd8efede6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

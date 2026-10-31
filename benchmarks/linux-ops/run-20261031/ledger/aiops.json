@@ -1,0 +1,192 @@
+{
+  "claims": [
+    {
+      "id": "c-aiops-01",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "text": "AIOps 概念的既有边界（厂商官方口径）：IBM 官方中文主题页将 AIOps 定义为『IT 运营人工智能 (AIOps) 是指应用 人工智能 (AI) 功能（如 自然语言处理 和 机器学习 模型）来自动化、简化和优化 IT 服务管理 与运营工作流程。』其核心动作包括告警降噪与根因诊断：『从“噪声”中智能地转换出“信号”，以识别与应用程序性能和可用性问题相关的重要事件和模式。』『诊断根本原因，并将其报告给 IT 和 DevOps ，以便实现快速 事件响应 和补救；或在某些情况下自动解决这些问题，而无需人工干预。』（注：句内空格粘连为上游排版，照原样保留）",
+      "scope": "样本=IBM Think 官方主题页单页；数据源=ibm.com 官网中文页；年份=页面未标更新日期，2026-10-31 抓取；读到正文=整页正文；raw=raw/aiops-01.txt"
+    },
+    {
+      "id": "c-aiops-02",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "text": "Gartner 概念源头与 2026 年边界扩张（厂商转述口径）：『The original Gartner definition of AIOps from 2017 was \"AI for IT operations\", using machine learning for noise reduction, alert correlation, and anomaly detection. By 2026 the category has expanded dramatically. Modern AIOps platforms now span four capabilities: signal correlation (collapsing thousands of alerts into a small number of incidents), root-cause analysis (identifying what failed and why), automated remediation (executing runbooks without human intervention), and predictive detection (catching incidents before they fire alerts).』——Gartner 2017 定义（降噪/告警关联/异常检测）到 2026 扩为四能力（信号关联、根因分析、自动修复、预测性发现）。",
+      "scope": "样本=novaaiops.com 单篇厂商博客；数据源=DuckDuckGo 检索；年份=2026；读到正文=整页正文；raw=raw/aiops-08.txt；注意=对 Gartner 2017 定义为二手转述，未回溯 Gartner 原文【未复核】"
+    },
+    {
+      "id": "c-aiops-03",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "text": "Gartner 在 2025 年对 AIOps 市场类目动手（两独立厂商互证）：Coralogix 称『The category label moved in 2025, when Gartner retired AIOps as a standalone market in favor of event intelligence, and buyers now compare vendors across observability and event intelligence research instead.』Mezmo 同期表述为『While Gartner renamed the space to \"Event Intelligence Solutions\" in 2025, the next frontier is agentic ops: AI agents that autonomously resolve production issues.』——方向一致（AIOps 独立类目被并入 Observability/Event Intelligence），措辞略异（retired vs renamed），无实质冲突。",
+      "scope": "样本=coralogix.com 与 mezmo.com 各一篇厂商博客；数据源=DuckDuckGo 检索；年份=2025-2026；读到正文=整页正文；raw=raw/aiops-06.txt;raw/aiops-07.txt；注意=Gartner 官方报告原文未取得【未复核】"
+    },
+    {
+      "id": "c-aiops-04",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "text": "传统 AIOps 平台的能力清单与 2026 转向：『Core capabilities include anomaly detection, alert correlation, root cause analysis, and automated remediation. Traditional AIOps platforms identify problems and reduce alert fatigue. Advanced platforms now execute fixes through AI agents without human intervention.』——传统 AIOps 停在〔识别问题+降噪〕，自动修复属 2026 年 agentic 新边界。",
+      "scope": "样本=mezmo.com 单篇厂商博客；数据源=DuckDuckGo 检索；年份=2026；读到正文=整页正文；raw=raw/aiops-07.txt"
+    },
+    {
+      "id": "c-aiops-05",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "text": "传统 AIOps 与 LLM/agentic 时代的分界（厂商侧表述）：『Capability matters more than naming, because first-generation software clustered alerts and handed the investigation to a human, while the current generation investigates root cause on its own, assesses blast radius, and then proposes or executes a fix.』并明确自治修复尚不成熟：『Fully autonomous remediation remains immature for most enterprise environments, so the useful question is which tier of autonomy your change process will actually approve.』",
+      "scope": "样本=coralogix.com 单篇厂商博客；数据源=DuckDuckGo 检索；年份=2026-08-31；读到正文=整页正文；raw=raw/aiops-06.txt"
+    },
+    {
+      "id": "c-aiops-06",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "text": "AIOps 厂商格局的工作流分类（厂商对比视角）：『AIOps now covers several distinct workflows. Parseable, Grafana Cloud, Datadog and New Relic investigate telemetry inside an observability platform. Dynatrace emphasizes causal analysis. Splunk ITSI and BigPanda correlate events across operational systems, while ServiceNow and IBM connect incidents to service-management context. PagerDuty starts with paging and incident response.』AI SRE 智能体被划为相邻品类：『Dedicated AI SRE agents that autonomously investigate or remediate incidents form an adjacent category and are not the focus of this comparison.』",
+      "scope": "样本=parseable.com 对 10 家平台的对比博客；数据源=DuckDuckGo 检索；年份=2026-09-09；读到正文=整页正文；raw=raw/aiops-05.txt；注意=出自身为 AIOps 厂商的 Parseable，有立场偏置"
+    },
+    {
+      "id": "c-aiops-07",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "text": "告警智能化的现实痛点（厂商自报数字）：『Alert volumes doubled in the last two years while on-call team sizes stayed flat. Operations teams now spend 60% of their time triaging false positives and symptoms rather than fixing root causes.』——告警量两年翻倍、运维 60% 时间耗在误报分诊上。",
+      "scope": "样本=mezmo.com 单篇厂商博客；数据源=DuckDuckGo 检索；年份=2026；读到正文=整页正文；raw=raw/aiops-07.txt；注意=60%/翻倍为【原文】数字但页面未附原始研究出处【未复核】"
+    },
+    {
+      "id": "c-aiops-08",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "text": "传统监控告警方法在根因定位上的结构性缺陷（学术口径）：『Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR).』——阈值告警+成对 Pearson 相关无法区分上游受害服务与真正根因。",
+      "scope": "样本=Zenodo 预印本（独立研究者 MSIT 工作论文）；数据源=Zenodo 官方 API；年份=2026-10-20；读到摘要=整条描述；raw=raw/aiops-02.txt；注意=preprint 未同行评审"
+    },
+    {
+      "id": "c-aiops-09",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.55,
+      "status": "pending",
+      "text": "异常检测+根因分析的实测效果数字（K8s 混沌测试床，preprint 自报）：『Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes.』技术路线=eBPF+OpenTelemetry 多模态输入、VGAE 异常检测、PC 算法+Do-calculus+Personalized PageRank 定位根因。",
+      "scope": "样本=120 服务/3600 pod/420 注入故障的自报基准；数据源=Zenodo 官方 API；年份=2026-10-20；读到摘要=整条描述；raw=raw/aiops-02.txt；注意=【摘要】数字、preprint 未同行评审；与 c-aiops-10 的 LLM 实测（44–74%）不可直接比较，系统与设定不同"
+    },
+    {
+      "id": "c-aiops-10",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "text": "LLM 时代根因分析的同行评审实测（ICCS 2025 Workshops，OpenAlex 引用 4）：『This study evaluates the capability of GPT-4o, Gemini-1.5, and Mistral-small in diagnosing system failures purely from observability metrics within a chaos engineering framework. We simulate eight real-world failure scenarios in a controlled e-commerce environment and assess LLMs’ performance in zero-shot and few-shot settings compared with Site Reliability Engineers.』结论：zero-shot 仅 44–58%、few-shot 60–74%，SRE 仍 80%+：『In zero-shot settings, models achieve moderate accuracy (44–58%), often misattributing harmless load spikes as security threats. However, few-shot prompting improves performance (60–74% accuracy), suggesting that LLMs require structured guidance for reliable RCA.』『Despite their potential, LLMs are not yet ready to replace human SREs, who achieved over 80% accuracy due to hallucinations, misclassification biases, and lack of explainability.』",
+      "scope": "样本=8 个故障场景、受控电商环境、3 个模型 x 零/少样本 vs SRE；数据源=Springer 章节页；年份=2025-07-06（ICCS 2025 Workshops, pp 323–336）；读到摘要=Springer 页面摘要，未读全文；raw=raw/aiops-03.txt；注意=【摘要】数字，同行评审会议论文"
+    },
+    {
+      "id": "c-aiops-11",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "text": "RCA 的学术定义与技术路线底座（2026 期刊论文）：『Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reliability of complex microservice systems. Traditionally, RCA has relied on human engineers to manually correlate these fragmented signals, which is a labor-intensive and error-prone process.』——多模态可观测数据（指标/追踪/日志）+人工关联是传统路线的瓶颈，该文提出图增强多智能体方案。",
+      "scope": "样本=Computers, Materials & Continua 2026, 88(1) 论文页；数据源=DOI 解析页；年份=2026-05-08 刊出（Received 2025-12-19, Accepted 2026-03-13）；读到摘要=页面摘要；raw=raw/aiops-04.txt；OpenAlex 引用 2"
+    },
+    {
+      "id": "c-aiops-12",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "text": "经典 ML 路线在合成基准上的实测（混合云 AIOps 工作流，preprint）：『A completely synthetic telemetry benchmark containing 5,400 service-window records was generated with a disclosed seed; chronological separation retained 1,400 records for held-out evaluation.』『Logistic regression achieved ROC-AUC 0.709 and PR-AUC 0.611, exceeding the nonlinear baselines in this simulation. Raw symptom ranking achieved Top-1 localization of 0.777, exceeding the context-adjusted alternatives; all approaches had Top-3 scores close to 0.991.』——线性模型在该合成环境中反超非线性基线，Top-3 接近饱和。",
+      "scope": "样本=5400 条合成服务窗口记录（1400 留出）；数据源=Zenodo 官方 API；年份=2026-10-24；读到摘要=整条描述；raw=raw/aiops-12.txt；注意=【摘要】数字、纯合成数据、preprint 未同行评审，外推到真实环境存疑"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-aiops-01",
+      "url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+      "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-aiops-02",
+      "url": "https://novaaiops.com/blog/best-aiops-platforms-2026",
+      "title": "Best AIOps Platforms 2026: Top 10 Ranked and Compared",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-aiops-03",
+      "url": "https://coralogix.com/ai-blog/aiops-tools/",
+      "title": "AIOps Tools And Platforms Compared In 2026 - Coralogix",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-aiops-03",
+      "url": "https://www.mezmo.com/learn/best-aiops-platforms",
+      "title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops - Mezmo",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-aiops-04",
+      "url": "https://www.mezmo.com/learn/best-aiops-platforms",
+      "title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops - Mezmo",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-aiops-05",
+      "url": "https://coralogix.com/ai-blog/aiops-tools/",
+      "title": "AIOps Tools And Platforms Compared In 2026 - Coralogix",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-aiops-06",
+      "url": "https://www.parseable.com/blog/best-aiops-platforms-tools-2026",
+      "title": "10 best AIOps platforms and tools for 2026 - Parseable",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-aiops-07",
+      "url": "https://www.mezmo.com/learn/best-aiops-platforms",
+      "title": "Best AIOps Platforms in 2026: Top Tools for AI-Driven Ops - Mezmo",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-aiops-08",
+      "url": "https://zenodo.org/records/23513238",
+      "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters (preprint)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-aiops-09",
+      "url": "https://zenodo.org/records/23513238",
+      "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters (preprint)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-aiops-10",
+      "url": "https://doi.org/10.1007/978-3-031-97564-6_25",
+      "title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering (ICCS 2025 Workshops)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-aiops-11",
+      "url": "https://doi.org/10.32604/cmc.2026.077908",
+      "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps (Computers, Materials & Continua 2026)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-aiops-12",
+      "url": "https://zenodo.org/records/23620932",
+      "title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure (preprint)",
+      "tier": 2
+    }
+  ]
+}

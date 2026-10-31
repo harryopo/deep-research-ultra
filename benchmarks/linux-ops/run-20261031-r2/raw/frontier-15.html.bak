@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/vhLxKHKkpF7SJmWvI2YyeklTjlU</id>
+  <title>arXiv Query: search_query=ti:"Large Language Models are Autonomous Cyber Defenders"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-10-31T08:50:28Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22Large+Language+Models+are+Autonomous+Cyber+Defenders%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2505.04843v2</id>
+    <title>Large Language Models are Autonomous Cyber Defenders</title>
+    <updated>2025-07-19T14:35:05Z</updated>
+    <link href="https://arxiv.org/abs/2505.04843v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.04843v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fast and effective incident response is essential to prevent adversarial cyberattacks. Autonomous Cyber Defense (ACD) aims to automate incident response through Artificial Intelligence (AI) agents that plan and execute actions. Most ACD approaches focus on single-agent scenarios and leverage Reinforcement Learning (RL). However, ACD RL-trained agents depend on costly training, and their reasoning is not always explainable or transferable. Large Language Models (LLMs) can address these concerns by providing explainable actions in general security contexts. Researchers have explored LLM agents for ACD but have not evaluated them on multi-agent scenarios or interacting with other ACD agents. In this paper, we show the first study on how LLMs perform in multi-agent ACD environments by proposing a new integration to the CybORG CAGE 4 environment. We examine how ACD teams of LLM and RL agents can interact by proposing a novel communication protocol. Our results highlight the strengths and weaknesses of LLMs and RL and help us identify promising research directions to create, train, and deploy future teams of ACD agents.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-07T22:42:37Z</published>
+    <arxiv:comment>Presented at IEEE CAI Workshop on Adaptive Cyber Defense 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>2025 IEEE Conference on Artificial Intelligence (CAI) - Pages: 1125-1132</arxiv:journal_ref>
+    <author>
+      <name>Sebastián R. Castro</name>
+    </author>
+    <author>
+      <name>Roberto Campbell</name>
+    </author>
+    <author>
+      <name>Nancy Lau</name>
+    </author>
+    <author>
+      <name>Octavio Villalobos</name>
+    </author>
+    <author>
+      <name>Jiaqi Duan</name>
+    </author>
+    <author>
+      <name>Alvaro A. Cardenas</name>
+    </author>
+    <arxiv:doi>10.1109/CAI64502.2025.00195</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/CAI64502.2025.00195" title="doi"/>
+  </entry>
+</feed>

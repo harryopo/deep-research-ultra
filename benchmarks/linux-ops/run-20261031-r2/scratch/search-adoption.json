@@ -1,0 +1,632 @@
+{
+  "query": "AIOps 与智能运维 企业落地 部署形态",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AIOps实战案例全景:从金融风控到工业质检的智能运维转型",
+      "url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZjjxD1jB9T4Stkcb6Tg47H_FyK9J9NZxH_1gA5SKem_JHFOg0FqZaXbdJyNf7yHjgC4ybOzVeZyrddeIBMH7pDRAFMfnRDta0w-d3D2vAa9XndIZV0lmpnDrfjf0ZqcPMlcHBdpRArNvU1ihl4fuAt2St6SlWOX_nhGzo8b7o9dwJrHobvZ1e5yTg5RhRM43ls0izn9Lt7fKkCdT77OwgkI_nt9sdKey_bK8P801DMDu",
+      "content": "这些案例揭示了AIOps落地的关键技术路径：1、数据融合层：打破监控孤岛，整合指标数据、日志、链路追踪等多源信息。某互联网平台构建的统一数据湖日均处理PB级数据，支持毫秒级查询响应。2、智能分析层：组合使用时序预测、图神经网络、异常检测等算法。金融案例中的根因分析模型采用GNN算法，准确率达到92%，远超传统规则...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 38.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 案例"
+    },
+    {
+      "title": "2023年AIOps实施指南:从原理到落地的4个关键步骤",
+      "url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZjjxD1jB9T4Stkcb6Tg47H2PrtI-3FFtV32SczATOstRZFDYM_3NDFFcHAlhz3ImJTX65fJz_GH8r1YyK30PRi84G4Tk9zFGy_GzKV6W2vh2AjPizmYrLSwnWU9GWJhdu5JTfLwcFf1Lg2UCopptqPORGCH2x-WdyJWnWiVH5PgnpgU1D9pK489IWzFtU2Mr_ITrFtSFe6N9g63jjMq717rGEGpN6vJj-YRm1S8QW_CU",
+      "content": "AIOps实施4步法 企业落地AIOps需遵循系统化路径，具体分为四个阶段：1.需求分析与目标设定：明确核心痛点（如MTTR过高、资源利用率低），设定量化目标（如将故障响应时间缩短50%）。某物流企业通过梳理300个运维场景，确定优先解决\"订单系统频繁超时\"问题。2.构建统一可观测性数据平台：整合指标（Prometheus）、日志（ELK...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 38.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 案例"
+    },
+    {
+      "title": "...解析:四个典型案例与落地建议_字节跳动 aiops-CSDN博客",
+      "url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZcPaGzgXVzV4XWT1jlbp3-TRvev5Ijn_k8gPKI4haRwsCbKDKduNVJBP_Pa_0_4LqH4pm9BoiEEWvXHY2nHNjNW",
+      "content": "2026年6月6日最后,我会基于这四个案例的工程",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 45.0,
+        "purpose": 70.0,
+        "total": 43.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-06-06",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 案例"
+    },
+    {
+      "title": "AIOps 落地实战:用 AI 重构服务器运维全流程,告别熬夜排障-腾讯云开发者社区-腾讯云",
+      "url": "http://www.baidu.com/link?url=caxSFVYSdPP36k52frFniWH1z1gIU62GJ-Q2tL5rEXzoPt3azt535oaUFPxqZIvheg6YcsTIcvcNY4xKTCyCb_",
+      "content": "2026年7月2日本次落地的AIOps服务器运维方案,针对中小企业服务器集群场景设计,核心覆盖数",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 45.0,
+        "purpose": 70.0,
+        "total": 44.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-02",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 案例"
+    },
+    {
+      "title": "AI应用架构师收藏:大规模AI系统AIOps智能运维的4个落地案例_51CTO博客_ai运维工程师",
+      "url": "http://www.baidu.com/link?url=eHXJJjtQo6ngn9yxDUZauAyM_9bgN8D676hwYE9AqIYgWE5LUxAK1irKXw3w_YO2zl67U-GKMMYREYzSIXG9Q_",
+      "content": "2026年4月1日案例一:互联网行业——云原生AI训练平台AIOps实践(日均10万+AI任务) 2.1 案例背景:从“算力荒”到“运维难”的双重挑战 行业与系统规模 某头部互联网公司的AI训练平台(代号“伏羲”)支撑全公司推荐、搜索、广告等核心业务的模型训练,具体规模: AI任务:日均10万+训练任务(含100+千亿参数大模型),峰值并发任务数1...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 55.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 47.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-04-01",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 案例"
+    },
+    {
+      "title": "AIOps在企业运维中的实际应用案例解析_aiops案例-CSDN博客",
+      "url": "http://www.baidu.com/link?url=TfGiq6p4cC294QVyUBezXv4boReTTL2Bv1ndsCrtcXJhY77RJUQb-EUyFLmgkxKZkZh9NWP2bTjeT_1pv2PtQowROCzE-yqT4AYYSYEeJ93",
+      "content": "2025年10月26日三、典型企业AIOps落地案例 1. 电商平台:应对高并发与异常流量 某大型电商网站在促销期间流量激增,传统监控告警系统会产生大量冗余报警,导致人工排查困难。 通过部署AIOps平台,系统能够自动分析告警之间的因果关系,将冗余告警压缩90%以上;并通过历史数据建模,提前预测订单峰值,智能调整服务器资源,大幅降低宕机风险。",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 51.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-10-26",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 案例"
+    },
+    {
+      "title": "葛晓波:区域银行智能运维生产落地的实践与思考",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9NvX8p5sM5vNq-u1MuregEZZlzSt2d6Ys_5UZPK0ppxxdC8J95a-Dkl1iT_bATiQ07NfFAk-AZtnJepe18MbZE_gNh4Lq_ITTvaKJDyOBdhLoNGlbzhR6hv0QLHudT-2kLx6fzSjXFXCQsGNn35HB27DhyXqH1G67ytvyzAy44vHI3OTRHYU2og..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "来自政府主管部门,以及金融、IT等行业企业负责人共640多位嘉... 擎创科技CTO葛晓波发表“区域银行智能运维生产落地的实践与思...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 67.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 57.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "智能运维AIOps在京东的落地和实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwIT9xBTlUvfxMcx1R_-6VRvnool0Dy-XayFdEZ37tTnV74B5-vKCtRgt4T9XI4B7DGfDiIw26_UHTxmMeQHLP66eDttxuVO4g4ThxGlFi56I__Yf6tzFBFnRtmyIGw2VAg..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "【关键字回复推荐: AIOps 智能运维】延伸阅读AIOps在传统金融... 实践之路214071113传统企业AIOPS的落地与未来发展214071173...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 67.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 58.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "听大咖分享智能运维落地实践,数智化运维私享会与你相约",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9mbp7QX7Zy9xUffqLF859X9htlR6ZWVaip3tZZYGokUYQ4Eft57x744ZgpxkGxTTDIPqv-uiJhvRe2YZZzeXbAmrJA839z-HEuprzd17dDRm0egSvqSr7k3Utkc0Eyb8IbUN4ODHhin97riJdiAEvKbOxI8kjfIDkLEJI_tM7uVBFkDr8IT4KYw..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "探讨交流企业数字化转型过程中智能运维升级的理念和实践.本次... 分别分享两家企业在各自领域的技术解决方案与工业落地经验,...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 59.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "大型企业智能运维的探索与实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwLol0Dpjp7Z0xHl1gnJkkBEHZUbfvpFgroWZJPGdnXesPa7bVuUmQtZPo9Qry7LbmIyNvT331QvEO_0lzgrXTxhaYd4sZ_a0-FDD0x1VDXjA4us3T6inyOHf3q8uRDTfkw..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "延伸阅读58集团在AIOps的实践和整体思路以数据为驱动的AIOps平台AIOps在传统金融行业的落地探索如何打造一个高效智能的运维监...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 55.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "线上交流,欢迎来聊 | 企业自动化运维落地的实践经验及运维工具选型对比分析",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9sITbElRy5o_PjbDhLx-Ypap8AZYU9xcLZKSKVsy-_40vkElo6TJibVLljf-hLF1T5hmI7mrkSF6Nx7SOFqDuyWwPbb4wf_GsQaMZFSrch8fyM3Shs1reaI8Znp6Oc-S01gM5y_jLpgpXQuQ3rUmW8oro0UJvhnEblkldhXK3eJWE8RsmObDbtQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "企业自动化运维落地的实践经验及运维工具选型对比分析本文从五个方面对自动化运维做了一个介绍,其中很多场景也是笔者根据实践...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 64.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "辽宁企业AI落地最后一公里:智能体运维实战,让GPT真正变成生产力",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9II58GK8xHJsBgcqOy6CY-gWSTXg6NNLKl5LYugzZVULSrJSJhZvJd84KQD74TGV-5i4MJ5PQUU9Dgilq4H3zn254TAH4qefeZChadq72goAOEXmdWMmKHqbpxUwTgbjtz1suQyEzAnf60Av4v_pchOTkp7PkGneDs_UFmW0qdN1j32-j2KiwUw..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "企业智能体运维落地路径:4步走第一步:选定高价值、低风险场景切入不是所有工作都适合第一时间AI化.建议从以下特征的场景入...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 54.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "计费智能运维落地实践 实时日志异常检测",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9IHmIn6wvTIruyC82C_hWJwME5qhm8ewJ3AieWvOv0dftL3PG5ShYrqXX-n6v3LiiQBYrOQ-IP4dU1Jxe5ysFwZHoyhNewMVyCk95twa8dgt24535HTYSIkP9aAAa9G31ax6IhXJjNvqNN07jhVikbuOUxmQ_btxoNE-8-Q_j6UFQL0Hr9Gyd3Q..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "计费智能运维落地实践实时日志异常检测计费结算中心智慧能力运维研发项目组日志在研发运维中发挥着重要的作用.故障发生后,运...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 59.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    },
+    {
+      "title": "基于APM的智能运维体系在京东物流的落地和实践",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd95MCpoVZ18y4WU33dfbza9Zcug8NX-LiXLNd4AdNnr6ijc2odQs334gSAtRuxMBEGiUV4w8_rqUqWX7HzzhGEyWmMlgeyFQKzhOQ4YqMABT5Bj7DufGngedLhSUanJM7sbmToTU9cAEo5Pvt0BBBBTz2Hgba5UCA0d8MwBnoYxFWAFV_3u-a3OQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+      "content": "在京东物流的落地实践智能运维落地规划智能运维的发展  关于智... 目前多数企业还是处在自动化和平台化的阶段.下一阶段是数据化...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 71.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 58.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "智能运维 落地 企业 实践"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 与智能运维 企业落地 部署形态",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AIOps实战案例全景:从金融风控到工业质检的智能运维转型",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZjjxD1jB9T4Stkcb6Tg47H_FyK9J9NZxH_1gA5SKem_JHFOg0FqZaXbdJyNf7yHjgC4ybOzVeZyrddeIBMH7pDRAFMfnRDta0w-d3D2vAa9XndIZV0lmpnDrfjf0ZqcPMlcHBdpRArNvU1ihl4fuAt2St6SlWOX_nhGzo8b7o9dwJrHobvZ1e5yTg5RhRM43ls0izn9Lt7fKkCdT77OwgkI_nt9sdKey_bK8P801DMDu",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps实战案例全景:从金融风控到工业质检的智能运维转型",
+            "source_author": "",
+            "quote": "这些案例揭示了AIOps落地的关键技术路径：1、数据融合层：打破监控孤岛，整合指标数据、日志、链路追踪等多源信息。某互联网平台构建的统一数据湖日均处理PB级数据，支持毫秒级查询响应。2、智能分析层：组合使用时序预测、图神经网络、异常检测等算法。金融案例中的根因分析模型采用GNN算法，准确率达到92%，远超传统规则...",
+            "reasoning": "",
+            "craap_score": 38.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZjjxD1jB9T4Stkcb6Tg47H_FyK9J9NZxH_1gA5SKem_JHFOg0FqZaXbdJyNf7yHjgC4ybOzVeZyrddeIBMH7pDRAFMfnRDta0w-d3D2vAa9XndIZV0lmpnDrfjf0ZqcPMlcHBdpRArNvU1ihl4fuAt2St6SlWOX_nhGzo8b7o9dwJrHobvZ1e5yTg5RhRM43ls0izn9Lt7fKkCdT77OwgkI_nt9sdKey_bK8P801DMDu",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps实战案例全景:从金融风控到工业质检的智能运维转型",
+            "source_author": "",
+            "quote": "金融案例中的根因分析模型采用GNN算法，准确率达到92%，远超传统规则",
+            "reasoning": "",
+            "craap_score": 38.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=caxSFVYSdPP36k52frFniWH1z1gIU62GJ-Q2tL5rEXzoPt3azt535oaUFPxqZIvheg6YcsTIcvcNY4xKTCyCb_",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps 落地实战:用 AI 重构服务器运维全流程,告别熬夜排障-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月2日本次落地的AIOps服务器运维方案,针对中小企业服务器集群场景设计,核心覆盖数",
+            "reasoning": "",
+            "craap_score": 44.1,
+            "published_date": "2026-07-02"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=caxSFVYSdPP36k52frFniWH1z1gIU62GJ-Q2tL5rEXzoPt3azt535oaUFPxqZIvheg6YcsTIcvcNY4xKTCyCb_",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps 落地实战:用 AI 重构服务器运维全流程,告别熬夜排障-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月2日本次落地的AIOps服务器运维方案,针对中小企业服务器集群场景设计,核心覆盖数",
+            "reasoning": "",
+            "craap_score": 44.1,
+            "published_date": "2026-07-02"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=eHXJJjtQo6ngn9yxDUZauAyM_9bgN8D676hwYE9AqIYgWE5LUxAK1irKXw3w_YO2zl67U-GKMMYREYzSIXG9Q_",
+            "source_domain": "baidu.com",
+            "source_title": "AI应用架构师收藏:大规模AI系统AIOps智能运维的4个落地案例_51CTO博客_ai运维工程师",
+            "source_author": "",
+            "quote": "2026年4月1日案例一:互联网行业——云原生AI训练平台AIOps实践(日均10万+AI任务) 2.1 案例背景:从“算力荒”到“运维难”的双重挑战 行业与系统规模 某头部互联网公司的AI训练平台(代号“伏羲”)支撑全公司推荐、搜索、广告等核心业务的模型训练,具体规模: AI任务:日均10万+训练任务(含100+千亿参数大模型),峰值并发任务数1...",
+            "reasoning": "",
+            "craap_score": 47.2,
+            "published_date": "2026-04-01"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=eHXJJjtQo6ngn9yxDUZauAyM_9bgN8D676hwYE9AqIYgWE5LUxAK1irKXw3w_YO2zl67U-GKMMYREYzSIXG9Q_",
+            "source_domain": "baidu.com",
+            "source_title": "AI应用架构师收藏:大规模AI系统AIOps智能运维的4个落地案例_51CTO博客_ai运维工程师",
+            "source_author": "",
+            "quote": "2026年4月1日案例一:互联网行业——云原生AI训练平台AIOps实践(日均10万+AI任务) 2",
+            "reasoning": "",
+            "craap_score": 47.2,
+            "published_date": "2026-04-01"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=TfGiq6p4cC294QVyUBezXv4boReTTL2Bv1ndsCrtcXJhY77RJUQb-EUyFLmgkxKZkZh9NWP2bTjeT_1pv2PtQowROCzE-yqT4AYYSYEeJ93",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps在企业运维中的实际应用案例解析_aiops案例-CSDN博客",
+            "source_author": "",
+            "quote": "2025年10月26日三、典型企业AIOps落地案例 1. 电商平台:应对高并发与异常流量 某大型电商网站在促销期间流量激增,传统监控告警系统会产生大量冗余报警,导致人工排查困难。 通过部署AIOps平台,系统能够自动分析告警之间的因果关系,将冗余告警压缩90%以上;并通过历史数据建模,提前预测订单峰值,智能调整服务器资源,大幅降低宕机风险。",
+            "reasoning": "",
+            "craap_score": 51.2,
+            "published_date": "2025-10-26"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=TfGiq6p4cC294QVyUBezXv4boReTTL2Bv1ndsCrtcXJhY77RJUQb-EUyFLmgkxKZkZh9NWP2bTjeT_1pv2PtQowROCzE-yqT4AYYSYEeJ93",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps在企业运维中的实际应用案例解析_aiops案例-CSDN博客",
+            "source_author": "",
+            "quote": "2025年10月26日三、典型企业AIOps落地案例 1",
+            "reasoning": "",
+            "craap_score": 51.2,
+            "published_date": "2025-10-26"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=TfGiq6p4cC294QVyUBezXv4boReTTL2Bv1ndsCrtcXJhY77RJUQb-EUyFLmgkxKZkZh9NWP2bTjeT_1pv2PtQowROCzE-yqT4AYYSYEeJ93",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps在企业运维中的实际应用案例解析_aiops案例-CSDN博客",
+            "source_author": "",
+            "quote": "通过部署AIOps平台,系统能够自动分析告警之间的因果关系,将冗余告警压缩90%以上;并通过历史数据建模,提前预测订单峰值,智能调整服务器资源,大幅降低宕机风险",
+            "reasoning": "",
+            "craap_score": 51.2,
+            "published_date": "2025-10-26"
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9NvX8p5sM5vNq-u1MuregEZZlzSt2d6Ys_5UZPK0ppxxdC8J95a-Dkl1iT_bATiQ07NfFAk-AZtnJepe18MbZE_gNh4Lq_ITTvaKJDyOBdhLoNGlbzhR6hv0QLHudT-2kLx6fzSjXFXCQsGNn35HB27DhyXqH1G67ytvyzAy44vHI3OTRHYU2og..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "葛晓波:区域银行智能运维生产落地的实践与思考",
+            "source_author": "",
+            "quote": "来自政府主管部门,以及金融、IT等行业企业负责人共640多位嘉... 擎创科技CTO葛晓波发表“区域银行智能运维生产落地的实践与思...",
+            "reasoning": "",
+            "craap_score": 57.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwIT9xBTlUvfxMcx1R_-6VRvnool0Dy-XayFdEZ37tTnV74B5-vKCtRgt4T9XI4B7DGfDiIw26_UHTxmMeQHLP66eDttxuVO4g4ThxGlFi56I__Yf6tzFBFnRtmyIGw2VAg..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "智能运维AIOps在京东的落地和实践",
+            "source_author": "",
+            "quote": "【关键字回复推荐: AIOps 智能运维】延伸阅读AIOps在传统金融... 实践之路214071113传统企业AIOPS的落地与未来发展214071173...",
+            "reasoning": "",
+            "craap_score": 58.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9mbp7QX7Zy9xUffqLF859X9htlR6ZWVaip3tZZYGokUYQ4Eft57x744ZgpxkGxTTDIPqv-uiJhvRe2YZZzeXbAmrJA839z-HEuprzd17dDRm0egSvqSr7k3Utkc0Eyb8IbUN4ODHhin97riJdiAEvKbOxI8kjfIDkLEJI_tM7uVBFkDr8IT4KYw..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "听大咖分享智能运维落地实践,数智化运维私享会与你相约",
+            "source_author": "",
+            "quote": "探讨交流企业数字化转型过程中智能运维升级的理念和实践.本次... 分别分享两家企业在各自领域的技术解决方案与工业落地经验,...",
+            "reasoning": "",
+            "craap_score": 59.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9QzxuXFZpix9fzaTNOLr7R1VovxOoyRBjZNfnEv9xnzAjhZ73nJkuwLol0Dpjp7Z0xHl1gnJkkBEHZUbfvpFgroWZJPGdnXesPa7bVuUmQtZPo9Qry7LbmIyNvT331QvEO_0lzgrXTxhaYd4sZ_a0-FDD0x1VDXjA4us3T6inyOHf3q8uRDTfkw..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "大型企业智能运维的探索与实践",
+            "source_author": "",
+            "quote": "延伸阅读58集团在AIOps的实践和整体思路以数据为驱动的AIOps平台AIOps在传统金融行业的落地探索如何打造一个高效智能的运维监...",
+            "reasoning": "",
+            "craap_score": 55.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9sITbElRy5o_PjbDhLx-Ypap8AZYU9xcLZKSKVsy-_40vkElo6TJibVLljf-hLF1T5hmI7mrkSF6Nx7SOFqDuyWwPbb4wf_GsQaMZFSrch8fyM3Shs1reaI8Znp6Oc-S01gM5y_jLpgpXQuQ3rUmW8oro0UJvhnEblkldhXK3eJWE8RsmObDbtQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "线上交流,欢迎来聊 | 企业自动化运维落地的实践经验及运维工具选型对比分析",
+            "source_author": "",
+            "quote": "企业自动化运维落地的实践经验及运维工具选型对比分析本文从五个方面对自动化运维做了一个介绍,其中很多场景也是笔者根据实践...",
+            "reasoning": "",
+            "craap_score": 56.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9II58GK8xHJsBgcqOy6CY-gWSTXg6NNLKl5LYugzZVULSrJSJhZvJd84KQD74TGV-5i4MJ5PQUU9Dgilq4H3zn254TAH4qefeZChadq72goAOEXmdWMmKHqbpxUwTgbjtz1suQyEzAnf60Av4v_pchOTkp7PkGneDs_UFmW0qdN1j32-j2KiwUw..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "辽宁企业AI落地最后一公里:智能体运维实战,让GPT真正变成生产力",
+            "source_author": "",
+            "quote": "企业智能体运维落地路径:4步走第一步:选定高价值、低风险场景切入不是所有工作都适合第一时间AI化.建议从以下特征的场景入...",
+            "reasoning": "",
+            "craap_score": 54.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd9IHmIn6wvTIruyC82C_hWJwME5qhm8ewJ3AieWvOv0dftL3PG5ShYrqXX-n6v3LiiQBYrOQ-IP4dU1Jxe5ysFwZHoyhNewMVyCk95twa8dgt24535HTYSIkP9aAAa9G31ax6IhXJjNvqNN07jhVikbuOUxmQ_btxoNE-8-Q_j6UFQL0Hr9Gyd3Q..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "计费智能运维落地实践 实时日志异常检测",
+            "source_author": "",
+            "quote": "计费智能运维落地实践实时日志异常检测计费结算中心智慧能力运维研发项目组日志在研发运维中发挥着重要的作用.故障发生后,运...",
+            "reasoning": "",
+            "craap_score": 59.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrLc4UseMoN-uNcLIFxdKbBVqXa8Fplpd95MCpoVZ18y4WU33dfbza9Zcug8NX-LiXLNd4AdNnr6ijc2odQs334gSAtRuxMBEGiUV4w8_rqUqWX7HzzhGEyWmMlgeyFQKzhOQ4YqMABT5Bj7DufGngedLhSUanJM7sbmToTU9cAEo5Pvt0BBBBTz2Hgba5UCA0d8MwBnoYxFWAFV_3u-a3OQ..&amp;type=2&amp;query=%E6%99%BA%E8%83%BD%E8%BF%90%E7%BB%B4 %E8%90%BD%E5%9C%B0 %E4%BC%81%E4%B8%9A %E5%AE%9E%E8%B7%B5&amp;token=CF4BEF875E0C30AFD7D189C8E786E6B6D7CC3DB66AE5AEEB",
+            "source_domain": "link-shell:weixin",
+            "source_title": "基于APM的智能运维体系在京东物流的落地和实践",
+            "source_author": "",
+            "quote": "在京东物流的落地实践智能运维落地规划智能运维的发展  关于智... 目前多数企业还是处在自动化和平台化的阶段.下一阶段是数据化...",
+            "reasoning": "",
+            "craap_score": 58.9,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 12,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_3",
+        "statement": "2023年AIOps实施指南:从原理到落地的4个关键步骤",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZjjxD1jB9T4Stkcb6Tg47H2PrtI-3FFtV32SczATOstRZFDYM_3NDFFcHAlhz3ImJTX65fJz_GH8r1YyK30PRi84G4Tk9zFGy_GzKV6W2vh2AjPizmYrLSwnWU9GWJhdu5JTfLwcFf1Lg2UCopptqPORGCH2x-WdyJWnWiVH5PgnpgU1D9pK489IWzFtU2Mr_ITrFtSFe6N9g63jjMq717rGEGpN6vJj-YRm1S8QW_CU",
+            "source_domain": "baidu.com",
+            "source_title": "2023年AIOps实施指南:从原理到落地的4个关键步骤",
+            "source_author": "",
+            "quote": "AIOps实施4步法 企业落地AIOps需遵循系统化路径，具体分为四个阶段：1.需求分析与目标设定：明确核心痛点（如MTTR过高、资源利用率低），设定量化目标（如将故障响应时间缩短50%）。某物流企业通过梳理300个运维场景，确定优先解决\"订单系统频繁超时\"问题。2.构建统一可观测性数据平台：整合指标（Prometheus）、日志（ELK...",
+            "reasoning": "",
+            "craap_score": 38.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "需求分析与目标设定：明确核心痛点（如MTTR过高、资源利用率低），设定量化目标（如将故障响应时间缩短50%）",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZjjxD1jB9T4Stkcb6Tg47H2PrtI-3FFtV32SczATOstRZFDYM_3NDFFcHAlhz3ImJTX65fJz_GH8r1YyK30PRi84G4Tk9zFGy_GzKV6W2vh2AjPizmYrLSwnWU9GWJhdu5JTfLwcFf1Lg2UCopptqPORGCH2x-WdyJWnWiVH5PgnpgU1D9pK489IWzFtU2Mr_ITrFtSFe6N9g63jjMq717rGEGpN6vJj-YRm1S8QW_CU",
+            "source_domain": "baidu.com",
+            "source_title": "2023年AIOps实施指南:从原理到落地的4个关键步骤",
+            "source_author": "",
+            "quote": "需求分析与目标设定：明确核心痛点（如MTTR过高、资源利用率低），设定量化目标（如将故障响应时间缩短50%）",
+            "reasoning": "",
+            "craap_score": 38.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "...解析:四个典型案例与落地建议_字节跳动 aiops-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZcPaGzgXVzV4XWT1jlbp3-TRvev5Ijn_k8gPKI4haRwsCbKDKduNVJBP_Pa_0_4LqH4pm9BoiEEWvXHY2nHNjNW",
+            "source_domain": "baidu.com",
+            "source_title": "...解析:四个典型案例与落地建议_字节跳动 aiops-CSDN博客",
+            "source_author": "",
+            "quote": "2026年6月6日最后,我会基于这四个案例的工程",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": "2026-06-06"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=hnD9qUG8ljx-oBZQz8ihZcPaGzgXVzV4XWT1jlbp3-TRvev5Ijn_k8gPKI4haRwsCbKDKduNVJBP_Pa_0_4LqH4pm9BoiEEWvXHY2nHNjNW",
+            "source_domain": "baidu.com",
+            "source_title": "...解析:四个典型案例与落地建议_字节跳动 aiops-CSDN博客",
+            "source_author": "",
+            "quote": "2026年6月6日最后,我会基于这四个案例的工程",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": "2026-06-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 14,
+    "total_claims": 4,
+    "verification_rate": 0.25,
+    "created_at": "2026-10-31T17:03:57.376385"
+  },
+  "reflections": [],
+  "used_engines": [
+    "baidu-serp",
+    "sogou-weixin",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

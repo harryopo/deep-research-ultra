@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <script>
+  try {
+    window.performance.setResourceTimingBufferSize(400)
+  } catch (e) {}
+  try {
+    var _bttErrorListener = _bttErrorListener || function(b, c) {
+      var d = [],
+        e = [];
+      b.addEventListener && b.addEventListener("error", function(a) {
+        "undefined" == typeof _bttErr ? d.push(a) : _bttErr.capture(a.message, a.filename, a.lineno, a.colno, a
+          .error)
+      });
+      c.addEventListener && c.addEventListener("securitypolicyviolation", function(a) {
+        "undefined" == typeof _bttErr ? e.push([a.blockedURI, a.lineNumber, +new Date, a.sourceFile, a
+          .disposition
+        ]) : _bttErr.captSec(a.blockedURI, a.lineNumber, +new Date, a.sourceFile, a.disposition)
+      });
+      return {
+        get: function(a) {
+          return "a" == a ? d : e
+        }
+      }
+    }(window, document)
+  } catch (b) {
+    _bttErrorListener = void 0
+  };
+  </script>
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=2.0, user-scalable=2, shrink-to-fit=no">
+  <link rel="icon" type="image/x-icon" href="/riverbed-wp-content/themes/riverbed/favicon.ico">
+  <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO Premium plugin v27.6.1 (Yoast SEO v27.6) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>The Future of IT Operations in the AI Era | Riverbed Global Survey &#039;25</title>
+	<meta name="description" content="1,200 leaders and technical specialists share their views on AI in IT Operations (AIOps), including challenges, tools, standards, and strategies." />
+	<link rel="canonical" href="https://www.riverbed.com/aiops-survey25/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Global AIOps Survey 2025" />
+	<meta property="og:description" content="1,200 leaders and technical specialists share their views on AI in IT Operations (AIOps), including challenges, tools, standards, and strategies." />
+	<meta property="og:url" content="https://www.riverbed.com/aiops-survey25/" />
+	<meta property="og:site_name" content="Riverbed" />
+	<meta property="article:publisher" content="https://www.facebook.com/riverbed" />
+	<meta property="article:modified_time" content="2026-08-20T17:59:42+00:00" />
+	<meta property="og:image" content="https://www.riverbed.com/wp-content/uploads/2025/09/globalAI-survey-form-sign-up.webp" />
+	<meta property="og:image:width" content="600" />
+	<meta property="og:image:height" content="424" />
+	<meta property="og:image:type" content="image/webp" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@RIVERBED" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.riverbed.com\/aiops-survey25\/","url":"https:\/\/www.riverbed.com\/aiops-survey25\/","name":"The Future of IT Operations in the AI Era | Riverbed Global Survey '25","isPartOf":{"@id":"https:\/\/www.riverbed.com\/#website"},"datePublished":"2025-09-22T19:01:57+00:00","dateModified":"2026-08-20T17:59:42+00:00","description":"1,200 leaders and technical specialists share their views on AI in IT Operations (AIOps), including challenges, tools, standards, and strategies.","breadcrumb":{"@id":"https:\/\/www.riverbed.com\/aiops-survey25\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.riverbed.com\/aiops-survey25\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.riverbed.com\/aiops-survey25\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.riverbed.com\/"},{"@type":"ListItem","position":2,"name":"Global AIOps Survey 2025"}]},{"@type":"Organization","@id":"https:\/\/www.riverbed.com\/#organization","name":"Riverbed Technology","alternateName":"Riverbed","url":"https:\/\/www.riverbed.com\/","description":"Riverbed Technology delivers unified observability and network performance management solutions that help enterprises optimize application performance, accelerate networks, and gain end-to-end visibility across hybrid and multi-cloud environments.","logo":{"@type":"ImageObject","url":"https:\/\/www.riverbed.com\/riverbed-wp-content\/themes\/riverbed\/dist\/images\/header\/riverbed-logo.png","width":200,"height":60},"address":{"@type":"PostalAddress","streetAddress":"275 Shoreline Dr, Suite 350","addressLocality":"Redwood City","addressRegion":"CA","postalCode":"94065","addressCountry":"US"},"sameAs":["https:\/\/www.linkedin.com\/company\/riverbed-technology","https:\/\/x.com\/RIVERBED","https:\/\/www.youtube.com\/user\/RiverbedTechnology","https:\/\/www.facebook.com\/riverbed"]},{"@type":"WebSite","@id":"https:\/\/www.riverbed.com\/#website","url":"https:\/\/www.riverbed.com\/","name":"Riverbed Technology","publisher":{"@id":"https:\/\/www.riverbed.com\/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.riverbed.com\/?s={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel="alternate" type="application/rss+xml" title="Riverbed &raquo; Feed" href="https://www.riverbed.com/feed/" />
+<!-- Google Tag Manager -->
+<script>
+(function(w, d, s, l, i) {
+  w[l] = w[l] || [];
+  w[l].push({
+    'gtm.start': new Date().getTime(),
+    event: 'gtm.js'
+  });
+  var f = d.getElementsByTagName(s)[0],
+    j = d.createElement(s),
+    dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-P7K3DRD');
+</script>
+<!-- End Google Tag Manager -->
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='dashicons-css' href='https://www.riverbed.com/wp-includes/css/dashicons.min.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='post-views-counter-frontend-css' href='https://www.riverbed.com/wp-content/plugins/post-views-counter/css/frontend.css?ver=1.7.13' media='all' />
+<link rel='stylesheet' id='menu-icons-extra-css' href='https://www.riverbed.com/wp-content/plugins/menu-icons/css/extra.min.css?ver=0.13.23' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='widgetopts-styles-css' href='https://www.riverbed.com/wp-content/plugins/widget-options/assets/css/widget-options.css?ver=4.2.5' media='all' />
+<link rel='stylesheet' id='solr_frontend-css' href='https://www.riverbed.com/wp-content/plugins/wpsolr-pro/wpsolr/core/css/style.css?ver=22.9' media='all' />
+<link rel='stylesheet' id='wpml-menu-item-0-css' href='https://www.riverbed.com/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/menu-item/style.min.css?ver=1' media='all' />
+<link rel='stylesheet' id='plugin-css-css' href='https://www.riverbed.com/wp-content/themes/riverbed/dist/styles/plugins.css?ver=1793422806' media='all' />
+<link rel='stylesheet' id='main-css-css' href='https://www.riverbed.com/wp-content/themes/riverbed/dist/styles/main.css?ver=1793422806' media='all' />
+<link rel='stylesheet' id='heateor_sss_frontend_css-css' href='https://www.riverbed.com/wp-content/plugins/sassy-social-share/public/css/sassy-social-share-public.css?ver=3.3.79' media='all' />
+<style id="heateor_sss_frontend_css-inline-css">
+.heateor_sss_button_instagram span.heateor_sss_svg,a.heateor_sss_instagram span.heateor_sss_svg{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.heateor_sss_horizontal_sharing .heateor_sss_svg,.heateor_sss_standard_follow_icons_container .heateor_sss_svg{color:#fff;border-width:0px;border-style:solid;border-color:transparent}.heateor_sss_horizontal_sharing .heateorSssTCBackground{color:#666}.heateor_sss_horizontal_sharing span.heateor_sss_svg:hover,.heateor_sss_standard_follow_icons_container span.heateor_sss_svg:hover{border-color:transparent;}.heateor_sss_vertical_sharing span.heateor_sss_svg,.heateor_sss_floating_follow_icons_container span.heateor_sss_svg{color:#fff;border-width:0px;border-style:solid;border-color:transparent;}.heateor_sss_vertical_sharing .heateorSssTCBackground{color:#666;}.heateor_sss_vertical_sharing span.heateor_sss_svg:hover,.heateor_sss_floating_follow_icons_container span.heateor_sss_svg:hover{border-color:transparent;}@media screen and (max-width:783px) {.heateor_sss_vertical_sharing{display:none!important}}
+/*# sourceURL=heateor_sss_frontend_css-inline-css */
+</style>
+<script id="wpml-cookie-js-extra">
+var wpml_cookies = {"wp-wpml_current_language":{"value":"en","expires":1,"path":"/"}};
+var wpml_cookies = {"wp-wpml_current_language":{"value":"en","expires":1,"path":"/"}};
+//# sourceURL=wpml-cookie-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="wpml-cookie-js" src="https://www.riverbed.com/wp-content/plugins/sitepress-multilingual-cms/res/js/cookies/language-cookie.js?ver=494000"></script>
+<script id="jquery-core-js" src="https://www.riverbed.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.riverbed.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.riverbed.com/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://www.riverbed.com/?p=86269' />
+<meta name="generator" content="WPML ver:4.9.4 stt:1,66,67,68,4,3,28;" />
+        <script>
+            wpsolr_globalError = [];
+            window.onerror = function (msg, url, line, col, error) {
+                wpsolr_globalError.push({msg: msg, url: url, line: line, error: error});
+            };
+        </script>
+		  <script>
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      'cmsName': 'Wordpress',
+      'pageName': '/aiops-survey25',
+      'language': 'en',
+      'pageLastEditDate': '20261031',
+      'country': 'United States',
+      'pageSection': 'aiops-survey25',
+      'refererUrl': 'www.riverbed.com/',
+      'subSection': ''
+    });
+  </script>
+  <script>
+    function addAttributesToAnchorTags(tagType = 'all') {
+      var asset_items = ["white-paper", "article", "brochure", "case-study", "data-spec-sheet", "deployment-guide",
+        "document", "ebook", "fast-facts", "infographic", "solution-brief", "survey"
+      ];
+
+
+      var baseUrl = window.location.href;
+
+
+      // Get all anchor tags on the page
+      let anchorTags = document.getElementsByTagName("a");
+      //Video attributes logic goes here
+      for (var i = 0; i < anchorTags.length; i++) {
+        //Links or Videos using hrefs
+        var linkUrl = anchorTags[i].getAttribute("href");
+        //Videos using data-video
+        var videoUrl = anchorTags[i].getAttribute("data-video");
+
+        var assetType = "";
+        var resourceType = "";
+        var dataTracking = "";
+        var format = "";
+
+        var existingAssetType = anchorTags[i].getAttribute("asset-type");
+        var existingResourceType = anchorTags[i].getAttribute("resource-type");
+        var existingDataTracking = anchorTags[i].getAttribute("data-track");
+        var existingFormat = anchorTags[i].getAttribute("format");
+
+
+        if (linkUrl || videoUrl) {
+          if (linkUrl) {
+            var path = linkUrl.split('/');
+
+            path = path.filter(function(segment) {
+              return !['fr', 'de', 'ja', 'en-gb', 'en-au', 'en-ae'].includes(segment);
+            });
+
+            var tempAsset = path[3];
+            var tempResource = path[4];
+
+            if (asset_items.includes(tempResource)) {
+              assetType = (tempAsset === "file") ? "resource" : tempAsset;
+              resourceType = tempResource;
+              dataTracking = "true";
+              format = "pdf";
+
+              if (!existingAssetType) {
+                anchorTags[i].setAttribute("asset-type", assetType);
+              }
+
+              if (!existingResourceType) {
+                anchorTags[i].setAttribute("resource-type", resourceType);
+              }
+              if (!existingDataTracking) {
+                anchorTags[i].setAttribute("data-track", dataTracking);
+              }
+              if (!existingFormat) {
+                anchorTags[i].setAttribute("format", format);
+              }
+            }
+          }
+
+          if (videoUrl) {
+            const video_asset = videoUrl.split('/')[2];
+            if (video_asset === "players.brightcove.net") {
+              assetType = "resource";
+              resourceType = "video";
+              dataTracking = "true";
+              format = "video";
+            }
+
+            if (!existingAssetType) {
+              anchorTags[i].setAttribute("asset-type", assetType);
+            }
+            if (!existingResourceType) {
+              anchorTags[i].setAttribute("resource-type", resourceType);
+            }
+            if (!existingDataTracking) {
+              anchorTags[i].setAttribute("data-track", dataTracking);
+            }
+            if (!existingFormat) {
+              anchorTags[i].setAttribute("format", format);
+            }
+          }
+        }
+      }
+    }
+
+
+    window.addEventListener("load", addAttributesToAnchorTags);
+  </script>
+<script type="text/javascript">
+var digitalData = {};
+digitalData = {
+  cmsName: 'WP',
+  country: 'US',
+  language: 'en',
+  pageSection: 'blogs',
+  subSection: '',
+  pageName: 'aiops-survey25',
+    pageID: '86269',
+    pageLastEditDate: '20260820',
+  is404: false,
+  searchResultTerm: '',
+  searchcResultCount: '',
+  searchResultCurrentPage: '',
+  formSuccessName: ''
+};
+</script>
+  <!-- Google Tag Manager -->
+<script type="text/javascript">
+(function(w, d, s, l, i) {
+  w[l] = w[l] || [];
+  w[l].push({
+    'gtm.start': new Date().getTime(),
+    event: 'gtm.js'
+  });
+  var f = d.getElementsByTagName(s)[0];
+  var j = d.createElement(s);
+  var dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl + '';
+  j.async = true;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-P7K3DRD');
+</script>
+<!-- End Google Tag Manager -->
+
+
+<script type="text/javascript"
+  src="https://cdn.cookielaw.org/consent/6658061f-3066-4e97-8bec-be52ed92a538/OtAutoBlock.js"></script>
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8"
+  data-domain-script="6658061f-3066-4e97-8bec-be52ed92a538"></script>
+<script type="text/javascript">
+function OptanonWrapper() {}
+</script></head>
+
+
+<body class="wp-singular page-template-default page page-id-86269 wp-theme-riverbed">
+  <div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P7K3DRD" height="0" width="0"
+        style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <header  ><div class="pink promo-card thin-card above-nav">
+
+  <div class="container">
+    <div class="row-wrapper">
+      <div class="text-block long">
+
+        <div class="date date-details">
+                    <p>
+            New! AIOps Trends in the Manufacturing Sector           </p>
+                              <span>
+            AI Confidence vs Reality in the Manufacturing Industry          </span>
+                  </div>
+
+      </div>
+      <div class="btn-wrap">
+                <a href="https://www.riverbed.com/resource/infographic/the-future-of-it-operations-trends-across-industries/" class="promo-btn link-text-white"><span>GET THE INFOGRAPHIC</span></a>        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="header-secondary">
+  <div class="container">
+    <div class="top-nav-holder">
+            <div class="language-switcher">
+        <div class="icon-holder">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16.999" height="16.999" viewBox="0 0 16.999 16.999">
+            <path data-name="Analog and Mixed-Signal Semiconductors _ Semtech-3"
+              d="M8.5 0A8.5 8.5 0 1 0 17 8.5 8.5 8.5 0 0 0 8.5 0zm6.684 5.085h-2.647A14.032 14.032 0 0 0 9.764 1.1a7.536 7.536 0 0 1 5.42 3.983zM12.4 8.789a6.931 6.931 0 0 1-.361 2.186H9.014v-4.9H11.9a7.948 7.948 0 0 1 .5 2.71zm-7.777 0a7.958 7.958 0 0 1 .506-2.71h2.9v4.9H4.977a6.6 6.6 0 0 1-.352-2.186zm3.4-3.7H5.555a13.589 13.589 0 0 1 2.466-3.382zm0 6.883v3.405a11.329 11.329 0 0 1-2.637-3.4zm.994 3.387v-3.391h2.628a11.409 11.409 0 0 1-2.628 3.387zm0-10.27V1.725a13.4 13.4 0 0 1 2.457 3.36zM7.253 1.093A14.2 14.2 0 0 0 4.48 5.085H1.816a7.555 7.555 0 0 1 5.437-3.992zM1.4 6.079h2.692a8.431 8.431 0 0 0-.479 2.71 7.811 7.811 0 0 0 .325 2.186h-2.52a7.456 7.456 0 0 1-.018-4.9zm.452 5.889H4.29a11.223 11.223 0 0 0 2.854 3.911 7.527 7.527 0 0 1-5.293-3.911zm8.039 3.9a11.313 11.313 0 0 0 2.845-3.911h2.421a7.516 7.516 0 0 1-5.266 3.913zm5.69-4.9h-2.493a7.45 7.45 0 0 0 .325-2.186 8.161 8.161 0 0 0-.488-2.71h2.665a7.456 7.456 0 0 1-.009 4.9z"
+              style="fill:#fff" />
+          </svg>
+        </div>
+        <span>English</span>
+      </div>
+            <nav class="top-nav">
+        <ul>
+                    <li id="menu-item-88" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-88"><a href="https://partners.riverbed.com/landing-page">Partner Login</a></li>
+<li id="menu-item-90" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-90"><a href="https://support.riverbed.com/content/login/login_support.html">Support</a></li>
+<li id="menu-item-23666" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-23666"><a href="https://www.riverbed.com/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="wrapper">
+    <div class="header-primary">
+      <div class="primary-nav-holder">
+        <div class="logo-holder">
+                    <a href="/">
+            <img src="/riverbed-wp-content/themes/riverbed/dist/images/header/riverbed-logo.png" alt="riverbed logo">
+          </a>
+                  </div>
+        <div class="primary-nav-menu">
+          <nav>
+            <ul>
+              <!-- Product Menu was removed -->
+
+              <!-- Platform Menu -->
+                            <li id="menu-item-78740" class="stacked menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78740"><div class="nav-label"><p class="small-body right-chevron"><a href="#">Platform</a></p></div>
+<ul class="sub-menu">
+	<li  id="menu-item-78787" class=" col-outer menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78787"><h5><a href="#">Riverbed Platform</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-78788" class=" menu-item two-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78788"><a href="/products/aiops/">AIOps</a>
+		<ul>
+			<li  id="menu-item-78789" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78789"><a href="/products/riverbed-iq/">Riverbed IQ</a></li>
+			<li  id="menu-item-89673" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-89673"><a href="/products/ai-assurance/">AI Assurance</a></li>
+			<li  id="menu-item-86708" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-86708"><a href="/enabling-technology/dashboards/">Workspaces</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78791" class=" menu-item two-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78791"><a href="/products/digital-experience-management/">Digital Experience</a>
+		<ul>
+			<li  id="menu-item-78792" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78792"><a href="/products/end-user-experience-monitoring/">Aternity Employee Experience</a></li>
+			<li  id="menu-item-79930" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-79930"><a href="/products/mobile-digital-experience-monitoring/">Aternity Mobile Experience</a></li>
+			<li  id="menu-item-78793" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78793"><a href="/products/user-journey-intelligence/">Aternity Customer Experience</a></li>
+			<li  id="menu-item-89137" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-89137"><a href="/products/aternity-replay/">Aternity Replay</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78800" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78800"><a href="/products/cloud-performance-management/">Cloud Observability</a>
+		<ul>
+			<li  id="menu-item-79946" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-79946"><a href="/products/npm-plus/">NPM+</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78795" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78795"><a href="/products/network-performance-management/">Network Observability</a>
+		<ul>
+			<li  id="menu-item-78796" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78796"><a href="/products/appresponse/">AppResponse</a></li>
+			<li  id="menu-item-78797" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78797"><a href="/products/netprofiler/">NetProfiler</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78798" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78798"><a href="/products/netim/">Infrastructure Observability</a>
+		<ul>
+			<li  id="menu-item-78799" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78799"><a href="/products/netim/">NetIM</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78794" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78794"><a href="/products/application-performance-monitoring/">Application Observability</a>
+		<ul>
+			<li  id="menu-item-79945" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-79945"><a href="/products/application-performance-monitoring/">APM+</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-86672" class=" menu-item five-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-86672"><a href="/products/data-express/">Data Movement</a>
+		<ul>
+			<li  id="menu-item-87727" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-87727"><a href="/products/data-express/">Riverbed Data Express Service</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78801" class=" menu-item five-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78801"><a href="/products/acceleration/">Network and Application Acceleration</a>
+		<ul>
+			<li  id="menu-item-78802" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78802"><a href="/products/steelhead/">SteelHead and SteelHead Virtual</a></li>
+			<li  id="menu-item-78803" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78803"><a href="/products/steelhead-cloud/">SteelHead Cloud</a></li>
+			<li  id="menu-item-78804" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78804"><a href="/products/steelhead-mobile/">SteelHead Mobile</a></li>
+			<li  id="menu-item-84070" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-84070"><a href="/products/steelhead-rs/">SteelHead RS</a></li>
+			<li  id="menu-item-78805" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-78805"><a href="/products/steelhead-saas/">SteelHead SaaS</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78986" class=" menu-item five-col menu-item menu-item-type-custom menu-item-object-custom menu-item-78986"><a href="/products/">All Products</a></li>
+	</ul>
+</li>
+	<li  id="menu-item-80023" class=" col-outer menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-80023"><h5><a href="#">Enabling Technologies</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-84045" class=" menu-item three-col menu-item menu-item-type-custom menu-item-object-custom menu-item-84045"><a href="/enabling-technology/adaptive-ai/">Adaptive AI</a><span class="menu-item-description">Causal, Predictive, Generative, Agentic AI for proactive troubleshooting, resolution, forecasting</span></li>
+		<li  id="menu-item-80031" class=" menu-item three-col menu-item menu-item-type-custom menu-item-object-custom menu-item-80031"><a href="/enabling-technology/automations/">Automation Tools</a><span class="menu-item-description">No-code/low-code workflows to enhance IT Ops investigations, remediations, and integrations</span></li>
+		<li  id="menu-item-84012" class=" menu-item three-col menu-item menu-item-type-custom menu-item-object-custom menu-item-84012"><a href="/enabling-technology/smart-otel/">Smart OTel</a><span class="menu-item-description">OTel-compliant export of data from any Riverbed product or 3rd party source to any OTel receiver</span></li>
+		<li  id="menu-item-86690" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-86690"><a href="/enabling-technology/agentic-ai/">Agentic AI</a><span class="menu-item-description">Governed agents and skills to autonomously investigate and remediate issues, driving disruptions to zero</span></li>
+		<li  id="menu-item-80028" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-80028"><a href="/enabling-technology/data-store/">Data Store</a><span class="menu-item-description">Solving the distributed data problem to provide fast full-fidelity data required by AI-driven autonomous operations</span></li>
+		<li  id="menu-item-86630" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-86630"><a href="/enabling-technology/dashboards/">Smart Visualization</a><span class="menu-item-description">Real-time dashboarding and troubleshooting canvas with AI-driven insights and analytics</span></li>
+		<li  id="menu-item-80024" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-80024"><a href="/enabling-technology/unified-agent/">Unified Agent</a><span class="menu-item-description">Single agent platform to deploy and manage certified modules</span></li>
+		<li  id="menu-item-80030" class=" menu-item five-col menu-item menu-item-type-custom menu-item-object-custom menu-item-80030"><a href="/enabling-technology/multi-modal-ai/">Analytics Engine</a><span class="menu-item-description">Anomaly baselining, anomaly detection, and correlation across data sources for automated remediation</span></li>
+		<li  id="menu-item-80027" class=" menu-item five-col menu-item menu-item-type-custom menu-item-object-custom menu-item-80027"><a href="/enabling-technology/edge-collector/">Edge Collector</a><span class="menu-item-description">Gateway between Riverbed IQ Ops and Riverbed’s on-premises NPM products</span></li>
+		<li  id="menu-item-80025" class=" menu-item five-col menu-item menu-item-type-custom menu-item-object-custom menu-item-80025"><a href="/enabling-technology/telemetry/">Telemetry</a><span class="menu-item-description">Collection of ​high-quality data ​across all elements of enterprise IT​ landscape</span></li>
+	</ul>
+</li>
+	<li  id="menu-item-82112" class=" col-outer menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-82112"><h5><a href="#">Integrations Library</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-82113" class=" menu-item one-col full-text menu-item menu-item-type-custom menu-item-object-custom menu-item-82113"><a href="/integrations-library/">Integrations Library</a><span class="menu-item-description">Integrate the Riverbed platform with best-in-class observability, ITSM and productivity applications</span></li>
+	</ul>
+</li>
+	<li  id="menu-item-78806" class=" col-outer left-aligned buttons menu-item menu-item-type-custom menu-item-object-custom menu-item-78806"><div class="menu-item-wrap type-2-layout">
+                <div class="card-holder type-2-card">
+                   <div class="text-holder type-2-text">
+                        <h6 class="card-title">Our Approach</h6><div class="card-description"><span>Learn how the The Riverbed Platform provides a fully integrated pathway to AI-enabled zero disruption autonomous operations.</span></div><a href="/zero-disruption/" target="_blank" class="link-text fade-in-right"><span>Discover Zero Disruption</span></a><br><a href="/platform/" target="_blank" class="link-text type-two-link fade-in-right"><span>Explore Riverbed Platform</span></a>
+                    </div>
+                </div>
+            </div></li>
+</ul>
+</li>
+              
+              <!-- Solution Menu  -->
+
+                            <li id="menu-item-74658" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-74658"><div class="nav-label"><p class="small-body right-chevron"><a href="#">Solutions</a></p></div>
+<ul class="sub-menu">
+	<li  id="menu-item-74659" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-74659"><h5><a href="#">Col 1</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-74660" class=" menu-item two-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-has-children menu-item-74660"><a href="https://www.riverbed.com/solutions/digital-transformation/">Streamline Digital Transformation</a>
+		<ul>
+			<li  id="menu-item-74661" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74661"><a href="https://www.riverbed.com/solutions/change-management/">Change Management</a></li>
+			<li  id="menu-item-74662" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74662"><a href="https://www.riverbed.com/solutions/cloud-migration/">Cloud Migration</a></li>
+			<li  id="menu-item-89523" class="menu-item menu-item-type-post_type menu-item-object-product menu-item-89523"><a href="https://www.riverbed.com/products/data-express/">Data Movement</a></li>
+			<li  id="menu-item-74674" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74674"><a href="https://www.riverbed.com/solutions/hybrid-work/">Hybrid Work</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-74668" class=" menu-item two-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-has-children menu-item-74668"><a href="https://www.riverbed.com/solutions/it-efficiency/">Reduce Costs</a>
+		<ul>
+			<li  id="menu-item-74671" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74671"><a href="https://www.riverbed.com/solutions/it-asset-cost-reduction/">IT Asset Cost Reduction</a></li>
+			<li  id="menu-item-78514" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78514"><a href="https://www.riverbed.com/solutions/intelligent-it-automation/">Intelligent IT Automation</a></li>
+			<li  id="menu-item-74670" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74670"><a href="https://www.riverbed.com/solutions/intelligent-service-desk/">Intelligent Service Desk</a></li>
+			<li  id="menu-item-74673" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-74673"><a href="/solutions/sustainable-it/">Sustainable IT</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-78515" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78515"><h5><a href="#">Col 2</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-74678" class=" menu-item two-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-has-children menu-item-74678"><a href="https://www.riverbed.com/solutions/performance-optimization/">Optimize Performance</a>
+		<ul>
+			<li  id="menu-item-74679" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74679"><a href="https://www.riverbed.com/solutions/application-performance/">Application Performance</a></li>
+			<li  id="menu-item-74680" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74680"><a href="https://www.riverbed.com/solutions/cloud-performance/">Cloud Performance</a></li>
+			<li  id="menu-item-74681" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74681"><a href="https://www.riverbed.com/solutions/network-performance/">Network Performance</a></li>
+			<li  id="menu-item-74667" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74667"><a href="https://www.riverbed.com/solutions/experience-level-agreements/">Experience Level Agreements</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-74676" class=" menu-item two-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-has-children menu-item-74676"><a href="https://www.riverbed.com/solutions/security-compliance/">Strengthen Security &#038; Compliance</a>
+		<ul>
+			<li  id="menu-item-78517" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78517"><a href="https://www.riverbed.com/solutions/business-resilience/">Business Resilience</a></li>
+			<li  id="menu-item-74663" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74663"><a href="https://www.riverbed.com/solutions/zero-trust-visibility/">Zero Trust Visibility</a></li>
+			<li  id="menu-item-74677" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-74677"><a href="https://www.riverbed.com/solutions/disaster-recovery/">Disaster Recovery</a></li>
+			<li  id="menu-item-84927" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-84927"><a href="https://www.riverbed.com/solutions/platform-for-government/">Secure Government Operations</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-78516" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78516"><h5><a href="#">Col 3</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-84227" class=" menu-item no-link two-col menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-84227"><a href="#">Eliminate Blind Spots</a>
+		<ul>
+			<li  id="menu-item-84228" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-84228"><a href="https://www.riverbed.com/solutions/vdi-intelligence/">VDI Intelligence</a></li>
+			<li  id="menu-item-84337" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-84337"><a href="https://www.riverbed.com/solutions/uc-visibility/">UC Visibility</a></li>
+			<li  id="menu-item-84229" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-84229"><a href="/technology-alliances/intel/">Intel Peripheral Visibility</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-81540" class=" menu-item two-col menu-item menu-item-type-custom menu-item-object-custom menu-item-81540"><a href="/solutions/">All Solutions</a></li>
+	</ul>
+</li>
+	<li  id="menu-item-78513" class=" col-outer right-aligned menu-item menu-item-type-custom menu-item-object-custom menu-item-78513"><div class="menu-item-wrap">
+                                <div class="card-holder">
+                                    <div class="card"><div class="card-label"><span>ON-DEMAND WEBCAST</span></div><div class="img-holder">
+                                        <img src="https://www.riverbed.com/wp-content/uploads/2026/04/may-webcast-event-card-800x450-1.webp" alt="Era of Zero Disruption waves">
+                                    </div>
+                                    <div class="text-holder">
+                                        <h6>The Era of Zero Disruption Starts Now</h6>
+                                        <a href="https://pages.riverbed.com/the-era-of-zero-disruption-starts-now-wb.html" target="_blank" class="link-text fade-in-right"><span>Watch Now</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div></li>
+</ul>
+</li>
+
+              <!-- Industries Menu -->
+                            <li id="menu-item-78471" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78471"><div class="nav-label"><p class="small-body right-chevron"><a href="#">Industries</a></p></div>
+<ul class="sub-menu">
+	<li  id="menu-item-78491" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78491"><h5><a href="#">Column One</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-80437" class=" menu-item four-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-has-children menu-item-80437"><a href="https://www.riverbed.com/solutions/financial-overview/">Financial Services</a>
+		<ul>
+			<li  id="menu-item-78495" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78495"><a href="https://www.riverbed.com/solutions/financial-services/">Commercial Banking</a></li>
+			<li  id="menu-item-79933" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-79933"><a href="https://www.riverbed.com/solutions/investment-services/">Investment Services</a></li>
+			<li  id="menu-item-80415" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-80415"><a href="https://www.riverbed.com/solutions/insurance-providers/">Insurance Providers</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-78492" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78492"><h5><a href="#">Column 2</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-84928" class=" menu-item four-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-has-children menu-item-84928"><a href="https://www.riverbed.com/solutions/platform-for-government/">Riverbed Platform for Government</a>
+		<ul>
+			<li  id="menu-item-78497" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78497"><a href="https://www.riverbed.com/solutions/us-public-sector/">U.S. Public Sector</a></li>
+			<li  id="menu-item-78498" class="menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78498"><a href="https://www.riverbed.com/solutions/defense-and-intelligence-agencies/">Defense and Intelligence</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-78496" class=" menu-item four-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78496"><a href="https://www.riverbed.com/solutions/healthcare/">Healthcare</a></li>
+		<li  id="menu-item-78502" class=" menu-item four-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78502"><a href="https://www.riverbed.com/solutions/retail/">Retail</a></li>
+	</ul>
+</li>
+	<li  id="menu-item-78493" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-78493"><h5><a href="#">Column 3</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-78658" class=" menu-item six-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78658"><a href="https://www.riverbed.com/solutions/pharma/">Pharmaceutical</a></li>
+		<li  id="menu-item-86804" class=" menu-item six-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-86804"><a href="https://www.riverbed.com/solutions/hospitality/">Hospitality</a></li>
+		<li  id="menu-item-86829" class=" menu-item six-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-86829"><a href="https://www.riverbed.com/solutions/aviation/">Aviation</a></li>
+		<li  id="menu-item-79671" class=" menu-item six-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-79671"><a href="https://www.riverbed.com/solutions/energy-and-utility/">Energy &#038; Utility</a></li>
+		<li  id="menu-item-78501" class=" menu-item six-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78501"><a href="https://www.riverbed.com/solutions/oil-and-gas/">Oil &#038; Gas</a></li>
+		<li  id="menu-item-78500" class=" menu-item six-col menu-item menu-item-type-post_type menu-item-object-solutions menu-item-78500"><a href="https://www.riverbed.com/solutions/mining/">Mining</a></li>
+	</ul>
+</li>
+	<li  id="menu-item-78503" class=" col-outer left-aligned grey menu-item menu-item-type-custom menu-item-object-custom menu-item-78503"><div class="menu-item-wrap type-2-layout">
+                <div class="card-holder type-2-card">
+                   <div class="text-holder type-2-text">
+                        <h6 class="card-title">Government &amp; Public Sector</h6><div class="card-description"><span>Riverbed Platform for Government achieves​ FedRAMP Class D (High)
+Authorization​</span></div><a href="/press-releases/riverbed-achieves-fedramp-class-d-high-certification-for-government/" target="_blank" class="link-text fade-in-right"><span>Learn more</span></a><br>
+                    </div>
+                </div>
+            </div></li>
+</ul>
+</li>
+
+              <!-- Customers Menu  -->
+
+                            <li id="menu-item-6271" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6271"><div class="nav-label"><p class="small-body right-chevron"><a href="#">Customers</a></p></div>
+<ul class="sub-menu">
+	<li  id="menu-item-6307" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6307"><h5><a href="/support-overview/">Support Overview</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-13181" class=" menu-item one-col menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13181"><a href="https://www.riverbed.com/support-overview/">Support Overview</a>
+		<ul>
+			<li  id="menu-item-6308" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6308"><a href="https://support.riverbed.com/">Support Login</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-6311" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6311"><h5><a href="#">Services</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-13187" class=" menu-item one-col menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13187"><a href="https://www.riverbed.com/services/consulting-services/">Services, Support, Success</a>
+		<ul>
+			<li  id="menu-item-13190" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13190"><a href="https://www.riverbed.com/services/plan-services/">Assessment Services</a></li>
+			<li  id="menu-item-13191" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13191"><a href="https://www.riverbed.com/services/optimize-services/">Adoption and Transformation Services</a></li>
+			<li  id="menu-item-13193" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13193"><a href="https://www.riverbed.com/services/build-services/">Build Services</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-6318" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6318"><h5><a href="#">Community</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-13195" class=" menu-item three-col menu-item menu-item-type-post_type menu-item-object-page menu-item-13195"><a href="https://www.riverbed.com/all-customer-stories/">Customer Stories</a></li>
+		<li  id="menu-item-6319" class=" menu-item three-col menu-item menu-item-type-custom menu-item-object-custom menu-item-6319"><a href="https://community.riverbed.com/s/">Community</a></li>
+		<li  id="menu-item-6320" class=" menu-item three-col menu-item menu-item-type-custom menu-item-object-custom menu-item-6320"><a href="/riverbed-academy/">Riverbed Academy</a></li>
+	</ul>
+</li>
+	<li  id="menu-item-6322" class=" col-outer menu-item menu-item-type-custom menu-item-object-custom menu-item-6322"><div class="menu-item-wrap">
+                                <div class="card-holder">
+                                    <div class="card"><div class="card-label"><span>EBOOK</span></div><div class="img-holder">
+                                        <img src="https://www.riverbed.com/wp-content/uploads/2026/03/customer-voices-ebook-group-office-scaled-e1774539712432.jpg" alt="Our Customer Voices, group at a staff meeting">
+                                    </div>
+                                    <div class="text-holder">
+                                        <h6>Our Customer Voices</h6>
+                                        <a href="/resource/ebook/our-customer-voices/" target="_blank" class="link-text fade-in-right"><span>GET THE EBOOK</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div></li>
+</ul>
+</li>
+
+              <!-- Partners Menu  -->
+
+                            <li id="menu-item-6272" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6272"><div class="nav-label"><p class="small-body right-chevron"><a href="#">Partners</a></p></div>
+<ul class="sub-menu">
+	<li  id="menu-item-6327" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6327"><h5><a href="/riverbed-partner-program/">Partner Overview</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-13197" class=" menu-item one-col menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13197"><a href="https://www.riverbed.com/riverbed-partner-program/">Partner Overview</a>
+		<ul>
+			<li  id="menu-item-6330" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6330"><a href="https://partners.riverbed.com/landing-page">Become a Partner</a></li>
+			<li  id="menu-item-92868" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-92868"><a href="/partner-locator/#/">Find a Partner</a></li>
+			<li  id="menu-item-83081" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-83081"><a href="https://partners.riverbed.com/landing-page">Partner Login</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-6332" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6332"><h5><a href="#">Technology Partnerships</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-13198" class=" menu-item one-col menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13198"><a href="https://www.riverbed.com/technology-alliances/">Technology Partnerships</a>
+		<ul>
+			<li  id="menu-item-13204" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13204"><a href="https://www.riverbed.com/technology-alliances/amazon-web-services/">Amazon Web Services</a></li>
+			<li  id="menu-item-84183" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-84183"><a href="https://www.riverbed.com/technology-alliances/citrix-systems/">Citrix</a></li>
+			<li  id="menu-item-13202" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13202"><a href="https://www.riverbed.com/technology-alliances/gigamon/">Gigamon</a></li>
+			<li  id="menu-item-82129" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-82129"><a href="https://www.riverbed.com/technology-alliances/intel/">Intel</a></li>
+			<li  id="menu-item-13203" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13203"><a href="https://www.riverbed.com/technology-alliances/keysight-technologies/">Keysight Technologies</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-84307" class=" menu-item two-col invisible menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-84307"><a href="#">Tech Part 2</a>
+		<ul>
+			<li  id="menu-item-13201" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13201"><a href="https://www.riverbed.com/technology-alliances/technical-alliance-microsoft/">Microsoft</a></li>
+			<li  id="menu-item-16117" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-16117"><a href="https://www.riverbed.com/technology-alliances/nutanix/">Nutanix</a></li>
+			<li  id="menu-item-13199" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13199"><a href="https://www.riverbed.com/technology-alliances/servicenow-partnership/">ServiceNow</a></li>
+			<li  id="menu-item-87403" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-87403"><a href="https://www.riverbed.com/technology-alliances/telchemy/">Telchemy</a></li>
+			<li  id="menu-item-93504" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-93504"><a href="https://www.riverbed.com/technology-alliances/igel/">IGEL</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-74698" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-74698"><h5><a href="#">Strategic Alliances</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-74699" class=" menu-item one-col no-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-74699"><a href="#">Strategic Alliances</a>
+		<ul>
+			<li  id="menu-item-76669" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-76669"><a href="https://www.riverbed.com/fujitsu/">Fujitsu</a></li>
+			<li  id="menu-item-82556" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-82556"><a href="https://www.riverbed.com/kanari/">Kanari</a></li>
+			<li  id="menu-item-28520" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-28520"><a href="https://www.riverbed.com/kyndryl/">Kyndryl</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-87645" class=" col-outer right-aligned menu-item menu-item-type-custom menu-item-object-custom menu-item-87645"><div class="menu-item-wrap">
+                                <div class="card-holder">
+                                    <div class="card"><div class="card-label"><span>PRESS RELEASE</span></div><div class="img-holder">
+                                        <img src="https://www.riverbed.com/wp-content/uploads/2024/07/geometric_partner_page_graphic.jpg" alt="Geometric partner page">
+                                    </div>
+                                    <div class="text-holder">
+                                        <h6>Riverbed Delivers Enhanced Value to Customers with Riverbed Data Express Deployed on Oracle Cloud</h6>
+                                        <a href="https://www.riverbed.com/press-releases/riverbed-data-express-deployed-on-oracle-cloud/" target="_blank" class="link-text fade-in-right"><span>READ NOW</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div></li>
+</ul>
+</li>
+
+              <!-- Resources Menu  -->
+                            <li id="menu-item-6273" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6273"><div class="nav-label"><p class="small-body right-chevron"><a href="#">Resources</a></p></div>
+<ul class="sub-menu">
+	<li  id="menu-item-6345" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6345"><h5><a href="#">Engage</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-6346" class=" menu-item one-col no-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6346"><a href="#">Engage</a>
+		<ul>
+			<li  id="menu-item-12699" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12699"><a href="https://www.riverbed.com/document-repository/">Resource Library</a></li>
+			<li  id="menu-item-6350" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6350"><a href="/document-repository/?type=ebook">Ebooks</a></li>
+			<li  id="menu-item-6351" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6351"><a href="/document-repository/?type=video">Videos</a></li>
+			<li  id="menu-item-6360" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6360"><a href="https://community.riverbed.com/s/">Community</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-6352" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6352"><h5><a href="#">Insights</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-6353" class=" menu-item one-col no-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6353"><a href="#">Insights</a>
+		<ul>
+			<li  id="menu-item-6348" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6348"><a href="/blogs/">Blogs</a></li>
+			<li  id="menu-item-13218" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13218"><a href="https://www.riverbed.com/all-customer-stories/">Customer Stories</a></li>
+			<li  id="menu-item-6354" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6354"><a href="/document-repository/?type=analyst-report">Analyst Reports</a></li>
+			<li  id="menu-item-13219" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13219"><a href="https://www.riverbed.com/faq/">FAQ&#8217;s</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-6358" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6358"><h5><a href="#">Maximize</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-6359" class=" menu-item one-col no-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6359"><a href="#">Maximize</a>
+		<ul>
+			<li  id="menu-item-12694" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12694"><a href="https://www.riverbed.com/about/events/">Webcasts &#038; Events</a></li>
+			<li  id="menu-item-92158" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-92158"><a href="https://www.riverbed.com/about/newsroom/">Media Spotlights</a></li>
+			<li  id="menu-item-6361" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6361"><a href="https://education.riverbed.com/">Riverbed Academy</a></li>
+			<li  id="menu-item-79660" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-79660"><a href="https://www.riverbed.com/trust-center/">Trust Center</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-6363" class=" col-outer menu-item menu-item-type-custom menu-item-object-custom menu-item-6363"><div class="menu-item-wrap">
+                                <div class="card-holder">
+                                    <div class="card"><div class="card-label"><span>GLOBAL SURVEY 2026</span></div><div class="img-holder">
+                                        <img src="https://www.riverbed.com/wp-content/uploads/2026/10/survey26-nav-card-buildings.webp" alt="">
+                                    </div>
+                                    <div class="text-holder">
+                                        <h6>The State of Autonomous IT Operations</h6>
+                                        <a href="/autonomous-it-survey26/" target="_blank" class="link-text fade-in-right"><span>VIEW FULL REPORT</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div></li>
+</ul>
+</li>
+
+              <!-- Company Menu  -->
+                            <li id="menu-item-6274" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6274"><div class="nav-label"><p class="small-body right-chevron"><a href="#">Company</a></p></div>
+<ul class="sub-menu">
+	<li  id="menu-item-6368" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6368"><h5><a href="#">About Riverbed</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-13224" class=" menu-item one-col menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13224"><a href="https://www.riverbed.com/about/">About Riverbed</a>
+		<ul>
+			<li  id="menu-item-21301" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21301"><a href="https://www.riverbed.com/about/leadership/">Leadership</a></li>
+			<li  id="menu-item-13229" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13229"><a href="https://www.riverbed.com/about/global-locations/">Global Locations</a></li>
+			<li  id="menu-item-13231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13231"><a href="https://www.riverbed.com/community-outreach-reachout/">Community Connect</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li  id="menu-item-6376" class=" col-outer hide-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6376"><h5><a href="#">Careers</a></h5>
+	<ul class="menu-item-wrap">
+		<li  id="menu-item-6377" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-6377"><a href="/careers/">Careers</a></li>
+		<li  id="menu-item-84812" class=" menu-item four-col menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-84812"><a href="https://www.riverbed.com/about/newsroom/">Newsroom</a>
+		<ul>
+			<li  id="menu-item-13230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13230"><a href="https://www.riverbed.com/about/press-releases/">Press Releases</a></li>
+		</ul>
+</li>
+		<li  id="menu-item-79658" class=" menu-item four-col menu-item menu-item-type-custom menu-item-object-custom menu-item-79658"><a href="/trust-center/">Trust Center</a></li>
+	</ul>
+</li>
+	<li  id="menu-item-6380" class=" col-outer left-aligned menu-item menu-item-type-custom menu-item-object-custom menu-item-6380"><div class="menu-item-wrap">
+                                <div class="card-holder">
+                                    <div class="card"><div class="card-label"><span>ANALYST REPORT</span></div><div class="img-holder">
+                                        <img src="https://www.riverbed.com/wp-content/uploads/2026/07/five-ways-to-improve-dex-reverse-1.jpg" alt="Digital Experience">
+                                    </div>
+                                    <div class="text-holder">
+                                        <h6>Riverbed Named a Leader: IDC MarketScape WW DEX 2026 Vendor Assessment</h6>
+                                        <a href="https://www.riverbed.com/leader-idc-marketscape-dex-2026/" target="_blank" class="link-text fade-in-right"><span>Learn More</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div></li>
+</ul>
+</li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="search-block">
+          <div class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24.797" height="22.772" viewBox="0 0 24.797 22.772">
+              <defs>
+                <clipPath id="prefix__clip-path">
+                  <path id="prefix__Rectangle_19486" d="M0 0H24.797V22.772H0z" data-name="Rectangle 19486"
+                    style="fill:#fff;stroke:#707070"></path>
+                </clipPath>
+              </defs>
+              <g id="prefix__search_icon">
+                <g id="prefix__magnifying-glass_4_" data-name="magnifying-glass (4)" transform="translate(2.463 1.448)">
+                  <path id="prefix__Path_8716"
+                    d="M20.228 19.363L15.269 14.4a8.707 8.707 0 1 0-.86.86l4.958 4.958a.615.615 0 0 0 .43.181.6.6 0 0 0 .43-.181.612.612 0 0 0 .001-.855zM1.222 8.7A7.478 7.478 0 1 1 8.7 16.183 7.487 7.487 0 0 1 1.222 8.7z"
+                    data-name="Path 8716" transform="translate(-.005)"></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="search-modal">
+            <div class="search-holder">
+              <section id="search-3" class="widget widget_search"><h2 class="widgettitle">Search</h2><form role="search" method="get" class="search-form" action="https://www.riverbed.com/">
+				<label>
+					<span class="screen-reader-text">Search for:</span>
+					<input type="search" class="search-field" placeholder="Search &hellip;" value="" name="s" />
+				</label>
+				<input type="submit" class="search-submit" value="Search" />
+			</form></section>            </div>
+          </div>
+        </div>
+
+
+                <div class="secondary-nav-menu">
+          <a href="/platform-demo/" class="btn-default btn-demo"><span>SEE HOW IT WORKS</span></a>
+          <!-- <a href="/contact-us/" class="btn-red-transparent en-request-demo"><span>Contact Us</span></a> -->
+        </div>
+        
+
+        <div class="hamburger">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header><div style='position: relative;width: auto;padding: 0 0 273.75%;height: 0;top: 0;left: 0;bottom: 0;right: 0;margin: 0;border: 0 none' id="experience-6884069b54ade" data-aspectRatio="0.3652968" data-mobile-aspectRatio="0.11529126"><iframe allowfullscreen src='https://view.ceros.com/riverbed-technology/2025-global-survey?heightOverride=4380&mobileHeightOverride=6592' style='position: absolute;top: 0;left: 0;bottom: 0;right: 0;margin: 0;padding: 0;border: 0 none;height: 1px;width: 1px;min-height: 100%;min-width: 100%' frameborder='0' class='ceros-experience' title='2025-Global-Survey-Landing' scrolling='no'></iframe></div><script type="text/javascript" src="https://view.ceros.com/scroll-proxy.min.js" data-ceros-origin-domains="view.ceros.com"></script><section class='intro-block  no-padding bg-white '    style =''><div class="container">
+  <div class="text-block">
+        <h6 class="eyebrow">INDUSTRY SECTORS</h6>
+            <h2> The Future of IT Operations: Trends Across Industries</h2>
+              </div>
+
+</div>
+</section><section class='waterfall-blade empty-class hide padding-small-top bg-white '    style =''><div class="container">
+    <div class="row-wrap ">
+    <div class="col-left ">
+      <div class="text-block">
+                <h2>Insights from Financial Services</h2>
+                        <p>While there is strong enthusiasm and confidence in AI and AIOps across the Financial Services industry, with the majority reporting ROI from their AIOps investments, the research reveals the level of AI readiness in Financial Services, the challenges with operationalizing AI, and recommendations for success.</p>
+                              </div>
+    </div>
+    <div class="col-right ">
+
+            <div class="col-wrap">
+        <div class="item purple-outer">
+                    <div class="image-wrap">
+            <img width="600" height="400" src="https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1.webp" class="attachment-full size-full" alt="Finance Industry Thoughtful Business Man" decoding="async" fetchpriority="high" srcset="https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1.webp 600w, https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1-300x200.webp 300w, https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1-407x271.webp 407w, https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1-72x48.webp 72w" sizes="(max-width: 600px) 100vw, 600px" />          </div>
+                              <div class="outer-text">
+            <span>Infographic</span>
+          </div>
+                    <div class="inner-wrap  purple-bg">
+            <div class="text-wrap">
+                            <h4>Financial Services</h4>
+                                          <p>The Future of IT Operations in the AI Era</p>
+                          </div>
+                        <a href="https://www.riverbed.com/resource/infographic/future-of-it-operations-financial-services/" class="link-text-white  " target="_blank" data-track=true asset-type=resource resource-type=infographic format=pdf ><span>Download</span></a>                      </div>
+        </div>
+      </div>
+          </div>
+  </div>
+</div>
+</section><section class='info-with-cards  padding-small-top bg-white '    style =''><div class="container">
+    <div class="outer-wrap">
+                        <div class="row-wrap  ">
+                    <div class="col-left">
+                        <div class="content-block">
+                                                            <h3>Manufacturing Sector Insights</h3>
+                                                                                        <p>The latest study from Riverbed reveals whilst manufacturing organizations doubled their AI investment, only 37% are fully prepared to operationalize AI. The research on ‘The Future of IT Operations in the AI Era’ examines AI readiness and adoption in the manufacturing industry, as well as present and future trends around tool consolidation, unified communications, OpenTelemetry, and networking for AI data movement.</p>
+                                                    </div>
+                    </div>
+                                            <div class="col-right">
+                            <div class="item  ">
+                                                                    <div class="image-wrap">
+                                        <img width="410" height="290" src="https://www.riverbed.com/wp-content/uploads/2026/02/manufacturing-man-shop-floor.webp" class="attachment-full size-full" alt="" decoding="async" srcset="https://www.riverbed.com/wp-content/uploads/2026/02/manufacturing-man-shop-floor.webp 410w, https://www.riverbed.com/wp-content/uploads/2026/02/manufacturing-man-shop-floor-300x212.webp 300w, https://www.riverbed.com/wp-content/uploads/2026/02/manufacturing-man-shop-floor-407x288.webp 407w, https://www.riverbed.com/wp-content/uploads/2026/02/manufacturing-man-shop-floor-68x48.webp 68w" sizes="(max-width: 410px) 100vw, 410px" />                                    </div>
+                                                                <div class="outer-text">
+                                    <span>Infographic</span>
+                                </div>
+                                <div class="inner-wrap orange-bg">
+                                    <div class="text-wrap">
+                                        <h4>Manufacturing</h4>
+                                                                            </div>
+                                                                            <a href="https://www.riverbed.com/resource/infographic/the-future-of-it-operations-trends-across-industries/" class="link-text-white  " target="_blank" data-track=true asset-type=resource resource-type=infographic format=pdf ><span>Download</span></a>                                                                    </div>
+                            </div>
+                        </div>
+                                    </div>
+                        <div class="row-wrap  row-reverse">
+                    <div class="col-left">
+                        <div class="content-block">
+                                                            <h3>Trends in Financial Services</h3>
+                                                                                        <p>While there is strong enthusiasm and confidence in AI and AIOps across the Financial Services industry, with the majority reporting ROI from their AIOps investments, Riverbed’s latest research unveils the level of AI readiness in Financial Services, the challenges with operationalizing AI, and recommendations for success.</p>
+                                                    </div>
+                    </div>
+                                            <div class="col-right">
+                            <div class="item  ">
+                                                                    <div class="image-wrap">
+                                        <img width="600" height="400" src="https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1.webp" class="attachment-full size-full" alt="Finance Industry Thoughtful Business Man" decoding="async" srcset="https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1.webp 600w, https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1-300x200.webp 300w, https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1-407x271.webp 407w, https://www.riverbed.com/wp-content/uploads/2026/02/financial-services-industry-survey-600x400-copy-1-72x48.webp 72w" sizes="(max-width: 600px) 100vw, 600px" />                                    </div>
+                                                                <div class="outer-text">
+                                    <span>Infographic</span>
+                                </div>
+                                <div class="inner-wrap purple-bg">
+                                    <div class="text-wrap">
+                                        <h4>Financial Services</h4>
+                                                                                    <p>The Future of IT Operations in the AI Era</p>
+                                                                            </div>
+                                                                            <a href="https://www.riverbed.com/resource/infographic/future-of-it-operations-financial-services/" class="link-text-white  " target="_blank" data-track=true asset-type=resource resource-type=infographic format=pdf ><span>Download</span></a>                                                                    </div>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+</div>
+</section><section class='promo-card title-top bright-image margin-medium-top default-padding bg-white '    style =''><div class="bg-image">
+  <img width="2560" height="298" src="https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-scaled.webp" class="attachment-full size-full" alt="Global Survey 2025" decoding="async" srcset="https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-scaled.webp 2560w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-300x35.webp 300w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-1024x119.webp 1024w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-768x89.webp 768w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-1536x179.webp 1536w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-2048x238.webp 2048w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-1280x149.webp 1280w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-407x47.webp 407w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-promo-1290x150-1-165x19.webp 165w" sizes="(max-width: 2560px) 100vw, 2560px" /></div>
+<div class="container">
+  <div class="row-wrapper">
+    <div class="text-block">
+      <div class="date date-details">
+                        <p>PRESS RELEASE</p>
+                        <span>Riverbed Global AIOps Survey 2025</span>
+              </div>
+      <h5>Riverbed Study Finds 92% of Decision Makers in the Financial Services Industry Agree that Improving Data Quality is Critical to AI Success</h5>
+    </div>
+    <div class="btn-wrap">
+      <a href="https://www.riverbed.com/press-releases/decision-makers-financial-services-industry-survey-results/" class="link-text-white  " target="_blank"     ><span>LEARN MORE</span></a>    </div>
+  </div>
+</div>
+</section>
+<section class='riverbed-cta block-pattern-left bright-image padding-large-top default-padding bg-white '    style =''><div class="container">
+  <div class="row-wrapper">
+    <div class="bg-img">
+            <img width="1600" height="500" src="https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1.webp" class="attachment-full size-full" alt="Global Survey 2025" decoding="async" srcset="https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1.webp 1600w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1-300x94.webp 300w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1-1024x320.webp 1024w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1-768x240.webp 768w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1-1536x480.webp 1536w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1-1280x400.webp 1280w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1-407x127.webp 407w, https://www.riverbed.com/wp-content/uploads/2025/09/globalsurvey-banner-1600x500-1-154x48.webp 154w" sizes="(max-width: 1600px) 100vw, 1600px" />          </div>
+    <div class="content-wrap">
+            <h2>Is your IT team prepared for an AI-driven future? </h2>
+                  <h5> Learn more and take the next step with Riverbed </h5>
+                  <div class="btn-wrap">
+        <a href="https://www.riverbed.com/aiops-observability/" class="btn-white  " target="_blank"     ><span>Explore AIOps</span></a><a href="https://www.riverbed.com/contact-us/" class="btn-white-transparent  " target="_blank"     ><span>Contact Us</span></a>      </div>
+          </div>
+  </div>
+</div>
+</section><footer class="footer" ><div class="container">
+  <div class="footer-top">
+    <div class="logo-wrap">
+              <a href="/">
+          <img src="/riverbed-wp-content/themes/riverbed/dist/images/riverbed_logo.svg" alt="logo">
+        </a>
+          </div>
+    <div class="social-icons">
+      <ul>
+                <li id="menu-item-154" class="linkedin menu-item menu-item-type-custom menu-item-object-custom menu-item-154"><a target="_blank" href="https://www.linkedin.com/company/riverbed-technology"><img width="150" height="150" src="https://www.riverbed.com/wp-content/uploads/2022/12/linkedin.svg" class="_mi _before _image" alt="White Logo of LinkedIn." aria-hidden="true" decoding="async" loading="lazy" /><span>Linkedin</span></a></li>
+<li id="menu-item-155" class="twitter menu-item menu-item-type-custom menu-item-object-custom menu-item-155"><a target="_blank" href="https://x.com/RIVERBED"><img width="150" height="150" src="https://www.riverbed.com/wp-content/uploads/2024/09/TwitterX_Logo_new.svg" class="_mi _before _image" alt="" aria-hidden="true" decoding="async" loading="lazy" /><span>Twitter</span></a></li>
+<li id="menu-item-156" class="facebook menu-item menu-item-type-custom menu-item-object-custom menu-item-156"><a target="_blank" href="https://www.facebook.com/riverbed"><img width="67" height="150" src="https://www.riverbed.com/wp-content/uploads/2022/12/facebook.svg" class="_mi _before _image" alt="White logo of Facebook." aria-hidden="true" decoding="async" loading="lazy" /><span>Facebook</span></a></li>
+<li id="menu-item-157" class="youtube menu-item menu-item-type-custom menu-item-object-custom menu-item-157"><a target="_blank" href="https://www.youtube.com/user/RiverbedTechnology"><img width="150" height="116" src="https://www.riverbed.com/wp-content/uploads/2022/12/youtube.svg" class="_mi _before _image" alt="A Youtube logo on transparent background." aria-hidden="true" decoding="async" loading="lazy" /><span>Youtube</span></a></li>
+
+
+      </ul>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div class="col-left">
+      <div class="list-items">
+                <li class="item no-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><h6 class="no-link"><a href="#">Connect With Us</a></h6>
+<ul>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/about/global-locations/">Global Locations</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/contact-us/">Contact Us</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://partners.riverbed.com/landing-page">Partner Log-in</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://community.riverbed.com/helpcenter/s/">Community</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/about/press-releases/">Press Releases</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/about/events/">Events &#038; Webinars</a></li>
+</ul>
+</li>
+<li class="item no-link menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><h6 class="no-link"><a href="#">Explore</a></h6>
+<ul>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/solutions/">Solutions</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/products/">Products</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/document-repository/">Resources</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://education.riverbed.com/learn">Riverbed Academy</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://support.riverbed.com/">Support</a></li>
+</ul>
+</li>
+<li class="item menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><h6 class="no-link"><a href="/about/">About Riverbed</a></h6>
+<ul>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/careers/">Careers</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/trust-center/">Trust Center</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/all-customer-stories/">Customer Stories</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/about/sustainability-and-corporate-social-responsibility/">Corporate Responsibility</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/about/environment-and-sustainability/">Environment and Sustainability</a></li>
+</ul>
+</li>
+
+      </div>
+    </div>
+        <div class="col-right footer-signup-form">
+      <h6>Always Be The First to Know</h6>
+      <script src="//pages.riverbed.com/js/forms2/js/forms2.min.js"></script>
+      <div class="form-success" id="footer-success">You’re On The List!<br> The latest Riverbed news will now be delivered straight to your email inbox.</div>
+      <form id="mktoForm_1924"></form>
+      <script type="text/javascript">
+        function displayFooterForm() {
+          let thePath = window.location.pathname;
+          let excludedPaths = [
+            "/platform-demo/",
+            "/fr/platform-demo/",
+            "/de/platform-demo/",
+            '/steelhead90/', 
+            '/contact-us/',
+            '/fr/contact-us/',
+            '/de/contact-us/',
+            '/unified-observability-roi/',
+            '/fr/unified-observability-roi/',
+            '/de/unified-observability-roi/',
+            '/autonomous-it-report/',
+          ];
+          if (!excludedPaths.includes(thePath)) {
+            MktoForms2.loadForm("//pages.riverbed.com", "316-BPN-870", 1924,
+              function(form) {
+                var formEl = form.getFormElem()[0];
+
+
+                const formContainers = document.querySelectorAll('[id*=mktoForm_]');
+
+                formContainers.forEach((formContainer, index) => {
+                  const formId = formContainer.getAttribute('id');
+                  const checkbox = formContainer.querySelector('input[name="Email_Opt_In__c"]');
+                  const label = formContainer.querySelector('label[for="Email_Opt_In__c"]');
+                  if (checkbox && label) {
+                    const newCheckboxId =
+                      `Email_Opt_In__c_${formId}_${index}`;
+                    checkbox.setAttribute('id', newCheckboxId);
+                    label.setAttribute('for', newCheckboxId);
+                  }
+                });
+
+
+                // Define default values for UTM parameters
+                let defaultSource = "riverbed.com";
+                let defaultCampaign = "";
+                let defaultMedium = "website";
+                let defaultKeyword = "";
+                let defaultTerm = "";
+                let defaultContent = "";
+
+                function getCookie(cname) {
+                  let name = cname + "=";
+                  let decodedCookie = decodeURIComponent(document.cookie);
+                  let ca = decodedCookie.split(';');
+                  for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) == ' ') {
+                      c = c.substring(1);
+                    }
+                    if (c.indexOf(name) == 0) {
+                      return c.substring(name.length, c.length);
+                    }
+                  }
+                  return "";
+                }
+
+                function getUTMValue(utm_param) {
+                  if (getCookie(utm_param).length > 0) {
+                    return getCookie(utm_param)
+                  } else {
+                    return localStorage.getItem(utm_param);
+                  }
+                }
+
+                var source_c = getUTMValue("utm_source") || defaultSource;
+                var medium_c = getUTMValue("utm_medium") || defaultMedium;
+                var term_c = getUTMValue("utm_term") || defaultTerm;
+                var content_c = getUTMValue("utm_content") || defaultContent;
+                var campaign_c = getUTMValue("utm_campaign") || defaultCampaign;
+                var keyword_c = getUTMValue("utm_term") || defaultKeyword;
+
+
+                form.vals({
+                  utm_source__c: source_c,
+                  utm_campaign__c: campaign_c,
+                  utm_medium__c: medium_c,
+                  utm_content__c: content_c,
+                  utm_term__c: term_c,
+                  utm_keyword__c: keyword_c
+                });
+
+                form.onSuccess(function(vals, thankYouURL) {
+                  form.getFormElem().hide();
+                  document.getElementById("footer-success").style.display = "block";
+                  return false;
+                });
+              });
+          } else {
+            let form = document.querySelector('.footer-signup-form');
+            form.remove();
+            let linksBlock = document.querySelector('.footer-inner');
+            linksBlock.style.justifyContent = "space-around"
+            linksBlock.style.paddingBottom = "60px"
+            if (window.innerWidth > 1200) {
+              linksBlock.style.marginLeft = "10vw";
+            }
+          }
+        }
+        displayFooterForm();
+      </script>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copyright-text">
+            <p>&copy;2026 Riverbed Technology LLC. All rights reserved.</p>
+    </div>
+    <div class="content-wrap">
+      <div class="link-wrap">
+        <ul>
+                    <li id="menu-item-13264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13264"><a href="https://www.riverbed.com/trust-center/">Trust Center</a></li>
+<li id="menu-item-13266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13266"><a href="https://www.riverbed.com/legal/legal-notices/">Legal Notices</a></li>
+<li id="menu-item-116" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-116"><a href="/privacypolicy/">Privacy Policy</a></li>
+<li id="menu-item-13269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13269"><a href="https://www.riverbed.com/tax-information/">Tax Information</a></li>
+
+          <li>
+            
+<a href="#cookie-settings" onclick="Optanon.ToggleInfoDisplay(); return false;" role="button">
+    Cookie Settings
+</a>
+
+          </li>
+
+        </ul>
+      </div>
+      <div class="language-switcher">
+        <div class="country-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16.999" height="16.999" viewBox="0 0 16.999 16.999">
+            <path data-name="Analog and Mixed-Signal Semiconductors _ Semtech-3"
+              d="M8.5 0A8.5 8.5 0 1 0 17 8.5 8.5 8.5 0 0 0 8.5 0zm6.684 5.085h-2.647A14.032 14.032 0 0 0 9.764 1.1a7.536 7.536 0 0 1 5.42 3.983zM12.4 8.789a6.931 6.931 0 0 1-.361 2.186H9.014v-4.9H11.9a7.948 7.948 0 0 1 .5 2.71zm-7.777 0a7.958 7.958 0 0 1 .506-2.71h2.9v4.9H4.977a6.6 6.6 0 0 1-.352-2.186zm3.4-3.7H5.555a13.589 13.589 0 0 1 2.466-3.382zm0 6.883v3.405a11.329 11.329 0 0 1-2.637-3.4zm.994 3.387v-3.391h2.628a11.409 11.409 0 0 1-2.628 3.387zm0-10.27V1.725a13.4 13.4 0 0 1 2.457 3.36zM7.253 1.093A14.2 14.2 0 0 0 4.48 5.085H1.816a7.555 7.555 0 0 1 5.437-3.992zM1.4 6.079h2.692a8.431 8.431 0 0 0-.479 2.71 7.811 7.811 0 0 0 .325 2.186h-2.52a7.456 7.456 0 0 1-.018-4.9zm.452 5.889H4.29a11.223 11.223 0 0 0 2.854 3.911 7.527 7.527 0 0 1-5.293-3.911zm8.039 3.9a11.313 11.313 0 0 0 2.845-3.911h2.421a7.516 7.516 0 0 1-5.266 3.913zm5.69-4.9h-2.493a7.45 7.45 0 0 0 .325-2.186 8.161 8.161 0 0 0-.488-2.71h2.665a7.456 7.456 0 0 1-.009 4.9z"
+              style="fill:#000000" />
+          </svg>
+        </div>
+        <span>English</span>
+      </div>
+    </div>
+  </div>
+</div>
+</footer><section class="video-overlay">
+    <div class="content-wrapper">
+        <div class="inner-wrapper">
+            <div class="video-wrap">
+                <div class="video-container">
+                    <iframe src="" allowfullscreen webkitallowfullscreen mozallowfullscreen playsinline allow='autoplay'></iframe>
+                </div>
+                <div class="closeVideo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15.458" height="15.458" viewBox="0 0 15.458 15.458">
+                        <g data-name="Open / White">
+                            <path data-name="Line 541" transform="translate(1.5 8.141)" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3px" d="M0 0h12.458"></path>
+                            <path data-name="Line 542" transform="rotate(90 3.115 4.615)" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3px" d="M0 0h12.458"></path>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="overlay-container">
+    <div class="overlay">
+        <div class="wrapper">
+            <div class="img-col">
+                <div class="img-wrap">
+                    <img src="" alt="selected img">
+                </div>
+            </div>
+            <div class="close-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15.458" height="15.458" viewBox="0 0 15.458 15.458">
+                    <g data-name="Open / White">
+                        <path data-name="Line 541" transform="translate(1.5 8.141)" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3px" d="M0 0h12.458"></path>
+                        <path data-name="Line 542" transform="rotate(90 3.115 4.615)" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3px" d="M0 0h12.458"></path>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- language switcher -->
+<section class="language-switcher-overlay">
+    <div class="container">
+        <div class="language-switcher-modal">
+            <div class="title">
+                <p>Selected Country/Language: <span>English</span></p>
+                <div class="open-close-icon close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15.458" height="15.458" viewBox="0 0 15.458 15.458">
+                        <g data-name="Open / White">
+                            <path data-name="Line 541" transform="translate(1.5 8.141)" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3px" d="M0 0h12.458" />
+                            <path data-name="Line 542" transform="rotate(90 3.115 4.615)" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3px" d="M0 0h12.458" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <ul>
+
+                                <li id="menu-item-wpml-ls-101-en" class="menu-item wpml-ls-slot-101 wpml-ls-item wpml-ls-item-en wpml-ls-current-language wpml-ls-menu-item wpml-ls-first-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-has-children menu-item-wpml-ls-101-en"><a href="https://www.riverbed.com/aiops-survey25/" aria-current="page" aria-expanded="false" aria-controls="wpml-ls-submenu-wpml-ls-101-en"><span class="wpml-ls-native" lang="en">English</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-wpml-ls-101-fr" class="menu-item wpml-ls-slot-101 wpml-ls-item wpml-ls-item-fr wpml-ls-menu-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-101-fr"><a href="https://www.riverbed.com/fr/" title="Switch to Français" aria-label="Switch to Français"><span class="wpml-ls-native" lang="fr">Français</span></a></li>
+	<li id="menu-item-wpml-ls-101-ja" class="menu-item wpml-ls-slot-101 wpml-ls-item wpml-ls-item-ja wpml-ls-menu-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-101-ja"><a href="https://www.riverbed.com/ja/" title="Switch to 日本語" aria-label="Switch to 日本語"><span class="wpml-ls-native" lang="ja">日本語</span></a></li>
+	<li id="menu-item-wpml-ls-101-de" class="menu-item wpml-ls-slot-101 wpml-ls-item wpml-ls-item-de wpml-ls-menu-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-101-de"><a href="https://www.riverbed.com/de/" title="Switch to Deutsch" aria-label="Switch to Deutsch"><span class="wpml-ls-native" lang="de">Deutsch</span></a></li>
+	<li id="menu-item-wpml-ls-101-en-au" class="menu-item wpml-ls-slot-101 wpml-ls-item wpml-ls-item-en-au wpml-ls-menu-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-101-en-au"><a href="https://www.riverbed.com/en-au/" title="Switch to English - Australia" aria-label="Switch to English - Australia"><span class="wpml-ls-native" lang="en-au">English &#8211; Australia</span></a></li>
+	<li id="menu-item-wpml-ls-101-en-gb" class="menu-item wpml-ls-slot-101 wpml-ls-item wpml-ls-item-en-gb wpml-ls-menu-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-101-en-gb"><a href="https://www.riverbed.com/en-gb/" title="Switch to English - Great Britain" aria-label="Switch to English - Great Britain"><span class="wpml-ls-native" lang="en-gb">English &#8211; Great Britain</span></a></li>
+	<li id="menu-item-wpml-ls-101-en-ae" class="menu-item wpml-ls-slot-101 wpml-ls-item wpml-ls-item-en-ae wpml-ls-menu-item wpml-ls-last-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-101-en-ae"><a href="https://www.riverbed.com/en-ae/" title="Switch to English - United Arab Emirates" aria-label="Switch to English - United Arab Emirates"><span class="wpml-ls-native" lang="en-ae">English &#8211; United Arab Emirates</span></a></li>
+</ul>
+</li>
+            </ul>
+        </div>
+    </div>
+</section><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/riverbed/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+        <!-- wpsolr - ajax auto completion nonce -->
+        <input type="hidden" id="wpsolr_autocomplete_nonce"
+               value="557845a105">
+
+		<script id="solr_auto_js1-js" src="https://www.riverbed.com/wp-content/plugins/wpsolr-pro/wpsolr/core/js/devbridge/jquery.autocomplete.js?ver=22.9"></script>
+<script id="urljs-js" src="https://www.riverbed.com/wp-content/plugins/wpsolr-pro/wpsolr/core/bower_components/jsurl/url.min.js?ver=22.9"></script>
+<script id="autocomplete-js-extra">
+var wp_localize_script_autocomplete = {"data":{"wpsolr_v":"AF4CD70F2E7FE9AC939D8DB2694ADEDB","ajax_url":"https://www.riverbed.com/wp-admin/admin-ajax.php","lang":"en","is_show_url_parameters":true,"is_ajax":true,"SEARCH_PARAMETER_VIEW_ID":"wpsolr_v","SEARCH_PARAMETER_S":"s","SEARCH_PARAMETER_SEARCH":"search","SEARCH_PARAMETER_Q":"wpsolr_q","SEARCH_PARAMETER_FQ":"wpsolr_fq","SEARCH_PARAMETER_SORT":"wpsolr_sort","SEARCH_PARAMETER_PAGE":"wpsolr_page","SORT_CODE_BY_RELEVANCY_DESC":"sort_by_relevancy_desc","css_ajax_container_page_title":".page-title","css_ajax_container_page_sort":".woocommerce-ordering select,.select_field","css_ajax_container_results":".products,.results-by-facets","css_ajax_container_overlay":".products,.results-by-facets","css_ajax_container_pagination":"nav.woocommerce-pagination,.paginate_div","css_ajax_container_pagination_page":"a.page-numbers,a.paginate","css_ajax_container_results_count":".woocommerce-result-count,.res_info","ajax_delay_ms":"","redirect_search_home":"","suggestions_icon":"https://www.riverbed.com/wp-content/plugins/wpsolr-pro/wpsolr/core/images/wpsolr-ajax-loader.gif","event_tracking":{"WPSOLR_AJAX_EVENT_TRACKING_ACTION":"wpsolr_event_tracking","SEARCH_PARAMETER_RESULTS_QUERY_ID":"wpsolr_rq","SEARCH_PARAMETER_RESULTS_POSITION":"wpsolr_rp","SEARCH_PARAMETER_EVENT_TRACKING_NAME":"wpsolr_e","SEARCH_PARAMETER_EVENT_TRACKING_CLICK_RESULT":"cr","css_event_tracking_results":"","event_tracking_query_id":""},"wpsolr_autocomplete_is_active":true,"wpsolr_autocomplete_selector":[],"wpsolr_autocomplete_action":"wdm_return_solr_rows","wpsolr_autocomplete_nonce_selector":"#wpsolr_autocomplete_nonce","wpsolr_is_search_admin":false}};
+//# sourceURL=autocomplete-js-extra
+</script>
+<script id="autocomplete-js" src="https://www.riverbed.com/wp-content/plugins/wpsolr-pro/wpsolr/core/js/autocomplete_solr.js?ver=22.9"></script>
+<script id="loadingoverlay-js" src="https://www.riverbed.com/wp-content/plugins/wpsolr-pro/wpsolr/core/js/loadingoverlay/loadingoverlay.min.js?ver=22.9"></script>
+<script id="plugins-js-js" src="https://www.riverbed.com/wp-content/themes/riverbed/dist/scripts/plugins.js?ver=1793422806"></script>
+<script id="global-js-js" src="https://www.riverbed.com/wp-content/themes/riverbed/dist/scripts/global.js?ver=1793422806"></script>
+<script id="main-js-js" src="https://www.riverbed.com/wp-content/themes/riverbed/dist/scripts/main.js?ver=1793422806"></script>
+<script id="filter-js-js-extra">
+var riverbed = {"templateURL":"https://www.riverbed.com/wp-content/themes/riverbed","page_id":"86269","ajaxURL":"https://www.riverbed.com/wp-admin/admin-ajax.php","filter_blog_posts_ajax_nonce":"e95c94a814","filter_partner_blog_posts_ajax_nonce":"211c06a633","filter_press_releases_posts_ajax_nonce":"934d5f2710","filter_news_posts_ajax_nonce":"ddba091928","filter_events_posts_ajax_nonce":"ddd39d2458","filter_customer_stories_posts_ajax_nonce":"09b8b94241","filter_products_posts_ajax_nonce":"2fefa7a8f6","filter_solutions_posts_ajax_nonce":"8aedf87e5b","filter_faq_posts_ajax_nonce":"ef7e8d0fc4","filter_resources_posts_ajax_nonce":"f102871b89"};
+//# sourceURL=filter-js-js-extra
+</script>
+<script id="filter-js-js" src="https://www.riverbed.com/wp-content/themes/riverbed/dist/scripts/filter/filter.js"></script>
+<script id="heateor_sss_sharing_js-js-before">
+function heateorSssLoadEvent(e) {var t=window.onload;if (typeof window.onload!="function") {window.onload=e}else{window.onload=function() {t();e()}}};	var heateorSssSharingAjaxUrl = 'https://www.riverbed.com/wp-admin/admin-ajax.php', heateorSssCloseIconPath = 'https://www.riverbed.com/wp-content/plugins/sassy-social-share/public/../images/close.png', heateorSssPluginIconPath = 'https://www.riverbed.com/wp-content/plugins/sassy-social-share/public/../images/logo.png', heateorSssHorizontalSharingCountEnable = 0, heateorSssVerticalSharingCountEnable = 0, heateorSssSharingOffset = -10; var heateorSssMobileStickySharingEnabled = 0;var heateorSssCopyLinkMessage = "Link copied.";var heateorSssUrlCountFetched = [], heateorSssSharesText = 'Shares', heateorSssShareText = 'Share';function heateorSssPopup(e) {window.open(e,"popUpWindow","height=400,width=600,left=400,top=100,resizable,scrollbars,toolbar=0,personalbar=0,menubar=no,location=no,directories=no,status")}
+//# sourceURL=heateor_sss_sharing_js-js-before
+</script>
+<script id="heateor_sss_sharing_js-js" src="https://www.riverbed.com/wp-content/plugins/sassy-social-share/public/js/sassy-social-share-public.js?ver=3.3.79"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://www.riverbed.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://www.riverbed.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+		<script>
+		(function() {
+			'use strict';
+			var parentSelector = '.menu-item.wpml-ls-current-language.menu-item-has-children';
+			
+			function toggleSubmenu(link, forceClose) {
+				var isExpanded = link.getAttribute('aria-expanded') === 'true';
+				if (forceClose || isExpanded) {
+					link.setAttribute('aria-expanded', 'false');
+				} else {
+					link.setAttribute('aria-expanded', 'true');
+				}
+			}
+			
+			function handleKeydown(e) {
+				var key = e.key || e.keyCode;
+				if (key === 'Enter' || key === ' ' || key === 13 || key === 32) {
+					e.preventDefault();
+					toggleSubmenu(this);
+				} else if (key === 'Escape' || key === 'Esc' || key === 27) {
+					if (this.getAttribute('aria-expanded') === 'true') {
+						e.preventDefault();
+						toggleSubmenu(this, true);
+					}
+				}
+			}
+			
+			function handleBlur(e) {
+				var link = this;
+				var parent = link.closest(parentSelector);
+				if (!parent) return;
+				
+				setTimeout(function() {
+					if (!parent.contains(document.activeElement)) {
+						toggleSubmenu(link, true);
+					}
+				}, 100);
+			}
+			
+			function init() {
+				var parents = document.querySelectorAll(parentSelector);
+				for (var i = 0; i < parents.length; i++) {
+					var link = parents[i].querySelector('a[aria-expanded]');
+					if (link) {
+						link.addEventListener('keydown', handleKeydown);
+						link.addEventListener('blur', handleBlur);
+					}
+				}
+			}
+			
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', init);
+			} else {
+				init();
+			}
+		})();
+		</script>
+		<!-- <a href="#0" class="cd-top">top.name</a> -->
+</div>
+</body>
+</html>
+
+
+
+

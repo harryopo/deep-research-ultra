@@ -1,0 +1,816 @@
+{
+  "query": "Agent 化运维 SRE Agent 自愈 自动诊断",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "新能源光伏企业Agent智能体开发案例,项目资料智能管理、运维工单自动分析",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9_lIApm2Muacnhs5CdkjhJy_J4h5IF8KUOTwOrupgxZ1oWs4U2J7oZXMzm6UpE8t4Ex-3ophDAbz23db61ClI8MTCVmq4fgGM633CC7vjkGPhOF1JFfVp-cvRSnrBUQTDu3OkrNJ_pd3gPMfaXywUxXpJ3xK02zH12OYZ6lpKKzBFkDr8IT4KYw..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "管理层希望借助Agent智能体提升知识复用与运维响应能力.1.项目资料数量增长,查找与复用成本上升(1)项目资料涵盖选址、设计...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "当企业有了Agent运维智能体,团队可以多省事?",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9r5CxcCOnVAgnQn5GmJR8rdFDmDUUmUxmN8OxdnoQBqxjUU47j-WC5vZLIU4thGdzIFvCQflrsCPefWrb85OBTiwUK3ZRFcYKr8_XUWZIQriqK3bcoS3kNr96qZ3KiD9BgltHhNfWrOlHEj4EZbP-FY6uiDuy-VFU-nLZ2660g9yrCDCayYmfpA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "国内领先的企业级AIAgent智能体运维平台:官网下载,一键... Agent 省掉的不是人,是人身上那些重复劳动.六种活里,＂盯＂...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 66.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "运维必备:常用的智能体(AI Agent)设计模式与框架,你会了么?",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9tY0m1E-U_csTGcLGN8pzkqgu9F-Ol4gbIsb2XoDk3_hMC4bE8kttqHdvp_krN_W3oor8qX__LOSdVjgaZbHFhk-tdNuO3xtuwhkgwEdritkgSw9xS1_D9WAOPTFLCVAfFta1IvyUu3VsufQiU_avyr1VpaqAs1Oh9rSBL0umtC1S6t2rFt2rnA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "产品化的智能体由多Agent,反思,计划,推理与行动,记忆,... “高效运维”公众号诚邀广大技术人员投稿投稿邮箱:jiachen@...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "智能体运维平台最新版SREAgent :企业级即插即用!",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9r5CxcCOnVAgnQn5GmJR8rdFDmDUUmUxmN8OxdnoQBqxjUU47j-WC5hiic1hrY2zrwqK4P81i2cC-aWZK5xbZT7Y4sgVle-BZNOK0C0cOaC2c0tnSAJUeKRfEjaFwyllYM05AMd3DtU8sLM7ixeAw3yf2qxr9euFP4VE8D7xXd7NhlgeRt7bSzA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "会聊天的Agent很多,但真能进企业环境、让人放心托付运维工作... #智能体运维 #AgenticAIOps #AIAgent #多智能体#SREAgent #...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "对话式 SRE Agent运维智能体:4 步协同法与6 层安全机制",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9n4uGzdcRqtCnBvQnf12GrwUsoDcjYVOD5kFZNBfXinrQBKoGVt25FUVXK10Z3sFMPNw1_c3dHn-vBNwtYFuVRYToKnMXYjhL2GViOk6OqOhpWb5yGMl3kJkua4bCahEbu9XRMSoBvGxGTZLOcSg08tO3v_kERDoNba5CJbwZvFt5Nu7CnoSqqg..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "Agent 也一样.它必须先知道自己不知道什么.一句「系统卡了」... 国内领先的智能体运维平台,官网下载一键docker部署体验:www...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 66.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "最新版智能体运维 SREAgent:即插即用的企业级 AI Agent 平台",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9n4uGzdcRqtCnBvQnf12GrwUsoDcjYVOD5kFZNBfXinrQBKoGVt25FVQYIiQ6nl0ppheDGF4JREy7KGPYChrcaWZToD0KLUmV4F1q9_kprKXGYssFQEKKoBnoJY81CimXIpb0se1rHtWWCrptQUEevQZPwjIJEg4r1lWAREXNsVPm0CtGSSkZQQ..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "＂能干活、敢用＂过去两年,AI Agent 火得一塌糊涂.能写文案、能查资料、能做演示的智能体层出不穷.但回到企业真实的运维场景...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "深耕Agent智能体:运维人如何避免＂伪深耕＂陷阱?",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9WI03SmOOV4mLaxqrZH1spYvCY0UYo0s7YeQsH9aFTvc_bVsnkpu12SWs7aeJZWeDUapDWBmPQOtFITGDcDLUVW06Vq1egMHo4MOVcZQMA_zMDLN8gAi_1hxQEJmD87Y5bteBU2DxFoBEKEX6_cYNhrTSTzbf8mw6E_JcI-t4vz86Ebq8fk9diw..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "深耕Agent智能体:运维人如何避免＂伪深耕＂陷阱?＂深度不是知道很多,而是知道核心.＂——爱德华·德·博诺引言2026年,运...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 64.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "运维智能体 AI SRE Agent|云智慧 Castrel AI 震撼来袭,21天免费试用抢先体验!",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9T4nCc74_zZXu-aIDPrOTMnWUdwY3m-s-uUfuvjVQHvl9esZN7s3fd5rMuDxnaBr4yVVIzG9h_RYHtIo7Y5ar0LZ05hpwhT7Q5DEX_vqsbvsXv3QSM-j0mly6-y9fDJkCYxXbHVQEfl4uyIfm8HqGMtFpWYyiiT_Zk7OyDTADbdECYioxHkzTmA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "Castrel AI一个专为运维而生的 AI SRE AgentCastrel AI 21天免费试... 01智能告警分诊,平息告警风暴几百条告警同时炸开?别慌!...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 88.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 64.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "AgentOps:AI 智能体生产运维与多智能体协同全体系, 谷歌 AI Agents 课程 Day5《从原型到生产级产品》白皮书 Part2",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9Kn3eNGgRuNfUqO8O2vB1d52EXKwmK9vSWpTTIR4-s4MoLCkP6NYuGDXQPSZFggfjmR_r7W8ZUgqddg_qw9GAxtrVL6GZ_AQeWPURxslpeHPNVUOOUZ72UJFsYKx_5ROjLtqFTcgZiturnHUfE7T7T90KcHfJL88ct6HKNU1ayBOAFV_3u-a3OQ..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "生产环境中的运维你的智能体已上线.现在,关注点从开发转向了... 请参见 Agent Quality: Observability, Logging, Tracing, Evaluation, ...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 84.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 63.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "海纳云Agent|设备运维智能体:让城市生命线从被动抢修转向预测养护",
+      "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9G6afj5yGG6NkFL6pMQAUOKvFz4rUIdnf4cGgCuI-wJtRQaU0tbif0ekTiga_DVpnjb3BLSKXymjJR4CWxQcS947nQhZBFLS4BBhAq25g5Fng7qlm-Biai9h5kHnBaSPy6_cM6SrjKtDV7fDda0USPwyn2Fh0b-waDNwLprTxCxlQL0Hr9Gyd3Q..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+      "content": "海纳云依托设备历史运行数据、实时在线数据、周边环境数据以及Know-how行业中枢,研发“设备运维智能体”,实现巡检、研判、...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 66.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "运维 Agent 智能体"
+    },
+    {
+      "title": "AI SRE Agents: Autonomous Incident Response Design",
+      "url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+      "content": "AI SRE agents that autonomously resolve production incidents: the diagnose-and-remediate loop (gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done), why the five guardrails ARE the architecture (action allowlist, blast-radius limit, human-in-the-loop gate, immutable audit trail, kill switch), the investigator-to-trusted-autonomy maturity ladder ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 57.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+      "url": "https://github.com/alparn/sre-agent",
+      "content": "SRE Agent Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 69.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE Incident Response Agent - GitHub",
+      "url": "https://github.com/yaminooo666/ai-sre-incident-response-agent",
+      "content": "A production-style LLM agent for safe and auditable incident remediation.LLM for intelligence. Backend for control. An AI-powered incident response system that retrieves operational knowledge, generates remediation plans, executes constrained tools, and continuously re-evaluates incident state.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 71.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+      "url": "https://secops.qa/blog/llm-agent-incident-response-playbook/",
+      "content": "LLM agent incident response playbook with phase-by-phase steps mapped to NIST IR and MITRE ATLAS - containment, eradication, recovery, forensics.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 58.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+      "url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+      "content": "A deep dive into AI SRE 2026: AI Agents that investigate and remediate production incidents autonomously. Four-layer architecture, autonomous RCA, the autonomy curve, blast-radius guardrails, the agentic AIOps tooling landscape, and the new role of SRE and Project Manager.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "PDF Intelligent Site Reliability Engineering: A Multi-agent LLM Framework ...",
+      "url": "https://inass.org/wp-content/uploads/2025/09/2025123128-2.pdf",
+      "content": "This paper presents an Intelligent SRE Agent employing a novel multi-agent Large Language Model (LLM) framework for automated incident analysis, root cause determination, and diagnostic reporting.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 54.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+      "url": "https://architecturediagram.ai/blog/ai-sre-architecture",
+      "content": "AI SRE Architecture: How to Diagram Autonomous Incident Response Systems (2026) How to diagram an AI SRE (autonomous site reliability) architecture. Covers signal aggregation, root-cause agents, runbook execution, human approval gates, and RBAC for agents — with prompt templates to generate diagrams in seconds.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 75.0,
+        "total": 59.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+      "url": "https://middleware.io/blog/ai-sre-tools/",
+      "content": "Compare 11 best AI SRE tools/agents in 2026 from OpsAI by Middleware to Datadog Bits AI. See features, pricing, & which tool fits your incident response workflow.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 53.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE Agents in 2026: What They Can Really Do",
+      "url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation",
+      "content": "AI SRE agents now triage and remediate incidents autonomously. See what Dynatrace, Datadog, and Azure shipped in 2026 — and why humans still approve the fix.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 52.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    }
+  ],
+  "verification": {
+    "query": "Agent 化运维 SRE Agent 自愈 自动诊断",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "新能源光伏企业Agent智能体开发案例,项目资料智能管理、运维工单自动分析",
+        "evidence": [
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9_lIApm2Muacnhs5CdkjhJy_J4h5IF8KUOTwOrupgxZ1oWs4U2J7oZXMzm6UpE8t4Ex-3ophDAbz23db61ClI8MTCVmq4fgGM633CC7vjkGPhOF1JFfVp-cvRSnrBUQTDu3OkrNJ_pd3gPMfaXywUxXpJ3xK02zH12OYZ6lpKKzBFkDr8IT4KYw..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "新能源光伏企业Agent智能体开发案例,项目资料智能管理、运维工单自动分析",
+            "source_author": "",
+            "quote": "管理层希望借助Agent智能体提升知识复用与运维响应能力.1.项目资料数量增长,查找与复用成本上升(1)项目资料涵盖选址、设计...",
+            "reasoning": "",
+            "craap_score": 63.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9r5CxcCOnVAgnQn5GmJR8rdFDmDUUmUxmN8OxdnoQBqxjUU47j-WC5vZLIU4thGdzIFvCQflrsCPefWrb85OBTiwUK3ZRFcYKr8_XUWZIQriqK3bcoS3kNr96qZ3KiD9BgltHhNfWrOlHEj4EZbP-FY6uiDuy-VFU-nLZ2660g9yrCDCayYmfpA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "当企业有了Agent运维智能体,团队可以多省事?",
+            "source_author": "",
+            "quote": "国内领先的企业级AIAgent智能体运维平台:官网下载,一键... Agent 省掉的不是人,是人身上那些重复劳动.六种活里,＂盯＂...",
+            "reasoning": "",
+            "craap_score": 66.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9tY0m1E-U_csTGcLGN8pzkqgu9F-Ol4gbIsb2XoDk3_hMC4bE8kttqHdvp_krN_W3oor8qX__LOSdVjgaZbHFhk-tdNuO3xtuwhkgwEdritkgSw9xS1_D9WAOPTFLCVAfFta1IvyUu3VsufQiU_avyr1VpaqAs1Oh9rSBL0umtC1S6t2rFt2rnA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "运维必备:常用的智能体(AI Agent)设计模式与框架,你会了么?",
+            "source_author": "",
+            "quote": "产品化的智能体由多Agent,反思,计划,推理与行动,记忆,... “高效运维”公众号诚邀广大技术人员投稿投稿邮箱:jiachen@...",
+            "reasoning": "",
+            "craap_score": 63.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9r5CxcCOnVAgnQn5GmJR8rdFDmDUUmUxmN8OxdnoQBqxjUU47j-WC5hiic1hrY2zrwqK4P81i2cC-aWZK5xbZT7Y4sgVle-BZNOK0C0cOaC2c0tnSAJUeKRfEjaFwyllYM05AMd3DtU8sLM7ixeAw3yf2qxr9euFP4VE8D7xXd7NhlgeRt7bSzA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "智能体运维平台最新版SREAgent :企业级即插即用!",
+            "source_author": "",
+            "quote": "会聊天的Agent很多,但真能进企业环境、让人放心托付运维工作... #智能体运维 #AgenticAIOps #AIAgent #多智能体#SREAgent #...",
+            "reasoning": "",
+            "craap_score": 63.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9n4uGzdcRqtCnBvQnf12GrwUsoDcjYVOD5kFZNBfXinrQBKoGVt25FUVXK10Z3sFMPNw1_c3dHn-vBNwtYFuVRYToKnMXYjhL2GViOk6OqOhpWb5yGMl3kJkua4bCahEbu9XRMSoBvGxGTZLOcSg08tO3v_kERDoNba5CJbwZvFt5Nu7CnoSqqg..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "对话式 SRE Agent运维智能体:4 步协同法与6 层安全机制",
+            "source_author": "",
+            "quote": "Agent 也一样.它必须先知道自己不知道什么.一句「系统卡了」... 国内领先的智能体运维平台,官网下载一键docker部署体验:www...",
+            "reasoning": "",
+            "craap_score": 66.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9n4uGzdcRqtCnBvQnf12GrwUsoDcjYVOD5kFZNBfXinrQBKoGVt25FVQYIiQ6nl0ppheDGF4JREy7KGPYChrcaWZToD0KLUmV4F1q9_kprKXGYssFQEKKoBnoJY81CimXIpb0se1rHtWWCrptQUEevQZPwjIJEg4r1lWAREXNsVPm0CtGSSkZQQ..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "最新版智能体运维 SREAgent:即插即用的企业级 AI Agent 平台",
+            "source_author": "",
+            "quote": "＂能干活、敢用＂过去两年,AI Agent 火得一塌糊涂.能写文案、能查资料、能做演示的智能体层出不穷.但回到企业真实的运维场景...",
+            "reasoning": "",
+            "craap_score": 63.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9WI03SmOOV4mLaxqrZH1spYvCY0UYo0s7YeQsH9aFTvc_bVsnkpu12SWs7aeJZWeDUapDWBmPQOtFITGDcDLUVW06Vq1egMHo4MOVcZQMA_zMDLN8gAi_1hxQEJmD87Y5bteBU2DxFoBEKEX6_cYNhrTSTzbf8mw6E_JcI-t4vz86Ebq8fk9diw..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "深耕Agent智能体:运维人如何避免＂伪深耕＂陷阱?",
+            "source_author": "",
+            "quote": "深耕Agent智能体:运维人如何避免＂伪深耕＂陷阱?＂深度不是知道很多,而是知道核心.＂——爱德华·德·博诺引言2026年,运...",
+            "reasoning": "",
+            "craap_score": 64.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9T4nCc74_zZXu-aIDPrOTMnWUdwY3m-s-uUfuvjVQHvl9esZN7s3fd5rMuDxnaBr4yVVIzG9h_RYHtIo7Y5ar0LZ05hpwhT7Q5DEX_vqsbvsXv3QSM-j0mly6-y9fDJkCYxXbHVQEfl4uyIfm8HqGMtFpWYyiiT_Zk7OyDTADbdECYioxHkzTmA..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "运维智能体 AI SRE Agent|云智慧 Castrel AI 震撼来袭,21天免费试用抢先体验!",
+            "source_author": "",
+            "quote": "Castrel AI一个专为运维而生的 AI SRE AgentCastrel AI 21天免费试... 01智能告警分诊,平息告警风暴几百条告警同时炸开?别慌!...",
+            "reasoning": "",
+            "craap_score": 64.8,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9Kn3eNGgRuNfUqO8O2vB1d52EXKwmK9vSWpTTIR4-s4MoLCkP6NYuGDXQPSZFggfjmR_r7W8ZUgqddg_qw9GAxtrVL6GZ_AQeWPURxslpeHPNVUOOUZ72UJFsYKx_5ROjLtqFTcgZiturnHUfE7T7T90KcHfJL88ct6HKNU1ayBOAFV_3u-a3OQ..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "AgentOps:AI 智能体生产运维与多智能体协同全体系, 谷歌 AI Agents 课程 Day5《从原型到生产级产品》白皮书 Part2",
+            "source_author": "",
+            "quote": "生产环境中的运维你的智能体已上线.现在,关注点从开发转向了... 请参见 Agent Quality: Observability, Logging, Tracing, Evaluation, ...",
+            "reasoning": "",
+            "craap_score": 63.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9G6afj5yGG6NkFL6pMQAUOKvFz4rUIdnf4cGgCuI-wJtRQaU0tbif0ekTiga_DVpnjb3BLSKXymjJR4CWxQcS947nQhZBFLS4BBhAq25g5Fng7qlm-Biai9h5kHnBaSPy6_cM6SrjKtDV7fDda0USPwyn2Fh0b-waDNwLprTxCxlQL0Hr9Gyd3Q..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "海纳云Agent|设备运维智能体:让城市生命线从被动抢修转向预测养护",
+            "source_author": "",
+            "quote": "海纳云依托设备历史运行数据、实时在线数据、周边环境数据以及Know-how行业中枢,研发“设备运维智能体”,实现巡检、研判、...",
+            "reasoning": "",
+            "craap_score": 66.9,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 10,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_8",
+        "statement": "＂——爱德华·德·博诺引言2026年,运",
+        "evidence": [
+          {
+            "source_url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS8pb2y7NgOGrU4nIfWP30H2NcLIFxdKbBVqXa8Fplpd9WI03SmOOV4mLaxqrZH1spYvCY0UYo0s7YeQsH9aFTvc_bVsnkpu12SWs7aeJZWeDUapDWBmPQOtFITGDcDLUVW06Vq1egMHo4MOVcZQMA_zMDLN8gAi_1hxQEJmD87Y5bteBU2DxFoBEKEX6_cYNhrTSTzbf8mw6E_JcI-t4vz86Ebq8fk9diw..&amp;type=2&amp;query=%E8%BF%90%E7%BB%B4 Agent %E6%99%BA%E8%83%BD%E4%BD%93&amp;token=CF271F7F44162BB3CCCA94D22487BD7BCC25ED106AE5AAA8",
+            "source_domain": "link-shell:weixin",
+            "source_title": "深耕Agent智能体:运维人如何避免＂伪深耕＂陷阱?",
+            "source_author": "",
+            "quote": "＂——爱德华·德·博诺引言2026年,运",
+            "reasoning": "",
+            "craap_score": 64.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "AI SRE Agents: Autonomous Incident Response Design",
+        "evidence": [
+          {
+            "source_url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+            "source_domain": "appscale.blog",
+            "source_title": "AI SRE Agents: Autonomous Incident Response Design",
+            "source_author": "",
+            "quote": "AI SRE agents that autonomously resolve production incidents: the diagnose-and-remediate loop (gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done), why ",
+            "reasoning": "",
+            "craap_score": 57.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/alparn/sre-agent",
+            "source_domain": "github.com",
+            "source_title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+            "source_author": "",
+            "quote": "SRE Agent Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.",
+            "reasoning": "",
+            "craap_score": 69.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "AI SRE Incident Response Agent - GitHub",
+        "evidence": [
+          {
+            "source_url": "https://github.com/yaminooo666/ai-sre-incident-response-agent",
+            "source_domain": "github.com",
+            "source_title": "AI SRE Incident Response Agent - GitHub",
+            "source_author": "",
+            "quote": "A production-style LLM agent for safe and auditable incident remediation.LLM for intelligence. Backend for control. An AI-powered incident response system that retrieves operational knowledge, generat",
+            "reasoning": "",
+            "craap_score": 71.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+        "evidence": [
+          {
+            "source_url": "https://secops.qa/blog/llm-agent-incident-response-playbook/",
+            "source_domain": "secops.qa",
+            "source_title": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+            "source_author": "",
+            "quote": "LLM agent incident response playbook with phase-by-phase steps mapped to NIST IR and MITRE ATLAS - containment, eradication, recovery, forensics.",
+            "reasoning": "",
+            "craap_score": 58.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+        "evidence": [
+          {
+            "source_url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+            "source_domain": "anhtu.dev",
+            "source_title": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+            "source_author": "",
+            "quote": "A deep dive into AI SRE 2026: AI Agents that investigate and remediate production incidents autonomously. Four-layer architecture, autonomous RCA, the autonomy curve, blast-radius guardrails, the agen",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "PDF Intelligent Site Reliability Engineering: A Multi-agent LLM Framework ...",
+        "evidence": [
+          {
+            "source_url": "https://inass.org/wp-content/uploads/2025/09/2025123128-2.pdf",
+            "source_domain": "inass.org",
+            "source_title": "PDF Intelligent Site Reliability Engineering: A Multi-agent LLM Framework ...",
+            "source_author": "",
+            "quote": "This paper presents an Intelligent SRE Agent employing a novel multi-agent Large Language Model (LLM) framework for automated incident analysis, root cause determination, and diagnostic reporting.",
+            "reasoning": "",
+            "craap_score": 54.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+        "evidence": [
+          {
+            "source_url": "https://architecturediagram.ai/blog/ai-sre-architecture",
+            "source_domain": "architecturediagram.ai",
+            "source_title": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+            "source_author": "",
+            "quote": "AI SRE Architecture: How to Diagram Autonomous Incident Response Systems (2026) How to diagram an AI SRE (autonomous site reliability) architecture. Covers signal aggregation, root-cause agents, runbo",
+            "reasoning": "",
+            "craap_score": 59.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+        "evidence": [
+          {
+            "source_url": "https://middleware.io/blog/ai-sre-tools/",
+            "source_domain": "middleware.io",
+            "source_title": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+            "source_author": "",
+            "quote": "Compare 11 best AI SRE tools/agents in 2026 from OpsAI by Middleware to Datadog Bits AI. See features, pricing, & which tool fits your incident response workflow.",
+            "reasoning": "",
+            "craap_score": 53.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_20",
+        "statement": "AI SRE Agents in 2026: What They Can Really Do",
+        "evidence": [
+          {
+            "source_url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation",
+            "source_domain": "nerdleveltech.com",
+            "source_title": "AI SRE Agents in 2026: What They Can Really Do",
+            "source_author": "",
+            "quote": "AI SRE agents now triage and remediate incidents autonomously. See what Dynatrace, Datadog, and Azure shipped in 2026 — and why humans still approve the fix.",
+            "reasoning": "",
+            "craap_score": 52.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 19,
+    "total_claims": 11,
+    "verification_rate": 0.09,
+    "created_at": "2026-10-31T16:45:34.158042"
+  },
+  "reflections": [],
+  "used_engines": [
+    "sogou-weixin",
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

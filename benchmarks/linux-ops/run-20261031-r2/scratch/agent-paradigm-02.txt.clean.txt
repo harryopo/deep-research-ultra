@@ -1,0 +1,175 @@
+ 
+ Azure SRE Agent | Microsoft Azure 
+ This is the Trace Id: a384b9185e1cb734bb5223e750bb4f7a 
+ Skip to main content 
+ Azure 
+ Get to know Azure 
+ Microsoft as Customer Zero 
+ View all products (200+) 
+ Microsoft Foundry 
+ Azure Copilot 
+ GitHub Copilot 
+ Azure Kubernetes Service (AKS) 
+ Azure Cosmos DB 
+ Azure Database for PostgreSQL 
+ Azure Arc 
+ Microsoft Fabric 
+ Linux virtual machines in Azure 
+ Foundry Models 
+ Foundry Agent Service 
+ Foundry IQ 
+ Foundry Tools 
+ Foundry Control Plane 
+ Observability in Foundry Control Plane 
+ Azure OpenAI in Foundry Models 
+ Azure Speech in Foundry Tools 
+ Azure Machine Learning 
+ View all databases 
+ Azure Cosmos DB 
+ Azure DocumentDB 
+ Azure SQL 
+ Azure Database for PostgreSQL 
+ Azure Managed Redis 
+ Microsoft Fabric 
+ Azure Databricks 
+ Linux virtual machines in Azure 
+ Windows Server on Azure 
+ Azure Functions 
+ Azure Virtual Machine Scale Sets 
+ Azure API Management 
+ Azure Container Apps 
+ Azure Kubernetes Service (AKS) 
+ Azure Kubernetes Fleet Manager 
+ Azure Container Registry 
+ Azure Red Hat OpenShift 
+ Azure Container Instances 
+ Azure Container Storage 
+ Azure Arc 
+ Azure Local 
+ Microsoft Defender for Cloud 
+ Azure Monitor 
+ Microsoft Sentinel 
+ Azure Migrate 
+ View all solutions (40+) 
+ Cloud solutions for small and medium businesses 
+ Cloud migration and modernization center 
+ Data analytics for AI 
+ Azure Databases 
+ AI apps and agents 
+ Microsoft Marketplace 
+ Microsoft Sovereign Cloud 
+ AI apps and agents 
+ Responsible AI with Azure 
+ AI Infrastructure 
+ Data analytics for AI 
+ Machine learning operations (MLOps) 
+ Low-code application development on Azure 
+ Integration Services 
+ Serverless computing 
+ DevOps 
+ Migration and modernization center 
+ .NET apps migration 
+ Databases on Azure 
+ Linux on Azure 
+ Oracle on Azure 
+ SAP on the Microsoft Cloud 
+ Adaptive cloud 
+ High-performance computing (HPC) 
+ Infrastructure as a service (IaaS) 
+ Resiliency 
+ Azure Essentials 
+ Frontier Accelerate for Azure 
+ FinOps on Azure 
+ Microsoft Marketplace 
+ Azure pricing overview 
+ Create an Azure account 
+ Free Azure services 
+ Flexible purchase options 
+ Pricing calculator 
+ FinOps on Azure 
+ Maximize ROI from AI 
+ Azure savings plans 
+ Azure reservations 
+ Azure Hybrid Benefit 
+ Virtual Machines 
+ Azure SQL 
+ Microsoft Foundry 
+ Microsoft Fabric 
+ Azure Kubernetes Service (AKS) 
+ Microsoft Defender for Cloud 
+ View more 
+ Software Development Companies 
+ Microsoft Marketplace 
+ Find a partner 
+ Resources for Azure partners 
+ Get started with Azure 
+ Customer stories 
+ Analyst reports, white papers, and e-books 
+ Videos 
+ Learn more about cloud computing 
+ Documentation 
+ Explore Azure portal 
+ Developer resources 
+ Quickstart templates 
+ Resources for startups 
+ Developer community 
+ Students 
+ Azure for partners 
+ Blog 
+ Events and Webinars 
+ Learn 
+ Support 
+ Contact Sales 
+ Get started with Azure 
+ Sign in 
+ Get started with Azure SRE Agent with a 30-day trial and no always-on charges. Learn more Azure SRE Agent</h1> "> Azure SRE Agent Automate incident response and eliminate operational toil with an autonomous agent that diagnoses issues, orchestrates mitigations, and optimizes cloud operations with intelligent precision. Get started with Azure OVERVIEW Overview Features Security Pricing Related Products Resources FAQ Next steps Get started with Azure  Overview Reimagine incident response and operational excellence with an agentic AI solution</h2> "> Reimagine incident response and operational excellence with an agentic AI solution Help developers and site reliability engineers (SREs) minimize alert fatigue with a collaborative, intelligent agent that maintains systems reliability while reducing manual intervention. Reduce operational toil Empower engineering resources to focus on developing new features and enhancing existing systems by offloading mundane tasks to the agent. Automate repetitive and manual tasks such as monitoring production systems around the clock, responding to incidents in real time, and autonomously troubleshooting issues as they arise. Boost application uptime Proactively enhance application availability by identifying and mitigating disruptions. Minimize downtime costs and lower mean time to resolution (MTTR) with Azure SRE Agent. With human oversight, SRE Agent learns and helps overcome novel issues quickly. Optimize operational costs Optimize resource usage in cloud environments with SRE agents that automate monitoring, incident response, and root cause analysis, reducing waste and operational costs. FEATURES Amplify the impact of your operations team using intelligent automation</h2> "> Amplify the impact of your operations team using intelligent automation Accelerate root-cause analysis Automate deep, multilayer investigations across apps, platform, and infrastructure. The SRE Agent correlates telemetry, tests hypotheses, and explains root cause clearly—cutting MTTR, reducing on call toil, and delivering consistent, expert-level diagnostics at scale. Enhance incident response Capture and reuse operational knowledge from every incident. The SRE Agent surfaces past resolutions, runbooks, and learned context in real time so teams avoid repeated work, eliminate blind spots, and respond faster with higher confidence as the system continuously improves. Automate mitigation Choose how autonomous the agent should be. From human-reviewed recommendations to fully automated responses, the SRE Agent executes safe mitigations within guardrails—reducing manual effort, accelerating recovery, and preserving governance, compliance, and operational control. Tailor to your organizational practices Adapt the SRE Agent to your environment with custom subagents. Integrate tools, encode best practices, connect knowledge sources, and automate workflows so the agent behaves like your own expert—accelerating response while aligning to internal standards and processes. Gain intelligent insights Move from reactive firefighting to preventive reliability engineering. The SRE Agent detects emerging risks, misconfigurations, and trends early, prioritizes what matters, and provides actionable fixes to prevent outages, improve resilience, and reduce cost of failure. Collaborate with GitHub Copilot Turn operational insights into lasting code fixes. The SRE Agent opens contextual GitHub issues and Copilot proposes targeted patches, helping teams eliminate root causes, reduce repeat incidents, and accelerate delivery with a closed loop DevOps workflow. Connect to external MCP servers Unify your SRE ecosystem with an extensible agentic platform. Azure SRE Agent connects observability, DevOps, incident, and knowledge tools via Model Context Protocol (MCP), acting as the intelligence layer that integrates existing systems, avoids lock-in, and scales with your operations. Extend any operational workflow Turn Azure SRE Agent into the operational brain of your environment. Extend workflows with custom MCP servers, unify signals across hybrid and multicloud systems, and automate diagnosis and mitigation—amplifying reliability without rebuilding tools or processes. Security Embedded security and compliance</h2> "> Embedded security and compliance 34,000 Full-time equivalent engineers dedicated to security initiatives at Microsoft. Learn more 15,000 Partners with specialized security expertise.   Learn more >100 Compliance certifications, including over 50 specific to global regions and countries. Learn more Learn more about security on Azure Pricing Scalable,&nbsp;usage-based billing</h3> "> Scalable, usage-based billing Azure Agent Unit (AAU) measures the work of Azure-hosted autonomous agents, like the SRE Agent. AAUs are billed on a pay-as-you-go basis. The SRE Agent charge includes two components: a fixed, always-on flow for continuous monitoring and a usage-based active flow for incident mitigation and other tasks where the AI is actively engaged. Total cost is a combination of the fixed baseline cost and incremental usage-based costs.   New customers can evaluate Azure SRE Agent with a 30-day trial for up to three agents, with always-on charges waived during the trial and only consumption charges incurred when the agents perform work. See Azure SRE Agent pricing RELATED PRODUCTS Azure&nbsp;products work better together</h2> "> Azure products work better together Enhance reliability, scalability, and efficiency of your applications on Azure. Previous Slide Next Slide Azure Kubernetes Service Deploy and scale containers on managed Kubernetes. Learn more Azure App Service Quickly and easily create powerful cloud apps for web and mobile. Learn more Azure Container Apps Deploy modern apps and microservices using serverless containers. Learn more Azure Functions Design serverless apps in the language of your choice while focusing on business logic. Learn more Azure Monitor Gain full observability into your applications, infrastructure, and network. Learn more Agentic DevOps Use tools and services from Azure and GitHub to deliver continuous innovation and value to your users. Learn more Back to RELATED PRODUCTS carousel CUSTOMER STORIES See how customers are innovating with Azure SRE Agent</h2> "> See how customers are innovating with Azure SRE Agent Previous Slide Next Slide "Placeholder" Products Azure Data Factory Dynamics 365 Customer Service Microsoft Power Platform Read the story Back to SUCCESS STORIES section Resources Get started with Azure SRE Agent</h2> "> Get started with Azure SRE Agent News and learning Demos and tutorials Community Previous Next Previous Slide Next Slide Azure SRE Agent documentation</h3> "> Learn Azure SRE Agent documentation Explore the product overview, key features, and sample tutorials. Learn more Blog Azure SRE Agent blog Learn how SRE Agent makes it easier to sustain production cloud environments. Read the blog Blog Introducing agentic DevOps Discover how software development is evolving with GitHub Copilot and Microsoft Azure. Read the blog Back to carousel navigation controls Previous Slide Next Slide Diagnose your first incident</h3> "> Demo Diagnose your first incident Learn how to create an agent and connect it to your resources to maintain optimal application performance. Learn more Tutorial Customize with subagents Explore common scenarios and configuration patterns to help you maximize the value of subagent builder for your operations. Learn more Tutorial Extend with custom MCP servers Integrate with remote services that expose MCP-compatible APIs to access domain-specific tools and knowledge sources beyond the built-in integrations. Learn more Back to carousel navigation controls Previous Slide Next Slide Azure SRE Agent GitHub Repository</h3> "> GitHub repo Azure SRE Agent GitHub Repository Explore the repository managed by the Azure SRE Agent team and connect with our community on GitHub. Learn more Azure SRE Agent on YouTube</h3> "> Videos Azure SRE Agent on YouTube Explore technical videos, content, and updates from the Azure SRE Agent team. Follow the channel Join Azure SRE Agent community on X</h3> "> Social Join Azure SRE Agent community on X Discover technical content and get updates from the Azure SRE Agent team. Follow us Azure SRE Agent community hub</h3> "> Discussions Azure SRE Agent community hub Connect with the wider SRE community to exchange practical guides and share effective strategies. Start a discussion Back to Resources - Community carousel Back to tabs FAQ Frequently asked questions Expand all Collapse all 01/ What is Azure SRE Agent? Azure SRE Agent is an AI-powered service that helps operations teams monitor, diagnose, and resolve issues in Azure-hosted applications to improve reliability, performance, and operational efficiency. Learn more 02/ How does Azure SRE Agent work? Azure SRE Agent is an always-on AI reliability service that connects to your Azure resources, telemetry, runbooks, and incident tools. It continuously monitors health, investigates alerts using logs, metrics, and dependency context, and it performs explainable root cause analysis. The agent recommends or executes mitigations—such as restart, scale, or rollback—within policy guardrails and human approval. Learn more 03/ What are the benefits of using Azure SRE Agent? Azure SRE Agent helps organizations reduce MTTR and operational toil while scaling reliability and consistency. It standardizes incident response, reinforces best practices and runbooks, and improves SLA adherence through proactive detection and safe automation. It strengthens governance, auditability, and the DevOps feedback loop by using built-in and custom MCP servers to extend its capabilities with Azure Monitor, ServiceNow, PagerDuty, GitHub, and other external services. Learn more 04/ Where can I learn more about Azure SRE Agent? Explore the product documentation to learn more about SRE Agent. Learn more 05/ What is the pricing for Azure SRE Agent? Each agent is billed at 4 Azure Agent Units per hour as the baseline cost. Each task the agent executes is billed at an additional 0.25 Azure Agent Units per second as usage-based cost. Total cost is a combination of the fixed baseline cost and incremental usage-based costs. Please refer to the pricing page for the unit price of Azure Agent Unit in your region. New customers can evaluate Azure SRE Agent with a 30-day trial for up to three agents, with always-on charges waived during the trial and only consumption based charges incurred when the agents perform work. Learn more 06/ What is an Azure Agent Unit (AAU)? Azure Agent Unit (AAU) is a standardized consumption unit that represents the agentic work performed by Azure-hosted autonomous agents, including the Azure SRE Agent. Learn more Next steps Choose the Azure account that’s right for you</h3> "> Choose the Azure account that’s right for you Pay as you go or try Azure free for up to 30 days. Get started with Azure Explore Azure Portal 
+ What is Azure? 
+ Get started with Azure 
+ Global infrastructure 
+ Datacenter regions 
+ Trust your cloud 
+ Azure Essentials 
+ Customer stories 
+ Products 
+ Azure pricing 
+ Free Azure services 
+ Flexible purchase options 
+ FinOps on Azure 
+ Maximize ROI from AI 
+ Solutions 
+ Resources for accelerating growth 
+ Solution architectures 
+ Support 
+ Azure demo and live Q&A 
+ Software Development Companies 
+ Microsoft Marketplace 
+ Find a partner 
+ Documentation 
+ Blog 
+ Developer resources 
+ Students 
+ Events and Webinars 
+ Analyst reports, white papers, and e-books 
+ Videos 
+ What is cloud computing? 
+ What is multicloud? 
+ What is machine learning? 
+ What is deep learning? 
+ What is AIaaS? 
+ What are LLMs? 
+ What is a container? 
+ What is RAG? 
+ English (United States) 
+ Your Privacy Choices Opt-Out Icon 
+ Your Privacy Choices 
+ Consumer Health Privacy 
+ Sitemap 
+ Contact Microsoft 
+ Privacy 
+ Manage cookies 
+ Terms of use 
+ Trademarks 
+ Safety & eco 
+ Recycling 
+ About our ads 
+ #chatEngagement { color: #fff; background-color: #006abb; border: 1px solid #0078d4; border-radius: 4px; display: inline-block; font-size: 14px; font-weight: 600; padding: 10px 16px; } #chatEngagement:hover, #chatEngagement:active { text-decoration: underline; } #chatDisengagement { color: #0062ad; display: inline-block; font-size: 14px; font-weight: 600; padding-right: 1em; position: relative; text-decoration: none; border: none; background-color: transparent; } #chatEngagement:focus { outline: 1px solid #fff; outline-offset: -4px; text-decoration: underline; } #chatDisengagement:after { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 1L9 6L4 11' stroke='%230062ad'/%3E%3C/svg%3E"); content: ' '; height: 12px; width: 12px; display: inline-flex; vertical-align: middle; margin-left: .2em; transition: all .2s ease-in-out; position: absolute; bottom: -6px; background-color: transparent; } #chatDisengagement:focus { outline-offset: 10px; } #lp-iframe-container { border: 0; bottom: 0; box-shadow: 0 5px 15px 0 #00000033; height: 500px; left: auto !important; min-width: 300px; max-width: 350px; padding: 0; position: fixed; right: 0; top: auto !important; z-index: 1031; } #iFrame { height: 100%; width: 100%; border: 0; } #proactive-chat-dialog { position: fixed; z-index: 10400; bottom: -24px; right: 11px; } #proactive-chat-dialog .chatContainer { min-width: 272px; height: 277px; color: #000; line-height: 0; position: relative; border: 0 !important; background-repeat: no-repeat !important; background-color: #fff !important; margin: auto; padding: 12px; background-size: contain !important; box-shadow: 0 2.8px 2.2px rgba(0, 0, 0, 0.034), 0 6.7px 5.3px rgba(0, 0, 0, 0.048), 0 12.5px 10px rgba(0, 0, 0, 0.06), 0 22.3px 17.9px rgba(0, 0, 0, 0.072), 0 41.8px 33.4px rgba(0, 0, 0, 0.086), 0 100px 80px rgba(0, 0, 0, 0.12); } #proactive-chat-dialog .chatContainer .chat-cta { text-align: center; font-size: 24px; font-weight: 600; position: relative; top: 160px; } #proactive-chat-dialog .chatContainer .chat-buttons { position: relative; top: 185px; width: 100%; display: flex; gap: 1em; justify-content: center; flex-direction: column; } #proactive-chat-dialog .chatContainer .chat-buttons .arrow-link { width: auto; margin: auto; } #proactive-chat-dialog .chatContainer .chat-buttons .arrow-link:after { bottom: -6px; } @media only screen and (min-width: 33.75em) { #proactive-chat-dialog .chatContainer .chat-buttons { top: 200px; flex-direction: row; } } </style> <div id="proactive-chat-dialog" class="proactive-chat-hidden"> <div class="chatContainer" style="background: url('{{module.bg-img-src}}') no-repeat top left" > <div class="chat-cta">{{module.heading}}</div> <div class="chat-buttons"> <button type="button" id="chatEngagement" aria-label="{{chat-engagement.aria-label}}" class="button button--primary01 lp-chatnow" data-lp-event="click" data-bi-id="expand-chat" data-bi-an="chat" data-bi-chtid="azure chat 1" data-bi-chtnm="live person proactive chat" data-bi-bhvr="16" data-bi-tn="button button--primary01 lp-chatnow" > {{chat-engagement.btn-txt}} </button> <button type="button" id="chatDisengagement" aria-label="{{chat-disengagement.aria-label}}" class="arrow-link lp-nothanks" data-lp-event="close" data-bi-id="collapse-chat" data-bi-an="chat" data-bi-chtid="azure chat 1" data-bi-chtnm="live person proactive chat" data-bi-tn="arrow-link lp-nothanks" > {{chat-disengagement.btn-txt}} </button> </div> </div> </div> '/> 

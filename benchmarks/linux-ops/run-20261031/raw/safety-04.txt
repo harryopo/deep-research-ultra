@@ -1,0 +1,86 @@
+URL: https://aisel.aisnet.org/acis2025/238/
+Fetched: 2026-10-31 (本会话)
+Method: curl -sL 抓取 HTML 后做纯文本化(去 script/style)，整页文本存档
+用途: 供 ledger/safety.json 中『』逐字引文回源核对；维度=可靠性安全边界
+说明: ACIS 2025 Proceedings 摘要页
+------------------------------------------------------------
+"Navigating the Complexities of Human Oversight for AI: Identifying Cha" by Chikaodi Uba and Tilo Böhmann
+Home
+Search
+Browse All Content
+My Account
+About
+Digital Commons Network™
+Skip to main content
+eLibrary Home
+AIS Home
+eLibrary Login
+Join AIS
+New! AI Assistant
+ 
+Home
+>
+CHAPTERS
+>
+ACIS
+>
+ACIS2025
+>
+238
+ACIS 2025 Proceedings
+ 
+Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities
+Authors
+Chikaodi Uba, University of HamburgFollow
+Tilo Böhmann, University of Hamburg
+Abstract
+Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant challenges in ensuring safe, accountable, and compliant operation. Human oversight has emerged as a critical measure to mitigate AI risks, further emphasized by regulatory mandates like the EU AI Act; yet effective implementation remains underexplored. Employing a socio-technical lens, this research investigates the key challenges organizations face when establishing human oversight mechanisms and identifies essential system and managerial capabilities required for effective human oversight. Drawing on a systematic literature review, we categorize these challenges and IT governance-related capabilities, providing a framework to guide practitioners and researchers in analysing organizational setups and readiness for the introduction of human oversight as a key AI governance mechanism.
+Recommended Citation
+Uba, Chikaodi and Böhmann, Tilo, "Navigating the Complexities of Human Oversight for AI:
+Identifying Challenges and IT Governance-related
+Capabilities" (2025). ACIS 2025 Proceedings. 238.
+https://aisel.aisnet.org/acis2025/238
+Download
+DOWNLOADS
+Since February 09, 2026
+Share
+COinS
+ 
+ 
+ 
+Search
+Enter search terms:
+Select context to search:
+in this series
+in this repository
+across all repositories
+Advanced Search
+Notify me via email or RSS
+Links
+Join AIS
+ACIS 2025 Website
+Browse
+All Content
+Authors
+JAIS
+CAIS
+TRR
+THCI
+MISQE
+PAJAIS
+ITD
+Author Corner
+eLibrary FAQ
+Links
+ACIS 2025 Website
+ 
+Elsevier - Digital Commons
+Home |
+About |
+FAQ |
+My Account |
+Accessibility Statement
+Privacy
+Copyright

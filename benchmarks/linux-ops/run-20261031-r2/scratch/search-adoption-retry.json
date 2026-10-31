@@ -1,0 +1,821 @@
+{
+  "query": "AIOps 企业落地 成熟度 挑战",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Enterprise AI Adoption Challenges: A 2026 Playbook - MLflow",
+      "url": "https://mlflow.org/articles/common-enterprise-ai-adoption-challenges/",
+      "content": "Aug 7, 2026 · Discover how to navigate common challenges in enterprise AI adoption. Overcome data, governance, and ROI hurdles with actionable insights.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 56.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption survey challenges deployment"
+    },
+    {
+      "title": "A Joint Study of the Challenges, Opportunities, and Roadmap ...",
+      "url": "https://dl.acm.org/doi/full/10.1145/3625289",
+      "content": "We analyze the open issues, opportunities, and future trends organizations face when implementing MLOps and AIOps. Then, the frameworks and architectures that promote these paradigms are presented, as are the different fields in which they are being utilized.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 33.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 64.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption survey challenges deployment"
+    },
+    {
+      "title": "Top Challenges in Implementing AIOps: Insights from TheAIOps ...",
+      "url": "https://www.theaiops.com/top-challenges-in-implementing-aiops-insights-from-theaiops-com/",
+      "content": "Aug 11, 2026 · This guide breaks down the primary technical, operational, and organizational challenges of AIOps implementation, providing practical strategies to help your team navigate the path to intelligent IT operations.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 75.0,
+        "total": 52.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption survey challenges deployment"
+    },
+    {
+      "title": "Overcoming AIOps Implementation Challenges: An Enterprise ...",
+      "url": "https://aiopsschool.com/blog/overcoming-aiops-implementation-challenges-an-enterprise-guide/",
+      "content": "Aug 5, 2026 · In this comprehensive guide, we examine the top challenges in implementing AIOps and outline practical, field-tested solutions to ensure your enterprise adoption succeeds.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 65.0,
+        "total": 57.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption survey challenges deployment"
+    },
+    {
+      "title": "New IBM Study Finds CIOs and CTOs Face Growing AI Control Gap ...",
+      "url": "https://newsroom.ibm.com/2026-06-08-new-ibm-study-finds-cios-and-ctos-face-growing-ai-control-gap-as-enterprise-deployment-scales",
+      "content": "Jun 8, 2026 · A new IBM IBV study reveals that as AI moves from experimentation to enterprise-wide deployment, two-thirds of surveyed CIOs and CTOs report being held accountable for AI systems they do not fully control, while governance struggles to keep pace at scale.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 35.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 48.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption survey challenges deployment"
+    },
+    {
+      "title": "Nearly 60% of firms yet to move AI beyond pilots as ... - Mint",
+      "url": "https://www.livemint.com/technology/nearly-60-of-firms-yet-to-move-ai-beyond-pilots-as-deployment-remains-key-challenge-report-11793157436353.html",
+      "content": "3 days ago · “Nearly 60% of organizations surveyed by Citi remain in the exploration or pilot phase,” the report said, identifying enterprise-wide deployment as the main challenge facing businesses.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 35.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 47.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption survey challenges deployment"
+    },
+    {
+      "title": "The Future of IT Operations in the AI Era | Riverbed Global ...",
+      "url": "https://www.riverbed.com/aiops-survey25/",
+      "content": "Is your IT team prepared for an AI-driven future? 1,200 leaders and technical specialists share their views on AI in IT Operations (AIOps), including challenges, tools, standards, and strategies.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 43.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption survey challenges deployment"
+    },
+    {
+      "title": "智能（汉语词语）_百度百科",
+      "url": "https://baike.baidu.com/item/%E6%99%BA%E8%83%BD/66637",
+      "content": "本词条由 “科普中国”科学百科词条编写与应用工作项目 审核 。 智能，是 智力 和 能力 的总称，中国古代思想家一般把 智 与 能 看做是 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "Apple 智能即将登陆中国 - Apple (中国大陆)",
+      "url": "https://www.apple.com.cn/newsroom/2026/10/apple-intelligence-features-are-coming-to-users-in-china/",
+      "content": "12 小时之前 · 加利福尼亚州，库比提诺 Apple 今日宣布，首批旨在进一步提升 iPhone 用户体验的 Apple 智能功能即将在中国推出。 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 42.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-01",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "智能是什么？ - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/659376420",
+      "content": "2023年10月3日 · 智能，不是Chat GPT，也不是人工智能，作为一个概念和领域，智能是跨学科、跨领域、跨文化、跨文明的。 它需 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 24.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2023-10-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "人工智能（智能科学与技术专业术语）_百度百科",
+      "url": "https://baike.baidu.com/item/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/9180",
+      "content": "人工智能（Artificial Intelligence，缩写AI）是研究、开发用于模拟、延伸和扩展人的智能的理论、方法、技术及应用系统的一门新技术 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "智能到底是什么？我们该如何定义智能？ - 知乎",
+      "url": "https://www.zhihu.com/question/605270483",
+      "content": "今天咱们试着潜入智能的最深处，讨论三个层层递进的话题： 1、用“显微镜”看，智能的微观结构究竟是什么？ 2、什么东西在决定“智 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 29.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-10-31",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "到底什么是智能？ - 知乎",
+      "url": "https://www.zhihu.com/question/350758705",
+      "content": "2019年10月14日 · 智能 (intelligence) 智能及智能的本质是古今中外许多哲学家、脑科学家一直在努力探索和研究的问题，但至今仍然 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 18.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2019-10-14",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "智能的本质：人工智能与人类智能 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/269284598",
+      "content": "2026年9月23日 · 最后，在 “通用人工智能” （Artificial General Intelligence，AGI）之后，就是 “超级人工智能” （Artificial Super …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-09-23",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "《智能时代》_CCTV节目官网-纪录片_央视网 (cctv.com)",
+      "url": "https://tv.cctv.com/2023/05/16/VIDARY6np5S18haPpAu2cTJm230516.shtml",
+      "content": "2023年5月16日 · 该片旨在国际视野下，探究并且科普人工智能技术如何打开了全新的智能时代，讲述人与机器共存、相融的进程中， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 42.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2023-05-16",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "人工智能发展报告",
+      "url": "http://www.caict.ac.cn/kxyj/qwfb/bps/202412/P020241210548865982463.pdf",
+      "content": "2024年12月6日 · 在此背景下,我院发布《人工智能发展报告(2024年)》,旨在总结梳理人工智能技术创新方向、产业升级重点、行业落 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 44.2,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2024-12-06",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    },
+    {
+      "title": "国务院关于深入实施“人工智能+”行动的意见__2025年第25号 ...",
+      "url": "https://www.gov.cn/gongbao/2025/issue_12266/202509/content_7039598.html",
+      "content": "2025年8月21日 · 为深入实施“人工智能+”行动，推动人工智能与经济社会各行业各领域广泛深度融合，重塑人类生产生活范式，促进生 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-08-21",
+      "author": "",
+      "engine": "bing-html",
+      "query": "智能运维 成熟度 信通院 企业"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 企业落地 成熟度 挑战",
+    "verified_claims": [
+      {
+        "id": "claim_9",
+        "statement": "智能（汉语词语）_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/%E6%99%BA%E8%83%BD/66637",
+            "source_domain": "baidu.com",
+            "source_title": "智能（汉语词语）_百度百科",
+            "source_author": "",
+            "quote": "本词条由 “科普中国”科学百科词条编写与应用工作项目 审核 。 智能，是 智力 和 能力 的总称，中国古代思想家一般把 智 与 能 看做是 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/9180",
+            "source_domain": "baidu.com",
+            "source_title": "人工智能（智能科学与技术专业术语）_百度百科",
+            "source_author": "",
+            "quote": "人工智能（Artificial Intelligence，缩写AI）是研究、开发用于模拟、延伸和扩展人的智能的理论、方法、技术及应用系统的一门新技术 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.zhihu.com/question/350758705",
+            "source_domain": "zhihu.com",
+            "source_title": "到底什么是智能？ - 知乎",
+            "source_author": "",
+            "quote": "2019年10月14日 · 智能 (intelligence) 智能及智能的本质是古今中外许多哲学家、脑科学家一直在努力探索和研究的问题，但至今仍然 …",
+            "reasoning": "",
+            "craap_score": 18.8,
+            "published_date": "2019-10-14"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/269284598",
+            "source_domain": "zhihu.com",
+            "source_title": "智能的本质：人工智能与人类智能 - 知乎",
+            "source_author": "",
+            "quote": "2026年9月23日 · 最后，在 “通用人工智能” （Artificial General Intelligence，AGI）之后，就是 “超级人工智能” （Artificial Super …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-09-23"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/269284598",
+            "source_domain": "zhihu.com",
+            "source_title": "智能的本质：人工智能与人类智能 - 知乎",
+            "source_author": "",
+            "quote": "2026年9月23日 · 最后，在 “通用人工智能” （Artificial General Intelligence，AGI）之后，就是 “超级人工智能” （Artificial Super …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-09-23"
+          },
+          {
+            "source_url": "https://tv.cctv.com/2023/05/16/VIDARY6np5S18haPpAu2cTJm230516.shtml",
+            "source_domain": "cctv.com",
+            "source_title": "《智能时代》_CCTV节目官网-纪录片_央视网 (cctv.com)",
+            "source_author": "",
+            "quote": "2023年5月16日 · 该片旨在国际视野下，探究并且科普人工智能技术如何打开了全新的智能时代，讲述人与机器共存、相融的进程中， …",
+            "reasoning": "",
+            "craap_score": 42.5,
+            "published_date": "2023-05-16"
+          },
+          {
+            "source_url": "http://www.caict.ac.cn/kxyj/qwfb/bps/202412/P020241210548865982463.pdf",
+            "source_domain": "ac.cn",
+            "source_title": "人工智能发展报告",
+            "source_author": "",
+            "quote": "2024年12月6日 · 在此背景下,我院发布《人工智能发展报告(2024年)》,旨在总结梳理人工智能技术创新方向、产业升级重点、行业落 …",
+            "reasoning": "",
+            "craap_score": 44.2,
+            "published_date": "2024-12-06"
+          },
+          {
+            "source_url": "http://www.caict.ac.cn/kxyj/qwfb/bps/202412/P020241210548865982463.pdf",
+            "source_domain": "ac.cn",
+            "source_title": "人工智能发展报告",
+            "source_author": "",
+            "quote": "2024年12月6日 · 在此背景下,我院发布《人工智能发展报告(2024年)》,旨在总结梳理人工智能技术创新方向、产业升级重点、行业落 …",
+            "reasoning": "",
+            "craap_score": 44.2,
+            "published_date": "2024-12-06"
+          },
+          {
+            "source_url": "https://www.gov.cn/gongbao/2025/issue_12266/202509/content_7039598.html",
+            "source_domain": "gov.cn",
+            "source_title": "国务院关于深入实施“人工智能+”行动的意见__2025年第25号 ...",
+            "source_author": "",
+            "quote": "2025年8月21日 · 为深入实施“人工智能+”行动，推动人工智能与经济社会各行业各领域广泛深度融合，重塑人类生产生活范式，促进生 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2025-08-21"
+          },
+          {
+            "source_url": "https://www.gov.cn/gongbao/2025/issue_12266/202509/content_7039598.html",
+            "source_domain": "gov.cn",
+            "source_title": "国务院关于深入实施“人工智能+”行动的意见__2025年第25号 ...",
+            "source_author": "",
+            "quote": "2025年8月21日 · 为深入实施“人工智能+”行动，推动人工智能与经济社会各行业各领域广泛深度融合，重塑人类生产生活范式，促进生 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2025-08-21"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 7,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "智能是什么？ - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/659376420",
+            "source_domain": "zhihu.com",
+            "source_title": "智能是什么？ - 知乎",
+            "source_author": "",
+            "quote": "2023年10月3日 · 智能，不是Chat GPT，也不是人工智能，作为一个概念和领域，智能是跨学科、跨领域、跨文化、跨文明的。 它需 …",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-10-03"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/659376420",
+            "source_domain": "zhihu.com",
+            "source_title": "智能是什么？ - 知乎",
+            "source_author": "",
+            "quote": "2023年10月3日 · 智能，不是Chat GPT，也不是人工智能，作为一个概念和领域，智能是跨学科、跨领域、跨文化、跨文明的",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-10-03"
+          },
+          {
+            "source_url": "https://www.zhihu.com/question/605270483",
+            "source_domain": "zhihu.com",
+            "source_title": "智能到底是什么？我们该如何定义智能？ - 知乎",
+            "source_author": "",
+            "quote": "今天咱们试着潜入智能的最深处，讨论三个层层递进的话题： 1、用“显微镜”看，智能的微观结构究竟是什么？ 2、什么东西在决定“智 …",
+            "reasoning": "",
+            "craap_score": 29.0,
+            "published_date": "2026-10-31"
+          },
+          {
+            "source_url": "https://www.zhihu.com/question/350758705",
+            "source_domain": "zhihu.com",
+            "source_title": "到底什么是智能？ - 知乎",
+            "source_author": "",
+            "quote": "2019年10月14日 · 智能 (intelligence) 智能及智能的本质是古今中外许多哲学家、脑科学家一直在努力探索和研究的问题，但至今仍然 …",
+            "reasoning": "",
+            "craap_score": 18.8,
+            "published_date": "2019-10-14"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.95,
+        "independent_sources": 3,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Enterprise AI Adoption Challenges: A 2026 Playbook - MLflow",
+        "evidence": [
+          {
+            "source_url": "https://mlflow.org/articles/common-enterprise-ai-adoption-challenges/",
+            "source_domain": "mlflow.org",
+            "source_title": "Enterprise AI Adoption Challenges: A 2026 Playbook - MLflow",
+            "source_author": "",
+            "quote": "Aug 7, 2026 · Discover how to navigate common challenges in enterprise AI adoption. Overcome data, governance, and ROI hurdles with actionable insights.",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "A Joint Study of the Challenges, Opportunities, and Roadmap ...",
+        "evidence": [
+          {
+            "source_url": "https://dl.acm.org/doi/full/10.1145/3625289",
+            "source_domain": "acm.org",
+            "source_title": "A Joint Study of the Challenges, Opportunities, and Roadmap ...",
+            "source_author": "",
+            "quote": "We analyze the open issues, opportunities, and future trends organizations face when implementing MLOps and AIOps. Then, the frameworks and architectures that promote these paradigms are presented, as",
+            "reasoning": "",
+            "craap_score": 64.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Top Challenges in Implementing AIOps: Insights from TheAIOps ...",
+        "evidence": [
+          {
+            "source_url": "https://www.theaiops.com/top-challenges-in-implementing-aiops-insights-from-theaiops-com/",
+            "source_domain": "theaiops.com",
+            "source_title": "Top Challenges in Implementing AIOps: Insights from TheAIOps ...",
+            "source_author": "",
+            "quote": "Aug 11, 2026 · This guide breaks down the primary technical, operational, and organizational challenges of AIOps implementation, providing practical strategies to help your team navigate the path to i",
+            "reasoning": "",
+            "craap_score": 52.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Overcoming AIOps Implementation Challenges: An Enterprise ...",
+        "evidence": [
+          {
+            "source_url": "https://aiopsschool.com/blog/overcoming-aiops-implementation-challenges-an-enterprise-guide/",
+            "source_domain": "aiopsschool.com",
+            "source_title": "Overcoming AIOps Implementation Challenges: An Enterprise ...",
+            "source_author": "",
+            "quote": "Aug 5, 2026 · In this comprehensive guide, we examine the top challenges in implementing AIOps and outline practical, field-tested solutions to ensure your enterprise adoption succeeds.",
+            "reasoning": "",
+            "craap_score": 57.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "New IBM Study Finds CIOs and CTOs Face Growing AI Control Gap ...",
+        "evidence": [
+          {
+            "source_url": "https://newsroom.ibm.com/2026-06-08-new-ibm-study-finds-cios-and-ctos-face-growing-ai-control-gap-as-enterprise-deployment-scales",
+            "source_domain": "ibm.com",
+            "source_title": "New IBM Study Finds CIOs and CTOs Face Growing AI Control Gap ...",
+            "source_author": "",
+            "quote": "Jun 8, 2026 · A new IBM IBV study reveals that as AI moves from experimentation to enterprise-wide deployment, two-thirds of surveyed CIOs and CTOs report being held accountable for AI systems they do",
+            "reasoning": "",
+            "craap_score": 48.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Nearly 60% of firms yet to move AI beyond pilots as ... - Mint",
+        "evidence": [
+          {
+            "source_url": "https://www.livemint.com/technology/nearly-60-of-firms-yet-to-move-ai-beyond-pilots-as-deployment-remains-key-challenge-report-11793157436353.html",
+            "source_domain": "livemint.com",
+            "source_title": "Nearly 60% of firms yet to move AI beyond pilots as ... - Mint",
+            "source_author": "",
+            "quote": "3 days ago · “Nearly 60% of organizations surveyed by Citi remain in the exploration or pilot phase,” the report said, identifying enterprise-wide deployment as the main challenge facing businesses.",
+            "reasoning": "",
+            "craap_score": 47.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "3 days ago · “Nearly 60% of organizations surveyed by Citi remain in the exploration or pilot phase,” the report said, identifying enterprise-wide deployment as the main challenge facing businesses",
+        "evidence": [
+          {
+            "source_url": "https://www.livemint.com/technology/nearly-60-of-firms-yet-to-move-ai-beyond-pilots-as-deployment-remains-key-challenge-report-11793157436353.html",
+            "source_domain": "livemint.com",
+            "source_title": "Nearly 60% of firms yet to move AI beyond pilots as ... - Mint",
+            "source_author": "",
+            "quote": "3 days ago · “Nearly 60% of organizations surveyed by Citi remain in the exploration or pilot phase,” the report said, identifying enterprise-wide deployment as the main challenge facing businesses",
+            "reasoning": "",
+            "craap_score": 47.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "The Future of IT Operations in the AI Era | Riverbed Global ...",
+        "evidence": [
+          {
+            "source_url": "https://www.riverbed.com/aiops-survey25/",
+            "source_domain": "riverbed.com",
+            "source_title": "The Future of IT Operations in the AI Era | Riverbed Global ...",
+            "source_author": "",
+            "quote": "Is your IT team prepared for an AI-driven future? 1,200 leaders and technical specialists share their views on AI in IT Operations (AIOps), including challenges, tools, standards, and strategies.",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Apple 智能即将登陆中国 - Apple (中国大陆)",
+        "evidence": [
+          {
+            "source_url": "https://www.apple.com.cn/newsroom/2026/10/apple-intelligence-features-are-coming-to-users-in-china/",
+            "source_domain": "apple.com.cn",
+            "source_title": "Apple 智能即将登陆中国 - Apple (中国大陆)",
+            "source_author": "",
+            "quote": "12 小时之前 · 加利福尼亚州，库比提诺 Apple 今日宣布，首批旨在进一步提升 iPhone 用户体验的 Apple 智能功能即将在中国推出。 …",
+            "reasoning": "",
+            "craap_score": 42.0,
+            "published_date": "2026-10-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "《智能时代》_CCTV节目官网-纪录片_央视网 (cctv.com)",
+        "evidence": [
+          {
+            "source_url": "https://tv.cctv.com/2023/05/16/VIDARY6np5S18haPpAu2cTJm230516.shtml",
+            "source_domain": "cctv.com",
+            "source_title": "《智能时代》_CCTV节目官网-纪录片_央视网 (cctv.com)",
+            "source_author": "",
+            "quote": "2023年5月16日 · 该片旨在国际视野下，探究并且科普人工智能技术如何打开了全新的智能时代，讲述人与机器共存、相融的进程中， …",
+            "reasoning": "",
+            "craap_score": 42.5,
+            "published_date": "2023-05-16"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 12,
+    "verification_rate": 0.17,
+    "created_at": "2026-10-31T17:04:59.323508"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        10
+      ]
+    ]
+  }
+}

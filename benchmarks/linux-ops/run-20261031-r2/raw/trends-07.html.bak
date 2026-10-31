@@ -1,0 +1,660 @@
+<!DOCTYPE html><html dir="ltr" lang="en" class="scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://yisusvii.github.io/posts/ai-sre-news-2026/"><meta name="generator" content="Astro v7.3.3"><!-- Load Font --><style>@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/eac50eb620c54c10.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:italic;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/eac50eb620c54c10.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:italic;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/eac50eb620c54c10.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:italic;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/eac50eb620c54c10.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:italic;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/eac50eb620c54c10.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:italic;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/408661687ee6f3ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/408661687ee6f3ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/408661687ee6f3ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/408661687ee6f3ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86";src:url("/_astro/fonts/408661687ee6f3ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-de078a87b11e4a86 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}:root{--font-google-sans-code:"Google Sans Code-de078a87b11e4a86","Google Sans Code-de078a87b11e4a86 fallback: Courier New",monospace;}</style><!-- General Meta Tags --><title>AI Meets SRE in 2026: Autonomous Ops, Tools &amp; Learning | yisusvii — AI, SRE, DevOps &amp; Cloud Engineering</title><meta name="title" content="AI Meets SRE in 2026: Autonomous Ops, Tools &amp; Learning | yisusvii — AI, SRE, DevOps &amp; Cloud Engineering"><meta name="description" content="The biggest AI and SRE developments of 2026 — autonomous on-call agents, evolved observability stacks, must-follow GitHub repos, and top courses."><meta name="author" content="yisusvii"><link rel="sitemap" href="/sitemap-index.xml"><!-- Open Graph / Facebook --><meta property="og:title" content="AI Meets SRE in 2026: Autonomous Ops, Tools &amp; Learning"><meta property="og:site_name" content="yisusvii — AI, SRE, DevOps &amp; Cloud Engineering"><meta property="og:description" content="The biggest AI and SRE developments of 2026 — autonomous on-call agents, evolved observability stacks, must-follow GitHub repos, and top courses."><meta property="og:type" content="article"><meta property="og:url" content="https://yisusvii.github.io/posts/ai-sre-news-2026/"><meta property="og:image" content="https://yisusvii.github.io/posts/ai-sre-news-2026/index.png"><meta property="og:image:alt" content="AI Meets SRE in 2026: Autonomous Ops, Tools &amp; Learning"><!-- Article Published/Modified time --><meta property="article:published_time" content="2026-04-28T04:00:00.000Z"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://yisusvii.github.io/posts/ai-sre-news-2026/"><meta property="twitter:title" content="AI Meets SRE in 2026: Autonomous Ops, Tools &amp; Learning"><meta property="twitter:description" content="The biggest AI and SRE developments of 2026 — autonomous on-call agents, evolved observability stacks, must-follow GitHub repos, and top courses."><meta property="twitter:image" content="https://yisusvii.github.io/posts/ai-sre-news-2026/index.png"><meta property="twitter:image:alt" content="AI Meets SRE in 2026: Autonomous Ops, Tools &amp; Learning"><!-- Google JSON-LD Structured data --><script type="application/ld+json">{"@context":"https://schema.org","url":"https://yisusvii.github.io/posts/ai-sre-news-2026/","inLanguage":"en","@type":"BlogPosting","headline":"AI Meets SRE in 2026: Autonomous Ops, Tools & Learning","description":"The biggest AI and SRE developments of 2026 — autonomous on-call agents, evolved observability stacks, must-follow GitHub repos, and top courses.","image":"https://yisusvii.github.io/posts/ai-sre-news-2026/index.png","datePublished":"2026-04-28T04:00:00.000Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://yisusvii.github.io/posts/ai-sre-news-2026/"},"author":{"@type":"Person","name":"yisusvii","email":"mailto:yisusvii@outlook.com","url":"https://github.com/yisusvii"},"keywords":["sre","aiops","devops","ai-agents","observability"]}</script><!-- Enable RSS feed auto-discovery  --><!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery --><link rel="alternate" type="application/rss+xml" title="yisusvii — AI, SRE, DevOps &amp; Cloud Engineering" href="https://yisusvii.github.io/rss.xml"><meta name="theme-color" content=""><!-- Google Search Console verification --><meta name="google-site-verification" content="qnbGZsN0a49W04PJpuLNyEHPpX7zkf_1uN-WN1pxnaU"><!-- Google Analytics 4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-TZCDP7ESTX"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-TZCDP7ESTX");
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CYDbzu1r.js"></script><!-- Minimal inline script to prevent FOUC - sets theme immediately --><script>
+      (function () {
+        const initialColorScheme = ""; // "light" | "dark"
+        const currentTheme = localStorage.getItem("theme");
+
+        function getPreferTheme() {
+          if (currentTheme) return currentTheme;
+          if (initialColorScheme) return initialColorScheme;
+          return window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+
+        const themeValue = getPreferTheme();
+
+        // Set theme immediately to prevent flash
+        document.firstElementChild?.setAttribute("data-theme", themeValue);
+
+        // Export minimal API for external script
+        window.theme = {
+          themeValue: themeValue,
+          getTheme: () => window.theme.themeValue,
+          setTheme: val => {
+            window.theme.themeValue = val;
+          },
+        };
+      })();
+    </script><link rel="stylesheet" href="/_astro/Footer.C4e0-5Lt.css"><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><style>[data-astro-transition-scope="astro-eq54l3i4-1"] { view-transition-name: ai-meets-sre-in-2026_3a-autonomous-ops-tools-and-learning; }@layer astro { ::view-transition-old(ai-meets-sre-in-2026_3a-autonomous-ops-tools-and-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(ai-meets-sre-in-2026_3a-autonomous-ops-tools-and-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(ai-meets-sre-in-2026_3a-autonomous-ops-tools-and-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(ai-meets-sre-in-2026_3a-autonomous-ops-tools-and-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-eq54l3i4-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-eq54l3i4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-eq54l3i4-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-eq54l3i4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-eq54l3i4-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-eq54l3i4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-eq54l3i4-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-eq54l3i4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-2"] { view-transition-name: sre; }@layer astro { ::view-transition-old(sre) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(sre) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(sre) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(sre) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-3"] { view-transition-name: aiops; }@layer astro { ::view-transition-old(aiops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(aiops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(aiops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(aiops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-4"] { view-transition-name: devops; }@layer astro { ::view-transition-old(devops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(devops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(devops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(devops) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-5"] { view-transition-name: ai-agents; }@layer astro { ::view-transition-old(ai-agents) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(ai-agents) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(ai-agents) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(ai-agents) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-6"] { view-transition-name: observability; }@layer astro { ::view-transition-old(observability) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(observability) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(observability) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(observability) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-6"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-6"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-6"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-6"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a id="skip-to-content" href="#main-content" class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4">Skip to content</a><header class="app-layout flex flex-col items-center justify-between md:flex-row"><div id="top-nav-wrap" class="py-4 md:py-6 border-b border-border relative w-full bg-background flex items-center justify-between"><a href="/" class="min-w-0 py-1 text-xl leading-8 font-semibold md:my-auto md:text-2xl md:leading-none" aria-label="yisusvii — AI, SRE, DevOps &amp; Cloud Engineering">yisusvii</a><nav id="nav-menu" class="contents md:ms-2 md:flex md:flex-row md:justify-end md:space-x-4 md:py-0"><button id="menu-btn" class="focus-outline -me-2 shrink-0 p-3 transition-transform duration-150 active:scale-[0.97] md:hidden" aria-label="Open Menu" aria-expanded="false" aria-controls="menu-items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 6h16" /><path d="M7 12h13" /><path d="M10 18h10" /></svg></button><ul id="menu-items" class="absolute inset-x-0 top-full z-20 mt-px grid w-full grid-cols-2 gap-1 border-b border-border bg-background py-3 shadow-lg [&amp;>li>a]:block [&amp;>li>a]:px-4 [&amp;>li>a]:py-3 [&amp;>li>a]:text-center [&amp;>li>a]:font-medium [&amp;>li>a]:hover:text-accent md:[&amp;>li>a]:px-2 md:[&amp;>li>a]:py-1 hidden md:static md:mt-0 md:flex md:w-auto md:gap-x-5 md:gap-y-0 md:border-0 md:py-0 md:shadow-none"><li class="col-span-2"><a href="/posts" class="active-nav">Posts</a></li><li class="col-span-2"><a href="/devops-deploy">DevOps Deploy</a></li><li class="col-span-2"><a href="/tags">Tags</a></li><li class="col-span-2"><a href="/about">About</a></li><li class="col-span-2"><a href="/archives" title="Archives" aria-label="archives" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent focus-outline flex justify-center p-3 md:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:inline-block"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" /><path d="M10 12l4 0" /></svg><span class="md:sr-only">Archives</span></a></li><li class="col-span-1 flex items-center justify-center"><a href="/search" title="Search" aria-label="search" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent focus-outline flex p-3 md:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg><span class="sr-only">Search</span></a></li><li class="col-span-1 flex items-center justify-center"><button id="theme-btn" class="focus-outline relative size-12 p-4 md:size-8 hover:[&amp;&gt;svg]:stroke-accent" title="Toggles light &amp; dark" aria-label="auto" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z" /><path d="M6.343 17.657l-1.414 1.414" /><path d="M6.343 6.343l-1.414 -1.414" /><path d="M17.657 6.343l1.414 -1.414" /><path d="M17.657 17.657l1.414 1.414" /><path d="M4 12h-2" /><path d="M12 4v-2" /><path d="M20 12h2" /><path d="M12 20v2" /></svg></button></li></ul></nav></div></header><script type="module">function e(){let e=document.querySelector(`#menu-btn`),t=document.querySelector(`#menu-items`),n=document.querySelector(`#menu-icon`),r=document.querySelector(`#close-icon`);e&&t&&n&&r&&e.addEventListener(`click`,()=>{let i=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,i?`false`:`true`),e.setAttribute(`aria-label`,i?`Open Menu`:`Close Menu`),t.classList.toggle(`hidden`),n.classList.toggle(`hidden`),r.classList.toggle(`hidden`)})}e(),document.addEventListener(`astro:after-swap`,e);</script><div class="app-layout flex items-center justify-start"><a id="back-button" href="/" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent focus-outline -ms-2 mt-8 mb-2 hover:text-foreground/75"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg><span>Go back</span></a></div><script type="module">function e(){let e=document.querySelector(`#back-button`),t=sessionStorage.getItem(`backUrl`);t&&e&&(e.href=t)}document.addEventListener(`astro:page-load`,e),e();</script><main id="main-content" class="app-layout pb-12" data-pagefind-body><h1 data-astro-transition-scope="astro-eq54l3i4-1" class="inline-block text-2xl font-bold text-accent sm:text-3xl">AI Meets SRE in 2026: Autonomous Ops, Tools &amp; Learning</h1><div class="my-2 flex items-center gap-2"><div class="flex items-center gap-x-2 opacity-80"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 min-w-5.5"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M7 14h.013" /><path d="M10.01 14h.005" /><path d="M13.01 14h.005" /><path d="M16.015 14h.005" /><path d="M13.015 17h.005" /><path d="M7.01 17h.005" /><path d="M10.01 17h.005" /></svg><time class="text-sm sm:text-base" datetime="2026-04-28T04:00:00.000Z">27 Apr, 2026</time></div><span aria-hidden="true" class="max-sm:hidden">|</span><a href="https://github.com/yisusvii/yisusvii.github.io/edit/main/src/data/blogsrc/data/blog/2026-04-28-ai-sre-news-2026.md" target="_blank" rel="noopener noreferrer" class="flex justify-baseline gap-1.5 opacity-80 hover:text-accent max-sm:hidden"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /><path d="M16 5l3 3" /></svg><span>Suggest Changes</span></a></div><p class="text-sm opacity-80">By <a href="https://github.com/yisusvii" rel="author" class="underline">yisusvii</a></p><article id="article" class="app-prose mt-8 w-full max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"><h2 id="the-year-the-on-call-engineer-got-a-co-pilot">The Year the On-Call Engineer Got a Co-Pilot</h2>
+<p><strong>Update — July 18, 2026:</strong> Reviewed for relevance. The AI-SRE direction is still current, but specific product names and repository momentum should be rechecked before tool selection because AIOps vendors and agent frameworks are shipping rapidly.</p>
+<p>2026 is not the year AI replaces the SRE. It is the year the SRE finally has a co-pilot that does not sleep, does not page fatigue, and does not need onboarding. The convergence of large language models, autonomous agents, and cloud-native infrastructure has quietly crossed a threshold: AI systems can now triage incidents, propose runbook patches, and even auto-remediate a growing class of known failure modes — without a human in the loop.</p>
+<p>This post captures the most important developments, tools, repositories, and learning resources at the intersection of AI and SRE in 2026.</p>
+<hr>
+<h2 id="-new-and-evolved-technologies">🚀 New and Evolved Technologies</h2>
+<h3 id="autonomous-incident-response">Autonomous Incident Response</h3>
+<p>The phrase “AI-assisted incident response” has graduated to “autonomous incident response” in most enterprise SRE teams. The pattern is now standardized:</p>
+<ol>
+<li><strong>Detection</strong> — alerts fire from Prometheus, Datadog, or OpenTelemetry-backed pipelines.</li>
+<li><strong>Triage</strong> — an LLM agent reads the alert, queries metrics, traces, and logs simultaneously.</li>
+<li><strong>Correlation</strong> — the agent surfaces the probable root cause alongside historical similar incidents.</li>
+<li><strong>Remediation</strong> — for known failure classes (OOM kills, pod evictions, database connection exhaustion), the agent executes a pre-approved runbook automatically.</li>
+<li><strong>Escalation</strong> — if confidence is below a configurable threshold, a human is paged with a rich context summary already prepared.</li>
+</ol>
+<p>Tools driving this: <strong>Opsgenie AI</strong>, <strong>PagerDuty AIOps</strong>, and the open-source <strong>Keptn v3</strong> lifecycle operator, which now integrates natively with OpenAI and Anthropic APIs.</p>
+<h3 id="opentelemetry-reaches-full-maturity">OpenTelemetry Reaches Full Maturity</h3>
+<p>OpenTelemetry (OTel) is now the undisputed standard for observability instrumentation. In 2026, the CNCF declared all three signal types — traces, metrics, and logs — as stable. The major shift:</p>
+<ul>
+<li><strong>Auto-instrumentation agents</strong> for Java, Python, Go, and Node.js are production-grade with zero code changes required.</li>
+<li><strong>eBPF-based collectors</strong> (from Grafana Beyla and Cilium Hubble) now provide kernel-level telemetry without any application modification.</li>
+<li><strong>OTel Collector pipelines</strong> are being used as the universal telemetry router, replacing vendor-specific agents in most organizations.</li>
+</ul>
+<h3 id="platform-engineering-becomes-the-default">Platform Engineering Becomes the Default</h3>
+<p>The Platform Engineering movement — building internal developer platforms (IDPs) that abstract infrastructure complexity — is now the default operating model for orgs with more than ~50 engineers. Key tooling:</p>
+<ul>
+<li><strong>Backstage</strong> (Spotify) with the new <strong>TechDocs AI assistant</strong> plugin that answers “how do I deploy this service?” using your own runbooks as the context.</li>
+<li><strong>Port.io</strong> has added full AI-driven catalog enrichment, auto-generating service metadata from code analysis.</li>
+<li><strong>Crossplane v2</strong> with composition functions written in Python or Go provides programmable infrastructure APIs that platform teams expose to product engineers.</li>
+</ul>
+<h3 id="ebpf-powered-security-and-observability">eBPF-Powered Security and Observability</h3>
+<p>eBPF has moved beyond networking into the SRE toolchain proper:</p>
+<ul>
+<li><strong>Tetragon</strong> (Cilium) provides real-time runtime security enforcement at the kernel level, integrating with OTel for unified security + observability pipelines.</li>
+<li><strong>Parca</strong> continues maturing as the open-source continuous profiling solution, now with AI-generated flamegraph summaries.</li>
+<li><strong>Coroot</strong> bundles eBPF-based service mesh observability, anomaly detection, and cost analysis in a single open-source product.</li>
+</ul>
+<h3 id="kubernetes-cost-intelligence">Kubernetes Cost Intelligence</h3>
+<p>FinOps has merged with SRE. In 2026, every mature SRE team has cost dashboards next to their reliability dashboards:</p>
+<ul>
+<li><strong>Kubecost v3</strong> with LLM-powered recommendations: “Your <code>payment-service</code> has over-provisioned CPU by 4x for 90 days — here’s the exact manifest patch.”</li>
+<li><strong>OpenCost</strong> (CNCF) is now the standard cost data model, with integrations into Grafana and Datadog.</li>
+<li><strong>Karpenter v1.0</strong> is the de facto cluster autoscaler on AWS, and its spot-instance interruption handling has been adopted as a blueprint by Azure (NAP) and GCP (GKE Autopilot).</li>
+</ul>
+<hr>
+<h2 id="️-github-repositories-worth-starring">🗂️ GitHub Repositories Worth Starring</h2>
+<h3 id="observability--sre-tooling">Observability &#x26; SRE Tooling</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Repo</th><th>What It Does</th></tr></thead><tbody><tr><td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib"><strong>open-telemetry/opentelemetry-collector-contrib</strong></a></td><td>100+ receivers, processors, and exporters for any telemetry destination</td></tr><tr><td><a href="https://github.com/grafana/beyla"><strong>grafana/beyla</strong></a></td><td>eBPF auto-instrumentation for HTTP and gRPC services — zero code changes</td></tr><tr><td><a href="https://github.com/coroot/coroot"><strong>coroot/coroot</strong></a></td><td>eBPF-based APM + cost visibility in one open-source tool</td></tr><tr><td><a href="https://github.com/apache/skywalking"><strong>apache/skywalking</strong></a></td><td>Distributed tracing + service mesh observability with a mature ecosystem</td></tr></tbody></table>
+<h3 id="ai-ops--autonomous-agents">AI Ops &#x26; Autonomous Agents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Repo</th><th>What It Does</th></tr></thead><tbody><tr><td><a href="https://github.com/microsoft/promptflow"><strong>microsoft/promptflow</strong></a></td><td>Build, evaluate, and deploy LLM-based ops workflows with DAG tracing</td></tr><tr><td><a href="https://github.com/keptn/lifecycle-toolkit"><strong>keptn/lifecycle-toolkit</strong></a></td><td>Kubernetes-native deployment lifecycle management with AI hook points</td></tr><tr><td><a href="https://github.com/SigNoz/signoz"><strong>SigNoz/signoz</strong></a></td><td>Open-source APM with OpenTelemetry backend and AI-assisted root cause analysis</td></tr><tr><td><a href="https://github.com/kubeshark/kubeshark"><strong>kubeshark/kubeshark</strong></a></td><td>Real-time API traffic analyzer for Kubernetes — Wireshark for K8s</td></tr></tbody></table>
+<h3 id="platform-engineering">Platform Engineering</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Repo</th><th>What It Does</th></tr></thead><tbody><tr><td><a href="https://github.com/backstage/backstage"><strong>backstage/backstage</strong></a></td><td>Spotify’s open platform for building developer portals and IDPs</td></tr><tr><td><a href="https://github.com/crossplane/crossplane"><strong>crossplane/crossplane</strong></a></td><td>Universal cloud-native control plane — Kubernetes for infrastructure APIs</td></tr><tr><td><a href="https://github.com/humanitec/score-spec"><strong>humanitec/score-spec</strong></a></td><td>Platform-agnostic workload spec to decouple app config from infrastructure</td></tr></tbody></table>
+<hr>
+<h2 id="-claude-code-and-ai-agents-for-devopssre-teams">🤖 Claude Code and AI Agents for DevOps/SRE Teams</h2>
+<h3 id="what-claude-code-changes-for-ops-work">What Claude Code Changes for Ops Work</h3>
+<p><a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> (Anthropic’s agentic coding CLI) is increasingly adopted by SRE and platform engineering teams for tasks that previously required dedicated tooling or heavy scripting:</p>
+<p><strong>Incident Runbook Generation</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">claude</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">Read our Prometheus alert rules in ./alerts/ and our existing runbooks in ./runbooks/.</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">Generate a new runbook for the HighMemoryPressure alert, matching our existing format and</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">referencing the kubectl commands we typically use.</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span></span></code></pre>
+<p><strong>Terraform / Helm Drift Detection</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">claude</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">Compare the Helm values in ./helm/prod-values.yaml with what's currently deployed</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">in the cluster (use kubectl). Summarize any configuration drift and propose a corrective PR.</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span></span></code></pre>
+<p><strong>Postmortem Drafting</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">claude</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">Here is the incident timeline from PagerDuty (timeline.json) and the relevant</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">log excerpts (logs.txt). Draft a postmortem in our standard format, with a 5-whys root</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">cause analysis and three actionable follow-up items.</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span></span></code></pre>
+<p><strong>Cost Optimization Reviews</strong></p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">claude</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">Analyze the Kubecost report (cost-report.csv) and our current HPA configs (./hpa/).</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">Identify the top 5 services where right-sizing would have the most cost impact and</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#ECC48D">generate the updated manifests.</span><span style="--shiki-light:#22863A;--shiki-dark:#D9F5DD">"</span></span></code></pre>
+<h3 id="other-ai-agents-gaining-traction-in-sre">Other AI Agents Gaining Traction in SRE</h3>
+<ul>
+<li><strong>GitHub Copilot Workspace</strong> — handles full “issue → branch → PR” cycles for infrastructure-as-code changes; SRE teams use it to mass-update Helm chart versions.</li>
+<li><strong>Cursor</strong> with custom <code>.cursorrules</code> files tailored to Kubernetes YAML and Terraform HCL — enforces org-specific conventions automatically.</li>
+<li><strong>Aider</strong> (open-source) — terminal-first AI pair programmer that works well with multi-file Ansible playbook refactors.</li>
+<li><strong>OpenHands (formerly OpenDevin)</strong> — autonomous software agent that can browse documentation, write code, run commands, and iterate; increasingly used for scaffolding new service observability configs.</li>
+</ul>
+<h3 id="agent-driven-gitops-patterns">Agent-Driven GitOps Patterns</h3>
+<p>A pattern gaining serious adoption in 2026:</p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Alert fires → AI agent reads alert + context →</span></span>
+<span class="line"><span>proposes Helm/Kustomize patch as a PR →</span></span>
+<span class="line"><span>human approves (or auto-approve for low-risk changes) →</span></span>
+<span class="line"><span>ArgoCD applies → alert resolves</span></span></code></pre>
+<p>This creates a <strong>human-in-the-loop GitOps</strong> model where the AI handles the dull work (writing the YAML change, adding the PR description, tagging reviewers) while humans retain final approval authority.</p>
+<hr>
+<h2 id="-recommended-lectures-courses-and-reading">📚 Recommended Lectures, Courses, and Reading</h2>
+<h3 id="free-resources">Free Resources</h3>
+<ul>
+<li><strong><a href="https://sre.google/sre-book/table-of-contents/">Google SRE Book</a></strong> and <strong><a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a></strong> — still the canonical references; re-read Chapter 13 (Emergency Response) with fresh AI-agent eyes.</li>
+<li><strong><a href="https://opentelemetry.io/docs/">OpenTelemetry Documentation</a></strong> — comprehensive, up-to-date, and the best single source for understanding modern observability instrumentation.</li>
+<li><strong><a href="https://tag-app-delivery.cncf.io/">CNCF SRE TAG Resources</a></strong> — curated papers on platform engineering, GitOps, and operational maturity.</li>
+<li><strong><a href="https://ebpf.io/what-is-ebpf/">eBPF.io</a></strong> — thorough introduction to eBPF concepts and the ecosystem, including Cilium, Falco, and Pixie.</li>
+</ul>
+<h3 id="structured-courses">Structured Courses</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Course</th><th>Platform</th><th>Focus</th></tr></thead><tbody><tr><td><strong>Certified Kubernetes Administrator (CKA)</strong></td><td>Linux Foundation</td><td>K8s operations fundamentals</td></tr><tr><td><strong>Prometheus Certified Associate (PCA)</strong></td><td>Linux Foundation / CNCF</td><td>Monitoring with Prometheus + Alertmanager</td></tr><tr><td><strong>LLMOps: Building Real-World Applications with LLMs</strong></td><td>DeepLearning.AI</td><td>Deploying and operating LLM-based systems</td></tr><tr><td><strong>AI for Everyone</strong></td><td>Coursera (Andrew Ng)</td><td>Non-technical primer on AI strategy for ops leaders</td></tr><tr><td><strong>Platform Engineering Fundamentals</strong></td><td>Humanitec Academy</td><td>IDP design, golden paths, and self-service infrastructure</td></tr></tbody></table>
+<h3 id="newsletters-and-blogs-to-follow">Newsletters and Blogs to Follow</h3>
+<ul>
+<li><strong><a href="https://sreweekly.com/">SRE Weekly</a></strong> — curated links on reliability, incident management, and on-call culture.</li>
+<li><strong><a href="https://www.lastweekinaws.com/">Last Week in AWS</a></strong> — irreverent but deeply technical AWS/cloud news.</li>
+<li><strong><a href="https://thenewstack.io/">The New Stack</a></strong> — cloud-native and platform engineering coverage, strong on CNCF ecosystem.</li>
+<li><strong><a href="https://huyenchip.com/blog/">Chip Huyen’s Blog</a></strong> — production ML systems and MLOps from a practitioner’s lens.</li>
+<li><strong><a href="https://www.lizthegrey.com/">Liz Fong-Jones on observability</a></strong> — one of the clearest voices on OpenTelemetry, SLOs, and production reliability.</li>
+</ul>
+<h3 id="podcasts">Podcasts</h3>
+<ul>
+<li><strong>On-Call Me Maybe</strong> — real incident stories from SREs at major tech companies.</li>
+<li><strong>Ship It! (Changelog)</strong> — platform engineering, GitOps, and the future of ops tooling.</li>
+<li><strong>The Cloudcast</strong> — cloud-native architecture and infrastructure strategy.</li>
+</ul>
+<hr>
+<h2 id="-what-to-watch-for-the-rest-of-2026">🔮 What to Watch for the Rest of 2026</h2>
+<ol>
+<li>
+<p><strong>Agent-to-agent orchestration in ops</strong> — multi-agent systems where a “coordinator” agent breaks down a complex incident investigation across specialized sub-agents (one for metrics, one for traces, one for logs) are moving from prototype to production.</p>
+</li>
+<li>
+<p><strong>Reliability as a product</strong> — internal SRE teams are beginning to publish SLO dashboards externally, treating reliability as a customer-facing feature rather than an internal metric.</p>
+</li>
+<li>
+<p><strong>AI model SLOs</strong> — as AI inference is embedded in critical paths, reliability engineering is extending to cover model latency P99, token throughput, and hallucination rate as first-class operational concerns.</p>
+</li>
+<li>
+<p><strong>Wasm on the edge for SRE tooling</strong> — lightweight Wasm-compiled observability agents are being deployed to edge nodes and IoT fleets where a full Prometheus stack is infeasible.</p>
+</li>
+<li>
+<p><strong>Carbon-aware SRE</strong> — sustainability is entering SLO conversations; teams at Google and Microsoft are piloting carbon-intensity-aware autoscaling that shifts compute load to low-carbon regions during off-peak reliability windows.</p>
+</li>
+</ol>
+<hr>
+<p>The SRE of 2026 is less a firefighter and more a systems designer — building the feedback loops, the agent integrations, and the platform guardrails that let AI handle the routine so humans can focus on the novel. The pager will not go away. But what wakes you up at 2 AM should increasingly be the genuinely unprecedented, not the same OOM kill you’ve seen forty times before.</p></article><hr class="my-8 border-dashed"><a href="https://github.com/yisusvii/yisusvii.github.io/edit/main/src/data/blogsrc/data/blog/2026-04-28-ai-sre-news-2026.md" target="_blank" rel="noopener noreferrer" class="flex justify-baseline gap-1.5 opacity-80 hover:text-accent sm:hidden"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /><path d="M16 5l3 3" /></svg><span>Suggest Changes</span></a><ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8"><li><a data-astro-transition-scope="astro-bztu2lml-2" href="/tags/sre/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg>sre</a></li><li><a data-astro-transition-scope="astro-bztu2lml-3" href="/tags/aiops/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg>aiops</a></li><li><a data-astro-transition-scope="astro-bztu2lml-4" href="/tags/devops/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg>devops</a></li><li><a data-astro-transition-scope="astro-bztu2lml-5" href="/tags/ai-agents/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg>ai-agents</a></li><li><a data-astro-transition-scope="astro-bztu2lml-6" href="/tags/observability/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg>observability</a></li></ul><div id="btt-btn-container" class="fixed end-4 bottom-8 z-50 md:sticky md:end-auto md:float-end md:me-1 translate-y-14 opacity-0 transition duration-500"><button data-button="back-to-top" class="group relative bg-background px-2 py-1 size-14 rounded-full shadow-xl md:h-8 md:w-fit md:rounded-md md:shadow-none md:focus-visible:rounded-none md:bg-background/35 md:bg-clip-padding md:backdrop-blur-lg"><span id="progress-indicator" class="absolute inset-0 -z-10 block size-14 scale-110 rounded-full bg-transparent md:hidden md:h-8 md:rounded-md"></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block rotate-90 md:hidden"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg><span class="sr-only text-sm group-hover:text-accent md:not-sr-only"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M16 9l-4 -4" /><path d="M8 9l4 -4" /></svg>Back To Top</span></button></div><script data-astro-rerun>
+  /** Scrolls the document to the top when
+   * the "Back to Top" button is clicked. */
+  function backToTop() {
+    const rootElement = document.documentElement;
+    const btnContainer = document.querySelector("#btt-btn-container");
+    const backToTopBtn = document.querySelector("[data-button='back-to-top']");
+    const progressIndicator = document.querySelector("#progress-indicator");
+
+    if (!rootElement || !btnContainer || !backToTopBtn || !progressIndicator)
+      return;
+
+    // Attach click event handler for back-to-top button
+    backToTopBtn.addEventListener("click", () => {
+      document.body.scrollTop = 0; // For Safari
+      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+    });
+
+    // Handle button visibility according to scroll position
+    let lastVisible = null;
+    function handleScroll() {
+      const scrollTotal = rootElement.scrollHeight - rootElement.clientHeight;
+      const scrollTop = rootElement.scrollTop;
+      const scrollPercent = Math.floor((scrollTop / scrollTotal) * 100);
+
+      progressIndicator.style.setProperty(
+        "background-image",
+        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
+      );
+
+      const isVisible = scrollTop / scrollTotal > 0.3;
+
+      if (isVisible !== lastVisible) {
+        btnContainer.classList.toggle("opacity-100", isVisible);
+        btnContainer.classList.toggle("translate-y-0", isVisible);
+        btnContainer.classList.toggle("opacity-0", !isVisible);
+        btnContainer.classList.toggle("translate-y-14", !isVisible);
+        lastVisible = isVisible;
+      }
+    }
+
+    let ticking = false;
+    document.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  }
+  backToTop();
+</script><div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start"><span class="italic">Share this post on:</span><div class="text-center"><a href="https://wa.me/?text=https://yisusvii.github.io/posts/ai-sre-news-2026/" title="Share this post via WhatsApp" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg><span class="sr-only">Share this post via WhatsApp</span></a><a href="https://www.facebook.com/sharer.php?u=https://yisusvii.github.io/posts/ai-sre-news-2026/" title="Share this post on Facebook" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg><span class="sr-only">Share this post on Facebook</span></a><a href="https://x.com/intent/post?url=https://yisusvii.github.io/posts/ai-sre-news-2026/" title="Share this post on X" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg><span class="sr-only">Share this post on X</span></a><a href="https://t.me/share/url?url=https://yisusvii.github.io/posts/ai-sre-news-2026/" title="Share this post via Telegram" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" /></svg><span class="sr-only">Share this post via Telegram</span></a><a href="https://pinterest.com/pin/create/button/?url=https://yisusvii.github.io/posts/ai-sre-news-2026/" title="Share this post on Pinterest" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 20l4 -9" /><path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" /><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></svg><span class="sr-only">Share this post on Pinterest</span></a><a href="mailto:?subject=See%20this%20post&amp;body=https://yisusvii.github.io/posts/ai-sre-news-2026/" title="Share this post via email" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg><span class="sr-only">Share this post via email</span></a></div></div><hr class="my-6 border-dashed"><section data-pagefind-ignore aria-labelledby="related-articles"><h2 id="related-articles" class="text-2xl font-semibold">Related articles</h2><ul><li class="my-7 sm:my-6" data-article-item data-search="devops &amp; sre weekly digest — 2026-10-21 weekly devops and sre digest, oct 14 – 21 2026 — go security rebuild wave across prometheus/tempo/loki/argo cd/helm, emudhra ca compromise ripples into prometheus and opentofu images, coredns v1.15.0, vault 2.2.0, backstage v1.56.0. devops sre kubernetes observability devsecops"><a href="/posts/devops-sre-weekly-digest-2026-10-21" class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"><h3 style="view-transition-name:dev-ops-sre-weekly-digest-2026-10-21">DevOps &amp; SRE Weekly Digest — 2026-10-21</h3></a><div class="flex items-center gap-x-2 opacity-80"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 min-w-5.5 scale-90"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M7 14h.013" /><path d="M10.01 14h.005" /><path d="M13.01 14h.005" /><path d="M16.015 14h.005" /><path d="M13.015 17h.005" /><path d="M7.01 17h.005" /><path d="M10.01 17h.005" /></svg><time class="text-sm" datetime="2026-10-21T15:05:00.000Z">21 Oct, 2026</time></div><p class="mt-2 line-clamp-2 text-[0.95rem] leading-6 sm:mt-0 sm:line-clamp-none sm:text-base">Weekly DevOps and SRE digest, Oct 14 – 21 2026 — Go security rebuild wave across Prometheus/Tempo/Loki/Argo CD/Helm, eMudhra CA compromise ripples into Prometheus and OpenTofu images, CoreDNS v1.15.0, Vault 2.2.0, Backstage v1.56.0.</p></li><li class="my-7 sm:my-6" data-article-item data-search="devops &amp; sre weekly digest — 2026-10-14 weekly devops and sre digest, oct 7 – 14 2026 — containerd security patch day (2.4.2/2.3.7/2.2.10/2.0.14), second grafana patch wave (13.2.4/13.1.8/13.0.11/12.4.13), vault 2.1.2 security release, terraform v1.16.6, rook v1.21.0, opentelemetry collector v0.163.0. devops sre kubernetes observability devsecops"><a href="/posts/devops-sre-weekly-digest-2026-10-14" class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"><h3 style="view-transition-name:dev-ops-sre-weekly-digest-2026-10-14">DevOps &amp; SRE Weekly Digest — 2026-10-14</h3></a><div class="flex items-center gap-x-2 opacity-80"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 min-w-5.5 scale-90"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M7 14h.013" /><path d="M10.01 14h.005" /><path d="M13.01 14h.005" /><path d="M16.015 14h.005" /><path d="M13.015 17h.005" /><path d="M7.01 17h.005" /><path d="M10.01 17h.005" /></svg><time class="text-sm" datetime="2026-10-14T15:05:00.000Z">14 Oct, 2026</time></div><p class="mt-2 line-clamp-2 text-[0.95rem] leading-6 sm:mt-0 sm:line-clamp-none sm:text-base">Weekly DevOps and SRE digest, Oct 7 – 14 2026 — containerd security patch day (2.4.2/2.3.7/2.2.10/2.0.14), second Grafana patch wave (13.2.4/13.1.8/13.0.11/12.4.13), Vault 2.1.2 security release, Terraform v1.16.6, Rook v1.21.0, OpenTelemetry Collector v0.163.0.</p></li><li class="my-7 sm:my-6" data-article-item data-search="devops &amp; sre weekly digest — 2026-09-30 weekly devops and sre digest, sep 23 – 30 2026 — opentofu v1.13.0 ga, kubernetes patch day (v1.37.1/v1.36.5/v1.35.9/v1.34.12), containerd cve-2026-53493, grafana security patch day, prometheus 3.15.0 ga, tempo 3.1.0 ga. devops sre kubernetes observability devsecops"><a href="/posts/devops-sre-weekly-digest-2026-09-30" class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"><h3 style="view-transition-name:dev-ops-sre-weekly-digest-2026-09-30">DevOps &amp; SRE Weekly Digest — 2026-09-30</h3></a><div class="flex items-center gap-x-2 opacity-80"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 min-w-5.5 scale-90"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M7 14h.013" /><path d="M10.01 14h.005" /><path d="M13.01 14h.005" /><path d="M16.015 14h.005" /><path d="M13.015 17h.005" /><path d="M7.01 17h.005" /><path d="M10.01 17h.005" /></svg><time class="text-sm" datetime="2026-09-30T15:14:00.000Z">30 Sep, 2026</time></div><p class="mt-2 line-clamp-2 text-[0.95rem] leading-6 sm:mt-0 sm:line-clamp-none sm:text-base">Weekly DevOps and SRE digest, Sep 23 – 30 2026 — OpenTofu v1.13.0 GA, Kubernetes patch day (v1.37.1/v1.36.5/v1.35.9/v1.34.12), containerd CVE-2026-53493, Grafana security patch day, Prometheus 3.15.0 GA, Tempo 3.1.0 GA.</p></li></ul></section><hr class="my-6 border-dashed"><!-- Previous/Next Post Buttons --><div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2"><a href="/posts/azure-kubernetes-security-platform-stack" class="flex w-full gap-1 hover:opacity-75"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block flex-none rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg><div><span>Previous Post</span><div class="text-sm text-accent/85">Cost-Effective Azure Kubernetes Security Stack (2026)</div></div></a><a href="/posts/sre-evolution-2026" class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"><div><span>Next Post</span><div class="text-sm text-accent/85">SRE in 2026: How Reliability Engineering Has Evolved</div></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block flex-none rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 6l6 6l-6 6" /></svg></a></div></main><footer class="app-layout mt-auto"><div class="py-6 sm:py-4 border-t border-border flex flex-col items-center justify-between sm:flex-row-reverse"><div class="flex flex-wrap items-center gap-1"><a href="mailto:yisusvii@outlook.com" title="Contact yisusvii by email" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg><span class="sr-only">Contact yisusvii by email</span></a><a href="https://github.com/yisusvii" title="yisusvii — AI, SRE, DevOps &amp; Cloud Engineering on GitHub" class="group inline-flex items-center gap-1 transition-transform duration-150 active:scale-[0.97] hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg><span class="sr-only">yisusvii — AI, SRE, DevOps &amp; Cloud Engineering on GitHub</span></a></div><div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"><span>Copyright &#169; 2026</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><span>All rights reserved.</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><nav aria-label="Footer" class="flex items-center gap-2"><a href="/privacy-policy/" class="underline-offset-4 hover:underline">Privacy Policy</a><span aria-hidden="true">|</span><a href="/rss.xml" class="underline-offset-4 hover:underline">RSS</a></nav></div></div></footer><!-- Load full theme logic --><script type="module">var e=`theme`,t=`light`,n=`dark`;function r(){return localStorage.getItem(e)||(window.matchMedia(`(prefers-color-scheme: dark)`).matches?n:t)}var i=window.theme?.themeValue??r();function a(){localStorage.setItem(e,i),o()}function o(){document.firstElementChild?.setAttribute(`data-theme`,i),document.querySelector(`#theme-btn`)?.setAttribute(`aria-label`,i);let e=document.body;if(e){let t=window.getComputedStyle(e).backgroundColor;document.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}}window.theme?(window.theme.setPreference=a,window.theme.reflectPreference=o):window.theme={themeValue:i,setPreference:a,reflectPreference:o,getTheme:()=>i,setTheme:e=>{i=e}},o();function s(){o(),document.querySelector(`#theme-btn`)?.addEventListener(`click`,()=>{i=i===t?n:t,window.theme?.setTheme(i),a()})}s(),document.addEventListener(`astro:after-swap`,s),document.addEventListener(`astro:before-swap`,e=>{let t=e,n=document.querySelector(`meta[name='theme-color']`)?.getAttribute(`content`);n&&t.newDocument.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,n)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,({matches:e})=>{i=e?n:t,window.theme?.setTheme(i),a()});</script></body></html><script data-astro-rerun>
+  /** Create a progress indicator
+   *  at the top */
+  function createProgressBar() {
+    // Create the main container div
+    const progressContainer = document.createElement("div");
+    progressContainer.className =
+      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+
+    // Create the progress bar div
+    const progressBar = document.createElement("div");
+    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.id = "myBar";
+
+    // Append the progress bar to the progress container
+    progressContainer.appendChild(progressBar);
+
+    // Append the progress container to the document body or any other desired parent element
+    document.body.appendChild(progressContainer);
+  }
+  createProgressBar();
+
+  /** Update the progress bar
+   *  when user scrolls */
+  function updateScrollProgress() {
+    document.addEventListener("scroll", () => {
+      const winScroll =
+        document.body.scrollTop || document.documentElement.scrollTop;
+      const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      if (document) {
+        const myBar = document.getElementById("myBar");
+        if (myBar) {
+          myBar.style.width = scrolled + "%";
+        }
+      }
+    });
+  }
+  updateScrollProgress();
+
+  /** Attaches links to headings in the document,
+   *  allowing sharing of sections easily */
+  function addHeadingLinks() {
+    const headings = Array.from(
+      document.querySelectorAll("h2, h3, h4, h5, h6")
+    );
+    for (const heading of headings) {
+      heading.classList.add("group");
+      const link = document.createElement("a");
+      link.className =
+        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
+      link.href = "#" + heading.id;
+
+      const span = document.createElement("span");
+      span.ariaHidden = "true";
+      span.innerText = "#";
+      link.appendChild(span);
+      heading.appendChild(link);
+    }
+  }
+  addHeadingLinks();
+
+  /** Attaches copy buttons to code blocks in the document,
+   * allowing users to copy code easily. */
+  function attachCopyButtons() {
+    const copyButtonLabel = "Copy";
+    const codeBlocks = Array.from(document.querySelectorAll("pre"));
+
+    for (const codeBlock of codeBlocks) {
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+
+      // Check if --file-name-offset custom property exists
+      const computedStyle = getComputedStyle(codeBlock);
+      const hasFileNameOffset =
+        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
+
+      // Determine the top positioning class
+      const topClass = hasFileNameOffset
+        ? "top-(--file-name-offset)"
+        : "-top-3";
+
+      const copyButton = document.createElement("button");
+      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.innerHTML = copyButtonLabel;
+      codeBlock.setAttribute("tabindex", "0");
+      codeBlock.appendChild(copyButton);
+
+      // wrap codebock with relative parent element
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+
+    async function copyCode(block, button) {
+      const code = block.querySelector("code");
+      const text = code?.innerText;
+
+      await navigator.clipboard.writeText(text ?? "");
+
+      // visual feedback that task is completed
+      button.innerText = "Copied";
+
+      setTimeout(() => {
+        button.innerText = copyButtonLabel;
+      }, 700);
+    }
+  }
+  attachCopyButtons();
+
+  /* Go to page start after page swap */
+  document.addEventListener("astro:after-swap", () =>
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+  );
+</script>

@@ -1,0 +1,156 @@
+{
+  "claims": [
+    {
+      "id": "c-agent-para-01",
+      "text": "微软官方把 Azure SRE Agent（preview）直接产品化进事件响应链路，定位为可自主处置事件的运维智能体：『Your agent monitors, investigates, and resolves incidents while you sleep. It learns from every fix to get smarter over time. Stop switching context at 3 AM.』处置结果呈双模（run mode 可配），从建议到自主执行：『By the time you wake up, the incident is either resolved with a full reasoning trail, or you have a clear recommendation waiting for your approval.』这是云厂商官方文档层面确认〔诊断 Copilot → 自主处置 Agent〕连续谱的一手证据。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=官方文档单页；数据源=learn.microsoft.com（duckduckgo 引擎检索命中）；年份=页面未标注（2026-10 检索，产品为 preview）；读到正文"
+    },
+    {
+      "id": "c-agent-para-02",
+      "text": "IBM 主导的 ITBench 基准（arXiv:2502.05352，作者署名 IBM/UIUC）给出自主运维 Agent 的硬失败率数字【原文】：『ITBench includes an initial set of 94 real-world scenarios, which can be easily extended by community contributions. Our results show that agents powered by state-of-the-art models resolve only 13.8% of SRE scenarios, 25.2% of CISO scenarios, and 0% of FinOps scenarios.』即 SOTA 模型驱动的 Agent 在 94 个真实 IT 场景中仅解决 13.8% 的 SRE 场景。conflict：与 c-agent-para-01（微软『resolves incidents while you sleep』）、c-agent-para-03（阿里云『7×24 持续自主运维』）的厂商表述存在明显张力——基准环境与产品营销口径不同，双方均为一手来源，本账本不裁决，标注 conflict 待核。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "样本=94 个真实 IT 场景（SRE/CISO/FinOps 三域）；数据源=arXiv 官方 API（宿主 WebSearch 补位检索命中线索后回源）；年份=2025（v1 2025-02-07）；读到摘要（Atom summary=论文摘要）"
+    },
+    {
+      "id": "c-agent-para-03",
+      "text": "阿里云官方产品页将 STAROps 自我定位为〔Agentic Ops〕平台，是国产云厂商在 SRE Agent 上的直接官方动作：『基于大模型和智能体技术打造的 Agentic Ops 平台，持续提升业务系统韧性。』自主处置范式原文：『多智能体协同完成“感知 → 决策 → 执行 → 验证”四步闭环，无需人工反复介入，实现 7×24 持续自主运维。高风险操作保留人工审批（HIL），兼顾自主性与安全性。』自愈动作清单：『从事后救火转向主动防护，持续巡检提前发现风险，故障发生后自动执行扩缩容、回滚、切流并验证效果，大幅缩短 MTTR』；并设『数字员工 · 专属 SRE』：『构建企业专属 SRE 智能体，可自定义配置职责、权限、工具、技能等，让 Agent 按企业的流程和规范工作。』",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=官方产品页单页；数据源=www.aliyun.com/product/starops（宿主 WebSearch 补位检索命中，baidu-serp 引擎 0 结果）；年份=页面未标注（2026-10 检索）；读到正文"
+    },
+    {
+      "id": "c-agent-para-04",
+      "text": "华为在 MWC 2026 发布面向电信网络运维的 AUTINOps 智能运维解决方案，官方新闻页 meta 描述逐字（『将网络运维将从』为原文如此）：『华为在世界移动通信大会（MWC 2026）期间举办的第四届“智能运维论坛”上正式发布基于业界首个AI-Native体系框架的智能运维解决方案——AUTINOps，将网络运维将从传统“工具辅助人”模式推进到“专家+数字员工协同”的智能预测预防式运维，重新定义智能运维新范式。』关键词为〔专家+数字员工协同〕与〔智能预测预防式运维〕，代表设备商侧的 Agent 化运维官方表态。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=官方新闻页一篇；数据源=www.huawei.com（宿主 WebSearch 补位检索命中）；年份=2026（MWC 2026）；读到页面 meta 描述（页面正文以 JS 转义嵌入，未逐字展开）"
+    },
+    {
+      "id": "c-agent-para-05",
+      "text": "CNCF 沙箱项目 HolmesGPT（Robusta.Dev 创建、Microsoft 参与贡献）官方 README 标题即〔HolmesGPT — The CNCF SRE Agent〕，正文定位：『Open-source AI agent for investigating production incidents and finding root causes. Works with any stack — Kubernetes, VMs, cloud providers, databases, and SaaS platforms.』其〔Operator mode〕把范式从“人发现问题再触发排障”推进到常驻自治：『Most AI agents are great at troubleshooting problems, but still need a human to notice something is wrong and trigger an investigation.』『HolmesGPT runs in the background 24/7, spots problems before your customers notice, and messages you in Slack with the fix.』",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=官方仓库 README；数据源=raw.githubusercontent.com/robusta-dev/holmesgpt（duckduckgo 引擎检索命中）；年份=页面未标注（2026-10 检索）；读到正文"
+    },
+    {
+      "id": "c-agent-para-06",
+      "text": "开源项目 k8sgpt 代表“把 SRE 经验编码为分析器、LLM 做增强解释”的终端诊断 Agent 路线：『k8sgpt is a tool for scanning your Kubernetes clusters, diagnosing, and triaging issues in simple English.』『It has SRE experience codified into its analyzers and helps to pull out the most relevant information to enrich it with AI.』该路线与纯统计检测的旧 AIOps 不同：分析器沉淀确定性规则，LLM 负责自然语言诊断与分诊。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=官方仓库 README；数据源=raw.githubusercontent.com/k8sgpt-ai/k8sgpt（duckduckgo 引擎检索命中）；年份=页面未标注（2026-10 检索）；读到正文"
+    },
+    {
+      "id": "c-agent-para-07",
+      "text": "可观测平台厂商 Datadog 在官方文档将 Bits AI 定位为〔agentic teammate〕（智能体队友），代表监控平台厂商把事件调查 Agent 内置进产品：『Bits AI, your agentic teammate in Datadog that automates development, security, and operational workflows.』文档导航含〔Bits Investigation〕〔Investigate Issues〕〔Investigate Anomalies〕等智能体调查能力条目。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=官方文档站页面；数据源=docs.datadoghq.com/bits_ai（curl 直取回源，非派单四引擎，属 Lead 回源验证）；年份=页面未标注（2026-10 检索）；读到页面 meta 描述与导航结构（SPA 正文未展开）"
+    },
+    {
+      "id": "c-agent-para-08",
+      "text": "第三方横评（tier 3，置信度打折）把 2026 年〔AI SRE〕固化为一整个品类，操作性定义：『AI SRE tools/agents are software systems that use large language models(LLMs) and observability data to detect anomalies, investigate root causes, and automate remediation during production incidents』（“models(LLMs)” 无空格，照原样抄）；厂商清单：『AI SRE tools and agents in 2026, including Middleware OpsAI, Datadog Bits AI, and Resolve AI for incident response and RCA』。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=厂商博客横评一篇；数据源=middleware.io（duckduckgo 引擎检索命中）；年份=2026；读到正文"
+    },
+    {
+      "id": "c-agent-para-09",
+      "text": "同行评审期刊论文（IJIES Vol.18 No.11, 2025，DOI 10.22266/ijies2025.1231.28）给出传统运维方法与 Agent 范式的对照数字【原文】：『Traditional monitoring approaches using thresh old-based alerting and manual correlation achieve only 45 -65% accuracy in root cause identification and cannot scale with cloud -native microservices complexity.』（PDF 文本抽取存在空格伪影：thresh old-based=threshold-based、45 -65%=45-65%、cloud -native=cloud-native，照录未改）其方案为多智能体架构：『This paper presents an Intelligent SRE Agent employing a novel multi-agent Large Language Model (LLM) framework for automated incident analysis, root cause determination, and diagnostic reporting.』",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=单篇论文（17 页，读前 2 页含摘要）；数据源=inass.org PDF（pypdf 抽取；duckduckgo 引擎检索命中）；年份=2025；读到正文前 2 页（含摘要）"
+    },
+    {
+      "id": "c-agent-para-10",
+      "text": "2026 年技术博客对〔Agent 化运维 vs 传统 AIOps〕本质差异的表述（tier 3）：范式定义『An AI SRE Agent is an autonomous loop: observe → hypothesize → verify → act → confirm → learn , running directly on production infrastructure with the authority to call real tools.』（逗号前空格为上游排版，照原样）；章节标题〔The core difference from legacy AIOps〕下，作者把 AIOps 1.0（2018–2023）概括为被动统计分析（聚合日志、统计异常检测、画相关性，“只告诉你哪里坏了”），把 AI SRE 概括为自主调查、提方案并在策略边界内执行（此句为【摘要】转述，非逐字）；自愈收益数字 40–70% MTTR 降幅【原文】（页面以 HTML 实体编码，按解码字符转写『40–70%MTTR reduction teams report』，粘连照原样，其引用源未复核）。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.45,
+      "status": "pending",
+      "scope": "样本=个人技术博客一篇；数据源=anhtu.dev（duckduckgo 引擎检索命中）；年份=2026（发布于 2026-03-06）；读到正文"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-agent-para-01",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response",
+      "title": "Automate incident response in Azure SRE Agent - Microsoft Learn",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-02",
+      "url": "https://arxiv.org/abs/2502.05352",
+      "title": "ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks (IBM et al., arXiv:2502.05352)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-03",
+      "url": "https://www.aliyun.com/product/starops",
+      "title": "全域智能运维平台 STAROps - 阿里云",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-04",
+      "url": "https://www.huawei.com/cn/news/2026/3/mwc-ai-solution",
+      "title": "华为发布AUTINOps解决方案，重新定义智能运维新范式 - 华为",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-05",
+      "url": "https://github.com/robusta-dev/holmesgpt",
+      "title": "HolmesGPT — The CNCF SRE Agent (官方 README)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-agent-para-06",
+      "url": "https://github.com/k8sgpt-ai/k8sgpt",
+      "title": "k8sgpt-ai/k8sgpt: Giving Kubernetes Superpowers to everyone (官方 README)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-agent-para-07",
+      "url": "https://docs.datadoghq.com/bits_ai/",
+      "title": "Bits AI - Datadog Docs",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-08",
+      "url": "https://middleware.io/blog/ai-sre-tools/",
+      "title": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-09",
+      "url": "https://inass.org/wp-content/uploads/2025/09/2025123128-2.pdf",
+      "title": "Intelligent Site Reliability Engineering: A Multi-agent LLM Framework for Automated Incident Analysis and Root Cause Determination (IJIES Vol.18 No.11, 2025)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-agent-para-10",
+      "url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+      "title": "AI SRE 2026: When AI Agents Resolve Production Incidents - AnhTu.dev",
+      "tier": 3
+    }
+  ]
+}

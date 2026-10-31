@@ -1,0 +1,7 @@
+TITLE: KubeAIOps: An AIOps Framework for Proactive Anomaly and Incident Detection and Root Cause Analysis in Kubernetes
+DOI: https://doi.org/10.1109/conit69683.2026.11621638
+VENUE: International Conference on Intelligent Technologies (CONIT)
+PUBDATE: 2026-06-01
+CITED_BY: 0
+
+ABSTRACT: None

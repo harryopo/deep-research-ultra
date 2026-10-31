@@ -1,0 +1,5 @@
+URL_ORIG: https://blog.csdn.net/oldboyedu1/article/details/133378698
+ERROR: <HTTPError 404: 'Not Found'>
+URL_ORIG: https://blog.csdn.net/oldboyedu1/article/details/133378698
+PROVENANCE: 宿主 WebSearch 摘要（2026-10-31）：内容涵盖运维的职业现状、工作内容、晋升空间（初级→中级→高级→资深）以及必备技能
+FETCH_NOTE: 直抓 HTTP 404（CSDN 拒绝本环境 UA），故本条只能以【摘要】登记

@@ -1,0 +1,1357 @@
+{
+  "query": "Linux 运维工程师日常工作流与痛点",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "浅谈现下Linux运维人员面临的问题_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBsrD7_PfTM_rrZnMg4Tx2eA..",
+      "content": "随着时代的进步,技术的飞速发展,IT领域对用人的要求也逐步提高,为了更... 那对于现在的Linux运维人员呢?面临着什么问题呢? 一、云计算兴起带来的问...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 48.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2018-04-03",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "Linux运维：现状、入门和未来之路 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBx01kQu0J0Il5dnlmtRAcYg..",
+      "content": "你的Linux运维路还好吗？ 2019年上半年运维现状概览 运维工作涉及面广。 运维是一个融合多学科（网络、系统、安全、 应用架构 、存储等）的综合性技术岗位...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 55.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2019-10-27",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "Linux运维职业困惑?给你史上最全互联网Linux工作规..._知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBCVmXoDJi2z3ps9hU5FFf9g..",
+      "content": "首先祝贺你选择学习Linux,你可能即将踏上Linux的工作之旅,出发之前,让我带你来看一看关于Linux和Linux运维的一切 Linux因其高效率、易于裁剪、应用...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 51.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2021-08-18",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "2017 年Linux 的五大痛点 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjyjeFCSUBQQU_ivR53g1vg..",
+      "content": "分享一篇来自Linux中国的文章，原文是 Top 5 Linux pain points in 2017。此前我在 2016 年开源年鉴的文章“故障排除提示”里提到过，正常情况下 Linux ...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 41.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 47.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2017-12-05",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "6 个Linux 运维典型问题,大牛告诉你解决思路！ - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBnjIe5NgdYnqwX3CHant-XQ..",
+      "content": "欢迎大家一起学习交流 正在跳转作为一名合格的 Linux 运维工程师，一定要有一套清晰、明确的解决故障思路，当问题出现时，才能迅速定位、解决问题...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 48.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2019-10-27",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "Linux运维必经的教训,如何避免这些问题升职加薪!_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB-ac__U6Pgdf2YAz4lagmMw..",
+      "content": "前言:从事运维三年半,遇到过各式各样的问题,数据丢失,网站挂马,误删数据库文件,黑客攻击等各类问题.今天简单整理一下,分享给各位小伙伴....",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 41.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 49.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2021-04-17",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "运维的职业现状发展好吗？晋升空间在哪？ - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjHuM6j4Xtj_LfCVRIC2oBQ..",
+      "content": "Linux运维在国外发展迅速，相对来说国内还在起步的状态，对人才的需求也... 运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 52.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-11-28",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "Linux运维技术大变天了?赶紧的!_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBYUKvu5KoFf5MarLupMXKiw..",
+      "content": "近些年来,软件领域发生了翻天覆地的变化.从操作系统、数据库等底层基础... 现在,运维职业的发展新前景也开始让很多程序员眼羡.2018年运维现状概览...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2018-09-07",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "linux运维工程师的发展前景浅谈_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBaghv9m6Fn2NwTltEqwT3EA..",
+      "content": "随着云计算的兴起,运维工程师一职也逐渐火爆起,但我在这跟想转linux运维的朋友来说下真心话,希望对我的帖子能够手下留情.LZ有将近8年的工作经验...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 48.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2016-10-17",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "Linux 运维 现状 痛点"
+    },
+    {
+      "title": "Linux Troubleshooting Workflow for Beginners: A Step-by-Step Guide",
+      "url": "https://dev.to/sreekanth_kuruba_91721e5d/linux-troubleshooting-workflow-for-beginners-a-step-by-step-guide-427c",
+      "content": "File compression Troubleshooting workflow That's no longer just a collection of Linux commands. It's a practical foundation for understanding how Linux systems work and how to troubleshoot them with confidence. Remember: Good engineers don't memorize every command. They know how to investigate problems, gather evidence, and find the root cause.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 65,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 56.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Top 15 Linux Production Troubleshooting Scenarios: Essential ... - Medium",
+      "url": "https://medium.com/devops-ai-decoded/top-15-linux-production-troubleshooting-scenarios-essential-guide-for-sysadmins-and-devops-41ad1bedd574",
+      "content": "Linux servers power critical production environments, but issues like high CPU usage or disk full errors can disrupt operations. This guide covers the top 15 troubleshooting scenarios with step-by ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 38.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 49.9,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "6 Common Linux Ops Issues and How to Diagnose & Fix Them",
+      "url": "https://www.besthub.dev/articles/6-common-linux-ops-issues-and-how-to-diagnose-fix-them-17ad7b5dedd8",
+      "content": "Learn a systematic Linux troubleshooting workflow and detailed solutions for six typical operational problems—including filesystem corruption, disk space exhaustion, inode depletion, lingering deleted files, too‑many‑open‑files errors, and read‑only filesystem issues—complete with command‑line examples and step‑by‑step fixes.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 38.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 47.4,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Top 10 Linux Ops Troubleshooting Tips Every Sysadmin S… | BestHub",
+      "url": "https://www.besthub.dev/articles/top-10-linux-ops-troubleshooting-tips-every-sysadmin-should-know-f4265f29a12f",
+      "content": "As a Linux operations engineer, encountering various issues is common; summarizing experiences, diagnosing problems, and analyzing root causes is a good habit. Below is a collection of frequent faults encountered during projects and their solutions.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 43.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Linux Performance Troubleshooting: Complete Engineer's Guide",
+      "url": "https://www.damonsec.com/blog/linux-performance-troubleshooting-guide",
+      "content": "The complete guide to Linux performance troubleshooting — CPU, memory, disk I/O, process states, and network — with step-by-step workflows, real production scenarios, and links to deep-dive articles on every topic.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 51.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Linux Troubleshooting Scenarios for DevOps | SKYTech",
+      "url": "https://devops.trainwithsky.com/blog/linux/troubleshooting-scenarios.html",
+      "content": "Practical Linux troubleshooting scenarios with step-by-step solutions for DevOps interviews. Real-world problems and debugging techniques.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 33.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 45.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Linux Project Management: A Step-by-Step Workflow Guide",
+      "url": "https://ones.com/blog/linux-project-management-a-step-by-step-workflow-guide/",
+      "content": "Tired of chaotic project tracking on Linux? Master a step-by-step workflow guide for efficient linux project management. Read now to learn.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 65.0,
+        "total": 49.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "9 Common Pain Points That Kill Developer Productivity",
+      "url": "https://jellyfish.co/library/developer-productivity/pain-points/",
+      "content": "Is technical debt, slow code reviews, or context switching killing your team's productivity? Learn to identify and solve these common developer pain points.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 50.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Linux Troubleshooting Workflow | Claude Code Skill",
+      "url": "https://mcpmarket.com/tools/skills/linux-system-troubleshooting-workflow-2",
+      "content": "Optimize your Linux servers with a structured troubleshooting workflow for Claude Code. Resolve performance issues, network errors, and service failures.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 46.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 50.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Linux troubleshooting: Navigating in a perfect storm",
+      "url": "https://www.redhat.com/en/blog/linux-troubleshooting-navigating-perfect-storm",
+      "content": "Fortunately, this workflow was entirely possible to realize via simple command line options to the cloud-management utility program I could install on the VMs. With this workflow instrumentation in place, all I needed to do was repeatedly trigger the test matrix and wait for orphan VMs to show up.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 33.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Linux operations engineer workflow pain points"
+    },
+    {
+      "title": "Linux 教程 | 菜鸟教程",
+      "url": "https://www.runoob.com/linux/linux-tutorial.html",
+      "content": "Linux 是一种自由和开放源码的类 UNIX 操作系统。 Linux 英文解释为 Linux is not Unix。 Linux 是在 1991 由林纳斯·托瓦兹在赫尔辛基 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 32.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 45.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "Download Linux | Linux.org",
+      "url": "https://www.linux.org/pages/download/",
+      "content": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs. Try …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 32.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2017-05-01",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "Linux_百度百科",
+      "url": "https://baike.baidu.com/item/Linux/27050",
+      "content": "1991年10月5日 · Linux是类Unix操作系统内核，由林纳斯·托瓦兹（Linus Torvalds）于1991年开始开发并首次发布，采用开放协作方式 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 32.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "Ubuntu系统下载 | Ubuntu",
+      "url": "https://cn.ubuntu.com/download",
+      "content": "2026年4月1日 · Ubuntu 下载 Ubuntu 是世界上最受欢迎的 Linux 操作系统。 您可以在桌面电脑、笔记本、工作站、服务器或物联网设 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 32.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-04-01",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "Linux入门教程（非常详细）从零基础入门到精通，看完这 ...",
+      "url": "https://blog.csdn.net/bigbangbangbang1/article/details/131575669",
+      "content": "2024年9月3日 · 什么是 Linux Linux 系统内核与 Linux 发行套件的区别 Linux 系统内核指的是由 Linus Torvalds 负责维护，提供硬件抽 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 32.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-09-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "Linux.org",
+      "url": "https://www.linux.org/",
+      "content": "1 天前 · We've covered Virtual Machines, and now we can get into Linux Containers (LXC). Since our Proxmox Server is running on a …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-30",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "Linux镜像最全版本下载网站_linux系统下载-CSDN博客",
+      "url": "https://blog.csdn.net/weixin_47853811/article/details/111054464",
+      "content": "2020年12月11日 · 文章浏览阅读10w+次，点赞79次，收藏410次。 本文提供了多个流行的Linux发行版的官方及国内镜像站点链接，包 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 34.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2020-12-11",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "Download Linux Mint 22.3 - Linux Mint",
+      "url": "https://www.linuxmint.com/download.php",
+      "content": "Linux Mint is an elegant, easy to use, up to date and comfortable desktop operating system.",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "LINUX DO - 新的理想型社区",
+      "url": "https://linux.do/latest",
+      "content": "是的，L站目前每天都有不少各色各样的佬友加入。对于一个在线社区来说，不断壮大和涌入新的血液是一件好事。 但我每天 ...",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    },
+    {
+      "title": "欢迎 - Linux 101",
+      "url": "https://101.lug.ustc.edu.cn/",
+      "content": "2026年8月9日 · 其面向 Linux 零基础读者，从计算机操作系统和 Linux 的起源讲起，深入浅出带领读者一步步逐渐掌握最必要的 Linux  …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 32.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 65.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-08-09",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 系统管理员 核心职责"
+    }
+  ],
+  "verification": {
+    "query": "Linux 运维工程师日常工作流与痛点",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "浅谈现下Linux运维人员面临的问题_知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBsrD7_PfTM_rrZnMg4Tx2eA..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "浅谈现下Linux运维人员面临的问题_知乎",
+            "source_author": "",
+            "quote": "随着时代的进步,技术的飞速发展,IT领域对用人的要求也逐步提高,为了更... 那对于现在的Linux运维人员呢?面临着什么问题呢? 一、云计算兴起带来的问...",
+            "reasoning": "",
+            "craap_score": 48.1,
+            "published_date": "2018-04-03"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBx01kQu0J0Il5dnlmtRAcYg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Linux运维：现状、入门和未来之路 - 知乎",
+            "source_author": "",
+            "quote": "你的Linux运维路还好吗？ 2019年上半年运维现状概览 运维工作涉及面广。 运维是一个融合多学科（网络、系统、安全、 应用架构 、存储等）的综合性技术岗位...",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": "2019-10-27"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBx01kQu0J0Il5dnlmtRAcYg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Linux运维：现状、入门和未来之路 - 知乎",
+            "source_author": "",
+            "quote": "2019年上半年运维现状概览 运维工作涉及面广",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": "2019-10-27"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBCVmXoDJi2z3ps9hU5FFf9g..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Linux运维职业困惑?给你史上最全互联网Linux工作规..._知乎",
+            "source_author": "",
+            "quote": "首先祝贺你选择学习Linux,你可能即将踏上Linux的工作之旅,出发之前,让我带你来看一看关于Linux和Linux运维的一切 Linux因其高效率、易于裁剪、应用...",
+            "reasoning": "",
+            "craap_score": 51.1,
+            "published_date": "2021-08-18"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjyjeFCSUBQQU_ivR53g1vg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "2017 年Linux 的五大痛点 - 知乎",
+            "source_author": "",
+            "quote": "分享一篇来自Linux中国的文章，原文是 Top 5 Linux pain points in 2017。此前我在 2016 年开源年鉴的文章“故障排除提示”里提到过，正常情况下 Linux ...",
+            "reasoning": "",
+            "craap_score": 47.3,
+            "published_date": "2017-12-05"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBnjIe5NgdYnqwX3CHant-XQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "6 个Linux 运维典型问题,大牛告诉你解决思路！ - 知乎",
+            "source_author": "",
+            "quote": "欢迎大家一起学习交流 正在跳转作为一名合格的 Linux 运维工程师，一定要有一套清晰、明确的解决故障思路，当问题出现时，才能迅速定位、解决问题...",
+            "reasoning": "",
+            "craap_score": 48.1,
+            "published_date": "2019-10-27"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB-ac__U6Pgdf2YAz4lagmMw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Linux运维必经的教训,如何避免这些问题升职加薪!_知乎",
+            "source_author": "",
+            "quote": "前言:从事运维三年半,遇到过各式各样的问题,数据丢失,网站挂马,误删数据库文件,黑客攻击等各类问题.今天简单整理一下,分享给各位小伙伴....",
+            "reasoning": "",
+            "craap_score": 49.3,
+            "published_date": "2021-04-17"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjHuM6j4Xtj_LfCVRIC2oBQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "运维的职业现状发展好吗？晋升空间在哪？ - 知乎",
+            "source_author": "",
+            "quote": "Linux运维在国外发展迅速，相对来说国内还在起步的状态，对人才的需求也... 运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大...",
+            "reasoning": "",
+            "craap_score": 52.8,
+            "published_date": "2022-11-28"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBYUKvu5KoFf5MarLupMXKiw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Linux运维技术大变天了?赶紧的!_知乎",
+            "source_author": "",
+            "quote": "近些年来,软件领域发生了翻天覆地的变化.从操作系统、数据库等底层基础... 现在,运维职业的发展新前景也开始让很多程序员眼羡.2018年运维现状概览...",
+            "reasoning": "",
+            "craap_score": 50.8,
+            "published_date": "2018-09-07"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBYUKvu5KoFf5MarLupMXKiw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Linux运维技术大变天了?赶紧的!_知乎",
+            "source_author": "",
+            "quote": "2018年运维现状概览",
+            "reasoning": "",
+            "craap_score": 50.8,
+            "published_date": "2018-09-07"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBaghv9m6Fn2NwTltEqwT3EA..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "linux运维工程师的发展前景浅谈_知乎",
+            "source_author": "",
+            "quote": "随着云计算的兴起,运维工程师一职也逐渐火爆起,但我在这跟想转linux运维的朋友来说下真心话,希望对我的帖子能够手下留情.LZ有将近8年的工作经验...",
+            "reasoning": "",
+            "craap_score": 48.1,
+            "published_date": "2016-10-17"
+          },
+          {
+            "source_url": "https://cn.ubuntu.com/download",
+            "source_domain": "ubuntu.com",
+            "source_title": "Ubuntu系统下载 | Ubuntu",
+            "source_author": "",
+            "quote": "2026年4月1日 · Ubuntu 下载 Ubuntu 是世界上最受欢迎的 Linux 操作系统",
+            "reasoning": "",
+            "craap_score": 54.3,
+            "published_date": "2026-04-01"
+          },
+          {
+            "source_url": "https://blog.csdn.net/bigbangbangbang1/article/details/131575669",
+            "source_domain": "csdn.net",
+            "source_title": "Linux入门教程（非常详细）从零基础入门到精通，看完这 ...",
+            "source_author": "",
+            "quote": "2024年9月3日 · 什么是 Linux Linux 系统内核与 Linux 发行套件的区别 Linux 系统内核指的是由 Linus Torvalds 负责维护，提供硬件抽 …",
+            "reasoning": "",
+            "craap_score": 50.5,
+            "published_date": "2024-09-03"
+          },
+          {
+            "source_url": "https://blog.csdn.net/bigbangbangbang1/article/details/131575669",
+            "source_domain": "csdn.net",
+            "source_title": "Linux入门教程（非常详细）从零基础入门到精通，看完这 ...",
+            "source_author": "",
+            "quote": "2024年9月3日 · 什么是 Linux Linux 系统内核与 Linux 发行套件的区别 Linux 系统内核指的是由 Linus Torvalds 负责维护，提供硬件抽 …",
+            "reasoning": "",
+            "craap_score": 50.5,
+            "published_date": "2024-09-03"
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_47853811/article/details/111054464",
+            "source_domain": "csdn.net",
+            "source_title": "Linux镜像最全版本下载网站_linux系统下载-CSDN博客",
+            "source_author": "",
+            "quote": "2020年12月11日 · 文章浏览阅读10w+次，点赞79次，收藏410次。 本文提供了多个流行的Linux发行版的官方及国内镜像站点链接，包 …",
+            "reasoning": "",
+            "craap_score": 43.8,
+            "published_date": "2020-12-11"
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_47853811/article/details/111054464",
+            "source_domain": "csdn.net",
+            "source_title": "Linux镜像最全版本下载网站_linux系统下载-CSDN博客",
+            "source_author": "",
+            "quote": "2020年12月11日 · 文章浏览阅读10w+次，点赞79次，收藏410次",
+            "reasoning": "",
+            "craap_score": 43.8,
+            "published_date": "2020-12-11"
+          },
+          {
+            "source_url": "https://101.lug.ustc.edu.cn/",
+            "source_domain": "ustc.edu.cn",
+            "source_title": "欢迎 - Linux 101",
+            "source_author": "",
+            "quote": "2026年8月9日 · 其面向 Linux 零基础读者，从计算机操作系统和 Linux 的起源讲起，深入浅出带领读者一步步逐渐掌握最必要的 Linux  …",
+            "reasoning": "",
+            "craap_score": 65.3,
+            "published_date": "2026-08-09"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 13,
+        "contradictions": []
+      },
+      {
+        "id": "claim_25",
+        "statement": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs",
+        "evidence": [
+          {
+            "source_url": "https://www.linux.org/pages/download/",
+            "source_domain": "linux.org",
+            "source_title": "Download Linux | Linux.org",
+            "source_author": "",
+            "quote": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs",
+            "reasoning": "",
+            "craap_score": 32.8,
+            "published_date": "2017-05-01"
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/Linux/27050",
+            "source_domain": "baidu.com",
+            "source_title": "Linux_百度百科",
+            "source_author": "",
+            "quote": "1991年10月5日 · Linux是类Unix操作系统内核，由林纳斯·托瓦兹（Linus Torvalds）于1991年开始开发并首次发布，采用开放协作方式 …",
+            "reasoning": "",
+            "craap_score": 46.3,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_12",
+        "statement": "LZ有将近8年的工作经验",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBaghv9m6Fn2NwTltEqwT3EA..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "linux运维工程师的发展前景浅谈_知乎",
+            "source_author": "",
+            "quote": "LZ有将近8年的工作经验",
+            "reasoning": "",
+            "craap_score": 48.1,
+            "published_date": "2016-10-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Linux Troubleshooting Workflow for Beginners: A Step-by-Step Guide",
+        "evidence": [
+          {
+            "source_url": "https://dev.to/sreekanth_kuruba_91721e5d/linux-troubleshooting-workflow-for-beginners-a-step-by-step-guide-427c",
+            "source_domain": "dev.to",
+            "source_title": "Linux Troubleshooting Workflow for Beginners: A Step-by-Step Guide",
+            "source_author": "",
+            "quote": "File compression Troubleshooting workflow That's no longer just a collection of Linux commands. It's a practical foundation for understanding how Linux systems work and how to troubleshoot them with c",
+            "reasoning": "",
+            "craap_score": 56.6,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "Top 15 Linux Production Troubleshooting Scenarios: Essential ... - Medium",
+        "evidence": [
+          {
+            "source_url": "https://medium.com/devops-ai-decoded/top-15-linux-production-troubleshooting-scenarios-essential-guide-for-sysadmins-and-devops-41ad1bedd574",
+            "source_domain": "medium.com",
+            "source_title": "Top 15 Linux Production Troubleshooting Scenarios: Essential ... - Medium",
+            "source_author": "",
+            "quote": "Linux servers power critical production environments, but issues like high CPU usage or disk full errors can disrupt operations. This guide covers the top 15 troubleshooting scenarios with step-by ...",
+            "reasoning": "",
+            "craap_score": 49.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "6 Common Linux Ops Issues and How to Diagnose & Fix Them",
+        "evidence": [
+          {
+            "source_url": "https://www.besthub.dev/articles/6-common-linux-ops-issues-and-how-to-diagnose-fix-them-17ad7b5dedd8",
+            "source_domain": "besthub.dev",
+            "source_title": "6 Common Linux Ops Issues and How to Diagnose & Fix Them",
+            "source_author": "",
+            "quote": "Learn a systematic Linux troubleshooting workflow and detailed solutions for six typical operational problems—including filesystem corruption, disk space exhaustion, inode depletion, lingering deleted",
+            "reasoning": "",
+            "craap_score": 47.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "Top 10 Linux Ops Troubleshooting Tips Every Sysadmin S… | BestHub",
+        "evidence": [
+          {
+            "source_url": "https://www.besthub.dev/articles/top-10-linux-ops-troubleshooting-tips-every-sysadmin-should-know-f4265f29a12f",
+            "source_domain": "besthub.dev",
+            "source_title": "Top 10 Linux Ops Troubleshooting Tips Every Sysadmin S… | BestHub",
+            "source_author": "",
+            "quote": "As a Linux operations engineer, encountering various issues is common; summarizing experiences, diagnosing problems, and analyzing root causes is a good habit. Below is a collection of frequent faults",
+            "reasoning": "",
+            "craap_score": 50.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "Linux Performance Troubleshooting: Complete Engineer's Guide",
+        "evidence": [
+          {
+            "source_url": "https://www.damonsec.com/blog/linux-performance-troubleshooting-guide",
+            "source_domain": "damonsec.com",
+            "source_title": "Linux Performance Troubleshooting: Complete Engineer's Guide",
+            "source_author": "",
+            "quote": "The complete guide to Linux performance troubleshooting — CPU, memory, disk I/O, process states, and network — with step-by-step workflows, real production scenarios, and links to deep-dive articles o",
+            "reasoning": "",
+            "craap_score": 51.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "Linux Troubleshooting Scenarios for DevOps | SKYTech",
+        "evidence": [
+          {
+            "source_url": "https://devops.trainwithsky.com/blog/linux/troubleshooting-scenarios.html",
+            "source_domain": "trainwithsky.com",
+            "source_title": "Linux Troubleshooting Scenarios for DevOps | SKYTech",
+            "source_author": "",
+            "quote": "Practical Linux troubleshooting scenarios with step-by-step solutions for DevOps interviews. Real-world problems and debugging techniques.",
+            "reasoning": "",
+            "craap_score": 45.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "Linux Project Management: A Step-by-Step Workflow Guide",
+        "evidence": [
+          {
+            "source_url": "https://ones.com/blog/linux-project-management-a-step-by-step-workflow-guide/",
+            "source_domain": "ones.com",
+            "source_title": "Linux Project Management: A Step-by-Step Workflow Guide",
+            "source_author": "",
+            "quote": "Tired of chaotic project tracking on Linux? Master a step-by-step workflow guide for efficient linux project management. Read now to learn.",
+            "reasoning": "",
+            "craap_score": 49.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_20",
+        "statement": "9 Common Pain Points That Kill Developer Productivity",
+        "evidence": [
+          {
+            "source_url": "https://jellyfish.co/library/developer-productivity/pain-points/",
+            "source_domain": "jellyfish.co",
+            "source_title": "9 Common Pain Points That Kill Developer Productivity",
+            "source_author": "",
+            "quote": "Is technical debt, slow code reviews, or context switching killing your team's productivity? Learn to identify and solve these common developer pain points.",
+            "reasoning": "",
+            "craap_score": 50.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_21",
+        "statement": "Linux Troubleshooting Workflow | Claude Code Skill",
+        "evidence": [
+          {
+            "source_url": "https://mcpmarket.com/tools/skills/linux-system-troubleshooting-workflow-2",
+            "source_domain": "mcpmarket.com",
+            "source_title": "Linux Troubleshooting Workflow | Claude Code Skill",
+            "source_author": "",
+            "quote": "Optimize your Linux servers with a structured troubleshooting workflow for Claude Code. Resolve performance issues, network errors, and service failures.",
+            "reasoning": "",
+            "craap_score": 50.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_22",
+        "statement": "Linux troubleshooting: Navigating in a perfect storm",
+        "evidence": [
+          {
+            "source_url": "https://www.redhat.com/en/blog/linux-troubleshooting-navigating-perfect-storm",
+            "source_domain": "redhat.com",
+            "source_title": "Linux troubleshooting: Navigating in a perfect storm",
+            "source_author": "",
+            "quote": "Fortunately, this workflow was entirely possible to realize via simple command line options to the cloud-management utility program I could install on the VMs. With this workflow instrumentation in pl",
+            "reasoning": "",
+            "craap_score": 46.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_23",
+        "statement": "Linux 教程 | 菜鸟教程",
+        "evidence": [
+          {
+            "source_url": "https://www.runoob.com/linux/linux-tutorial.html",
+            "source_domain": "runoob.com",
+            "source_title": "Linux 教程 | 菜鸟教程",
+            "source_author": "",
+            "quote": "Linux 是一种自由和开放源码的类 UNIX 操作系统。 Linux 英文解释为 Linux is not Unix。 Linux 是在 1991 由林纳斯·托瓦兹在赫尔辛基 …",
+            "reasoning": "",
+            "craap_score": 45.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_24",
+        "statement": "Download Linux | Linux.org",
+        "evidence": [
+          {
+            "source_url": "https://www.linux.org/pages/download/",
+            "source_domain": "linux.org",
+            "source_title": "Download Linux | Linux.org",
+            "source_author": "",
+            "quote": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs. Try …",
+            "reasoning": "",
+            "craap_score": 32.8,
+            "published_date": "2017-05-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_26",
+        "statement": "Linux_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/Linux/27050",
+            "source_domain": "baidu.com",
+            "source_title": "Linux_百度百科",
+            "source_author": "",
+            "quote": "1991年10月5日 · Linux是类Unix操作系统内核，由林纳斯·托瓦兹（Linus Torvalds）于1991年开始开发并首次发布，采用开放协作方式 …",
+            "reasoning": "",
+            "craap_score": 46.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_28",
+        "statement": "Ubuntu系统下载 | Ubuntu",
+        "evidence": [
+          {
+            "source_url": "https://cn.ubuntu.com/download",
+            "source_domain": "ubuntu.com",
+            "source_title": "Ubuntu系统下载 | Ubuntu",
+            "source_author": "",
+            "quote": "2026年4月1日 · Ubuntu 下载 Ubuntu 是世界上最受欢迎的 Linux 操作系统。 您可以在桌面电脑、笔记本、工作站、服务器或物联网设 …",
+            "reasoning": "",
+            "craap_score": 54.3,
+            "published_date": "2026-04-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_32",
+        "statement": "Linux.org",
+        "evidence": [
+          {
+            "source_url": "https://www.linux.org/",
+            "source_domain": "linux.org",
+            "source_title": "Linux.org",
+            "source_author": "",
+            "quote": "1 天前 · We've covered Virtual Machines, and now we can get into Linux Containers (LXC). Since our Proxmox Server is running on a …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-10-30"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_35",
+        "statement": "Download Linux Mint 22.3 - Linux Mint",
+        "evidence": [
+          {
+            "source_url": "https://www.linuxmint.com/download.php",
+            "source_domain": "linuxmint.com",
+            "source_title": "Download Linux Mint 22.3 - Linux Mint",
+            "source_author": "",
+            "quote": "Linux Mint is an elegant, easy to use, up to date and comfortable desktop operating system.",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_36",
+        "statement": "LINUX DO - 新的理想型社区",
+        "evidence": [
+          {
+            "source_url": "https://linux.do/latest",
+            "source_domain": "linux.do",
+            "source_title": "LINUX DO - 新的理想型社区",
+            "source_author": "",
+            "quote": "是的，L站目前每天都有不少各色各样的佬友加入。对于一个在线社区来说，不断壮大和涌入新的血液是一件好事。 但我每天 ...",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_37",
+        "statement": "欢迎 - Linux 101",
+        "evidence": [
+          {
+            "source_url": "https://101.lug.ustc.edu.cn/",
+            "source_domain": "ustc.edu.cn",
+            "source_title": "欢迎 - Linux 101",
+            "source_author": "",
+            "quote": "2026年8月9日 · 其面向 Linux 零基础读者，从计算机操作系统和 Linux 的起源讲起，深入浅出带领读者一步步逐渐掌握最必要的 Linux  …",
+            "reasoning": "",
+            "craap_score": 65.3,
+            "published_date": "2026-08-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 29,
+    "total_claims": 21,
+    "verification_rate": 0.1,
+    "created_at": "2026-10-31T14:03:01.280306"
+  },
+  "reflections": [],
+  "used_engines": [
+    "sogou-zhihu",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 4,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        3
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        1
+      ]
+    ]
+  }
+}

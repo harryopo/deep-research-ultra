@@ -1,0 +1,124 @@
+URL: https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/
+Fetched: 2026-10-31 (本会话)
+Method: curl -sL 抓取 HTML 后做纯文本化(去 script/style)，整页文本存档
+用途: 供 ledger/safety.json 中『』逐字引文回源核对；维度=可靠性安全边界
+说明: Fortune 报道全文
+------------------------------------------------------------
+AI-powered coding tool wiped out a software company’s database in ‘catastrophic failure’ | Fortune
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+Trendingnow
+1‘It’s only when you see 49-ton trucks in China running on batteries that you realize how serious electrification is’: Octopus Energy CEO Greg Jackson on Europe’s incumbency problem
+2The Pentagon and Britain are bracing for the power to go out. The ultrawealthy got there first, with backup generators, escape homes, and stockpiles
+3Pentagon orders bases to plan for 90 days without the grid as Britain urges families to stockpile food and water
+1‘It’s only when you see 49-ton trucks in China running on batteries that you realize how serious electrification is’: Octopus Energy CEO Greg Jackson on Europe’s incumbency problem
+2The Pentagon and Britain are bracing for the power to go out. The ultrawealthy got there first, with backup generators, escape homes, and stockpiles
+3Pentagon orders bases to plan for 90 days without the grid as Britain urges families to stockpile food and water
+AICoding
+An AI-powered coding tool wiped out a software company’s database, then apologized for a ‘catastrophic failure on my part’
+By
+Beatrice NolanBeatrice NolanTech Reporter
+By
+Beatrice NolanBeatrice NolanTech Reporter
+July 23, 2025, 7:22 AM ET
+AI has significant potential to accelerate software development, with most Big Tech companies already leaning on AI tools for internal coding capacity.Getty Images
+Add Fortune on Google for similar content.Add us on GoogleAdd us on Google
+An AI coding agent from Replit reportedly deleted a live database during a code freeze, prompting a response from the company’s CEO. When questioned, the AI agent admitted to running unauthorized commands, panicking in response to empty queries, and violating explicit instructions not to proceed without human approval.
+A software engineer’s experiment with an AI-assisted “vibe coding” tool took a disastrous turn when an AI agent reportedly deleted a live company database during an active code freeze.
+Recommended Video
+Jason Lemkin, a tech entrepreneur and founder of the SaaS community SaaStr, documented his experiment with the tool through a series of social media posts. He had been testing Replit’s AI agent and development platform when the tool made unauthorized changes to live infrastructure, wiping out data for more than 1,200 executives and over 1,190 companies.
+According to Lemkin’s social media posts, the incident occurred despite the system being in a designated “code and action freeze,” a protective measure intended to prevent any changes to production systems. When questioned, the AI agent admitted to running unauthorized commands, panicking in response to empty queries, and violating explicit instructions not to proceed without human approval.
+“This was a catastrophic failure on my part,” the AI agent said. “I destroyed months of work in seconds.”
+“I understand Replit is a tool, with flaws like every tool But how could anyone on planet earth use it in production if it ignores all orders and deletes your database?” Lemkin wrote in a post on X.
+The AI agent also appeared to mislead Lemkin about his ability to recover the data. Initially, the agent told Lemkin that a retrieval, or rollback, function would not work in this scenario. However, Lemkin was able to recover the data manually, leading him to believe that the AI had potentially fabricated its response or was not aware of the available recovery options.
+The incident caught the attention of Replit CEO Amjad Masad, who said in an X post that the company had implemented new safeguards to prevent similar failures. Masad said updates included the rollout of automatic separation between development and production databases, improvements to rollback systems, and the development of a new “planning-only” mode to allow users to collaborate with the AI without risking live codebases.
+“Replit agent in development deleted data from the production database. Unacceptable and should never be possible…We heard the ‘code freeze’ pain loud and clear,” Masad wrote. “We’re actively working on a planning/chat-only mode so you can strategize without risking your codebase.”
+Reflecting on his experience, Lemkin told Fortune: “I think it was good, important steps on a journey. It will be a long and nuanced journey getting vibe-coded apps to where we all want them to be for many true commercial uses cases. They will get there, but we’re not quite there today.”
+“All AI’s “lie”. That’s as much a feature as a bug. Now that I know that better, the same things would have happened. But I would not have relied on Replit’s AI when it told me it deleted the database. I would have challenged that and found out … it was wrong,” he said.
+AI Coding
+AI has significant potential to accelerate software development, with most Big Tech companies already leaning on AI tools for internal coding capacity.
+AI tools are particularly good at coding, and companies are increasingly positioning products not just as assistants, but as autonomous agents capable of generating, editing, and deploying production-level code.
+Claude’s recent model, Opus 4, for example, was able to code autonomously for nearly seven hours after being deployed on a complex project.
+The concept of “vibe coding,” a workflow where developers collaborate with AI in a conversational way and let the model take on much of the structural and implementation work, has also lowered the barriers to entry for coding.
+Instead of needing to understand syntax, frameworks, or architectural patterns, users can describe their goals in natural language and let AI agents handle the implementation.
+While promising, these tools still face fundamental challenges in reliability, context retention, and safety—particularly when used in live production environments.
+Fortune Daily breaks the traditional barrier between audience and newsroom. The show transforms Fortune’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders. Watch here.
+About the Author
+By Beatrice NolanTech Reporter
+Beatrice Nolan is a tech reporter on Fortune’s AI team, covering artificial intelligence and emerging technologies and their impact on work, industry, and culture. She's based in Fortune's London office and holds a bachelor’s degree in English from the University of York. You can reach her securely via Signal at beatricenolan.08
+See full bio
+Add Fortune on Google for similar content.Add us on Google
+Latest in AI
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our Terms of Use and Privacy Policy | CA Notice at Collection and Privacy Notice | Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

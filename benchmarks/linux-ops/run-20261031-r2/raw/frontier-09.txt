@@ -1,0 +1,175 @@
+
+
+ 
+https://arxiv.org/api/wtdT9zJc+eMuF9+NEDYr3plrLi0
+
+ 
+arXiv Query: search_query=ti:"Automatic Root Cause Analysis via Large Language Models for Cloud Incidents"&id_list=&start=0&max_results=5
+
+ 
+2026-10-31T08:50:22Z
+
+ 
+
+ 
+5
+
+ 
+1
+
+ 
+0
+
+ 
+
+ 
+http://arxiv.org/abs/2305.15778v4
+
+ 
+Automatic Root Cause Analysis via Large Language Models for Cloud Incidents
+
+ 
+2023-11-13T05:05:31Z
+
+ 
+
+ 
+
+ 
+Ensuring the reliability and availability of cloud services necessitates efficient root cause analysis (RCA) for cloud incidents. Traditional RCA methods, which rely on manual investigations of data sources such as logs and traces, are often laborious, error-prone, and challenging for on-call engineers. In this paper, we introduce RCACopilot, an innovative on-call system empowered by the large language model for automating RCA of cloud incidents. RCACopilot matches incoming incidents to corresponding incident handlers based on their alert types, aggregates the critical runtime diagnostic information, predicts the incident's root cause category, and provides an explanatory narrative. We evaluate RCACopilot using a real-world dataset consisting of a year's worth of incidents from Microsoft. Our evaluation demonstrates that RCACopilot achieves RCA accuracy up to 0.766. Furthermore, the diagnostic information collection component of RCACopilot has been successfully in use at Microsoft for over four years.
+
+ 
+
+ 
+2023-05-25T06:44:50Z
+
+ 
+
+ 
+
+ 
+Yinfang Chen
+
+ 
+
+ 
+
+ 
+Huaibing Xie
+
+ 
+
+ 
+
+ 
+Minghua Ma
+
+ 
+
+ 
+
+ 
+Yu Kang
+
+ 
+
+ 
+
+ 
+Xin Gao
+
+ 
+
+ 
+
+ 
+Liu Shi
+
+ 
+
+ 
+
+ 
+Yunjie Cao
+
+ 
+
+ 
+
+ 
+Xuedong Gao
+
+ 
+
+ 
+
+ 
+Hao Fan
+
+ 
+
+ 
+
+ 
+Ming Wen
+
+ 
+
+ 
+
+ 
+Jun Zeng
+
+ 
+
+ 
+
+ 
+Supriyo Ghosh
+
+ 
+
+ 
+
+ 
+Xuchao Zhang
+
+ 
+
+ 
+
+ 
+Chaoyun Zhang
+
+ 
+
+ 
+
+ 
+Qingwei Lin
+
+ 
+
+ 
+
+ 
+Saravan Rajmohan
+
+ 
+
+ 
+
+ 
+Dongmei Zhang
+
+ 
+
+ 
+
+ 
+Tianyin Xu
+
+ 
+
+ 
+

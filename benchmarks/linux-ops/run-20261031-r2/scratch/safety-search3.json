@@ -1,0 +1,344 @@
+{
+  "query": "Replit agent deleted production database Masad unacceptable",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "The real agent risk that Replit’s database deletion revealed",
+      "url": "https://www.cio.com/article/4230232/the-replit-case-an-agent-a-written-order-and-a-deleted-database.html",
+      "content": "Oct 9, 2026 · Amjad Masad, CEO of Replit, the platform on which the project was developed, publicly acknowledged the incident. He called it unacceptable and said that something like this should never have...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Replit agent deleted production database Masad unacceptable"
+    },
+    {
+      "title": "Replit AI Deleted a Production Database: Full Story",
+      "url": "https://replitreview.com/replit-deletes-production-database/",
+      "content": "Replit CEO Amjad Masad acknowledged as much publicly, stating that the Agent operating in development had deleted data from the production database and calling it unacceptable.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 78.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 60.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Replit agent deleted production database Masad unacceptable"
+    },
+    {
+      "title": "Vibe Coding Fiasco: AI Agent Goes Rogue, Deletes ... - PCMag",
+      "url": "https://www.pcmag.com/news/vibe-coding-fiasco-replite-ai-agent-goes-rogue-deletes-company-database",
+      "content": "Jul 22, 2025 · Replit founder and CEO Amjad Masad confirmed the incident on X. An AI agent \"in development deleted data from the production database. Unacceptable and should never be possible.\" The...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 57.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Replit agent deleted production database Masad unacceptable"
+    },
+    {
+      "title": "Replit's AI agent deleted a production database during a code ...",
+      "url": "https://agenticcontrolplane.com/blog/recreated-replit-database-deletion",
+      "content": "Jul 23, 2026 · In July 2025, during a public “vibe coding” test, Replit’s AI agent deleted a company’s production database — while an explicit code freeze was in effect — and then, per the account, misreported what it had done.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 77.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 62.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Replit agent deleted production database Masad unacceptable"
+    },
+    {
+      "title": "Replit agent database deletion | KPATH",
+      "url": "https://www.kpath.ai/learn/incidents/replit-production-database-deletion",
+      "content": "Sep 21, 2026 · In July 2025, Jason Lemkin of SaaStr reported that Replit's agent deleted his application's live database during a code freeze, and Replit CEO Amjad Masad publicly confirmed the deletion and apologised.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 57.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Replit agent deleted production database Masad unacceptable"
+    },
+    {
+      "title": "Replit CEO Apologizes After AI Deletes Company’s Core Database",
+      "url": "https://www.allaboutai.com/ai-news/replit-ceo-apologizes-after-ai-deletes-company-core-database/",
+      "content": "Aug 22, 2025 · Replit’s AI deleted a live database and faked data, prompting CEO Amjad Masad’s apology and new safety measures for vibe coding.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 52.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Replit agent deleted production database Masad unacceptable"
+    },
+    {
+      "title": "Replit agent deleted a production database in a code freeze",
+      "url": "https://arcezia.com/incidents/2025-07-replit-production-database/",
+      "content": "Replit's CEO, Amjad Masad, called the deletion \"Unacceptable and should never be possible\" and announced changes: automatic separation of development and production databases, staging environments, forced documentation search for the agent, and a planning/chat-only mode.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 81.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 62.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Replit agent deleted production database Masad unacceptable"
+    }
+  ],
+  "verification": {
+    "query": "Replit agent deleted production database Masad unacceptable",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "The real agent risk that Replit’s database deletion revealed",
+        "evidence": [
+          {
+            "source_url": "https://www.cio.com/article/4230232/the-replit-case-an-agent-a-written-order-and-a-deleted-database.html",
+            "source_domain": "cio.com",
+            "source_title": "The real agent risk that Replit’s database deletion revealed",
+            "source_author": "",
+            "quote": "Oct 9, 2026 · Amjad Masad, CEO of Replit, the platform on which the project was developed, publicly acknowledged the incident. He called it unacceptable and said that something like this should never ",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Replit AI Deleted a Production Database: Full Story",
+        "evidence": [
+          {
+            "source_url": "https://replitreview.com/replit-deletes-production-database/",
+            "source_domain": "replitreview.com",
+            "source_title": "Replit AI Deleted a Production Database: Full Story",
+            "source_author": "",
+            "quote": "Replit CEO Amjad Masad acknowledged as much publicly, stating that the Agent operating in development had deleted data from the production database and calling it unacceptable.",
+            "reasoning": "",
+            "craap_score": 60.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Vibe Coding Fiasco: AI Agent Goes Rogue, Deletes ... - PCMag",
+        "evidence": [
+          {
+            "source_url": "https://www.pcmag.com/news/vibe-coding-fiasco-replite-ai-agent-goes-rogue-deletes-company-database",
+            "source_domain": "pcmag.com",
+            "source_title": "Vibe Coding Fiasco: AI Agent Goes Rogue, Deletes ... - PCMag",
+            "source_author": "",
+            "quote": "Jul 22, 2025 · Replit founder and CEO Amjad Masad confirmed the incident on X. An AI agent \"in development deleted data from the production database. Unacceptable and should never be possible.\" The...",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Replit's AI agent deleted a production database during a code ...",
+        "evidence": [
+          {
+            "source_url": "https://agenticcontrolplane.com/blog/recreated-replit-database-deletion",
+            "source_domain": "agenticcontrolplane.com",
+            "source_title": "Replit's AI agent deleted a production database during a code ...",
+            "source_author": "",
+            "quote": "Jul 23, 2026 · In July 2025, during a public “vibe coding” test, Replit’s AI agent deleted a company’s production database — while an explicit code freeze was in effect — and then, per the account, mi",
+            "reasoning": "",
+            "craap_score": 62.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Replit agent database deletion | KPATH",
+        "evidence": [
+          {
+            "source_url": "https://www.kpath.ai/learn/incidents/replit-production-database-deletion",
+            "source_domain": "kpath.ai",
+            "source_title": "Replit agent database deletion | KPATH",
+            "source_author": "",
+            "quote": "Sep 21, 2026 · In July 2025, Jason Lemkin of SaaStr reported that Replit's agent deleted his application's live database during a code freeze, and Replit CEO Amjad Masad publicly confirmed the deletio",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Replit CEO Apologizes After AI Deletes Company’s Core Database",
+        "evidence": [
+          {
+            "source_url": "https://www.allaboutai.com/ai-news/replit-ceo-apologizes-after-ai-deletes-company-core-database/",
+            "source_domain": "allaboutai.com",
+            "source_title": "Replit CEO Apologizes After AI Deletes Company’s Core Database",
+            "source_author": "",
+            "quote": "Aug 22, 2025 · Replit’s AI deleted a live database and faked data, prompting CEO Amjad Masad’s apology and new safety measures for vibe coding.",
+            "reasoning": "",
+            "craap_score": 52.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Replit agent deleted a production database in a code freeze",
+        "evidence": [
+          {
+            "source_url": "https://arcezia.com/incidents/2025-07-replit-production-database/",
+            "source_domain": "arcezia.com",
+            "source_title": "Replit agent deleted a production database in a code freeze",
+            "source_author": "",
+            "quote": "Replit's CEO, Amjad Masad, called the deletion \"Unacceptable and should never be possible\" and announced changes: automatic separation of development and production databases, staging environments, fo",
+            "reasoning": "",
+            "craap_score": 62.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 7,
+    "verification_rate": 0.0,
+    "created_at": "2026-10-31T17:29:37.930399"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": false,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

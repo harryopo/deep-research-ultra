@@ -1,0 +1,141 @@
+{
+  "dimension": "Agent 化运维新范式",
+  "topic": "Agent 化运维：SRE Agent、自愈、自动诊断",
+  "perspective": "domain_expert",
+  "session": "run-20261031-r2",
+  "engine_note": "open-websearch 与 baidu-serp 主检索及备选词重试均 0 结果，按规则以宿主 WebSearch 补位并在此注明；sogou-weixin、duckduckgo 正常返回。",
+  "claims": [
+    {
+      "id": "c-agent-para-01",
+      "text": "微软已将 Azure SRE Agent 产品化（公开预览）：官方文档称其连接 Azure 资源、可观测工具、事故平台与代码仓库，在事故期间『gather context, identify probable causes, and suggest or, when configured, execute mitigations』，且 Review 模式下由管理员审批需授权动作；第三方 2026 年报道将 Azure 与 Datadog、Dynatrace 并列为已出货 AI SRE agent 的厂商，并强调修复仍需人工批准。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2 个独立作品（微软官方文档 + 第三方技术媒体）；数据源=duckduckgo 检索 + WebSearch 补位；年份=2025-2026; dual_source=true"
+    },
+    {
+      "id": "c-agent-para-02",
+      "text": "Azure SRE Agent 官方价值主张：『Automate incident response and eliminate operational toil with an autonomous agent that diagnoses issues, orchestrates mitigations, and optimizes cloud operations with intelligent precision』，并宣称降低 MTTR、同时保留 human oversight（『With human oversight, SRE Agent learns and helps overcome novel issues quickly』）。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=厂商官方宣称（产品页+官方文档两个不同 host/作品）；数据源=WebSearch 补位；年份=2025-2026; dual_source=true（两源均为微软官方，注意均为一手宣称而非中立评价）"
+    },
+    {
+      "id": "c-agent-para-03",
+      "text": "Gartner 2025 年 6 月预测：到 2027 年底将有超过 40% 的 agentic AI 项目被取消【原文转述一致】，归因于成本攀升、业务价值不清、风控不足；官方新闻稿标题即『Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027』（官网直读被反爬拦截未取得正文，以 URL slug 及两个独立第三方转述互证，两转述内容一致，无矛盾）。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "样本=3 个来源（官方新闻稿 URL + 两个独立转述作品）；数据源=WebSearch 补位 + duckduckgo 检索；年份=2025-2026; dual_source=true"
+    },
+    {
+      "id": "c-agent-para-04",
+      "text": "Gartner Predicts 2026（经第三方转述）：到 2029 年 70% 的企业将使用 agentic AI 协助运营其 IT 基础设施，而 2025 年不足 5%【原文，单源转述未复核原始报告】。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 个第三方转述（未取得 Gartner 原报告）；数据源=duckduckgo 检索；年份=2025-2029 预测; dual_source=false"
+    },
+    {
+      "id": "c-agent-para-05",
+      "text": "学术证据（arXiv:2607.13548，2026-07-15 提交，题『How Far Can Root Cause Analysis Go on Real-World Telemetry Data?』）：针对 LLM agent 在 OpenRCA（真实云遥测根因分析基准）上的失败做误差审计——反向推理 agent 重建证据链，『locating failures where a grounded chain existed but was not followed』，其标注与两名 SRE 工程师一致；表明真实遥测规模下的自主根因定位仍不可靠，是当前范式的硬瓶颈。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1 篇学术论文（单源）；数据源=duckduckgo 检索 + arXiv 直读；年份=2026; dual_source=false（未找到第二个独立作品复述该文数字）"
+    },
+    {
+      "id": "c-agent-para-06",
+      "text": "华为 2026-03-01 在 MWC Barcelona 2026 官宣发布业界首个园区 L4 自动驾驶网络（ADN）方案 Xinghe Intelligent Campus L4 ADN：『shifts network O&M from passive response to proactive self-healing, enabling 24/7 autonomous attendance through a \"digital employee\" model』；第三方通稿将其能力概括为 self-perception、self-analysis、self-decision-making、self-handling 四自，支撑 7×24 无人值守园区网运维。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "样本=2 个独立作品（华为官方新闻稿 + EQS 新闻通稿）；数据源=WebSearch 补位；年份=2026; dual_source=true"
+    },
+    {
+      "id": "c-agent-para-07",
+      "text": "阿里云将 OS Copilot 产品化为 Alibaba Cloud Linux 内置『操作系统智能助手』：官方文档定义『OS Copilot 是阿里云基于大模型构建的操作系统智能助手，支持自然语言问答、辅助命令执行、系统运维调优等功能』；发布记录显示 V1.1.0（2025 年 12 月）『引入多 Agent 架构，提升复杂任务处理能力』并支持百炼模型与自定义 MCP Server；alinux 产品页另载 2025-01-07『OS Copilot 新功能发布』与 2026-03-30『全新发布Agentic OS：可降低Agent运行成本30%【厂商宣称，未复核】』。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=阿里云两份官方文档（help 站 + 产品页，不同 host/作品，均为厂商一手）；数据源=WebSearch 补位；年份=2024-2026; dual_source=true"
+    },
+    {
+      "id": "c-agent-para-08",
+      "text": "Datadog 已在事件管理产品线内置 AI 调查能力：官方文档称 Incident AI『helps responders investigate active incidents faster by automating information gathering and surfacing relevant context』、在 Slack 自动发布事故摘要，启用方式为『connect Datadog to Slack and activate Bits AI in your incident Slack channels』；第三方 2026 年目录将 Datadog Bits AI 与 Middleware OpsAI、Resolve AI 并列为代表性 AI SRE 工具。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2 个独立作品（官方文档 + 第三方工具目录）；数据源=duckduckgo 检索 + WebSearch 补位；年份=2025-2026; dual_source=true"
+    },
+    {
+      "id": "c-agent-para-09",
+      "text": "开源社区已出现可自托管的 SRE Agent 参考实现：alparn/sre-agent（『Self-hosted AI SRE agent for incident response automation with observability adapters and Markdown memory』，适配 Prometheus、Grafana、Loki、Tempo、Alertmanager、Kubernetes，Apache-2.0）与 ai-sre-incident-response-agent（『A production-style LLM agent for safe and auditable incident remediation. LLM for intelligence. Backend for control』，带人工审批、工具调用、动作后校验），说明『自愈闭环+护栏』范式已有可复制的工程化路径。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=2 个独立 GitHub 作品（均仓库自述，规模小：4 stars 级）；数据源=duckduckgo 检索；年份=2025-2026; dual_source=true（两个不同作品互证生态存在性，非数字互证）"
+    },
+    {
+      "id": "c-agent-para-10",
+      "text": "行业对〔AI SRE agent〕的定义与能力边界已收敛：第三方定义其为『an autonomous AI agent that triages alerts, investigates incidents, finds the root cause, and proposes or executes a fix — without step-by-step human direction』，但同时指出『What they mostly do not do yet is push high-risk changes to production unattended: rollbacks, scaling, and restarts still route through human-in-the-loop approval』；另一目录定义强调基于 LLM 与可观测数据完成异常检测、根因调查与修复自动化。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2 个独立第三方作品（均为行业博客/目录，观点与定义类）；数据源=duckduckgo 检索；年份=2026; dual_source=true（观点类，两作品表述一致，无矛盾）"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-agent-para-01", "url": "https://learn.microsoft.com/en-us/azure/sre-agent/overview", "title": "Overview of Azure SRE Agent | Microsoft Learn", "tier": 1},
+    {"claim_id": "c-agent-para-01", "url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation", "title": "AI SRE Agents in 2026: What They Can Really Do — Nerd Level Tech (2026-07-29)", "tier": 3},
+    {"claim_id": "c-agent-para-02", "url": "https://azure.microsoft.com/en-us/products/sre-agent", "title": "Azure SRE Agent | Microsoft Azure", "tier": 1},
+    {"claim_id": "c-agent-para-02", "url": "https://learn.microsoft.com/en-us/azure/sre-agent/overview", "title": "Overview of Azure SRE Agent | Microsoft Learn", "tier": 1},
+    {"claim_id": "c-agent-para-03", "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027", "title": "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027 (2025-06-25；官网反爬未直读，标题经 WebSearch 与两转述互证)", "tier": 1},
+    {"claim_id": "c-agent-para-03", "url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation", "title": "AI SRE Agents in 2026: What They Can Really Do — Nerd Level Tech（转述 Gartner 2025-06 预测）", "tier": 3},
+    {"claim_id": "c-agent-para-03", "url": "https://beam.ai/agentic-insights/40-percent-agentic-ai-projects-will-fail-heres-how-to-be-in-the-60", "title": "40% of Agentic AI Projects Will Fail by 2027. Here's How to Be in the 60% — Beam AI (2026-01-23)", "tier": 3},
+    {"claim_id": "c-agent-para-04", "url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation", "title": "AI SRE Agents in 2026: What They Can Really Do — Nerd Level Tech（转述 Gartner Predicts 2026）", "tier": 3},
+    {"claim_id": "c-agent-para-05", "url": "https://arxiv.org/abs/2607.13548", "title": "How Far Can Root Cause Analysis Go on Real-World Telemetry Data? (arXiv:2607.13548, submitted 2026-07-15)", "tier": 1},
+    {"claim_id": "c-agent-para-06", "url": "https://www.huawei.com/en/news/2026/3/mwc-l4-autonomous-driving", "title": "Huawei to Launch the Industry's First Campus L4 ADN Solution, Redefining Network O&M for the Agentic Era (2026-03-01)", "tier": 1},
+    {"claim_id": "c-agent-para-06", "url": "https://www.eqs-news.com/news/corporate/huawei-unveils-industrys-first-campus-l4-adn-solution-marking-a-breakthrough-in-autonomous-network-om/7aa2b21b-55d8-44c6-9c9b-3e0147a0e1a6_en", "title": "Huawei Unveils Industry's First Campus L4 ADN Solution — EQS News (2026-03-03)", "tier": 2},
+    {"claim_id": "c-agent-para-07", "url": "https://help.aliyun.com/zh/alinux/user-guide/instructions-for-os-copilot", "title": "智能助手OS Copilot使用说明 — 阿里云帮助中心", "tier": 1},
+    {"claim_id": "c-agent-para-07", "url": "https://www.aliyun.com/product/alinux", "title": "Alibaba Cloud Linux 产品页（OS Copilot 新功能发布 2025-01-07；Agentic OS 2026-03-30）", "tier": 1},
+    {"claim_id": "c-agent-para-08", "url": "https://docs.datadoghq.com/incident_response/incident_management/investigate/incident_ai/", "title": "Incident AI — Datadog Docs", "tier": 1},
+    {"claim_id": "c-agent-para-08", "url": "https://middleware.io/blog/ai-sre-tools/", "title": "12 Best AI SRE Tools & Agents in 2026 — Middleware.io (updated 2026-10-29)", "tier": 3},
+    {"claim_id": "c-agent-para-09", "url": "https://github.com/alparn/sre-agent", "title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident response automation", "tier": 2},
+    {"claim_id": "c-agent-para-09", "url": "https://github.com/yaminooo666/ai-sre-incident-response-agent", "title": "GitHub - yaminooo666/ai-sre-incident-response-agent: A production-style AI SRE agent with human approval, tool calling, post-action verification, and auditable incident resolution", "tier": 2},
+    {"claim_id": "c-agent-para-10", "url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation", "title": "AI SRE Agents in 2026: What They Can Really Do — Nerd Level Tech（定义与 human-in-the-loop 边界）", "tier": 3},
+    {"claim_id": "c-agent-para-10", "url": "https://middleware.io/blog/ai-sre-tools/", "title": "12 Best AI SRE Tools & Agents in 2026 — Middleware.io（AI SRE agent 定义）", "tier": 3}
+  ],
+  "raw_archive_map": {
+    "raw/agent-paradigm-01.txt": "learn.microsoft.com/en-us/azure/sre-agent/overview",
+    "raw/agent-paradigm-02.txt": "azure.microsoft.com/en-us/products/sre-agent",
+    "raw/agent-paradigm-03.txt": "nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation",
+    "raw/agent-paradigm-04.txt": "docs.datadoghq.com/incident_response/incident_management/investigate/incident_ai/",
+    "raw/agent-paradigm-05.txt": "middleware.io/blog/ai-sre-tools/",
+    "raw/agent-paradigm-06.txt": "gartner.com 新闻稿抓取尝试（反爬，仅 179 字节拒绝页）",
+    "raw/agent-paradigm-07.txt": "hpcwire.com 转载抓取尝试（反爬，18 字节）",
+    "raw/agent-paradigm-08.txt": "arxiv.org/abs/2607.13548",
+    "raw/agent-paradigm-09.txt": "huawei.com/en/news/2026/3/mwc-l4-autonomous-driving",
+    "raw/agent-paradigm-10.txt": "eqs-news.com 华为 L4 ADN 通稿",
+    "raw/agent-paradigm-11.txt": "help.aliyun.com/zh/alinux/user-guide/instructions-for-os-copilot",
+    "raw/agent-paradigm-12.txt": "aliyun.com/product/alinux",
+    "raw/agent-paradigm-13.txt": "appscale.blog AI SRE 护栏文（已扫描未引用）",
+    "raw/agent-paradigm-14.txt": "github.com/alparn/sre-agent 页面",
+    "raw/agent-paradigm-15.txt": "github.com/yaminooo666/ai-sre-incident-response-agent 页面",
+    "raw/agent-paradigm-16.txt": "itbrief 镜像尝试（404）",
+    "raw/agent-paradigm-17.txt": "techrepublic 尝试（Cloudflare 拦截）",
+    "raw/agent-paradigm-18.txt": "bigdatawire 尝试（反爬）",
+    "raw/agent-paradigm-19.txt": "beam.ai/agentic-insights/40-percent-agentic-ai-projects-will-fail-heres-how-to-be-in-the-60"
+  }
+}

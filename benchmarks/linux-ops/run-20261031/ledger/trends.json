@@ -1,0 +1,194 @@
+{
+  "claims": [
+    {
+      "id": "c-trends-01",
+      "text": "机构与厂商侧采用信号：Mezmo《The 2026 AI SRE Market Map》（2026-06-22）称『More than half of SRE teams plan to deploy agentic AI in production within 12 months, more than double last year's confidence, per the SRE Report 2026』，并称『The agentic AI market is projected to reach $93 billion by 2030 at a 65.5% CAGR』【原文】。这是厂商博客对第三方报告的转述，非一手调查。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=SRE Report 2026 受访者（页面未给出 n）；数据源=Mezmo 厂商博客转述 SRE Report 2026 及 2030 市场预测（Metavert，见 c-trends-02）；年份=2026；读到正文（curl 抓取整页 HTML 后逐字提取，raw/trends-01.txt）",
+      "conflict": "与 c-trends-09 的 2030 年市场规模口径冲突：agentic AI 市场 $93B（Metavert，经 Mezmo 转述）vs AIOps 市场 $36B（anhtu.dev 转述），两口径相差 2.6 倍，统计范围不同但均以『2030 年市场规模』形式出现"
+    },
+    {
+      "id": "c-trends-02",
+      "text": "市场结构判断（厂商视角）：同一 Mezmo 页面称『The market has split into four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses』，并以『every major observability incumbent has now shipped an AI SRE agent』作为 2026 年为拐点年的论据【原文】。可作为〔AI SRE agent〕产品出货时间线信号：头部可观测性厂商 2026 年已全部发布同类 agent。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=Mezmo 所覆盖的 13 个 AI SRE 供应商对比矩阵；数据源=厂商博客（利益相关，分类学为其自家框架）；年份=2026-06-22 发布；读到正文（raw/trends-01.txt）"
+    },
+    {
+      "id": "c-trends-03",
+      "text": "运维人力负担的量化现状（趋势基线）：Mezmo 页面引 SRE Report 2026 称『Median toil still consumes 34% of engineers' time per the SRE Report, and 49% of respondents say AI has already cut into it』【原文】——即琐事仍占工程师时间中位数 34%，49% 受访者称 AI 已开始侵蚀该时间。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=SRE Report 2026 受访者（经 Mezmo 转述，原始报告未回源）；数据源=厂商博客二级转述；年份=2026；读到正文（raw/trends-01.txt）"
+    },
+    {
+      "id": "c-trends-04",
+      "text": "运维术语与工作范式的措辞跃迁（公开讨论）：技术博客 yisusvii（2026-04-27）称『The phrase “AI-assisted incident response” has graduated to “autonomous incident response” in most enterprise SRE teams』【原文】，并描述 Detection→Triage→Correlation 的标准化流程。反映〔autonomous incident response〕在 2026 年成为主流提法。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=个人技术博客对 2026 年行业动向的综述（无一手调查数据）；数据源=yisusvii.github.io；年份=2026-04-27 发布、2026-07-18 作者自注复核；读到正文（raw/trends-02.txt）"
+    },
+    {
+      "id": "c-trends-05",
+      "text": "platform engineering 与 AI 结合的方向判断：同一博客称『The Platform Engineering movement — building internal developer platforms (IDPs) that abstract infrastructure complexity — is now the default operating model for orgs with more than ~50 engineers』【原文】，并列举 AI 化工具信号：『Backstage (Spotify) with the new TechDocs AI assistant plugin that answers \"how do I deploy this service?\" using your own runbooks as the context』。该 ~50 人阈值未给出数据来源，属博客作者断言【未复核】。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.45,
+      "status": "pending",
+      "scope": "样本=无（作者综述性断言）；数据源=yisusvii.github.io 个人博客；年份=2026；读到正文（raw/trends-02.txt）"
+    },
+    {
+      "id": "c-trends-06",
+      "text": "遥测基础设施走向（可复核技术信号）：yisusvii 博客称『OTel Collector pipelines are being used as the universal telemetry router, replacing vendor-specific agents in most organizations』【原文】——〔OpenTelemetry Collector〕作为通用遥测路由层取代厂商专有 agent，是 Agent 时代数据层统一的前置条件。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=无（作者观察性断言）；数据源=yisusvii.github.io；年份=2026；读到正文（raw/trends-02.txt）"
+    },
+    {
+      "id": "c-trends-07",
+      "text": "岗位技能结构变化的预测（个人预测，非事实）：anhtu.dev《AI SRE 2026》（2026-06-03）给出时间线外推：『2027+ outlook Toward self-operating reliability: systems that both evolve and self-repair, with humans shifting fully to policy design and governance. The human SRE becomes the \"coach\" of an agent fleet』【原文】——预测 SRE 角色转向策略设计与 agent 舰队治理/教练。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.45,
+      "status": "pending",
+      "scope": "样本=无（个人博客预测）；数据源=anhtu.dev 长文（含参考文献但本条为作者推断）；年份=2026-06-03 发布，预测 2027+；读到正文（raw/trends-05.txt）"
+    },
+    {
+      "id": "c-trends-08",
+      "text": "自主性阶梯与 2026 年落点预测：同一文给出四级自主度（read-only→advised→approval-gated→autonomous）并预测『2026 — Agentic SRE Agents run the investigate–act loop within policy guardrails. MTTR drops 40–70%. Most teams operate at L2–L3, with some safe actions reaching L4』【原文】。MTTR 降幅 40–70% 为作者转述的行业数字【未复核一手来源】。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.45,
+      "status": "pending",
+      "scope": "样本=无（个人框架+转述数字）；数据源=anhtu.dev；年份=2026-06-03；读到正文（raw/trends-05.txt）"
+    },
+    {
+      "id": "c-trends-09",
+      "text": "决策者信心缺口数据（转述）：同文头部数据条称『$36B Projected 2030 AIOps market size (up from $14.6B today)』与『44% AI leaders with only \"moderate confidence\" agents can act unsupervised (ECI 2025)』【原文】——44% 的 AI 决策者对 agent 无人监督行动仅有中等信心。ECI 2025 原始调查未回源【未复核】。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.4,
+      "status": "pending",
+      "scope": "样本=ECI 2025 调查（经博客转述，样本 n 未知）；数据源=anhtu.dev 头部统计条；年份=2025（ECI）/2026（页面）；读到正文（raw/trends-05.txt）",
+      "conflict": "与 c-trends-01 的 2030 年市场规模口径冲突：此处 AIOps 市场 $36B（2030，现值 $14.6B）vs Mezmo 转述的 agentic AI 市场 $93B（2030，65.5% CAGR），范围定义不同，数值不可混用"
+    },
+    {
+      "id": "c-trends-10",
+      "text": "〔AIOps 2.0〕提法的出处（国内权威智库口径）：信通院《AI+运维：构建智能化运维新范式》报告（2025-03-31 上架发现报告）摘要页称『运维的技术发展与跃迁经历了从传统人工操作到智能自治的跨越式发展，分为传统运维时代、自动化运维时代、小模型运维时代和大模型运维时代』，『智能运维AIOps的概念最早由Gartner在2016年提出，经历了从AIOps 1.0到AIOps 2.0的演进，实现了运维能力的跃迁』【摘要】。交叉印证：anhtu.dev 同样分期『2018–2023 — AIOps 1.0 Statistical anomaly detection, alert grouping, passive correlation. Useful, but humans still investigated and acted themselves』【原文】。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=信通院约 25 页报告的公开摘要页（报告全文未获取）；数据源=发现报告聚合页对信通院报告的介绍；年份=2025；读到摘要页正文（raw/trends-06.txt），非报告 PDF 原文"
+    },
+    {
+      "id": "c-trends-11",
+      "text": "可复核的时间线信号（标准）：信通院报告摘要页称『CAICT牵头提出首个智能运维（AIOps）国际标准ITU-T Y.3550』【摘要】；ITU 官方页面证实该标准存在且现行有效：标题『Cloud computing - Requirements for artificial intelligence based cloud service development and operation management』，版本『Y.3550 (12/23)』，状态『In force』，页面更新 2024-03-06【原文】。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=单一标准条目；数据源=信通院摘要页（转述）+ ITU 官网标准页（一手验证）；年份=2023-12 通过、2024-03 页面更新；两处均读到正文（raw/trends-06.txt、raw/trends-09.txt）"
+    },
+    {
+      "id": "c-trends-12",
+      "text": "运维技能结构变化的机构预测（预测非事实）：Gartner 2025-10-21 于 Orlando IT Symposium/Xpo 发布 2026 及以后顶级战略预测：『Through 2026, atrophy of critical-thinking skills, due to GenAI use, will push 50% of the global organizations to require “AI-free” skills assessments』【原文】——因 GenAI 使用导致批判性思维萎缩，到 2026 年底 50% 全球组织将要求〔AI-free〕技能测评。对运维岗位招聘与考核方式有直接影响。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=无（机构预测）；数据源=Gartner 官方新闻稿（2025-10-21，Orlando）；年份=2025 发布、预测时窗 Through 2026；读到正文（宿主 WebFetch 转写，长句由两个连续逐字片段拼合，存 raw/trends-08b.txt；直连抓取被 Cloudflare 拦截见 raw/trends-08.txt）"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-trends-01",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "title": "The 2026 AI SRE Market Map: Agents, Harnesses, and the Data Layer (Mezmo, 2026-06-22)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-02",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "title": "The 2026 AI SRE Market Map: Agents, Harnesses, and the Data Layer (Mezmo, 2026-06-22)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-03",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "title": "The 2026 AI SRE Market Map: Agents, Harnesses, and the Data Layer (Mezmo, 2026-06-22)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-04",
+      "url": "https://yisusvii.github.io/posts/ai-sre-news-2026/",
+      "title": "AI Meets SRE in 2026: Autonomous Ops, Tools & Learning (yisusvii, 2026-04-27)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-05",
+      "url": "https://yisusvii.github.io/posts/ai-sre-news-2026/",
+      "title": "AI Meets SRE in 2026: Autonomous Ops, Tools & Learning (yisusvii, 2026-04-27)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-06",
+      "url": "https://yisusvii.github.io/posts/ai-sre-news-2026/",
+      "title": "AI Meets SRE in 2026: Autonomous Ops, Tools & Learning (yisusvii, 2026-04-27)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-07",
+      "url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+      "title": "AI SRE 2026: When AI Agents Resolve Production Incidents (anhtu.dev, 2026-06-03)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-08",
+      "url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+      "title": "AI SRE 2026: When AI Agents Resolve Production Incidents (anhtu.dev, 2026-06-03)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-09",
+      "url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+      "title": "AI SRE 2026: When AI Agents Resolve Production Incidents (anhtu.dev, 2026-06-03)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-trends-10",
+      "url": "https://www.fxbaogao.com/detail/4861214",
+      "title": "中国信通院《AI+运维：构建智能化运维新范式》报告摘要页（发现报告, 2025-03-31）",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-trends-11",
+      "url": "https://www.fxbaogao.com/detail/4861214",
+      "title": "中国信通院《AI+运维：构建智能化运维新范式》报告摘要页（发现报告, 2025-03-31）",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-trends-11",
+      "url": "https://www.itu.int/rec/T-REC-Y.3550/en",
+      "title": "ITU-T Y.3550 : Cloud computing - Requirements for artificial intelligence based cloud service development and operation management (ITU 官方标准页)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-trends-12",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-10-21-gartner-unveils-top-predictions-for-it-organizations-and-users-in-2026-and-beyond",
+      "title": "Gartner Unveils Top Predictions for IT Organizations and Users in 2026 and Beyond (Gartner Newsroom, 2025-10-21)",
+      "tier": 1
+    }
+  ]
+}

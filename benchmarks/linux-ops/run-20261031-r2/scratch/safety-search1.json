@@ -1,0 +1,633 @@
+{
+  "query": "Agent 自治运维 可靠性 安全边界 人为责任",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Enterprise AI Governance Architecture: Integrating Security, Risk, Compliance, and Human Oversight",
+      "url": "https://doi.org/10.21275/sr26919094233",
+      "content": "Large Language Models (LLMs) and other generative forms of artificial intelligence are rapidly moving into enterprise environments. Challenges surround ensuring the security of such models, managing risks associated with their use, ensuring that all use meets organizational and external compliance requirements, and ensuring adequate human oversight and accountability of the resulting automated decision making. Work to develop AI governance in the enterprise environment has generally taken a variety of approaches (technical, organizational, and in the form of compliance) and has not formed part of a unified and integrated system. As such, while a large amount of work exists addressing various aspects of the challenges above, considerable opportunity remains to address many of the issues that arise across the entirety of the AI system lifecycle. This paper presents an architecture for an Enterprise AI Governance framework that integrates AI security, risk management, compliance, and human oversight. The proposed architecture presents a unified view for the governance of all forms of AI, across all phases of the AI system lifecycle (use cases, data and prompts, models, deployment and operationalization, access control, monitoring and audit, model updates and retirement). The architecture encompasses identity and access management, data security and protection, AI-specific security controls, risk assessment and management, compliance, explainability, human-in-the-loop decision making, and ongoing monitoring of AI systems in production. A corresponding reference enterprise architecture is presented, detailing how such a governance framework integrates with a cloud-based platform supporting enterprise applications, data stores, cybersecurity operations, and business processes. The proposed architecture is illustrated and evaluated using a number of AI-related scenarios with differing levels of inherent risk. The work ultimately aims to present a unified and sufficiently flexible Enterprise AI Governance Architecture that enables the secure, responsible, accountable, and continuously auditable use of LLMs and other forms of AI in the enterprise, as well as providing a foundation for future work addressing the additional challenges of autonomous systems.\n[Concepts] Business, Corporate governance, Information governance, Knowledge management, Process management",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 77.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 90.1,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-22",
+      "author": "Kishan Raj Bellala",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "Trustworthy AI in Practice: A Comprehensive Review of Human Oversight and Human-in-the-Loop Approaches",
+      "url": "https://doi.org/10.36227/techrxiv.176118749.93102582/v1",
+      "content": "The widespread adoption of Artificial Intelligence (AI) across various domains has underscored the critical need for a framework that ensures its safe and responsible use. This paper presents a comprehensive review of human oversight and human-in-the-loop approaches, analyzing their role as a fundamental requirement for achieving trustworthy AI. While AI regulatory frameworks, such as the EU AI Act, mandate human oversight to mitigate risks and preserve human autonomy, the practical implementation remains ambiguous. To address this, our analysis draws from a systematic review of 203 publications spanning 2014-2024, examining the intersection of trustworthy AI and human oversight across major academic databases. We employ a lifecycleoriented perspective that maps regulatory requirements from the EU AI Act to technical implementations, providing empirical evidence from diverse domains including healthcare, finance, autonomous vehicles, and judicial systems. The survey distinguishes itself by positioning human oversight as both a compliance obligation and an enabling mechanism for other trustworthiness dimensions, offering a novel taxonomy that connects oversight approaches to specific AI development phases and trust requirements. Our investigation reveals that human oversight operates through three complementary mechanisms with distinct intervention points and control functions. HITL approaches enable continuous human participation in decision-making processes, particularly crucial in high-stakes applications such as medical diagnostics and judicial decisions. HOTL mechanisms facilitate supervisory monitoring with selective intervention capabilities, exemplified in autonomous vehicle operation and fraud detection systems. HIC approaches maintain strategic authority over AI governance, ensuring alignment with ethical standards and regulatory compliance across the system lifecycle. In addition, these mechanisms translate abstract regulatory mandates into concrete technical implementations, utilizing components such as interactive interfaces, decision support systems, real-time monitoring dashboards, and documentation frameworks. This work makes four principal contributions to the field of trustworthy AI. First, we establish human oversight as a meta-requirement that operationalizes and validates other trustworthiness attributes, fairness through bias detection and mitigation, robustness through adversarial defense validation, explainability through interpretation facilitation, and privacy through data governance enforcement. Second, we provide a structured taxonomy mapping oversight mechanisms to AI lifecycle stages, demonstrating how different oversight approaches address stage-specific risks and requirements. Third, we identify and analyze critical implementation challenges, including operational ambiguity in regulatory frameworks, highlight complex trade-offs between oversight mechanisms, alongside other related issues. Fourth, we propose actionable future research directions addressing harmonization of global governance frameworks, standardization of trustworthiness measurement, development of adaptive hybrid oversight models, and integration of emerging technologies.\n[Concepts] Trustworthiness, Computer science, Engineering ethics, Knowledge management, Management science\n[Cited by 6]",
+      "source": "openalex",
+      "score": 0.06,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 64.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 86.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-10-23",
+      "author": "Abdul-Rasheed Olatunji Ottun; Huber Flores",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "Navigating the Complexities of Human Oversight for AI: Identifying Challenges and IT Governance-related Capabilities",
+      "url": "https://aisel.aisnet.org/acis2025/238",
+      "content": "Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant challenges in ensuring safe, accountable, and compliant operation. Human oversight has emerged as a critical measure to mitigate AI risks, further emphasized by regulatory mandates like the EU AI Act; yet effective implementation remains underexplored. Employing a socio-technical lens, this research investigates the key challenges organizations face when establishing human oversight mechanisms and identifies essential system and managerial capabilities required for effective human oversight. Drawing on a systematic literature review, we categorize these challenges and IT governance-related capabilities, providing a framework to guide practitioners and researchers in analysing organizational setups and readiness for the introduction of human oversight as a key AI governance mechanism.\n[Concepts] Software deployment, Key (lock), Knowledge management, Corporate governance, Process management",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 64.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 75.0,
+        "total": 67.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-12-01",
+      "author": "Chikaodi Uba; Tilo Böhmann",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "AI-enabled autonomous ERP: redefining business operations and decision-making",
+      "url": "https://doi.org/10.30574/wjaets.2025.15.2.0555",
+      "content": "This article examines the transformative impact of artificial intelligence on Enterprise Resource Planning (ERP) systems, marking a paradigm shift from traditional manual approaches to autonomous operations. It consolidates findings from multiple studies across various sectors, including educational institutions, manufacturing organizations, and public agencies. AI-enabled autonomous ERP systems demonstrate considerable improvements in operational efficiency through machine learning, predictive analytics, robotic process automation, and natural language processing technologies. These intelligent systems deliver significant benefits in continuous learning and adaptation, anomaly detection, risk mitigation, and predictive decision support. However, implementation challenges persist in data quality and integration, security and compliance concerns, and establishing appropriate ethical frameworks and human oversight mechanisms. Despite these challenges, organizations adopting autonomous ERP systems report enhanced business agility, cost efficiency through intelligent automation, and competitive advantages through predictive capabilities. It suggests that as implementation methodologies mature and AI capabilities advance, autonomous ERP adoption will accelerate across industries, fundamentally redefining business operations and decision-making processes.\n[Concepts] Process management, Business, Computer science, Knowledge management\n[Cited by 1]",
+      "source": "openalex",
+      "score": 0.01,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 75.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 89.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-05-06",
+      "author": "Giridhar Raj Singh Chowhan",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "Meaningful oversight of medical AI beyond human in the loop",
+      "url": "https://doi.org/10.1038/s41746-026-02971-1",
+      "content": "Human oversight of medical AI is increasingly required, but clinician presence alone does not make oversight meaningful. We propose four interlocking conditions—epistemic capacity, cognitive space, decisional authority, and intervention effectiveness—that determine whether human judgment can function as a safety mechanism. Embedding these conditions across procurement, deployment, monitoring, and decommissioning can turn oversight into an operational patient-safety capability across predictive, generative, semi-autonomous, and agentic systems.\n[Concepts] Human-in-the-loop, Function (biology), Computer science, Intervention (counseling), Control (management)\n[Cited by 20]",
+      "source": "openalex",
+      "score": 0.2,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 80.0,
+        "total": 87.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-23",
+      "author": "Davy van de Sande; Nicoleta Economou-Zavlanos; Michel E. van Genderen",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "The Automation–Oversight Trade-off: Balancing Autonomous AI Operations with the Need for Human Supervision in Critical Projects",
+      "url": "https://doi.org/10.5281/zenodo.20032505",
+      "content": "This analysis explores the critical \"automation–oversight trade-off\" inherent in deploying autonomous artificial intelligence (AI) in high-stakes domains such as aviation, finance, and healthcare. It posits that increasing automation does not diminish the need for human involvement but instead fundamentally alters and elevates it, making expert human supervision more crucial than ever. Drawing on foundational theories such as the \"ironies of automation,\" the text argues that relegating humans to passive monitoring roles degrades their skills and situational awareness, creating catastrophic risks when the AI fails. To mitigate this, the analysis examines the spectrum of human-AI interaction and advocates for the rigorous ethical and legal standard of \"Meaningful Human Control\" (MHC), which demands that humans retain genuine agency and moral responsibility beyond simple procedural intervention. This principle is balanced against the practical \"safety-utility trade-off,\" where overly restrictive safety guardrails can cripple an AI’s performance. The argument is substantiated through contrasting case studies: catastrophic failures, such as the Boeing 737 MAX crashes and the 2010 financial \"Flash Crash,\" are presented as stark warnings against opaque systems that sideline human oversight. Conversely, successful collaborations in breast cancer screening and cybersecurity defence are offered as models of synergistic human-AI teaming. Ultimately, the text concludes that the path forward lies not in replacing human operators but in augmenting their judgment through Human-Centred AI (HCAI) design principles, supported by a robust global regulatory framework, ensuring that as systems become more autonomous, human control remains absolute and meaningful.\n[Concepts] Cripple, Deskilling, Agency (philosophy), Argument (complex analysis), Risk analysis (engineering)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 80.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 75.0,
+        "total": 92.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-05",
+      "author": "Partha Majumdar",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "Adaptive Human Oversight for Maritime Agentic AI Systems: Balancing Operator Workload and Safety Through Risk-Aware Governance",
+      "url": "https://doi.org/10.3390/app16146903",
+      "content": "The growing adoption of artificial intelligence and autonomous decision-making systems in maritime operations introduces significant challenges related to safety, accountability, and human oversight. Although Human-in-the-Loop approaches are commonly proposed to maintain human control over autonomous systems, continuous supervision is often impractical due to cognitive workload, operator fatigue, alert saturation, and scalability constraints. This study introduces an Adaptive Human Oversight framework for Maritime Agentic AI Systems, extending the Controlled Agentic AI Systems paradigm with a risk-aware, constraint-preserving, and auditable human governance layer. The framework employs a two-stage risk mechanism in which hard safety conditions, including critical loss of separation, boundary violations, infeasible actions, and excessive speed conditions, override the weighted composite risk score and trigger human oversight or fallback behavior independently of activation thresholds. Under elevated but non-critical conditions, a Composite Risk Assessment Module regulates human activation using interpretable indicators of separation, congestion, speed, and uncertainty. The framework also defines the behavioral semantics of human oversight actions, ensuring that approval, modification, override, and rejection remain compatible with governance constraints before execution. To reduce unnecessary supervisory burden, the framework incorporates hysteresis and trend-aware cooldown mechanisms that suppress redundant repeated requests while preserving responsiveness to critical safety events. Simulation experiments conducted using the MARIS-AI platform evaluated risk thresholds, CRAM weight sensitivity, cooldown diagnostics, operator reliability, intervention delay, and stress-test scenarios. Results show that threshold tuning primarily regulates non-critical elevated-risk states, while critical states are governed by hard safety overrides. Trend-aware cooldown reduced intervention frequency without suppressing critical safety events, whereas operator reliability and intervention timeliness strongly determined safety outcomes. The findings suggest that effective maritime human oversight should rely on hard safety constraints, interpretable risk assessment, timely human activation, workload-aware cooldown, and auditable decision traces rather than continuous monitoring alone. The proposed framework provides a pathway toward scalable, trustworthy, and accountable human–AI collaboration in maritime agentic AI systems.\n[Concepts] Human error, Risk analysis (engineering), Corporate governance, Scalability, Computer science\n[Cited by 1]",
+      "source": "openalex",
+      "score": 0.01,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 77.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 92.1,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-09",
+      "author": "Tymoteusz I. Miller; Irmina Durlik; Paweł Biczak",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "Ethical AI and Human-in-the-Loop Security in Industrial Operations",
+      "url": "https://doi.org/10.4018/979-8-3373-4581-9.ch014",
+      "content": "As artificial intelligence (AI) becomes increasingly central to cybersecurity operations in Industrial Internet of Things (IIoT) environments, ensuring ethical alignment and human oversight has never been more critical. This chapter explores the integration of ethical AI principles and human-in-the-loop (HILT) frameworks within cybersecurity architectures deployed across hybrid cloud infrastructures. It addresses the unique risks posed by autonomous decision-making in high-stakes industrial contexts—such as manufacturing, energy, and logistics—where errors can lead to cascading operational and safety consequences. The chapter gives a multi-disciplinary background by overviewing some of the fundamental concepts of AI ethics and current use of AI in IIoT related to cybersecurity, as well as the role of human control in reducing opacity, bias and mistakes in algorithms. It displays how HITL models can be successfully integrated to advance threat detection, human operator-AI collaboration and system accountability using real-world case studies.\n[Concepts] Accountability, Computer security, Cloud computing, Risk analysis (engineering), Engineering",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 75.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 75.0,
+        "total": 89.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-28",
+      "author": "S. Ida Evangeline",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "Self-Learning autonomous cyber defense agents in AI-empowered security operations",
+      "url": "https://doi.org/10.51594/csitrj.v6i8.2011",
+      "content": "The increasing scale, speed, and sophistication of cyber threats have outpaced traditional, human-centered security operations, prompting the development of self-learning autonomous cyber defense agents. These AI-empowered entities leverage machine learning, deep reinforcement learning, and adaptive decision-making to detect, analyze, and respond to cyber threats in real time without direct human intervention. By continuously monitoring diverse data streams such as network traffic, endpoint telemetry, and system logs these agents dynamically update their threat models, enabling rapid adaptation to evolving attack patterns, including zero-day exploits and advanced persistent threats (APTs). Unlike rule-based systems, self-learning agents refine their performance through iterative feedback loops, allowing for proactive threat hunting, predictive risk assessment, and autonomous mitigation actions such as traffic filtering, process isolation, or automated patch deployment. However, their deployment introduces complex operational, technical, and ethical challenges, including model drift, adversarial manipulation, explainability limitations, and potential overreach in automated decision-making. Integration into security operations centers (SOCs) requires robust orchestration with existing SIEM/SOAR platforms, real-time situational awareness, and human-in-the-loop oversight for high-impact actions to maintain accountability and compliance. The architecture of such agents often incorporates multi-agent systems for coordinated defense, enabling distributed detection and response across hybrid and cloud-native infrastructures. This paper presents an in-depth analysis of the design principles, learning mechanisms, and operational workflows underpinning self-learning autonomous cyber defense agents, alongside a discussion of performance metrics such as detection accuracy, false positive rates, time-to-mitigation, and adaptability to emerging threats. It further examines governance frameworks and regulatory considerations to ensure ethical deployment, resilience against adversarial AI attacks, and alignment with organizational risk appetites. By uniting adaptive AI with automated security orchestration, self-learning cyber defense agents represent a transformative leap in cyber resilience, offering the potential to outpace threat actors while reducing analyst workload and improving incident response efficiency. Yet, realizing their full potential demands careful balancing of autonomy, transparency, and human oversight to sustain operational trust and strategic control in AI-driven cybersecurity ecosystems. Keywords: Self-Learning, Autonomous Agents, Cyber Defense, Artificial Intelligence, Machine Learning, Deep Reinforcement Learning, Security Operations, Threat Detection, Incident Response, Zero-Day Exploits, Advanced Persistent Threats, SIEM, SOAR, Explainable AI, Cyber Resilience.\n[Concepts] Computer security, Computer science, Business\n[Cited by 7]",
+      "source": "openalex",
+      "score": 0.07,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 69.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 75.0,
+        "total": 88.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-09-06",
+      "author": "Eseoghene Daniel Erigha; Ehimah Obuse; Noah Ayanbode; Emmanuel Cadet; Edima David Etim",
+      "engine": "openalex",
+      "query": "human oversight autonomous AI operations risk"
+    },
+    {
+      "title": "【自动化运维新手村】Flask-权限校验_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBxPWGc1aNy0h3dB4cWvL0VA..",
+      "content": "【摘要】上一章节,我们主要对Web应用的用户认证做了详细的讲解,包括使... 这时候就需要用到【自动化运维新手村】装饰器-进阶中的带参数的装饰器,...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 61.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-02-20",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI 自动化运维 风险 权限"
+    },
+    {
+      "title": "什么是自动化运维?_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBKCKifOrkHHXLWi6IQOiD3Q..",
+      "content": "前言 本文以本人练习自动化运维时长两年半,总结了一些经验教训,如有不对的地方请指正,欢迎互相交流.概述 个人认为:自动化运维是指通过运维工具...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 55.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2023-02-14",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI 自动化运维 风险 权限"
+    },
+    {
+      "title": "为了避免智能运维AIOps只是一句空话,我们还要做哪些准备？ - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBap8nOhHm0DgIguAnNfgazQ..",
+      "content": "建议从成本、成果、风险三个方面考虑，主要有用户的体验感、风险角度等... 自动化运维体系相当于人的手跟腿，AI相当于大脑。由于AI是赋予的能力，并...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 51.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 52.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-05-28",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI 自动化运维 风险 权限"
+    },
+    {
+      "title": "什么是自动化运维和智能运维?_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9Irl9kkee06DYPNY590Fbkq3mlRzfPLR2",
+      "content": "一、什么是自动化运维?很多人尝试给自动化运维下定义,例如“数据中心自动化(DCA)”、“开发运营一体化(DevOps)”等等,但始终无法形成统一...更多",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 53.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI 自动化运维 风险 权限"
+    },
+    {
+      "title": "How Google SRE is using agentic AI to improve operations ...",
+      "url": "https://cloud.google.com/blog/products/devops-sre/how-google-sre-is-using-agentic-ai-to-improve-operations",
+      "content": "May 28, 2026 · Read on for a summary of considerations when thinking about this topic, or you can dive straight into our comprehensive whitepaper, AI in SRE Practice: Moving Beyond Automation at Google, for...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 57.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "autonomous AI operations human oversight accountability SRE"
+    }
+  ],
+  "verification": {
+    "query": "Agent 自治运维 可靠性 安全边界 人为责任",
+    "verified_claims": [
+      {
+        "id": "claim_10",
+        "statement": "【自动化运维新手村】Flask-权限校验_知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBxPWGc1aNy0h3dB4cWvL0VA..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "【自动化运维新手村】Flask-权限校验_知乎",
+            "source_author": "",
+            "quote": "【摘要】上一章节,我们主要对Web应用的用户认证做了详细的讲解,包括使... 这时候就需要用到【自动化运维新手村】装饰器-进阶中的带参数的装饰器,...",
+            "reasoning": "",
+            "craap_score": 56.1,
+            "published_date": "2022-02-20"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBKCKifOrkHHXLWi6IQOiD3Q..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "什么是自动化运维?_知乎",
+            "source_author": "",
+            "quote": "前言 本文以本人练习自动化运维时长两年半,总结了一些经验教训,如有不对的地方请指正,欢迎互相交流.概述 个人认为:自动化运维是指通过运维工具...",
+            "reasoning": "",
+            "craap_score": 56.4,
+            "published_date": "2023-02-14"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBap8nOhHm0DgIguAnNfgazQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "为了避免智能运维AIOps只是一句空话,我们还要做哪些准备？ - 知乎",
+            "source_author": "",
+            "quote": "建议从成本、成果、风险三个方面考虑，主要有用户的体验感、风险角度等... 自动化运维体系相当于人的手跟腿，AI相当于大脑。由于AI是赋予的能力，并...",
+            "reasoning": "",
+            "craap_score": 52.6,
+            "published_date": "2022-05-28"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9Irl9kkee06DYPNY590Fbkq3mlRzfPLR2",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "什么是自动化运维和智能运维?_知乎",
+            "source_author": "",
+            "quote": "一、什么是自动化运维?很多人尝试给自动化运维下定义,例如“数据中心自动化(DCA)”、“开发运营一体化(DevOps)”等等,但始终无法形成统一...更多",
+            "reasoning": "",
+            "craap_score": 53.4,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 4,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Enterprise AI Governance Architecture: Integrating Security, Risk, Compliance, and Human Oversight",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.21275/sr26919094233",
+            "source_domain": "doi.org",
+            "source_title": "Enterprise AI Governance Architecture: Integrating Security, Risk, Compliance, and Human Oversight",
+            "source_author": "Kishan Raj Bellala",
+            "quote": "Large Language Models (LLMs) and other generative forms of artificial intelligence are rapidly moving into enterprise environments. Challenges surround ensuring the security of such models, managing r",
+            "reasoning": "",
+            "craap_score": 90.1,
+            "published_date": "2026-09-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Trustworthy AI in Practice: A Comprehensive Review of Human Oversight and Human-in-the-Loop Approaches",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.36227/techrxiv.176118749.93102582/v1",
+            "source_domain": "doi.org",
+            "source_title": "Trustworthy AI in Practice: A Comprehensive Review of Human Oversight and Human-in-the-Loop Approaches",
+            "source_author": "Abdul-Rasheed Olatunji Ottun; Huber Flores",
+            "quote": "The widespread adoption of Artificial Intelligence (AI) across various domains has underscored the critical need for a framework that ensures its safe and responsible use. This paper presents a compre",
+            "reasoning": "",
+            "craap_score": 86.9,
+            "published_date": "2025-10-23"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Navigating the Complexities of Human Oversight for AI: Identifying Challenges and IT Governance-related Capabilities",
+        "evidence": [
+          {
+            "source_url": "https://aisel.aisnet.org/acis2025/238",
+            "source_domain": "aisnet.org",
+            "source_title": "Navigating the Complexities of Human Oversight for AI: Identifying Challenges and IT Governance-related Capabilities",
+            "source_author": "Chikaodi Uba; Tilo Böhmann",
+            "quote": "Artificial Intelligence (AI) is transforming organizations enabling novel applications and opportunities. However, the increasing deployment of complex and autonomous AI systems introduces significant",
+            "reasoning": "",
+            "craap_score": 67.4,
+            "published_date": "2025-12-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "AI-enabled autonomous ERP: redefining business operations and decision-making",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.30574/wjaets.2025.15.2.0555",
+            "source_domain": "doi.org",
+            "source_title": "AI-enabled autonomous ERP: redefining business operations and decision-making",
+            "source_author": "Giridhar Raj Singh Chowhan",
+            "quote": "This article examines the transformative impact of artificial intelligence on Enterprise Resource Planning (ERP) systems, marking a paradigm shift from traditional manual approaches to autonomous oper",
+            "reasoning": "",
+            "craap_score": 89.8,
+            "published_date": "2025-05-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Meaningful oversight of medical AI beyond human in the loop",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1038/s41746-026-02971-1",
+            "source_domain": "doi.org",
+            "source_title": "Meaningful oversight of medical AI beyond human in the loop",
+            "source_author": "Davy van de Sande; Nicoleta Economou-Zavlanos; Michel E. van Genderen",
+            "quote": "Human oversight of medical AI is increasingly required, but clinician presence alone does not make oversight meaningful. We propose four interlocking conditions—epistemic capacity, cognitive space, de",
+            "reasoning": "",
+            "craap_score": 87.8,
+            "published_date": "2026-07-23"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "The Automation–Oversight Trade-off: Balancing Autonomous AI Operations with the Need for Human Supervision in Critical Projects",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.20032505",
+            "source_domain": "doi.org",
+            "source_title": "The Automation–Oversight Trade-off: Balancing Autonomous AI Operations with the Need for Human Supervision in Critical Projects",
+            "source_author": "Partha Majumdar",
+            "quote": "This analysis explores the critical \"automation–oversight trade-off\" inherent in deploying autonomous artificial intelligence (AI) in high-stakes domains such as aviation, finance, and healthcare. It ",
+            "reasoning": "",
+            "craap_score": 92.7,
+            "published_date": "2026-05-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Adaptive Human Oversight for Maritime Agentic AI Systems: Balancing Operator Workload and Safety Through Risk-Aware Governance",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3390/app16146903",
+            "source_domain": "doi.org",
+            "source_title": "Adaptive Human Oversight for Maritime Agentic AI Systems: Balancing Operator Workload and Safety Through Risk-Aware Governance",
+            "source_author": "Tymoteusz I. Miller; Irmina Durlik; Paweł Biczak",
+            "quote": "The growing adoption of artificial intelligence and autonomous decision-making systems in maritime operations introduces significant challenges related to safety, accountability, and human oversight. ",
+            "reasoning": "",
+            "craap_score": 92.1,
+            "published_date": "2026-07-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Ethical AI and Human-in-the-Loop Security in Industrial Operations",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.4018/979-8-3373-4581-9.ch014",
+            "source_domain": "doi.org",
+            "source_title": "Ethical AI and Human-in-the-Loop Security in Industrial Operations",
+            "source_author": "S. Ida Evangeline",
+            "quote": "As artificial intelligence (AI) becomes increasingly central to cybersecurity operations in Industrial Internet of Things (IIoT) environments, ensuring ethical alignment and human oversight has never ",
+            "reasoning": "",
+            "craap_score": 89.8,
+            "published_date": "2026-05-28"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Self-Learning autonomous cyber defense agents in AI-empowered security operations",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.51594/csitrj.v6i8.2011",
+            "source_domain": "doi.org",
+            "source_title": "Self-Learning autonomous cyber defense agents in AI-empowered security operations",
+            "source_author": "Eseoghene Daniel Erigha; Ehimah Obuse; Noah Ayanbode; Emmanuel Cadet; Edima David Etim",
+            "quote": "The increasing scale, speed, and sophistication of cyber threats have outpaced traditional, human-centered security operations, prompting the development of self-learning autonomous cyber defense agen",
+            "reasoning": "",
+            "craap_score": 88.2,
+            "published_date": "2025-09-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "How Google SRE is using agentic AI to improve operations ...",
+        "evidence": [
+          {
+            "source_url": "https://cloud.google.com/blog/products/devops-sre/how-google-sre-is-using-agentic-ai-to-improve-operations",
+            "source_domain": "google.com",
+            "source_title": "How Google SRE is using agentic AI to improve operations ...",
+            "source_author": "",
+            "quote": "May 28, 2026 · Read on for a summary of considerations when thinking about this topic, or you can dive straight into our comprehensive whitepaper, AI in SRE Practice: Moving Beyond Automation at Googl",
+            "reasoning": "",
+            "craap_score": 57.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 14,
+    "total_claims": 11,
+    "verification_rate": 0.09,
+    "created_at": "2026-10-31T17:25:38.565865"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "sogou-zhihu",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}
