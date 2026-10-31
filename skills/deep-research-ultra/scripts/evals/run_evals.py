@@ -1452,6 +1452,215 @@ def _d031_post_process():
     return ok, "post_process=%r" % pp
 
 
+# ---------------------------------------------------------------- dr-013
+def _d013_coverage_assessed():
+    """首轮搜索后评估覆盖率（未被任何结果覆盖的维度会拉低它）。"""
+    from reflect import Reflector
+    from plan import ResearchPlan
+    from engines.base import SearchResult
+    plan = ResearchPlan(topic='t', dimensions=['性能', '生态'])
+    results = [SearchResult(title='性能报告', url='https://a.example/p',
+                            content='关于性能的详细讨论与吞吐数据', source='web',
+                            score=0.8)]
+    r = Reflector().reflect(plan, results, 0)
+    ok = 0.0 < r.coverage_score < 1.0
+    return ok, "coverage_score=%.3f" % r.coverage_score
+
+
+def _d013_drilldown_questions():
+    """覆盖率不足 → 生成新子问题（Drill-down）。"""
+    from reflect import Reflector
+    from plan import ResearchPlan
+    plan = ResearchPlan(topic='t', dimensions=['生态'])
+    r = Reflector().reflect(plan, [], 0)
+    ok = bool(r.new_subquestions)
+    return ok, ("new_subquestions=%r；drill_down_reason=%r"
+                % (r.new_subquestions, r.drill_down_reason))
+
+
+def _d013_max_rounds():
+    """最多 3 轮反思（避免无限循环）。"""
+    from reflect import Reflector
+    ok = Reflector().max_rounds == 3 and Reflector.DEFAULT_MAX_ROUNDS == 3
+    return ok, "max_rounds=%s（默认 %s）" % (Reflector().max_rounds,
+                                            Reflector.DEFAULT_MAX_ROUNDS)
+
+
+def _d013_coverage_gaps_recorded():
+    """每轮反思记录覆盖空白（coverage_gaps 带维度与原因）。"""
+    from reflect import Reflector
+    from plan import ResearchPlan
+    plan = ResearchPlan(topic='t', dimensions=['生态'])
+    r = Reflector().reflect(plan, [], 0)
+    ok = bool(r.coverage_gaps) and all(
+        g.dimension and g.reason for g in r.coverage_gaps)
+    return ok, ("coverage_gaps=%s"
+                % [(g.dimension, g.reason[:24]) for g in r.coverage_gaps])
+
+
+# ---------------------------------------------------------------- dr-016
+def _d016_layer3_in_chain():
+    """降级到 Layer 3（Claude 内置 WebSearch/WebFetch）——链里确实有它。"""
+    from research import build_registry
+    chain = build_registry().get_configured_chain()
+    l3 = {e.get_name() for e in chain if e.get_layer() == 3}
+    ok = bool(l3)
+    return ok, ("Layer 3 引擎=%s" % sorted(l3))
+
+
+def _d016_layer4_in_chain():
+    """降级到 Layer 4（ddgs）——链里确实有它。"""
+    from research import build_registry
+    chain = build_registry().get_configured_chain()
+    l4 = {e.get_name() for e in chain if e.get_layer() == 4}
+    ok = 'duckduckgo' in l4
+    return ok, ("Layer 4 引擎=%s" % sorted(l4))
+
+
+def _d016_degrade_notice():
+    """**明确告知当前使用降级模式**（v6.108 新增 `_degrade_notice()`）。
+
+    链里只有 Layer 3/4 时给用户一句明说：配好 MCP 能拿到的覆盖面被降级结果
+    替代了，回执不能一个字不提。
+    """
+    from research import _degrade_notice, build_registry
+    chain = build_registry().get_configured_chain()
+    fallback_only = [e for e in chain if e.get_layer() >= 3]
+    with_high = [e for e in chain if e.get_layer() < 3]
+    msg = _degrade_notice(fallback_only)
+    quiet = _degrade_notice(with_high)
+    ok = bool(msg) and not quiet
+    return ok, ("降级链提示=%r；含高层时为空=%r" % (msg[:40], quiet))
+
+
+def _d016_setup_mcp_guidance():
+    """推荐用户运行 setup-mcp.sh --core（探针指引里要有这句）。"""
+    src = (SCRIPTS / 'probe.py').read_text(encoding='utf-8')
+    ok = 'setup-mcp.sh --core' in src
+    return ok, ("probe.py 里出现 setup-mcp.sh --core=%s" % ok)
+
+
+# ---------------------------------------------------------------- dr-019
+def _d019_timeline_mermaid():
+    """时间线生成 Mermaid timeline（按年分 section）。"""
+    from report import MermaidGenerator
+    out = MermaidGenerator.timeline([
+        {'date': '2024-05', 'event': 'A 发生', 'source': 's'},
+        {'date': '2025-01', 'event': 'B 发生', 'source': 's'},
+    ])
+    ok = (out.startswith('timeline') and 'section 2024' in out
+          and 'section 2025' in out)
+    return ok, ("Mermaid 前两行=%r；含 section 2024/2025=%s"
+                % (out.splitlines()[:2],
+                   'section 2024' in out and 'section 2025' in out))
+
+
+def _d019_timeline_sorted():
+    """时间线按日期排序（输入乱序，输出有序）。"""
+    from report import MermaidGenerator
+    out = MermaidGenerator.timeline([
+        {'date': '2025-01', 'event': 'B', 'source': 's'},
+        {'date': '2023-06', 'event': 'A', 'source': 's'},
+        {'date': '2024-05', 'event': 'C', 'source': 's'},
+    ])
+    dates = [ln.split(':')[0].strip() for ln in out.splitlines()
+             if ':' in ln and ln.strip().startswith('20')]
+    ok = dates == sorted(dates)
+    return ok, "输出日期序列=%s" % dates
+
+
+# ---------------------------------------------------------------- dr-021
+def _d021_own_engines():
+    """v3 的 --sources 走 search.py 自己的引擎（注册表里没有 bing/baidu）。"""
+    import search as v3
+    from research import build_registry
+    got = v3._select_engines('python', ['bing'])
+    reg_names = {e.get_name() for e in build_registry().get_all()}
+    ok = got == ['bing'] and 'bing' not in reg_names
+    return ok, ("_select_engines(['bing'])=%s；注册表里有 bing=%s"
+                % (got, 'bing' in reg_names))
+
+
+def _d021_format_markdown():
+    """v3 的 --format markdown 仍可用。"""
+    src = (SCRIPTS / 'search.py').read_text(encoding='utf-8')
+    ok = "'--format'" in src and 'markdown' in src
+    return ok, "search.py 里 --format 与 markdown 都在=%s" % ok
+
+
+def _d021_cache_dir_ttl():
+    """v3 的缓存目录 ~/.cache/deep-research/、TTL 1 小时（与 v4 兼容）。"""
+    import search as v3
+    from pathlib import Path
+    from datetime import timedelta
+    ok = (v3.CACHE_DIR == Path.home() / '.cache' / 'deep-research'
+          and v3.CACHE_TTL == timedelta(hours=1))
+    return ok, ("CACHE_DIR=%s；TTL=%s" % (v3.CACHE_DIR, v3.CACHE_TTL))
+
+
+def _d021_per_source_report():
+    """逐源打印取到几条，取不到的要说原因。
+
+    ⚠️ 打印语句在 `search_all()` 函数体内，真调它要发网络请求 ——
+    所以这里核对**三行打印是否存在**（源码断言），不是行为断言。
+    """
+    src = (SCRIPTS / 'search.py').read_text(encoding='utf-8')
+    pats = ('✅ {source}: {count} 个结果', '⚠️  {source}: 无结果',
+            '❌ {source}: {e}')
+    missing = [p for p in pats if p not in src]
+    ok = not missing
+    return ok, ("三行打印齐全=%s%s" % (ok, ("；缺 %s" % missing) if missing else ""))
+
+
+# ---------------------------------------------------------------- dr-032
+def _d032_own_engine_classes():
+    """v3 引擎名由 search.py 自己的解析类承接（注册表不加载这个入口）。
+
+    ⚠️ 精确地说：**`baidu` / `bing` 这两个名字在注册表里不存在**（v4 用的是
+    `baidu-html` / `bing-html`）；但 `duckduckgo` **在注册表里也有** ——
+    那是 v4 的 Layer 4 降级引擎（另一个实现）。所以判据是**实现归谁**：
+    v3 用的类都定义在 search.py 里，不是从 engines.* 导入的。
+    """
+    import search as v3
+    from research import build_registry
+    reg_names = {e.get_name() for e in build_registry().get_all()}
+    own = all(getattr(getattr(v3, n), '__module__', '') == 'search'
+              for n in ('BaiduSearch', 'BingSearch', 'DuckDuckGoSearch'))
+    no_baidu_bing = not ({'baidu', 'bing'} & reg_names)
+    ok = own and no_baidu_bing
+    return ok, ("v3 的三个类都来自 search.py=%s；注册表里没有 baidu/bing=%s"
+                "（注册表另有 duckduckgo，那是 v4 的 Layer 4 引擎，同名不同实现）"
+                % (own, no_baidu_bing))
+
+
+def _d032_http_via_fallback():
+    """HTTP 取页统一走带 TLS 指纹的公共通道（engines.fallback._http_get）。"""
+    import search as v3
+    called = {}
+
+    def _fake(url, **kw):
+        called['url'] = url
+        return b'payload'
+
+    orig = v3._fb._http_get
+    v3._fb._http_get = _fake
+    try:
+        out = v3._http_get('https://example.com/x')
+    finally:
+        v3._fb._http_get = orig
+    ok = called.get('url') == 'https://example.com/x' and out == b'payload'
+    return ok, ("fallback._http_get 被调用=%s，返回透传=%s"
+                % (bool(called), out == b'payload'))
+
+
+def _d032_html_parsers():
+    """结果仍可正常返回（v3 自带 HTML 解析类）。"""
+    import search as v3
+    ok = all(hasattr(v3, n)
+             for n in ('BaiduSearch', 'BingSearch', 'DuckDuckGoSearch'))
+    return ok, ("BaiduSearch/BingSearch/DuckDuckGoSearch 都在=%s" % ok)
+
+
 CHECKS = {
     "dr-024": [
         ("TTL 过期条目被自动清理（evicted_ttl+1）", _d024_ttl),
@@ -1602,6 +1811,37 @@ CHECKS = {
          _d031_trigger_keywords),
         ("post_process 指示将结果转为 SearchResult", _d031_post_process),
     ],
+    "dr-013": [
+        ("首轮搜索后评估覆盖率", _d013_coverage_assessed),
+        ("如覆盖率不足，生成新子问题（Drill-down）", _d013_drilldown_questions),
+        ("最多 3 轮反思（避免无限循环）", _d013_max_rounds),
+        ("每轮反思记录覆盖空白（coverage_gaps）", _d013_coverage_gaps_recorded),
+    ],
+    "dr-016": [
+        ("降级到 Layer 3（Claude 内置 WebSearch）", _d016_layer3_in_chain),
+        ("降级到 Layer 4（ddgs Python 库）", _d016_layer4_in_chain),
+        ("明确告知用户当前使用降级模式", _d016_degrade_notice),
+        ("推荐用户运行 setup-mcp.sh --core", _d016_setup_mcp_guidance),
+    ],
+    "dr-019": [
+        ("报告中生成 Mermaid timeline 图表", _d019_timeline_mermaid),
+        ("时间线按年份排序", _d019_timeline_sorted),
+    ],
+    "dr-021": [
+        ("v3 的 --sources 参数仍可用（search.py 自带解析引擎，不经注册表）",
+         _d021_own_engines),
+        ("v3 的 --format markdown 仍可用", _d021_format_markdown),
+        ("v3 的缓存目录 ~/.cache/deep-research/ 仍兼容（1 小时 TTL）",
+         _d021_cache_dir_ttl),
+        ("逐源打印取到几条，取不到的源要说明原因", _d021_per_source_report),
+    ],
+    "dr-032": [
+        ("v3 引擎名（baidu/bing/duckduckgo）由 search.py 自己的解析类承接",
+         _d032_own_engine_classes),
+        ("HTTP 取页统一走带 TLS 指纹的公共通道（engines.fallback._http_get）",
+         _d032_http_via_fallback),
+        ("结果仍可正常返回（HTML 解析类齐备）", _d032_html_parsers),
+    ],
 }
 
 
@@ -1627,6 +1867,12 @@ PARTIAL_NOTES = {
          "**规格与实现不一致**：实现是 '2m5s' / '1h2m'（人写的短格式），"
          "不是 'MM:SS' / 'HH:MM:SS'。实现的实际格式已被判据钉住，"
          "但「规格要不要改成实现」或「实现要不要改成规格」得人定"),
+    ],
+    "dr-019": [
+        ("时间线覆盖关键里程碑（如 GPT/BERT/LLaMA 等）",
+         "时间线的**事件内容由 Lead 填**（MermaidGenerator.timeline 只负责"
+         "按日期排序与分年），代码里没有「该有哪些里程碑」的判据 —— "
+         "判它就得先有一个权威里程碑清单，那是数据不是逻辑"),
     ],
     "dr-036": [
         ("quick 级「跳过专家团、单 Agent 串行」",

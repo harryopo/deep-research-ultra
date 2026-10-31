@@ -991,6 +991,12 @@ def cmd_search(args, registry):
     if not chain:
         print("❌ 没有配置就绪的引擎！请运行 --probe 检查配置", file=sys.stderr)
         sys.exit(1)
+    # v6.108：整条链都在 Layer 3/4 时**明说**这一轮跑的是降级链
+    # （dr-016「明确告知用户当前使用降级模式」；此前 --list 里看得见降级链，
+    #  真跑起来却一个字不提 —— 覆盖面变窄了用户不知道）。
+    _notice = _degrade_notice(chain)
+    if _notice:
+        print(_notice, file=sys.stderr)
 
     all_results = []
     score_queries = []      # 与 all_results 同序：Lead 下发给该引擎的查询词，用于打分
@@ -1408,6 +1414,53 @@ def _report_language_mismatch(results, query: str) -> dict:
               f"却一个查询词都没命中（unrated）—— 换更具体的说法，或补 --sources。",
               file=sys.stderr)
     return out
+
+
+def _degrade_notice(chain) -> str:
+    """本轮用的是**降级链**时，给用户一句明说（dr-016 的「明确告知降级模式」）。
+
+    为什么要有这句：--list 里那行「降级链（按优先级）」只是清单，
+    真正跑起来用的是哪一层，用户看不见 —— 于是「配好 MCP 才拿得到的东西」
+    被 Layer 3/4 的结果悄悄替代，而回执一个字都不提。
+    **提示不是门**，但这属于「该说的没说」。
+
+    判据：链里**没有** Layer 1/2 的引擎（即整条链都在第 3 层以下）才算降级。
+    有高层（哪怕只有一个 MCP 引擎）就不必喊。
+    """
+    engines = list(chain or [])
+    if not engines:
+        return ''
+
+    def _layer(e):
+        """取层级；拿不到就返回 None（**绝不因为「引擎不报层」把整轮搜索打挂**）。"""
+        fn = getattr(e, 'get_layer', None)
+        if not callable(fn):
+            return None
+        try:
+            return fn()
+        except Exception:
+            return None
+
+    def _name(e):
+        fn = getattr(e, 'get_name', None)
+        if callable(fn):
+            try:
+                return str(fn())
+            except Exception:
+                pass
+        return type(e).__name__
+
+    layers = [_layer(e) for e in engines]
+    known = [x for x in layers if x is not None]
+    # 有任一高层（1/2）就是正常链路，不喊；
+    # 有「不知道在哪层」的引擎时也**保守闭嘴** —— 宁可少说一句，
+    # 不能把「不知道」说成「你在降级链上」。
+    if not known or len(known) != len(layers) or min(known) < 3:
+        return ''
+    names = ', '.join(sorted(_name(e) for e in engines))
+    return (f"⚠️ 本轮用的是**降级链**（Layer {min(known)}+：{names}）—— "
+            "MCP / 学术直连层没就绪，覆盖面比配好 MCP 时窄；"
+            "想要那部分资料就跑 setup-mcp.sh --core。")
 
 
 def _report_relevance_spread(results, threshold) -> None:
