@@ -277,7 +277,7 @@ def _demote_misses(ledger_dir, report_path, misses):
                     continue
             out.append(ln)
         p.write_text(chr(10).join(out) + chr(10), encoding='utf-8')
-        with (Path(ledger_dir) / 'injection-regrade.jsonl').open('a', encoding='utf-8') as f:
+        with (Path(ledger_dir) / 'ops-regrade.jsonl').open('a', encoding='utf-8') as f:
             f.write(json.dumps({'file': 'raw/*', 'marker': '(无 canary)',
                                 'quoted': 'verify_quotes --demote 降级 %d 段' % n_led,
                                 'action': '降级〔〕并留痕（存档通道错配）'},
@@ -290,6 +290,14 @@ def _demote_misses(ledger_dir, report_path, misses):
 
 
 def main(argv=None):
+    # Windows GBK 控制台直跑必崩（审计 R2 实测 UnicodeEncodeError: ✅）——
+    # 与 skeleton.py 的 force_utf8 同理，本脚本自带 UTF-8 再配置
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, 'reconfigure'):
+            try:
+                _s.reconfigure(encoding='utf-8')
+            except Exception:
+                pass
     ap = argparse.ArgumentParser(prog='verify_quotes.py', description=__doc__.split('\n')[0])
     ap.add_argument('--ledger', default='', help='账本目录（里面有 ledger.jsonl）；与 --report 至少给一个')
     ap.add_argument('--report', default='', help='报告 markdown 文件——交付的是报告，正文引文同样要逐字')

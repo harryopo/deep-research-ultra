@@ -1,17 +1,17 @@
 
 
-Y.3550�:�Cloud computing - Requirements for artificial intelligence based cloud service development and operation management
+Y.3550:Cloud computing - Requirements for artificial intelligence based cloud service development and operation management
 
-�
 
-Fran�ais
-�
+
+Franais
+
 				
-Espa�ol
+Espaol
 
-�
 
-�
+
+
 
 Home
 
@@ -25,22 +25,22 @@ Publications
 Recommendations
 
 			  : 
-Y�Series
+YSeries
 
 		: Y.3550
 
 Recently posted
-�-�
+-
             
 Search Recommendations
 
-�
 
-�
 
-Y.3550�:�Cloud computing - Requirements for artificial intelligence based cloud service development and operation management
+
+
+Y.3550:Cloud computing - Requirements for artificial intelligence based cloud service development and operation management
 					
-							�
+							
 
 Recommendation Y.3550
 
@@ -53,30 +53,30 @@ Title
 Status
 
 Y.3550 (12/23)
-�  
+  
 
 Cloud computing - Requirements for artificial intelligence based cloud service development and operation management
-		�
+		
 
 In force 
 
-�
+
 
 Top
-�-�
+-
 					
 Feedback
-�-�
+-
 					
 Contact us
-�-�
+-
 					
-Copyright � ITU
-�2008�All Rights Reserved
-Contact for this page :�
+Copyright  ITU
+2008All Rights Reserved
+Contact for this page :
 					
 ITU-T Publications
-Updated :�2024-03-06
+Updated :2024-03-06
 
-�
+
 
