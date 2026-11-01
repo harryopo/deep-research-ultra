@@ -1,0 +1,10 @@
+RAW 留档（对应 ledger/claims: c-baseline-02）
+[检索会话] linux-ops/run-20261031-r3  [留档日期] 2026-10-31
+[说明] 通道=research.py SERP 快照（CSDN 原文页 curl 直取为 404，故仅存快照）
+======================================================================
+[CHANNEL] research.py JSON 输出（baidu/sogou/duckduckgo SERP 快照） engine=baidu-serp
+[TITLE] 什么是SRE工程师?主要岗位职责是什么?-CSDN博客
+[URL] http://www.baidu.com/link?url=M2HSGMc1CvKJkpRspRr-mte_TwjBTQ5qDWkaQxtjCxfocWU_8kRNeQhpE9nL2uegRkfhIeITTfiIhqhvXO4ovBx5iuqS3Ki-iSDr48pzCce
+[DATE] 2023-09-27
+[SNIPPET-VERBATIM]
+2023年9月27日SRE工程师的主要职责是优化线上技术架构,从运维角度参与并推动研发、产品改进架构体系,提高平台稳定性。 运维工程师的主要职责是保障并不断提升服务的可用性,确保用户数据安全,提升用户体验。 SRE工程师主要岗位职责 1、负责平台运维工作,提高自动化运维水平、故障响应能力,优化资源使用率; 2、负责运维平台容器化规划、...

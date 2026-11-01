@@ -1,0 +1,14 @@
+[channel] research.py --sources ... (引擎: duckduckgo, 查询: LLM agent incident response SRE automation)
+[script] D:/ai/claude code/skill开发/deep-research-ultra/skills/deep-research-ultra/scripts/research.py
+[retrieved] 2026-10-31 (scratch/research-agent-paradigm.json 原样片段)
+[result_object_begin]
+{
+  "title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+  "url": "https://github.com/alparn/sre-agent",
+  "content": "SRE Agent Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.",
+  "source": "duckduckgo",
+  "engine": "duckduckgo",
+  "query": "LLM agent incident response SRE automation",
+  "craap_score": {"total": 69.5, "tier": 2, "tier_label": "权威/官方文档"}
+}
+[result_object_end]

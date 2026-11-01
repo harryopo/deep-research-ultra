@@ -1,0 +1,15 @@
+[channel] research.py --sources ... (引擎: duckduckgo, 查询: LLM agent incident response SRE automation)
+[script] D:/ai/claude code/skill开发/deep-research-ultra/skills/deep-research-ultra/scripts/research.py
+[retrieved] 2026-10-31 (scratch/research-agent-paradigm.json 原样片段)
+[result_object_begin]
+{
+  "title": "AI SRE Agents: Autonomous Incident Response Design",
+  "url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+  "content": "AI SRE agents that autonomously resolve production incidents: the diagnose-and-remediate loop (gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done), why the five guardrails ARE the architecture (action allowlist, blast-radius limit, human-in-the-loop gate, immutable audit trail, kill switch), the investigator-to-trusted-autonomy maturity ladder ...",
+  "source": "duckduckgo",
+  "engine": "duckduckgo",
+  "query": "LLM agent incident response SRE automation",
+  "craap_score": {"total": 57.9, "tier": 3, "tier_label": "一般"}
+}
+[result_object_end]
+[note] 账本引文截取至 kill switch) 为止（末尾省略号属引擎摘要截断，不进引文）。

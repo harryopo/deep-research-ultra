@@ -1,0 +1,84 @@
+{
+  "dimension": "传统 Linux 运维基线：核心工作流与痛点",
+  "perspective": "practitioner",
+  "session": "linux-ops/run-20261031-r3",
+  "created_at": "2026-10-31",
+  "notes": "检索通道：research.py（baidu-serp/sogou-zhihu/duckduckgo 出结果；sogou-weixin 原始词与备选词均 0 结果，按规程以宿主 WebSearch 补位）。sre.google 与 github.com 本机及宿主通道均不可达（连接超时），相关一手来源未能回源、未入账。引文通道=存档通道：curl HTML 引文存正文摘录，SERP 快照引文存 research.py JSON 输出，见 raw/baseline-01..07.txt。留痕账 baseline-injection.jsonl 本轮 0 注入（空文件）。",
+  "claims": [
+    {
+      "id": "c-baseline-01",
+      "text": "传统 Linux 运维/运维SRE 岗位的日常核心工作流由〔部署实施、监控与故障处理、性能与容量优化、流程规范管理〕构成：猎聘岗位职责页『工作职责 1.负责数据中心基础架构的日常维护工作 2.制定和实施服务器、存储等基础设施的部署计划及管理方案 3.监控和分析服务器性能，解决故障问题，优化系统运行环境 4.分析网络流量并协调网络设备进行容量规划 5.负责sre项目相关的技术支持和维护支持工作』【原文】；百度文库 JD 汇编同样以『负责公司应用等各种服务的部署、运维、优化等工作』【原文】为职责第一条。",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=招聘平台岗位职责聚合页1+文库JD汇编1；数据源=liepin.com（curl直取HTML）、wenku.baidu.com（baidu-serp快照，经百度跳转链）；年份=猎聘页2026-10-25、文库汇编未注明；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-baseline-02",
+      "text": "中文技术社区将 SRE 岗位与传统运维工程师的职责定位区分为〔架构层优化〕与〔可用性保障〕两轨：『SRE工程师的主要职责是优化线上技术架构,从运维角度参与并推动研发、产品改进架构体系,提高平台稳定性。 运维工程师的主要职责是保障并不断提升服务的可用性,确保用户数据安全,提升用户体验。』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=CSDN博客文章1（2023-09-27）；数据源=baidu-serp快照（原文章页curl直取为404，未能复核全文）；年份=2023；dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-baseline-03",
+      "text": "职友集聚合的 SRE 运维工程师岗位画像（2026-09-04快照）给出人力结构量化：『72.3%的岗位拿￥20-50K/月。招聘要求高吗?学历本科最多占90%,经验5-10年最多占40.2%。』【原文】——即该画像下 SRE 岗位以〔本科、5-10年经验、月薪20-50K〕为主流区间。",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=职友集全国SRE运维岗位聚合页；数据源=baidu-serp快照（m.jobui.com原页反爬未直取，数字原页未复核）；年份=2026-09-04快照；dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-baseline-04",
+      "text": "PagerDuty 官方《State of Digital Operations 2022》对 on-call/告警打断与工时有量化记录：『Across all industries, 54% of responders are being interrupted outside of normal working hours.』【原文】『42% of participants are working more hours in 2021 than 2020.』【原文】；报告受访者自述值班强度『We're on-call every third week for 24 hours per day. We can put in at minimum 15 hours per week up to 30 hours extra on top of our normal work week.』【原文】",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=PagerDuty 2022 年度调研受访者（全球多行业 responder）；数据源=pagerduty.com 官方报告页（curl直取HTML）；年份=2022；dual_source=false（本窗口内未找到第二家可回源的同类调研：incident.io 无同名报告、sre.google 不可达）；same_underlying_survey=false"
+    },
+    {
+      "id": "c-baseline-05",
+      "text": "中文社区（知乎）对 Linux 运维行业现状/痛点的记录：答主称『运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大』【原文】，并认为『Linux运维在国外发展迅速，相对来说国内还在起步的状态，对人才的需求也』【原文】（快照句被截断）；另一篇行业分析文章以『今天想谈谈\"运维\"这一行，我将从以下五个部分来和大家分析一下目前Linux这个行业的现状』【原文】开篇。",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=知乎两个不同作者作品（答主回答2022-11-28+专栏文章2019-10-27）；数据源=sogou-zhihu通道快照（sogou跳转中转页未展开，知乎原页未直取）；年份=2019与2022；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-baseline-06",
+      "text": "社区实践材料把 Linux 运维工作流组织为〔自动化脚本、故障排查流程、系统加固〕等载体：GitHub 仓库简介『Linux operational tooling, infrastructure automation scripts, troubleshooting workflows, system hardening practices, and operational engineering procedures.』【原文】；dev.to 排障教程强调〔调查取证→根因〕方法论：『Good engineers don't memorize every command. They know how to investigate problems, gather evidence, and find the root cause.』【原文】（其排障流程图含 Recent Changes ↓ Find the Root Cause ↓ Apply the Fix 环节）。",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=GitHub仓库1+dev.to教程1（两个不同作者作品）；数据源=dev.to（curl直取HTML）、github.com（本机网络不可达，引文取自duckduckgo通道快照）；年份=未注明；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-baseline-07",
+      "text": "招聘/文库汇编把〔抗压能力〕与跨角色协作列为运维岗位的显性要求：『具备较强的抗压能力，有良好的团队合作精神和沟通能力配合 研发共同完成任务』【原文】（片段内空格为快照换行粘连，照抄）——侧面印证运维岗位的高压与协作痛点属性。",
+      "topic": "传统 Linux 运维基线",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=百度文库《2025年运维工程师的工作内容(通用28篇)》汇编1；数据源=baidu-serp快照（经百度跳转链）；年份=2025（题名）；dual_source=false; same_underlying_survey=false"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-baseline-01", "url": "https://www.liepin.com/gw/ywsregcss8w2/", "title": "【运维SRE工程师岗位职责】_运维SRE工程师工作内容-猎聘", "tier": 3},
+    {"claim_id": "c-baseline-01", "url": "http://www.baidu.com/link?url=AkLpXo4DXm7LKRbgHO_MYB1OG0Xie501HY1OyQVuUAvn4pdbd793bl4i2VpETspz8S__1ZXT8MMlOVbuIYzSWOSfZLzi6bO7MdGPy4G1kSmLmTUV16CECqImlMwd1Vv0mteFMZsNASQBo7cch7BoTyxoFanrjzgkrcBVw7SmHAFCkmOUxqw26fnTIPQMgZpbKvwFdvhHyzb2HgEigLP0xMIYQhPO8BMHIqP03asmLOkT69FGZBNekILNRYC_DZlpNVwetCND4kqI9yCzi2o7Zq", "title": "Linux运维工程师岗位的工作职责(精选16篇) - 百度文库（baidu-serp快照）", "tier": 3},
+    {"claim_id": "c-baseline-02", "url": "http://www.baidu.com/link?url=M2HSGMc1CvKJkpRspRr-mte_TwjBTQ5qDWkaQxtjCxfocWU_8kRNeQhpE9nL2uegRkfhIeITTfiIhqhvXO4ovBx5iuqS3Ki-iSDr48pzCce", "title": "什么是SRE工程师?主要岗位职责是什么?-CSDN博客（baidu-serp快照；原页404）", "tier": 3},
+    {"claim_id": "c-baseline-03", "url": "http://www.baidu.com/link?url=jFcnxGzMQipUnwhN90EE13hY9M9CqDPXDwskGTz-2cTjbyJZUONBA88Y_p6iFRV8__pj21UxKgBEFNloQIj3_4ef6QUgrDSujV2FSGakSxS", "title": "sre运维工程师岗位职责(工作内容,是做什么的) - 职友集（baidu-serp快照）", "tier": 3},
+    {"claim_id": "c-baseline-04", "url": "https://www.pagerduty.com/state-of-digital-ops-2022/", "title": "State of Digital Operations 2022 | PagerDuty", "tier": 2},
+    {"claim_id": "c-baseline-05", "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjHuM6j4Xtj_LfCVRIC2oBQ..", "title": "运维的职业现状发展好吗？晋升空间在哪？ - 知乎（sogou-zhihu快照，2022-11-28）", "tier": 3},
+    {"claim_id": "c-baseline-05", "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBx01kQu0J0Il5dnlmtRAcYg..", "title": "Linux运维:现状、入门和未来之路 - 知乎（sogou-zhihu快照，2019-10-27）", "tier": 3},
+    {"claim_id": "c-baseline-06", "url": "https://github.com/BladimirF7/linux-operations-toolkit", "title": "BladimirF7/linux-operations-toolkit - GitHub（duckduckgo快照；本机不可达）", "tier": 3},
+    {"claim_id": "c-baseline-06", "url": "https://dev.to/sreekanth_kuruba_91721e5d/linux-troubleshooting-workflow-for-beginners-a-step-by-step-guide-427c", "title": "Linux Troubleshooting Workflow for Beginners: A Step-by-Step Guide - DEV Community", "tier": 3},
+    {"claim_id": "c-baseline-07", "url": "http://www.baidu.com/link?url=AkLpXo4DXm7LKRbgHO_MYB1OG0Xie501HY1OyQVuUAwWKUHTSggneQqvHBz97BFH7RGexQZND-cx0xW4TFVS3oM6gEQgjdIFldqe6vcXHvU5Jef5zkIUjatsKod0zDE-6_KTfQTZpe4xsgGfajFoecdZkzZ7CuzenH80sVUKHXNQCFGoxBehuApU-b3n_KCbcC3gXypbn1klDaK54x8ApK3RFV4xH-MPYWePuyn0nv7khcKyLY0vQdgvXUylrbtClUexb52YqaiAaoV8_Mqenq", "title": "2025年运维工程师的工作内容(通用28篇) - 百度文库（baidu-serp快照）", "tier": 3}
+  ]
+}

@@ -1,0 +1,2 @@
+SOURCE_URL: https://techcrunch.com/2025/07/20/replit-ceo-apologizes-after-ai-coding-agent-wipes-company-users-production-database/
+FETCH_FAILED: 2026-10-31: <HTTPError 404: 'Not Found'>

@@ -1,0 +1,5 @@
+# SOURCE_URL https://github.com/Eilen6316/LinuxAgent ; FETCHED 2026-10-31 ; EXCERPT=repo page <title>/<meta og:description> verbatim
+<title>GitHub - Eilen6316/LinuxAgent: LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails. · GitHub</title>
+<meta name="description" content="LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails. - Eilen6316/LinuxAgent"
+<meta property="og:title" content="GitHub - Eilen6316/LinuxAgent: LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails."
+<meta property="og:description" content="LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails. - Eilen6316/LinuxAgent"

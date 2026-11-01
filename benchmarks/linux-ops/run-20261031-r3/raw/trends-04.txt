@@ -1,0 +1,15 @@
+# raw 存档 - deep-research-ultra 趋势判断分片 (trends)
+# 通道: curl GET (channel=archive 一致, B9)
+# URL: https://neubird.ai/blog/top-ai-sre-tools
+# 抓取: 2026-10-31 (本会话), HTTP 200
+# 上游HTML: scratch/trends-neubird.html
+# 引文窗口按锚点抽取, 空白规范化(标签剥离), 文字未改写
+
+===== [1] 标题+日期+市场三层 (c-trends-04) =====
+Top 20 AI SRE Tools in 2026: The Complete Guide | NeuBird  |  Platform Solutions Learn Blog Company  |  Login Pricing  |  Demo  |  Back to Blog Technical Deep Dive | 28 min read | April 17, 2026 | Last updated: Oct 2026  |  Top 20 AI SRE Tools in 2026: The Complete Guide |  The top 20 AI SRE tools in 2026 compared — from alert correlation platforms to fully autonomous incident investigation agents, with honest trade-offs. |  Andrew Lee |  Quick take: The AI SRE market splits into three tiers: legacy observability platforms with bo
+
+===== [2] 三阶段: AI-assisted (2022-2024) -> Autonomous (2024-present), humans->approvers (c-trends-04, c-trends-07) =====
+AI-assisted SRE (2022-2024): LLM-based copilots that help engineers investigate by summarizing incidents, suggesting next steps, and drafting postmortems. Humans still drive the investigation. |  Autonomous AI SRE (2024-present): AI agents that investigate incidents end-to-end, trace causal chains across services, and propose or execute remediations. Humans shift from investigators to approvers. |  The tools in this guide span all three phases. Some are observability platforms that added AI features. Others were built from the ground up for autonomous investigation. The distinction matters because it affects how deeply the AI can reason
+
+===== [3] ServiceNow 2026 Agentic 更新 (c-trends-06 佐证) =====
+erations Management) suite includes Predictive AIOps capabilities that sit on top of the Now Platform's CMDB and workflow engine. ML-powered event management claims 99% noise reduction, and the 2026 'Agentic' updates introduce AI agents capable of independent reasoning and execution. |  Pros:  |  Native integration with the ServiceNow ITSM ecosystem (change management, CMDB, workflows) |  Event management noise reduction at enterprise scale |  Predictive AIOps for proactive anomaly detection |  Agentic AI capabilities (2026) moving toward autonomous investigation and remediation |  Cons:  |  Heavy platform with significant imp

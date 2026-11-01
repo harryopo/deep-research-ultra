@@ -1,0 +1,22 @@
+[channel] WebFetch
+[url] https://docs.datadoghq.com/bits_ai/
+[retrieved] 2026-10-31
+[output_verbatim_begin]
+Here are the requested verbatim quotes, each within the 125-character limit:
+
+1. **Incident investigation/response:**
+"Investigate alerts with Bits Investigation"
+"delegate full tasks—like alert investigations, code fixes, or security triage—and let it take care of the details"
+
+2. **Autonomy levels / human approval / runbooks:**
+"Autonomously monitor for impactful service degradations with Bits Detection"
+(Note: the page contains no further detail on autonomy levels, human approval gates, or runbooks—only the word "Autonomously" above.)
+
+3. **Exact product name:**
+"Bits AI"
+(Described as: "your agentic teammate in Datadog, built to automate development, security, and operational workflows")
+
+4. **Numbers or percentage claims:**
+None. The page contains no numbers, statistics, or percentage claims other than site names (e.g., "app.ddog-gov.com, us2.ddog-gov.com") and the blog title "Introducing Bits Investigation, your AI on-call teammate."
+[output_verbatim_end]
+[note] 官方文档页未含效果数字；datadoghq.com/products/bits-ai/ 返回 404，已改用官方 docs 域名。

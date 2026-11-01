@@ -1,0 +1,52 @@
+# Crossref bibliographic search for 2310.07637 OpsEval ; FETCHED 2026-10-31 ; verbatim JSON items
+[
+ {
+  "DOI": "10.1145/3696630.3728572",
+  "title": [
+   "OpsEval: A Comprehensive Benchmark Suite for Evaluating Large Language Models’ Capability in IT Operations Domain"
+  ],
+  "container-title": [
+   "Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     6,
+     23
+    ]
+   ]
+  },
+  "type": "proceedings-article"
+ },
+ {
+  "DOI": "10.21203/rs.3.rs-9181514/v1",
+  "title": [
+   "CausalReasonBench: A Comprehensive Benchmark for Evaluating Causal Reasoning Capabilities of Large Language Models"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     13
+    ]
+   ]
+  },
+  "type": "posted-content"
+ },
+ {
+  "DOI": "10.2139/ssrn.6572238",
+  "title": [
+   "LLM-Enhanced Log Anomaly Detection: A Comprehensive Benchmark of Large Language Models for Automated System Diagnostics"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "type": "posted-content"
+ }
+]

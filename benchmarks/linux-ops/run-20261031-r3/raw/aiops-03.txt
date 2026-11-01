@@ -1,0 +1,13 @@
+WebFetch output | URL: https://www.ibm.com/cn-zh/think/topics/aiops | channel: WebFetch | date: 2026-10-31
+1) page title and update date
+- title: 什么是智能运维 AIOps (智能运维平台)？ | IBM
+- 页面内容中未显示最后更新日期。
+
+2) 定义 AIOps 的原句：
+"IT 运营人工智能 (AIOps) 是指应用人工智能 (AI) 功能（如自然语言处理和机器学习模型）来自动化、简化和优化 IT 服务管理与运营工作流程。"
+
+3) 描述 ML/AI 在 AIOps 中作用的原句（引自机器学习段落）：
+"机器学习使用算法和技术（例如监督、无监督、强化和深度学习）来帮助系统从大型数据集中学习并适应新信息。"
+"在 AIOps，ML 有助于实现异常检测、根本原因分析 (RCA)、事件关联和预测分析。"
+
+注：以上均为页面原文摘录。页面为 IBM Think 主题文章，除标题外无发布/更新日期元数据。

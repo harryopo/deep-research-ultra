@@ -1,0 +1,5 @@
+# SOURCE_URL https://github.com/laude-institute/terminal-bench ; FETCHED 2026-10-31 ; EXCERPT=repo page <title>/<meta og:description> verbatim
+<title>GitHub - harbor-framework/terminal-bench-1: A benchmark for LLMs on complicated tasks in the terminal · GitHub</title>
+<meta name="description" content="A benchmark for LLMs on complicated tasks in the terminal - harbor-framework/terminal-bench-1"
+<meta property="og:title" content="GitHub - harbor-framework/terminal-bench-1: A benchmark for LLMs on complicated tasks in the terminal"
+<meta property="og:description" content="A benchmark for LLMs on complicated tasks in the terminal - harbor-framework/terminal-bench-1"

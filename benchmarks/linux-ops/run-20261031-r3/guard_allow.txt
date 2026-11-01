@@ -1,0 +1,3 @@
+.mimosa
+report-human-draft.md
+report-human.md

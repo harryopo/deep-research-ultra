@@ -1,0 +1,57 @@
+# Crossref bibliographic search for 2312.01454 D-Bot ; FETCHED 2026-10-31 ; verbatim JSON items
+[
+ {
+  "DOI": "10.14778/3675034.3675043",
+  "title": [
+   "D-Bot: Database Diagnosis System using Large Language Models"
+  ],
+  "container-title": [
+   "Proceedings of the VLDB Endowment"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     6
+    ]
+   ]
+  },
+  "type": "journal-article"
+ },
+ {
+  "DOI": "10.5220/0013070400003838",
+  "title": [
+   "Contrato360 2.0: A Document and Database-Driven Question-Answer System Using Large Language Models and Agents"
+  ],
+  "container-title": [
+   "Proceedings of the 16th International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "type": "proceedings-article"
+ },
+ {
+  "DOI": "10.47939/et.v2i11.177",
+  "title": [
+   "State Monitoring and Fault Diagnosis System for Large Road Maintenance Machinery"
+  ],
+  "container-title": [
+   "Foreign Language Science and Technology Journal Database Engineering Technology"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     11,
+     20
+    ]
+   ]
+  },
+  "type": "journal-article"
+ }
+]

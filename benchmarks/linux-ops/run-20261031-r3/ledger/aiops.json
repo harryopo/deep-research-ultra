@@ -1,0 +1,137 @@
+{
+  "dimension": "AIOps 既有格局：监控告警智能化、异常检测与根因分析",
+  "perspective": "domain_expert",
+  "session": "run-20261031-r3",
+  "created": "2026-10-31",
+  "notes": "检索通道：research.py（openalex/pubmed/bing-html 首轮 + duckduckgo 备选词重试）；核取通道：WebFetch（Gartner/IBM/axiometica）、curl 官方 API（arXiv API、OpenAlex API、NCBI E-utilities）、宿主 WebSearch（仅用于 Gartner Leaders 交叉核对）。raw 编号见各 source 的 raw 字段，引文通道=存档通道（B9）。canary 未落盘。",
+  "claims": [
+    {
+      "id": "c-aiops-01",
+      "text": "Gartner 对〔AIOps 平台〕的能力刻画：五特征中可确认原文三项『cross-domain ingestion of events, topology generation, event correlation』，WebFetch 摘录补述另两项为事故识别与修复增强【摘要】；并称 AIOps 平台『analyze telemetry and event streams to transform data into meaningful patterns and enable proactive responses』、响应可『reduce toil and overhead』【原文】。第三方对 Gartner 评估标准的归纳为『Gartner's evaluation criteria for AIOps include event correlation, noise reduction, root cause analysis, and anomaly detection』【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=Gartner 文档摘要页+1篇第三方分析；数据源=gartner.com、axiometica.com；年份=2024-2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-02",
+      "text": "IBM 中文知识条目对 AIOps 的定义：『IT 运营人工智能 (AIOps) 是指应用人工智能 (AI) 功能（如自然语言处理和机器学习模型）来自动化、简化和优化 IT 服务管理与运营工作流程。』以及『在 AIOps，ML 有助于实现异常检测、根本原因分析 (RCA)、事件关联和预测分析。』【原文】",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=IBM Think 中文条目1篇；数据源=ibm.com/cn-zh；年份=页面未标更新日期（检索命中 2026-10-22）; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-03",
+      "text": "Gartner 同时维护 AIOps 与 Observability 两个产品类目：2024-05-01 发布〔Solution Criteria for AIOps Platforms〕；2025-07-07 发布〔Magic Quadrant for Observability Platforms〕，后者摘要称『Observability platforms are fundamentally changing how organizations manage system health』并提到『driven by innovations in analytics, cost optimization, and the emergence of AI observability』【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "样本=两份 Gartner 官方文档页+1篇第三方分析；数据源=gartner.com；年份=2024-2025; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-04",
+      "text": "第三方分析称 2025 年 Gartner〔AIOps Platforms〕MQ 的 Leaders 由 IBM 与 Dynatrace 构成：『What the public record confirms is that the Leader quadrant in 2025 is anchored by IBM and Dynatrace.』【原文】。conflict：宿主 WebSearch 交叉核对未发现 IBM 官方独立的 2025 AIOps MQ Leader 公告；IBM 官方 2025 公告针对〔Observability Platforms〕MQ（WebSearch 摘录『IBM named a Leader in the 2025 Gartner Magic Quadrant for Observability Platforms』，未获独立 URL，【未复核】），两类目 Leader 身份存在来源矛盾。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1篇第三方分析+宿主WebSearch交叉核对；数据源=axiometica.com；年份=2025-2026; dual_source=false; same_underlying_survey=false; conflict=IBM Leader 所在 MQ 类目两源表述不一致"
+    },
+    {
+      "id": "c-aiops-05",
+      "text": "RCAEval 基准（WWW 2025 收录，DOI 10.1145/3701716.3715290，OpenAlex 被引 40）自述：『we introduce three comprehensive datasets comprising 735 failure cases collected from three microservice systems』『a comprehensive evaluation framework that includes fifteen reproducible baselines covering a wide range of RCA approaches, with the ability to evaluate both coarse-grained and fine-grained RCA』【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "样本=735 failure cases、3 微服务系统、15 baselines；数据源=arxiv.org、api.openalex.org；年份=2024-2025; dual_source=false; same_underlying_survey=true（arXiv 与 WWW/OpenAlex 为同一研究两条记录）"
+    },
+    {
+      "id": "c-aiops-06",
+      "text": "对 RCAEval 的受控复核（arXiv:2609.27069，2026，Zenodo DOI 10.5281/zenodo.22832168）实测发现：『RCAEval injects faults into only five services per system while exposing 12 to 70 in telemetry, and the headline metric is Avg@5: a ranker reading no telemetry at all places the true culprit in the top five on 99.7 percent of held-out incidents, scoring Avg@5 0.488』；图结构增益不显著：『in-distribution the graph model leads the conventional flat model by 0.003 Avg@5 (p = 0.844, n = 6 disjoint folds)』【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2 个 RCAEval 基准、2 拓扑源、4 regimes、n=6 folds；数据源=arxiv.org API；年份=2026; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-07",
+      "text": "时间序列异常检测基准的两项独立实测共识：PaAno（ICLR 2026 收录，arXiv:2602.01359）称大架构检测器『they often fail to demonstrate significant performance gains over simpler methods under rigorous evaluation protocols』【原文】；LEAP（arXiv:2610.35190，2026-10-26）称『Recent large-scale benchmarks show that, on curated data, elaborate deep detectors rarely beat simple statistical baselines, while current leaders rely on representation learning』【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2 篇独立论文摘要；数据源=arxiv.org API；年份=2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-08",
+      "text": "在『the curated TSB-AD benchmark』上的统一协议研究（arXiv:2606.09874，2026）表明评估协议本身改变结论：『overlapping windows yield consistent improvements, with average relative gain up to +28%, and can alter method rankings』【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=多模型多种子统一协议（PCA/DLinear/AE/TimesNet/Transformer 变体）；数据源=arxiv.org API；年份=2026; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-09",
+      "text": "Springer LNCS 2025 收录 Szandała 章节『AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering』（DOI 10.1007/978-3-031-97564-6_25，OpenAlex 被引 4）：LLM 用于自动根因分析的受控评估已是同行评审议题；章节摘要被 Springer cookie 墙拦截，OpenAlex 亦无摘要，量化数字【未复核】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1 篇 LNCS 章节（元数据级）；数据源=api.openalex.org；年份=2025; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-10",
+      "text": "MEDLINE 收录论文（Comput Intell Neurosci 2022;2022:1988990，作者 Dong W，单位 IBM 深圳，文中声明利益冲突）对 AIOps 落地分布的判断：『the vast majority of AIOps applications are implemented in the IT domain. In contrast, there are few applications in the data center infrastructure domain』【原文】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1 篇 PubMed 收录论文摘要（作者利益冲突已声明）；数据源=eutils.ncbi.nlm.nih.gov；年份=2022; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-11",
+      "text": "2026 年两篇同行评审工作均以 LLM 智能体做根因分析：IEEE AIoTC 2026 收录『RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs』；Tech Science Press CMC 2026 收录『Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps』（DOI 10.32604/cmc.2026.077908），后者摘要称 RCA『leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures』【原文：OpenAlex 摘录】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2 篇 2026 论文题录+1 段摘要；数据源=api.openalex.org（经 research.py）；年份=2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-aiops-12",
+      "text": "工业侧管道化 agentic AI 趋势：Apica 就 2026 Gartner〔Observability Pipelines〕MQ 撰文称『We're bringing agentic AI into the pipeline itself, so anomaly detection, enrichment and root-cause analysis happen while data is still in motion, under the controls you already set.』【原文：duckduckgo 摘要存档】。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 篇厂商博客摘要；数据源=apica.io（duckduckgo 引擎）；年份=2026; dual_source=false; same_underlying_survey=false"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-aiops-01", "url": "https://www.gartner.com/en/documents/5398763", "title": "Solution Criteria for AIOps Platforms (Gartner, 01 May 2024)", "tier": 1, "raw": "raw/aiops-01.txt", "channel": "WebFetch"},
+    {"claim_id": "c-aiops-01", "url": "https://axiometica.com/blog/gartner-magic-quadrant-aiops-platforms-2026", "title": "Gartner Magic Quadrant for AIOps Platforms 2025-2026: What It Measures and What It Misses (Axiometica, 2026-07-23)", "tier": 3, "raw": "raw/aiops-02.txt", "channel": "WebFetch"},
+    {"claim_id": "c-aiops-02", "url": "https://www.ibm.com/cn-zh/think/topics/aiops", "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM", "tier": 3, "raw": "raw/aiops-03.txt", "channel": "WebFetch"},
+    {"claim_id": "c-aiops-03", "url": "https://www.gartner.com/en/documents/6688834", "title": "Magic Quadrant for Observability Platforms (Gartner, 07 July 2025)", "tier": 1, "raw": "raw/aiops-04.txt", "channel": "WebFetch"},
+    {"claim_id": "c-aiops-03", "url": "https://www.gartner.com/en/documents/5398763", "title": "Solution Criteria for AIOps Platforms (Gartner, 01 May 2024)", "tier": 1, "raw": "raw/aiops-01.txt", "channel": "WebFetch"},
+    {"claim_id": "c-aiops-03", "url": "https://axiometica.com/blog/gartner-magic-quadrant-aiops-platforms-2026", "title": "Gartner Magic Quadrant for AIOps Platforms 2025-2026 (Axiometica, 2026-07-23)", "tier": 3, "raw": "raw/aiops-02.txt", "channel": "WebFetch"},
+    {"claim_id": "c-aiops-04", "url": "https://axiometica.com/blog/gartner-magic-quadrant-aiops-platforms-2026", "title": "Gartner Magic Quadrant for AIOps Platforms 2025-2026 (Axiometica, 2026-07-23)", "tier": 3, "raw": "raw/aiops-02.txt", "channel": "WebFetch"},
+    {"claim_id": "c-aiops-05", "url": "https://arxiv.org/abs/2412.17015", "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data (arXiv v5)", "tier": 1, "raw": "raw/aiops-05.txt", "channel": "curl(arXiv API)"},
+    {"claim_id": "c-aiops-05", "url": "https://doi.org/10.1145/3701716.3715290", "title": "RCAEval (WWW 2025) via OpenAlex W4410636905, cited_by 40", "tier": 1, "raw": "raw/aiops-06.txt", "channel": "curl(OpenAlex API)"},
+    {"claim_id": "c-aiops-06", "url": "https://arxiv.org/abs/2609.27069", "title": "Does Graph Structure Earn Its Place in Microservice Root-Cause Analysis? A Controlled Study on RCAEval (2026)", "tier": 2, "raw": "raw/aiops-07.txt", "channel": "curl(arXiv API)"},
+    {"claim_id": "c-aiops-07", "url": "https://arxiv.org/abs/2610.35190", "title": "LEAP: a Latent Embedding Anomaly Patch-Transformer for time-series anomaly detection (2026-10-26)", "tier": 2, "raw": "raw/aiops-08.txt", "channel": "curl(arXiv API)"},
+    {"claim_id": "c-aiops-07", "url": "https://arxiv.org/abs/2602.01359", "title": "PaAno: Patch-Based Representation Learning for Time-Series Anomaly Detection (ICLR 2026)", "tier": 1, "raw": "raw/aiops-09.txt", "channel": "curl(arXiv API)"},
+    {"claim_id": "c-aiops-08", "url": "https://arxiv.org/abs/2606.09874", "title": "Disjoint or Overlapping? Inference Windowing for Reconstruction-Based Time Series Anomaly Detection (2026)", "tier": 2, "raw": "raw/aiops-10.txt", "channel": "curl(arXiv API)"},
+    {"claim_id": "c-aiops-09", "url": "https://doi.org/10.1007/978-3-031-97564-6_25", "title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering (LNCS 2025, OpenAlex)", "tier": 1, "raw": "raw/aiops-11.txt", "channel": "curl(OpenAlex API)"},
+    {"claim_id": "c-aiops-10", "url": "https://pubmed.ncbi.nlm.nih.gov/35909833/", "title": "AIOps Architecture in Data Center Site Infrastructure Monitoring (Comput Intell Neurosci 2022, PMID 35909833)", "tier": 1, "raw": "raw/aiops-12.txt", "channel": "curl(NCBI E-utilities)"},
+    {"claim_id": "c-aiops-11", "url": "https://doi.org/10.1109/aiotc71250.2026.11689122", "title": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs (IEEE AIoTC 2026, OpenAlex)", "tier": 1, "raw": "raw/aiops-14.txt", "channel": "research.py(openalex)"},
+    {"claim_id": "c-aiops-11", "url": "https://doi.org/10.32604/cmc.2026.077908", "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps (CMC 2026, OpenAlex)", "tier": 1, "raw": "raw/aiops-13.txt", "channel": "research.py(openalex)"},
+    {"claim_id": "c-aiops-12", "url": "https://www.apica.io/gartner-observability-pipelines-mq-2026/", "title": "2026 Gartner Magic Quadrant for Observability Pipelines | Apica", "tier": 3, "raw": "raw/aiops-15.txt", "channel": "research.py(duckduckgo)"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "channel": "openalex (via research.py --no-cache, session run 2026-10-31)",
+ "engine": "openalex",
+ "query": "human oversight autonomous AI operations risk",
+ "title": "Meaningful oversight of medical AI beyond human in the loop",
+ "url": "https://doi.org/10.1038/s41746-026-02971-1",
+ "author": "Davy van de Sande; Nicoleta Economou-Zavlanos; Michel E. van Genderen",
+ "published_date": "2026-07-23",
+ "venue_note": "OpenAlex metadata abstract record",
+ "content": "Human oversight of medical AI is increasingly required, but clinician presence alone does not make oversight meaningful. We propose four interlocking conditions—epistemic capacity, cognitive space, decisional authority, and intervention effectiveness—that determine whether human judgment can function as a safety mechanism. Embedding these conditions across procurement, deployment, monitoring, and decommissioning can turn oversight into an operational patient-safety capability across predictive, generative, semi-autonomous, and agentic systems.\n[Concepts] Human-in-the-loop, Function (biology), Computer science, Intervention (counseling), Control (management)\n[Cited by 20]"
+}

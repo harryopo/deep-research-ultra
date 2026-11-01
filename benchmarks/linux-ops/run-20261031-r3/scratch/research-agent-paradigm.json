@@ -1,0 +1,479 @@
+{
+  "query": "Agent 化运维 SRE Agent 自愈 自动诊断",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AI SRE Agents: Autonomous Incident Response Design",
+      "url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+      "content": "AI SRE agents that autonomously resolve production incidents: the diagnose-and-remediate loop (gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done), why the five guardrails ARE the architecture (action allowlist, blast-radius limit, human-in-the-loop gate, immutable audit trail, kill switch), the investigator-to-trusted-autonomy maturity ladder ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 57.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+      "url": "https://secops.qa/blog/llm-agent-incident-response-playbook/",
+      "content": "LLM agent incident response playbook with phase-by-phase steps mapped to NIST IR and MITRE ATLAS - containment, eradication, recovery, forensics.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 58.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+      "url": "https://github.com/alparn/sre-agent",
+      "content": "SRE Agent Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 69.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "Incident Response Plans in Azure SRE Agent | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response-plans",
+      "content": "Incident response plans let your agent route incoming incidents to the right custom agent, with the right level of autonomy, based on the conditions you define. Use them when you want incident handling to follow repeatable rules instead of relying on manual triage.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 70.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+      "url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+      "content": "A deep dive into AI SRE 2026: AI Agents that investigate and remediate production incidents autonomously. Four-layer architecture, autonomous RCA, the autonomy curve, blast-radius guardrails, the agentic AIOps tooling landscape, and the new role of SRE and Project Manager.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "Agentic SRE — Autonomous Incident Response Agent - GitHub",
+      "url": "https://github.com/jaykuma007/SRE-incident-response-agent",
+      "content": "Agentic AI for SRE incident response — triage, root cause analysis, and remediation, deployable on Kubernetes - jaykuma007/SRE-incident-response-agent",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 70.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+      "url": "https://middleware.io/blog/ai-sre-tools/",
+      "content": "Compare 11 best AI SRE tools/agents in 2026 from OpsAI by Middleware to Datadog Bits AI. See features, pricing, & which tool fits your incident response workflow.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 53.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE in Incident Management: How AI Agents Handle On-Call",
+      "url": "https://www.augmentcode.com/guides/ai-sre-incident-management",
+      "content": "AI SRE agents handle detection, triage, investigation, and bounded remediation within governed workflows. See how human-agent incident response works.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+      "url": "https://architecturediagram.ai/blog/ai-sre-architecture",
+      "content": "AI SRE Architecture: How to Diagram Autonomous Incident Response Systems (2026) How to diagram an AI SRE (autonomous site reliability) architecture. Covers signal aggregation, root-cause agents, runbook execution, human approval gates, and RBAC for agents — with prompt templates to generate diagrams in seconds.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 75.0,
+        "total": 59.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    },
+    {
+      "title": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response",
+      "content": "Unlike dashboards, your agent acts. Dashboards surface data for you to interpret. Your agent interprets the data, forms hypotheses, and proposes solutions. Once this work is complete, you're reviewing conclusions, not raw metrics. Before and after The following table compares manual incident response with agent-assisted incident response.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 71.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "LLM agent incident response SRE automation"
+    }
+  ],
+  "verification": {
+    "query": "Agent 化运维 SRE Agent 自愈 自动诊断",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AI SRE Agents: Autonomous Incident Response Design",
+        "evidence": [
+          {
+            "source_url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+            "source_domain": "appscale.blog",
+            "source_title": "AI SRE Agents: Autonomous Incident Response Design",
+            "source_author": "",
+            "quote": "AI SRE agents that autonomously resolve production incidents: the diagnose-and-remediate loop (gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done), why ",
+            "reasoning": "",
+            "craap_score": 57.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+        "evidence": [
+          {
+            "source_url": "https://secops.qa/blog/llm-agent-incident-response-playbook/",
+            "source_domain": "secops.qa",
+            "source_title": "LLM Agent Incident Response Playbook (2026) - secops.qa",
+            "source_author": "",
+            "quote": "LLM agent incident response playbook with phase-by-phase steps mapped to NIST IR and MITRE ATLAS - containment, eradication, recovery, forensics.",
+            "reasoning": "",
+            "craap_score": 58.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/alparn/sre-agent",
+            "source_domain": "github.com",
+            "source_title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident ...",
+            "source_author": "",
+            "quote": "SRE Agent Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.",
+            "reasoning": "",
+            "craap_score": 69.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Incident Response Plans in Azure SRE Agent | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response-plans",
+            "source_domain": "microsoft.com",
+            "source_title": "Incident Response Plans in Azure SRE Agent | Microsoft Learn",
+            "source_author": "",
+            "quote": "Incident response plans let your agent route incoming incidents to the right custom agent, with the right level of autonomy, based on the conditions you define. Use them when you want incident handlin",
+            "reasoning": "",
+            "craap_score": 70.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+        "evidence": [
+          {
+            "source_url": "https://anhtu.dev/ai-sre-2026-when-ai-agents-resolve-production-incidents-2259",
+            "source_domain": "anhtu.dev",
+            "source_title": "AI SRE 2026: When AI Agents Resolve Production Incidents",
+            "source_author": "",
+            "quote": "A deep dive into AI SRE 2026: AI Agents that investigate and remediate production incidents autonomously. Four-layer architecture, autonomous RCA, the autonomy curve, blast-radius guardrails, the agen",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Agentic SRE — Autonomous Incident Response Agent - GitHub",
+        "evidence": [
+          {
+            "source_url": "https://github.com/jaykuma007/SRE-incident-response-agent",
+            "source_domain": "github.com",
+            "source_title": "Agentic SRE — Autonomous Incident Response Agent - GitHub",
+            "source_author": "",
+            "quote": "Agentic AI for SRE incident response — triage, root cause analysis, and remediation, deployable on Kubernetes - jaykuma007/SRE-incident-response-agent",
+            "reasoning": "",
+            "craap_score": 70.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+        "evidence": [
+          {
+            "source_url": "https://middleware.io/blog/ai-sre-tools/",
+            "source_domain": "middleware.io",
+            "source_title": "11 Best AI SRE Tools & Agents in 2026 - middleware.io",
+            "source_author": "",
+            "quote": "Compare 11 best AI SRE tools/agents in 2026 from OpsAI by Middleware to Datadog Bits AI. See features, pricing, & which tool fits your incident response workflow.",
+            "reasoning": "",
+            "craap_score": 53.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "AI SRE in Incident Management: How AI Agents Handle On-Call",
+        "evidence": [
+          {
+            "source_url": "https://www.augmentcode.com/guides/ai-sre-incident-management",
+            "source_domain": "augmentcode.com",
+            "source_title": "AI SRE in Incident Management: How AI Agents Handle On-Call",
+            "source_author": "",
+            "quote": "AI SRE agents handle detection, triage, investigation, and bounded remediation within governed workflows. See how human-agent incident response works.",
+            "reasoning": "",
+            "craap_score": 56.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+        "evidence": [
+          {
+            "source_url": "https://architecturediagram.ai/blog/ai-sre-architecture",
+            "source_domain": "architecturediagram.ai",
+            "source_title": "AI SRE Architecture: How to Diagram Autonomous Incident Response ...",
+            "source_author": "",
+            "quote": "AI SRE Architecture: How to Diagram Autonomous Incident Response Systems (2026) How to diagram an AI SRE (autonomous site reliability) architecture. Covers signal aggregation, root-cause agents, runbo",
+            "reasoning": "",
+            "craap_score": 59.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response",
+            "source_domain": "microsoft.com",
+            "source_title": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+            "source_author": "",
+            "quote": "Unlike dashboards, your agent acts. Dashboards surface data for you to interpret. Your agent interprets the data, forms hypotheses, and proposes solutions. Once this work is complete, you're reviewing",
+            "reasoning": "",
+            "craap_score": 71.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 10,
+    "verification_rate": 0.0,
+    "created_at": "2026-10-31T21:29:39.235288"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

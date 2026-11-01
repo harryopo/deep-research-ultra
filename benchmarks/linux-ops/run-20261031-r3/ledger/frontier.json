@@ -1,0 +1,140 @@
+{
+  "claims": [
+    {
+      "id": "c-frontier-01",
+      "text": "GitHub〔linux ops agent〕主题检索中星数最高的是 usepr/eva：gh api 显示『\"stargazers_count\":428』【原文】、『\"pushed_at\":\"2026-10-12T07:35:23Z\"』【原文】，仓库页自述为『Single-file zero-dependency AI agent for Linux/Windows ops』。skeptic 注：社区参与极小——『\"open_issues_count\":2』『\"subscribers_count\":2』【原文】均仅为 2，star 不构成生产可用性证据，且项目未附任何独立评测。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 个仓库；数据源=gh api+仓库页（B8 双通道）；年份=2026；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-02",
+      "text": "Eilen6316/LinuxAgent 以〔强制人审〕（HITL）为卖点，仓库页自述『LLM-driven Linux operations assistant CLI with mandatory HITL safety, policy engine, runbooks, SSH guards, and audit trails.』；gh api 显示『\"stargazers_count\":55』『\"pushed_at\":\"2026-09-19T15:03:17Z\"』【原文】，且『\"license\":null』【原文】。skeptic 注：安全设计先行，但采用度极小，甚至未声明许可证（无许可证即不构成可复用的生产许可基础）。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 个仓库；数据源=gh api+仓库页（B8 双通道）；年份=2025-2026；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-03",
+      "text": "extractumio/ag3ntum 自述为『a self-hosted Ops Engineer (AI-Powered Agent) for Linux servers and websites』；gh api 显示『\"stargazers_count\":23』『\"pushed_at\":\"2026-03-23T21:20:33Z\"』『\"open_issues_count\":0』【原文】。skeptic 注：截至抓取日 2026-10-31 该仓库已逾 7 个月无推送、issue 零参与，〔活跃项目〕对其不成立；自我修复类 agent 的宣传与维护现实脱节。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 个仓库；数据源=gh api+仓库页（B8 双通道）；年份=2026；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-04",
+      "text": "Chieko-Seren/ARIES（AutoOPS）源于竞赛，仓库页标题含『「Intel 2025 人工智能创新大赛」』与『AutoOPS: Provide the chaos brought by language models to the operation and maintenance industry!』；gh api 显示『\"stargazers_count\":101』『\"pushed_at\":\"2025-06-11T05:03:09Z\"』【原文】。skeptic 注：截至抓取日 2026-10-31 已逾一年无推送（archived=false 但停更），其评估载体为竞赛评审而非可复现基准。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 个仓库；数据源=gh api+仓库页（B8 双通道）；年份=2025；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-05",
+      "text": "microsoft/AIOpsLab 是本维度检索面上少数工业级活跃项目：gh api 显示『\"stargazers_count\":1021』『\"pushed_at\":\"2026-10-31T00:28:56Z\"』【原文】（抓取当日仍有推送），仓库页定位为『A holistic framework to enable the design, development, and evaluation of autonomous AIOps agents.』。skeptic 注：它是〔评测框架〕而非可直接投产的运维工具，其存在本身恰说明 AIOps agent 的能力主张尚需标准化检验。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 个仓库；数据源=gh api+仓库页（B8 双通道）；年份=2024-2026；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-06",
+      "text": "terminal-bench（LLM 终端任务基准，Linux/CLI agent 的核心评估载体）出现仓库迁移：旧址 laude-institute/terminal-bench 经 gh api 重定向为『\"full_name\":\"harbor-framework/terminal-bench-1\"』【原文】，冻结于『\"stargazers_count\":2613』『\"open_issues_count\":320』『\"pushed_at\":\"2026-07-11T05:19:08Z\"』【原文】，其页面标题仍为『A benchmark for LLMs on complicated tasks in the terminal』；现仓库 harbor-framework/terminal-bench 创建于 2026-01，gh api 显示『\"stargazers_count\":995』『\"pushed_at\":\"2026-10-30T20:14:27Z\"』【原文】（抓取前一日仍有推送），页面标题为『Measuring and evolving with the frontier of agent work』。skeptic 注：基准设施在活跃迭代，但 star 与议题被新旧两库拆分，引用旧链接会得到停滞的元数据。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=2 个仓库（旧/新址）；数据源=gh api+仓库页（B8 双通道）；年份=2025-2026；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-07",
+      "text": "OpsEval（arXiv 2310.07637）是 IT 运维 LLM 基准：摘要称『The benchmark includes 7184 multi-choice questions and 1736 question-answering (QA) formats in English and Chinese』【摘要】；为防泄漏仅公开两成数据：『we have open-sourced 20% of the test QA』『The remaining 80% of the data, which is not disclosed, is used to eliminate the issue of the test set leakage』【摘要】。Crossref 登记会议版：标题『OpsEval: A Comprehensive Benchmark Suite for Evaluating Large Language Models’ Capability in IT Operations Domain』，容器『Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering』，DOI 10.1145/3696630.3728572，issued 2025-06-23【原文】。skeptic 注：八成测试集不公开使第三方无法完整独立复现；且 arXiv 版与 ACM 版标题措辞不一致。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 篇论文（题量 7184+1736 题）；数据源=arXiv API+Crossref DOI；年份=2023-2025；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-08",
+      "text": "D-Bot（arXiv 2312.01454）为 LLM 数据库诊断 agent：摘要称在『539 anomalies of six typical applications』【摘要】上验证，报告生成耗时『under 10 minutes compared to hours by a DBA』【摘要】，并称『significantly outperforms traditional methods and vanilla models like GPT-4』【摘要】。Crossref 登记 PVLDB 期刊版：标题『D-Bot: Database Diagnosis System using Large Language Models』，容器『Proceedings of the VLDB Endowment』，DOI 10.14778/3675034.3675043，issued 2024-06【原文】。skeptic 注：对照物是〔传统方法与原始 GPT-4〕而非其他 agent 框架，评估载体偏窄。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 篇论文（539 异常/6 应用）；数据源=arXiv API+Crossref DOI；年份=2023-2024；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-09",
+      "text": "RCAgent（arXiv 2310.16340）面向云根因分析：摘要称『Running on an internally deployed model rather than GPT families』并称『evident and consistent superiority over ReAct across all aspects of RCA』【摘要】，还称『RCAgent has already been integrated into the diagnosis and issue discovery workflow of the Real-time Compute Platform for Apache Flink of Alibaba Cloud』【摘要】。Crossref 登记为 ACM 会议论文集文章：容器『Proceedings of the 33rd ACM International Conference on Information and Knowledge Management』，DOI 10.1145/3627673.3680016，issued 2024-10-21【原文】。skeptic 注：摘要披露的对照仅 ReAct 一种，工业落地为作者自述、无外部验证。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 篇论文；数据源=arXiv API+Crossref DOI；年份=2023-2024；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-10",
+      "text": "TAMO（arXiv 2504.20462）为云原生细粒度根因分析 agent，已刊 IEEE Transactions on Services Computing：Crossref 标题『TAMO:Fine-Grained Root Cause Analysis via Tool-Assisted LLM Agent With Multi-Modality Observation Data in Cloud-Native Systems』，DOI 10.1109/tsc.2025.3629066，issued 2025-11【原文】。其摘要评估表述自相矛盾：『Experiments on two benchmark datasets demonstrate that TAMO outperforms state-of-the-art (SOTA) approaches with comparable performance』【摘要】。skeptic 注：〔outperforms〕与〔comparable〕并存于同一句，评估载体仅两个数据集，证据强度存疑。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 篇论文（2 个基准数据集）；数据源=arXiv API+Crossref DOI；年份=2025；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-11",
+      "text": "In-Context Autonomous Network Incident Response（arXiv 2602.13156）用小模型做端到端事件响应规划：摘要称其集成感知-推理-规划-行动于『one lightweight LLM (14b model)』，并称『When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs』【摘要】。Crossref 登记为『Proceedings of the AAAI Symposium Series』论文：DOI 10.1609/aaaiss.v9i1.42938，issued 2026-06-23【原文】。skeptic 注：〔23%〕的评估载体是文献中报告的历史日志而非在线环境，且比较基准为作者自设。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 篇论文（14B 模型）；数据源=arXiv API+Crossref DOI；年份=2026；dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-frontier-12",
+      "text": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema（arXiv 2605.21404，published 2026-05-20【原文】）对 12 篇 agent/静态基准论文做披露度审计：报告 agent 基准平均披露分『The mean audit score across the eight agent-benchmark papers is 0.38 (out of 1.0), and across the four classical static benchmarks 0.66』【摘要】，并称『none of the eight agent benchmark papers disclose inference cost in any form』【摘要】；作者自认局限：『The scoring was performed by a single auditor in one pass』【摘要】。Crossref 标题检索无匹配（存档 raw/frontier-26.txt），本条单通道。skeptic 注：该审计本身是〔评估载体薄弱〕的直接证据——连知名基准论文都普遍不披露脚手架与成本。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1 篇审计论文（其样本为 12 篇基准论文）；数据源=arXiv API（Crossref 无匹配）；年份=2026；dual_source=false; same_underlying_survey=false"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-frontier-01", "url": "https://api.github.com/repos/usepr/eva", "title": "GitHub API（gh api，JSON 存 raw/frontier-01.txt）", "tier": 1},
+    {"claim_id": "c-frontier-01", "url": "https://github.com/usepr/eva", "title": "仓库页 meta（存 raw/frontier-02.txt）", "tier": 1},
+    {"claim_id": "c-frontier-02", "url": "https://api.github.com/repos/Eilen6316/LinuxAgent", "title": "GitHub API（gh api，JSON 存 raw/frontier-03.txt）", "tier": 1},
+    {"claim_id": "c-frontier-02", "url": "https://github.com/Eilen6316/LinuxAgent", "title": "仓库页 meta（存 raw/frontier-04.txt）", "tier": 1},
+    {"claim_id": "c-frontier-03", "url": "https://api.github.com/repos/extractumio/ag3ntum", "title": "GitHub API（gh api，JSON 存 raw/frontier-05.txt）", "tier": 1},
+    {"claim_id": "c-frontier-03", "url": "https://github.com/extractumio/ag3ntum", "title": "仓库页 meta（存 raw/frontier-06.txt）", "tier": 1},
+    {"claim_id": "c-frontier-04", "url": "https://api.github.com/repos/Chieko-Seren/ARIES", "title": "GitHub API（gh api，JSON 存 raw/frontier-07.txt）", "tier": 1},
+    {"claim_id": "c-frontier-04", "url": "https://github.com/Chieko-Seren/ARIES", "title": "仓库页 meta（存 raw/frontier-08.txt）", "tier": 1},
+    {"claim_id": "c-frontier-05", "url": "https://api.github.com/repos/microsoft/AIOpsLab", "title": "GitHub API（gh api，JSON 存 raw/frontier-09.txt）", "tier": 1},
+    {"claim_id": "c-frontier-05", "url": "https://github.com/microsoft/AIOpsLab", "title": "仓库页 meta（存 raw/frontier-10.txt）", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://api.github.com/repos/laude-institute/terminal-bench", "title": "GitHub API（gh api，重定向至 terminal-bench-1，JSON 存 raw/frontier-11.txt）", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://github.com/laude-institute/terminal-bench", "title": "仓库页（重定向至 terminal-bench-1，meta 存 raw/frontier-12.txt）", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://api.github.com/repos/harbor-framework/terminal-bench", "title": "GitHub API 现址（gh api，JSON 存 raw/frontier-23.txt）", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://github.com/harbor-framework/terminal-bench", "title": "仓库页现址 meta（存 raw/frontier-24.txt）", "tier": 1},
+    {"claim_id": "c-frontier-07", "url": "https://export.arxiv.org/api/query?id_list=2310.07637", "title": "arXiv API Atom（entry 存 raw/frontier-13.txt）", "tier": 1},
+    {"claim_id": "c-frontier-07", "url": "https://api.crossref.org/works/10.1145/3696630.3728572", "title": "Crossref DOI 记录（JSON 存 raw/frontier-14.txt）", "tier": 1},
+    {"claim_id": "c-frontier-08", "url": "https://export.arxiv.org/api/query?id_list=2312.01454", "title": "arXiv API Atom（entry 存 raw/frontier-15.txt）", "tier": 1},
+    {"claim_id": "c-frontier-08", "url": "https://api.crossref.org/works/10.14778/3675034.3675043", "title": "Crossref DOI 记录（JSON 存 raw/frontier-16.txt）", "tier": 1},
+    {"claim_id": "c-frontier-09", "url": "https://export.arxiv.org/api/query?id_list=2310.16340", "title": "arXiv API Atom（entry 存 raw/frontier-17.txt）", "tier": 1},
+    {"claim_id": "c-frontier-09", "url": "https://api.crossref.org/works/10.1145/3627673.3680016", "title": "Crossref DOI 记录（JSON 存 raw/frontier-18.txt）", "tier": 1},
+    {"claim_id": "c-frontier-10", "url": "https://export.arxiv.org/api/query?id_list=2504.20462", "title": "arXiv API Atom（entry 存 raw/frontier-19.txt）", "tier": 1},
+    {"claim_id": "c-frontier-10", "url": "https://api.crossref.org/works/10.1109/tsc.2025.3629066", "title": "Crossref DOI 记录（JSON 存 raw/frontier-20.txt）", "tier": 1},
+    {"claim_id": "c-frontier-11", "url": "https://export.arxiv.org/api/query?id_list=2602.13156", "title": "arXiv API Atom（entry 存 raw/frontier-21.txt）", "tier": 1},
+    {"claim_id": "c-frontier-11", "url": "https://api.crossref.org/works/10.1609/aaaiss.v9i1.42938", "title": "Crossref DOI 记录（JSON 存 raw/frontier-22.txt）", "tier": 1},
+    {"claim_id": "c-frontier-12", "url": "https://export.arxiv.org/api/query?id_list=2605.21404", "title": "arXiv API Atom（entry 存 raw/frontier-25.txt）", "tier": 1},
+    {"claim_id": "c-frontier-12", "url": "https://api.crossref.org/works?query.bibliographic=What+Twelve+LLM+Agent+Benchmark+Papers+Disclose+About+Themselves+Pilot+Audit+Open+Scoring+Schema", "title": "Crossref 标题检索（无匹配，JSON 存 raw/frontier-26.txt）", "tier": 3}
+  ]
+}

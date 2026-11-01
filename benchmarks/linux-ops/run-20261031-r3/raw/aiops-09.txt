@@ -1,0 +1,19 @@
+<entry>
+    <id>http://arxiv.org/abs/2602.01359v3</id>
+    <title>PaAno: Patch-Based Representation Learning for Time-Series Anomaly Detection</title>
+    <updated>2026-07-01T06:25:06Z</updated>
+    <link href="https://arxiv.org/abs/2602.01359v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.01359v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Although recent studies on time-series anomaly detection have increasingly adopted ever-larger neural network architectures such as transformers and foundation models, they incur high computational costs and memory usage, making them impractical for real-time and resource-constrained scenarios. Moreover, they often fail to demonstrate significant performance gains over simpler methods under rigorous evaluation protocols. In this study, we propose Patch-based representation learning for time-series Anomaly detection (PaAno), a lightweight yet effective method for fast and efficient time-series anomaly detection. PaAno extracts short temporal patches from time-series training data and uses a 1D convolutional neural network to embed each patch into a vector representation. The model is trained using a combination of triplet loss and pretext loss to ensure the embeddings capture informative temporal patterns from input patches. During inference, the anomaly score at each time step is computed by comparing the embeddings of its surrounding patches to those of normal patches extracted from the training time-series. Evaluated on the TSB-AD benchmark, PaAno achieved state-of-the-art performance, significantly outperforming existing methods, including those based on heavy architectures, on both univariate and multivariate time-series anomaly detection across various range-wise and point-wise performance measures.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-01T17:52:59Z</published>
+    <arxiv:comment>Accepted by the 14th International Conference on Learning Representations (ICLR 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jinju Park</name>
+    </author>
+    <author>
+      <name>Seokho Kang</name>
+    </author>
+  </entry>

@@ -1,0 +1,14 @@
+[channel] research.py --sources ... (引擎: duckduckgo, 查询: LLM agent incident response SRE automation)
+[script] D:/ai/claude code/skill开发/deep-research-ultra/skills/deep-research-ultra/scripts/research.py
+[retrieved] 2026-10-31 (scratch/research-agent-paradigm.json 原样片段)
+[result_object_begin]
+{
+  "title": "Agentic SRE — Autonomous Incident Response Agent - GitHub",
+  "url": "https://github.com/jaykuma007/SRE-incident-response-agent",
+  "content": "Agentic AI for SRE incident response — triage, root cause analysis, and remediation, deployable on Kubernetes - jaykuma007/SRE-incident-response-agent",
+  "source": "duckduckgo",
+  "engine": "duckduckgo",
+  "query": "LLM agent incident response SRE automation",
+  "craap_score": {"total": 70.7, "tier": 2, "tier_label": "权威/官方文档"}
+}
+[result_object_end]

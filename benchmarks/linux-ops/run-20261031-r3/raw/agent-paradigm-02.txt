@@ -1,0 +1,14 @@
+[channel] research.py --sources ... (引擎: duckduckgo, 查询: LLM agent incident response SRE automation)
+[script] D:/ai/claude code/skill开发/deep-research-ultra/skills/deep-research-ultra/scripts/research.py
+[retrieved] 2026-10-31 (scratch/research-agent-paradigm.json 原样片段)
+[result_object_begin]
+{
+  "title": "Incident Response Plans in Azure SRE Agent | Microsoft Learn",
+  "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response-plans",
+  "content": "Incident response plans let your agent route incoming incidents to the right custom agent, with the right level of autonomy, based on the conditions you define. Use them when you want incident handling to follow repeatable rules instead of relying on manual triage.",
+  "source": "duckduckgo",
+  "engine": "duckduckgo",
+  "query": "LLM agent incident response SRE automation",
+  "craap_score": {"total": 70.9, "tier": 2, "tier_label": "权威/官方文档", "authority": 90}
+}
+[result_object_end]

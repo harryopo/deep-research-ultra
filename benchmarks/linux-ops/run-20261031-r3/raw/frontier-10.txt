@@ -1,0 +1,5 @@
+# SOURCE_URL https://github.com/microsoft/AIOpsLab ; FETCHED 2026-10-31 ; EXCERPT=repo page meta tags verbatim
+<title>GitHub - microsoft/AIOpsLab: A holistic framework to enable the design, development, and evaluation of autonomous AIOps agents. · GitHub</title>
+<meta property="og:title" content="GitHub - microsoft/AIOpsLab: A holistic framework to enable the design, development, and evaluation of autonomous AIOps agents."
+<meta property="og:description" content="A holistic framework to enable the design, development, and evaluation of autonomous AIOps agents. - microsoft/AIOpsLab"
+<meta name="description" content="A holistic framework to enable the design, development, and evaluation of autonomous AIOps agents. - microsoft/AIOpsLab"

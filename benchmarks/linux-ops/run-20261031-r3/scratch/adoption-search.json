@@ -1,0 +1,392 @@
+{
+  "query": "AIOps 与智能运维 企业落地 成本 中小企业 中国市场",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "怎样降低中小企业 AI 技术落地的成本",
+      "url": "http://www.baidu.com/link?url=ulETG2XUlngIgfeA9cRkdtLmPBp2GzSW42kkgYNn9OZT-0AQKUDJU24L1YhOWUWIi9oTruu0TWv5VzQ_YOORcAcB5wAa2-TGayH6XMxKwUa",
+      "content": "",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 51.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 30.0,
+        "purpose": 70.0,
+        "total": 40.9,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-10-28",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 中小企业 成本"
+    },
+    {
+      "title": "AIOps从概念到落地:运维成本优化与效率提升的量化分析_IT管理_IT资讯-中培伟业官网",
+      "url": "http://www.baidu.com/link?url=Xlw9lxHdrpUB4RPTzp7PBG2jQlobOMxLlOAJRJDb5yiCV-UctgWFa6jNGqm0iwAdLtzzbsTA0DwAmTTw4itL7_",
+      "content": "2026年7月16日部分企业设立AIOps专项组,由三方人员组成,以项目制推进落地。这种模式的优点是沟通成本低、决策链条短,缺点是难以长期持续。更可持续的方式是将AIOps能力内嵌到运维平台的日常迭代中,由平台团队承担持续优化的职责。 量化效果评估需要建立基线对比机制。实施AIOps前,应先采集至少三个月的运维指标作为基线,包括平均故障发现...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 53.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 47.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-16",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 中小企业 成本"
+    },
+    {
+      "title": "AIOps 落地实战:用 AI 重构服务器运维全流程,告别熬夜排障_mb62bc1a7a0a5ed的技术博客_51CTO博客",
+      "url": "http://www.baidu.com/link?url=K7LdrWRuMwfIb7tzPcv29yvc0CPUi645Ji-e8zU6XkXfCVr52XO4BgsWxhFmjNvlC6QiRT2OF6Hl_sl2aM7M_a",
+      "content": "2026年7月2日本文详解AIOps在中小企业服务器运维中的轻量化落地实践,通过AI趋势分析、异常预测",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 51.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.9,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-02",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 中小企业 成本"
+    },
+    {
+      "title": "Claude 1M Context 落地解析:企业级 LLM 应用的成本与架构优化-阿里云开发者社区",
+      "url": "http://www.baidu.com/link?url=LT5Jm9CEsKz9ZJ8i1XPdbAAHDz8IPvihYTbWKggoILla78yBrr8QEjL0WotVcdJEYyjmELf3gINPtoYdOatpQ_",
+      "content": "2026年3月16日简介:Claude 4.6上线1M上下文(GA),取消阶梯定价,RAG可简化为“长上下文直输”,提升召回率并降低成本。本文从云架构视角解析其在知识库、AIOps中的落地挑战,提出Auto-compaction优化与API网关(如147API)方案,并提示3月双倍配额窗口期。 随着Claude 4.6 系列模型正式宣布支持1M Token Context Window (GA)并",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-03-16",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 中小企业 成本"
+    },
+    {
+      "title": "Digitate Pricing: Flexible Enterprise SaaS for AIOps & Automation",
+      "url": "https://digitate.com/pricing/",
+      "content": "Explore Digitate flexible pricing model tailored to enterprise needs, with scalable AI-driven capabilities.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 53.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption cost pricing SME"
+    },
+    {
+      "title": "AIOps ROI & Automation Report 2026: MTTR, Cost Savings & ROI",
+      "url": "https://teamcomputers.com/blog/aiops-roi-automation-report-2026/",
+      "content": "Explore 2026 AIOps and automation benchmarks for mid-market enterprises, including MTTR reduction, ticket cost savings, ROI, self-healing IT, and adoption trends.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 53.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption cost pricing SME"
+    },
+    {
+      "title": "ServiceNow ITOM Pricing 2026 | Plans, Cost & Free Tier | Stackpick",
+      "url": "https://stackpick.net/pricing/servicenow-itom/",
+      "content": "ServiceNow ITOM pricing breakdown for 2026. Enterprise — starting at Custom pricing (typically ~$8,000-$25,000+/year); three tiers: ITOM Visibility, ITOM Professional, ITOM AIOps Enterprise. Compare plans and find the best value for your aiops needs.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 54.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption cost pricing SME"
+    },
+    {
+      "title": "AI Pricing in 2026: Costs by Industry, Size & Use Case - DesignRush",
+      "url": "https://www.designrush.com/agency/ai-companies/trends/how-much-does-ai-cost",
+      "content": "AI costs range from $20/month SaaS tools to $1M enterprise systems. See 2026 AI pricing by project type, industry, and company size, plus hidden costs.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps enterprise adoption cost pricing SME"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 与智能运维 企业落地 成本 中小企业 中国市场",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "怎样降低中小企业 AI 技术落地的成本",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=ulETG2XUlngIgfeA9cRkdtLmPBp2GzSW42kkgYNn9OZT-0AQKUDJU24L1YhOWUWIi9oTruu0TWv5VzQ_YOORcAcB5wAa2-TGayH6XMxKwUa",
+            "source_domain": "baidu.com",
+            "source_title": "怎样降低中小企业 AI 技术落地的成本",
+            "source_author": "",
+            "quote": "",
+            "reasoning": "",
+            "craap_score": 40.9,
+            "published_date": "2026-10-28"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=Xlw9lxHdrpUB4RPTzp7PBG2jQlobOMxLlOAJRJDb5yiCV-UctgWFa6jNGqm0iwAdLtzzbsTA0DwAmTTw4itL7_",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps从概念到落地:运维成本优化与效率提升的量化分析_IT管理_IT资讯-中培伟业官网",
+            "source_author": "",
+            "quote": "2026年7月16日部分企业设立AIOps专项组,由三方人员组成,以项目制推进落地。这种模式的优点是沟通成本低、决策链条短,缺点是难以长期持续。更可持续的方式是将AIOps能力内嵌到运维平台的日常迭代中,由平台团队承担持续优化的职责。 量化效果评估需要建立基线对比机制。实施AIOps前,应先采集至少三个月的运维指标作为基线,包括平均故障发现...",
+            "reasoning": "",
+            "craap_score": 47.8,
+            "published_date": "2026-07-16"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=Xlw9lxHdrpUB4RPTzp7PBG2jQlobOMxLlOAJRJDb5yiCV-UctgWFa6jNGqm0iwAdLtzzbsTA0DwAmTTw4itL7_",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps从概念到落地:运维成本优化与效率提升的量化分析_IT管理_IT资讯-中培伟业官网",
+            "source_author": "",
+            "quote": "2026年7月16日部分企业设立AIOps专项组,由三方人员组成,以项目制推进落地",
+            "reasoning": "",
+            "craap_score": 47.8,
+            "published_date": "2026-07-16"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=K7LdrWRuMwfIb7tzPcv29yvc0CPUi645Ji-e8zU6XkXfCVr52XO4BgsWxhFmjNvlC6QiRT2OF6Hl_sl2aM7M_a",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps 落地实战:用 AI 重构服务器运维全流程,告别熬夜排障_mb62bc1a7a0a5ed的技术博客_51CTO博客",
+            "source_author": "",
+            "quote": "2026年7月2日本文详解AIOps在中小企业服务器运维中的轻量化落地实践,通过AI趋势分析、异常预测",
+            "reasoning": "",
+            "craap_score": 46.9,
+            "published_date": "2026-07-02"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=K7LdrWRuMwfIb7tzPcv29yvc0CPUi645Ji-e8zU6XkXfCVr52XO4BgsWxhFmjNvlC6QiRT2OF6Hl_sl2aM7M_a",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps 落地实战:用 AI 重构服务器运维全流程,告别熬夜排障_mb62bc1a7a0a5ed的技术博客_51CTO博客",
+            "source_author": "",
+            "quote": "2026年7月2日本文详解AIOps在中小企业服务器运维中的轻量化落地实践,通过AI趋势分析、异常预测",
+            "reasoning": "",
+            "craap_score": 46.9,
+            "published_date": "2026-07-02"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=LT5Jm9CEsKz9ZJ8i1XPdbAAHDz8IPvihYTbWKggoILla78yBrr8QEjL0WotVcdJEYyjmELf3gINPtoYdOatpQ_",
+            "source_domain": "baidu.com",
+            "source_title": "Claude 1M Context 落地解析:企业级 LLM 应用的成本与架构优化-阿里云开发者社区",
+            "source_author": "",
+            "quote": "2026年3月16日简介:Claude 4.6上线1M上下文(GA),取消阶梯定价,RAG可简化为“长上下文直输”,提升召回率并降低成本。本文从云架构视角解析其在知识库、AIOps中的落地挑战,提出Auto-compaction优化与API网关(如147API)方案,并提示3月双倍配额窗口期。 随着Claude 4.6 系列模型正式宣布支持1M Token Context Window (GA)并",
+            "reasoning": "",
+            "craap_score": 46.5,
+            "published_date": "2026-03-16"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=LT5Jm9CEsKz9ZJ8i1XPdbAAHDz8IPvihYTbWKggoILla78yBrr8QEjL0WotVcdJEYyjmELf3gINPtoYdOatpQ_",
+            "source_domain": "baidu.com",
+            "source_title": "Claude 1M Context 落地解析:企业级 LLM 应用的成本与架构优化-阿里云开发者社区",
+            "source_author": "",
+            "quote": "2026年3月16日简介:Claude 4",
+            "reasoning": "",
+            "craap_score": 46.5,
+            "published_date": "2026-03-16"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 4,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_8",
+        "statement": "Digitate Pricing: Flexible Enterprise SaaS for AIOps & Automation",
+        "evidence": [
+          {
+            "source_url": "https://digitate.com/pricing/",
+            "source_domain": "digitate.com",
+            "source_title": "Digitate Pricing: Flexible Enterprise SaaS for AIOps & Automation",
+            "source_author": "",
+            "quote": "Explore Digitate flexible pricing model tailored to enterprise needs, with scalable AI-driven capabilities.",
+            "reasoning": "",
+            "craap_score": 53.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "AIOps ROI & Automation Report 2026: MTTR, Cost Savings & ROI",
+        "evidence": [
+          {
+            "source_url": "https://teamcomputers.com/blog/aiops-roi-automation-report-2026/",
+            "source_domain": "teamcomputers.com",
+            "source_title": "AIOps ROI & Automation Report 2026: MTTR, Cost Savings & ROI",
+            "source_author": "",
+            "quote": "Explore 2026 AIOps and automation benchmarks for mid-market enterprises, including MTTR reduction, ticket cost savings, ROI, self-healing IT, and adoption trends.",
+            "reasoning": "",
+            "craap_score": 53.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "ServiceNow ITOM Pricing 2026 | Plans, Cost & Free Tier | Stackpick",
+        "evidence": [
+          {
+            "source_url": "https://stackpick.net/pricing/servicenow-itom/",
+            "source_domain": "stackpick.net",
+            "source_title": "ServiceNow ITOM Pricing 2026 | Plans, Cost & Free Tier | Stackpick",
+            "source_author": "",
+            "quote": "ServiceNow ITOM pricing breakdown for 2026. Enterprise — starting at Custom pricing (typically ~$8,000-$25,000+/year); three tiers: ITOM Visibility, ITOM Professional, ITOM AIOps Enterprise. Compare p",
+            "reasoning": "",
+            "craap_score": 54.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "AI Pricing in 2026: Costs by Industry, Size & Use Case - DesignRush",
+        "evidence": [
+          {
+            "source_url": "https://www.designrush.com/agency/ai-companies/trends/how-much-does-ai-cost",
+            "source_domain": "designrush.com",
+            "source_title": "AI Pricing in 2026: Costs by Industry, Size & Use Case - DesignRush",
+            "source_author": "",
+            "quote": "AI costs range from $20/month SaaS tools to $1M enterprise systems. See 2026 AI pricing by project type, industry, and company size, plus hidden costs.",
+            "reasoning": "",
+            "craap_score": 53.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 8,
+    "total_claims": 5,
+    "verification_rate": 0.2,
+    "created_at": "2026-10-31T22:08:11.660694"
+  },
+  "reflections": [],
+  "used_engines": [
+    "baidu-serp",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "channel": "sogou-zhihu (via research.py --no-cache, session run 2026-10-31)",
+ "result": {
+  "title": "为了避免智能运维AIOps只是一句空话,我们还要做哪些准备？ - 知乎",
+  "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBap8nOhHm0DgIguAnNfgazQ..",
+  "content": "建议从成本、成果、风险三个方面考虑，主要有用户的体验感、风险角度等... 自动化运维体系相当于人的手跟腿，AI相当于大脑。由于AI是赋予的能力，并...",
+  "source": "sogou-zhihu",
+  "score": 0.0,
+  "craap_score": {
+   "currency": 45.0,
+   "relevance": 51.1,
+   "relevance_reliable": true,
+   "relevance_capped": false,
+   "authority": 50.0,
+   "accuracy": 55.0,
+   "purpose": 70.0,
+   "total": 52.6,
+   "grade": "medium",
+   "llm_evaluated": false,
+   "tier": 3,
+   "tier_label": "一般"
+  },
+  "published_date": "2022-05-28",
+  "author": "",
+  "engine": "sogou-zhihu",
+  "query": "AI 自动化运维 风险 权限"
+ }
+}

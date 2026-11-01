@@ -1,0 +1,14 @@
+[channel] research.py --sources ... (引擎: duckduckgo, 查询: LLM agent incident response SRE automation)
+[script] D:/ai/claude code/skill开发/deep-research-ultra/skills/deep-research-ultra/scripts/research.py
+[retrieved] 2026-10-31 (scratch/research-agent-paradigm.json 原样片段)
+[result_object_begin]
+{
+  "title": "AI SRE in Incident Management: How AI Agents Handle On-Call",
+  "url": "https://www.augmentcode.com/guides/ai-sre-incident-management",
+  "content": "AI SRE agents handle detection, triage, investigation, and bounded remediation within governed workflows. See how human-agent incident response works.",
+  "source": "duckduckgo",
+  "engine": "duckduckgo",
+  "query": "LLM agent incident response SRE automation",
+  "craap_score": {"total": 56.8, "tier": 3, "tier_label": "一般"}
+}
+[result_object_end]

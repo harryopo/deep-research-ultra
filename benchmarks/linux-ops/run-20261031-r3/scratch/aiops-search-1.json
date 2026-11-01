@@ -1,0 +1,641 @@
+{
+  "query": "AIOps 智能运维格局 异常检测 根因分析",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+      "url": "https://doi.org/10.32604/cmc.2026.077908",
+      "content": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reliability of complex micros... | Find, read and cite all the research you need on Tech Science Press\n[Concepts] Computer science, Observability, Adversarial system, Root cause analysis, Graph\n[Cited by 2]",
+      "source": "openalex",
+      "score": 0.02,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 92.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 95.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+      "url": "https://doi.org/10.5281/zenodo.23513238",
+      "content": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber's uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes. Research Domain & Specialization Track Master of Science in Information Technology (MSIT) — Site Reliability Engineering and Cloud Observability. Core Technical Highlights Empirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments. Four-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools. Mathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification. Multi-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling. Author Information Author: Sonu Kumar SinghRole: Senior Consultant Affiliation: Independent Researcher Publication Status: Preprint / Working Paper (MSIT AI & Cloud Systems Research Series) Reproducibility & Open Science All included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.\n[Concepts] Computer science, Testbed, Real-time computing, Reliability (semiconductor), Anomaly detection",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 98.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-20",
+      "author": "Sonu Kumar Singh",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering",
+      "url": "https://doi.org/10.1007/978-3-031-97564-6_25",
+      "content": "[Concepts] CHAOS (operating system), Computer science, Root (linguistics), Root cause analysis, Reliability (semiconductor)\n[Cited by 4]",
+      "source": "openalex",
+      "score": 0.04,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 86.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 65.0,
+        "purpose": 80.0,
+        "total": 91.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-01-01",
+      "author": "Tomasz Szandała",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs",
+      "url": "https://doi.org/10.1109/aiotc71250.2026.11689122",
+      "content": "[Concepts] Root cause analysis, Medicine, Chemistry, Identification (biology), Action (physics)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 92.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 93.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-01",
+      "author": "Feng Fu; Hong Ding; Kewei Huang; Lezheng Cheng; Hua Wang",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "Knowledge Graph Enhanced AIOps Framework for Root Cause Analysis in Network Slice Service Degradation",
+      "url": "https://www.jaair.org/index.php/index/article/view/153",
+      "content": "The provisioning of network slices in fifth-generation and beyond communication systems introduces unprecedented flexibility in delivering tailored services with distinct performance guarantees. However, the inherent complexity of virtualized infrastructures and the tight coupling between logical slices and shared physical resources significantly complicate the detection and diagnosis of service degradation. Artificial intelligence for IT operations has emerged as a promising paradigm to automate operational tasks, yet conventional data-driven root cause analysis often suffers from a lack of semantic context, leading to ambiguous fault localization and reactive remediation. This paper proposes a knowledge graph enhanced AIOps framework specifically designed for root cause analysis in network slice service degradation. By integrating heterogeneous telemetry data, topological models, service level agreement policies, and historical incident records into a unified knowledge graph, the framework enables context-aware reasoning over complex dependencies. We examine architectural considerations, including the layered design of the ingestion, knowledge graph persistence, inference engine, and decision support subsystems. The discussion extends to structural trade-offs between centralized and distributed knowledge graph deployments, the balance between model interpretability and diagnostic accuracy, and the integration of graph neural networks for anomaly propagation tracing. Furthermore, we address operational governance aspects such as federated knowledge sharing across domains, zero-trust security principles, and the policy implications of AI-driven decision-making in regulated telecommunications environments. The framework emphasizes sustainability through resource-efficient knowledge maintenance and fairness in cross-tenant diagnostics. A comprehensive cross-domain comparison situates the proposed approach within the broader landscape of intelligent network management. The paper concludes with a forward-looking perspective on the role of knowledge graphs in achieving autonomous and trustworthy network operations.\n[Concepts] Interpretability, Computer science, Distributed computing, Graph, Knowledge-based systems",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 80.0,
+        "purpose": 65.0,
+        "total": 80.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-07-09",
+      "author": "Jiank Leawis; Pavel May; Ole Woods",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "A Framework For Real-Time Root Cause Analysis In Connected Vehicle Iot Data Streams Using Aiops",
+      "url": "https://doi.org/10.63282/3050-9246.ijetcsit-v6i1p117",
+      "content": "The development of connected vehicles is generating unprecedented volumes of IoT data, which in turn impacts the functionalities of modern transportation systems. This puts pressure on conventional IT Operations Management (ITOM) frameworks. In this paper, we propose a novel, multi-layered architecture that integrates AIOps (Artificial Intelligence for IT Operations) for real-time fault prediction and autonomous Root Cause Analysis (RCA) within the context of a connected vehicle ecosystem. The architecture integrates vehicle onboard diagnostics, edge computing, and cloud computing to manage efficient data and workload analytics. It contains a hybrid predictive engine that applies lightweight statistical models for low-latency anomaly detection and advanced cloud deep learning models for recognizing complex failure patterns. For diagnostics, we propose a graph-based RCA engine that dynamically models the V2X system's interrelationships to determine the rapid and precise origin of failures. We address the challenges of latency, data scalability, and model explainability, proposing solutions for each. This study aims to propose an operational intelligence framework for connected mobility solutions\n[Concepts] Cloud computing, Computer science, Context (archaeology), Anomaly detection, Root cause",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 94.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-01-01",
+      "author": "Naresh  Kalimuthu",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+      "url": "https://doi.org/10.22399/ijcesen.4996",
+      "content": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and complexity of containerized microservices architectures. This article presents an advanced AIOps framework that leverages unsupervised machine learning techniques through BigQuery ML to automate anomaly detection and root cause analysis in distributed cloud systems. The framework aggregates heterogeneous telemetry data from container orchestration platforms, application traces, and network flow logs into unified analytics pipelines that establish dynamic operational baselines without requiring labeled training datasets. The implementation employs clustering algorithms and statistical deviation detection mechanisms to identify anomalous patterns across multiple system layers while suppressing operational noise and false positive alerts. Experimental evaluation in production environments demonstrates substantial improvements in detection accuracy, significant reductions in mean time to detection and resolution, and enhanced operational efficiency for site reliability engineering teams. The SQL-based machine learning implementation enables operations teams to deploy sophisticated analytics without specialized data science expertise, providing scalable anomaly detection capabilities that adapt to evolving operational patterns in dynamic cloud environments.\n[Concepts] Cloud computing, Anomaly detection, Computer science, Scalability, Orchestration",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 95.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-03-05",
+      "author": "Arun Harikrishnan",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "KubeAIOps: An AIOps Framework for Proactive Anomaly and Incident Detection and Root Cause Analysis in Kubernetes",
+      "url": "https://doi.org/10.1109/conit69683.2026.11621638",
+      "content": "[Concepts] Computer science, Anomaly detection, Root cause analysis, Data mining, Root cause",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 86.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 91.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-06-01",
+      "author": "Bhumesh Masram; Samir Wankhede; Shreenath Bandivadekar; Nirbhay Shah; Yashraj Badhe",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+      "url": "https://doi.org/10.5281/zenodo.18912019",
+      "content": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and complexity of containerized microservices architectures. This article presents an advanced AIOps framework that leverages unsupervised machine learning techniques through BigQuery ML to automate anomaly detection and root cause analysis in distributed cloud systems. The framework aggregates heterogeneous telemetry data from container orchestration platforms, application traces, and network flow logs into unified analytics pipelines that establish dynamic operational baselines without requiring labeled training datasets. The implementation employs clustering algorithms and statistical deviation detection mechanisms to identify anomalous patterns across multiple system layers while suppressing operational noise and false positive alerts. Experimental evaluation in production environments demonstrates substantial improvements in detection accuracy, significant reductions in mean time to detection and resolution, and enhanced operational efficiency for site reliability engineering teams. The SQL-based machine learning implementation enables operations teams to deploy sophisticated analytics without specialized data science expertise, providing scalable anomaly detection capabilities that adapt to evolving operational patterns in dynamic cloud environments.\n[Concepts] Cloud computing, Anomaly detection, Computer science, Scalability, Orchestration",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 95.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-03-05",
+      "author": "Arun Harikrishnan",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+      "url": "https://doi.org/10.5281/zenodo.23620932",
+      "content": "Hybrid-cloud platforms generate interdependent metrics, logs, traces, deployment events, and service-level objectives, challenging isolated threshold-based operations. This article specifies and tests an integrated artificial-intelligence-for-IT-operations (AIOps) workflow for incident prediction, root-cause ranking, and risk-aware response. A completely synthetic telemetry benchmark containing 5,400 service-window records was generated with a disclosed seed; chronological separation retained 1,400 records for held-out evaluation. Logistic regression, random forest, and histogram gradient boosting were compared using receiver-operating-characteristic area (ROC-AUC), average precision (PR-AUC), and Brier score. Three diagnostic rankings and four remediation policies were evaluated on the same synthetic incident outcomes. Logistic regression achieved ROC-AUC 0.709 and PR-AUC 0.611, exceeding the nonlinear baselines in this simulation. Raw symptom ranking achieved Top-1 localization of 0.777, exceeding the context-adjusted alternatives; all approaches had Top-3 scores close to 0.991. A risk-calibrated response reduced constructed scenario costs from 298,546 to 261,239 units but increased false interventions. The study therefore emphasizes calibrated decision costs, auditable root-cause hypotheses, rollback gates, and the distinction between simulation consistency and verified service reliability. No real hybrid-cloud incident, remediation success, or recovery-time reduction is claimed.\n[Concepts] Computer science, Data mining, Benchmark (surveying), Real-time computing, Consistency (knowledge bases)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 86.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 93.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-24",
+      "author": "Answer Mushedhe",
+      "engine": "openalex",
+      "query": "AIOps root cause analysis"
+    },
+    {
+      "title": "AIOps Architecture in Data Center Site Infrastructure Monitoring.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35909833/",
+      "content": "[Journal] Computational intelligence and neuroscience\n[DOI] 10.1155/2022/1988990",
+      "source": "pubmed",
+      "score": 0.2,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 70.0,
+        "purpose": 80.0,
+        "total": 82.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2022",
+      "author": "Dong W",
+      "engine": "pubmed",
+      "query": "AIOps"
+    },
+    {
+      "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+      "url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+      "content": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 57.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 63.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-22",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 平台 智能运维 异常检测"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 智能运维格局 异常检测 根因分析",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.32604/cmc.2026.077908",
+            "source_domain": "doi.org",
+            "source_title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+            "source_author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+            "quote": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reli",
+            "reasoning": "",
+            "craap_score": 95.4,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchro",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "4% and Top-3 accuracy (AC@3) of 95",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "4% and Top-3 accuracy (AC@3) of 95",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "8%, reducing alert volume by 93",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "8%, reducing alert volume by 93",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "8%, cutting MTTD from 8",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "8%, cutting MTTD from 8",
+            "reasoning": "",
+            "craap_score": 98.9,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1007/978-3-031-97564-6_25",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Reliability: Evaluating Large Language Models for Automated Root Cause Analysis in Chaos Engineering",
+            "source_author": "Tomasz Szandała",
+            "quote": "[Concepts] CHAOS (operating system), Computer science, Root (linguistics), Root cause analysis, Reliability (semiconductor)\n[Cited by 4]",
+            "reasoning": "",
+            "craap_score": 91.8,
+            "published_date": "2025-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/aiotc71250.2026.11689122",
+            "source_domain": "doi.org",
+            "source_title": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs",
+            "source_author": "Feng Fu; Hong Ding; Kewei Huang; Lezheng Cheng; Hua Wang",
+            "quote": "[Concepts] Root cause analysis, Medicine, Chemistry, Identification (biology), Action (physics)",
+            "reasoning": "",
+            "craap_score": 93.4,
+            "published_date": "2026-07-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Knowledge Graph Enhanced AIOps Framework for Root Cause Analysis in Network Slice Service Degradation",
+        "evidence": [
+          {
+            "source_url": "https://www.jaair.org/index.php/index/article/view/153",
+            "source_domain": "jaair.org",
+            "source_title": "Knowledge Graph Enhanced AIOps Framework for Root Cause Analysis in Network Slice Service Degradation",
+            "source_author": "Jiank Leawis; Pavel May; Ole Woods",
+            "quote": "The provisioning of network slices in fifth-generation and beyond communication systems introduces unprecedented flexibility in delivering tailored services with distinct performance guarantees. Howev",
+            "reasoning": "",
+            "craap_score": 80.4,
+            "published_date": "2026-07-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "A Framework For Real-Time Root Cause Analysis In Connected Vehicle Iot Data Streams Using Aiops",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.63282/3050-9246.ijetcsit-v6i1p117",
+            "source_domain": "doi.org",
+            "source_title": "A Framework For Real-Time Root Cause Analysis In Connected Vehicle Iot Data Streams Using Aiops",
+            "source_author": "Naresh  Kalimuthu",
+            "quote": "The development of connected vehicles is generating unprecedented volumes of IoT data, which in turn impacts the functionalities of modern transportation systems. This puts pressure on conventional IT",
+            "reasoning": "",
+            "craap_score": 94.4,
+            "published_date": "2025-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.22399/ijcesen.4996",
+            "source_domain": "doi.org",
+            "source_title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+            "source_author": "Arun Harikrishnan",
+            "quote": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and",
+            "reasoning": "",
+            "craap_score": 95.9,
+            "published_date": "2026-03-05"
+          },
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.18912019",
+            "source_domain": "doi.org",
+            "source_title": "Automated Root Cause Analysis in Distributed Cloud Environments: An Unsupervised AIOps Approach Using BigQuery ML",
+            "source_author": "Arun Harikrishnan",
+            "quote": "Modern distributed cloud environments present unprecedented challenges for operational monitoring and incident management, where traditional rule-based systems fail to effectively handle the scale and",
+            "reasoning": "",
+            "craap_score": 95.9,
+            "published_date": "2026-03-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "KubeAIOps: An AIOps Framework for Proactive Anomaly and Incident Detection and Root Cause Analysis in Kubernetes",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/conit69683.2026.11621638",
+            "source_domain": "doi.org",
+            "source_title": "KubeAIOps: An AIOps Framework for Proactive Anomaly and Incident Detection and Root Cause Analysis in Kubernetes",
+            "source_author": "Bhumesh Masram; Samir Wankhede; Shreenath Bandivadekar; Nirbhay Shah; Yashraj Badhe",
+            "quote": "[Concepts] Computer science, Anomaly detection, Root cause analysis, Data mining, Root cause",
+            "reasoning": "",
+            "craap_score": 91.3,
+            "published_date": "2026-06-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23620932",
+            "source_domain": "doi.org",
+            "source_title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+            "source_author": "Answer Mushedhe",
+            "quote": "Hybrid-cloud platforms generate interdependent metrics, logs, traces, deployment events, and service-level objectives, challenging isolated threshold-based operations. This article specifies and tests",
+            "reasoning": "",
+            "craap_score": 93.3,
+            "published_date": "2026-10-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "AIOps Architecture in Data Center Site Infrastructure Monitoring.",
+        "evidence": [
+          {
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/35909833/",
+            "source_domain": "nih.gov",
+            "source_title": "AIOps Architecture in Data Center Site Infrastructure Monitoring.",
+            "source_author": "Dong W",
+            "quote": "[Journal] Computational intelligence and neuroscience\n[DOI] 10.1155/2022/1988990",
+            "reasoning": "",
+            "craap_score": 82.2,
+            "published_date": "2022"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+        "evidence": [
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+            "reasoning": "",
+            "craap_score": 63.0,
+            "published_date": "2026-10-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析",
+        "evidence": [
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析",
+            "reasoning": "",
+            "craap_score": 63.0,
+            "published_date": "2026-10-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 12,
+    "total_claims": 15,
+    "verification_rate": 0.0,
+    "created_at": "2026-10-31T21:31:19.608129"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "pubmed",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/dNmhkB3TbihJjUxef98w+pRpHKE</id>
+  <title>arXiv Query: search_query=&amp;id_list=2310.07637,2312.01454,2310.16340,2504.20462,2602.13156,2605.21404&amp;start=0&amp;max_results=10</title>
+  <updated>2026-10-31T13:56:37Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2310.07637,2312.01454,2310.16340,2504.20462,2602.13156,2605.21404" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>6</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2310.16340v3</id>
+    <title>RCAgent: Cloud Root Cause Analysis by Autonomous Agents with Tool-Augmented Large Language Models</title>
+    <updated>2024-08-02T01:41:38Z</updated>
+    <link href="https://arxiv.org/abs/2310.16340v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.16340v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) applications in cloud root cause analysis (RCA) have been actively explored recently. However, current methods are still reliant on manual workflow settings and do not unleash LLMs' decision-making and environment interaction capabilities. We present RCAgent, a tool-augmented LLM autonomous agent framework for practical and privacy-aware industrial RCA usage. Running on an internally deployed model rather than GPT families, RCAgent is capable of free-form data collection and comprehensive analysis with tools. Our framework combines a variety of enhancements, including a unique Self-Consistency for action trajectories, and a suite of methods for context management, stabilization, and importing domain knowledge. Our experiments show RCAgent's evident and consistent superiority over ReAct across all aspects of RCA -- predicting root causes, solutions, evidence, and responsibilities -- and tasks covered or uncovered by current rules, as validated by both automated metrics and human evaluations. Furthermore, RCAgent has already been integrated into the diagnosis and issue discovery workflow of the Real-time Compute Platform for Apache Flink of Alibaba Cloud.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-25T03:53:31Z</published>
+    <arxiv:comment>Accepted by the 33rd ACM International Conference on Information and Knowledge Management (CIKM 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Zefan Wang</name>
+    </author>
+    <author>
+      <name>Zichuan Liu</name>
+    </author>
+    <author>
+      <name>Yingying Zhang</name>
+    </author>
+    <author>
+      <name>Aoxiao Zhong</name>
+    </author>
+    <author>
+      <name>Jihong Wang</name>
+    </author>
+    <author>
+      <name>Fengbin Yin</name>
+    </author>
+    <author>
+      <name>Lunting Fan</name>
+    </author>
+    <author>
+      <name>Lingfei Wu</name>
+    </author>
+    <author>
+      <name>Qingsong Wen</name>
+    </author>
+    <arxiv:doi>10.1145/3627673.3680016</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3627673.3680016" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.01454v2</id>
+    <title>D-Bot: Database Diagnosis System using Large Language Models</title>
+    <updated>2023-12-06T02:53:11Z</updated>
+    <link href="https://arxiv.org/abs/2312.01454v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.01454v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Database administrators (DBAs) play an important role in managing, maintaining and optimizing database systems. However, it is hard and tedious for DBAs to manage a large number of databases and give timely response (waiting for hours is intolerable in many online cases). In addition, existing empirical methods only support limited diagnosis scenarios, which are also labor-intensive to update the diagnosis rules for database version updates. Recently large language models (LLMs) have shown great potential in various fields. Thus, we propose D-Bot, an LLM-based database diagnosis system that can automatically acquire knowledge from diagnosis documents, and generate reasonable and well-founded diagnosis report (i.e., identifying the root causes and solutions) within acceptable time (e.g., under 10 minutes compared to hours by a DBA). The techniques in D-Bot include (i) offline knowledge extraction from documents, (ii) automatic prompt generation (e.g., knowledge matching, tool retrieval), (iii) root cause analysis using tree search algorithm, and (iv) collaborative mechanism for complex anomalies with multiple root causes. We verify D-Bot on real benchmarks (including 539 anomalies of six typical applications), and the results show that D-Bot can effectively analyze the root causes of unseen anomalies and significantly outperforms traditional methods and vanilla models like GPT-4.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-03T16:58:10Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Xuanhe Zhou</name>
+    </author>
+    <author>
+      <name>Guoliang Li</name>
+    </author>
+    <author>
+      <name>Zhaoyan Sun</name>
+    </author>
+    <author>
+      <name>Zhiyuan Liu</name>
+    </author>
+    <author>
+      <name>Weize Chen</name>
+    </author>
+    <author>
+      <name>Jianming Wu</name>
+    </author>
+    <author>
+      <name>Jiesi Liu</name>
+    </author>
+    <author>
+      <name>Ruohang Feng</name>
+    </author>
+    <author>
+      <name>Guoyang Zeng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.21404v1</id>
+    <title>What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema</title>
+    <updated>2026-05-20T17:02:36Z</updated>
+    <link href="https://arxiv.org/abs/2605.21404v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.21404v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt. We designed a small audit schema (five fields: benchmark identity, harness specification, inference settings, cost reporting, failure breakdown), wrote a scoring codebook with the boundary cases we hit during pilot scoring, applied it to twelve canonical papers (eight agent, four classical static), and recorded what we saw. We score the disclosure of an agent run, not its correctness, and make no claim that disclosure implies a trustworthy result. The mean audit score across the eight agent-benchmark papers is 0.38 (out of 1.0), and across the four classical static benchmarks 0.66; the largest gap is on cost (none of the eight agent benchmark papers disclose inference cost in any form) and on harness specification (none fully disclose a content-addressed container image of the evaluation environment). We release the schema as a JSON Schema file, the codebook as a Markdown document, and the raw scoring sheet as a CSV. The scoring was performed by a single auditor in one pass; a multi-rater audit is the natural next step, and we discuss what we think it would change.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-20T17:02:36Z</published>
+    <arxiv:comment>Pilot audit of 12 LLM agent benchmark papers; schema, codebook, and per-paper scoring sheet released. Submission to IEEE Big Data 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Mahdi Naser Moghadasi</name>
+      <arxiv:affiliation>BrightMind AI, Texas Tech University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Faezeh Ghaderi</name>
+      <arxiv:affiliation>University of Texas at Arlington</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.07637v5</id>
+    <title>OpsEval: A Comprehensive IT Operations Benchmark Suite for Large Language Models</title>
+    <updated>2025-06-17T12:53:20Z</updated>
+    <link href="https://arxiv.org/abs/2310.07637v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.07637v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Information Technology (IT) Operations (Ops), particularly Artificial Intelligence for IT Operations (AIOps), is the guarantee for maintaining the orderly and stable operation of existing information systems. According to Gartner's prediction, the use of AI technology for automated IT operations has become a new trend. Large language models (LLMs) that have exhibited remarkable capabilities in NLP-related tasks, are showing great potential in the field of AIOps, such as in aspects of root cause analysis of failures, generation of operations and maintenance scripts, and summarizing of alert information. Nevertheless, the performance of current LLMs in Ops tasks is yet to be determined. In this paper, we present OpsEval, a comprehensive task-oriented Ops benchmark designed for LLMs. For the first time, OpsEval assesses LLMs' proficiency in various crucial scenarios at different ability levels. The benchmark includes 7184 multi-choice questions and 1736 question-answering (QA) formats in English and Chinese. By conducting a comprehensive performance evaluation of the current leading large language models, we show how various LLM techniques can affect the performance of Ops, and discussed findings related to various topics, including model quantification, QA evaluation, and hallucination issues. To ensure the credibility of our evaluation, we invite dozens of domain experts to manually review our questions. At the same time, we have open-sourced 20% of the test QA to assist current researchers in preliminary evaluations of their OpsLLM models. The remaining 80% of the data, which is not disclosed, is used to eliminate the issue of the test set leakage. Additionally, we have constructed an online leaderboard that is updated in real-time and will continue to be updated, ensuring that any newly emerging LLMs will be evaluated promptly. Both our dataset and leaderboard have been made public.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-11T16:33:29Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yuhe Liu</name>
+    </author>
+    <author>
+      <name>Changhua Pei</name>
+    </author>
+    <author>
+      <name>Longlong Xu</name>
+    </author>
+    <author>
+      <name>Bohan Chen</name>
+    </author>
+    <author>
+      <name>Mingze Sun</name>
+    </author>
+    <author>
+      <name>Zhirui Zhang</name>
+    </author>
+    <author>
+      <name>Yongqian Sun</name>
+    </author>
+    <author>
+      <name>Shenglin Zhang</name>
+    </author>
+    <author>
+      <name>Kun Wang</name>
+    </author>
+    <author>
+      <name>Haiming Zhang</name>
+    </author>
+    <author>
+      <name>Jianhui Li</name>
+    </author>
+    <author>
+      <name>Gaogang Xie</name>
+    </author>
+    <author>
+      <name>Xidao Wen</name>
+    </author>
+    <author>
+      <name>Xiaohui Nie</name>
+    </author>
+    <author>
+      <name>Minghua Ma</name>
+    </author>
+    <author>
+      <name>Dan Pei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.20462v5</id>
+    <title>TAMO: Fine-Grained Root Cause Analysis via Tool-Assisted LLM Agent with Multi-Modality Observation Data in Cloud-Native Systems</title>
+    <updated>2025-11-05T04:42:16Z</updated>
+    <link href="https://arxiv.org/abs/2504.20462v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.20462v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Implementing large language models (LLMs)-driven root cause analysis (RCA) in cloud-native systems has become a key topic of modern software operations and maintenance. However, existing LLM-based approaches face three key challenges: multi-modality input constraint, context window limitation, and dynamic dependence graph. To address these issues, we propose a tool-assisted LLM agent with multi-modality observation data for fine-grained RCA, namely TAMO, including multimodality alignment tool, root cause localization tool, and fault types classification tool. In detail, TAMO unifies multi-modal observation data into time-aligned representations for cross-modal feature consistency. Based on the unified representations, TAMO then invokes its specialized root cause localization tool and fault types classification tool for further identifying root cause and fault type underlying system context. This approach overcomes the limitations of LLMs in processing real-time raw observational data and dynamic service dependencies, guiding the model to generate repair strategies that align with system context through structured prompt design. Experiments on two benchmark datasets demonstrate that TAMO outperforms state-of-the-art (SOTA) approaches with comparable performance.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-29T06:50:48Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xiao Zhang</name>
+    </author>
+    <author>
+      <name>Qi Wang</name>
+    </author>
+    <author>
+      <name>Mingyi Li</name>
+    </author>
+    <author>
+      <name>Yuan Yuan</name>
+    </author>
+    <author>
+      <name>Mengbai Xiao</name>
+    </author>
+    <author>
+      <name>Fuzhen Zhuang</name>
+    </author>
+    <author>
+      <name>Dongxiao Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.13156v2</id>
+    <title>In-Context Autonomous Network Incident Response: An End-to-End Large Language Model Agent Approach</title>
+    <updated>2026-04-15T02:45:06Z</updated>
+    <link href="https://arxiv.org/abs/2602.13156v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.13156v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Rapidly evolving cyberattacks demand incident response systems that can autonomously learn and adapt to changing threats. Prior work has extensively explored the reinforcement learning approach, which involves learning response strategies through extensive simulation of the incident. While this approach can be effective, it requires handcrafted modeling of the simulator and suppresses useful semantics from raw system logs and alerts. To address these limitations, we propose to leverage large language models' (LLM) pre-trained security knowledge and in-context learning to create an end-to-end agentic solution for incident response planning. Specifically, our agent integrates four functionalities, perception, reasoning, planning, and action, into one lightweight LLM (14b model). Through fine-tuning and chain-of-thought reasoning, our LLM agent is capable of processing system logs and inferring the underlying network state (perception), updating its conjecture of attack models (reasoning), simulating consequences under different response strategies (planning), and generating an effective response (action). By comparing LLM-simulated outcomes with actual observations, the LLM agent repeatedly refines its attack conjecture and corresponding response, thereby demonstrating in-context adaptation. Our agentic approach is free of modeling and can run on commodity hardware. When evaluated on incident logs reported in the literature, our agent achieves recovery up to 23% faster than those of frontier LLMs.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-13T18:09:30Z</published>
+    <arxiv:comment>2026 AAAI Summer Symposium on Human-Aware AI Agents for the Cyber Battlefield</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Yiran Gao</name>
+    </author>
+    <author>
+      <name>Kim Hammar</name>
+    </author>
+    <author>
+      <name>Tao Li</name>
+    </author>
+  </entry>
+</feed>

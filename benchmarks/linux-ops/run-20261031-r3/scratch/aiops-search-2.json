@@ -1,0 +1,397 @@
+🔍 搜索中: duckduckgo...
+📊 找到 8 条结果（来自 1 个引擎）
+⚠️ 4 条与查询词几乎无重叠（relevance < 50），因高相关结果不足而保留 —— 结论不得只靠它们，建议换查询词或补 --sources
+📐 相关性分布（留下的 8 条）：31 ~ 74，中位 61
+⚠️ 其中 4 条仍低于 50 —— 过滤只保证「高相关的够数」，不保证「留下的都切题」。读证据时优先看分布上半段。
+📎 主题锚词：3/8 条标题命中锚词
+   未命中的 5 条（仅提示，未过滤）：泛词捞进来的跨领域结果最常见。不命中不等于不相关——主题只在正文体现的条目也会落在这里。
+✓ 交叉验证: 0 已验证, 8 单源, 0 矛盾
+{
+  "query": "Gartner AIOps observability platforms anomaly detection",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Unified observability tool - Logs, metrics, and traces",
+      "url": "https://www.bing.com/aclick?ld=e80n8oHIWT12TEVdiTcVXmljVUCUxziEqRwTdaVAEtbJgjTTDLuQ6mxbCV-C1N3Kfhd0Ha8vFawXAMiucJA4SKiJGOsQm3-azrGMq4LcOIFxdMtvLGC9AP2arvLEWBleVAOSdpZJ28VN1-WvDj3pUSUdjVvckDHeDMxvNI2Lz-YVsVLZA_1ulIFIaRcsjh0wmcNy9AUCQR2tKBM0c0_Da2Z9XOUfM&u=aHR0cHMlM2ElMmYlMmZiZXR0ZXJzdGFjay5jb20lMmZsb2ctbWFuYWdlbWVudCUzZnV0bV9tZWRpdW0lM2RjJTI2dXRtX2NhbXBhaWduJTNkYWR3b3JkczQzNzE2NDQwMCUyNnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX2NvbnRlbnQlM2QlMjZ1dG1fdGVybSUzZG5ldyUyNTIwcmVsaWMlMjUyMGFsdGVybmF0aXZlJTI2bXNjbGtpZCUzZDk0NTFlZGVjMGJkMDE2N2QzMzNhODcwOWU2MjQyYWQ3&rlid=9451edec0bd0167d333a8709e6242ad7",
+      "content": "Observability bill too high? Migrate today and optimize tech spend with Better Stack. Leverage eBPF to instrument clusters without code changes. OpenTelemetry-native. Log More, Pay Less · Log Analysis Dashboards · One-click Context Filter · Filter, Archive & Comment",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    },
+    {
+      "title": "Solution Criteria for AIOps Platforms - Gartner",
+      "url": "https://www.gartner.com/en/documents/5398763",
+      "content": "May 1, 2024 · AIOps platforms analyze telemetry and event streams to transform data into meaningful patterns and enable proactive responses that reduce toil and overhead. I&O technical professionals should use the criteria in the attached spreadsheet to evaluate the capabilities of AIOps platforms.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 38.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 48.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    },
+    {
+      "title": "Gartner Magic Quadrant for AIOps Platforms 2025–2026: What It ...",
+      "url": "https://axiometica.com/blog/gartner-magic-quadrant-aiops-platforms-2026",
+      "content": "Jul 23, 2026 · The Gartner Magic Quadrant for AIOps Platforms is the most cited analyst report in enterprise IT evaluations — and it costs $2,000+ to read. Here is what it measures, who the 2025–2026 leaders are, and three things the quadrant does not cover.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 75.0,
+        "purpose": 60.0,
+        "total": 60.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    },
+    {
+      "title": "Gartner Magic Quadrant for Observability Platforms",
+      "url": "https://www.gartner.com/en/documents/6688834",
+      "content": "Jul 7, 2025 · Use a Gartner Hype Cycle™ report to gauge emerging trends; a Gartner Magic Quadrant™ tool to compare vendors; Proposal Reviews to optimize vendor costs. These are just some of the Gartner tools you can leverage to make confident technology-investment decisions and achieve better business outcomes.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 56.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    },
+    {
+      "title": "2026 Gartner Magic Quadrant for Observability Pipelines | Apica",
+      "url": "https://www.apica.io/gartner-observability-pipelines-mq-2026/",
+      "content": "We're bringing agentic AI into the pipeline itself, so anomaly detection, enrichment and root-cause analysis happen while data is still in motion, under the controls you already set. [GARTNER QUOTE: Strengths, \"Customer-controlled AI integration.\" 25 words or fewer from the published report.] Gartner, Magic Quadrant for Observability Pipelines ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 74.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 60.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    },
+    {
+      "title": "AIOps Platforms in 2026: Gartner Magic Quadrant Results and ...",
+      "url": "https://axiometica.com/blog/aiops-platforms-compared-2026",
+      "content": "Jul 5, 2026 · IBM and Dynatrace lead the 2026 Gartner Magic Quadrant for AIOps Platforms. Here is what the report does not cover: real pricing, self-hosted options, and which platforms actually execute remediation versus just correlate alerts.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 58.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    },
+    {
+      "title": "AIOps (AI for IT Operations) - Dynatrace",
+      "url": "https://www.dynatrace.com/platform/aiops/",
+      "content": "AIOps (AI for IT Operations) is the practice of applying artificial intelligence to maximize IT operations potential — automatically detecting anomalies, surfacing precise root causes, and triggering remediation without human intervention.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    },
+    {
+      "title": "AIOps-based Anomaly Detection Automation: ML Alerting and ...",
+      "url": "https://labhub.hopto.org/blog/observability/2026-03-09-observability-aiops-anomaly-detection-automation?lang=en",
+      "content": "Mar 9, 2026 · It learns the normal pattern of time series data, automatically detects anomalies that depart from that pattern, and correlates multiple events to infer a root cause.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 41.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 50.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps Gartner observability magic quadrant anomaly detection"
+    }
+  ],
+  "verification": {
+    "query": "Gartner AIOps observability platforms anomaly detection",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Unified observability tool - Logs, metrics, and traces",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e80n8oHIWT12TEVdiTcVXmljVUCUxziEqRwTdaVAEtbJgjTTDLuQ6mxbCV-C1N3Kfhd0Ha8vFawXAMiucJA4SKiJGOsQm3-azrGMq4LcOIFxdMtvLGC9AP2arvLEWBleVAOSdpZJ28VN1-WvDj3pUSUdjVvckDHeDMxvNI2Lz-YVsVLZA_1ulIFIaRcsjh0wmcNy9AUCQR2tKBM0c0_Da2Z9XOUfM&u=aHR0cHMlM2ElMmYlMmZiZXR0ZXJzdGFjay5jb20lMmZsb2ctbWFuYWdlbWVudCUzZnV0bV9tZWRpdW0lM2RjJTI2dXRtX2NhbXBhaWduJTNkYWR3b3JkczQzNzE2NDQwMCUyNnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX2NvbnRlbnQlM2QlMjZ1dG1fdGVybSUzZG5ldyUyNTIwcmVsaWMlMjUyMGFsdGVybmF0aXZlJTI2bXNjbGtpZCUzZDk0NTFlZGVjMGJkMDE2N2QzMzNhODcwOWU2MjQyYWQ3&rlid=9451edec0bd0167d333a8709e6242ad7",
+            "source_domain": "bing.com",
+            "source_title": "Unified observability tool - Logs, metrics, and traces",
+            "source_author": "",
+            "quote": "Observability bill too high? Migrate today and optimize tech spend with Better Stack. Leverage eBPF to instrument clusters without code changes. OpenTelemetry-native. Log More, Pay Less · Log Analysis",
+            "reasoning": "",
+            "craap_score": 46.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Solution Criteria for AIOps Platforms - Gartner",
+        "evidence": [
+          {
+            "source_url": "https://www.gartner.com/en/documents/5398763",
+            "source_domain": "gartner.com",
+            "source_title": "Solution Criteria for AIOps Platforms - Gartner",
+            "source_author": "",
+            "quote": "May 1, 2024 · AIOps platforms analyze telemetry and event streams to transform data into meaningful patterns and enable proactive responses that reduce toil and overhead. I&O technical professionals s",
+            "reasoning": "",
+            "craap_score": 48.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Gartner Magic Quadrant for AIOps Platforms 2025–2026: What It ...",
+        "evidence": [
+          {
+            "source_url": "https://axiometica.com/blog/gartner-magic-quadrant-aiops-platforms-2026",
+            "source_domain": "axiometica.com",
+            "source_title": "Gartner Magic Quadrant for AIOps Platforms 2025–2026: What It ...",
+            "source_author": "",
+            "quote": "Jul 23, 2026 · The Gartner Magic Quadrant for AIOps Platforms is the most cited analyst report in enterprise IT evaluations — and it costs $2,000+ to read. Here is what it measures, who the 2025–2026 ",
+            "reasoning": "",
+            "craap_score": 60.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Gartner Magic Quadrant for Observability Platforms",
+        "evidence": [
+          {
+            "source_url": "https://www.gartner.com/en/documents/6688834",
+            "source_domain": "gartner.com",
+            "source_title": "Gartner Magic Quadrant for Observability Platforms",
+            "source_author": "",
+            "quote": "Jul 7, 2025 · Use a Gartner Hype Cycle™ report to gauge emerging trends; a Gartner Magic Quadrant™ tool to compare vendors; Proposal Reviews to optimize vendor costs. These are just some of the Gartne",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "2026 Gartner Magic Quadrant for Observability Pipelines | Apica",
+        "evidence": [
+          {
+            "source_url": "https://www.apica.io/gartner-observability-pipelines-mq-2026/",
+            "source_domain": "apica.io",
+            "source_title": "2026 Gartner Magic Quadrant for Observability Pipelines | Apica",
+            "source_author": "",
+            "quote": "We're bringing agentic AI into the pipeline itself, so anomaly detection, enrichment and root-cause analysis happen while data is still in motion, under the controls you already set. [GARTNER QUOTE: S",
+            "reasoning": "",
+            "craap_score": 60.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "AIOps Platforms in 2026: Gartner Magic Quadrant Results and ...",
+        "evidence": [
+          {
+            "source_url": "https://axiometica.com/blog/aiops-platforms-compared-2026",
+            "source_domain": "axiometica.com",
+            "source_title": "AIOps Platforms in 2026: Gartner Magic Quadrant Results and ...",
+            "source_author": "",
+            "quote": "Jul 5, 2026 · IBM and Dynatrace lead the 2026 Gartner Magic Quadrant for AIOps Platforms. Here is what the report does not cover: real pricing, self-hosted options, and which platforms actually execut",
+            "reasoning": "",
+            "craap_score": 58.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "AIOps (AI for IT Operations) - Dynatrace",
+        "evidence": [
+          {
+            "source_url": "https://www.dynatrace.com/platform/aiops/",
+            "source_domain": "dynatrace.com",
+            "source_title": "AIOps (AI for IT Operations) - Dynatrace",
+            "source_author": "",
+            "quote": "AIOps (AI for IT Operations) is the practice of applying artificial intelligence to maximize IT operations potential — automatically detecting anomalies, surfacing precise root causes, and triggering ",
+            "reasoning": "",
+            "craap_score": 46.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "AIOps-based Anomaly Detection Automation: ML Alerting and ...",
+        "evidence": [
+          {
+            "source_url": "https://labhub.hopto.org/blog/observability/2026-03-09-observability-aiops-anomaly-detection-automation?lang=en",
+            "source_domain": "hopto.org",
+            "source_title": "AIOps-based Anomaly Detection Automation: ML Alerting and ...",
+            "source_author": "",
+            "quote": "Mar 9, 2026 · It learns the normal pattern of time series data, automatically detects anomalies that depart from that pattern, and correlates multiple events to infer a root cause.",
+            "reasoning": "",
+            "craap_score": 50.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 8,
+    "total_claims": 8,
+    "verification_rate": 0.0,
+    "created_at": "2026-10-31T21:32:42.455156"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": false,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

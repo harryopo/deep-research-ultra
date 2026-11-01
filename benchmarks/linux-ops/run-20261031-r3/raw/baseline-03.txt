@@ -1,0 +1,10 @@
+RAW 留档（对应 ledger/claims: c-baseline-03）
+[检索会话] linux-ops/run-20261031-r3  [留档日期] 2026-10-31
+[说明] 通道=research.py SERP 快照（m.jobui.com 原页反爬未直取，jobui 数字原页未复核）
+======================================================================
+[CHANNEL] research.py JSON 输出（baidu/sogou/duckduckgo SERP 快照） engine=baidu-serp
+[TITLE] sre运维工程师岗位职责(工作内容,是做什么的) - 职友集
+[URL] http://www.baidu.com/link?url=jFcnxGzMQipUnwhN90EE13hY9M9CqDPXDwskGTz-2cTjbyJZUONBA88Y_p6iFRV8__pj21UxKgBEFNloQIj3_4ef6QUgrDSujV2FSGakSxS
+[DATE] 2026-09-04
+[SNIPPET-VERBATIM]
+2026年9月4日sre运维工程师是做什么的?有前途吗?工资待遇怎样?72.3%的岗位拿￥20-50K/月。招聘要求高吗?学历本科最多占90%,经验5-10年最多占40.2%。sre运维工程师岗位职责怎么写?为你汇总智谱AI,仪电智算服务,联迪等公司的工作描述。

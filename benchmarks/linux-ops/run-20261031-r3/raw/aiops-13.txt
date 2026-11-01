@@ -1,0 +1,25 @@
+{
+ "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+ "url": "https://doi.org/10.32604/cmc.2026.077908",
+ "content": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reliability of complex micros... | Find, read and cite all the research you need on Tech Science Press\n[Concepts] Computer science, Observability, Adversarial system, Root cause analysis, Graph\n[Cited by 2]",
+ "source": "openalex",
+ "score": 0.02,
+ "craap_score": {
+  "currency": 100.0,
+  "relevance": 92.5,
+  "relevance_reliable": true,
+  "relevance_capped": false,
+  "authority": 85,
+  "accuracy": 70.0,
+  "purpose": 70.0,
+  "total": 95.4,
+  "grade": "high",
+  "llm_evaluated": false,
+  "tier": 1,
+  "tier_label": "官方/学术"
+ },
+ "published_date": "2026-01-01",
+ "author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+ "engine": "openalex",
+ "query": "AIOps root cause analysis"
+}

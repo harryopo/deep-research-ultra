@@ -90,12 +90,12 @@ CLAIMED = [
     ("score.py", 564, "const", "51"),    # content_len > 50
     # len 簇（v6.88 存活清单里的 8 条 len）—— 阈值两侧各退一格作对照
     ("verify_quotes.py", 75, "compare", ">"),    # len(f) >= min_len
-    ("verify_quotes.py", 131, "compare", ">"),   # len(_fold(p)) >= 6
-    ("verify_quotes.py", 210, "compare", "<="),  # len(frag) < min_len
-    ("verify_quotes.py", 210, "compare", "in"),  # frag not in unchecked
-    ("verify_quotes.py", 214, "compare", "<="),  # len(frag) < min_len
-    ("verify_quotes.py", 219, "compare", ">="),  # len(frag) > max_len
-    ("verify_quotes.py", 219, "compare", "in"),  # frag not in overlong
+    ("verify_quotes.py", 167, "compare", ">"),   # len(_fold(p)) >= 6
+    ("verify_quotes.py", 246, "compare", "<="),  # len(frag) < min_len
+    ("verify_quotes.py", 246, "compare", "in"),  # frag not in unchecked
+    ("verify_quotes.py", 246, "compare", "<="),  # len(frag) < min_len
+    ("verify_quotes.py", 255, "compare", ">="),  # len(frag) > max_len
+    ("verify_quotes.py", 255, "compare", "in"),  # frag not in overlong
     ("ledger.py", 113, "compare", ">="),         # len(parts) > 2
     ("ledger.py", 113, "compare", "not in"),     # parts[-1] in _LANDING_VIEWS
     ("ledger.py", 366, "compare", ">="),         # len(seg) > 1
@@ -111,11 +111,11 @@ CLAIMED = [
     ("research.py", 1175, "compare", ">"),       # craap_score['total'] >= min_score
     ("research.py", 1708, "compare", ">="),      # len(content) > 500
     ("research.py", 1708, "const", "501"),       # content[:500]
-    ("ledger.py", 998, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
-    ("ledger.py", 998, "boolop", "and"),         # ... or ... -> and
-    ("ledger.py", 1457, "compare", ">="),        # len(val) > 1 -> >= 1
-    ("ledger.py", 1457, "const", "2"),           # len(val) > 1 -> > 2
-    ("ledger.py", 1457, "boolop", "or"),         # and -> or
+    ("ledger.py", 1001, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
+    ("ledger.py", 1001, "boolop", "and"),         # ... or ... -> and
+    ("ledger.py", 1460, "compare", ">="),        # len(val) > 1 -> >= 1
+    ("ledger.py", 1460, "const", "2"),           # len(val) > 1 -> > 2
+    ("ledger.py", 1460, "boolop", "or"),         # and -> or
     # validate_report.py：13 个边界一次没被跑过（v6.91 掐断在 67/87，
     # 掐掉的正是这个文件）。v6.92 加 --only 才第一次跑出 50.0%。
     # 未钉住的 7 条按类型：incl 4/5、thresh 2/3、len 1/2；guard 0/3。
@@ -143,7 +143,7 @@ CLAIMED = [
     ("research.py", 1117, "compare", "in"),   # 同上（降级链那份拷贝）
     ("research.py", 1234, "compare", "is"),   # ledger is not None -> is None
     ("ledger.py", 587, "const", "3"),         # max_retries=2 -> 3
-    ("ledger.py", 1042, "boolop", "or"),      # type=='source' and claim_id -> or
+    ("ledger.py", 1045, "boolop", "or"),      # type=='source' and claim_id -> or
 ]
 
 # 等价变异：改了但行为不变，**不该**被任何测试抓到。
@@ -207,11 +207,6 @@ EQUIVALENT = [
     # 早一个前缀+后一个全文 / 空语料 / 无关语料），逐个比对返回值：**差异 0**。
     # 与 `score.py:493`（被前序分支遮蔽）、`score.py:604/615/625`（min(N,0)=0）
     # 同族：常量看起来像阈值，实际被下游更严的检查吞掉了。
-    ("verify_quotes.py", 110, "const", "31",
-     "`head = want[:min(30, len(want))]` → `min(31, ...)`：head 只是预筛，"
-     "L115 的 `... [:len(want)] == want` 全等校验才是真门；"
-     "而 want[:31] 的出现位置是 want[:30] 的子集，故 L115 的判定两版一致。"
-     "长度 10/29/30/31/32/36/60 × 9 种语料形态 = 63 个用例，差异 0。"),
     # ⚠️ 下面这条**曾经**被我当成等价变异放错在这里，留着当反面教材。
     #   它现在的正确归属是 CLAIMED（见上），教训写在这里免得我再犯：
     #   「扫了一批输入没变化」不等于等价 —— 那批输入必须真的能走到被测的行。
@@ -369,9 +364,12 @@ PIN_ANCHORS = {
     ('ledger.py', 219): "sub = host[:-len('.stackexchange.com')] if len(host) > len('stackexchange.com') else ''",
     ('ledger.py', 366): "if seg[0] in ('blob', 'tree', 'raw', 'resolve') and len(seg) > 1:",
     ('ledger.py', 587): 'raw = _http_get(url, timeout=45, max_retries=2)',
-    ('ledger.py', 998): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
-    ('ledger.py', 1042): "if e.get('type') == 'source' and e.get('claim_id'):",
-    ('ledger.py', 1457): "if len(val) > 1 and val.startswith('-'):",
+    ('ledger.py', 1045): "if e.get('type') == 'source' and e.get('claim_id'):",
+    ('verify_quotes.py', 167): 'parts = [p for p in _ELLIPSIS_RE.split(frag) if len(_fold(p)) >= 6]',
+    ('verify_quotes.py', 246): 'if len(frag) < min_len and frag not in unchecked:',
+    ('verify_quotes.py', 255): 'if len(frag) > max_len and frag not in overlong:',
+    ('ledger.py', 1001): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
+    ('ledger.py', 1460): "if len(val) > 1 and val.startswith('-'):",
     ('research.py', 405): 'if min_relevance <= 0:',
     ('research.py', 412): 'strong = [r for r in results if _relevance(r) >= min_relevance]',
     ('research.py', 422): 'needed = max(1, min(target_count, 5))',
@@ -423,9 +421,4 @@ PIN_ANCHORS = {
     ('verify_quotes.py', 61): 'def quoted_spans(text, floor=2):',
     ('verify_quotes.py', 69): 'if frag and frag not in out:',
     ('verify_quotes.py', 75): 'return [f for f in quoted_spans(text) if len(f) >= min_len]',
-    ('verify_quotes.py', 110): 'head = want[:min(30, len(want))]',
-    ('verify_quotes.py', 131): 'parts = [p for p in _ELLIPSIS_RE.split(frag) if len(_fold(p)) >= 6]',
-    ('verify_quotes.py', 210): 'if len(frag) < min_len and frag not in unchecked:',
-    ('verify_quotes.py', 214): 'if len(frag) < min_len:',
-    ('verify_quotes.py', 219): 'if len(frag) > max_len and frag not in overlong:',
 }

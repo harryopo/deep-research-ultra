@@ -1,0 +1,377 @@
+{
+  "query": "Agent 时代运维趋势 未来走向",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "2026年运维智能体(Agnetic OPS)全面解析:从ChatOps到自主运维的进化之路-云社区-华为云",
+      "url": "http://www.baidu.com/link?url=MTqxcM3otm2pY_j0-U5b1kwik4eCj3B0YZ8cgnZg-0G1-kFrHdZHTQDsAigpspUzqjX1HYOXbT_OetHzyTDhqlSyIwjF5_YqxrRGZMtBZfW",
+      "content": "2026年9月16日运维智能体能够7x24小时值守,承担重复性、标准化工作,帮助企业以更少的人力维持甚至提升服务可用性。 以下是中国信通院等机构发布的智能运维成熟度模型判断,2026年正是大部分企业从“L2-局部智能”向“L3-全局智能”跨越的关键窗口期。 二、什么是“运维智能体”?与传统自动化工具的本质区别 简而言之,运维智能体不是一个“执行",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-09-16",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "运维 大模型 智能体 趋势 2026"
+    },
+    {
+      "title": "2026年大模型四大方向:从智能体元年到多智能体与端侧落地-CSDN博客",
+      "url": "http://www.baidu.com/link?url=pKLmlp6I1q_Hyng2RPDRnE0WNqEwaveSJz5XXLGmgW1AKdNgvgEnPZO3hUZT19ex-kyZmx-ctcdTud4pgZcYuKjOEpYe6Cfm_eHjxUBKeAG",
+      "content": "2026年10月22日2025年的关键词里,“智能体”三个字的出现频率比所有新模型、新框架都高。我在多个技术社区和企业交流群里看到,很多团队在这一年把大模型从“聊天窗口”搬进了真实业务流程,让模型自己拆任务、调工具、做验证,跑通了一个又一个自动化场景。到了年底,大家开始问同一个问题:既然2025被称为智能体元年,那2026年的...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 55.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 48.4,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-10-22",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "运维 大模型 智能体 趋势 2026"
+    },
+    {
+      "title": "AI Meets SRE in 2026: Autonomous Ops, Tools & Learning",
+      "url": "https://yisusvii.github.io/posts/ai-sre-news-2026/",
+      "content": "Apr 28, 2026 · The biggest AI and SRE developments of 2026 — autonomous on-call agents, evolved observability stacks, must-follow GitHub repos, and top courses.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "future of SRE operations AI agents 2026 predictions"
+    },
+    {
+      "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "content": "Compare 13 AI SRE agents across four categories. See how closed agents, incumbents, and open harnesses trade off data control and reasoning.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 51.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "future of SRE operations AI agents 2026 predictions"
+    },
+    {
+      "title": "Top 20 AI SRE Tools in 2026: The Complete Guide - neubird.ai",
+      "url": "https://neubird.ai/blog/top-ai-sre-tools",
+      "content": "Apr 17, 2026 · The top 20 AI SRE tools in 2026 compared — from alert correlation platforms to fully autonomous incident investigation agents, with honest trade-offs.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 52.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "future of SRE operations AI agents 2026 predictions"
+    },
+    {
+      "title": "Future of SRE: Trends, Challenges, and What’s Next in 2026",
+      "url": "https://www.novelvista.com/blogs/devops/future-of-sre-challenges-in-cloud-native-era",
+      "content": "Jan 16, 2026 · With the rise of cloud-native technologies, SRE faces new challenges and opportunities, including automation, observability, and continuous delivery. Let’s explore how the future of SRE is shaped by these trends and the evolving demands of the digital landscape.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 55.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "future of SRE operations AI agents 2026 predictions"
+    },
+    {
+      "title": "AI SRE Agents in 2026: What They Can Really Do",
+      "url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation",
+      "content": "Jul 29, 2026 · AI SRE agents now triage and remediate incidents autonomously. See what Dynatrace, Datadog, and Azure shipped in 2026 — and why humans still approve the fix.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 53.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "future of SRE operations AI agents 2026 predictions"
+    }
+  ],
+  "verification": {
+    "query": "Agent 时代运维趋势 未来走向",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "2026年运维智能体(Agnetic OPS)全面解析:从ChatOps到自主运维的进化之路-云社区-华为云",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=MTqxcM3otm2pY_j0-U5b1kwik4eCj3B0YZ8cgnZg-0G1-kFrHdZHTQDsAigpspUzqjX1HYOXbT_OetHzyTDhqlSyIwjF5_YqxrRGZMtBZfW",
+            "source_domain": "baidu.com",
+            "source_title": "2026年运维智能体(Agnetic OPS)全面解析:从ChatOps到自主运维的进化之路-云社区-华为云",
+            "source_author": "",
+            "quote": "2026年9月16日运维智能体能够7x24小时值守,承担重复性、标准化工作,帮助企业以更少的人力维持甚至提升服务可用性。 以下是中国信通院等机构发布的智能运维成熟度模型判断,2026年正是大部分企业从“L2-局部智能”向“L3-全局智能”跨越的关键窗口期。 二、什么是“运维智能体”?与传统自动化工具的本质区别 简而言之,运维智能体不是一个“执行",
+            "reasoning": "",
+            "craap_score": 46.5,
+            "published_date": "2026-09-16"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=MTqxcM3otm2pY_j0-U5b1kwik4eCj3B0YZ8cgnZg-0G1-kFrHdZHTQDsAigpspUzqjX1HYOXbT_OetHzyTDhqlSyIwjF5_YqxrRGZMtBZfW",
+            "source_domain": "baidu.com",
+            "source_title": "2026年运维智能体(Agnetic OPS)全面解析:从ChatOps到自主运维的进化之路-云社区-华为云",
+            "source_author": "",
+            "quote": "2026年9月16日运维智能体能够7x24小时值守,承担重复性、标准化工作,帮助企业以更少的人力维持甚至提升服务可用性",
+            "reasoning": "",
+            "craap_score": 46.5,
+            "published_date": "2026-09-16"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=MTqxcM3otm2pY_j0-U5b1kwik4eCj3B0YZ8cgnZg-0G1-kFrHdZHTQDsAigpspUzqjX1HYOXbT_OetHzyTDhqlSyIwjF5_YqxrRGZMtBZfW",
+            "source_domain": "baidu.com",
+            "source_title": "2026年运维智能体(Agnetic OPS)全面解析:从ChatOps到自主运维的进化之路-云社区-华为云",
+            "source_author": "",
+            "quote": "以下是中国信通院等机构发布的智能运维成熟度模型判断,2026年正是大部分企业从“L2-局部智能”向“L3-全局智能”跨越的关键窗口期",
+            "reasoning": "",
+            "craap_score": 46.5,
+            "published_date": "2026-09-16"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=pKLmlp6I1q_Hyng2RPDRnE0WNqEwaveSJz5XXLGmgW1AKdNgvgEnPZO3hUZT19ex-kyZmx-ctcdTud4pgZcYuKjOEpYe6Cfm_eHjxUBKeAG",
+            "source_domain": "baidu.com",
+            "source_title": "2026年大模型四大方向:从智能体元年到多智能体与端侧落地-CSDN博客",
+            "source_author": "",
+            "quote": "2026年10月22日2025年的关键词里,“智能体”三个字的出现频率比所有新模型、新框架都高。我在多个技术社区和企业交流群里看到,很多团队在这一年把大模型从“聊天窗口”搬进了真实业务流程,让模型自己拆任务、调工具、做验证,跑通了一个又一个自动化场景。到了年底,大家开始问同一个问题:既然2025被称为智能体元年,那2026年的...",
+            "reasoning": "",
+            "craap_score": 48.4,
+            "published_date": "2026-10-22"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=pKLmlp6I1q_Hyng2RPDRnE0WNqEwaveSJz5XXLGmgW1AKdNgvgEnPZO3hUZT19ex-kyZmx-ctcdTud4pgZcYuKjOEpYe6Cfm_eHjxUBKeAG",
+            "source_domain": "baidu.com",
+            "source_title": "2026年大模型四大方向:从智能体元年到多智能体与端侧落地-CSDN博客",
+            "source_author": "",
+            "quote": "2026年10月22日2025年的关键词里,“智能体”三个字的出现频率比所有新模型、新框架都高",
+            "reasoning": "",
+            "craap_score": 48.4,
+            "published_date": "2026-10-22"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=pKLmlp6I1q_Hyng2RPDRnE0WNqEwaveSJz5XXLGmgW1AKdNgvgEnPZO3hUZT19ex-kyZmx-ctcdTud4pgZcYuKjOEpYe6Cfm_eHjxUBKeAG",
+            "source_domain": "baidu.com",
+            "source_title": "2026年大模型四大方向:从智能体元年到多智能体与端侧落地-CSDN博客",
+            "source_author": "",
+            "quote": "到了年底,大家开始问同一个问题:既然2025被称为智能体元年,那2026年的",
+            "reasoning": "",
+            "craap_score": 48.4,
+            "published_date": "2026-10-22"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_7",
+        "statement": "AI Meets SRE in 2026: Autonomous Ops, Tools & Learning",
+        "evidence": [
+          {
+            "source_url": "https://yisusvii.github.io/posts/ai-sre-news-2026/",
+            "source_domain": "github.io",
+            "source_title": "AI Meets SRE in 2026: Autonomous Ops, Tools & Learning",
+            "source_author": "",
+            "quote": "Apr 28, 2026 · The biggest AI and SRE developments of 2026 — autonomous on-call agents, evolved observability stacks, must-follow GitHub repos, and top courses.",
+            "reasoning": "",
+            "craap_score": 53.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+        "evidence": [
+          {
+            "source_url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+            "source_domain": "mezmo.com",
+            "source_title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+            "source_author": "",
+            "quote": "Compare 13 AI SRE agents across four categories. See how closed agents, incumbents, and open harnesses trade off data control and reasoning.",
+            "reasoning": "",
+            "craap_score": 51.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Top 20 AI SRE Tools in 2026: The Complete Guide - neubird.ai",
+        "evidence": [
+          {
+            "source_url": "https://neubird.ai/blog/top-ai-sre-tools",
+            "source_domain": "neubird.ai",
+            "source_title": "Top 20 AI SRE Tools in 2026: The Complete Guide - neubird.ai",
+            "source_author": "",
+            "quote": "Apr 17, 2026 · The top 20 AI SRE tools in 2026 compared — from alert correlation platforms to fully autonomous incident investigation agents, with honest trade-offs.",
+            "reasoning": "",
+            "craap_score": 52.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Future of SRE: Trends, Challenges, and What’s Next in 2026",
+        "evidence": [
+          {
+            "source_url": "https://www.novelvista.com/blogs/devops/future-of-sre-challenges-in-cloud-native-era",
+            "source_domain": "novelvista.com",
+            "source_title": "Future of SRE: Trends, Challenges, and What’s Next in 2026",
+            "source_author": "",
+            "quote": "Jan 16, 2026 · With the rise of cloud-native technologies, SRE faces new challenges and opportunities, including automation, observability, and continuous delivery. Let’s explore how the future of SRE",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "AI SRE Agents in 2026: What They Can Really Do",
+        "evidence": [
+          {
+            "source_url": "https://nerdleveltech.com/ai-sre-agents-autonomous-incident-remediation",
+            "source_domain": "nerdleveltech.com",
+            "source_title": "AI SRE Agents in 2026: What They Can Really Do",
+            "source_author": "",
+            "quote": "Jul 29, 2026 · AI SRE agents now triage and remediate incidents autonomously. See what Dynatrace, Datadog, and Azure shipped in 2026 — and why humans still approve the fix.",
+            "reasoning": "",
+            "craap_score": 53.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 6,
+    "verification_rate": 0.17,
+    "created_at": "2026-10-31T22:32:42.568408"
+  },
+  "reflections": [],
+  "used_engines": [
+    "baidu-serp",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

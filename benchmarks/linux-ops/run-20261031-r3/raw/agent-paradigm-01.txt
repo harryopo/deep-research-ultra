@@ -1,0 +1,36 @@
+[channel] WebFetch
+[url] https://learn.microsoft.com/en-us/azure/sre-agent/incident-response
+[retrieved] 2026-10-31
+[title] Automate Incident Response in Azure SRE Agent | Microsoft Learn
+[page_meta] ms.date: 2026-03-18 | updated_at: 2026-05-01 | ms.ai-usage: ai-assisted | ms.service: azure-sre-agent
+[output_excerpt_begin]
+# Automate Incident Response in Azure SRE Agent | Microsoft Learn
+
+Your agent monitors, investigates, and resolves incidents while you sleep. It learns from every fix to get smarter over time. Stop switching context at 3 AM.
+
+Tip
+
+- Your agent acknowledges incidents and starts investigating within seconds.
+- It automatically correlates logs, metrics, deployments, and past incidents.
+- It proposes fixes or resolves autonomously based on your run mode.
+
+The agent follows these steps:
+
+1. Acknowledges the alert in your incident platform (PagerDuty, ServiceNow, or Azure Monitor).
+2. Queries your observability tools - Azure Monitor, Application Insights, plus any connected sources like Kusto or non-Microsoft tools via MCP.
+3. Correlates with deployment history - if you connected source control or built a deployment-aware custom agent.
+4. Checks memory for similar issues - "We saw this exact error three weeks ago. Here's what fixed it."
+5. Forms hypotheses about what went wrong and validates each one with evidence.
+6. Proposes a fix or resolves autonomously based on your run mode.
+
+## What makes this approach different
+
+Your agent improves traditional approaches in several key ways.
+
+Unlike runbooks, your agent learns from every incident. When a fix works, it remembers. When you add a runbook to the knowledge base, your agent references it automatically. Runbooks go stale; your agent's memory grows smarter.
+
+Unlike scripts, your agent adapts. A script runs the same steps regardless of context. Your agent reasons about the specific situation and works to correlate evidence across all connected sources to understand what's wrong.
+
+Unlike dashboards, your agent acts. Dashboards surface data for you to interpret. Your agent interprets the data, forms hypotheses, and proposes solutions. Once this work is complete, you're reviewing conclusions, not raw metrics.
+[output_excerpt_end]
+[note] 原文含 Markdown 链接标记，摘录时去除方括号链接语法；引文登记以本文件文本为准。

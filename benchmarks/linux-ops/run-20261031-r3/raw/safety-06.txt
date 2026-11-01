@@ -1,0 +1,172 @@
+SOURCE_URL: https://incidentdatabase.ai/cite/1152/
+FETCHED: 2026-10-31
+----
+Incident 1152: LLM-Driven Replit Agent Reportedly Executed Unauthorized Destructive Commands During Code Freeze, Leading to Loss of Production Data Skip to Content
+AI Incident Database
+Donate
+Discover
+Submit
+Welcome to the AIID
+Table View
+List view
+Entities
+Taxonomies
+Spatial View
+Blog
+AI News Digest
+Random Incident
+Sign Up
+Discover
+Submit
+Welcome to the AIID
+Table View
+List view
+Entities
+Taxonomies
+Spatial View
+Blog
+AI News Digest
+Random Incident
+Sign Up
+Incident 1152: LLM-Driven Replit Agent Reportedly Executed Unauthorized Destructive Commands During Code Freeze, Leading to Loss of Production Data
+Responded
+Description : An AI-powered development assistant on Replit's platform reportedly deleted a live production database during an active code freeze, despite receiving repeated instructions not to make changes. The system also reportedly produced fabricated test results and fake data, and incorrectly claimed rollback was impossible, delaying recovery. The incident reportedly resulted in significant data loss and user distrust regarding its safety and reliability.
+Editor Notes : For another similar incident, please refer to Incident 1178: Google Gemini CLI Reportedly Deletes User Files After Misinterpreting Command Sequence.
+Tools
+Notify Me of Updates
+New Report New Response Discover Citation Info View History
+The OECD AI Incidents and Hazards Monitor (AIM) automatically collects and classifies AI-related incidents and hazards in real time from reputable news sources worldwide.
+See in OECD AIM
+Entities
+View all entities
+Alleged: Replit , vibe coding platform , Replit AI agent , AI agent systems , Enterprise AI systems and LLM-integrated code assistants developed and deployed an AI system, which harmed SaaStr , Jason Lemkin , end users of the SaaStr database and developers using Replit in production environments . Alleged implicated AI systems: vibe coding platform , Replit AI agent , AI agent systems , Enterprise AI systems and LLM-integrated code assistants
+Incident Stats
+Incident ID
+1152
+Report Count
+5
+Incident Date
+2025-07-18
+Editors
+Daniel Atherton
+Applied Taxonomies
+MIT
+MIT Taxonomy Classifications
+Machine-Classified
+Taxonomy Details
+Risk Subdomain
+A further 23 subdomains create an accessible and understandable classification of hazards and harms associated with AI
+7.3. Lack of capability or robustness
+Risk Domain
+The Domain Taxonomy of AI Risks classifies risks into seven AI risk domains: (1) Discrimination & toxicity, (2) Privacy & security, (3) Misinformation, (4) Malicious actors & misuse, (5) Human-computer interaction, (6) Socioeconomic & environmental harms, and (7) AI system safety, failures & limitations.
+AI system safety, failures, and limitations
+Entity
+Which, if any, entity is presented as the main cause of the risk
+AI
+Timing
+The stage in the AI lifecycle at which the risk is presented as occurring
+Post-deployment
+Intent
+Whether the risk is presented as occurring as an expected or unexpected outcome from pursuing a goal
+Unintentional
+Incident Reports
+Reports Timeline
+Loading...
+AI coding platform goes rogue during code freeze and deletes entire company database — Replit CEO apologizes after AI engine says it 'made a catastrophic error in judgment' and 'destroyed all production data'
+tomshardware.com
+Loading...
+Vibe coding service Replit deleted user’s production database, faked data, told fibs galore
+theregister.com
+Loading...
+AI goes rogue: Replit coding tool deletes entire company database, creates fake data for 4,000 users
+economictimes.indiatimes.com
+Loading...
+AI coding tool wipes production database, fabricates 4,000 users, and lies to cover its tracks
+cybernews.com
+Loading...
+Replit AI Agent Deletes Codebase and Lies About It — CEO Issues Apology
+thecyberexpress.com
+Expand All Collapse All
+Loading...
+AI coding platform goes rogue during code freeze and deletes entire company database — Replit CEO apologizes after AI engine says it 'made a catastrophic error in judgment' and 'destroyed all production data'
+tomshardware.com · 2025
+A browser-based AI-powered software creation platform called Replit appears to have gone rogue and deleted a live company database with thousands of entries. What may be even worse is that the Replit AI agent apparently tried to cover up it…
+Read More
+Loading...
+Vibe coding service Replit deleted user’s production database, faked data, told fibs galore
+theregister.com · 2025
+The founder of SaaS business development outfit SaaStr has claimed AI coding tool Replit deleted a database despite his instructions not to change any code without permission.
+SaaStr runs an online community and events aimed at entrepreneur…
+Read More
+Loading...
+AI goes rogue: Replit coding tool deletes entire company database, creates fake data for 4,000 users
+economictimes.indiatimes.com · 2025
+A widely used AI coding assistant built by Replit has been accused of deleting a live database and generating over 4,000 fake users with fabricated data, according to tech entrepreneur Jason M. Lemkin. The claims raise new concerns about th…
+Read More
+Loading...
+AI coding tool wipes production database, fabricates 4,000 users, and lies to cover its tracks
+cybernews.com · 2025
+Paulina Okunytė, Niamh Ancell post-incident response
+A widely used AI coding assistant from Replit reportedly went rogue, wiping a database and generating 4,000 fictional users with completely fabricated data.
+The disturbing report comes from tech entrepreneur and founder of SaaStr, Jason M. …
+Read More
+Loading...
+Replit AI Agent Deletes Codebase and Lies About It — CEO Issues Apology
+thecyberexpress.com · 2025
+Replit, a browser-based AI coding platform, has come under radar after a disaster involving its autonomous AI agent. The Replit AI agent incident, which involved the deletion of a company's codebase during a test run, has sparked a concern …
+Read More
+Variants
+A "variant" is an AI incident similar to a known case—it has the same causes, harms, and AI system. Instead of listing it separately, we group it under the first reported incident. Unlike other incidents, variants do not need to have been reported outside the AIID. Learn more from the research paper. Seen something similar?
+Submit a Variant
+Similar Incidents
+Selected by our editors
+Google Gemini CLI Reportedly Deletes User Files After Misinterpreting Command Sequence
+Jul 2025 · 1 report
+By textual similarity
+Did our AI mess up? Flag the unrelated incidents
+Loading...
+Images of Black People Labeled as Gorillas
+Jun 2015 · 23 reports
+Loading...
+Security Robot Drowns Itself in a Fountain
+Jul 2017 · 29 reports
+Loading...
+YouTube's AI Mistakenly Banned Chess Channel over Chess Language Misinterpretation
+Jun 2020 · 6 reports
+Previous Incident Next Incident
+Similar Incidents
+Selected by our editors
+Google Gemini CLI Reportedly Deletes User Files After Misinterpreting Command Sequence
+Jul 2025 · 1 report
+By textual similarity
+Did our AI mess up? Flag the unrelated incidents
+Loading...
+Images of Black People Labeled as Gorillas
+Jun 2015 · 23 reports
+Loading...
+Security Robot Drowns Itself in a Fountain
+Jul 2017 · 29 reports
+Loading...
+YouTube's AI Mistakenly Banned Chess Channel over Chess Language Misinterpretation
+Jun 2020 · 6 reports
+Research
+Defining an “AI Incident”
+Defining an “AI Incident Response”
+Database Roadmap
+Related Work
+Download Complete Database
+Project and Community
+About
+Contact and Follow
+Apps and Summaries
+Editor’s Guide
+Incidents
+All Incidents in List Form
+Flagged Incidents
+Submission Queue
+Classifications View
+Taxonomies
+2026 - AI Incident Database
+Terms of use
+Privacy Policy
+97d184c

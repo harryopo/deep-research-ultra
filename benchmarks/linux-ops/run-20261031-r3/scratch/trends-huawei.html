@@ -1,0 +1,973 @@
+
+            <!doctype html>
+
+
+<html lang="zh-CN" site="china">
+    <head>
+        <meta charset="UTF-8">
+<meta name="applicable-device" content="pc,mobile">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta name="baidu-site-verification" content="nsMgQr28vc" />
+<meta http-equiv="x-dns-prefetch-control" content="on">
+
+<link  rel="icon" href="/favicon.ico" />
+<link rel="stylesheet" href="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/static/v2_resources/css/global.css" />
+<link rel="stylesheet" type="text/css" href="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/css/developer-common.css" />
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/jquery.min.js"></script>
+<link rel="canonical" href="https://bbs.huaweicloud.com/blogs/e4485c5ad6cc4ee8b789e1cdf28d8647"/>
+        <title>2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路-云社区-华为云</title>
+        <meta name="keywords" content="智能体,运维,cmdb,根因,it,开发者,云社区,华为云"/>
+        <meta name="description" content="核心摘要：进入2026年，以大语言模型（LLM）为核心的运维智能体（Ops Agent）正在重塑IT运维的工作方式。本文系统梳理运维智能体的技术架构、典型..."/>
+        <meta name="templateName" content="blogs-detail-pep2.0">
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/css/prism-tomorrow.css"/>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/css/editor-content.css"/>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/css/markdown.css"/>
+        <link rel="stylesheet" type="text/css"  href="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/static/v2_resources/css/product-icons.css"/>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/polyfill/polyfill.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_css/banner.css"/>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_css/blog-detail.css"/>
+        <script src="https://developer.huaweicloud.com/portal-res-static/developer-preload-header.js?url=https://developer.huaweicloud.com/common/hwcheader2023.html"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-pep2-template.js"></script>
+        <script>
+            var detailId = '491089',
+            fuxiStatic = 'https://res-hd.hc-cdn.cn/ecology',
+            staticVersion = '9.3.209',
+            wxTitleText = "2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路",
+            weixinImg = "https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/111/760/845/0001604991111760845.20260916060551.90135318883884240097932429674447:20261031163609:2415:F70ED0CBB77ECC45B626069244366A579DF4F22601B9425642BC5A5AAD0781F1.png",
+            weixinDomain = "https://bbs-img.huaweicloud.com/blogs/img/",
+            obsDomain = "https://bbs-img.huaweicloud.com",
+            // blogs-js.js 的变量
+            blogId = "e4485c5ad6cc4ee8b789e1cdf28d8647",
+            sourceUid  = "06a7a25753800f321f81c007fa9f9031",
+            is_lock = "0",
+            bloggerId = "1604991111760845",
+            ssoDomain = "https://auth.huaweicloud.com",
+            bbsDomain = "https://bbs.huaweicloud.com",
+            developerDomain = "https://developer.huaweicloud.com",
+            curBlogTitle = "2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路",
+            curBlogId = "e4485c5ad6cc4ee8b789e1cdf28d8647",
+            pageNo =  "1",
+            _blogsStatus = parseInt("3"),
+            _isLock = parseInt("0"),
+            _notPassReason = "",
+            devdataDomain = "https://devdata.huaweicloud.com";
+            var blog_attachment_appId = "7243D4285EFB4DC9AEF2E5CC3511AC50";
+            var advUrl = "www.huaweicloud.com/ad/blog_bottom.html";
+            var advId = "pep-ad-img_1664508731473";
+            var tags = "运维";
+            var blogValue = {
+                blog_id: blogId,
+                tag: tags,
+                title : curBlogTitle,
+            }
+        </script>
+        <style>
+            :not(pre) > code{
+                max-width: 100%;
+            }
+            html {
+                scroll-padding-top: 80px;
+            }
+        </style>
+        <script src="https://res-hd.hc-cdn.cn/eco-devkit-cdn/1.0.48/eco-security.js"></script>
+        <script>
+          EUI.security.startProtection({
+            disableScriptText: false,
+            checkAttrAssignment: false,
+            disableDocumentWrite: false,
+            confirmBeforeRedirect: false,
+            disableTimerText: false,
+            protectJQueryDomApi: false,
+          });
+        </script>
+    </head>
+    <body id="blogs_detial_home_page">
+        <script>
+            !function(x, n) {
+                window[n] = window[n] || {};
+                window[n].config = {
+                    "appId": "65F5EB2606914739A5D5D464DF6DFFB0",
+                    "setting": "perf,jsTrack,api,uba,rtti",
+                    "crossOriginApi": true,
+                    "hashMode": true,
+                    "closeReportFMP": true,
+                    "smartJsErr": true,
+                    "sendResource": true,
+                    "options": {
+                        "api": {
+                        "headers": [
+                            ""
+                        ],
+                        "query": true,
+                        "body": true
+                        },
+                        "whiteScreen": {
+                            "rootElements": [
+                                "html",
+                                "body",
+                                "#app",
+                                "#root"
+                            ]
+                        }
+                    }
+                }
+                var o = document.createElement('script');
+                o.src = x, o.async = !0;
+                var d = document.body.firstChild;
+                document.body.insertBefore(o, d);
+            }('https://res.hc-cdn.com/FurionSdk/furion-cdn.min.js', '__fr');
+        </script> 
+        
+        
+    
+         
+                <script>window.$aioList = [ "" ]; window.$aioCdnPrefix = 'https://res.hc-cdn.com/';</script>
+            
+
+<script>
+    window.gConfig =  window.gConfig || {};
+    window.gConfig.isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    var hClassName;
+    if(window.gConfig.isMobile){
+        hClassName = ' phone';
+    }else{
+        hClassName = ' pc';
+    }
+    if(window.$aioList) {
+        for(var i=0; i<window.$aioList.length; i++) {
+            if(window.$aioCdnPrefix){
+                var cdnprefix = location.host.indexOf('.cn') !== -1 && (window.$aioList[i].indexOf('cnpm-pep-components') !== -1 || window.$aioList[i].indexOf('cnpm-pep-solution-thirdParty') !== -1 || window.$aioList[i].indexOf('cnpm-pep-experience-process') !== -1 || window.$aioList[i].indexOf('cnpm-pep-htmlcomponent') !== -1) ? 'https://portal.hc-cdn.com/' : window.$aioCdnPrefix;
+                if(window.$aioList[i].length>0) {
+                    document.write('<link rel="stylesheet" href="' + cdnprefix + window.$aioList[i]+'/' + (window.gConfig.isMobile?'m':'pc')+'/index.css" />');
+                }
+            } else {
+                if(window.$aioList[i].length>0) {
+                    document.write('<link rel="stylesheet" href="https://res.hc-cdn.com/'+window.$aioList[i]+'/'+(window.gConfig.isMobile?'m':'pc')+'/index.css" />');
+                }
+            }
+        }
+    }
+    var root = document.documentElement;
+    root.className += hClassName ; 
+</script>
+<link rel="stylesheet" type="text/css" href="https://portal.hc-cdn.com/cnpm-baseui/2.8.11/index.css" />
+
+    
+
+
+        <hd-header></hd-header>
+        
+        <div id="content" data-site="china">
+            <div class="message-tip" style="display: none">冒泡提示</div>
+            
+            
+            <div class="main-content main-content-blog-detail">
+                
+<!-- 页签PC&mb start -->
+<ul class="por-breadcrumb">
+  <li class="por-breadcrumb-item">
+      <a class="por-link-blue" href="https://bbs.huaweicloud.com" target="_blank"
+        rel="noopener noreferrer">云社区</a>
+  </li>
+  <li class="por-breadcrumb-item">
+      <a class="por-link-blue" href="https://bbs.huaweicloud.com/blogs" target="_blank"
+        rel="noopener noreferrer">博客</a>
+  </li>
+  <li class="por-breadcrumb-item">
+      <!-- 博客详情标题 -->
+      2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路
+  </li>
+</ul>
+<!-- 页签PC&mb end -->
+                <div class="tips-wrapper" hidden><div class="page-transit-tips"></div></div>
+                <div class="wrapper-main">
+                    
+<ul class="float-left-lists">
+  <li id="float-comment" mate_data_ts="bbs_blogdetail_comment.click.2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路" class="list-item item-comment"><i class="icon-float-list icon-float-comment"></i></li>
+  <li id="float-vote" mate_data_ts="bbs_blogdetail_like.click.2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路" class="list-item item-vote"><i class="icon-float-list icon-float-vote"></i></li>
+  <li id="float-like" mate_data_ts="bbs_blogdetail_collect.click.2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路" class="list-item item-like"><i class="icon-float-list icon-float-like"></i></li>
+  <li id="float-share" class="list-item item-share hasTips">
+      <i class="icon-float-list icon-float-share"></i>
+      <div class="float-tips-block">
+          <ul class="float-share-list">
+              <li class="item-weixin">
+                  <span class="icon-float-share-list icon-share-weixin"></span>
+                  <p class="por-text-caption-t1">微信</p>
+                  <div class="share-tips">
+                    <p class="qrcode-cover weixin-share"></p>
+                  </div>
+              </li>
+              <li class="item-weibo" mate_data_ts="bbs_blogDetail_share.click.weibo_2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路">
+                <a href="https://service.weibo.com/share/share.php?title=2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路&nbsp;核心摘要：进入2026年，以大语言模型（LLM）为核心的运维智能体（Ops Agent）正在重塑IT运维的工作方式。本文系统梳理运维智能体的...&url=https://bbs.huaweicloud.com/blogs/e4485c5ad6cc4ee8b789e1cdf28d8647" target="_blank" rel="noopener noreferrer">
+                  <span class="icon-float-share-list icon-share-weibo"></span>
+                  <p class="por-text-caption-t1">微博</p>
+                  <div class="share-tips">
+                    <p class="weibo-share">分享文章到微博</p>
+                  </div>
+                </a>
+              </li>
+              <li class="item-link" mate_data_ts="bbs_blogDetail_share.click.link_2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路">
+                    <span class="icon-float-share-list icon-share-link"></span>
+                    <p class="por-text-caption-t1">复制链接</p>
+                    <div class="share-tips">
+                        <p class="link-share">复制链接到剪贴板</p>
+                    </div>
+              </li>
+          </ul>
+      </div>
+  </li>
+</ul>
+                    <div class="cloud-blog-detail-left">
+                        
+
+<div class="blog-content-body">
+    <!-- 博客标题 -->
+    <h1 class="cloud-blog-detail-title">2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路</h1>
+    <!-- 博主博客信息PC&mb start -->
+    <div class="common-blog-icons common-blog-icons-cloud-blog">
+        <div id="report_btn" class="report-btn" data-type="1">举报</div>
+        <div class="m-author-min-head color_text_weaken_dark">
+            <a href="/community/usersnew/id_1604991111760845" class="author-min-head target_self" target="_blank" rel="noopener noreferrer">
+                <img id="headImg" referrerpolicy="no-referrer" class="authorImg currentImg" path="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/111/760/845/0001604991111760845.20260826031436.21587219789147543358347459125528:20261031163609:2415:4B1E7D2E1355A2E39E0C9DBDCC964926053434D921B44452508F73917DFF71B6.jpeg" src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/111/760/845/0001604991111760845.20260826031436.21587219789147543358347459125528:20261031163609:2415:4B1E7D2E1355A2E39E0C9DBDCC964926053434D921B44452508F73917DFF71B6.jpeg">
+            </a>
+            <a class="sub-content-username por-link-red" href="/community/usersnew/id_1604991111760845" target="_blank" rel="noopener noreferrer">乐维社区</a>
+            <span class="article-write-time isPc"> 发表于 2026/09/16 14:07:18</span>
+            <span class="article-write-time isMb">2026/09/16</span>
+        </div>
+        <div class="m-blog-view-info color_text_weaken_dark">
+            <i class="icon-view"></i>
+            <span class="view-count" data-count="398"></span>
+            <i class="icon-comment"></i>
+            <span class="comment-count" data-count="0"></span>
+            <i class="icon-vote"></i>
+            <span class="vote-count" data-count="0"></span>
+        </div>
+        <div id="edit_delete"></div>
+    </div>
+    <!-- 博主博客信息PC&mb end -->
+    <!-- 博客摘要 start -->
+    <div class="cloud-blog-detail-summary ">
+        【摘要】 核心摘要：进入2026年，以大语言模型（LLM）为核心的运维智能体（Ops Agent）正在重塑IT运维的工作方式。本文系统梳理运维智能体的技术架构、典型应用场景、选型建议与落地路径，帮助企业找到从“被动救火”迈向“自主运维”的可行方案。一、2026年运维智能体为什么突然“火”了？过去十年，IT运维经历了三个明显的阶段：传统运维（2015-2019）：以监控告警和人工处理为主，运维人员被动响...
+    </div>
+    <!-- 博客摘要 end -->
+
+    <!-- 博客正文内容 start -->
+    <div class="cloud-blog-detail-content-wrap">
+        <div class="cloud-blog-detail-content blog-content-block-0" id="blogContent">
+            <article>
+<div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; padding: 0px 10px 0px 17px; border-left: 3px solid rgb(232, 232, 232); margin: 0px 5px;"><span style="font-weight: bold;">核心摘要</span>：进入2026年，以大语言模型（LLM）为核心的运维智能体（Ops Agent）正在重塑IT运维的工作方式。本文系统梳理运维智能体的技术架构、典型应用场景、选型建议与落地路径，帮助企业找到从“被动救火”迈向“自主运维”的可行方案。</div>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: 20px;">一、2026年运维智能体为什么突然“火”了？</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">过去十年，IT运维经历了三个明显的阶段：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">传统运维（2015-2019）：以监控告警和人工处理为主，运维人员被动响应，告警风暴和人工误操作是常态。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">自动化运维（2020-2023）：脚本化、平台化运维工具普及，CI/CD、自动化巡检、批处理作业成为标配，但自动化能力彼此孤立。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">智能运维（2024-2026）：AIOps从概念走向落地，尤其在大模型爆发后，<span style="font-weight: bold;">运维智能体（AIOps Agent）</span>&nbsp;成为最炙手可热的赛道。</li>
+</ul>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">这个转变的核心驱动力有四个：</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">1. 大模型技术成熟降低了“智能”门槛</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">2025-2026年，开源大模型（如Qwen、DeepSeek、Llama系列）在推理能力和工具调用（Function Calling）上的表现显著提升。运维团队可以基于开源模型或API，快速搭建具备理解、推理、决策能力的智能体，而不需要从零训练AI模型。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">2. 告警疲劳倒逼“自主响应”需求</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">2026年，一个中型企业的IT环境动辄上万台设备、数百个应用，每天产生的告警数量可达数万条。人工逐一处理已不现实，运维智能体能够对告警进行降噪、聚类、根因分析，甚至直接执行恢复操作，成为刚需。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">3. 运维知识资产化成为可能</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">运维专家积累了大量排障经验、故障文档、变更预案。大模型可以将这些非结构化知识转化为智能体可调用的“知识库”，让经验不再依赖个人，而是沉淀为组织能力。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">4. 降本增效压力持续加大</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">2026年，企业对IT预算的管控更加严格，运维团队面临“少人化”和“高可用”的双重压力。运维智能体能够7x24小时值守，承担重复性、标准化工作，帮助企业以更少的人力维持甚至提升服务可用性。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">以下是中国信通院等机构发布的智能运维成熟度模型判断，2026年正是大部分企业从“L2-局部智能”向“L3-全局智能”跨越的关键窗口期。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: 20px;">二、什么是“运维智能体”？与传统自动化工具的本质区别</span></div>
+<div style="overflow: auto;"><br></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">简而言之，运维智能体不是一个“执行工具”，而是一个“能思考的运维执行者”。它可以理解你的意图、拆解任务、调用工具、分析结果，并在失败时自行调整策略。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><img id="images_178953875031354" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/111/760/845/0001604991111760845.20260916060551.90135318883884240097932429674447:20261031163609:2415:F70ED0CBB77ECC45B626069244366A579DF4F22601B9425642BC5A5AAD0781F1.png" referrerpolicy="no-referrer" class="lazyload"></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: 20px;">三、2026年运维智能体的典型应用场景</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">以下是2026年运维圈高频搜索的智能体应用场景：</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">场景1：智能告警处理与根因分析</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">这是目前落地最广的场景。运维智能体接入Prometheus、Zabbix、乐维监控等监控平台，实时分析告警流：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">告警降噪：自动聚合相似告警，抑制重复通知，过滤误报。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">根因定位：基于CMDB配置关系数据和监控指标，自动推断故障根因。例如某支付应用响应变慢，智能体可自动关联底层数据库的慢查询指标、容器CPU水位、网络延迟等多维数据，在分钟级内给出根因建议。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">影响分析：结合拓扑关系，预判故障对业务的影响范围，输出给值班人员。</li>
+</ul>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">场景2：智能变更管理与风险评估</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">变更是生产故障的第一大诱因。运维智能体可以在变更前自动执行：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">变更影响分析：基于CMDB关系图谱，识别变更涉及的配置项及其下游依赖。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">变更方案生成：根据变更类型自动生成实施方案、回滚方案和验证步骤。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">变更结果验证：变更后自动检查关键指标，判断是否达到预期效果，异常时触发回滚。</li>
+</ul>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">场景3：智能工单处理与运维助手</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">运维人员通过IM（如钉钉、企微、飞书）或Web界面与智能体对话：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">自然语言查询：“帮我查一下昨晚3点生产环境CPU最高的5台服务器”“上周三发布的订单服务版本是多少？”</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">自动生成工单：智能体理解故障描述后自动创建包含上下文信息的工单，并推荐处理方案。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">运维知识问答：基于企业运维文档和故障复盘报告，提供精准答案。</li>
+</ul>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">场景4：智能巡检与容量预测</span></div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">自动巡检：每天定时生成巡检报告，覆盖系统资源、中间件状态、备份任务、证书有效期等，异常项自动标注并附建议。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">容量预测：基于历史监控数据，利用时间序列模型预测未来30天的磁盘、内存、CPU使用率，提前给出扩容建议。</li>
+</ul>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">场景5：自主故障修复（闭环运维）</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">这是2026年最前沿的方向。运维智能体不仅发现问题，还能自主执行恢复操作：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">自动重启：检测到服务无响应，智能体先执行轻量级操作（如重启进程），若失败则自动升级到人工处理。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">自动扩容：检测到容器集群资源不足，自动触发HPA策略或调用云平台API进行扩容。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">自动隔离：发现异常流量或安全威胁，自动将问题节点从负载均衡中摘除。</li>
+</ul>
+</div>
+<div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; padding: 0px 10px 0px 17px; border-left: 3px solid rgb(232, 232, 232); margin: 0px 5px;">当然，自主修复需要严格的“安全围栏”策略，包括权限控制、操作审计、人工审批门禁等，确保智能体“敢做事但不出事”。</div>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: 20px;">四、2026年主流运维智能体产品形态</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">从市场供给看，2026年的运维智能体产品大致分为三类：</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">类型一：大模型+运维工具链的“Copilot”模式</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">基于通用大模型，通过API调用监控、日志、CMDB、自动化工具，为运维人员提供问答和操作建议。典型如各类“运维Copilot”、“Ops Assistant”。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">优点</span>：上手快、部署灵活、成本相对可控。<span style="font-weight: bold;">局限</span>：对复杂场景的推理能力有限，难以独立完成端到端的故障处理。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">类型二：垂直训练的“运维大模型+智能体”模式</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">针对运维领域数据进行微调的垂直大模型，结合Agent框架，实现更专业的运维理解和执行能力。部分头部厂商已推出面向故障诊断、变更评估的专用模型。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">优点</span>：对运维术语、故障模式理解更准确，推荐结果更贴合实际。<span style="font-weight: bold;">局限</span>：需要较多高质量运维数据进行训练，模型维护成本较高。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">类型三：监控+CMDB+Agentic OPS的一体化平台</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">将监控数据、配置管理数据库（CMDB）与智能体原生打通，形成一个具有记忆和上下文理解能力的智能运维体。这类产品面向的是“完整闭环”的运维场景，需在底层数据架构上将采集、关联、推理和执行插件集成在同一套体系内。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">代表方向</span>：乐维运维智能体中内置的能力。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">乐维运维智能体</span>的核心逻辑是：</div>
+<div>
+<ol style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: decimal;">感知：通过监控引擎实时采集指标、日志、告警和拓扑数据。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: decimal;">记忆：利用大模型对故障信息进行语义理解和上下文关联。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: decimal;">规划：基于CMDB的配置关系图谱，快速锁定故障根因和影响范围。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: decimal;">行动：调用自动化工具执行恢复操作或生成处置建议，并跟踪执行结果。</li>
+</ol>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">优点</span>：数据底座扎实、告警与配置关联精准、能实现监控-诊断-修复的闭环。<span style="font-weight: bold;">局限</span>：需要一定的平台搭建和适配工作，适合有一定运维成熟度的企业。</div>
+<div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; padding: 0px 10px 0px 17px; border-left: 3px solid rgb(232, 232, 232); margin: 0px 5px;"><span style="font-weight: bold;">选型建议</span>：中小团队可从“Copilot模式”入手，积累Agent使用经验；中大型企业建议关注一体化平台（如乐维MCM），将智能体建立在完整的监控与CMDB数据底座之上，才能发挥最大价值。</div>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: 20px;">五、企业落地运维智能体的五个步骤</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">第一步：梳理高频场景，确定优先级排序</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">建议从以下标准筛选首期场景，确保价值快速释放：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">频次高：每周至少发生多次，智能体介入能显著节省工时 → 典型如告警降噪、日常巡检</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">标准化程度高：处理流程相对固定的任务，如日志排查、进程重启、证书检查</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">影响大：故障影响面广、人为处理压力大的场景 → 根因定位、影响分析</li>
+</ul>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">不要一开始就追求“全自主运维”，先选择3-5个高频场景跑通，建立团队信心。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">第二步：搭好数据底座（监控+CMDB）</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">智能体的“聪明程度”取决于底层数据的完整度和关联度。建议先补齐两块基础数据：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">统一监控数据：指标、日志、告警、调用链能够集中采集和存储。</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">配置关系数据（CMDB）：配置项及其依赖关系的准确性，决定了根因分析的可靠度。</li>
+</ul>
+</div>
+<div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; padding: 0px 10px 0px 17px; border-left: 3px solid rgb(232, 232, 232); margin: 0px 5px;">如果监控和CMDB是两套割裂的系统，智能体的判断效果会大打折扣。这也是乐维MCM这类“监控+CMDB一体化”方案越来越受关注的原因。</div>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">第三步：建立知识库，喂给智能体</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">将现有的故障复盘报告、应急预案、运维手册、变更记录等进行结构化整理，作为智能体的知识来源（RAG）。还可以将老师傅的经验通过“问答对”的形式沉淀下来，持续丰富知识库。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">第四步：设定安全边界，先“建议”后“执行”</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">首期上线建议采用“人审机执”模式：智能体负责分析、生成方案、模拟执行，但最终操作由人工确认。运行稳定后，再逐步开放低风险操作的自主执行权限，并建立全流程操作审计。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: inherit;">第五步：建立评估与迭代机制</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;">通过三个核心指标持续评价智能体的效果：</div>
+<div>
+<ul style="margin: 0px;">
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">告警降噪率：智能体过滤/聚合掉的无效告警比例</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">根因定位准确率：智能体给出的根因与最终人工确认一致的比例</li>
+<li style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left; list-style-position: inside; word-break: break-word; color: #000000; font-weight: normal; font-style: normal; text-decoration: none; background-color: rgba(0, 0, 0, 0); list-style-type: disc;">平均恢复时间（MTTR）变化：引入智能体后故障恢复时长下降幅度</li>
+</ul>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: 20px;">六、2026年运维智能体选型评估表</span></div>
+<div style="overflow: auto;">
+<table style="border-collapse: collapse; table-layout: fixed; white-space: nowrap; width: 0;"><colgroup> <col style="width: 220.66666666666666px;"><col style="width: 220.66666666666666px;"><col style="width: 220.66666666666666px;"> </colgroup>
+<tbody>
+<tr style="height: 40px;">
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">评估维度</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">关键问题</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">权重建议</span></div>
+</td>
+</tr>
+<tr style="height: 40px;">
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">底层数据能力</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">是否具备监控数据采集和CMDB配置管理能力？还是仅做纯文本问答？</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">25%</span></div>
+</td>
+</tr>
+<tr style="height: 40px;">
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">大模型推理能力</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">能否理解复杂运维语义？是否支持本地化部署？是否适配国产算力（如昇腾、寒武纪等）？</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">20%</span></div>
+</td>
+</tr>
+<tr style="height: 40px;">
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">自动化执行能力</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">能否调用现有自动化工具或脚本？是否具备操作审批和回滚机制？</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">20%</span></div>
+</td>
+</tr>
+<tr style="height: 40px;">
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">知识与上下文记忆</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">是否支持接入企业私有知识库？能否在长对话中记住上下文？</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">15%</span></div>
+</td>
+</tr>
+<tr style="height: 40px;">
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">安全与权限管控</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">是否支持RBAC权限隔离？是否有操作审计日志？</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">15%</span></div>
+</td>
+</tr>
+<tr style="height: 40px;">
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">信创与国产化适配</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">是否适配国产GPU/NPU（昇腾、寒武纪等）、国产化OS/数据库？</span></div>
+</td>
+<td style="border: 1px solid rgb(167, 167, 167); overflow: hidden; font-size: 14px; overflow-wrap: break-word; white-space: pre-wrap; color: #393939;">
+<div><span style="background-color: rgba(0, 0, 0, 0); font-size: 14px; color: #000000;">5%</span></div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;"></span><br></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold; font-size: 20px;">七、常见问题（FAQ）</span></div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">Q1：运维智能体会取代运维工程师吗？</span>A：短期内不会，智能体更多是承担重复性、标准化的运维工作，让工程师从繁琐事务中解放出来，专注于架构优化、复杂故障处理和业务创新。长期看，运维工程师的角色会从“执行者”转变为“管理者”和“训练者”。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">Q2：中小团队有能力落地运维智能体吗？</span>A：可以。建议从API调用大模型+监控系统告警接入的方式起步，成本可控。例如通过乐维MCM的智能体能力，中小团队无需自建AI基础设施，即可享受告警分析和运维问答的价值。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">Q3：智能体的自主操作是否安全？</span>A：核心在于权限设计和操作审计。建议对智能体执行的操作设置白名单，高风险操作强制人工审批，所有操作记录日志并支持回滚。成熟产品（如乐维MCM）出厂即内置审批流和审计能力。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">Q4：开源方案能否实现运维智能体？</span>A：可以。开源框架如LangChain、Dify可以搭建基础Agent，但需要技术团队自行运维大模型环境、处理知识库分割和工具调用稳定性问题，整体落地周期较长。商业一体化产品可以显著缩短见效时间。</div>
+<div style="white-space: pre-wrap; line-height: 1.75; font-size: 14px; text-align: left;"><span style="font-weight: bold;">Q5：如何快速验证一个运维智能体方案是否可行？</span>A：建议“2周概念验证（POC）”法：选取一个具体场景（如告警降噪/根因分析），准备一周的告警数据，要求厂商在一周内完成模型搭建，下一周进行盲测对比（智能体定位结果vs人工定位结果）。同时考察三件事：方案能否在贵司环境部署、知识库接入的难易程度、智能体能否对接现有的告警和CMDB平台。</div>
+</article>
+        </div>
+        <div id="blogDialog" class="blogDialog" style="display:none;">
+           <span class="dialogText">推荐</span>
+           <img class="dialogImg" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources\images\global\blog-dialog.png">
+           <div class="dialogContent">
+                <p>华为开发者空间发布</p>
+                <p>让每位开发者拥有一台云主机</p>
+            </div>
+        </div>
+        
+
+        
+        
+            
+            <div class="cloud-blog-detail-copyrights">
+            【声明】本内容来自华为云开发者社区博主，不代表华为云及华为云开发者社区的观点和立场。转载时必须标注文章的来源（华为云社区）、文章链接、文章作者等基本信息，否则作者和本社区有权追究责任。如果您发现本社区中有涉嫌抄袭的内容，欢迎发送邮件进行举报，并提供相关证据，一经查实，本社区将立刻删除涉嫌侵权内容，举报邮箱：
+                <a class="mail-contact-address por-link" href="mailto:cloudbbs@huaweicloud.com" >cloudbbs@huaweicloud.com</a>
+                </div>
+            
+        
+        <!-- 版权声明 end -->
+        
+        <div class="blog-menu-footer m-blog-menu-footer-top">
+            
+            
+                <a class="common-blog-menu-btn por-label-type" target="_blank" rel="noopener noreferrer" mate_data_ts="bbs_blogdetail_blogTag.click.运维_Blog" title="运维" href="https://developer.huaweicloud.com/tags/200730/blog_1">运维</a>
+            
+        </div>
+        
+        <div id="adSide" style="margin-bottom: 76px;"></div>
+<script src="https://portal.huaweicloud.com/rest/cbc/portalapppublishservice/v1/ad/disp?pos=www.huaweicloud.com/ad/blog_bottom.html&comp=pep-ad-img_1664508731473&containerId=adSide"
+async>
+</script>
+        <ul class="operate-block">
+  <li id="isVote" mate_data_ts="bbs_blogdetail_like.click.2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路" class="operate-vote flex-vertical-center"><i class="icon-vote"></i><span>点赞</span></li>
+  <li id="isLike" mate_data_ts="bbs_blogdetail_collect.click.2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路" class="operate-like  flex-vertical-center"><i class="icon-like"></i><span>收藏</span></li>
+  <li id="isFollow" class="operate-follow  flex-vertical-center" manual_data_ts><i class="por-icon por-icon-plus"></i><span>关注作者</span></li>
+</ul>
+
+    </div>
+</div>
+<div class="other-article-block" id="other-block" style="display: none;">
+    <p class="por-text-title-t5 other-title">作者其他文章</p>
+</div>
+<div class="other-article-block" id="other-related-block" style="display: none;">
+    <p class="por-text-title-t5 other-title">相关文章</p>
+</div>
+
+<div class="comment-block" id="comment">
+  <p class="por-text-title-t5">评论（<span id="commentTotalCount">0</span>）</p>
+  <div class="comment-textarea-wrap">
+      <div class="comment-textarea-tips comment-login-tips">
+          登录后可评论，请 <a class="por-link login-btn" href="https://auth.huaweicloud.com/authui/login">登录</a> 或 <a class="por-link regist-btn" href="https://reg.huaweicloud.com/registerui/public/custom/register.html">注册</a>
+      </div>
+      <div class="comment-textarea-cover">
+          <textarea class="comment-textarea" id="textarea-comment-blog" data-real-height="80" maxlength="1000" placeholder="写下您的评论…"></textarea>
+          <span class="comment-textarea-wordwrap"> <var class="comment-textarea-word">0</var>/1000</span>
+          <button class="comment-btn por-btn por-btn-primary por-btn-large comment-section-comment-btn btn-submit-comment" manual_data_ts disabled data-status="1">评论</button>
+      </div>
+      <div class="comment-textarea-tips comment-right-tips">
+        抱歉，系统识别当前为高风险访问，暂不支持该操作
+      </div>
+  </div>
+  <ul class="comment-list">
+  </ul>
+</div>
+
+<div class="mobile-commenter-cover m-blog-user-comment">
+  <div class="mobile-commenter">
+    <textarea class="mobile-comment-textarea" placeholder="说点什么" maxlength="1000"></textarea>
+    <button class="por-btn por-btn-primary por-btn-small mobile-comment-btn" id="send-comment">评论</button>
+    <ul class="operation-block">
+      <li class="operate-vote" id="isVoteMb"><i class="icon-vote"></i></li>
+      <li class="operate-like" id="isLikeMb"><i class="icon-like"></i></li>
+    </ul>
+  </div>
+  <div class="comment-detail mobile-comment-pop por-scrollbar-s">
+    <i class="icon-delete"></i>
+    <h3 class="mobile-comment-title por-text-title-t5">全部回复</h3>
+    <div class="mobile-comment-loader">上滑加载中</div>
+  </div>
+</div>
+
+<div class="pop-block" id="nick-block">
+  <div class="pop-detail-block nick-block">
+    <h3 class="pop-title">设置昵称</h3>
+    <div class="warning-box">
+        <p class="nick-tip">在此一键设置昵称，即可参与社区互动！</p>
+        <input class="nick-input" id="nick-input" type="text" placeholder="点击输入昵称" autocomplete="off"/>
+        <p class="nick-warning" id="nick-warning">*长度不超过10个汉字或20个英文字符，设置后3个月内不可修改。</p>
+        <p class="nick-warning-mb" id="nick-warning-mb">*长度不超过10个汉字或20个英文字符，设置后3个月内不可修改。</p>
+        
+    </div>
+    <div class="btn-block">
+        <a id="nick-confirm" class="btns red-btn small" disabled href="javascript:void(0);">
+            确认
+        </a>
+        <a class="btns white-btn small cancel-btn" href="javascript:void(0);">
+            取消
+        </a>
+    </div>
+    <i class="icon-delete"></i>
+  </div>
+</div>
+
+<script>
+// 自定义防抖函数
+function debounce(func, delay) {
+  let timeout;
+  return function() {
+    const context = this;
+    const args = arguments;
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      func.apply(context, args);
+    }, delay);
+  };
+}
+let blogContentElement = $('.cloud-blog-detail-content-wrap')
+let blogDialogElement = $('#blogDialog')
+let offsetTop = blogContentElement.offset().top; // 获取元素距离顶部的高度
+let windowHeight = window.innerHeight; // 获取当前浏览器高度
+let isVisible = blogDialogElement.css('visibility');
+// 添加点击事件
+blogDialogElement.click(function() {
+    let win = window.open('https://developer.huaweicloud.com/space/devportal/desktop?source=bbs','_blank')
+    win.opener = null
+})
+
+
+// 当特定元素滚动时执行的代码
+$(window).scroll(debounce(function() {
+    let contentHeight = blogContentElement.height(); // 当前元素高度
+    let windowScrollTop = $(window).scrollTop();
+    let isVisible = blogDialogElement.css('visibility');
+    let gapHeight = windowScrollTop + offsetTop - (contentHeight * 0.8)
+    if(gapHeight > 0 ) {
+        blogDialogElement.css('left','24px')
+    } else {
+        blogDialogElement.css('left','-480px')
+    }
+},300));
+</script>
+
+                    </div>
+                    <div class="cloud-blog-detail-right">
+                        <div class="sidebar-cover">
+                            <div data-is-container data-mod-id="topContainer" data-mod-name="topContainer" data-container-name="topContainer">
+                                
+                                
+                            </div>
+                            <div class="sidebar-right" id="about-author" style="display: none;">
+  <h3 class="por-text-title-t6">关于作者</h3>
+</div>
+                            <div class="sidebar-right ad-card judgeImg" id="ad-card" style="display: none;"></div>
+                            <div class="sidebar-right about-nav" style="display: none">
+  <h3 class="por-text-title-t6">目录</h3>
+  <div class="sidebar-content">
+    <ul class="content-list link-list por-scrollbar-s"></ul>
+  </div>
+</div>
+                            <div class="sidebar-right" id="recommend-blog" style="display: none;">
+  <h3 class="por-text-title-t6 hot-recommend">热门推荐<span class="check-more">查看更多<i class="por-icon por-icon-right"></i></span></h3>
+  <div class="sidebar-content">
+  </div>
+</div>
+                            <div class="sidebar-right" id="related-articles" style="display: none;">
+  <h3 class="por-text-title-t6 hot-recommend">相关文章</h3>
+  <div class="sidebar-content">
+  </div>
+</div>
+                            
+<div class="sidebar-right cloud-plan" >
+  <h3 class="por-text-title-t6">加入云驻计划，成为创作者</h3>
+  <div class="sidebar-content">
+    <ul class="content-list link-list por-scrollbar-s">
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="华为云周边好礼">华为云周边好礼</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="免费体验产品">免费体验产品</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="特殊身份标识">特殊身份标识</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="线下官方门票">线下官方门票</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="内部专家零距离">内部专家零距离</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="与10000+优质创作者共同成长">与10000+优质创作者共同成长</span>
+            </div>
+        </li>
+    
+    </ul>
+  </div>
+  <a class="por-btn join-btn" target="_blank" rel="noopener noreferrer" href="https://bbs.huaweicloud.com/contents/reward.html">立即加入</a>
+</div>
+                            <div class="sidebar-right" id="related-product" style="display: none;">
+  <h3 class="por-text-title-t6">相关产品</h3>
+  <div class="sidebar-content">
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="report-dialog">
+    <div class="dialog-wrapper">
+      <div class="dialog">
+        <div class="dialog-close"></div>
+        <iframe
+            id="iframe"
+            src=""
+            frameborder="0"
+            style="width: 100%; height: 650px"
+        ></iframe>
+    </div>
+  </div>
+  <div class="curtain"></div>
+</div>
+
+
+
+            </div>
+            
+        </div>
+        <div class="banner-box">
+  <div class="banner">
+      <div class="car-btn new-win"><span>新窗</span></div>
+      <div class="car-btn close"><span>关闭</span></div>
+      <div class="change-box-pre"><i class="change pre"></i></div>
+      <div class="demo">
+          <div class="maxPic-box">
+              <div class="maxPic">
+                  <div class="maxPicBox"><img referrerpolicy="no-referrer" id="mainPic" src="" data-index="0"></div>
+              </div>
+          </div>
+      </div>
+      <div class="change-box-next"><i class="change next"></i></div>
+  </div>
+</div>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-modal.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/pop-nick-block.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/web_resoure/framework/portal/pmp/pmp.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/wechat-js.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/jquery/jquery.qrcode.min.js"></script>
+        <script src="https://portal.hc-cdn.com/cnpm-portal-utils/1.2.3/PortalUtils.umd.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/jquery/jquery.mousewheel.min.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_js/album.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_js/banner.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/blogdetail.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/js/prism.js"></script>
+        <div id="footer"></div> 
+<script>
+    var pep2JsCssUrl = 'https://res-static.hc-cdn.cn/aem';
+    var headerLocation = 'https://www.huaweicloud.com';
+    var domainSsoDomain = 'https://auth.huaweicloud.com';
+    var domainBbsDomain = 'https://bbs.huaweicloud.com';
+    var domainPortal = 'https://portal.huaweicloud.com';
+    var cbcBbsImg = 'https://bbs-img.huaweicloud.com';
+    var fuxiStatic = 'https://res-hd.hc-cdn.cn/ecology';
+    var staticVersion = '9.3.209';
+    var domainReg = 'https://reg.huaweicloud.com';
+    var networkBbsDomain = 'https://bbs.huaweicloud.com';
+    var networkDeveloper = 'https://developer.huaweicloud.com';
+    var networkEdu = 'https://edu.huaweicloud.com';
+    var blogId = 'e4485c5ad6cc4ee8b789e1cdf28d8647';
+    var devdataDomain = 'https://devdata.huaweicloud.com';
+    var pep2HtmlUrl = 'https://developer.huaweicloud.com';
+</script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/header-message.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/apm/wise_trace.min.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/js/v1/jquery.base64.js"></script>
+<script src="https://portal.hc-cdn.com/cnpm-link-to/3.1.9/LinkTo.umd.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-crosssite.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/polyfill/polyfill.min.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/web_resoure/cms/static/js/v2/appCustom.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-modal.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-setLocation.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/hd-tracking.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/ydcommbi.js"></script>
+
+<script type="text/javascript" src="https://portal.hc-cdn.com/bi/uba.js"></script>
+
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-login.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-catchException.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/libs/jquery/jquery.form.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/wechat/js/wxshare.min.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/weixinshare.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-setName.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-common.js"></script>
+<script>
+    if(window.$aioList && window.$aioList.length > 0) {
+        for(var i = 0; i < window.$aioList.length; i++) {
+            var tmpComponent = window.$aioList[i];
+            if(tmpComponent) {
+                var tmpComponentInfo = tmpComponent.split("/");
+                if(tmpComponentInfo.length == 2) {
+                    var name = tmpComponentInfo[0];
+                    var version = tmpComponentInfo[1];
+                    var tmpComponentWrapperEle = $('[data-mod-name="' + name + '"]');
+                    var eleVersionAttr = tmpComponentWrapperEle.attr("data-mod-version");
+                    if(eleVersionAttr && eleVersionAttr != version) {
+                        var linkEle = $('head link[href*="' + name + '/' + version + '"]');
+                        linkEle.attr("href", linkEle.attr("href").replace(version, eleVersionAttr));
+                    }
+                }
+            }
+        }
+    }
+</script>
+
+<!--/* 55 trace for some special page */-->
+<script>
+    !function($){
+        if(window.dataLayer && window.dataLayer.push){
+
+            if(window.location.pathname == "/consultation/") {
+                $("#submitBtn").click(function(e){
+                    window.dataLayer.push({
+                        "event": "consultSubmit",
+                        "productName": $("#applicationscene").val()
+                    });
+                })
+            }
+
+            $("#header .header-login").click(function(e){
+                window.dataLayer.push({
+                    "event": "loginIntention"
+                })
+            });
+
+            $("#header .header-register").click(function(e){
+                window.dataLayer.push({
+                    "event": "creationIntention",
+                    "pageType": window.mate_data_ts_pageType,
+                    "pagePosition": "Header"
+                })
+            });
+
+
+        }
+    }(jQuery);
+</script>
+<script>
+    (function(){ var bp = document.createElement('script'); var curProtocol = window.location.protocol.split(':')[0]; if (curProtocol === 'https') { bp.src = 'https://zz.bdstatic.com/linksubmit/push.js'; } else { bp.src = 'http://push.zhanzhang.baidu.com/push.js'; } var s = document.getElementsByTagName("script")[0]; s.parentNode.insertBefore(bp, s); })();
+</script>
+
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/apm/wise_trace.min.js?sttl=1.1.74"></script>
+<script>
+    (function($){
+        function setLocaleCookie(name, value) {
+            var cookieString;
+            cookieString = name + "=" + escape(value) + ";path=/;" + "domain=.huaweicloud.com;";
+            document.cookie = cookieString;
+        }
+        if($("html").attr("lang")) {
+            setLocaleCookie('locale', $("html").attr("lang").toLowerCase());
+        }
+    })(jQuery);
+</script>
+
+<script>
+    $("a[href*='/pep-dialog/']").each(function(){
+        var ele = $(this);
+        var href = ele.attr("href");
+        var path = href.replace(/.html/g, "");
+        var ajaxPath = path.indexOf("activity/")==-1?path:path.split("activity/")[1];
+        var arr = path.split("/");
+        var dialogName = arr[arr.length-1];
+        var location_lang=$('html').attr('lang').toLowerCase();
+        var site = $('html').attr('site').toLowerCase() == 'china'? 'china':'hk';  //  站点判断，国内：china；国际站：hk
+        var dialogUrl = (window.location.host.indexOf(".com") != -1&&window.location.host.indexOf("pep.huaweicloud.com") == -1) ? "https://"+window.location.host +"/"+ajaxPath + "/jcr:content/dialog.html?wcmmode=disabled":"/content/cloudbu-site/"+site+"/"+location_lang+"/activity/" +ajaxPath + "/jcr:content/dialog.html?wcmmode=disabled";
+        ele.css('pointer-events','auto');
+        ele.on("click",function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            if($("body [data-pep-path*='" + dialogName + "']").length !== 0) {
+                $("body [data-pep-path*='" + dialogName + "']").remove();
+            }
+            // dialog for activity
+            $.ajax({
+                url: dialogUrl,
+                success: function(data){
+                    if(data){
+                        data = data.replace('block','none');
+                        $("body").append(data);
+                        $("#modal-rule").html($("body [data-pep-path*='" + dialogName + "']").html());
+                        window.activityModal.show('#modal-rule',true);
+                    }
+                }
+            })
+        });
+    });
+
+    // set fromuser to cookie
+    function $parseQueryString(name) {
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if(r!=null){
+            return unescape(r[2]);
+        }
+        else {
+            return null;
+        }
+    };
+    if($parseQueryString("fromacct")) {
+        var fromacct = $parseQueryString("fromacct");
+        var tmpEle = $("<div></div>");
+        tmpEle.text(fromacct);
+        fromacct = tmpEle.html();
+        window.$usiteUtil.setCookie("h_fromacct", fromacct);
+    }
+</script>
+<script type="text/javascript" src="https://portal.hc-cdn.com/cnpm-baseui/2.8.11/index.js"></script>
+<script type="text/javascript" src="https://res.hc-cdn.com/cnpm-feloader/1.0.8/feloader.js"></script>
+        <script src="https://portal.hc-cdn.com/cnpm-lazyload/2.0.10/index.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/hd-tracking.js"></script>
+        <script>
+            setTimeout(() => {
+                const getInnovationProjectDomainFromCookie = (key) => {
+                    const regex = new RegExp(`${key}=([^;]+)`);
+                    const match = document.cookie.match(regex);
+                    return match && match[1];
+                }
+                const ua = getInnovationProjectDomainFromCookie('ua');
+                let getCount = 0;
+                let timerHD = setInterval(() => {
+                    getCount++;
+                    if (window.HDTracking || getCount > 100) {
+                        clearInterval(timerHD);
+                        window.HDTracking.onInit('', window.userInfo?.domainId || ua, window.userInfo?.bbs_userID || '');
+                        window.HDTracking.onEvent(
+                            '社区',
+                            'Blog_Details_Browse',
+                            '博客详情页浏览',
+                            {
+                                blog_id: blogId,
+                                title: curBlogTitle,
+                                tag: tags,
+                            },
+                            false,
+                        );
+                    }
+                }, 50);
+            }, 2000);
+            window.FURION && window.FURION.reportCustomTime('rtti','65F5EB2606914739A5D5D464DF6DFFB0', 1);
+        </script>
+    </body>
+</html>
+            
+            
+        

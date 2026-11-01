@@ -1,0 +1,19 @@
+[channel] WebFetch (第 2 次，定向追问归属)
+[url] https://middleware.io/blog/ai-sre-tools/
+[retrieved] 2026-10-31
+[output_verbatim_begin]
+**Mentions found:**
+- PagerDuty: yes, briefly — "including Resolve AI, PagerDuty AIOps, NudgeBee, Grafana IRM, and more" (TL;DR), and in Harness's strengths: "Native integrations with Datadog, Dynatrace, PagerDuty, Jira, ServiceNow, and GitHub". No dedicated entry.
+- Rootly: yes, entry #7, "Rootly AI SRE".
+- Resolve AI: yes, entry #5, "Resolve AI".
+- Microsoft Azure SRE Agent, Huawei, Alibaba Cloud: not mentioned (Azure appears only as a NudgeBee-supported cloud and a nav link).
+
+**Traditional AIOps vs AI SRE agents:**
+- "Traditional AIOps platforms correlate and display alert data. AI SRE agents act on it" — the sentence continues, explaining that agents generate or execute fixes instead of only surfacing information for humans.
+
+**80% / 90% quotes (with attribution):**
+- "OpsAI has auto-resolved more than 80% of production issues" — Middleware's own internal benchmarks.
+- "achieved a detection-to-resolution rate above 90% in customer beta accounts" — Middleware customer betas.
+- "Middleware resolved time spend on debugging and resolving issues by nearly 90%" — attributed to Nico Laqua, CEO at Corgi (a Middleware customer).
+[output_verbatim_end]
+[note] 第 1、2 次抓取对 Corgi CEO 引言措辞存在细微差异（reduced the time spent / resolved time spend），账本按第 1 次措辞登记，已在 conflicts 注明。
