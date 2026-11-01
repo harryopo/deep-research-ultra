@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Just a moment... | Gartner</title>
+<style>
+        body {
+            margin: 0;
+            font-family: "Graphik Web", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            color: #333;
+            background-color: #002856;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        * {
+            font-family: "Graphik Web", Arial, sans-serif;
+            -moz-font-feature-settings: "ss05";
+            -webkit-font-feature-settings: "ss05";
+            font-feature-settings: "ss05" on;
+            margin: 0;
+        }
+
+        a {
+            color: #0000d3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 56px;
+            line-height: 60px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+            .backgroundText p {
+                font-size: 18px !important;
+            }
+        }
+
+        header {
+            padding-top: 30px;
+            height: 120px;
+            margin-bottom: 15px;
+            background-color: #FFFFFF;
+        }
+
+        .gartner-logo {
+            margin-left: 56px;
+        }
+
+        .logo {
+            height: auto;
+        }
+
+        .backgroundText {
+            color: #FFFFFF;
+            border: solid 1px #002856;
+            padding: 56px 56px;
+            border: 0;
+            font-size: 14px;
+            height: 80vh;
+        }
+
+        .backgroundText .description {
+            margin-bottom: 62px;
+        }
+
+        .backgroundText p {
+            font-size: 22px;
+            line-height: 34px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        article {
+            margin-top: 110px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em 0;
+            font-size: 14px;
+            background-color: #FFFFFF;
+            align-self: flex-end;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        code {
+            padding: 2px 4px;
+            font-size: 90%;
+            color: #c7254e;
+            background-color: #f9f2f4;
+            border-radius: 4px;
+            font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+        }
+    </style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+<header>
+<div class="gartner-logo">
+<a href="/en" class>
+<img class="logo img-responsive" width="116" height="27" alt src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI1LjIuMywgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCAxMDgwIDYxMiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgMTA4MCA2MTI7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMDAyODU2O30KPC9zdHlsZT4KPHBhdGggY2xhc3M9InN0MCIgZD0iTTEwNjQuNCwyNjMuOGwtMy4xLDM2LjZoLTE1Yy0yMy45LDAtMzYuMywxOS4xLTM2LjMsMzcuNXY4Mi43aC00Mi4yVjI2My44aDQwLjFsMC45LDE5LjYKCWM4LjQtMTMuNCwyMy4xLTE5LjYsNDEuMy0xOS42SDEwNjQuNHoiLz4KPHBhdGggY2xhc3M9InN0MCIgZD0iTTc3MS4xLDQyMC42aC00Mi4zdi04Mi45YzAtMTcuNC0xLjYtMzkuMi0yNS45LTM5LjJjLTIzLjUsMC0zMi45LDE3LTMyLjksMzYuN3Y4NS4zaC00Mi4zVjI2My44SDY2N2wwLjksMjAKCWM4LjQtMTMuNCwyNC4xLTIzLjksNDcuMi0yMy45YzQyLjcsMCw1Ni4xLDMwLjUsNTYuMSw2Mi4xTDc3MS4xLDQyMC42eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNjA5LjIsMzg0bC0zLDM1LjdjLTkuOCwyLjYtMTkuOSwzLjktMzAuMSwzLjdjLTM5LjksMC01MS41LTE4LjMtNTEuNS01NS4xVjIxOS42SDU2N3Y0NC4yaDQyLjFsLTIuOSwzNi42SDU2NwoJVjM2NWMwLDE0LjgsNCwyMi43LDE5LjIsMjIuN0M1OTQsMzg3LjgsNjAxLjgsMzg2LjUsNjA5LjIsMzg0eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTEwLjgsMjYzLjhsLTMuMywzNi42SDQ5NmMtMjMuOCwwLTM1LjcsMTkuMS0zNS43LDM3LjV2ODIuN0g0MThWMjYzLjhoNDBsMC44LDE5LjYKCWM4LjUtMTMuMywyMy4yLTE5LjYsNDEuNC0xOS42SDUxMC44eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI2LjksNDAzLjJjLTI4LjcsMTUuNC01Ny40LDI0LjItOTUuMywyMy4xYy03MC4yLTIuMS0xMjAuOS00NS44LTEyMC45LTExOS40YzAtNzMuMyw1MS4yLTEyMC4yLDEyMS0xMjEuMwoJYzM1LjQtMC41LDY3LDguNCw5MS44LDMwLjNMMTkzLjYsMjQ2Yy0xNS4zLTEzLjEtMzcuOC0yMC43LTY0LjgtMTkuNWMtNDMuOSwyLTcwLjQsMzQtNzEsNzcuOGMtMC42LDQ3LjUsMjguNiw4MC4zLDc0LjIsODEuNQoJYzIxLjUsMC41LDM2LjgtMi4zLDUwLjEtOC4zVjMyOWgtNDcuNGwzLjItMzkuOWg4OC45TDIyNi45LDQwMy4yeiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNOTQ4LjksMzU3LjJIODMyLjhjMy4zLDIwLDE5LjEsMzIuMSwzOC43LDMyLjdjMTkuMSwwLjUsMjkuNy01LjIsNDMuNy0xOS40bDI3LjYsMjAuOQoJYy0xOS42LDI0LjItNDMuMiwzMy03MC4xLDMzYy00Ny4yLDAtODIuNS0zMy04Mi41LTgyLjJTODI1LjQsMjYwLDg3MSwyNjBjNTAuMywwLDc3LjgsMzAuNSw3Ny44LDg0LjVMOTQ4LjksMzU3LjJ6IE05MDYuNSwzMjQuMwoJYy0xLjMtMTkuOC0xNi4xLTMyLjMtMzYuNi0zMS41Yy0yMC40LDAuOC0zNC4zLDE0LjItMzcuMSwzMS41SDkwNi41eiIvPgo8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzkxLjMsMzE3Ljl2MTAyLjdoLTM3LjRsLTAuOS0xNS41Yy0xMS40LDE0LjItMzAsMTkuMy00OS4yLDE5LjNjLTI4LjgsMC01Ni0xNC4yLTU2LjYtNDcuMwoJYy0wLjgtNTIsNTguNi01NS43LDk1LjktNTUuN2g3LjV2LTIuMWMwLTE3LjItMTEuNC0yNi41LTMyLjgtMjYuNWMtMTUuNiwwLjEtMzAuNSw2LTQxLjksMTYuN2wtMjQuNC0yNC44CgljMTkuNi0xNi4zLDQ0LjQtMjUuMSw2OS44LTI0LjdDMzY5LjksMjYwLDM5MS4zLDI4Mi40LDM5MS4zLDMxNy45eiBNMzUwLjYsMzUyLjJoLTUuOWMtMjAsMC01NS4yLDEtNTUuMSwyMgoJYzAuMiwyOS42LDYxLDIwLjEsNjEtMTUuNUwzNTAuNiwzNTIuMnoiLz4KPHBhdGggY2xhc3M9InN0MCIgZD0iTTEwMzEuNCw0MDIuM2MwLjMtOS41LDguMi0xNi45LDE3LjYtMTYuNmM5LjUsMC4zLDE2LjksOC4yLDE2LjYsMTcuNmMtMC4zLDkuMy03LjksMTYuNi0xNy4xLDE2LjYKCWMtOS41LDAtMTcuMS03LjctMTcuMS0xNy4xQzEwMzEuNCw0MDIuNywxMDMxLjQsNDAyLjUsMTAzMS40LDQwMi4zeiBNMTA0OC41LDQyMy41YzExLjYtMC4yLDIxLTkuNywyMC44LTIxLjQKCWMtMC4yLTExLjYtOS43LTIxLTIxLjQtMjAuOGMtMTEuNSwwLjItMjAuOCw5LjUtMjAuOCwyMWMtMC4xLDExLjYsOS4zLDIxLjEsMjAuOSwyMS4yQzEwNDguMiw0MjMuNSwxMDQ4LjQsNDIzLjUsMTA0OC41LDQyMy41CglMMTA0OC41LDQyMy41eiBNMTA0NCw0MDRoNC4zbDYuNCwxMC41aDQuMWwtNi44LTEwLjdjMy42LTAuNCw2LjItMi40LDYuMi02LjdjMC00LjgtMi44LTYuOS04LjYtNi45aC05LjJ2MjQuM2gzLjdMMTA0NCw0MDR6CgkgTTEwNDQsNDAwLjl2LTcuNWg1YzIuNiwwLDUuMywwLjUsNS4zLDMuNmMwLDMuNy0yLjgsNC01LjksNEwxMDQ0LDQwMC45eiIvPgo8L3N2Zz4K">
+</a>
+</div>
+</header>
+<div class="backgroundText">
+<h1>
+Gartner.com
+</h1>
+<div class="description">
+<p class="p-intro" style="color: rgb(6,196,176);">To ensure a secure connection and verify you're human, please complete the validation process, if prompted.
+<br>
+</p>
+</div>
+<div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'y.Hx4t0MhOLcSR0vGZLCq3xR2JZL9NmbbL3tCm8s0q4-1793457400-1.2.1.1-QaTOFzqHBk8QSTlL9wLvgLmzMZYRC.Q1022I27VfErrsfBMuS0xZxiTiXX7lnYMw',cITimeS: '1793457400',cRay: 'a53364b3df67250b',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/en/newsroom/press-releases/2024-10-22-gartner-identifies-the-top-10-strategic-technology-trends-for-2025?__cf_chl_tk=iMyPaDOizO15qkXsxfIW2snz5f7O0ue4fnoIPDpOCtU-1793457400-1.0.1.1-mUBtPzFvYTO9GNsh1n8uJUjqs2h4EtxDoWpPJL2cOqw",cvId: '3',cZone: 'www.gartner.com',fa:"/en/newsroom/press-releases/2024-10-22-gartner-identifies-the-top-10-strategic-technology-trends-for-2025?__cf_chl_f_tk=iMyPaDOizO15qkXsxfIW2snz5f7O0ue4fnoIPDpOCtU-1793457400-1.0.1.1-mUBtPzFvYTO9GNsh1n8uJUjqs2h4EtxDoWpPJL2cOqw",md: '__hxcQzqBgjq9Yrpn7Yy279N1rst2sbsjh_mKuCh1Tc-1793457400-1.2.1.1-bZpW.0UaHtJG4sFDS5ilgHE_t_l6pk4esBIlvx1ATQ6VjDzhTFRUORDp8A5Bn3pot.4IsJ5ZVMvT1xekpJGPBxDoRRgWG9hz3Zc6fQhpI6klf9ZE2SEgHdhgMWt8WxCuJe.tIoyZrMXUy264l4k.vGnHsQVG65PvVUOwnZf6.ciJYJqp2KBjM5TZM3QWZN35yZF4oXvIw_5aUeeTxDCTUTchyUi_VQGN63eikgwKk8Oc5lZ88NIY0vuIi.47OTZtq9N58XplRMwiaVVcbTDmCgft9d_Od7cd0jNIC2jpEIby4cQPFeHtKvvZqUJW3GRDM6hj8O10kzGx2O2sBMUGww0o4G4Zo5tI_SK540I_UkPTpsca9Li4M7nDAH71Ao_Afsboz8Zc58Ouj10Zb1EX5b3pamPaGxXfnXR0jQH4wVnj.Nk0h5mZAMll42O1xIomX0ofFDR0_aFW37uwFZQxk6JNVbmuQEj1KFhjnFOsPwvmtTqpaBxx7iFv5lOjvQOWmA0l865.ZFJHRssrobHl1n0FdLaI13_Wgo3O0.QTZGB2z8guWJ_uAdLn3tGWCQ7irPwpem_x1fcwPs5FsBzZhPiRXVUBpfjkiW3nNO4m3cejmmfZomEWfo0CeRjGqf_lGojHg9_l_EV72YPPsDV1ni3S6_lqNJBlEjckPoMp0H2V3BuOGLXQPoyv5dZKXMzjK7D3kfKPSoagGyCGcsz6DV6pF0pAjbVBhQMynScuASqoCS.Z4MBZIN.LMZTiqZBuz_ygC5V0z4e8_fnznkkqbbFrUo0g_RwAr4kdBrtcLzXlFfxFUnKcZq86P5IBmWy3xQbh8ywMNN1bvvkrtEv5FxmwNROW22t8iYU6A0XLY3pos9hpARv1pov4NPHhGRIGvMTb08ZSfVBGLDivTF7c1BHsI26ueNqUNOQ9xZz0LeabAJFB6in6uR506d_9tdPpSqHZaYFD7lTROUTdXZ3Z8H7HnZ69LiarDp1_OFPqW_IDbYMek_Tv6TsdF7k9F30Cs2mldVJnsGxQuFDn.yaHVlfkWgFS1ycdUMtqxZgcZ3S91ufnUot_9oVpsHaK1butHb4y0A3bqGJ4DpArx2fMMEw3VW4qLr6RYm_qiQ7E2rT4sCzkd4Zvu38soMw7AgfgLi3wfWkfpP5tIVyCeJ0B0uve2EAm9xaTc1h49WmnCcfr2rqooZcr.slrWzbEIsRkaFhk2aOmIRY3fW1_EoF3aUeTPsHSeiQb.UGD4jeT_Ngk8PrdpZ2ramF905ri.eQIYvb7qfY5UCPDGlnc.FOehNWGpSx_JEIKms8dSlJrsps',mdrd: 'DvMjLjev7TdF1JMsJgOXdmabAJFTUq_WQaIxLk2VKkk-1793457400-1.2.1.1-.hqS.NVLhBufiiwoXCDHK.n8yYp_zCoWgb15lvEiO95Oc9mT04DYYQwMkHTgflzdj1QLEVRt__ysHia3mzvu_.ooUDzj.HbWSDHJlvkGKbOeQtUa6jyqZD7tRz88jCY_yTKTnF5q4uPf_fV3wPO6Soc4OZ75dI73n6T881YmKTeQWt9MKNJ9b8OnNtvR6.1f7HIbtqO6MmfQjMhNahrRxyUvHfMDDUYQAjauar0unK3n0UbeY3c04br1tXp.9g52nMBaOXpIdR0h9M423U5xgb7rJ44H5HZD13vtxzC7ezsbN08UbR0v4Z_CIALVNSOCz3J4IuaQvTXfCm10xPseZA',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a53364b3df67250b';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/en/newsroom/press-releases/2024-10-22-gartner-identifies-the-top-10-strategic-technology-trends-for-2025?__cf_chl_rt_tk=iMyPaDOizO15qkXsxfIW2snz5f7O0ue4fnoIPDpOCtU-1793457400-1.0.1.1-mUBtPzFvYTO9GNsh1n8uJUjqs2h4EtxDoWpPJL2cOqw"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script>
+</div>
+<footer>
+<p>
+Ray ID: <code>a53364b3df67250b</code>
+</p>
+</footer>
+</body>
+</html>

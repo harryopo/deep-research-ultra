@@ -1,0 +1,24 @@
+[channel] WebFetch
+[url] https://www.huawei.com/cn/news/2026/3/mwc-ai-solution
+[retrieved] 2026-10-31
+[output_verbatim_begin]
+以下为按要求提取的原文引用：
+
+1. AUTINOps与AI Agent数量：
+“华为已推出超过20个AI Agent，包括用于自主故障闭环的‘MBB故障Agent’和主动风险识别的‘风险处理Agent’等。”
+
+2. MBB故障Agent（自主故障闭环）表述：
+“包括用于自主故障闭环的‘MBB故障Agent’”
+
+3. 风险处理Agent表述：
+“主动风险识别的‘风险处理Agent’”
+
+4. 重新定义智能运维范式：
+“将网络运维将从传统‘工具辅助人’模式推进到‘专家+数字员工协同’的智能预测预防式运维，重新定义智能运维新范式。”
+
+5. 发布日期：
+“西班牙，巴塞罗那，2026年3月3日”
+
+补充（相关一句，供参考）：“重新定义运维新范式，加速迈向AN L4。”
+[output_verbatim_end]
+[note] 第 4 条引文首句『将网络运维将从』疑为通道抽取时的措辞瑕疵，账本未采信该条全文，仅采信第 1、5 条与『重新定义运维新范式，加速迈向AN L4。』。

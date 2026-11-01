@@ -1,0 +1,30 @@
+[channel] WebFetch (第 1 次)
+[url] https://middleware.io/blog/ai-sre-tools/
+[retrieved] 2026-10-31
+[output_verbatim_begin]
+**1) Datadog Bits AI — what it does**
+- "Bits AI is Datadog's autonomous incident investigation agent built directly into the Datadog platform."
+- "rapidly analyzes runbooks, telemetry, and change tracking data to separate signal from noise"
+- "Remediation capabilities in active development, including code fix generation through the Bits AI Dev Agent"
+
+**2) Explicit numbers**
+- Title discrepancy: "11 Best AI SRE Tools & Agents in 2026" (page header) vs "12 Best AI SRE Tools & Agents in 2026" (article body)
+- "Middleware reduced the time spent debugging and resolving issues by nearly 90%."
+- "auto-resolved more than 80% of production issues and achieved a detection-to-resolution rate above 90%"
+- "Prices start at $500 per 20 investigations/month"
+- "Reported customer results are 70% lower MTTR and 30 to 40% lower cloud spend."
+- "14 days free trial with unlimited data ingestion and then pay as you go."
+- "4,200+ engineers"
+- "This blog compares the 12 best AI SRE tools in 2026"
+
+**3) Definition of an AI SRE agent / difference from traditional AIOps**
+- "use large language models(LLMs) and observability data to detect anomalies, investigate root causes, and automate remediation"
+- "Traditional AIOps platforms correlate and display alert data. AI SRE agents act on it"
+- "generating or executing fixes rather than just surfacing information for a human to interpret."
+
+**4) Title, author, date**
+- Title: "12 Best AI SRE Tools & Agents in 2026"
+- Author: Sanjay Suthar
+- Date: "Updated 31 Oct 2026"
+[output_verbatim_end]
+[note] 该站为 Middleware（OpsAI 厂商）自有博客：对其自身产品的数字属厂商自述，对 Datadog 等竞品描述可视为独立第三方。

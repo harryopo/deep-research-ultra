@@ -1,0 +1,204 @@
+{
+  "claims": [
+    {
+      "id": "c-adoption-01",
+      "text": "AIOps 落地难点不在算法而在工程与组织：中培伟业行业稿称『落地的难点从来不在于算法本身，而在于数据治理、组织协同和量化评估这三道关卡。』【原文】；《软件学报》智能运维国标编制组论文同样指出落地实施障碍『一些运维基础较差的企业即使见到其他企业优秀的智能运维实践，也不知道从何处着手开始智能运维场景的落地。』【原文】，并列举运维数据质量不足、运维人员缺 AI 知识、与现有系统集成难三点。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=软件学报论文文献综述+中培伟业行业稿；数据源=zpedu.com(curl)、netman.aiops.org PDF(curl+pymupdf)；年份=2022(论文)/2026-07(稿); dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-02",
+      "text": "中小企业可用开源轻量栈落地 AIOps（必答①）：腾讯云开发者社区全栈选型文称其方案『兼顾中小企业轻量化部署与大型集群私有化运维场景』【原文】，技术栈为 Prometheus+Exporter 指标采集、Filebeat+Logstash 日志、SkyWalking 链路、InfluxDB/Elasticsearch 存储、孤立森林/3Sigma/LSTM 异常检测；51CTO 博客（baidu-serp 快照）同题佐证『本文详解AIOps在中小企业服务器运维中的轻量化落地实践,通过AI趋势分析、异常预测』【摘要】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=2篇中文技术实践稿；数据源=腾讯云开发者社区(curl)、51CTO(baidu-serp快照,原文反爬)；年份=2026-07/2026-07-02; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-03",
+      "text": "中国企业运维投入绝对值（必答②）：《软件学报》论文转引中国信通院行业调研称『近三年中，将近四成受访企业在运维方面年平均投资规模超5000万元。』【原文】——受访大型主体年均运维投资超 5000 万元人民币，与中小企业可负担区间形成两极。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=60家实施单位+12家厂商(银行/证券/保险/能源/运营商/制造/互联网/政府等)；数据源=软件学报论文转引CAICT调研；年份=2022; dual_source=false; same_underlying_survey=true"
+    },
+    {
+      "id": "c-adoption-04",
+      "text": "中国智能运维部署形态（必答③实践侧）：《软件学报》论文一手调研（60 家单位）显示平台建设方式『实施方智能运维平台采用自研、商购和共研占比分别是40%、36%和24%，其中41%的企业通过多个平台支撑智能运维场景落地，37%的企业建设了统一的智能运维平台。』【原文】；团队形态『配备专职运维研发团队的单位占所有单位的39%，配备虚拟团队的占37%，剩下的18%采用分散建设的方式。』【原文】，且『86%的单位运维研发人员占比低于25%，56%的单位运维研发人员占比在10%以下。』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=60家单位问卷；数据源=软件学报论文一手调研；年份=2022; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-05",
+      "text": "中国落地成熟度呈漏斗状：《软件学报》论文调研显示低难度规则类场景已普及『目前已经实现最多的五个运维场景（生产系统异常检测、运维行为审计、IP访问黑白名单、漏洞检测、威胁IP检测）大多是可以利用规则匹配方式实现的低难度运维场景，调研的60家单位中超过30家单位覆盖了这些场景。』【原文】，而高难度场景『（故障自愈、异常根因分析、投产变更智能授权、故障预测、故障影响分析）都是高难度场景，目前只有5-7家单位覆盖了这些场景。』【原文】；行业差异『互联网行业已实现的智能运维场景最多，达到93%，其次是银行和保险行业，达到61%；政府机构和制造商已实现的智能运维场景最少。』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=60家单位×28个场景勾选；数据源=软件学报论文一手调研；年份=2022; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-06",
+      "text": "成熟度模型定位：《软件学报》论文引 Gartner 2021 曲线称中国进度领先全球——『Gartner在2021发布的中国I&O自动化成熟度曲线中，智能运维已经跨过了通胀预期阶段的顶峰并处于下滑阶段。』【原文】，『智能运维平台可能会在2到5年内达到最终成熟的实质生产阶段，而国内智能运维技术成熟度相较于全球处于靠前位置，会更快地到达实质生产阶段。』【原文】（全球曲线为 5-10 年）。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2份Gartner 2021曲线(全球I&O自动化/中国ICT)；数据源=软件学报论文转引；年份=2021; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-07",
+      "text": "中小企业/中端市场适用性（必答①）与收益基准：TeamComputers 汇编报告称『AIOps has crossed the threshold from enterprise-only territory into the mid-market.』【原文】，但渗透率断层明显『18% of mid-market firms have any AIOps tooling deployed, vs. 67% of Fortune 500 (DataIntelo, 2025)』【原文】；收益绝对值『40–50% average MTTR reduction with AIOps vs. manual dispatch (Forrester / Research Square, 2025)』【原文】、自动化后『Cost per service ticket $75–$600 (L1–L3) $0.50–$5 (automated) Up to 95% lower』【原文】。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=该报告汇编Forrester/Research Square、DataIntelo、Mizo/Lorikeet、Uptime Institute 2025-26数据；数据源=TeamComputers(MSP厂商博客,二手汇编)；年份=2025-2026; dual_source=false; same_underlying_survey=true"
+    },
+    {
+      "id": "c-adoption-08",
+      "text": "企业级 AIOps 采用成本绝对值（必答②）：Stackpick 定价页载 ServiceNow ITOM『Enterprise Custom pricing (typically ~$8,000-$25,000+/year); three tiers: ITOM Visibility, ITOM Professional, ITOM AIOps Enterprise』【原文】（第三方口径）；Digitate 官方定价页确认按量模式『No separate agent license. You pay the base capability price + AI Assist usage when the agent reasons.』【原文】——海外企业级 AIOps 平台典型年费 $8,000-$25,000+ 起步，另有按事件/节点计价的 SaaS 形态。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=第三方定价聚合站1+厂商官方定价页1；数据源=stackpick.net(curl,转述口径)+digitate.com(curl,官方)；年份=2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-09",
+      "text": "SaaS AIOps 按量定价样本（Digitate ignio 官方页，必答②）：『Event Management $0.10/event → $0.90 / insight assist』【原文】、『Incident Management $2.00/incident → $0.90 / insight assist & $15.00 / resolution assist』【原文】、『Proactive Problem Mgmt for Ticketless Ops $6.00/node/mo』【原文】、『Cloud Cost Optimization 3% of spend』【原文】——事件 $0.10/条、工单 $2.00/单、节点 $6.00/月、云成本优化抽支出 3%。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=厂商官方定价页现行价；数据源=digitate.com/pricing(curl)；年份=2026(页面现行); dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-10",
+      "text": "中国市场规模叙事（必答③，未复核）：华为云社区选型文（实为嘉为蓝鲸软文）称『据公开数据，2026年中国AIOps软件市场规模将突破1028.5亿元，同比增速维持45%高位』【未复核】，并称『Gartner同期调研显示，国内企业AIOps工具渗透率从2025年的28%跃升至63%，故障平均修复时间（MTTR）从42.8分钟压缩至7.6分钟』【未复核】；其部署节奏承诺『嘉为蓝鲸采用渐进式落地，Lv1-Lv2场景1-2周上线；Lv3人机协同1-3个月』【未复核】。该文数字未注明来源，与《软件学报》转引 IDC 口径（全球 ITOA 软件 2021-2025 CAGR 9.8%）存在量级张力，仅登记不作采信。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.3,
+      "status": "pending",
+      "scope": "样本=单篇社区软文；数据源=华为云社区(WebFetch,curl直连失败000)；年份=2026; dual_source=false; same_underlying_survey=false; conflict=与netman论文转引IDC口径(ITOA软件2021-2025 CAGR 9.8%)量级张力，未经复核仅登记"
+    },
+    {
+      "id": "c-adoption-11",
+      "text": "落地方法论与国标框架：《软件学报》AIOps-OSA 框架『本框架以智能运维场景作为切入点，设立了以下智能运维场景实现与迭代优化过程中的关键流程』【原文】（需求分析→场景构建→应用实施→效果评估四步闭环），目标『围绕质量可靠、安全可控、效率提升、成本降低的运维目标，不断迭代提高运维智能化程度。』【原文】；选型侧『用户方选择厂商的因素主要包括四个方面：（1）具有清晰可落地的智能运维体系建设咨询规划能力（23%）；（2）具有智能运维领域丰富的项目实施经验（23%）；（3）配备专业背景强、技术能力精深且供给充足的实施人员（18%）；（4）具有运维数据治理和运维数据管理能力（15%）。』【原文】——市场缺有体系落地经验的厂商。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=60家单位+12家厂商调研；数据源=软件学报论文(智能运维国家标准编制组AIOps-OSA框架)；年份=2022; dual_source=false; same_underlying_survey=false"
+    },
+    {
+      "id": "c-adoption-12",
+      "text": "告警收敛与容量优化量化案例（匿名）：中培伟业行业稿载『某金融企业在实施告警收敛后，日均告警数量从一万二千条下降到八百条左右，运维人员的有效处置时间从原来的百分之三十提升到百分之七十五以上。』【原文】，容量预测『合理实施后可提升资源利用率到百分之六十至七十的区间。』【原文】（原低于 40%）。匿名案例主体未复核。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=单篇行业稿匿名案例；数据源=zpedu.com中培伟业(curl)；年份=2026-07-16; dual_source=false; same_underlying_survey=false"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-adoption-01",
+      "url": "https://www.zpedu.com/it/itgl/40206.html",
+      "title": "AIOps从概念到落地：运维成本优化与效率提升的量化分析（中培伟业官网IT资讯；raw/adoption-01.txt）",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-adoption-01",
+      "url": "https://netman.aiops.org/wp-content/uploads/2023/03/2.-mt008.pdf",
+      "title": "智能运维的实践：现状与标准化（软件学报论文，包航宇等：建行运营数据中心/清华/必示科技/智能运维国家标准编制组；raw/adoption-08.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-02",
+      "url": "https://developer.cloud.tencent.com/article/2708646",
+      "title": "企业级AIOps智能运维全栈技术选型与落地实践（腾讯云开发者社区；raw/adoption-07.txt）",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-adoption-02",
+      "url": "https://blog.51cto.com/u_15702012/14732401",
+      "title": "AIOps 落地实战：用 AI 重构服务器运维全流程（51CTO博客；原文页反爬，引文取自baidu-serp通道快照 raw/adoption-02.txt）",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-adoption-03",
+      "url": "https://netman.aiops.org/wp-content/uploads/2023/03/2.-mt008.pdf",
+      "title": "智能运维的实践：现状与标准化（软件学报论文，转引CAICT行业调研；raw/adoption-08.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-04",
+      "url": "https://netman.aiops.org/wp-content/uploads/2023/03/2.-mt008.pdf",
+      "title": "智能运维的实践：现状与标准化（软件学报论文，60家单位一手问卷调研；raw/adoption-08.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-05",
+      "url": "https://netman.aiops.org/wp-content/uploads/2023/03/2.-mt008.pdf",
+      "title": "智能运维的实践：现状与标准化（软件学报论文，28个场景实现度统计；raw/adoption-08.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-06",
+      "url": "https://netman.aiops.org/wp-content/uploads/2023/03/2.-mt008.pdf",
+      "title": "智能运维的实践：现状与标准化（软件学报论文，转引Gartner 2021成熟度曲线；raw/adoption-08.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-07",
+      "url": "https://teamcomputers.com/blog/aiops-roi-automation-report-2026/",
+      "title": "AIOps ROI & Automation Report 2026（TeamComputers博客，汇编Forrester/DataIntelo等第三方数据；raw/adoption-04.txt）",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-08",
+      "url": "https://stackpick.net/pricing/servicenow-itom/",
+      "title": "ServiceNow ITOM Pricing 2026（Stackpick定价聚合页；raw/adoption-03.txt）",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-08",
+      "url": "https://digitate.com/pricing/",
+      "title": "Digitate Pricing: ignio capability based pricing（厂商官方定价页；raw/adoption-06.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-09",
+      "url": "https://digitate.com/pricing/",
+      "title": "Digitate Pricing: ignio capability based pricing（厂商官方定价页；raw/adoption-06.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-10",
+      "url": "https://bbs.huaweicloud.cn/blogs/482384",
+      "title": "2026年企业AIOps平台选型指南（华为云社区，嘉为蓝鲸软文性质；WebFetch通道存档 raw/adoption-05.txt）",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-11",
+      "url": "https://netman.aiops.org/wp-content/uploads/2023/03/2.-mt008.pdf",
+      "title": "智能运维的实践：现状与标准化（软件学报论文，AIOps-OSA国标框架；raw/adoption-08.txt）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-12",
+      "url": "https://www.zpedu.com/it/itgl/40206.html",
+      "title": "AIOps从概念到落地：运维成本优化与效率提升的量化分析（中培伟业官网IT资讯，匿名金融企业案例；raw/adoption-01.txt）",
+      "tier": 2
+    }
+  ]
+}

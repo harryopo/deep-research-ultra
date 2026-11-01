@@ -1,0 +1,12 @@
+WebFetch output | URL: https://www.gartner.com/en/documents/5398763 | channel: WebFetch | date: 2026-10-31
+1) Title: "Solution Criteria for AIOps Platforms"
+
+2) Published: 01 May 2024
+
+3) Verbatim quotes (each under 125 characters, with brief context between):
+
+The summary states that AIOps platforms "analyze telemetry and event streams to transform data into meaningful patterns and enable proactive responses" and that these responses "reduce toil and overhead."
+
+On evaluation guidance, it says I&O professionals should "use the criteria in the attached spreadsheet to evaluate the capabilities of AIOps platforms."
+
+Key findings include that the platforms are "defined by five characteristics: cross-domain ingestion of events, topology generation, event correlation," plus incident identification and remediation augmentation. Another finding notes they "ingest and unify the events and telemetry across almost every monitoring domain." The summary text is cut off mid-sentence ("By learning the human..."), and the full document is gated behind client login.

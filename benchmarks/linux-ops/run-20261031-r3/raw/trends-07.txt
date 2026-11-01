@@ -1,0 +1,12 @@
+# raw 存档 - deep-research-ultra 趋势判断分片 (trends)
+# 通道: curl GET (channel=archive 一致, B9)
+# URL: https://www.itu.int/rec/T-REC-Y.3550/en
+# 抓取: 2026-10-31 (本会话), HTTP 200
+# 上游HTML: scratch/trends-itu.html
+# 引文窗口按锚点抽取, 空白规范化(标签剥离), 文字未改写
+
+===== [1] Y.3550 标题+状态 (c-trends-09) =====
+Y.3550�:�Cloud computing - Requirements for artificial intelligence based cloud service development and operation management  |  �  |  Fran�ais �  |  Espa�ol  |  �  |  �  |  Home  |  : ITU-T  |  : Publications  |  : Recommendations  |  : Y�Series  |  : Y.3550  |  Recently posted �-�  |  Search Recommendations  |  �  |  �  |  Y.3550�:�Cloud computing - Requirements for artificial intelligence based cloud service development and operation management  |  �  |  Recommendation Y.3550  |  In force components  |  Number  |  Title  |  Status  |  Y.3550 (12/23)  | �  |  Cloud computing - Requirements for artificial intelligence based cloud service dev
+
+===== [2] In force + 页面更新日期 (c-trends-09) =====
+ents for artificial intelligence based cloud service development and operation management  |  �  |  Recommendation Y.3550  |  In force components  |  Number  |  Title  |  Status  |  Y.3550 (12/23)  | �  |  Cloud computing - Requirements for artificial intelligence based cloud service development and operation management  |  �  |  In force  |  � |  Top �-�  |  Feedback �-�  |  Contact us �-�  |  Copyright � ITU �2008�All Rights Reserved | Contact for this page :�  |  ITU-T

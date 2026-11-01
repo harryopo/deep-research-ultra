@@ -1,0 +1,18 @@
+RAW 留档（对应 ledger/claims: c-baseline-06）
+[检索会话] linux-ops/run-20261031-r3  [留档日期] 2026-10-31
+[说明] 通道A=curl HTML→正文摘录（dev.to）；通道B=research.py SERP 快照（github.com 本机网络不可达，仅存快照）
+======================================================================
+[SOURCE-A] url=https://dev.to/sreekanth_kuruba_91721e5d/linux-troubleshooting-workflow-for-beginners-a-step-by-step-guide-427c
+[EXCERPT-1 方法论]
+...bleshooting workflow That's no longer just a collection of Linux commands. It's a practical foundation for understanding how Linux systems work and how to troubleshoot them with confidence. Remember: Good engineers don't memorize every command. They know how to investigate problems, gather evidence, and find the root cause. The best way to improve at troubleshooting is simple: Break things in a safe environment. Fix them. Learn from them. That's where real learning happens. Thank you for following this Linux Beginn...
+
+[EXCERPT-2 排障流程]
+...er into one practical troubleshooting workflow that's used in real Linux and DevOps environments. Quick Troubleshooting Workflow Observe ↓ Check System Health ↓ Identify Problem Type ↓ Read Logs ↓ Verify Service ↓ Check Network ↓ Check Disk ↓ Recent Changes ↓ Find the Root Cause ↓ Apply the Fix Enter fullscreen mode Exit fullscreen mode Keep this workflow in mind as you read through the guide. Step 0: Observe Before You Change Anything Before running a sin...
+
+[SOURCE-B]
+[CHANNEL] research.py JSON 输出（baidu/sogou/duckduckgo SERP 快照） engine=duckduckgo
+[TITLE] BladimirF7/linux-operations-toolkit - GitHub
+[URL] https://github.com/BladimirF7/linux-operations-toolkit
+[DATE] 
+[SNIPPET-VERBATIM]
+Linux Operations Toolkit Linux operational tooling, infrastructure automation scripts, troubleshooting workflows, system hardening practices, and operational engineering procedures.

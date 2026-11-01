@@ -1,0 +1,5 @@
+# SOURCE_URL https://github.com/usepr/eva ; FETCHED 2026-10-31 ; EXCERPT=repo page <title>/<meta og:description> verbatim
+<title>GitHub - usepr/eva: 单文件智能体，Single-file zero-dependency AI agent for Linux/Windows ops · GitHub</title>
+<meta name="description" content="单文件智能体，Single-file zero-dependency AI agent for Linux/Windows ops - usepr/eva"
+<meta property="og:title" content="GitHub - usepr/eva: 单文件智能体，Single-file zero-dependency AI agent for Linux/Windows ops"
+<meta property="og:description" content="单文件智能体，Single-file zero-dependency AI agent for Linux/Windows ops - usepr/eva"

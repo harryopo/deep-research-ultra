@@ -632,15 +632,18 @@ class ResearchLedger:
         """
         sess = self.root.parent if self.root.name == 'ledger' else self.root
         sess = Path(sess).resolve()
+        root_resolved = Path(self.root).resolve()
         # v6.115：resolve 防相对路径（--session ./ledger）下 sess.name 为空串——
-        # session_id 落成 ""，run 可追溯性全靠目录名硬撑（R2 基准实跑审计发现）
+        # session_id 落成 ""，run 可追溯性全靠目录名硬撑（R2 基准实跑审计发现）。
+        # v6.116 回归修正：root 也要同口径 resolve，否则 relative_to 抛
+        # "'ledger' is not in the subpath of ..."（R3 基准实跑当场抓到）。
         marker = sess / 'session.json'
         if marker.exists():
             return
         marker.write_text(json.dumps({
             'session_id': sess.name,
             'started_at': datetime.now().isoformat(timespec='seconds'),
-            'ledger_dir': self.root.relative_to(sess).as_posix(),
+            'ledger_dir': root_resolved.relative_to(sess).as_posix(),
         }, ensure_ascii=False), encoding='utf-8')
 
     def require(self) -> 'ResearchLedger':

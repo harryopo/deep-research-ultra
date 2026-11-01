@@ -1,0 +1,127 @@
+{
+  "dimension": "趋势判断：Agent 时代 Linux 运维未来 2-3 年技术走向与建议",
+  "perspective": "domain_expert",
+  "session": "run-20261031-r3",
+  "created": "2026-10-31",
+  "notes": "检索通道：research.py（duckduckgo/baidu-serp/bing-html 各有结果；sogou-weixin 原始词与备选词两轮均 0 结果，按规程以宿主 WebSearch 补位并注明）。核取通道：curl 直抓 8 个页面（HTTP 200）存 scratch/trends-*.html 并程序化抽取引文窗口；gartner.com 两个新闻稿 URL curl 均 403、WebFetch 404，其引文改经宿主 WebSearch 通道核取并标【未复核】；cloud.google.com curl 000/WebFetch 超时不可达，其内容仅存补位记录（raw/trends-09.txt）未进引文。raw 编号见各 source 的 raw 字段，引文通道=存档通道（B9）。预测类条目均注明预测者与时间；canary 未落盘。",
+  "claims": [
+    {
+      "id": "c-trends-01",
+      "text": "Gartner〔Agentic AI〕核心预测（2024-10 随 Top 10 Strategic Technology Trends for 2025 宣布，2025-06-25 官方新闻稿复述）：到 2028 年至少 15% 的日常工作决策将由〔Agentic AI〕自主作出。Gartner 原句经宿主 WebSearch 核取（gartner.com 原文页本环境 403/404 不可达，【未复核】）：『By 2028, at least 15% of day-to-day work decisions will be made autonomously through agentic AI, up from 0% in 2024.』；嘉为蓝鲸 2026 选型指南转述为『Gartner预测，到2028年15%的运维领域决策将由AI智能体自主执行。这意味着平台是否具备智能体开发和编排能力，将直接影响未来2-3年的运维智能化演进空间。』【原文】。预测者=Gartner，时间=2024-10 宣布/2025-06 复述。conflict：第三方转述把 Gartner 的〔day-to-day work decisions〕（日常工作决策）窄化为〔运维领域决策〕，口径漂移，15% 数字本身一致。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=Gartner 官方新闻稿（WebSearch 通道核取）+嘉为蓝鲸选型指南 1 篇；数据源=gartner.com、canway.net；年份=2024-2026; dual_source=true; same_underlying_survey=false; conflict=转述口径漂移（work decisions vs 运维领域决策）"
+    },
+    {
+      "id": "c-trends-02",
+      "text": "Gartner 2025-06-25 官方新闻稿〔Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027〕：预测者=Gartner，时间=2025-06-25。经宿主 WebSearch 核取：该新闻稿预测超过 40% 的〔Agentic AI〕项目将在 2027 年底前取消，并警告〔agent washing〕正在推高市场（约 130 款声称具备〔Agentic AI〕能力的厂商产品大多缺乏真正自主性），同时复述 15% 自主决策预测【未复核——原文页 gartner.com 本环境 curl 403/WebFetch 404，仅 WebSearch 通道可及】。LinkedIn 分析（Rajesh Parikh）同引 15% 预测并附 Gartner 另一预测『33% of enterprise software will include agentic AI』（2028 年，自 2024 年 <1% 起步）【未复核】。对 Linux 运维的含义：未来 2-3 年〔Agentic Ops〕落地将伴随高淘汰率，选型须甄别真自主执行与贴牌能力。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=Gartner 新闻稿（WebSearch 摘要）+LinkedIn 分析 1 篇（WebSearch 摘要）；数据源=gartner.com、linkedin.com；年份=2025-2026; dual_source=true; same_underlying_survey=false; conflict=无（两源对 Gartner 数字转述一致）；限制=原始页面均未直接核取"
+    },
+    {
+      "id": "c-trends-03",
+      "text": "〔Agentic OPS〕提法的中文社区样本与运维三阶段时间线：华为云社区〔乐维社区〕2026-09-16 文章标题即拼作『2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路』（标题原文拼写为 Agnetic、正文用〔Agentic OPS〕，照抄未改）。摘要：『进入2026年，以大语言模型（LLM）为核心的运维智能体（Ops Agent）正在重塑IT运维的工作方式。』【原文】。演进时间线：『过去十年，IT运维经历了三个明显的阶段：』『传统运维（2015-2019）：以监控告警和人工处理为主，运维人员被动响应，告警风暴和人工误操作是常态。』『自动化运维（2020-2023）：脚本化、平台化运维工具普及，CI/CD、自动化巡检、批处理作业成为标配，但自动化能力彼此孤立。』『智能运维（2024-2026）：AIOps从概念走向落地，尤其在大模型爆发后，运维智能体（AIOps Agent）成为最炙手可热的赛道。』【原文】。产品形态类型三：『监控+CMDB+Agentic OPS的一体化平台 将监控数据、配置管理数据库（CMDB）与智能体原生打通，形成一个具有记忆和上下文理解能力的智能运维体。』【原文】。该文并引述『中国信通院等机构发布的智能运维成熟度模型判断，2026年正是大部分企业从“L2-局部智能”向“L3-全局智能”跨越的关键窗口期。』【原文——信通院原始成熟度模型文件未直接核取，属第三方转述】。预测者=厂商社区（乐维），时间=2026-09-16。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=华为云社区文章 1 篇；数据源=bbs.huaweicloud.com；年份=2026; dual_source=false; same_underlying_survey=false; note=〔Agentic OPS/Agnetic OPS〕术语出处为厂商社区层面而非权威标准文本；信通院引述未回源"
+    },
+    {
+      "id": "c-trends-04",
+      "text": "自主运维阶段人的角色转变（两作品互证）：NeuBird 市场指南（2026-04-17 发布、2026-10 更新）把 AI SRE 演进划为三段，前段『AI-assisted SRE (2022-2024): LLM-based copilots that help engineers investigate by summarizing incidents, suggesting next steps, and drafting postmortems. Humans still drive the investigation.』，当前段『Autonomous AI SRE (2024-present): AI agents that investigate incidents end-to-end, trace causal chains across services, and propose or execute remediations. Humans shift from investigators to approvers.』【原文】；华为云社区文章同样把〔自主故障修复（闭环运维）〕列为『这是2026年最前沿的方向。运维智能体不仅发现问题，还能自主执行恢复操作』，并强调『自主修复需要严格的“安全围栏”策略，包括权限控制、操作审计、人工审批门禁等，确保智能体“敢做事但不出事”。』【原文】。两作品从不同市场一致给出：人从调查者转向审批者/门禁持有者。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2 篇厂商分析；数据源=neubird.ai、bbs.huaweicloud.com；年份=2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-trends-05",
+      "text": "SRE 团队〔Agentic AI〕上生产意向（LogicMonitor〔SRE Report 2026〕数据，经 Mezmo 2026-06-22 市场图谱转述，同一调研记单源）：『More than half of SRE professionals plan to deploy agentic AI systems in production within the next 12 months, according to the SRE Report 2026 from LogicMonitor, which surveyed 418 practitioners during July and August 2025.』【原文】；Mezmo TL;DR 概括『More than half of SRE teams plan to deploy agentic AI in production within 12 months, more than double last year's confidence, per the SRE Report 2026 .』【原文】。预测者=LogicMonitor 调研（n=418，2025-07/08 施测），转述时间=2026-06-22。含义：未来 12 个月（即 2026-2027 窗口）为 Agent 运维从试点到生产的落地期。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=LogicMonitor SRE Report 2026（n=418，经 Mezmo 转述）；数据源=mezmo.com；年份=2025-2026; dual_source=false; same_underlying_survey=true（同一文章 TL;DR 与正文引用同一调研；LogicMonitor 原始报告未直接核取）"
+    },
+    {
+      "id": "c-trends-06",
+      "text": "AI SRE 市场结构判断（Mezmo，2026-06-22）：『The market has split into four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses.』【原文】；『every major observability incumbent has now shipped an AI SRE agent』【原文】；规模预测引自 Metavert 分析师：『The agentic AI market is projected to reach $93 billion by 2030 at a 65.5% compound annual growth rate, which analysts at Metavert call the fastest-growing enterprise software segment ever recorded .』【原文】。预测者=Metavert（经 Mezmo 转述），时间=2026-06-22。NeuBird 同期对市场分层的独立描述（legacy observability 加装 AI / 告警关联但不诊断 / AI-native 自主调查平台三层）与之互证。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=Mezmo 市场图谱 1 篇+NeuBird 分层描述；数据源=mezmo.com、neubird.ai；年份=2026; dual_source=false; same_underlying_survey=false; note=规模数字 $93B/65.5% 为转述【未复核】，Metavert 原始报告未核取"
+    },
+    {
+      "id": "c-trends-07",
+      "text": "岗位技能结构：AI 增强而非替代 SRE（两作品互证）。NovelVista SRE 趋势文（作者 Mr.Vikas Sharma，更新于 2026-01-16）FAQ：『No, SRE will not be replaced by AI. While AI can enhance the efficiency of certain tasks like incident detection, scaling, and automation, human SREs are still essential for complex decision-making, system design, and strategic improvement. AI tools will augment SREs, allowing them to focus on higher-level problem-solving, continuous improvements, and ensuring reliability across increasingly complex systems.』【原文】；NeuBird 同期判断人的角色从调查者转为审批者（Humans shift from investigators to approvers，见 c-trends-04）【原文】。技能结构含义：重复性 toil 处置被自动化压缩，复杂决策、系统设计与审批/治理类技能权重上升。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2 篇厂商/培训方文章；数据源=novelvista.com、neubird.ai；年份=2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-trends-08",
+      "text": "中国 AI 智能体市场规模预测（预测者=科智咨询等联合白皮书，时间=2026-04-22，经发现报告转述页核取）：白皮书署名『中国通信工业协会数据中心委员会&中国指挥与控制学会情报与智能认知专业委员会&科智咨询』【原文】；『中国AI智能体市场规模爆发式增长，预计2026年将达到449亿元，2029年突破3320亿元。增长驱动因素包括模型能力跃升、开源生态繁荣、产业需求侧场景爆发、政策红利释放。』【原文——对白皮书原件为【未复核】】；政策信号『2026年政府工作报告首次将“智能体”写入，标志着其发展上升为国家战略重点方向。』【原文】。同页另列『AI赋能数字基础设施：ICT智能体的技术突破与建设指南 H3C&中国信通院 2026-07-15』【原文】。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=发现报告转述页 1 条（白皮书 PDF 原件未直接核取）；数据源=fxbaogao.com；年份=2026; dual_source=false; same_underlying_survey=false; note=市场规模数字为转述页摘录"
+    },
+    {
+      "id": "c-trends-09",
+      "text": "标准时间线交叉参照（任务注：ITU-T Y.3550 标准页第一轮已一手核实，本轮 curl 复核）：itu.int 标准页载『Y.3550: Cloud computing - Requirements for artificial intelligence based cloud service development and operation management』；『Recommendation Y.3550 | In force components | Number | Title | Status | Y.3550 (12/23)』状态为『In force』；页面标注『Updated : 2024-03-06』【原文】。含义：AI 支撑的云服务开发与运维管理（AI based ... operation management）已有国际建议书在役（12/2023 版），为〔AI-based operations and management〕类趋势提供可复核的标准化时间锚点；预测不当事实使用。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "样本=itu.int 标准页 1 页（curl 一手核取）；数据源=itu.int；年份=2023-2024; dual_source=false; same_underlying_survey=false; note=标准状态事实，非预测"
+    },
+    {
+      "id": "c-trends-10",
+      "text": "落地现状与趋势落差（嘉为蓝鲸 2026 选型指南，厂商转述口径，两处数字【未复核】）：『Gartner 2026年初发布的IT运营成熟度调查显示，全球员工超1000人的企业中，已有56%部署或正在试点AIOps平台，相较2023年的28%实现翻倍。』『IDC的调研揭示了一个值得警惕的现实：在宣称“已应用AIOps”的企业中，真正实现“AI驱动的自动化闭环处置”的比例不足15%，多数仍停留在告警研判辅助或智能报表阶段。』【原文】。两条转述数字（56%/28%、不足 15%）未获 Gartner/IDC 原始报告印证；且此 15%（闭环处置企业占比）与 c-trends-01 的 15%（Gartner 自主决策占比）不同口径，注意避免混同。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=嘉为蓝鲸选型指南 1 篇；数据源=canway.net；年份=2026; dual_source=false; same_underlying_survey=false; note=厂商转述数字未回源；15% 与 Gartner 15% 不可混同（不同口径）"
+    },
+    {
+      "id": "c-trends-11",
+      "text": "〔2026 拐点年〕判断（三作品互证，均为厂商/社区口径，非中立调研）：Mezmo 设专节『Why 2026 is the inflection year for AI SRE』【原文】；华为云社区文章把自主闭环修复定位为『这是2026年最前沿的方向』【原文】；嘉为蓝鲸称『2026年运维领域的关键趋势之一是“Agentic AI”——AI智能体从辅助工具演进为可自主执行运维操作的数字员工。』【原文】。三方时间判断一致：2026 年为自主智能体运维从试点走向生产的关键年，落地节奏判断可与 c-trends-05 的 12 个月生产部署意向互参。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=3 篇厂商/社区分析；数据源=mezmo.com、bbs.huaweicloud.com、canway.net；年份=2026; dual_source=true; same_underlying_survey=false; note=均为厂商口径"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-trends-01", "url": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html", "title": "2026 AIOps 平台选型指南（嘉为蓝鲸）", "tier": 3, "raw": "raw/trends-01.txt"},
+    {"claim_id": "c-trends-01", "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-2027", "title": "Gartner Predicts Over 40% of Agentic AI Projects Will Be Scrapped by 2027 (2025-06-25, 宿主 WebSearch 通道核取, 原页 403)", "tier": 1, "raw": "raw/trends-08.txt"},
+    {"claim_id": "c-trends-02", "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-2027", "title": "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027 (2025-06-25, WebSearch 通道)", "tier": 1, "raw": "raw/trends-08.txt"},
+    {"claim_id": "c-trends-02", "url": "https://www.linkedin.com/pulse/why-gartners-agentic-ai-predictions-miss-real-story-rajesh-parikh-cfule", "title": "Why Gartner's Agentic AI Predictions Miss the Real Story (Rajesh Parikh, LinkedIn, WebSearch 摘要)", "tier": 4, "raw": "raw/trends-08.txt"},
+    {"claim_id": "c-trends-03", "url": "https://bbs.huaweicloud.com/blogs/e4485c5ad6cc4ee8b789e1cdf28d8647", "title": "2026年运维智能体（Agnetic OPS）全面解析：从ChatOps到自主运维的进化之路（乐维社区，2026-09-16，华为云社区）", "tier": 3, "raw": "raw/trends-02.txt"},
+    {"claim_id": "c-trends-04", "url": "https://neubird.ai/blog/top-ai-sre-tools", "title": "Top 20 AI SRE Tools in 2026: The Complete Guide (NeuBird, 2026-04-17, updated Oct 2026)", "tier": 3, "raw": "raw/trends-04.txt"},
+    {"claim_id": "c-trends-04", "url": "https://bbs.huaweicloud.com/blogs/e4485c5ad6cc4ee8b789e1cdf28d8647", "title": "2026年运维智能体（Agnetic OPS）全面解析（乐维社区，2026-09-16）", "tier": 3, "raw": "raw/trends-02.txt"},
+    {"claim_id": "c-trends-05", "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer", "title": "The 2026 AI SRE Market Map: Agents, Harnesses, and the Data Layer (Mezmo, 2026-06-22)", "tier": 3, "raw": "raw/trends-03.txt"},
+    {"claim_id": "c-trends-06", "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer", "title": "The 2026 AI SRE Market Map (Mezmo, 2026-06-22)", "tier": 3, "raw": "raw/trends-03.txt"},
+    {"claim_id": "c-trends-07", "url": "https://www.novelvista.com/blogs/devops/future-of-sre-challenges-in-cloud-native-era", "title": "Future of SRE: Trends, Challenges, and What's Next in 2026 (NovelVista, Mr.Vikas Sharma, updated 2026-01-16)", "tier": 3, "raw": "raw/trends-05.txt"},
+    {"claim_id": "c-trends-07", "url": "https://neubird.ai/blog/top-ai-sre-tools", "title": "Top 20 AI SRE Tools in 2026 (NeuBird, humans shift to approvers)", "tier": 3, "raw": "raw/trends-04.txt"},
+    {"claim_id": "c-trends-08", "url": "https://www.fxbaogao.com/detail/5399901", "title": "AI智能体赋能行业决策：趋势与实践白皮书（2026）（中国通信工业协会数据中心委员会&中国指挥与控制学会情报与智能认知专业委员会&科智咨询，2026-04-22，发现报告转述页）", "tier": 4, "raw": "raw/trends-06.txt"},
+    {"claim_id": "c-trends-09", "url": "https://www.itu.int/rec/T-REC-Y.3550/en", "title": "ITU-T Y.3550: Cloud computing - Requirements for artificial intelligence based cloud service development and operation management (In force, 12/23)", "tier": 1, "raw": "raw/trends-07.txt"},
+    {"claim_id": "c-trends-10", "url": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html", "title": "2026 AIOps 平台选型指南（嘉为蓝鲸，Gartner 56%/IDC 不足15% 转述）", "tier": 3, "raw": "raw/trends-01.txt"},
+    {"claim_id": "c-trends-11", "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer", "title": "The 2026 AI SRE Market Map (Mezmo, Why 2026 is the inflection year)", "tier": 3, "raw": "raw/trends-03.txt"},
+    {"claim_id": "c-trends-11", "url": "https://bbs.huaweicloud.com/blogs/e4485c5ad6cc4ee8b789e1cdf28d8647", "title": "2026年运维智能体（Agnetic OPS）全面解析（乐维社区）", "tier": 3, "raw": "raw/trends-02.txt"},
+    {"claim_id": "c-trends-11", "url": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html", "title": "2026 AIOps 平台选型指南（嘉为蓝鲸）", "tier": 3, "raw": "raw/trends-01.txt"}
+  ]
+}

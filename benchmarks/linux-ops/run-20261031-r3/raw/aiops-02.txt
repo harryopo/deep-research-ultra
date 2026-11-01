@@ -1,0 +1,20 @@
+WebFetch output | URL: https://axiometica.com/blog/gartner-magic-quadrant-aiops-platforms-2026 | channel: WebFetch | date: 2026-10-31
+1) Title and publication date
+Title: "Gartner Magic Quadrant for AIOps Platforms 2025-2026: What It Measures and What It Misses"
+Date: July 23, 2026 (7 min read, categorized as Analyst Research)
+
+2) Verbatim sentences naming Leaders (each under 125 characters)
+- "Leader IBM Cloud Pak for AIOps"
+- "IBM holds a Leader position in the 2025 Gartner Magic Quadrant for AIOps Platforms."
+- "Dynatrace holds a consistent Leader position in the Gartner Magic Quadrant for AIOps"
+- "What the public record confirms is that the Leader quadrant in 2025 is anchored by IBM and Dynatrace."
+
+3) History of the Magic Quadrant
+No such content exists on this page. The post contains no sentences about when the report was first published, whether it was discontinued or revived, or any relation to an Observability Magic Quadrant. It only notes: "Gartner does not publish the quadrant publicly, but vendors are permitted to announce their placement."
+
+4) Verbatim sentences about what AIOps platforms (and the quadrant) measure
+- "The horizontal axis measures Completeness of Vision - how well a vendor understands where the market is going"
+- "The vertical axis measures Ability to Execute - product quality, customer experience, sales viability, and operational performance in practice."
+- "Gartner's evaluation criteria for AIOps include event correlation, noise reduction, root cause analysis, and anomaly detection."
+
+Note: The page does not state what AIOps platforms themselves measure, only the Magic Quadrant's evaluation criteria - the full weightings are described as unpublished proprietary scoring.

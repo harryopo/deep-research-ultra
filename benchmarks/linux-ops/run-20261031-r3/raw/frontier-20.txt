@@ -1,0 +1,54 @@
+# Crossref bibliographic search for 2504.20462 TAMO ; FETCHED 2026-10-31 ; verbatim JSON items
+[
+ {
+  "DOI": "10.1109/tsc.2025.3629066",
+  "title": [
+   "TAMO:Fine-Grained Root Cause Analysis via Tool-Assisted LLM Agent With Multi-Modality Observation Data in Cloud-Native Systems"
+  ],
+  "container-title": [
+   "IEEE Transactions on Services Computing"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     11
+    ]
+   ]
+  },
+  "type": "journal-article"
+ },
+ {
+  "DOI": "10.2139/ssrn.7334959",
+  "title": [
+   "Developing a Framework for Automated Root-Cause Analysis in Multi-Agent LLM Systems Using Executable Traces"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "type": "posted-content"
+ },
+ {
+  "DOI": "10.1109/saner67736.2026.00111",
+  "title": [
+   "ProfRCA: LLM-Enabled Fine-Grained Root Cause Analysis with Continuous Profiling Data"
+  ],
+  "container-title": [
+   "2026 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     3,
+     17
+    ]
+   ]
+  },
+  "type": "proceedings-article"
+ }
+]

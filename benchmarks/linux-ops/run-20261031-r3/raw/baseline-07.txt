@@ -1,0 +1,10 @@
+RAW 留档（对应 ledger/claims: c-baseline-07）
+[检索会话] linux-ops/run-20261031-r3  [留档日期] 2026-10-31
+[说明] 通道=research.py SERP 快照（百度文库《通用28篇》）
+======================================================================
+[CHANNEL] research.py JSON 输出（baidu/sogou/duckduckgo SERP 快照） engine=baidu-serp
+[TITLE] 2025年运维工程师的工作内容(通用28篇)
+[URL] http://www.baidu.com/link?url=AkLpXo4DXm7LKRbgHO_MYB1OG0Xie501HY1OyQVuUAwWKUHTSggneQqvHBz97BFH7RGexQZND-cx0xW4TFVS3oM6gEQgjdIFldqe6vcXHvU5Jef5zkIUjatsKod0zDE-6_KTfQTZpe4xsgGfajFoecdZkzZ7CuzenH80sVUKHXNQCFGoxBehuApU-b3n_KCbcC3gXypbn1klDaK54x8ApK3RFV4xH-MPYWePuyn0nv7khcKyLY0vQdgvXUylrbtClUexb52YqaiAaoV8_Mqenq
+[DATE] 
+[SNIPPET-VERBATIM]
+等软件安装部署和调优; 6、5 年以上运维经验，有虚拟化、容器技术、产品部署方案等经 验者优先; 7 、具备较强的抗压能力，有良好的团队合作精神和沟通能力配合 研发共同完成任务。 运维工程师的工作内容 篇 2 职责： 1 、负责公司日常办公及业务系统的维护工作，保障公司业务系统 勿以恶小而为之，勿以善小而...

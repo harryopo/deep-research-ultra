@@ -1,0 +1,52 @@
+# Crossref bibliographic search for 2605.21404 self-audit ; FETCHED 2026-10-31 ; verbatim JSON items
+[
+ {
+  "DOI": "10.1037/e323152004-001",
+  "title": [
+   "Is psychotherapy more effective when therapists disclose information about themselves?"
+  ],
+  "container-title": [
+   "PsycEXTRA Dataset"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  },
+  "type": "dataset"
+ },
+ {
+  "DOI": "10.59350/s2vwp-xa181",
+  "title": [
+   "What Changes When an LLM agent Searches Your Library Catalogue?"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     6,
+     24
+    ]
+   ]
+  },
+  "type": "posted-content"
+ },
+ {
+  "DOI": "10.59350/226ff-as984",
+  "title": [
+   "What Changes When an LLM agent Searches Your Library Catalogue?"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     6,
+     24
+    ]
+   ]
+  },
+  "type": "posted-content"
+ }
+]

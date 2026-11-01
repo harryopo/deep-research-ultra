@@ -1,0 +1,61 @@
+# arXiv API https://export.arxiv.org/api/query?id_list=2310.07637 ; FETCHED 2026-10-31 ; verbatim <entry>
+<entry>
+    <id>http://arxiv.org/abs/2310.07637v5</id>
+    <title>OpsEval: A Comprehensive IT Operations Benchmark Suite for Large Language Models</title>
+    <updated>2025-06-17T12:53:20Z</updated>
+    <link href="https://arxiv.org/abs/2310.07637v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.07637v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Information Technology (IT) Operations (Ops), particularly Artificial Intelligence for IT Operations (AIOps), is the guarantee for maintaining the orderly and stable operation of existing information systems. According to Gartner's prediction, the use of AI technology for automated IT operations has become a new trend. Large language models (LLMs) that have exhibited remarkable capabilities in NLP-related tasks, are showing great potential in the field of AIOps, such as in aspects of root cause analysis of failures, generation of operations and maintenance scripts, and summarizing of alert information. Nevertheless, the performance of current LLMs in Ops tasks is yet to be determined. In this paper, we present OpsEval, a comprehensive task-oriented Ops benchmark designed for LLMs. For the first time, OpsEval assesses LLMs' proficiency in various crucial scenarios at different ability levels. The benchmark includes 7184 multi-choice questions and 1736 question-answering (QA) formats in English and Chinese. By conducting a comprehensive performance evaluation of the current leading large language models, we show how various LLM techniques can affect the performance of Ops, and discussed findings related to various topics, including model quantification, QA evaluation, and hallucination issues. To ensure the credibility of our evaluation, we invite dozens of domain experts to manually review our questions. At the same time, we have open-sourced 20% of the test QA to assist current researchers in preliminary evaluations of their OpsLLM models. The remaining 80% of the data, which is not disclosed, is used to eliminate the issue of the test set leakage. Additionally, we have constructed an online leaderboard that is updated in real-time and will continue to be updated, ensuring that any newly emerging LLMs will be evaluated promptly. Both our dataset and leaderboard have been made public.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-11T16:33:29Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yuhe Liu</name>
+    </author>
+    <author>
+      <name>Changhua Pei</name>
+    </author>
+    <author>
+      <name>Longlong Xu</name>
+    </author>
+    <author>
+      <name>Bohan Chen</name>
+    </author>
+    <author>
+      <name>Mingze Sun</name>
+    </author>
+    <author>
+      <name>Zhirui Zhang</name>
+    </author>
+    <author>
+      <name>Yongqian Sun</name>
+    </author>
+    <author>
+      <name>Shenglin Zhang</name>
+    </author>
+    <author>
+      <name>Kun Wang</name>
+    </author>
+    <author>
+      <name>Haiming Zhang</name>
+    </author>
+    <author>
+      <name>Jianhui Li</name>
+    </author>
+    <author>
+      <name>Gaogang Xie</name>
+    </author>
+    <author>
+      <name>Xidao Wen</name>
+    </author>
+    <author>
+      <name>Xiaohui Nie</name>
+    </author>
+    <author>
+      <name>Minghua Ma</name>
+    </author>
+    <author>
+      <name>Dan Pei</name>
+    </author>
+  </entry>

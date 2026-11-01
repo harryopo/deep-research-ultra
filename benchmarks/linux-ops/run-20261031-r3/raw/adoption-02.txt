@@ -1,0 +1,29 @@
+# 通道: research.py 引擎 baidu-serp（输出存档 scratch/adoption-search.json results[2]）
+# 说明: 51CTO 原文页 blog.51cto.com/u_15702012/14732401 被 JS 反爬拦截，curl 得到混淆脚本，WebFetch 返回空；
+#       以下为该结果在 baidu-serp 通道的原文快照（逐字），引文即取自此段。
+
+{
+  "title": "AIOps 落地实战:用 AI 重构服务器运维全流程,告别熬夜排障_mb62bc1a7a0a5ed的技术博客_51CTO博客",
+  "url": "http://www.baidu.com/link?url=K7LdrWRuMwfIb7tzPcv29yvc0CPUi645Ji-e8zU6XkXfCVr52XO4BgsWxhFmjNvlC6QiRT2OF6Hl_sl2aM7M_a",
+  "content": "2026年7月2日本文详解AIOps在中小企业服务器运维中的轻量化落地实践,通过AI趋势分析、异常预测",
+  "source": "baidu-serp",
+  "score": 0.0,
+  "craap_score": {
+    "currency": 100.0,
+    "relevance": 51.2,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 60.0,
+    "purpose": 70.0,
+    "total": 46.9,
+    "grade": "low",
+    "llm_evaluated": false,
+    "tier": 4,
+    "tier_label": "社区/低质"
+  },
+  "published_date": "2026-07-02",
+  "author": "",
+  "engine": "baidu-serp",
+  "query": "AIOps 落地 中小企业 成本"
+}

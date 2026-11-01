@@ -1,0 +1,5 @@
+# SOURCE_URL https://github.com/harbor-framework/terminal-bench ; FETCHED 2026-10-31 ; EXCERPT=repo page meta tags verbatim
+<title>GitHub - harbor-framework/terminal-bench: Measuring and evolving with the frontier of agent work · GitHub</title>
+<meta property="og:title" content="GitHub - harbor-framework/terminal-bench: Measuring and evolving with the frontier of agent work"
+<meta property="og:description" content="Measuring and evolving with the frontier of agent work - harbor-framework/terminal-bench"
+<meta name="description" content="Measuring and evolving with the frontier of agent work - harbor-framework/terminal-bench"

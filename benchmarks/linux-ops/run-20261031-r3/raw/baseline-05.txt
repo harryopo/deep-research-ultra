@@ -1,0 +1,19 @@
+RAW 留档（对应 ledger/claims: c-baseline-05）
+[检索会话] linux-ops/run-20261031-r3  [留档日期] 2026-10-31
+[说明] 通道=research.py SERP 快照（sogou-zhihu 跳转中转页未展开，知乎原页未直取）
+======================================================================
+[SOURCE-1 知乎答主（2022-11-28）]
+[CHANNEL] research.py JSON 输出（baidu/sogou/duckduckgo SERP 快照） engine=sogou-zhihu
+[TITLE] 运维的职业现状发展好吗？晋升空间在哪？ - 知乎
+[URL] https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBjHuM6j4Xtj_LfCVRIC2oBQ..
+[DATE] 2022-11-28
+[SNIPPET-VERBATIM]
+Linux运维在国外发展迅速，相对来说国内还在起步的状态，对人才的需求也... 运维职业现状 国内人才紧缺，特别是互联网公司。小公司的运维工作强度大...
+
+[SOURCE-2 知乎文章（2019-10-27）]
+[CHANNEL] research.py JSON 输出（baidu/sogou/duckduckgo SERP 快照） engine=sogou-zhihu
+[TITLE] Linux运维:现状、入门和未来之路 - 知乎
+[URL] https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBx01kQu0J0Il5dnlmtRAcYg..
+[DATE] 2019-10-27
+[SNIPPET-VERBATIM]
+欢迎大家一起学习交流 正在跳转今天想谈谈“运维”这一行，我将从以下五个部分来和大家分析一下目前Linux这个行业的现状以及如何学好Linux、成为...

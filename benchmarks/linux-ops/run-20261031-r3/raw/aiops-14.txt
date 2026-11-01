@@ -1,0 +1,25 @@
+{
+ "title": "RCAgentOps: Evidence-Grounded LLM Agents for Root Cause Analysis in AIOPs",
+ "url": "https://doi.org/10.1109/aiotc71250.2026.11689122",
+ "content": "[Concepts] Root cause analysis, Medicine, Chemistry, Identification (biology), Action (physics)",
+ "source": "openalex",
+ "score": 0.0,
+ "craap_score": {
+  "currency": 100.0,
+  "relevance": 92.5,
+  "relevance_reliable": true,
+  "relevance_capped": false,
+  "authority": 85,
+  "accuracy": 55.0,
+  "purpose": 80.0,
+  "total": 93.4,
+  "grade": "high",
+  "llm_evaluated": false,
+  "tier": 1,
+  "tier_label": "官方/学术"
+ },
+ "published_date": "2026-07-01",
+ "author": "Feng Fu; Hong Ding; Kewei Huang; Lezheng Cheng; Hua Wang",
+ "engine": "openalex",
+ "query": "AIOps root cause analysis"
+}

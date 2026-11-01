@@ -1,0 +1,10 @@
+WebFetch output | URL: https://www.gartner.com/en/documents/6688834 | channel: WebFetch | date: 2026-10-31
+1. **Title:** Magic Quadrant for Observability Platforms
+2. **Publication date:** 07 July 2025
+3. **Abstract/summary (verbatim, under 125 chars):**
+
+"Observability platforms are fundamentally changing how organizations manage system health"
+
+Note on AIOps: the page does not mention AIOps by that name. The only related mention is in the summary: "driven by innovations in analytics, cost optimization, and the emergence of AI observability."
+
+The page is not blocked; the summary and vendor list are visible, but the full research (Magic Quadrant graphic, strengths/cautions, evaluation criteria details) requires a Gartner login.

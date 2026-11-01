@@ -1,0 +1,215 @@
+{
+  "dimension": "Agent 化运维新范式",
+  "topic": "Agent 化运维新范式：SRE Agent、自愈、自动诊断",
+  "perspective": "domain_expert",
+  "session": "run-20261031-r3",
+  "created_at": "2026-10-31",
+  "engine_notes": "research.py 四引擎：duckduckgo 返回 10 条；open-websearch、baidu-serp、sogou-weixin 首查与备选词重试均 0 结果（脚本退出码 1），按规则改用宿主 WebSearch 补位（中文厂商与微软时间线），证据通道留痕见 raw/agent-paradigm-12.txt、13.txt",
+  "claims": [
+    {
+      "id": "c-agent-para-01",
+      "text": "微软已将 Azure SRE Agent 产品化并写入官方文档：事件发生后代理数秒内应答并开始调查，自动关联日志、指标、部署与过往事件，形成假设并用证据验证，再按〔run mode〕决定提出修复还是自主解决；官方以『Unlike dashboards, your agent acts.』与传统看板划界，并称『Unlike runbooks, your agent learns from every incident.』（引文与页面元数据见 raw/agent-paradigm-01.txt，第二作品引文见 raw/agent-paradigm-02.txt）。【原文】",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=微软官方文档 2 个不同页面（同一厂商）；数据源=WebFetch + research.py/duckduckgo；年份=2026（ms.date 2026-03-18，updated 2026-05-01）; dual_source=false（两源均为微软官方不同作品，独立第三方未取得：Tech Community 抓取 403）; same_underlying_survey=false"
+    },
+    {
+      "id": "c-agent-para-02",
+      "text": "微软在 Build 2025（2025 年 5 月）公布 Azure SRE Agent 预览版，2025-09-01 起对该预览启动计费。【摘要】【未复核】（官方公告博客 techcommunity.microsoft.com 返回 403 无法取原文，时间线来自宿主 WebSearch 摘要通道，存档 raw/agent-paradigm-12.txt）",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=搜索引擎结果摘要（非页面原文）；数据源=宿主 WebSearch（补位通道）；年份=2025; dual_source=false（未取到任何一方的页面级原文）; same_underlying_survey=false"
+    },
+    {
+      "id": "c-agent-para-03",
+      "text": "Datadog 将 Bits AI 定位为平台内的〔agentic teammate〕：官方文档称可『delegate full tasks—like alert investigations, code fixes, or security triage—and let it take care of the details』，并有『Autonomously monitor for impactful service degradations with Bits Detection』表述；第三方评测描述其为『Bits AI is Datadog's autonomous incident investigation agent built directly into the Datadog platform.』——厂商官方 docs 与独立第三方互证（raw/agent-paradigm-05.txt、03.txt）。【原文】",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=官方文档 1 页 + 第三方评测 1 篇；数据源=WebFetch×2；年份=2026; dual_source=true（官方 docs + middleware.io 独立第三方）; same_underlying_survey=false"
+    },
+    {
+      "id": "c-agent-para-04",
+      "text": "与传统 AIOps 的范式差异被多个独立作品一致表述为从展示到行动：『Traditional AIOps platforms correlate and display alert data. AI SRE agents act on it』（middleware.io）；行动回路为 diagnose-and-remediate loop（gather context, form hypotheses, act on a reversible allowlist or escalate with the diagnosis done），且『why the five guardrails ARE the architecture』，五护栏为 action allowlist、blast-radius limit、human-in-the-loop gate、immutable audit trail、kill switch（appscale.blog）；另一作品定义为『detection, triage, investigation, and bounded remediation within governed workflows』（augmentcode.com）。三作品互证，无矛盾（raw/agent-paradigm-03.txt、08.txt、11.txt）。【原文】",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=3 篇独立分析（厂商博客 1 + 技术博客 2）；数据源=WebFetch 1 + research.py/duckduckgo 2；年份=2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-agent-para-05",
+      "text": "阿里云推出 STAROps，自称『基于大模型和智能体技术打造的 Agentic Ops 平台』，以自然语言完成资源查询、指标解读、日志分析、事件调查和告警诊断，宣称『多智能体协同完成“感知 → 决策 → 执行 → 验证”四步闭环，无需人工反复介入，实现 7×24 持续自主运维。』且『高风险操作保留人工审批（HIL），兼顾自主性与安全性。』『故障发生后自动执行扩缩容、回滚、切流并验证效果，大幅缩短 MTTR』（官方产品页，raw/agent-paradigm-06.txt）。【原文】（效果表述为厂商自述，未经独立复核）",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=官方产品页 1 页；数据源=WebFetch；年份=2026（页面当前版本）; dual_source=false（独立第三方对 STAROps 的报道未取得）; same_underlying_survey=false; vendor_self_published=true"
+    },
+    {
+      "id": "c-agent-para-06",
+      "text": "华为在 MWC 2026 发布 AUTINOps：官方新闻稿（2026-03-03，巴塞罗那）称『华为已推出超过20个AI Agent，包括用于自主故障闭环的‘MBB故障Agent’和主动风险识别的‘风险处理Agent’等。』并提出『重新定义运维新范式，加速迈向AN L4。』（raw/agent-paradigm-07.txt）。【原文】（厂商自述）",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=官方新闻稿 1 篇；数据源=WebFetch（URL 由宿主 WebSearch 定位）；年份=2026; dual_source=false（独立第三方报道未取得）; same_underlying_survey=false"
+    },
+    {
+      "id": "c-agent-para-07",
+      "text": "效果数字目前仅有厂商自述口径：Middleware 称其 OpsAI『auto-resolved more than 80% of production issues and achieved a detection-to-resolution rate above 90%』（前者为自称内部基准、后者为客户 beta），并引客户 Corgi CEO 称『Middleware reduced the time spent debugging and resolving issues by nearly 90%.』；均发布于厂商自有博客，未经独立复核（raw/agent-paradigm-03.txt、04.txt）。【原文】（数字为页面原文，但效果主张未复核）",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.45,
+      "status": "pending",
+      "scope": "样本=1 个厂商博客（博客主体为 OpsAI 母公司，利益相关）；数据源=WebFetch×2；年份=2026（Updated 31 Oct 2026）; dual_source=false; same_underlying_survey=false; vendor_self_published=true"
+    },
+    {
+      "id": "c-agent-para-08",
+      "text": "开源/社区侧 SRE Agent 已成生态：出现自托管式 AI SRE 代理『Self-hosted AI SRE agent for incident response automation across Prometheus, Grafana, Loki, Tempo, Alertmanager, Kubernetes, Slack, and an Obsidian-compatible memory vault.』（alparn/sre-agent），以及可部署于 Kubernetes 的『Agentic AI for SRE incident response — triage, root cause analysis, and remediation』项目（jaykuma007/SRE-incident-response-agent）。两个独立作品互证（raw/agent-paradigm-09.txt、10.txt）。【原文】",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=2 个独立 GitHub 项目（非穷举）；数据源=research.py/duckduckgo；年份=2025-2026; dual_source=true; same_underlying_survey=false"
+    },
+    {
+      "id": "c-agent-para-09",
+      "text": "护栏设计跨厂商收敛：独立分析提出五护栏即架构（action allowlist、blast-radius limit、human-in-the-loop gate、immutable audit trail、kill switch）；阿里云以『高风险操作保留人工审批（HIL）』落地；微软以〔run mode〕分级自主（『Proposes a fix or resolves autonomously based on your run mode』）。三个不同来源呈现同一收敛方向（raw/agent-paradigm-08.txt、06.txt、01.txt）。【原文】",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=3 个不同来源（1 独立分析 + 2 厂商官方）；数据源=research.py/duckduckgo 1 + WebFetch 2；年份=2026; dual_source=true; same_underlying_survey=false"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-agent-para-01",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response",
+      "title": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-01",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response-plans",
+      "title": "Incident Response Plans in Azure SRE Agent | Microsoft Learn",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-02",
+      "url": "https://techcommunity.microsoft.com/blog/azurepaasblog/introducing-azure-sre-agent/4414569",
+      "title": "Introducing Azure SRE Agent (Microsoft Tech Community, Build 2025)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-02",
+      "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/announcing-a-flexible-predictable-billing-model-for-azure-sre-agent/4427270",
+      "title": "Announcing a flexible, predictable billing model for Azure SRE Agent (Microsoft Tech Community)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-03",
+      "url": "https://docs.datadoghq.com/bits_ai/",
+      "title": "Bits AI - Datadog 官方文档",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-03",
+      "url": "https://middleware.io/blog/ai-sre-tools/",
+      "title": "12 Best AI SRE Tools & Agents in 2026 - middleware.io",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-04",
+      "url": "https://middleware.io/blog/ai-sre-tools/",
+      "title": "12 Best AI SRE Tools & Agents in 2026 - middleware.io",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-04",
+      "url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+      "title": "AI SRE Agents: Autonomous Incident Response Design",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-04",
+      "url": "https://www.augmentcode.com/guides/ai-sre-incident-management",
+      "title": "AI SRE in Incident Management: How AI Agents Handle On-Call - augmentcode.com",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-05",
+      "url": "https://www.aliyun.com/product/starops",
+      "title": "STAROps 全域智能运维平台 - 阿里云官方产品页",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-06",
+      "url": "https://www.huawei.com/cn/news/2026/3/mwc-ai-solution",
+      "title": "华为 AUTINOps 解决方案（MWC 2026 官方新闻稿）",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-07",
+      "url": "https://middleware.io/blog/ai-sre-tools/",
+      "title": "12 Best AI SRE Tools & Agents in 2026 - middleware.io（厂商自有博客）",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-08",
+      "url": "https://github.com/alparn/sre-agent",
+      "title": "GitHub - alparn/sre-agent: Self-hosted AI SRE agent for incident response automation",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-agent-para-08",
+      "url": "https://github.com/jaykuma007/SRE-incident-response-agent",
+      "title": "GitHub - jaykuma007/SRE-incident-response-agent: Agentic SRE — Autonomous Incident Response Agent",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-agent-para-09",
+      "url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+      "title": "AI SRE Agents: Autonomous Incident Response Design",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-09",
+      "url": "https://www.aliyun.com/product/starops",
+      "title": "STAROps 全域智能运维平台 - 阿里云官方产品页",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-agent-para-09",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/incident-response",
+      "title": "Automate Incident Response in Azure SRE Agent | Microsoft Learn",
+      "tier": 1
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "cf-agent-para-01",
+      "claim_id": "c-agent-para-07",
+      "severity": "minor",
+      "detail": "middleware.io 文章标题在搜索快照中为『11 Best AI SRE Tools & Agents in 2026』而页面正文自称『12 Best AI SRE Tools & Agents in 2026』（同页不一致），以页面版本为准。"
+    },
+    {
+      "id": "cf-agent-para-02",
+      "claim_id": "c-agent-para-07",
+      "severity": "minor",
+      "detail": "两次抓取对 Corgi CEO 引言措辞不同（『Middleware reduced the time spent debugging and resolving issues by nearly 90%.』 vs 『Middleware resolved time spend on debugging and resolving issues by nearly 90%』），按第 1 次抓取措辞登记，同一来源页。"
+    },
+    {
+      "id": "cf-agent-para-03",
+      "claim_id": "c-agent-para-06",
+      "severity": "minor",
+      "detail": "华为新闻稿通道返回的第 4 条引文首句『将网络运维将从』疑为通道抽取措辞瑕疵，账本未采信该条全文，仅采信无瑕疵的第 1、5 条引文。"
+    }
+  ]
+}

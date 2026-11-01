@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="en-US" prefix="og: https://ogp.me/ns#">
+<head><script data-no-optimize="1">var litespeed_docref=sessionStorage.getItem("litespeed_docref");litespeed_docref&&(Object.defineProperty(document,"referrer",{get:function(){return litespeed_docref}}),sessionStorage.removeItem("litespeed_docref"));</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- <title></title> -->
+  <!-- <link rel="shortcut icon" href="images/favicon.png"/> -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"  integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+         crossorigin="anonymous"  />
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+      <link href="https://teamcomputers.com/wp-content/themes/teamcomputers/sass/main.css" rel="stylesheet"  type="text/css"  media="all" />
+      <link href="https://teamcomputers.com/wp-content/themes/teamcomputers/fonts/style.css" rel="stylesheet"  type="text/css"  media="all" />
+      <link rel="stylesheet" href="https://teamcomputers.com/wp-content/themes/teamcomputers/sass/animate.css" />
+
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Corporation",
+            "@id": "https://teamcomputers.com/#organization",
+            "name": "Team Computers",
+            "alternateName": "TCPL",
+            "url": "https://teamcomputers.com/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://teamcomputers.com/wp-content/uploads/2025/10/team-logo-1.svg"
+            },
+            "sameAs": [
+                "https://www.facebook.com/ConnectwithTeam/",
+                "https://www.instagram.com/teamcomputers",
+                "https://www.youtube.com/@TeamComputersChannel",
+                "https://www.linkedin.com/company/team-computers"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://teamcomputers.com/#website",
+            "name": "Team Computers",
+            "url": "https://teamcomputers.com/",
+            "publisher": {
+                "@id": "https://teamcomputers.com/#organization"
+            },
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                    "@type": "EntryPoint",
+                    "urlTemplate": "https://teamcomputers.com/?s={search_term_string}"
+                },
+                "query-input": "required name=search_term_string"
+            }
+        }
+    ]
+}
+</script>
+
+<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->
+<title>AIOps ROI &amp; Automation Report 2026: MTTR, Cost Savings &amp; ROI</title>
+<meta name="description" content="Explore 2026 AIOps and automation benchmarks for mid-market enterprises, including MTTR reduction, ticket cost savings, ROI, self-healing IT, and adoption trends."/>
+<meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://teamcomputers.com/blog/aiops-roi-automation-report-2026/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="AIOps ROI &amp; Automation Report 2026: MTTR, Cost Savings &amp; ROI" />
+<meta property="og:description" content="Explore 2026 AIOps and automation benchmarks for mid-market enterprises, including MTTR reduction, ticket cost savings, ROI, self-healing IT, and adoption trends." />
+<meta property="og:url" content="https://teamcomputers.com/blog/aiops-roi-automation-report-2026/" />
+<meta property="og:site_name" content="Team Computers" />
+<meta property="article:section" content="Report" />
+<meta property="og:updated_time" content="2026-10-27T10:56:55+00:00" />
+<meta property="og:image" content="https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png" />
+<meta property="og:image:secure_url" content="https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta property="og:image:alt" content="The State of AIOps and Automation in Mid-Market Enterprises" />
+<meta property="og:image:type" content="image/png" />
+<meta property="article:published_time" content="2026-06-17T09:45:39+00:00" />
+<meta property="article:modified_time" content="2026-10-27T10:56:55+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AIOps ROI &amp; Automation Report 2026: MTTR, Cost Savings &amp; ROI" />
+<meta name="twitter:description" content="Explore 2026 AIOps and automation benchmarks for mid-market enterprises, including MTTR reduction, ticket cost savings, ROI, self-healing IT, and adoption trends." />
+<meta name="twitter:image" content="https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png" />
+<meta name="twitter:label1" content="Written by" />
+<meta name="twitter:data1" content="Marketing" />
+<meta name="twitter:label2" content="Time to read" />
+<meta name="twitter:data2" content="10 minutes" />
+<script type="application/ld+json" class="rank-math-schema">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://teamcomputers.com/#organization","name":"Team Computers","url":"https://teamcomputers.com"},{"@type":"WebSite","@id":"https://teamcomputers.com/#website","url":"https://teamcomputers.com","name":"Team Computers","publisher":{"@id":"https://teamcomputers.com/#organization"},"inLanguage":"en-US"},{"@type":"ImageObject","@id":"https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png","url":"https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png","width":"1672","height":"941","caption":"The State of AIOps and Automation in Mid-Market Enterprises","inLanguage":"en-US"},{"@type":"WebPage","@id":"https://teamcomputers.com/blog/aiops-roi-automation-report-2026/#webpage","url":"https://teamcomputers.com/blog/aiops-roi-automation-report-2026/","name":"AIOps ROI &amp; Automation Report 2026: MTTR, Cost Savings &amp; ROI","datePublished":"2026-06-17T09:45:39+00:00","dateModified":"2026-10-27T10:56:55+00:00","isPartOf":{"@id":"https://teamcomputers.com/#website"},"primaryImageOfPage":{"@id":"https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png"},"inLanguage":"en-US"},{"@type":"Person","@id":"https://teamcomputers.com/author/tcpl_marketing/","name":"Marketing","url":"https://teamcomputers.com/author/tcpl_marketing/","image":{"@type":"ImageObject","@id":"https://secure.gravatar.com/avatar/5ddf4ad1f8735755a4ebee2c91d6f66a712efc25e0e83f7931e9525ccd23ce77?s=96&amp;d=mm&amp;r=g","url":"https://secure.gravatar.com/avatar/5ddf4ad1f8735755a4ebee2c91d6f66a712efc25e0e83f7931e9525ccd23ce77?s=96&amp;d=mm&amp;r=g","caption":"Marketing","inLanguage":"en-US"},"worksFor":{"@id":"https://teamcomputers.com/#organization"}},{"@type":"BlogPosting","headline":"AIOps ROI &amp; Automation Report 2026: MTTR, Cost Savings &amp; ROI","keywords":"AIops,Automation Report,AIOps and Automation","datePublished":"2026-06-17T09:45:39+00:00","dateModified":"2026-10-27T10:56:55+00:00","articleSection":"Report","author":{"@id":"https://teamcomputers.com/author/tcpl_marketing/","name":"Marketing"},"publisher":{"@id":"https://teamcomputers.com/#organization"},"description":"Explore 2026 AIOps and automation benchmarks for mid-market enterprises, including MTTR reduction, ticket cost savings, ROI, self-healing IT, and adoption trends.","name":"AIOps ROI &amp; Automation Report 2026: MTTR, Cost Savings &amp; ROI","@id":"https://teamcomputers.com/blog/aiops-roi-automation-report-2026/#richSnippet","isPartOf":{"@id":"https://teamcomputers.com/blog/aiops-roi-automation-report-2026/#webpage"},"image":{"@id":"https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png"},"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://teamcomputers.com/blog/aiops-roi-automation-report-2026/#webpage"}}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
+
+<link rel="alternate" type="application/rss+xml" title="Team Computers &raquo; Feed" href="https://teamcomputers.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Team Computers &raquo; Comments Feed" href="https://teamcomputers.com/comments/feed/" />
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://teamcomputers.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blogs",
+            "item": "https://teamcomputers.com/team-blog/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The State of AIOps and Automation in Mid-Market Enterprises",
+            "item": "https://teamcomputers.com/blog/aiops-roi-automation-report-2026/"
+        }
+    ]
+}
+</script>
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://teamcomputers.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fteamcomputers.com%2Fblog%2Faiops-roi-automation-report-2026%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://teamcomputers.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fteamcomputers.com%2Fblog%2Faiops-roi-automation-report-2026%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+
+<link rel='stylesheet' id='structured-content-frontend-css' href='https://teamcomputers.com/wp-content/plugins/structured-content/dist/blocks.style.build.css?ver=1.7.0' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='contact-form-7-css' href='https://teamcomputers.com/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.1.6' media='all' />
+<style id="contact-form-7-inline-css">
+.wpcf7 .wpcf7-recaptcha iframe {margin-bottom: 0;}.wpcf7 .wpcf7-recaptcha[data-align="center"] > div {margin: 0 auto;}.wpcf7 .wpcf7-recaptcha[data-align="right"] > div {margin: 0 0 0 auto;}
+/*# sourceURL=contact-form-7-inline-css */
+</style>
+<link rel='stylesheet' id='rhts-style-css' href='https://teamcomputers.com/wp-content/plugins/responsive-horizontal-table-scroll/assets/css/style.css?ver=1.0' media='all' />
+<link rel='stylesheet' id='wpcf7-redirect-script-frontend-css' href='https://teamcomputers.com/wp-content/plugins/wpcf7-redirect/build/assets/frontend-script.css?ver=2c532d7e2be36f6af233' media='all' />
+<link rel='stylesheet' id='eztoc-css' href='https://teamcomputers.com/wp-content/plugins/easy-table-of-contents/assets/css/screen.min.css?ver=2.0.84' media='all' />
+<style id="eztoc-inline-css">
+div#ez-toc-container .ez-toc-title {font-size: 11px;}div#ez-toc-container .ez-toc-title {font-weight: 600;}div#ez-toc-container ul li , div#ez-toc-container ul li a {font-size: 13px;}div#ez-toc-container ul li , div#ez-toc-container ul li a {font-weight: 400;}div#ez-toc-container nav ul ul li {font-size: 90%;}div#ez-toc-container {background: #f9fafb;border: 1px solid #f9fafb;}div#ez-toc-container p.ez-toc-title , #ez-toc-container .ez_toc_custom_title_icon , #ez-toc-container .ez_toc_custom_toc_icon {color: #99a1af;}div#ez-toc-container ul.ez-toc-list a {color: #6b7280;}div#ez-toc-container ul.ez-toc-list a:hover {color: #06abbf;}div#ez-toc-container ul.ez-toc-list a:visited {color: #6b7280;}.ez-toc-counter nav ul li a::before {color: #428bca;}.ez-toc-box-title {font-weight: bold; margin-bottom: 10px; text-align: center; text-transform: uppercase; letter-spacing: 1px; color: #666; padding-bottom: 5px;position:absolute;top:-4%;left:5%;background-color: inherit;transition: top 0.3s ease;}.ez-toc-box-title.toc-closed {top:-25%;}ul.ez-toc-list a.ez-toc-link { padding: 5px 0 5px 0; }
+.ez-toc-container-direction {direction: ltr;}.ez-toc-counter ul{counter-reset: item ;}.ez-toc-counter nav ul li a::before {content: counters(item, '.', decimal) '. ';display: inline-block;counter-increment: item;flex-grow: 0;flex-shrink: 0;margin-right: .2em; float: left; }.ez-toc-widget-direction {direction: ltr;}.ez-toc-widget-container ul{counter-reset: item ;}.ez-toc-widget-container nav ul li a::before {content: counters(item, '.', decimal) '. ';display: inline-block;counter-increment: item;flex-grow: 0;flex-shrink: 0;margin-right: .2em; float: left; }
+/*# sourceURL=eztoc-inline-css */
+</style>
+<link rel='stylesheet' id='teamcomputers-style-css' href='https://teamcomputers.com/wp-content/themes/teamcomputers/style.css?ver=1.0.0' media='all' />
+<link rel='stylesheet' id='ubermenu-css' href='https://teamcomputers.com/wp-content/plugins/ubermenu/pro/assets/css/ubermenu.min.css?ver=3.8.5' media='all' />
+<link rel='stylesheet' id='ubermenu-minimal-css' href='https://teamcomputers.com/wp-content/plugins/ubermenu/assets/css/skins/minimal.css?ver=7.1.4' media='all' />
+<link rel='stylesheet' id='ubermenu-font-awesome-all-css' href='https://teamcomputers.com/wp-content/plugins/ubermenu/assets/fontawesome/css/all.min.css?ver=7.1.4' media='all' />
+<link rel='stylesheet' id='tc-ubermenu-enhancements-css' href='https://teamcomputers.com/wp-content/themes/teamcomputers/css/ubermenu-enhancements.css?ver=1.1.0' media='all' />
+<script id="jquery-core-js" src="https://teamcomputers.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://teamcomputers.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<link rel="https://api.w.org/" href="https://teamcomputers.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://teamcomputers.com/wp-json/wp/v2/posts/17790" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://teamcomputers.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.4" />
+<link rel='shortlink' href='https://teamcomputers.com/?p=17790' />
+<style id="ubermenu-custom-generated-css">
+/** Font Awesome 4 Compatibility **/
+.fa{font-style:normal;font-variant:normal;font-weight:normal;font-family:FontAwesome;}
+
+/** UberMenu Custom Menu Styles (Customizer) **/
+/* main */
+ .ubermenu-main .ubermenu-item .ubermenu-submenu-drop { -webkit-transition-duration:.3s; -ms-transition-duration:.3s; transition-duration:.3s; }
+ .ubermenu-main .ubermenu-row { max-width:400px; margin-left:auto; margin-right:auto; margin-bottom:4px; }
+ .ubermenu-main .ubermenu-item.ubermenu-active > .ubermenu-submenu-drop.ubermenu-submenu-type-mega { overflow:visible; }
+ .ubermenu.ubermenu-main { background:none; border:none; box-shadow:none; }
+ .ubermenu.ubermenu-main .ubermenu-item-level-0 > .ubermenu-target { border:none; box-shadow:none; }
+ .ubermenu.ubermenu-main.ubermenu-horizontal .ubermenu-submenu-drop.ubermenu-submenu-align-left_edge_bar, .ubermenu.ubermenu-main.ubermenu-horizontal .ubermenu-submenu-drop.ubermenu-submenu-align-full_width { left:0; }
+ .ubermenu.ubermenu-main.ubermenu-horizontal .ubermenu-item-level-0.ubermenu-active > .ubermenu-submenu-drop, .ubermenu.ubermenu-main.ubermenu-horizontal:not(.ubermenu-transition-shift) .ubermenu-item-level-0 > .ubermenu-submenu-drop { margin-top:0; }
+ .ubermenu-main .ubermenu-item-level-0 > .ubermenu-target { font-size:16px; text-transform:capitalize; color:#ffffff; }
+ .ubermenu-main .ubermenu-item-level-0 > .ubermenu-target, .ubermenu-main .ubermenu-item-level-0 > .ubermenu-target.ubermenu-item-notext > .ubermenu-icon { line-height:24px; }
+ .ubermenu-main .ubermenu-nav .ubermenu-item.ubermenu-item-level-0 > .ubermenu-target { font-weight:400; }
+ .ubermenu.ubermenu-main .ubermenu-item-level-0:hover > .ubermenu-target, .ubermenu-main .ubermenu-item-level-0.ubermenu-active > .ubermenu-target { color:#f2f2f2; }
+ .ubermenu-main .ubermenu-item-level-0.ubermenu-current-menu-item > .ubermenu-target, .ubermenu-main .ubermenu-item-level-0.ubermenu-current-menu-parent > .ubermenu-target, .ubermenu-main .ubermenu-item-level-0.ubermenu-current-menu-ancestor > .ubermenu-target { color:#f2f2f2; }
+ .ubermenu-main .ubermenu-submenu.ubermenu-submenu-drop { color:#364153; }
+ .ubermenu-main .ubermenu-submenu .ubermenu-highlight { color:#101828; }
+ .ubermenu-main .ubermenu-item-normal > .ubermenu-target,.ubermenu-main .ubermenu-submenu .ubermenu-target,.ubermenu-main .ubermenu-submenu .ubermenu-nonlink,.ubermenu-main .ubermenu-submenu .ubermenu-widget,.ubermenu-main .ubermenu-submenu .ubermenu-custom-content-padded,.ubermenu-main .ubermenu-submenu .ubermenu-retractor,.ubermenu-main .ubermenu-submenu .ubermenu-colgroup .ubermenu-column,.ubermenu-main .ubermenu-submenu.ubermenu-submenu-type-stack > .ubermenu-item-normal > .ubermenu-target,.ubermenu-main .ubermenu-submenu.ubermenu-submenu-padded { padding:9px 12px; }
+ .ubermenu-main .ubermenu-grid-row { padding-right:9px 12px; }
+ .ubermenu-main .ubermenu-grid-row .ubermenu-target { padding-right:0; }
+ .ubermenu-main.ubermenu-sub-indicators .ubermenu-submenu :not(.ubermenu-tabs-layout-right) .ubermenu-has-submenu-drop > .ubermenu-target { padding-right:25px; }
+ .ubermenu-main .ubermenu-submenu .ubermenu-item-header > .ubermenu-target, .ubermenu-main .ubermenu-tab > .ubermenu-target { font-size:14px; }
+ .ubermenu-main .ubermenu-submenu .ubermenu-item-header > .ubermenu-target { color:#181717; background-color:#ffffff; }
+ .ubermenu-main .ubermenu-nav .ubermenu-submenu .ubermenu-item-header > .ubermenu-target { font-weight:400; }
+ .ubermenu-main .ubermenu-submenu .ubermenu-item-header > .ubermenu-target:hover { background-color:#eff6ff; }
+ .ubermenu-main .ubermenu-submenu .ubermenu-item-header.ubermenu-current-menu-item > .ubermenu-target { background-color:#eff6ff; }
+ .ubermenu-main .ubermenu-item-normal > .ubermenu-target { font-size:14px; font-weight:400; }
+ .ubermenu.ubermenu-main .ubermenu-tab.ubermenu-active > .ubermenu-target, .ubermenu.ubermenu-main .ubermenu-tab:hover > .ubermenu-target { background-color:#eff6ff; }
+ .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-item > .ubermenu-target, .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-parent > .ubermenu-target, .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-ancestor > .ubermenu-target { background-color:#eff6ff; }
+ .ubermenu-main .ubermenu-target > .ubermenu-target-description { font-size:12px; text-transform:uppercase; }
+ .ubermenu-main .ubermenu-target > .ubermenu-target-description, .ubermenu-main .ubermenu-submenu .ubermenu-target > .ubermenu-target-description { color:#99a1af; }
+ .ubermenu-main .ubermenu-submenu .ubermenu-has-submenu-drop > .ubermenu-target > .ubermenu-sub-indicator { color:#d1d5dc; }
+ .ubermenu-responsive-toggle.ubermenu-responsive-toggle-main { color:#ffffff; }
+ .ubermenu-responsive-toggle-main, .ubermenu-main, .ubermenu-main .ubermenu-target, .ubermenu-main .ubermenu-nav .ubermenu-item-level-0 .ubermenu-target { font-family:'Inter', sans-serif;; }
+
+
+/** UberMenu Custom Menu Item Styles (Menu Item Settings) **/
+/* 5537 */   .ubermenu .ubermenu-submenu.ubermenu-submenu-id-5537 { width:250px; min-width:250px; }
+/* 12296 */  .ubermenu .ubermenu-submenu.ubermenu-submenu-id-12296 { width:250px; min-width:250px; }
+/* 2250 */   .ubermenu .ubermenu-submenu.ubermenu-submenu-id-2250 { width:250px; min-width:250px; }
+
+
+/** UberMenu Custom Tweaks (General Settings) **/
+.ubermenu-skin-minimal .ubermenu-submenu.ubermenu-submenu-drop {
+  border-top:unset !important;
+  border: unset !important
+}
+
+.ubermenu-nav .ubermenu-submenu-drop > li > ul > li {
+
+
+&.ubermenu-active > a , &.ubermenu-current-menu-item a { 
+
+  svg path {
+    stroke: #155DFC !important
+  }
+  i {
+     color: #155DFC !important
+  }
+
+ }
+}
+
+.ubermenu-nav .ubermenu-submenu-drop {
+   border-radius: 14px;   
+}
+.ubermenu-nav .ubermenu-submenu-drop > li > ul {
+   padding: 24px 16px;
+}
+.ubermenu-nav .ubermenu-submenu-drop > li > ul > li {
+   margin-bottom: 4px; 
+   & > a {
+      border-radius: 10px;
+   }
+   &:hover > a, &.ubermenu-current-menu-item > a {
+      background: #eff6ff !important;
+   }
+   & > ul {
+      padding: 25px 32px;
+      a.ubermenu-target {
+         border-radius: 10px;
+         margin-bottom: 8px;
+         width: 98%;
+      }
+   }
+}
+.ubermenu-nav > li:not(:first-child) .ubermenu-submenu-drop {
+   & > li > ul > li > a {
+      background: white;
+   }
+}
+
+header {
+  padding: 15px 0;
+  &.scrolled {
+   background:black
+  }
+}
+
+/** UberMenu Custom Tweaks - Mobile **/
+@media screen and (max-width:959px){
+.ubermenu-submenu {
+border-radius:14px
+}
+
+header .header-main .navbar {
+  padding: 0px 15px;
+  margin-right:0;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.ubermenu-skin-minimal.ubermenu-responsive-toggle {
+        text-align: right;
+        font-size: 30px !important;
+}
+
+.ubermenu-responsive-default.ubermenu-responsive.ubermenu {
+        position: absolute;
+        left: 0px;
+        top: 100%;
+        width: 100%;
+        background: #232323;
+        border-radius: 10px;
+}
+
+.ubermenu-sub-indicators .ubermenu-has-submenu-drop>.ubermenu-target>.ubermenu-sub-indicator {
+     right: 20px;
+}
+
+}
+
+/** UberMenu Custom Tweaks - Desktop **/
+@media screen and (min-width:960px){
+.ubermenu-skin-minimal .ubermenu-submenu.ubermenu-submenu-drop {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(6px);
+   }
+
+ul.ubermenu-tabs-group.ubermenu-tabs-group--trigger-click.ubermenu-column.ubermenu-column-1-3.ubermenu-submenu.ubermenu-submenu-id-2249.ubermenu-submenu-type-auto.ubermenu-submenu-type-tabs-group {
+    width: 45%;
+}
+
+ul.ubermenu-tab-content-panel.ubermenu-column.ubermenu-column-2-3.ubermenu-submenu.ubermenu-submenu-type-tab-content-panel {
+    width: 55%;
+}
+
+ul.ubermenu-submenu.ubermenu-submenu-id-29.ubermenu-submenu-type-auto.ubermenu-submenu-type-mega.ubermenu-submenu-drop.ubermenu-submenu-align-vertical_full_height {
+   width:601px
+}
+
+.ubermenu-skin-minimal .ubermenu-tab-content-panel {
+   background: unset !important;
+   & > .ubermenu-item {
+     float:unset;
+     width:100%;
+   }
+}
+
+.ubermenu-submenu-type-flyout {
+  padding: 10px 20px !important
+}
+
+@media (prefers-color-scheme: dark) {
+
+    /* --- Dropdown panel text color
+    html body .ubermenu-main .ubermenu-submenu.ubermenu-submenu-drop {
+        color: #d1d5dc !important;
+    }
+
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-highlight {
+        color: #f0f2f5 !important;
+    }  --- */
+
+    /* --- Tab items (left column) — default state 
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab>.ubermenu-target {
+        color: #9ca3af !important;
+    } --- */
+
+    /* --- Tab items — active / hover 
+    html body .ubermenu.ubermenu-main .ubermenu-tab.ubermenu-active>.ubermenu-target,
+    html body .ubermenu.ubermenu-main .ubermenu-tab:hover>.ubermenu-target {
+        background-color: #ffffff !important;
+        color: #0B081A !important;
+        border-radius: 10px !important;
+    }
+
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-item>.ubermenu-target,
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-parent>.ubermenu-target,
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-ancestor>.ubermenu-target,
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-active>.ubermenu-target {
+        background-color: #ffffff !important;
+        color: #0B081A !important;
+        border-radius: 10px !important;
+    } --- */
+
+    /* --- Content panel header items (right column cards) 
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-item-header>.ubermenu-target {
+        color: #d1d5dc !important;
+        background-color: #1a1729 !important;
+        border-radius: 10px !important;
+    }
+
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-item-header>.ubermenu-target:hover {
+        background-color: #231f38 !important;
+        color: #ffffff !important;
+    } --- */
+
+    /* --- Normal submenu items (stacked sub-items) 
+    html body .ubermenu-main .ubermenu-item-normal>.ubermenu-target {
+        color: #9ca3af !important;
+    }
+
+    html body .ubermenu-main .ubermenu-item-normal>.ubermenu-target:hover {
+        color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.05) !important;
+    } --- */
+
+    /* --- Descriptions 
+    html body .ubermenu-main .ubermenu-target>.ubermenu-target-description,
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-target>.ubermenu-target-description {
+        color: #5a5f6e !important;
+    }  --- */
+
+    /* --- Sub-indicators (chevrons) 
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-has-submenu-drop>.ubermenu-target>.ubermenu-sub-indicator {
+        color: #4b5563 !important;
+    } --- */
+
+    /* Active / current item arrows — match icon color 
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-active>.ubermenu-target>.ubermenu-sub-indicator,
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-item>.ubermenu-target>.ubermenu-sub-indicator,
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab.ubermenu-current-menu-ancestor>.ubermenu-target>.ubermenu-sub-indicator,
+    html body .ubermenu-main .ubermenu-submenu .ubermenu-tab:hover>.ubermenu-target>.ubermenu-sub-indicator {
+        color: #93b4ff !important;
+    } */
+
+    /* --- Panel heading label (::before pseudo) --- 
+    html body .ubermenu .ubermenu-tab-content-panel::before {
+        color: #8a99b3 !important;
+    } */
+
+    /* --- Active SVG icon stroke — light blue --- 
+    html body .ubermenu-nav .ubermenu-submenu-drop>li>ul>li.ubermenu-active>a svg path,
+    html body .ubermenu-nav .ubermenu-submenu-drop>li>ul>li.ubermenu-current-menu-item a svg path {
+        stroke: #5b9aff !important;
+    } */
+
+    /* --- SVG icon stroke — lighter for readability on dark bg --- 
+    html body .ubermenu .tc-custom-svg-icon svg path {
+        stroke: #6b7a94 !important;
+    } */
+
+    /* override the above for active/hover items 
+    html body .ubermenu .ubermenu-active .tc-custom-svg-icon svg path,
+    html body .ubermenu .ubermenu-current-menu-item .tc-custom-svg-icon svg path {
+        stroke: #93b4ff !important;
+    } */
+
+    /* --- Non-first-child dropdown item bg (override white) --- 
+    html body .ubermenu-nav>li:not(:first-child) .ubermenu-submenu-drop>li>ul>li>a {
+        background: transparent !important;
+    } */
+
+    /* --- Hover on right-panel items --- 
+    html body .ubermenu-nav .ubermenu-submenu-drop>li>ul>li:hover>a {
+        background: rgba(255, 255, 255, 0.05) !important;
+    } */
+}
+
+/* === Desktop-only dark mode (dropdown background + inner panels) === */
+@media (prefers-color-scheme: dark) and (min-width: 960px) {
+
+    /* Main dropdown container — #0B081A base from Figma 
+    html body .ubermenu-skin-minimal .ubermenu-submenu.ubermenu-submenu-drop {
+        background: rgba(11, 8, 26, 0.8) !important;
+    }
+
+    html body .ubermenu-skin-minimal .ubermenu-submenu.ubermenu-submenu-drop::before {
+        backdrop-filter: blur(16px);
+    } */
+
+    /* Tabs-group column (left side) 
+    html body .ubermenu-skin-minimal .ubermenu-tabs-group {
+        background: transparent !important;
+    } */
+
+    /* Content panel (right side) — border divider from Figma 
+    html body .ubermenu-skin-minimal .ubermenu-tabs-group {
+        background: transparent !important;
+        border-right: 1px solid #414141 !important;
+    } */
+
+    /* Inner <ul> backgrounds — transparent 
+    html body .ubermenu-nav .ubermenu-submenu-drop>li>ul {
+        background: transparent !important;
+    } */
+}
+}
+/* Status: Loaded from Transient */
+
+</style><link rel="icon" href="https://teamcomputers.com/wp-content/uploads/2025/06/tc-fav-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://teamcomputers.com/wp-content/uploads/2025/06/tc-fav-300x300.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://teamcomputers.com/wp-content/uploads/2025/06/tc-fav-300x300.png" />
+<meta name="msapplication-TileImage" content="https://teamcomputers.com/wp-content/uploads/2025/06/tc-fav-300x300.png" />
+<style id="wp-custom-css">
+/* .screen-reader-response p {  display: none;
+} */
+.lets-contact-us-outer .contact-form form .form-row .form-group input.wpcf7-not-valid{border:1px solid red;}
+.page-template-temp-google-cloud-platform .contact-us .contact-form .wpcf7 .screen-reader-response p{color:red;}
+
+.home .banner-outer .banner-slide figure figcaption .banner-text-width h2{text-transform:capitalize}
+
+.se-stats-quote p {
+    font-size: 18px !important;
+}
+
+.future-outer .future-main form .future-row .future-bx .f-input#uploadFile{background: #160f29 url(https://teamcomputers.com/wp-content/uploads/2025/10/file-upload.svg) 96% center no-repeat;}
+.career-details-outer .apply-job-form .apply-bx input#uploadFile{background: #f6f6f6 url(https://teamcomputers.com/wp-content/uploads/2025/10/file-upload2.svg) 96% center no-repeat;}
+
+.industry-reach ul li{
+	padding:0px; align-items:center;
+}
+.industry-reach ul li .industry-bx{
+	padding:0px 20px;
+	height: 100%;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+	text-decoration:none;
+}
+.industry-reach ul li a span img{
+	width:100%
+}
+.industry-reach ul li a span{
+	max-width:50px;
+	min-width: 50px;
+  display: flex;
+  margin: 0 auto;
+  align-items: flex-end;
+  justify-content: center;
+	margin-bottom:15px;
+}
+.industry-reach ul li label{
+	color: #fff;
+  text-decoration: none;
+  font-family: "Graphik Semibold";
+  display: flex;
+  text-align: center;
+  width: 100%;
+  font-size: 20px;
+  line-height: 140%;
+  justify-content: center;
+}
+.industry-reach ul li figure{
+	margin-top:0px;
+}
+
+
+.page-template-temp-audio-visual-solution .cloud-partner-main.slick-initialized a[href=""] {
+		display:none !important
+	}
+
+.wp-singular.single:not(.single-jobs), .page-template-temp-lenovo-microsite, .page-template-temp-dell-microsite, .page-template-microsoft-microsite, .page-template-temp-hp-microsite, .page-template-temp-azure-cloud, .page-template-temp-amazon-web-services, .page-template-temp-google-workspace, .page-template-temp-surface, .page-template-temp-surface-hub-2s, .page-template-temp-surface-go-8, .page-template-temp-surface-go-3, .page-template-temp-dell-microsite-v3, .page-template-temp-hp-microsite-v2, .page-template-temp-lenovo-v2, .page-template-temp-asus-v2, .page-template-templatetemp-tss-people-development-v2-php, .page-template-temp-daas-v2, .page-template-template-insightone      {
+	header:not(.scrolled) { .ubermenu-responsive-toggle {
+		color: black
+	}
+}
+	@media(min-width:768px) {
+ 	 header:not(.scrolled) #ubermenu-nav-main-2 {
+  & >	li > a {
+			color:black
+	}
+	} 
+	}
+}
+
+
+.home .banner-outer .banner-slide figure figcaption .banner-text-width h2 {
+  text-transform: capitalize;font-family:'Graphik Regular'; font-weight:400; line-height:82px; letter-spacing:-2%;
+}
+@media screen and (max-width:1450px) {
+	.home .banner-outer .banner-slide figure figcaption .banner-text-width h2{
+	line-height: 117%;
+	}
+}
+
+.am-contact-card .form-group p br {
+	display:none !important
+}
+
+.am-contact-card {
+	.form-group {
+		 width:100%
+	}
+}
+
+.fule-innovation-outer.end-pointsecurity-outer {
+	margin-top:-2px
+}
+
+.wp-singular {
+	.tbody, td, tfoot, th, thead, tr {
+		border-width: unset;
+		padding: 6px
+	}
+}
+
+.blog-details-outer .blog-details-main .blog-details-right .latest-bx-row .latest-bx-details h3 {
+    font-size: 18px !important;
+    line-height: 140% !important;
+    color: #000 !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+    min-height: 90px !important;
+}
+
+.blog-details-outer .blog-details-main .blog-details-right .latest-bx-row .latest-bx-details h3 a {
+    color: #000 !important;
+    text-decoration: none !important;
+}
+
+.se-partners-section .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+	max-width: 1612px;
+}
+
+div[style="display: block !important; clear: both !important"] {
+    position: absolute;
+    bottom: 0;
+}
+
+body.home {
+	/* Logo Carousel */
+.logo-carousel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+	
+	 .image-box {
+    /*box-shadow: 0px 2px 4px -2px rgba(24, 39, 75, 0.0196078431);*/
+    border-radius: 10px;
+    display: flex;
+    width: 169.021px;
+		justify-content:center;
+		align-items:center;
+		 /*background: #FFFFFF;*/
+    padding: 0px 12px;
+		 
+		 img {
+			 max-width: 100%;		
+		 }
+		 
+		  filter: grayscale(100%) opacity(0.5);
+			 &:hover {
+				 filter: grayscale(0%) opacity(1);
+			 }
+}
+}
+
+.logo-track-wrapper {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.logo-track {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: max-content;
+    will-change: transform;
+}
+
+.logo-track.scroll-left {
+    animation: marqueeLeft 40s linear infinite;
+}
+
+.logo-track.scroll-right {
+    animation: marqueeRight 40s linear infinite;
+}
+
+.logo-track-wrapper:hover .logo-track {
+    animation-play-state: paused;
+}
+
+
+}
+
+@keyframes marqueeLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marqueeRight {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Team Computers — Quote Block Styling */
+
+body:not(.page-template-template-insightone, .case_study-template) {
+	blockquote {
+    background: linear-gradient(135deg, #f0f6ff 0%, #e8f0fe 100%);
+    border-left: 5px solid #1a56db;
+    border-radius: 8px;
+    padding: 24px 28px 24px 36px;
+    margin: 32px 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+    position: relative;
+}
+
+blockquote::before {
+    content: '\201C';
+    font-size: 5rem;
+    color: #1a56db;
+    opacity: 0.15;
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+blockquote p {
+    margin: 0;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #1e293b;
+}
+
+blockquote p em {
+    font-style: italic;
+    font-weight: 500;
+}
+}
+
+.reg__intro + div > div > form > .field.row p > br {
+	display:none !important
+}
+
+.daas-v2-compare-table td, tr {
+	border-width:0 !important 
+}
+
+
+	.wp-singular {
+	.blog-main-content .wp-caption   {
+		  width: 100% !important;
+	}
+		
+		@media(max-width:768px) {
+	   .blog-title-h1 {
+		    font-size: 30px
+	   }
+    }
+}
+
+
+
+</style>
+
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5WFW84MZ');</script>
+<!-- End Google Tag Manager -->
+	
+	<!-- Elfsight AI Chatbot | Team Computers Chatbot -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-85175796-f8ef-43a0-92a9-cbd0a35945f0" data-elfsight-app-lazy></div>
+
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-17790 single-format-standard wp-theme-teamcomputers">
+
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5WFW84MZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<header class="dark-bg">
+    <div class="container">
+        <div class="header-main">
+            <div class="logo">
+                <a href="https://teamcomputers.com">
+                                            <img src="https://teamcomputers.com/wp-content/uploads/2025/10/team-logo-1.svg" alt="team computers">
+                                    </a>
+            </div>
+            <nav class="navbar">
+                
+<!-- UberMenu [Configuration:main] [Theme Loc:] [Integration:api] -->
+<button class="ubermenu-responsive-toggle ubermenu-responsive-toggle-main ubermenu-skin-minimal ubermenu-loc- ubermenu-responsive-toggle-content-align-left ubermenu-responsive-toggle-align-full ubermenu-responsive-toggle-icon-only " tabindex="0" data-ubermenu-target="ubermenu-main-2"   aria-label="Toggle Menu"><i class="fas fa-bars" ></i></button><nav id="ubermenu-main-2" class="ubermenu ubermenu-nojs ubermenu-main ubermenu-menu-2 ubermenu-responsive ubermenu-responsive-default ubermenu-responsive-collapse ubermenu-horizontal ubermenu-transition-slide ubermenu-trigger-hover_intent ubermenu-skin-minimal  ubermenu-bar-align-full ubermenu-items-align-auto ubermenu-bound-inner ubermenu-sub-indicators ubermenu-retractors-responsive ubermenu-submenu-indicator-closes"><ul id="ubermenu-nav-main-2" class="ubermenu-nav" data-title="Header Menu"><li id="menu-item-29" class="dropdown ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-29 ubermenu-item-level-0 ubermenu-column ubermenu-column-auto ubermenu-has-submenu-drop ubermenu-has-submenu-mega" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="#" tabindex="0"><span class="ubermenu-target-title ubermenu-target-text">What we do</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-submenu ubermenu-submenu-id-29 ubermenu-submenu-type-auto ubermenu-submenu-type-mega ubermenu-submenu-drop ubermenu-submenu-align-vertical_full_height"  ><!-- begin Tabs: [Tabs] 2249 --><li id="menu-item-2249" class="ubermenu-item ubermenu-tabs ubermenu-item-2249 ubermenu-item-level-1 ubermenu-column ubermenu-column-full ubermenu-tab-layout-left ubermenu-tabs-show-default ubermenu-tabs-show-current"><ul  class="ubermenu-tabs-group ubermenu-tabs-group--trigger-click ubermenu-column ubermenu-column-1-3 ubermenu-submenu ubermenu-submenu-id-2249 ubermenu-submenu-type-auto ubermenu-submenu-type-tabs-group"  ><li id="menu-item-12357" class="ubermenu-tab ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-12357 ubermenu-item-auto ubermenu-column ubermenu-column-full ubermenu-has-submenu-drop" data-ubermenu-trigger="click" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/it-infrastructure-solutions/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_1414)">
+<path d="M13.3333 1.33333H2.66668C1.9303 1.33333 1.33334 1.93028 1.33334 2.66666V5.33333C1.33334 6.06971 1.9303 6.66666 2.66668 6.66666H13.3333C14.0697 6.66666 14.6667 6.06971 14.6667 5.33333V2.66666C14.6667 1.93028 14.0697 1.33333 13.3333 1.33333Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.3333 9.33333H2.66668C1.9303 9.33333 1.33334 9.93028 1.33334 10.6667V13.3333C1.33334 14.0697 1.9303 14.6667 2.66668 14.6667H13.3333C14.0697 14.6667 14.6667 14.0697 14.6667 13.3333V10.6667C14.6667 9.93028 14.0697 9.33333 13.3333 9.33333Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 4H4.00667" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 12H4.00667" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_6_1414">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">Infrastructure Solutions</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-tab-content-panel ubermenu-column ubermenu-column-2-3 ubermenu-submenu ubermenu-submenu-id-12357 ubermenu-submenu-type-tab-content-panel ubermenu-autoclear"   data-tc-label="Infrastructure Solutions"><li id="menu-item-12358" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12358 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/data-center/"><span class="ubermenu-target-title ubermenu-target-text">Data Center Solutions</span></a></li><li id="menu-item-12359" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12359 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/audio-visual-solutions/"><span class="ubermenu-target-title ubermenu-target-text">AV Solutions</span></a></li><li id="menu-item-12360" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12360 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/end-user-devices/"><span class="ubermenu-target-title ubermenu-target-text">End User Devices</span></a></li><li id="menu-item-17945" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-17945 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/device-lifecycle/"><span class="ubermenu-target-title ubermenu-target-text">Device Lifecycle</span></a></li><li id="menu-item-12362" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12362 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/apple/"><span class="ubermenu-target-title ubermenu-target-text">Apple Devices and Services</span></a></li><li id="menu-item-13964" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-13964 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="/android-mobility/"><span class="ubermenu-target-title ubermenu-target-text">Mobility</span></a></li><li id="menu-item-17473" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-17473 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="/mdm/"><span class="ubermenu-target-title ubermenu-target-text">Unified Endpoint and Identity Management</span></a></li><li id="menu-item-18437" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-18437 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/warehousing/"><span class="ubermenu-target-title ubermenu-target-text">Warehousing</span></a></li></ul></li><li id="menu-item-12385" class="ubermenu-tab ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-12385 ubermenu-item-auto ubermenu-column ubermenu-column-full ubermenu-has-submenu-drop" data-ubermenu-trigger="click" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cloud-services-india/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.6667 12.6667H6.00001C5.13458 12.6665 4.28627 12.4256 3.54986 11.971C2.81345 11.5164 2.21795 10.866 1.82992 10.0924C1.44189 9.31886 1.2766 8.45265 1.35253 7.59056C1.42847 6.72847 1.74262 5.90448 2.2599 5.21067C2.77718 4.51685 3.4772 3.98054 4.28174 3.66167C5.08628 3.3428 5.96363 3.25393 6.81577 3.40499C7.66791 3.55605 8.46126 3.94109 9.10716 4.51708C9.75306 5.09307 10.2261 5.83733 10.4733 6.66668H11.6667C12.4623 6.66668 13.2254 6.98275 13.788 7.54536C14.3506 8.10797 14.6667 8.87103 14.6667 9.66668C14.6667 10.4623 14.3506 11.2254 13.788 11.788C13.2254 12.3506 12.4623 12.6667 11.6667 12.6667Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">Cloud Solutions</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-tab-content-panel ubermenu-column ubermenu-column-2-3 ubermenu-submenu ubermenu-submenu-id-12385 ubermenu-submenu-type-tab-content-panel ubermenu-autoclear"   data-tc-label="Cloud Solutions"><li id="menu-item-12387" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12387 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/google-cloud-platform/"><span class="ubermenu-target-title ubermenu-target-text">Google Cloud Solution</span></a></li><li id="menu-item-12388" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12388 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/aws-consulting-partner-india/"><span class="ubermenu-target-title ubermenu-target-text">Amazon Web Services</span></a></li><li id="menu-item-12389" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12389 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/microsoft-azure-partner-india/"><span class="ubermenu-target-title ubermenu-target-text">Azure Cloud Solution</span></a></li><li id="menu-item-12390" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12390 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cloud-migration-deployment/"><span class="ubermenu-target-title ubermenu-target-text">Cloud Migration Solutions</span></a></li><li id="menu-item-12386" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12386 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cloud-managed-services/"><span class="ubermenu-target-title ubermenu-target-text">Cloud Managed services</span></a></li><li id="menu-item-12399" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-12399 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/agent-space/"><span class="ubermenu-target-title ubermenu-target-text">Agent Space</span></a></li></ul></li><li id="menu-item-12364" class="ubermenu-tab ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-12364 ubermenu-item-auto ubermenu-column ubermenu-column-full ubermenu-has-submenu-drop" data-ubermenu-trigger="click" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/managed-services/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.14667 1.33333H7.85333C7.49971 1.33333 7.16057 1.4738 6.91053 1.72385C6.66048 1.9739 6.52 2.31304 6.52 2.66666V2.78666C6.51976 3.02048 6.45804 3.25012 6.34103 3.45255C6.22401 3.65498 6.05583 3.82309 5.85333 3.93999L5.56667 4.10666C5.36398 4.22369 5.13405 4.28529 4.9 4.28529C4.66595 4.28529 4.43603 4.22369 4.23333 4.10666L4.13333 4.05333C3.82738 3.87684 3.46389 3.82896 3.12267 3.9202C2.78145 4.01144 2.49037 4.23435 2.31333 4.53999L2.16667 4.79333C1.99018 5.09928 1.9423 5.46277 2.03354 5.80399C2.12478 6.14522 2.34769 6.43629 2.65333 6.61333L2.75333 6.67999C2.95485 6.79634 3.12241 6.96339 3.23937 7.16455C3.35632 7.36571 3.4186 7.59398 3.42 7.82666V8.16666C3.42093 8.40161 3.35977 8.63263 3.2427 8.83633C3.12563 9.04004 2.95681 9.20919 2.75333 9.32666L2.65333 9.38666C2.34769 9.5637 2.12478 9.85477 2.03354 10.196C1.9423 10.5372 1.99018 10.9007 2.16667 11.2067L2.31333 11.46C2.49037 11.7656 2.78145 11.9885 3.12267 12.0798C3.46389 12.171 3.82738 12.1232 4.13333 11.9467L4.23333 11.8933C4.43603 11.7763 4.66595 11.7147 4.9 11.7147C5.13405 11.7147 5.36398 11.7763 5.56667 11.8933L5.85333 12.06C6.05583 12.1769 6.22401 12.345 6.34103 12.5474C6.45804 12.7499 6.51976 12.9795 6.52 13.2133V13.3333C6.52 13.6869 6.66048 14.0261 6.91053 14.2761C7.16057 14.5262 7.49971 14.6667 7.85333 14.6667H8.14667C8.50029 14.6667 8.83943 14.5262 9.08948 14.2761C9.33953 14.0261 9.48 13.6869 9.48 13.3333V13.2133C9.48024 12.9795 9.54196 12.7499 9.65898 12.5474C9.77599 12.345 9.94418 12.1769 10.1467 12.06L10.4333 11.8933C10.636 11.7763 10.866 11.7147 11.1 11.7147C11.3341 11.7147 11.564 11.7763 11.7667 11.8933L11.8667 11.9467C12.1726 12.1232 12.5361 12.171 12.8773 12.0798C13.2186 11.9885 13.5096 11.7656 13.6867 11.46L13.8333 11.2C14.0098 10.894 14.0577 10.5306 13.9665 10.1893C13.8752 9.84811 13.6523 9.55703 13.3467 9.37999L13.2467 9.32666C13.0432 9.20919 12.8744 9.04004 12.7573 8.83633C12.6402 8.63263 12.5791 8.40161 12.58 8.16666V7.83333C12.5791 7.59838 12.6402 7.36736 12.7573 7.16366C12.8744 6.95995 13.0432 6.7908 13.2467 6.67333L13.3467 6.61333C13.6523 6.43629 13.8752 6.14522 13.9665 5.80399C14.0577 5.46277 14.0098 5.09928 13.8333 4.79333L13.6867 4.53999C13.5096 4.23435 13.2186 4.01144 12.8773 3.9202C12.5361 3.82896 12.1726 3.87684 11.8667 4.05333L11.7667 4.10666C11.564 4.22369 11.3341 4.28529 11.1 4.28529C10.866 4.28529 10.636 4.22369 10.4333 4.10666L10.1467 3.93999C9.94418 3.82309 9.77599 3.65498 9.65898 3.45255C9.54196 3.25012 9.48024 3.02048 9.48 2.78666V2.66666C9.48 2.31304 9.33953 1.9739 9.08948 1.72385C8.83943 1.4738 8.50029 1.33333 8.14667 1.33333Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 10C9.10457 10 10 9.10457 10 8C10 6.89543 9.10457 6 8 6C6.89543 6 6 6.89543 6 8C6 9.10457 6.89543 10 8 10Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">Managed Services</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-tab-content-panel ubermenu-column ubermenu-column-2-3 ubermenu-submenu ubermenu-submenu-id-12364 ubermenu-submenu-type-tab-content-panel ubermenu-autoclear"   data-tc-label="Managed Services"><li id="menu-item-12365" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12365 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/digital-workplace/"><span class="ubermenu-target-title ubermenu-target-text">Digital Workplace</span></a></li><li id="menu-item-12366" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12366 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/data-center-service/"><span class="ubermenu-target-title ubermenu-target-text">Enterprise Core &#038; Datacenter Services</span></a></li><li id="menu-item-12367" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12367 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/ms-application/"><span class="ubermenu-target-title ubermenu-target-text">Application O&#038;M</span></a></li><li id="menu-item-12368" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12368 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cloud-managed-services/"><span class="ubermenu-target-title ubermenu-target-text">Cloud Managed Services</span></a></li><li id="menu-item-12370" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12370 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/zerofai/"><span class="ubermenu-target-title ubermenu-target-text">ZerofAI</span></a></li><li id="menu-item-12806" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-has-children ubermenu-item-12806 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2 ubermenu-has-submenu-drop ubermenu-has-submenu-flyout" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cisco-powered-managed-services/"><span class="ubermenu-target-title ubermenu-target-text">Cisco Powered Managed Services</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-submenu ubermenu-submenu-id-12806 ubermenu-submenu-type-flyout ubermenu-submenu-drop ubermenu-submenu-align-left_edge_item"  ><li id="menu-item-12790" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-12790 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-4" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/meraki-secure-sd-wan/"><span class="ubermenu-target-title ubermenu-target-text">Cisco Meraki Secure SD-WAN</span></a></li><li id="menu-item-12789" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-12789 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-4" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cisco-meraki-access/"><span class="ubermenu-target-title ubermenu-target-text">Cisco Meraki Access</span></a></li><li id="menu-item-12795" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-12795 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-4" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/catalyst-switching-wireless/"><span class="ubermenu-target-title ubermenu-target-text">Cisco Catalyst Switching &#038; Wireless</span></a></li></ul></li></ul></li><li id="menu-item-12363" class="ubermenu-tab ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-12363 ubermenu-item-auto ubermenu-column ubermenu-column-full ubermenu-has-submenu-drop" data-ubermenu-trigger="click" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/technology-staffing-solution/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.6667 14V12.6667C10.6667 11.9594 10.3857 11.2811 9.88563 10.781C9.38553 10.281 8.70725 10 8.00001 10H4.00001C3.29277 10 2.61449 10.281 2.11439 10.781C1.6143 11.2811 1.33334 11.9594 1.33334 12.6667V14" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.00001 7.33333C7.47277 7.33333 8.66668 6.13943 8.66668 4.66667C8.66668 3.19391 7.47277 2 6.00001 2C4.52725 2 3.33334 3.19391 3.33334 4.66667C3.33334 6.13943 4.52725 7.33333 6.00001 7.33333Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.6667 5.33333V9.33333" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6667 7.33333H10.6667" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">Staffing Solutions</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-tab-content-panel ubermenu-column ubermenu-column-2-3 ubermenu-submenu ubermenu-submenu-id-12363 ubermenu-submenu-type-tab-content-panel ubermenu-autoclear"   data-tc-label="Staffing Solutions"><li id="menu-item-19221" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-19221 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/people-development/"><span class="ubermenu-target-title ubermenu-target-text">People Development</span></a></li></ul></li><li id="menu-item-2271" class="ubermenu-tab annula-menu-ul ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-has-children ubermenu-item-2271 ubermenu-item-auto ubermenu-column ubermenu-column-full ubermenu-has-submenu-drop" data-ubermenu-trigger="click" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/amc/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+<path d="M13.3333 8.66667C13.3333 12 11 13.6667 8.22666 14.6333C8.08143 14.6826 7.92368 14.6802 7.77999 14.6267C4.99999 13.6667 2.66666 12 2.66666 8.66667V4C2.66666 3.82319 2.73689 3.65362 2.86192 3.5286C2.98694 3.40358 3.15651 3.33334 3.33332 3.33334C4.66666 3.33334 6.33332 2.53334 7.49332 1.52C7.63456 1.39934 7.81423 1.33304 7.99999 1.33304C8.18575 1.33304 8.36542 1.39934 8.50666 1.52C9.67332 2.54 11.3333 3.33334 12.6667 3.33334C12.8435 3.33334 13.013 3.40358 13.1381 3.5286C13.2631 3.65362 13.3333 3.82319 13.3333 4V8.66667Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span><span class="ubermenu-target-title ubermenu-target-text">Annual Maintenance Contract</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-tab-content-panel ubermenu-column ubermenu-column-2-3 ubermenu-submenu ubermenu-submenu-id-2271 ubermenu-submenu-type-tab-content-panel ubermenu-autoclear"   data-tc-label="Annual Maintenance Contract"><li id="menu-item-2279" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2279 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/it-spare-services/"><span class="ubermenu-target-title ubermenu-target-text">IT Spares &#038; Accessories</span></a></li><li id="menu-item-4006" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-4006 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="/dims/"><span class="ubermenu-target-title ubermenu-target-text">DIMS &#8211; Real-time Tracking &#038; Monitoring</span></a></li><li id="menu-item-4008" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-4008 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/zero-incident/"><span class="ubermenu-target-title ubermenu-target-text">Zero Incident</span></a></li><li id="menu-item-4009" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-4009 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-1-2" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/end-user/"><span class="ubermenu-target-title ubermenu-target-text">Enterprise AMC Services</span></a></li></ul></li><li id="menu-item-12391" class="ubermenu-tab ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-12391 ubermenu-item-auto ubermenu-column ubermenu-column-full ubermenu-has-submenu-drop" data-ubermenu-trigger="click" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/analytics/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 2V12.6667C2 13.0203 2.14048 13.3594 2.39052 13.6095C2.64057 13.8595 2.97971 14 3.33333 14H14" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 11.3333V6" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.66666 11.3333V3.33333" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.33334 11.3333V9.33333" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">Data &#038; AI</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-tab-content-panel ubermenu-column ubermenu-column-2-3 ubermenu-submenu ubermenu-submenu-id-12391 ubermenu-submenu-type-tab-content-panel"   data-tc-label="Data &#038; AI"><li id="menu-item-16097" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-16097 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/analytics-tableau/"><span class="ubermenu-target-title ubermenu-target-text">Tableau</span></a></li><li id="menu-item-16094" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-16094 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/qlik/"><span class="ubermenu-target-title ubermenu-target-text">Qlik</span></a></li><li id="menu-item-16098" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-16098 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/analytics-microsoft/"><span class="ubermenu-target-title ubermenu-target-text">Microsoft</span></a></li><li id="menu-item-16096" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-16096 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/alteryx/"><span class="ubermenu-target-title ubermenu-target-text">Alteryx</span></a></li><li id="menu-item-16093" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-16093 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/analytics-databricks/"><span class="ubermenu-target-title ubermenu-target-text">Databricks</span></a></li></ul></li><li id="menu-item-18665" class="ubermenu-tab ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-has-children ubermenu-item-18665 ubermenu-item-auto ubermenu-column ubermenu-column-full ubermenu-has-submenu-drop" data-ubermenu-trigger="click" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cyber-security/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+<path d="M13.3333 8.66667C13.3333 12 11 13.6667 8.22666 14.6333C8.08143 14.6826 7.92368 14.6802 7.77999 14.6267C4.99999 13.6667 2.66666 12 2.66666 8.66667V4C2.66666 3.82319 2.73689 3.65362 2.86192 3.5286C2.98694 3.40358 3.15651 3.33334 3.33332 3.33334C4.66666 3.33334 6.33332 2.53334 7.49332 1.52C7.63456 1.39934 7.81423 1.33304 7.99999 1.33304C8.18575 1.33304 8.36542 1.39934 8.50666 1.52C9.67332 2.54 11.3333 3.33334 12.6667 3.33334C12.8435 3.33334 13.013 3.40358 13.1381 3.5286C13.2631 3.65362 13.3333 3.82319 13.3333 4V8.66667Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span><span class="ubermenu-target-title ubermenu-target-text">Cyber Security</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-tab-content-panel ubermenu-column ubermenu-column-2-3 ubermenu-submenu ubermenu-submenu-id-18665 ubermenu-submenu-type-tab-content-panel"   data-tc-label="Cyber Security"><li id="menu-item-15009" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15009 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/endpoint-security-solutions/"><span class="ubermenu-target-title ubermenu-target-text">Endpoint Security</span></a></li><li id="menu-item-15010" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15010 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/data-security-solutions/"><span class="ubermenu-target-title ubermenu-target-text">Data Security</span></a></li><li id="menu-item-15011" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15011 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/identity-and-access-management-solutions/"><span class="ubermenu-target-title ubermenu-target-text">Identity &#038; Access Management (IAM)</span></a></li><li id="menu-item-15012" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15012 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/network-security/"><span class="ubermenu-target-title ubermenu-target-text">Network Security</span></a></li><li id="menu-item-15013" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15013 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/cloud-security-solutions/"><span class="ubermenu-target-title ubermenu-target-text">Cloud Security</span></a></li><li id="menu-item-15014" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15014 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/operational-technology-security/"><span class="ubermenu-target-title ubermenu-target-text">Operational Technology Security</span></a></li><li id="menu-item-15015" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15015 ubermenu-item-auto ubermenu-item-header ubermenu-item-level-3 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/application-security/"><span class="ubermenu-target-title ubermenu-target-text">Application Security</span></a></li></ul></li><li id="menu-item-15018" class="ubermenu-tab ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15018 ubermenu-item-auto ubermenu-column ubermenu-column-full" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/google-workspace/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 2H3.33333C2.59695 2 2 2.59695 2 3.33333V6C2 6.73638 2.59695 7.33333 3.33333 7.33333H6C6.73638 7.33333 7.33333 6.73638 7.33333 6V3.33333C7.33333 2.59695 6.73638 2 6 2Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.66666 7.33333V10C4.66666 10.3536 4.80713 10.6928 5.05718 10.9428C5.30723 11.1929 5.64637 11.3333 5.99999 11.3333H8.66666" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.6667 8.66667H9.99999C9.26361 8.66667 8.66666 9.26362 8.66666 10V12.6667C8.66666 13.403 9.26361 14 9.99999 14H12.6667C13.403 14 14 13.403 14 12.6667V10C14 9.26362 13.403 8.66667 12.6667 8.66667Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">Google Workspace</span></a></li><li id="menu-item-17549" class="ubermenu-tab ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-17549 ubermenu-item-auto ubermenu-column ubermenu-column-full" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/managed-print-services/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.6667 13.3333V2.66667C10.6667 2.31305 10.5262 1.97391 10.2762 1.72386C10.0261 1.47381 9.68697 1.33334 9.33334 1.33334H6.66668C6.31305 1.33334 5.97392 1.47381 5.72387 1.72386C5.47382 1.97391 5.33334 2.31305 5.33334 2.66667V13.3333" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.3333 4H2.66668C1.9303 4 1.33334 4.59695 1.33334 5.33333V12C1.33334 12.7364 1.9303 13.3333 2.66668 13.3333H13.3333C14.0697 13.3333 14.6667 12.7364 14.6667 12V5.33333C14.6667 4.59695 14.0697 4 13.3333 4Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">Managed Print Services</span></a></li><li id="menu-item-12392" class="ubermenu-tab ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-12392 ubermenu-item-auto ubermenu-column ubermenu-column-full" ><a class="ubermenu-target ubermenu-target-with-icon ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/erp/"><span class="ubermenu-icon tc-custom-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 5.33333C11.3137 5.33333 14 4.4379 14 3.33333C14 2.22876 11.3137 1.33333 8 1.33333C4.68629 1.33333 2 2.22876 2 3.33333C2 4.4379 4.68629 5.33333 8 5.33333Z" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 3.33333V12.6667C2 13.1971 2.63214 13.7058 3.75736 14.0809C4.88258 14.456 6.4087 14.6667 8 14.6667C9.5913 14.6667 11.1174 14.456 12.2426 14.0809C13.3679 13.7058 14 13.1971 14 12.6667V3.33333" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 8C2 8.53043 2.63214 9.03914 3.75736 9.41421C4.88258 9.78929 6.4087 10 8 10C9.5913 10 11.1174 9.78929 12.2426 9.41421C13.3679 9.03914 14 8.53043 14 8" stroke="#99A1AF" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><span class="ubermenu-target-title ubermenu-target-text">ERP &#038; Business Applications</span></a></li></ul></li><!-- end Tabs: [Tabs] 2249 --></ul></li><li id="menu-item-2250" class="industry_menu dropdown ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-2250 ubermenu-item-level-0 ubermenu-column ubermenu-column-auto ubermenu-has-submenu-drop ubermenu-has-submenu-mega ubermenu-relative" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="#" tabindex="0"><span class="ubermenu-target-title ubermenu-target-text">Industries</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-submenu ubermenu-submenu-id-2250 ubermenu-submenu-type-auto ubermenu-submenu-type-mega ubermenu-submenu-drop ubermenu-submenu-align-vertical_parent_item"  ><li class="ubermenu-autocolumn menu-item-2250-col-0 ubermenu-item-level-1 ubermenu-column ubermenu-column-full ubermenu-has-submenu-stack ubermenu-item-type-column ubermenu-column-id-2250-col-0"><ul  class="ubermenu-submenu ubermenu-submenu-id-2250-col-0 ubermenu-submenu-type-stack"  ><li id="menu-item-2327" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2327 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/gccs/"><span class="ubermenu-target-title ubermenu-target-text">GCCs</span></a></li><li id="menu-item-2330" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2330 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/pharma-healthcare/"><span class="ubermenu-target-title ubermenu-target-text">Pharma/Healthcare</span></a></li><li id="menu-item-2331" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2331 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/bfsi-nbfc/"><span class="ubermenu-target-title ubermenu-target-text">BFSI/NBFC</span></a></li><li id="menu-item-2332" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2332 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/manufacturing/"><span class="ubermenu-target-title ubermenu-target-text">Manufacturing</span></a></li><li id="menu-item-2329" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2329 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/automobile/"><span class="ubermenu-target-title ubermenu-target-text">Automobile</span></a></li><li id="menu-item-2333" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2333 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/retail/"><span class="ubermenu-target-title ubermenu-target-text">Retail</span></a></li><li id="menu-item-2334" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-2334 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/it-ites/"><span class="ubermenu-target-title ubermenu-target-text">IT/ITES</span></a></li><li id="menu-item-15094" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15094 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/media/"><span class="ubermenu-target-title ubermenu-target-text">Media</span></a></li><li id="menu-item-15095" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-15095 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/startups/"><span class="ubermenu-target-title ubermenu-target-text">Startups</span></a></li></ul></li></ul></li><li id="menu-item-30" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-30 ubermenu-item-level-0 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="/about-company/" tabindex="0"><span class="ubermenu-target-title ubermenu-target-text">Who we are</span></a></li><li id="menu-item-2012" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-2012 ubermenu-item-level-0 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="/career-work/" tabindex="0"><span class="ubermenu-target-title ubermenu-target-text">Careers</span></a></li><li id="menu-item-12296" class="industry_menu dropdown ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-has-children ubermenu-item-12296 ubermenu-item-level-0 ubermenu-column ubermenu-column-auto ubermenu-has-submenu-drop ubermenu-has-submenu-mega ubermenu-relative" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="#" tabindex="0"><span class="ubermenu-target-title ubermenu-target-text">Insights</span><i class='ubermenu-sub-indicator fas fa-angle-down'></i></a><ul  class="ubermenu-submenu ubermenu-submenu-id-12296 ubermenu-submenu-type-auto ubermenu-submenu-type-mega ubermenu-submenu-drop ubermenu-submenu-align-vertical_parent_item"  ><li class="ubermenu-autocolumn menu-item-12296-col-0 ubermenu-item-level-1 ubermenu-column ubermenu-column-full ubermenu-has-submenu-stack ubermenu-item-type-column ubermenu-column-id-12296-col-0"><ul  class="ubermenu-submenu ubermenu-submenu-id-12296-col-0 ubermenu-submenu-type-stack"  ><li id="menu-item-12298" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-12298 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/blog/"><span class="ubermenu-target-title ubermenu-target-text">Blogs</span></a></li><li id="menu-item-18937" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-18937 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/case-study/"><span class="ubermenu-target-title ubermenu-target-text">Case Studies</span></a></li><li id="menu-item-12299" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-12299 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/events/"><span class="ubermenu-target-title ubermenu-target-text">Events</span></a></li><li id="menu-item-19108" class="ubermenu-item ubermenu-item-type-custom ubermenu-item-object-custom ubermenu-item-19108 ubermenu-item-auto ubermenu-item-normal ubermenu-item-level-2 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/news/"><span class="ubermenu-target-title ubermenu-target-text">News</span></a></li></ul></li></ul></li><li id="menu-item-26" class="ubermenu-item ubermenu-item-type-post_type ubermenu-item-object-page ubermenu-item-26 ubermenu-item-level-0 ubermenu-column ubermenu-column-auto" ><a class="ubermenu-target ubermenu-item-layout-default ubermenu-item-layout-text_only" href="https://teamcomputers.com/contact-us/" tabindex="0"><span class="ubermenu-target-title ubermenu-target-text">Contact Us</span></a></li></ul></nav>
+<!-- End UberMenu -->
+            </nav>
+            <!--                 <div class="great-work">
+                    <img src="" alt="">
+                </div>
+             -->
+        </div>
+    </div>
+</header>
+
+<div class="single-blog-wrapper">
+    <!-- Header Section (Full Width) -->
+    <section class="blog-header-section">
+        <div class="blog-breadcrumbs">
+            <a href="https://teamcomputers.com">Home</a> / 
+            <a href="https://teamcomputers.com/blog">Blogs</a> / 
+            Report        </div>
+        
+        <span class="blog-category-pill">Report</span>
+        <h1 class="blog-title-h1">The State of AIOps and Automation in Mid-Market Enterprises</h1>
+        
+        
+        <div class="blog-meta-row">
+            <span class="meta-author">Marketing</span>
+            <span class="meta-date">June 17, 2026</span>
+            <span class="meta-divider">|</span>
+            <span class="meta-readtime">5 min read</span>
+            <span class="meta-divider">|</span>
+            <span class="meta-cat">Report</span>
+        </div>
+    </section>
+
+    <!-- Hero Image (Full Width) -->
+            <div class="blog-hero-image">
+            <img src="https://teamcomputers.com/wp-content/uploads/2026/06/Report-thumnail.png" alt="The State of AIOps and Automation in Mid-Market Enterprises">
+        </div>
+    
+    <!-- 3-Column Body Content -->
+    <div class="blog-content-container">
+        
+        <!-- Left: Table of Contents -->
+        <nav class="blog-toc-sidebar ez-toc-widget-container">
+            <div id="ez-toc-container" class="ez-toc-v2_0_84 ez-toc-custom ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">ON THIS PAGE</p>
+<span class="ez-toc-title-toggle"></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="#A-2026-Industry-Survey-Report" >A 2026 Industry Survey Report</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-2" href="#Executive-Summary-Key-Findings" >Executive Summary &amp; Key Findings</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-3" href="#Market-Context-AIOps-Growth-the-Mid-Market-Adoption-Gap" >Market Context: AIOps Growth &amp; the Mid-Market Adoption Gap</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-4" href="#MTTR-Benchmark-Automated-Triage-vs-Manual-Dispatch" >MTTR Benchmark: Automated Triage vs. Manual Dispatch</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-5" href="#Cost-Per-Ticket-The-Automation-ROI-Case" >Cost Per Ticket: The Automation ROI Case</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-6" href="#Human-Error-Reduction-in-Routine-Network-Maintenance" >Human Error Reduction in Routine Network Maintenance</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-7" href="#Self-Healing-Infrastructure-Outcomes-ROI-Timelines" >Self-Healing Infrastructure: Outcomes &amp; ROI Timelines</a></li></ul></nav></div>
+        </nav>
+
+        <!-- Center: Main Content -->
+        <div class="blog-main-content">
+            
+            <h2 class="text-text-100 mt-2 -mb-1 text-base font-bold"><span class="ez-toc-section" id="A-2026-Industry-Survey-Report"></span>A 2026 Industry Survey Report<span class="ez-toc-section-end"></span></h2>
+<p class="font-claude-response-body break-words whitespace-normal">Benchmark data on how automating IT workflows — from ticket triage to self-healing infrastructure — is reshaping operational metrics, cost structures, and team efficiency for MSPs and mid-sized IT organizations.</p>
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold"><span class="ez-toc-section" id="Executive-Summary-Key-Findings"></span>Executive Summary &amp; Key Findings<span class="ez-toc-section-end"></span></h2>
+<p class="font-claude-response-body break-words whitespace-normal">AIOps has crossed the threshold from enterprise-only territory into the mid-market. The data from 2025–2026 research surveys, analyst reports, and vendor benchmarks tell a consistent story: organizations that automate IT workflows see measurable, repeatable improvements across every core operational metric.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Headline numbers:</strong></p>
+<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3">
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>40–50%</strong> average MTTR reduction with AIOps vs. manual dispatch (Forrester / Research Square, 2025)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>$85 → $2–5</strong> cost per ticket: manual vs. fully automated resolution (Mizo / Lorikeet, 2025–26)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>80%</strong> of outages attributable to human error in manual operations (Enconnex / Uptime Institute, 2025)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>18%</strong> of mid-market firms have any AIOps tooling deployed, vs. 67% of Fortune 500 (DataIntelo, 2025)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>300%</strong> ROI within 18 months for organizations at AIOps maturity Level 4 (IBM Instana / NeuralWired, 2026)</li>
+</ul>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Report thesis:</strong> The mid-market automation gap is the defining IT operations story of 2026. While large enterprises have spent years deploying AIOps, fewer than one in five mid-sized firms has any form of AI-driven IT operations tooling. The cost to remain manual — in MTTR, ticket labor, human error, and downtime — is compounding. This report benchmarks where the savings are, how large they are, and what it takes to close the gap.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Headline findings table:</strong></p>
+<div class="overflow-x-auto w-full px-2 mb-6">
+<table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal">
+<thead class="text-left">
+<tr>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Metric</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Manual baseline</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Automated benchmark</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Mean Time to Resolve (MTTR)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">2–4 hours average</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">18–85 minutes</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">40–60% faster</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Cost per service ticket</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$75–$600 (L1–L3)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$0.50–$5 (automated)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Up to 95% lower</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Human error-related outages</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">~40% of orgs hit annually</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Significant reduction via runbook enforcement</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Reduced 30–50%</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Alert noise (volume)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Hundreds of raw alerts/day</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">80–90% suppressed by correlation</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">~85% noise cut</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Ticket triage accuracy</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">77% (manual routing)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">95–99% (AI routing)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">+22 percentage points</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Time to first ticket response</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">4–6 hours</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Instant (under 2 seconds for AI-handled)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">99% reduction</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">ROI payback period</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">N/A (cost center)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">9–18 months to full ROI</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Proven ROI timeline</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2></h2>
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold"><span class="ez-toc-section" id="Market-Context-AIOps-Growth-the-Mid-Market-Adoption-Gap"></span>Market Context: AIOps Growth &amp; the Mid-Market Adoption Gap<span class="ez-toc-section-end"></span></h2>
+<p class="font-claude-response-body break-words whitespace-normal">The AIOps platform market is one of the fastest-growing segments in enterprise software — but growth is heavily concentrated at the top of the market. Mid-sized firms face a window of opportunity before the gap becomes a competitive disadvantage.</p>
+<p class="font-claude-response-body break-words whitespace-normal">The global AIOps market was valued at <strong>$2.67 billion in 2026</strong>, growing toward $11.8 billion by 2034 at a 20.4% CAGR (Fortune Business Insights). A separate, broader market definition by Global Growth Insights places the 2025 figure at $24.24 billion when adjacent AI operations tooling is included. Either way, the growth trajectory is steep and consistent across analyst firms.</p>
+<p><img decoding="async" class="alignnone wp-image-17793 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-111632.png" alt="Ops market size, actual &amp; projected" width="315" height="296" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-111632.png 503w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-111632-300x282.png 300w" sizes="(max-width: 315px) 100vw, 315px" /></p>
+<p class="font-claude-response-body break-words whitespace-normal">The critical story for mid-market operators is not market size, but the adoption gap. <strong>Only 18% of mid-market enterprises</strong> have deployed any form of AIOps tooling, compared to over 67% of Fortune 500 companies. The SME segment of the AIOps market is growing at the fastest CAGR (20.8% through 2034), driven by SaaS delivery models and entry-level pricing below $30,000 annually from vendors such as PagerDuty, BigPanda, and LogicMonitor.</p>
+<p><img decoding="async" class="alignnone wp-image-17794 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-112731.png" alt="Adoption gap: Fortune 500 at 67% vs. mid-market at 18%" width="331" height="322" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-112731.png 499w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-112731-300x293.png 300w" sizes="(max-width: 331px) 100vw, 331px" /></p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Market access point:</strong> 57% of mid-sized firms are currently transitioning from manual monitoring to AI-based systems, per Gartner&#8217;s 2025 US AIOps tracking. The barrier is no longer technology availability or cost — it is organizational readiness and tool-selection confidence.</p>
+<h4 class="text-text-100 mt-2 -mb-1 text-base font-bold">MSP market: AI as the core service layer</h4>
+<p class="font-claude-response-body break-words whitespace-normal">For Managed Service Providers specifically, the shift is structural. In 2024, <strong>over 60% of new managed-service contracts included AI-backed IT service tools</strong>, and automation-driven services (self-healing networks, proactive monitoring) surged 31% year-on-year. According to a 2025 MSP trend report, 58% of MSPs are now investing in operations automation as a key capability area. Firms using MSP-delivered managed services in 2024 reported a 27% decrease in system downtime and a 19% reduction in IT operation costs.</p>
+<h2></h2>
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold"><span class="ez-toc-section" id="MTTR-Benchmark-Automated-Triage-vs-Manual-Dispatch"></span>MTTR Benchmark: Automated Triage vs. Manual Dispatch<span class="ez-toc-section-end"></span></h2>
+<p class="font-claude-response-body break-words whitespace-normal">Mean Time to Resolve is the single most cited operational metric in AIOps ROI conversations — and the data is striking. Across multiple independent studies, the improvement range is narrow and consistent: 40–60% reduction in MTTR when automated incident detection, correlation, and triage replace manual processes.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Headline benchmark:</strong> A Forrester-commissioned study found that combining observability with AIOps reduces MTTR by up to 50% and increases availability of revenue-generating apps by 15%. Research Square&#8217;s peer-reviewed analysis of multiple AIOps deployments found a consistent 40% MTTR reduction across services and systems, alongside a 35% improvement in incident detection speed and a 25% improvement in problem-solving accuracy.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><em><img decoding="async" class="alignnone wp-image-17796 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114246.png" alt="MTTR by lifecycle phase, manual vs. automated (minutes)" width="907" height="510" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114246.png 1045w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114246-300x169.png 300w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114246-1024x576.png 1024w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114246-768x432.png 768w" sizes="(max-width: 907px) 100vw, 907px" /></em></p>
+<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3">
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>Detection: 28 min manual → 2 min automated</em></li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>Triage: 35 min manual → 1 min automated</em></li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>Routing: 12 min manual → 0.5 min automated</em></li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>Diagnosis: 60 min manual → 18 min automated</em></li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>Resolution: 105 min manual → 22 min automated</em><br />
+<em>Sources: Fini Labs (10M+ ticket analysis, 2024), Rootly SRE Report 2025, Research Square AIOps MTTR Study 2025.</em></li>
+</ul>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Five documented benchmarks worth citing directly:</strong></p>
+<ol class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal flex flex-col gap-1 pl-8 mb-3">
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>BT Group case study: MTTR from 2 hours to 85 seconds.</strong> One of the most extreme documented examples — a 97% improvement through automated alert correlation and runbook-driven self-resolution.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Microsoft Azure: 97% triage accuracy, 91% reduction in Time-to-Engage.</strong> Microsoft&#8217;s Triangle system achieved 97% triage accuracy in production, with a 91% reduction in the time it takes an engineer to engage with an incident.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>AI triage: under 1 second categorization vs. 3–8 minutes manually.</strong> Fini Labs&#8217; analysis of 10M+ tickets across 150+ enterprise deployments found AI triage completes categorization in under 1 second and routing in under 2 seconds, versus 3–8 minutes and 5–12 minutes for human dispatchers — a 99% reduction.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Rootly: AI-driven SRE cuts MTTR by 70%.</strong> Rootly&#8217;s 2025 benchmark found AI handles &#8220;the first 80% of incident response&#8221; — log aggregation, metric correlation, runbook surfacing — before human engineers engage.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Uber&#8217;s Genie copilot: 13,000 engineering hours saved since September 2023.</strong> Translates to measurable headcount leverage without additional hires.</li>
+</ol>
+<blockquote class="ml-2 border-l-4 border-[hsl(var(--border-300)/0.1)] pl-4 text-text-300">
+<p class="font-claude-response-body break-words whitespace-normal">&#8220;AI incident agents now handle what incident.io calls the &#8216;first 80% of incident response&#8217; — aggregating logs, metrics, and traces; identifying related changes; and surfacing relevant runbooks before engineers even engage.&#8221;<br />
+— Nitish Agarwal, Medium, January 2026 (synthesizing production data from Microsoft, Uber, Netflix deployments)</p>
+</blockquote>
+<h2></h2>
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold"><span class="ez-toc-section" id="Cost-Per-Ticket-The-Automation-ROI-Case"></span>Cost Per Ticket: The Automation ROI Case<span class="ez-toc-section-end"></span></h2>
+<p class="font-claude-response-body break-words whitespace-normal">The cost delta between manually handled and automatically resolved tickets is the most direct line from AIOps investment to CFO-legible ROI. The data shows a 12x to 17x cost differential — and for high-volume MSPs, this is transformational math.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>The baseline problem:</strong> Manual ticket handling costs MSPs an average of <strong>$85 per ticket</strong> for L1 work, rising to $75–$600 when tickets escalate through L2 and L3 tiers. 67% of MSP tickets are repetitive, low-value tasks. The average technician spends 40% of their day on ticket triage and administrative tasks alone — work that automation can absorb entirely.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><em><img decoding="async" class="alignnone wp-image-17797 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114401.png" alt="Cost per ticket by resolution method" width="391" height="417" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114401.png 501w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114401-281x300.png 281w" sizes="(max-width: 391px) 100vw, 391px" /></em></p>
+<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3">
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>L1: $85 manual → $2 automated</em></li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>L2: $200 manual → $8 automated</em></li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><em>L3: $450 manual → $35 automated</em><br />
+<em>Sources: Mizo, Lorikeet, Workativ / Fini Labs, 2025–2026.</em></li>
+</ul>
+<p class="font-claude-response-body break-words whitespace-normal"><img decoding="async" class="alignnone wp-image-17798 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114411.png" alt="ROI scenarios for a 10-technician MSP" width="348" height="365" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114411.png 499w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114411-286x300.png 286w" sizes="(max-width: 348px) 100vw, 348px" /></p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Industry benchmark — cost per ticket by sector:</strong></p>
+<div class="overflow-x-auto w-full px-2 mb-6">
+<table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal">
+<thead class="text-left">
+<tr>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Industry segment</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Manual cost/ticket</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">AI-automated cost</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Potential saving</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Automation fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">MSP / IT managed services (L1)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$85 avg</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$1–$3</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$82–$84</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">High</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">SaaS / software internal IT</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$18–$35</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$2–$6</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$12–$29</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">High</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">B2B enterprise IT support</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$30–$60</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$3–$8</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$22–$52</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">High</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Telecom &amp; utilities</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$20–$30</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$2–$5</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$15–$25</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Moderate–high</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">L3 escalations (all sectors)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$75–$600</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">$30–$60 (AI-assisted, not full auto)</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Variable</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Low (human required)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>&nbsp;</p>
+<p class="font-claude-response-body break-words whitespace-normal">The sharpest ROI is in L1 ticket automation — password resets, printer connectivity, disk space alerts, software access requests. These account for <strong>67% of MSP ticket volume</strong> by typical count and require zero specialist knowledge. Fini Labs&#8217; analysis found AI triage and resolution achieves <strong>80% autonomous resolution rates</strong> in mature deployments, with first-year ROI ranging from 920% to 1,947%.</p>
+<p class="font-claude-response-body break-words whitespace-normal">The AI chatbot vs. human cost comparison from Customer Experience Update data compiled by Fullview (2025) quantifies the core delta simply: <strong>AI interactions average $0.50 per resolution</strong> compared to $6.00 for human-handled interactions — a 12x difference at the per-contact level, before accounting for escalation, overtime, or error costs.</p>
+<h2></h2>
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold"><span class="ez-toc-section" id="Human-Error-Reduction-in-Routine-Network-Maintenance"></span>Human Error Reduction in Routine Network Maintenance<span class="ez-toc-section-end"></span></h2>
+<p class="font-claude-response-body break-words whitespace-normal">Human error is not a peripheral contributor to IT outages — it is the dominant one. The Uptime Institute&#8217;s 7th Annual Outage Analysis (2025) and Cisco&#8217;s 2025 networking research converge on the same conclusion: most outages are preventable, and automation is the most reliable mechanism for prevention.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>The human error problem:</strong> Human error accounts for approximately <strong>80% of all IT outages</strong> (Enconnex / CACI, 2025). Nearly 40% of organizations have suffered a major outage caused by human error over the past three years. Of those incidents, 85% stem from staff failing to follow procedures or from flaws in the procedures themselves. In 2025, the proportion of human error-related outages caused by failure to follow procedures rose by ten percentage points vs. 2024.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><img decoding="async" class="alignnone wp-image-17799 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114628.png" alt="Root causes of human-error-related outages (Uptime Institute, 2025)" width="869" height="437" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114628.png 1044w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114628-300x151.png 300w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114628-1024x515.png 1024w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114628-768x386.png 768w" sizes="(max-width: 869px) 100vw, 869px" /></p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>What automation addresses (estimated error reduction by category):</strong></p>
+<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3">
+<li class="font-claude-response-body whitespace-normal break-words pl-2">Procedure compliance (<a href="https://teamcomputers.com/blog/it-infrastructure-automation/">runbook automation</a>): eliminates ~85% of failure-to-follow errors</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2">Configuration management (IaC / automated drift detection): reduces config errors by 60–75%</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2">Patch and update automation (RMM-driven): eliminates manual patch scheduling errors (~90%)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2">Change management guardrails (pre-flight checks): prevents the majority of unplanned change failures (~55%)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2">Alert noise reduction (AI correlation): 80–90% alert suppression, reducing decision fatigue</li>
+</ul>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Downtime cost context:</strong> The average cost of a single hour of downtime now exceeds <strong>$300,000</strong> for over 90% of mid-size and large enterprises (ITIC Hourly Cost of Downtime Study). One in five major outages now costs over $1 million. With human error driving 80% of events, the financial case for automation is immediate.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Frequency reduction:</strong> Cisco&#8217;s 2025 networking research found <strong>77% of organizations</strong> reported major outages over the last two years — with the global economic impact of a single severe disruption extrapolated to $160 billion. Network automation projects achieve ROI within two years in roughly half of deployments, per EMA Research.</p>
+<p class="font-claude-response-body break-words whitespace-normal">The integration of AI into network automation is expected to grow at a <strong>31.2% CAGR from 2025 to 2030</strong>, per Verified Market Reports — driven specifically by demand for predictive maintenance and real-time network optimization that removes human decision latency from routine maintenance windows.</p>
+<h3></h3>
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold"><span class="ez-toc-section" id="Self-Healing-Infrastructure-Outcomes-ROI-Timelines"></span>Self-Healing Infrastructure: Outcomes &amp; ROI Timelines<span class="ez-toc-section-end"></span></h2>
+<p class="font-claude-response-body break-words whitespace-normal">Self-healing infrastructure — where systems detect, diagnose, and remediate incidents autonomously without human intervention — is no longer a research concept. It is in production at a growing number of mid-market firms, with measurable outcome data now available from mature deployments.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Key stats:</strong></p>
+<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3">
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>65%</strong> incident resolution time reduction for AIOps self-healing adopters (NeuralWired / Deloitte, 2026)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>9–14 months</strong> time to full ROI for SMEs adopting AIOps platforms (DataIntelo AIOps Data Centers Market, 2025)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>73%</strong> of enterprises plan self-healing AIOps adoption by end of 2026 (Gartner Dec 2025 survey of 500+ IT leaders)</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>30%</strong> of enterprises projected to automate 50%+ of network ops by 2026 (Gartner, cited in Motadata, 2026)</li>
+</ul>
+<h4 class="text-text-100 mt-2 -mb-1 text-base font-bold">AIOps maturity levels &amp; corresponding outcomes</h4>
+<div class="overflow-x-auto w-full px-2 mb-6">
+<table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal">
+<thead class="text-left">
+<tr>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Level</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Stage</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Level 1</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Monitoring</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Centralized log/metric collection. No AI. High alert volume, all manual triage.</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Level 2</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Alert correlation</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">AI deduplicates and groups alerts. 80–85% noise reduction. Still manual resolution.</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Level 3</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Automated triage</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">ML-driven root cause analysis and routing. 40–50% MTTR reduction. Most MSPs target here.</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Level 4</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Self-healing</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Autonomous remediation via runbooks. 65%+ incident resolution reduction. 300% ROI in 18 months.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+</div>
+<p class="font-claude-response-body break-words whitespace-normal"><em><img decoding="async" class="alignnone wp-image-17800 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114736.png" alt="ROI accumulation timeline by AIOps maturity level" width="855" height="429" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114736.png 1039w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114736-300x151.png 300w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114736-1024x514.png 1024w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114736-768x386.png 768w" sizes="(max-width: 855px) 100vw, 855px" /></em></p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>Caution — deployment failure rate:</strong> NeuralWired&#8217;s 2026 report notes that <strong>nearly one in three teams still fail at Level 4 rollout</strong>. The recommended approach: deploy in shadow mode for a minimum of two weeks — running autonomous remediation in parallel with production traffic, logging every action without executing it — before enabling live automation. Failures concentrate in misconfigured runbooks and insufficient training data, not technology limitations.</p>
+<h3 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">Adoption Maturity &amp; Barriers for Mid-Market Firms</h3>
+<p class="font-claude-response-body break-words whitespace-normal">Understanding why 82% of mid-market enterprises have not deployed AIOps is as important as knowing the benefits. The barriers are structural and solvable — and the competitive window for early movers is narrowing.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><img decoding="async" class="alignnone wp-image-17801 " src="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114825.png" alt="Top adoption barriers cited by mid-market IT leaders" width="800" height="457" srcset="https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114825.png 1039w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114825-300x172.png 300w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114825-1024x585.png 1024w, https://teamcomputers.com/wp-content/uploads/2026/06/Screenshot-2026-06-17-114825-768x439.png 768w" sizes="(max-width: 800px) 100vw, 800px" /></p>
+<h4 class="text-text-100 mt-2 -mb-1 text-base font-bold">What separates early movers from laggards</h4>
+<div class="overflow-x-auto w-full px-2 mb-6">
+<table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal" style="height: 208px;" width="997">
+<thead class="text-left">
+<tr>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Dimension</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Laggards (below Level 1)</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Early movers (Level 2–3)</th>
+<th class="text-text-100 border-b-0.5 border-[hsl(var(--border-300)/0.6)] py-2 pr-4 align-top font-bold" scope="col">Leaders (Level 4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Ticket volume trend</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Growing 3x over 5 years</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Flat or declining</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">40–70% below baseline</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Technician utilization</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">40% on triage/admin tasks</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">15–25% on triage/admin</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Under 10% on routine tasks</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">MTTR</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">2–4+ hours</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">45–90 minutes</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Under 30 minutes</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Alert fatigue</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Severe — hundreds daily</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Managed — correlated feeds</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Minimal — only actionable</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Hiring pressure</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">High — must hire to grow</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Moderate — partial relief</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Low — automation absorbs growth</td>
+</tr>
+<tr>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">SLA performance</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Frequent breaches</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Consistent compliance</td>
+<td class="border-b-0.5 border-[hsl(var(--border-300)/0.3)] py-2 pr-4 align-top">Proactive: issues resolved pre-SLA</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>&nbsp;</p>
+<p class="font-claude-response-body break-words whitespace-normal"><strong>The starting point that works:</strong> Industry guidance from InputZero, ValueInnovation Labs, and ACI Infotech consistently recommends the same entry sequence: start with a single high-volume use case (alert noise reduction or password reset automation), establish clean data governance before integration, and expand by maturity level. Most MSPs achieve Level 2 ROI within 6 months of a focused pilot.</p>
+<h4 class="text-text-100 mt-2 -mb-1 text-base font-bold">Recommended action framework for mid-market IT leaders</h4>
+<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal flex flex-col gap-1 pl-8 mb-3">
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Baseline your current metrics before any deployment.</strong> Track MTTR, tickets per endpoint, repeat ticket rate, technician utilization, and cost per ticket. You cannot demonstrate ROI without a pre-automation baseline. Most ROI claims fail to land because this step was skipped.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Select the highest-volume, lowest-complexity ticket category first.</strong> Password resets, disk space alerts, printer connectivity, and software access requests are the universal starting point — fully automatable, low-risk, and generating the fastest visible ROI.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Clean and centralize your monitoring data first.</strong> AIOps platforms are only as good as their data inputs. Data silos and inconsistent naming conventions are the most common technical failure mode. Standardize before integrating AI correlation layers.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Run autonomous actions in shadow mode before enabling live automation.</strong> For self-healing capabilities specifically, log every action the system would have taken for at least two weeks without executing it. Review with your on-call team. This prevents cascading failures from misconfigured runbooks.</li>
+<li class="font-claude-response-body whitespace-normal break-words pl-2"><strong>Reframe pricing and value delivery around outcomes, not headcount.</strong> By 2026, leading MSPs are shifting from per-device or per-hour billing to outcome-based contracts: &#8220;reduce downtime by X%,&#8221; &#8220;maintain 99.9% uptime.&#8221; Automation makes these commitments commercially viable — and differentiating.</li>
+</ul>
+<hr class="border-border-200 border-t-0.5 my-3 mx-1.5" />
+<p class="font-claude-response-body break-words whitespace-normal"><em>All statistics sourced from publicly available Tier 1–3 research: Forrester, Research Square, Uptime Institute, Gartner, Mizo, DataIntelo, Rootly, Fini Labs, ITIC, Fortune Business Insights, and peer-reviewed AIOps studies (2025–2026 vintage).</em></p>
+
+            <!-- Bottom Area: Author, Share, Tags -->
+            <div class="blog-bottom-area">
+                <div class="blog-author-box">
+                    <div class="author-avatar">
+                        M                    </div>
+                    <div class="author-info">
+                        <h4>Marketing</h4>
+                        <p>Enterprise technology insights for India's business leaders — published from Team Computers, New Delhi.</p>
+                    </div>
+                </div>
+
+                <div class="blog-share-row">
+                    <span class="share-label">Share:</span>
+                                        <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fteamcomputers.com%2Fblog%2Faiops-roi-automation-report-2026%2F" class="social-share-btn" target="_blank" rel="noopener" title="Share on LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <!-- Twitter (X) -->
+                    <a href="https://twitter.com/intent/tweet?text=The+State+of+AIOps+and+Automation+in+Mid-Market+Enterprises&url=https%3A%2F%2Fteamcomputers.com%2Fblog%2Faiops-roi-automation-report-2026%2F" class="social-share-btn" target="_blank" rel="noopener" title="Share on X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <!-- Copy Link -->
+                    <a href="#" class="social-share-btn" onclick="navigator.clipboard.writeText('https://teamcomputers.com/blog/aiops-roi-automation-report-2026/'); alert('Link copied!'); return false;" title="Copy Link">
+                        <i class="fa-solid fa-link"></i>
+                    </a>
+                </div>
+
+                <div class="blog-tags-row">
+                                    </div>
+            </div>
+        </div>
+
+        <!-- Right: Latest Insights Sidebar -->
+        <aside class="blog-sidebar">
+            <h3 class="sidebar-heading">Latest Blogs</h3>
+            
+                                
+                    <div class="latest-bx-row">
+                        <div class="latest-bx-img">
+                            <a href="https://teamcomputers.com/blog/data-center-solutions-india/">
+                                <img width="150" height="150" src="https://teamcomputers.com/wp-content/uploads/2026/10/data-center-solutions-india-150x150.webp" class="attachment-thumbnail size-thumbnail wp-post-image" alt="IT team planning data center design, deployment and managed operations inside a Tier 4 data center" decoding="async" />                            </a>
+                        </div>
+                        <div class="latest-bx-details">
+                            <span class="sidebar-cat">Infrastructure Solutions</span>
+                            <h3><a href="https://teamcomputers.com/blog/data-center-solutions-india/">Data Center Solutions in India: Design, Deployment and...</a></h3>
+                            <div class="date-blog">
+                                <span>October 28, 2026</span>
+                                <span>·</span>
+                                <span>5 min read</span>
+                            </div>
+                        </div>
+                    </div>
+
+                                    
+                    <div class="latest-bx-row">
+                        <div class="latest-bx-img">
+                            <a href="https://teamcomputers.com/blog/what-is-a-data-center/">
+                                <img width="150" height="150" src="https://teamcomputers.com/wp-content/uploads/2026/10/what-is-a-data-center-150x150.webp" class="attachment-thumbnail size-thumbnail wp-post-image" alt="Data center hall with server racks, cabling and cooling pipes showing the core components of a data center" decoding="async" />                            </a>
+                        </div>
+                        <div class="latest-bx-details">
+                            <span class="sidebar-cat">Infrastructure Solutions</span>
+                            <h3><a href="https://teamcomputers.com/blog/what-is-a-data-center/">What Is a Data Center? Types, Tiers and...</a></h3>
+                            <div class="date-blog">
+                                <span>October 28, 2026</span>
+                                <span>·</span>
+                                <span>5 min read</span>
+                            </div>
+                        </div>
+                    </div>
+
+                                    
+                    <div class="latest-bx-row">
+                        <div class="latest-bx-img">
+                            <a href="https://teamcomputers.com/blog/data-center-migration-checklist/">
+                                <img width="150" height="150" src="https://teamcomputers.com/wp-content/uploads/2026/10/data-center-migration-checklist-150x150.webp" class="attachment-thumbnail size-thumbnail wp-post-image" alt="IT engineers reviewing a data center migration plan with phases, risk controls and rollback steps on a tablet" decoding="async" />                            </a>
+                        </div>
+                        <div class="latest-bx-details">
+                            <span class="sidebar-cat">Infrastructure Solutions</span>
+                            <h3><a href="https://teamcomputers.com/blog/data-center-migration-checklist/">Data Center Migration Checklist: Phases, Risk Controls and...</a></h3>
+                            <div class="date-blog">
+                                <span>October 28, 2026</span>
+                                <span>·</span>
+                                <span>5 min read</span>
+                            </div>
+                        </div>
+                    </div>
+
+                
+            <a href="https://teamcomputers.com/blog" class="view-all-link">View all insights &rarr;</a>
+        </aside>
+
+    </div>
+    
+    
+            <div class="blog-details-releted-outer related-insights-redesign">
+            <div class="container">
+                <div class="head text-center">
+                    <span class="related-subtitle">CONTINUE READING</span>
+                    <h2 class="related-title">Related Insights</h2>
+                </div>
+                <div class="blog-main related-insights-grid">
+                                            <div class="insight-card-wrapper">
+                            <a href="https://teamcomputers.com/blog/data-center-solutions-india/" class="insight-card">
+                                <div class="insight-img">
+                                    <img width="300" height="169" src="https://teamcomputers.com/wp-content/uploads/2026/10/data-center-solutions-india-300x169.webp" class="attachment-medium size-medium wp-post-image" alt="IT team planning data center design, deployment and managed operations inside a Tier 4 data center" decoding="async" srcset="https://teamcomputers.com/wp-content/uploads/2026/10/data-center-solutions-india-300x169.webp 300w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-solutions-india-1024x576.webp 1024w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-solutions-india-768x432.webp 768w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-solutions-india-1536x864.webp 1536w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-solutions-india.webp 1600w" sizes="(max-width: 300px) 100vw, 300px" />                                </div>
+                                <div class="insight-content">
+                                    <div class="insight-meta">
+                                        <span class="insight-cat">Infrastructure Solutions</span>
+                                        <span class="insight-dot">&middot;</span>
+                                        <span class="insight-time">5 min read</span>
+                                    </div>
+                                    <h3 class="insight-title">Data Center Solutions in India: Design, Deployment and Managed Operations</h3>
+                                    <p class="insight-excerpt">For most Indian enterprises, the data center used to be a fairly settled decision. A server room, a handful...</p>
+                                    <div class="insight-footer">
+                                        <span class="insight-date">October 28, 2026</span>
+                                        <span class="insight-readmore">Read more &rarr;</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                                            <div class="insight-card-wrapper">
+                            <a href="https://teamcomputers.com/blog/what-is-a-data-center/" class="insight-card">
+                                <div class="insight-img">
+                                    <img width="300" height="169" src="https://teamcomputers.com/wp-content/uploads/2026/10/what-is-a-data-center-300x169.webp" class="attachment-medium size-medium wp-post-image" alt="Data center hall with server racks, cabling and cooling pipes showing the core components of a data center" decoding="async" srcset="https://teamcomputers.com/wp-content/uploads/2026/10/what-is-a-data-center-300x169.webp 300w, https://teamcomputers.com/wp-content/uploads/2026/10/what-is-a-data-center-1024x576.webp 1024w, https://teamcomputers.com/wp-content/uploads/2026/10/what-is-a-data-center-768x432.webp 768w, https://teamcomputers.com/wp-content/uploads/2026/10/what-is-a-data-center-1536x864.webp 1536w, https://teamcomputers.com/wp-content/uploads/2026/10/what-is-a-data-center.webp 1600w" sizes="(max-width: 300px) 100vw, 300px" />                                </div>
+                                <div class="insight-content">
+                                    <div class="insight-meta">
+                                        <span class="insight-cat">Infrastructure Solutions</span>
+                                        <span class="insight-dot">&middot;</span>
+                                        <span class="insight-time">5 min read</span>
+                                    </div>
+                                    <h3 class="insight-title">What Is a Data Center? Types, Tiers and Core Components Explained</h3>
+                                    <p class="insight-excerpt">Quick answer: A data center is a dedicated physical facility that houses the servers, storage systems, netw...</p>
+                                    <div class="insight-footer">
+                                        <span class="insight-date">October 28, 2026</span>
+                                        <span class="insight-readmore">Read more &rarr;</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                                            <div class="insight-card-wrapper">
+                            <a href="https://teamcomputers.com/blog/data-center-migration-checklist/" class="insight-card">
+                                <div class="insight-img">
+                                    <img width="300" height="169" src="https://teamcomputers.com/wp-content/uploads/2026/10/data-center-migration-checklist-300x169.webp" class="attachment-medium size-medium wp-post-image" alt="IT engineers reviewing a data center migration plan with phases, risk controls and rollback steps on a tablet" decoding="async" srcset="https://teamcomputers.com/wp-content/uploads/2026/10/data-center-migration-checklist-300x169.webp 300w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-migration-checklist-1024x576.webp 1024w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-migration-checklist-768x432.webp 768w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-migration-checklist-1536x864.webp 1536w, https://teamcomputers.com/wp-content/uploads/2026/10/data-center-migration-checklist.webp 1600w" sizes="(max-width: 300px) 100vw, 300px" />                                </div>
+                                <div class="insight-content">
+                                    <div class="insight-meta">
+                                        <span class="insight-cat">Infrastructure Solutions</span>
+                                        <span class="insight-dot">&middot;</span>
+                                        <span class="insight-time">5 min read</span>
+                                    </div>
+                                    <h3 class="insight-title">Data Center Migration Checklist: Phases, Risk Controls and Rollback Plan</h3>
+                                    <p class="insight-excerpt">Most data center migrations don't fail because the destination environment was wrong. They fail because of ...</p>
+                                    <div class="insight-footer">
+                                        <span class="insight-date">October 28, 2026</span>
+                                        <span class="insight-readmore">Read more &rarr;</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+    
+</div>
+
+
+
+
+<!-- footer section -->
+
+<footer class="site-footer-v2">
+    <div class="footer-v2-container">
+        <div class="footer-v2-left">
+            <div class="footer-v2-brand">
+                <a href="https://teamcomputers.com/">
+                    <img src="https://teamcomputers.com/wp-content/themes/teamcomputers/images/white-logo.svg" alt="Team Computers" class="footer-v2-logo">
+                </a>
+            </div>
+        </div>
+        <div class="footer-v2-right">
+            <div class="footer-v2-nav-container">
+                <ul class="footer-v2-nav">
+                    <li><a href="https://teamcomputers.com/partners/">Partners</a></li>
+                    <li><a href="javascript:CookieConsent.showPreferences()">Customise Cookie</a></li>
+                    <li><a href="https://teamcomputers.com/career-work/">Careers</a></li>
+                    <li><a href="https://teamcomputers.com/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="https://teamcomputers.com/terms-and-conditions/">Terms & Conditions</a></li>
+                    <li><a href="https://teamcomputers.com/contact-us/">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-v2-bottom">
+                <div class="footer-v2-copyright">
+                    © 2026 Team Computers. All Rights Reserved.
+                </div>
+                <div class="footer-v2-social">
+                                                    <a href="https://in.linkedin.com/company/team-computers" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+                                                    <a href="https://www.instagram.com/teamcomputers/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+                                                    <a href="https://www.youtube.com/@TeamComputersChannel" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                                                    <a href="https://www.facebook.com/ConnectwithTeam/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</footer>
+	  <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/teamcomputers/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script>window.wpsc_print_css_uri = 'https://teamcomputers.com/wp-content/plugins/structured-content/dist/print.css';</script><script id="structured-content-frontend-js" src="https://teamcomputers.com/wp-content/plugins/structured-content/dist/app.build.js?ver=1.7.0"></script>
+<script id="unipixel-console-logger-js" src="https://teamcomputers.com/wp-content/plugins/unipixel/js/unipixel-console-logger.js?ver=2.6.7"></script>
+<script id="wp-hooks-js" src="https://teamcomputers.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://teamcomputers.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="https://teamcomputers.com/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.1.6"></script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/teamcomputers.com\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    }
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script id="contact-form-7-js" src="https://teamcomputers.com/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.1.6"></script>
+<script id="rhts-script-js" src="https://teamcomputers.com/wp-content/plugins/responsive-horizontal-table-scroll/assets/js/script.js?ver=1.0"></script>
+<script id="unipixel-common-js-extra">
+var UniPixelOrderData = [];
+var UniPixelAjax = {"ajaxurl":"https://teamcomputers.com/wp-admin/admin-ajax.php","nonce":"6caac90d1d"};
+var UniPixelSettings = {"enableLogging_Admin":"","enableLogging_InitiateEvents":"","enableLogging_SendEvents":"","enableGoogleDebugViewClientSide":"1","enableGoogleDebugViewServerSide":"1","consent_honour":"0","consent_ui":"0","consent_ui_style":"1","consent_locale_override":"auto","consent_show_reject":"0","consent_popup_style":"centred","consent_force_choice":"1"};
+//# sourceURL=unipixel-common-js-extra
+</script>
+<script id="unipixel-common-js" src="https://teamcomputers.com/wp-content/plugins/unipixel/js/unipixel-common.js?ver=2.6.7"></script>
+<script id="unipixel-common-js-after">
+if (window.__UniPixelConsoleActive && typeof UniPixelConsoleLogger !== 'undefined') {
+                UniPixelConsoleLogger.log('SEND', 'Google | Platform tracking disabled — event tracking will not run.');
+            }
+        
+
+            if (window.__UniPixelConsoleActive && typeof UniPixelConsoleLogger !== 'undefined') {
+                UniPixelConsoleLogger.log('SEND', 'Meta | Platform tracking disabled — event tracking will not run.');
+            }
+        
+
+            if (window.__UniPixelConsoleActive && typeof UniPixelConsoleLogger !== 'undefined') {
+                UniPixelConsoleLogger.log('SEND', 'TikTok | Platform tracking disabled -- event tracking will not run.');
+            }
+        
+
+            if (window.__UniPixelConsoleActive && typeof UniPixelConsoleLogger !== 'undefined') {
+                UniPixelConsoleLogger.log('SEND', 'Pinterest | Platform tracking disabled — event tracking will not run.');
+            }
+        
+
+            if (window.__UniPixelConsoleActive && typeof UniPixelConsoleLogger !== 'undefined') {
+                UniPixelConsoleLogger.log('SEND', 'Microsoft | Platform tracking disabled — event tracking will not run.');
+            }
+        
+//# sourceURL=unipixel-common-js-after
+</script>
+<script id="wpcf7-redirect-script-js-extra">
+var wpcf7r = {"ajax_url":"https://teamcomputers.com/wp-admin/admin-ajax.php"};
+//# sourceURL=wpcf7-redirect-script-js-extra
+</script>
+<script id="wpcf7-redirect-script-js" src="https://teamcomputers.com/wp-content/plugins/wpcf7-redirect/build/assets/frontend-script.js?ver=2c532d7e2be36f6af233"></script>
+<script id="eztoc-scroll-scriptjs-js-extra">
+var eztoc_smooth_local = {"scroll_offset":"30","add_request_uri":"","add_self_reference_link":""};
+//# sourceURL=eztoc-scroll-scriptjs-js-extra
+</script>
+<script id="eztoc-scroll-scriptjs-js" src="https://teamcomputers.com/wp-content/plugins/easy-table-of-contents/assets/js/smooth_scroll.min.js?ver=2.0.84"></script>
+<script id="eztoc-js-cookie-js" src="https://teamcomputers.com/wp-content/plugins/easy-table-of-contents/vendor/js-cookie/js.cookie.min.js?ver=2.2.1"></script>
+<script id="eztoc-jquery-sticky-kit-js" src="https://teamcomputers.com/wp-content/plugins/easy-table-of-contents/vendor/sticky-kit/jquery.sticky-kit.min.js?ver=1.9.2"></script>
+<script id="eztoc-js-js-extra">
+var ezTOC = {"smooth_scroll":"1","visibility_hide_by_default":"","scroll_offset":"30","fallbackIcon":"\u003Cspan class=\"\"\u003E\u003Cspan class=\"eztoc-hide\" style=\"display:none;\"\u003EToggle\u003C/span\u003E\u003Cspan class=\"ez-toc-icon-toggle-span\"\u003E\u003Csvg style=\"fill: #99a1af;color:#99a1af\" xmlns=\"http://www.w3.org/2000/svg\" class=\"list-377408\" width=\"20px\" height=\"20px\" viewBox=\"0 0 24 24\" fill=\"none\"\u003E\u003Cpath d=\"M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z\" fill=\"currentColor\"\u003E\u003C/path\u003E\u003C/svg\u003E\u003Csvg style=\"fill: #99a1af;color:#99a1af\" class=\"arrow-unsorted-368013\" xmlns=\"http://www.w3.org/2000/svg\" width=\"10px\" height=\"10px\" viewBox=\"0 0 24 24\" version=\"1.2\" baseProfile=\"tiny\"\u003E\u003Cpath d=\"M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z\"/\u003E\u003C/svg\u003E\u003C/span\u003E\u003C/span\u003E","chamomile_theme_is_on":""};
+//# sourceURL=eztoc-js-js-extra
+</script>
+<script id="eztoc-js-js" src="https://teamcomputers.com/wp-content/plugins/easy-table-of-contents/assets/js/front.min.js?ver=2.0.84-1780380906"></script>
+<script id="faq-loadmore-js-extra">
+var faq_ajax = {"ajax_url":"https://teamcomputers.com/wp-admin/admin-ajax.php"};
+//# sourceURL=faq-loadmore-js-extra
+</script>
+<script id="faq-loadmore-js" src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/faq-loadmore.js"></script>
+<script id="job-filter-js-extra">
+var job_filter_ajax = {"ajax_url":"https://teamcomputers.com/wp-admin/admin-ajax.php"};
+//# sourceURL=job-filter-js-extra
+</script>
+<script id="job-filter-js" src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/job-filter.js"></script>
+<script data-wp-strategy="defer" defer id="litespeed-cache-js" src="https://teamcomputers.com/wp-content/plugins/litespeed-cache/assets/js/instant_click.min.js?ver=7.8.1"></script>
+<script id="unipixel-consent-js" src="https://teamcomputers.com/wp-content/plugins/unipixel/js/unipixel-consent.js?ver=2.6.7"></script>
+<script id="ubermenu-js-extra">
+var ubermenu_data = {"remove_conflicts":"on","reposition_on_load":"off","intent_delay":"300","intent_interval":"100","intent_threshold":"7","scrollto_offset":"50","scrollto_duration":"1000","responsive_breakpoint":"959","accessible":"on","mobile_menu_collapse_on_navigate":"on","retractor_display_strategy":"responsive","touch_off_close":"on","submenu_indicator_close_mobile":"on","collapse_after_scroll":"on","v":"3.8.5","configurations":["main"],"ajax_url":"https://teamcomputers.com/wp-admin/admin-ajax.php","plugin_url":"https://teamcomputers.com/wp-content/plugins/ubermenu/","disable_mobile":"off","prefix_boost":"","use_core_svgs":"off","aria_role_navigation":"off","aria_nav_label":"off","aria_expanded":"off","aria_haspopup":"off","aria_hidden":"off","aria_controls":"","aria_responsive_toggle":"off","icon_tag":"i","esc_close_mobile":"on","keyboard_submenu_trigger":"enter","theme_locations":{"menu-1":"Primary","apple-menu":"Apple Header Menu"}};
+//# sourceURL=ubermenu-js-extra
+</script>
+<script id="ubermenu-js" src="https://teamcomputers.com/wp-content/plugins/ubermenu/assets/js/ubermenu.min.js?ver=3.8.5"></script>
+<script id="tc-ubermenu-enhancements-js" src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/ubermenu-enhancements.js?ver=1.1.0"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://teamcomputers.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.4"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://teamcomputers.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+   <script data-no-optimize="1">var litespeed_vary=document.cookie.replace(/(?:(?:^|.*;\s*)_lscache_vary\s*\=\s*([^;]*).*$)|^.*$/,"");litespeed_vary||(sessionStorage.getItem("litespeed_reloaded")?console.log("LiteSpeed: skipping guest vary reload (already reloaded this session)"):fetch("/wp-content/plugins/litespeed-cache/guest.vary.php",{method:"POST",cache:"no-cache",redirect:"follow"}).then(e=>e.json()).then(e=>{console.log(e),e.hasOwnProperty("reload")&&"yes"==e.reload&&(sessionStorage.setItem("litespeed_docref",document.referrer),sessionStorage.setItem("litespeed_reloaded","1"),window.location.reload(!0))}));</script></body>
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
+      crossorigin="anonymous"></script>
+        <script src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/slick.js"></script>
+   <script src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/jquery.slicknav.js"></script>
+<!--    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.0/ScrollTrigger.min.js?ver=1718028405" id="ScrollTrigger-min-js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js?ver=1718028405" id="gsap.min-js"></script> -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+   
+	   <script src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/wow.js"></script> 
+
+   <script src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/solution.js"></script>
+   
+  <script src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/blog.js"></script>
+<script src="https://teamcomputers.com/wp-content/themes/teamcomputers/js/custome.js"></script>
+<!-- <script>
+   jQuery(document).ready(function($) {
+
+    // Load More
+    $("#blog-load-more").on("click", function(e) {
+        e.preventDefault();
+        let button = $(this);
+        let page = button.data("page") + 1;
+        let category = button.data("taxonomy");
+
+        $.ajax({
+            url: ajaxurl,
+            type: "POST",
+            data: {
+                action: "filter_posts",
+                category: category,
+                page: page
+            },
+            beforeSend: function() {
+                button.html('Loading... <img src="' + button.find("img").attr("src") + '" alt="images">');
+            },
+            success: function(response) {
+                if(response.trim() !== ""){
+                    $("#blog-posts").append(response);
+                    button.data("page", page);
+                    button.html('Learn More <img src="' + button.find("img").attr("src") + '" alt="images">');
+                } else {
+                    button.hide();
+                }
+            }
+        });
+    });
+
+    // Category Tabs
+    $(".tab").on("click", function() {
+        $(".tab").removeClass("active").attr("aria-selected", "false");
+        $(this).addClass("active").attr("aria-selected", "true");
+
+        let category = $(this).data("filter");
+        $("#load-more").data("taxonomy", category).data("page", 1).show();
+
+        $.ajax({
+            url: ajaxurl,
+            type: "POST",
+            data: {
+                action: "filter_posts",
+                category: category,
+                page: 1
+            },
+            beforeSend: function() {
+                $("#blog-posts").html("<p>Loading...</p>");
+            },
+            success: function(response) {
+                $("#blog-posts").html(response);
+            }
+        });
+    });
+
+});
+
+</script>
+ -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('input[name="url"]').forEach(function(urlField) {
+    urlField.value = window.location.href;
+  });
+});
+</script>
+<script>
+document.addEventListener('wpcf7submit', function(event) {
+    var form = event.target;
+    var urlField = form.querySelector('input[name="url"]');
+    if (urlField && urlField.value.trim() === '') {
+        event.preventDefault();
+        alert('URL field is empty. Form cannot be submitted.');
+    }
+}, true);
+</script>
+<script>
+document.addEventListener('wpcf7submit', function(event) {
+    var form = event.target;
+    var ipField = form.querySelector('input[name="user_ip"]');
+    var dateTimeField = form.querySelector('#current-datetime');
+
+    if ((ipField && ipField.value.trim() === '') || (dateTimeField && dateTimeField.value.trim() === '')) {
+        event.preventDefault();
+        alert('Hidden fields are empty. Form cannot be submitted.');
+    }
+}, true);
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Function to get formatted current date & time
+    function getFormattedDateTime() {
+        const currentDate = new Date();
+        const year = currentDate.getFullYear();
+        const month = String(currentDate.getMonth() + 1).padStart(2, '0');
+        const day = String(currentDate.getDate()).padStart(2, '0');
+
+        let hours = currentDate.getHours();
+        const minutes = String(currentDate.getMinutes()).padStart(2, '0');
+        const seconds = String(currentDate.getSeconds()).padStart(2, '0');
+
+        const amPm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12; 
+        hours = String(hours).padStart(2, '0');
+
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds} ${amPm}`;
+    }
+
+    // Set Current Date & Time in ALL forms on the page
+    var formattedDateTime = getFormattedDateTime();
+    document.querySelectorAll('#current-datetime, input[name="current-datetime"]').forEach(function(f) {
+        f.value = formattedDateTime;
+    });
+
+    // Set User IP in ALL forms on the page
+    var userIp = "120.231.218.136";
+    document.querySelectorAll('input[name="user_ip"]').forEach(function(f) {
+        f.value = userIp;
+    });
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // WordPress PHP Page Title — set in ALL forms on the page
+    var wpPageTitle = "The State of AIOps and Automation in Mid-Market Enterprises";
+    document.querySelectorAll('#page-title, input[name="page_title"]').forEach(function(f) {
+        f.value = wpPageTitle;
+    });
+
+});
+</script>
+<script>document.addEventListener('DOMContentLoaded', function() {
+  const token = document.querySelector('#form_token');
+  if (token) token.value = btoa(Date.now().toString()); // generates encoded timestamp
+});
+</script>
+<script>
+  // Run only on desktop / laptop devices
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+
+  const menuItems = document.querySelectorAll("li ul.ubermenu-tabs-group > li.ubermenu-has-submenu-drop");
+  const flyOutItems = document.querySelectorAll("li ul.ubermenu-tabs-group .ubermenu-has-submenu-flyout");
+
+  menuItems.forEach(item => {
+    item.addEventListener("mouseenter", () => {
+
+      // Remove active class from all
+      menuItems.forEach(el => el.classList.remove("ubermenu-active"));
+
+      // Add active class to hovered item
+      item.classList.add("ubermenu-active");
+
+    });
+  });
+	
+  flyOutItems.forEach(item => {
+	  item.addEventListener("mouseenter", () => {
+
+      
+
+      // Add active class to hovered item
+      item.classList.add("ubermenu-active");
+
+    });
+	  
+	  
+	item.addEventListener("mouseleave", () => {
+		// Remove active class from all
+      item.classList.remove("ubermenu-active");
+	})
+  })
+	
+}
+</script>
+</html>
+
+
+<!-- Page uncached by LiteSpeed Cache 7.8.1 on 2026-10-31 14:10:37 -->
+<!-- Guest Mode -->

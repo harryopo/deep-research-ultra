@@ -1,0 +1,18 @@
+# raw 存档 - deep-research-ultra 趋势判断分片 (trends)
+# 通道: curl GET (channel=archive 一致, B9)
+# URL: https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer
+# 抓取: 2026-10-31 (本会话), HTTP 200
+# 上游HTML: scratch/trends-mezmo.html
+# 引文窗口按锚点抽取, 空白规范化(标签剥离), 文字未改写
+
+===== [1] 标题+日期 (c-trends-05, c-trends-06) =====
+The 2026 AI SRE Market Map: Agents, Harnesses, and the Data Layer |  June 22, 2026 |  TL;DR |  More than half of SRE teams plan to deploy agentic AI in production within 12 months, more than double last yea
+
+===== [2] TL;DR: 逾半 SRE 团队12个月内上生产 + $93B (c-trends-05, c-trends-06) =====
+More than half of SRE teams plan to deploy agentic AI in production within 12 months, more than double last year's confidence, per the SRE Report 2026 . |  The agentic AI market is projected to reach $93 billion by 2030 at a 65.5% CAGR , and every major observability incumbent has now shipped an AI SRE agent. |  Two structural choices shape every buying decision: which agent harness runs your reasoning, and which data layer feeds it. |  The market has split into four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses. |  Among
+
+===== [3] 市场四分类 (c-trends-06) =====
+The market has split into four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses. |  Among the vendors covered, one cell stays empty in the comparison matrix: no closed agent or incumbent combines an open harness with an optimized data layer. |  Why 2026 is the inflection year for AI SRE |  The agentic AI ma
+
+===== [4] 2026 拐点年 + LogicMonitor SRE Report 2026 (n=418) (c-trends-05, c-trends-11) =====
+Why 2026 is the inflection year for AI SRE |  The agentic AI market is projected to reach $93 billion by 2030 at a 65.5% compound annual growth rate, which analysts at Metavert call the fastest-growing enterprise software segment ever recorded . That number alone reads like a forecast you can safely ignore until the next budget cycle. The adoption data says otherwise. |  More than half of SRE professionals plan to deploy agentic AI systems in production within the next 12 months, according to the SRE Report 2026 from LogicMonitor, which surveyed 418 practitioners during July and August 2025. The report describes that figure as more than double the confidence reported a year earlier. What shifted is intent to deploy

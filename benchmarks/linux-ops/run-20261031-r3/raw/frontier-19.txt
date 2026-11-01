@@ -1,0 +1,33 @@
+# arXiv API https://export.arxiv.org/api/query?id_list=2504.20462 ; FETCHED 2026-10-31 ; verbatim <entry>
+<entry>
+    <id>http://arxiv.org/abs/2504.20462v5</id>
+    <title>TAMO: Fine-Grained Root Cause Analysis via Tool-Assisted LLM Agent with Multi-Modality Observation Data in Cloud-Native Systems</title>
+    <updated>2025-11-05T04:42:16Z</updated>
+    <link href="https://arxiv.org/abs/2504.20462v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.20462v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Implementing large language models (LLMs)-driven root cause analysis (RCA) in cloud-native systems has become a key topic of modern software operations and maintenance. However, existing LLM-based approaches face three key challenges: multi-modality input constraint, context window limitation, and dynamic dependence graph. To address these issues, we propose a tool-assisted LLM agent with multi-modality observation data for fine-grained RCA, namely TAMO, including multimodality alignment tool, root cause localization tool, and fault types classification tool. In detail, TAMO unifies multi-modal observation data into time-aligned representations for cross-modal feature consistency. Based on the unified representations, TAMO then invokes its specialized root cause localization tool and fault types classification tool for further identifying root cause and fault type underlying system context. This approach overcomes the limitations of LLMs in processing real-time raw observational data and dynamic service dependencies, guiding the model to generate repair strategies that align with system context through structured prompt design. Experiments on two benchmark datasets demonstrate that TAMO outperforms state-of-the-art (SOTA) approaches with comparable performance.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-29T06:50:48Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xiao Zhang</name>
+    </author>
+    <author>
+      <name>Qi Wang</name>
+    </author>
+    <author>
+      <name>Mingyi Li</name>
+    </author>
+    <author>
+      <name>Yuan Yuan</name>
+    </author>
+    <author>
+      <name>Mengbai Xiao</name>
+    </author>
+    <author>
+      <name>Fuzhen Zhuang</name>
+    </author>
+    <author>
+      <name>Dongxiao Yu</name>
+    </author>
+  </entry>

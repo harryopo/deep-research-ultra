@@ -1,0 +1,515 @@
+{
+  "query": "智能运维 AIOps 落地 实践 成熟度",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+      "content": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …阅读更多",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 34.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 55.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-17",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+      "url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+      "content": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径。 重点涵盖 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 39.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-03-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "从概念到落地：2026年AIOps实战观察与思考_aiops 2.0:和1. ...",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "content": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 31.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-07-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "什么是 AIOps 平台？2026 年 AIOps 平台定义与深度解析",
+      "url": "https://zhuanlan.zhihu.com/p/1995083363011297694",
+      "content": "2026年1月15日 · 下面，我们就来深入看看 AIOps 究竟是怎么一回事。 什么是 AIOps？ AIOps 是 Artificial Intelligence for IT …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-01-15",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "AIOps（用于 IT 运维的人工智能） - Dynatrace",
+      "url": "https://www.dynatrace.com/cn/platform/aiops/",
+      "content": "1 天前 · 什么是 AIOps？ AIOps 是利用人工智能最大化 IT 运维潜力的实践方法。 它通过从技术栈的每一层摄取数据，并运用 AI 技术 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-30",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "AIOps 详解",
+      "url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops",
+      "content": "AIOps 即“面向 IT 运维的 AI”（AI for IT operations），是一种利用机器学习及其他先进 AI 技术来实现 IT 运维自动化的方法。",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 19.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 39.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "国际AIOps挑战赛",
+      "url": "https://competition.aiops.cn/",
+      "content": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 31.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-06-08",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+      "url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+      "content": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 39.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-22",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "运维人的 “躺平” 指南 大模型驱动的 AIOPS，让故障自动消失 ...",
+      "url": "https://cloud.tencent.com/developer/article/2623515",
+      "content": "2026年1月25日 · 新一代AIOPS（智能运维）的核心，就是用“大模型+多技术融合”破解这些痛点。 它不是传统运维工具的简单叠加， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 38.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-01-25",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    },
+    {
+      "title": "2026年企业AIOps平台选型指南：AI自治运维主流方案深度对比",
+      "url": "https://bbs.huaweicloud.cn/blogs/482384",
+      "content": "2026年7月20日 · 2026年已成为企业智能运维（AIOps）的规模化落地元年。 据公开数据，2026年中国AIOps软件市场规模将突 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-07-20",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 智能运维 中国 信通院 成熟度"
+    }
+  ],
+  "verification": {
+    "query": "智能运维 AIOps 落地 实践 成熟度",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+        "evidence": [
+          {
+            "source_url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+            "source_domain": "huawei.com",
+            "source_title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+            "source_author": "",
+            "quote": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …阅读更多",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": "2026-06-17"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1995083363011297694",
+            "source_domain": "zhihu.com",
+            "source_title": "什么是 AIOps 平台？2026 年 AIOps 平台定义与深度解析",
+            "source_author": "",
+            "quote": "2026年1月15日 · 下面，我们就来深入看看 AIOps 究竟是怎么一回事。 什么是 AIOps？ AIOps 是 Artificial Intelligence for IT …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-15"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1995083363011297694",
+            "source_domain": "zhihu.com",
+            "source_title": "什么是 AIOps 平台？2026 年 AIOps 平台定义与深度解析",
+            "source_author": "",
+            "quote": "2026年1月15日 · 下面，我们就来深入看看 AIOps 究竟是怎么一回事",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-15"
+          },
+          {
+            "source_url": "https://competition.aiops.cn/",
+            "source_domain": "aiops.cn",
+            "source_title": "国际AIOps挑战赛",
+            "source_author": "",
+            "quote": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+            "reasoning": "",
+            "craap_score": 52.6,
+            "published_date": "2025-06-08"
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": "2026-10-22"
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": "2026-10-22"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2623515",
+            "source_domain": "tencent.com",
+            "source_title": "运维人的 “躺平” 指南 大模型驱动的 AIOPS，让故障自动消失 ...",
+            "source_author": "",
+            "quote": "2026年1月25日 · 新一代AIOPS（智能运维）的核心，就是用“大模型+多技术融合”破解这些痛点。 它不是传统运维工具的简单叠加， …",
+            "reasoning": "",
+            "craap_score": 56.4,
+            "published_date": "2026-01-25"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2623515",
+            "source_domain": "tencent.com",
+            "source_title": "运维人的 “躺平” 指南 大模型驱动的 AIOPS，让故障自动消失 ...",
+            "source_author": "",
+            "quote": "2026年1月25日 · 新一代AIOPS（智能运维）的核心，就是用“大模型+多技术融合”破解这些痛点",
+            "reasoning": "",
+            "craap_score": 56.4,
+            "published_date": "2026-01-25"
+          },
+          {
+            "source_url": "https://bbs.huaweicloud.cn/blogs/482384",
+            "source_domain": "huaweicloud.cn",
+            "source_title": "2026年企业AIOps平台选型指南：AI自治运维主流方案深度对比",
+            "source_author": "",
+            "quote": "2026年7月20日 · 2026年已成为企业智能运维（AIOps）的规模化落地元年。 据公开数据，2026年中国AIOps软件市场规模将突 …",
+            "reasoning": "",
+            "craap_score": 57.3,
+            "published_date": "2026-07-20"
+          },
+          {
+            "source_url": "https://bbs.huaweicloud.cn/blogs/482384",
+            "source_domain": "huaweicloud.cn",
+            "source_title": "2026年企业AIOps平台选型指南：AI自治运维主流方案深度对比",
+            "source_author": "",
+            "quote": "2026年7月20日 · 2026年已成为企业智能运维（AIOps）的规模化落地元年",
+            "reasoning": "",
+            "craap_score": 57.3,
+            "published_date": "2026-07-20"
+          },
+          {
+            "source_url": "https://bbs.huaweicloud.cn/blogs/482384",
+            "source_domain": "huaweicloud.cn",
+            "source_title": "2026年企业AIOps平台选型指南：AI自治运维主流方案深度对比",
+            "source_author": "",
+            "quote": "据公开数据，2026年中国AIOps软件市场规模将突 …",
+            "reasoning": "",
+            "craap_score": 57.3,
+            "published_date": "2026-07-20"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 6,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …阅读更多",
+        "evidence": [
+          {
+            "source_url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+            "source_domain": "huawei.com",
+            "source_title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+            "source_author": "",
+            "quote": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …阅读更多",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": "2026-06-17"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+            "source_domain": "csdn.net",
+            "source_title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+            "source_author": "",
+            "quote": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径。 重点涵盖 …",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": "2026-03-03"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+            "source_domain": "csdn.net",
+            "source_title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+            "source_author": "",
+            "quote": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": "2026-03-03"
+          },
+          {
+            "source_url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+            "source_domain": "csdn.net",
+            "source_title": "从概念到落地：2026年AIOps实战观察与思考_aiops 2.0:和1. ...",
+            "source_author": "",
+            "quote": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+            "reasoning": "",
+            "craap_score": 54.1,
+            "published_date": "2026-07-12"
+          },
+          {
+            "source_url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+            "source_domain": "csdn.net",
+            "source_title": "从概念到落地：2026年AIOps实战观察与思考_aiops 2.0:和1. ...",
+            "source_author": "",
+            "quote": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+            "reasoning": "",
+            "craap_score": 54.1,
+            "published_date": "2026-07-12"
+          },
+          {
+            "source_url": "https://www.dynatrace.com/cn/platform/aiops/",
+            "source_domain": "dynatrace.com",
+            "source_title": "AIOps（用于 IT 运维的人工智能） - Dynatrace",
+            "source_author": "",
+            "quote": "1 天前 · 什么是 AIOps？ AIOps 是利用人工智能最大化 IT 运维潜力的实践方法。 它通过从技术栈的每一层摄取数据，并运用 AI 技术 …",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": "2026-10-30"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 4,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_10",
+        "statement": "AIOps 详解",
+        "evidence": [
+          {
+            "source_url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops",
+            "source_domain": "redhat.com",
+            "source_title": "AIOps 详解",
+            "source_author": "",
+            "quote": "AIOps 即“面向 IT 运维的 AI”（AI for IT operations），是一种利用机器学习及其他先进 AI 技术来实现 IT 运维自动化的方法。",
+            "reasoning": "",
+            "craap_score": 39.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "国际AIOps挑战赛",
+        "evidence": [
+          {
+            "source_url": "https://competition.aiops.cn/",
+            "source_domain": "aiops.cn",
+            "source_title": "国际AIOps挑战赛",
+            "source_author": "",
+            "quote": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+            "reasoning": "",
+            "craap_score": 52.6,
+            "published_date": "2025-06-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 4,
+    "verification_rate": 0.5,
+    "created_at": "2026-10-31T22:09:06.258380"
+  },
+  "reflections": [],
+  "used_engines": [
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 1,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        1
+      ]
+    ]
+  }
+}

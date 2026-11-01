@@ -1,0 +1,25 @@
+# raw 存档 - deep-research-ultra 趋势判断分片 (trends)
+# 通道: 宿主 WebSearch (ZCode 内建检索) —— gartner.com 官方新闻稿页在本环境不可直接核取
+#       (curl 403 两次: 2024-10-22 与 2025-06-25 两个新闻稿 URL; WebFetch 404), 故引文取自本通道, B9 通道一致
+# 查询: Gartner press release "agentic AI" "15%" "day-to-day work decisions" 2028 top strategic technology trends 2025
+# 时间: 2026-10-31 (本会话)
+# 原样摘录(未改写):
+# ---
+# Summary:
+# Here's what the search turned up for that Gartner prediction:
+#
+# ## Key Finding
+# Gartner predicts **"By 2028, at least 15% of day-to-day work decisions will be made autonomously through agentic AI, up from 0% in 2024."** This was part of Gartner's announcement of its **Top Strategic Technology Trends for 2025**, where Agentic AI was named the #1 trend.
+#
+# ## Notable Sources
+# 1. **[Why Gartner's Agentic AI Predictions Miss the Real Story](https://www.linkedin.com/pulse/why-gartners-agentic-ai-predictions-miss-real-story-rajesh-parikh-cfule)** (LinkedIn) — quotes the 15% by 2028 prediction directly, alongside the related prediction that "33% of enterprise software will include agentic AI."
+# 2. **[Gartner Predicts Over 40% of Agentic AI Projects Will Be Scrapped by 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-2027)** (June 25, 2025) — Gartner press release that reiterates the 15% autonomous decisions prediction, warning that "agent washing" is inflating the market and over 40% of agentic AI projects will be canceled by end of 2027.
+# 3. **Gartner's hype-cycle coverage** — notes Gartner also expects 33% of enterprise software applications to embed agentic AI by 2028 (up from <1% in 2024).
+#
+# ## Context
+# - The 15% figure originally appeared in Gartner's **October 2024 press release announcing the Top 10 Strategic Technology Trends for 2025**, where Agentic AI topped the list alongside AI governance platforms, disinformation security, post-quantum cryptography, energy-efficient computing, and spatial computing.
+# - A follow-up June 2025 press release added the cautionary stat that ~130 vendor products claiming "agentic AI" capability were mostly "agent washing" — lacking genuine autonomy.
+#
+# Links:
+# - [Why Gartner's Agentic AI Predictions Miss the Real Story](https://www.linkedin.com/pulse/why-gartners-agentic-ai-predictions-miss-real-story-rajesh-parikh-cfule)
+# - [Gartner Predicts Over 40% of Agentic AI Projects Will Be Scrapped by 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-2027)

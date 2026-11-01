@@ -1,0 +1,13 @@
+RAW 留档（对应 ledger/claims: c-baseline-04）
+[检索会话] linux-ops/run-20261031-r3  [留档日期] 2026-10-31
+[说明] 通道=curl HTML→正文摘录（空白符规整）
+======================================================================
+[SOURCE] url=https://www.pagerduty.com/state-of-digital-ops-2022/ title=State of Digital Operations 2022 | PagerDuty
+[EXCERPT-1 54%]
+... 15 hours per week up to 30 hours extra on top of our normal work week." Survey respondent Clock Across all industries, 54% of responders are being interrupted outside of normal working hours. In the first edition of our report, we looked at how Working Hour Consistency was impacted by the first months of the global pandemic, finding that some employees were working considerably longer hours than they had been in the 12 months prior to the pandemic. We’ve looked deeper into this metric to see how employees are continuing to be impacted. Working Hour Consistency is the long-term predictability of a team member’s workday - how many ho...
+
+[EXCERPT-2 42%]
+...d churn. I have inherited many responsibilities that are not really in my job description to make up for missing roles." Survey respondent How often do you respond to alerts outside of working hours? 42% of participants are working more hours in 2021 than 2020. Our survey results support what we see in the PagerDuty platform data: employees are seeing disruption during their off hours. We asked “How often do you respond to alerts outside working hours”, and less than 5% of survey respondents responded “Not at all”. More than 60% reported responding to off-hours alerts once a week or more. These interruptions add up. Overall, 42% of participants are working more hours in 2021 than in 2020, while only 6% reported...
+
+[EXCERPT-3 受访者自述]
+...e majority agreed or strongly agreed. 14% classified their teams as Manual or Reactive 50% classified their teams as Responsive 8% classified their teams as Proactive Are your teams better at resolving critical incidents than they were 12 and 6 months ago? 2. Working hour consistency "We’re on-call every third week for 24 hours per day. We can put in at minimum 15 hours per week up to 30 hours extra on top of our normal work week." Survey respondent Clock Across all industries, 54% of responders are being interrupted outside of normal working hours. In the first edition of our report, we looked at how Working Hour Consistency was impacted by the first months of the global pandemic, finding that some employees w...

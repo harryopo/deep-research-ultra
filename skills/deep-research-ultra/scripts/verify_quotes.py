@@ -79,6 +79,35 @@ def _fold(text):
     return re.sub(r'\s+', ' ', text).strip()
 
 
+def _strip_html(body: str) -> str:
+    """HTML → 纯文本（去 script/style/标签+解实体+折空行）。对账用内存规范化。"""
+    from html.parser import HTMLParser
+    import html as _h
+
+    class _TE(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.parts = []
+            self.skip = 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ('script', 'style'):
+                self.skip += 1
+
+        def handle_endtag(self, tag):
+            if tag in ('script', 'style') and self.skip:
+                self.skip -= 1
+
+        def handle_data(self, d):
+            if not self.skip:
+                self.parts.append(d)
+
+    p = _TE()
+    p.feed(body)
+    text = _h.unescape(chr(10).join(p.parts))
+    return re.sub(chr(10) + '{3,}', chr(10), text)
+
+
 def load_corpus(raw):
     """raw 可以是目录（递归收 *.txt/*.html/*.xml/*.md/*.json）或单个文件。返回 [(路径, 折叠后的正文)]。
 
@@ -96,9 +125,16 @@ def load_corpus(raw):
     corpus = []
     for path in files:
         try:
-            body = _fold(io.open(path, encoding='utf-8', errors='replace').read())
+            body = io.open(path, encoding='utf-8', errors='replace').read()
         except OSError:
             continue
+        # v6.117：HTML 形态存档在读取时内存规范化（去 script/style/标签+解实体）。
+        # R1/R2/R3 三轮实跑反复撞到：子 Agent 引文来自渲染文本、raw 存的是 curl
+        # HTML 壳——跨形态比对必然假 MISS。这里内存规范化用于对账（命中判定），
+        # 不改写存档文件本身（原始形态保留；想落盘规范化见 --normalize-raw）。
+        if re.search(r'<(html|div|body|table|p)[\s>]', body[:4000], re.I):
+            body = _strip_html(body)
+        body = _fold(body)
         if body:
             corpus.append((path, body))
     return corpus

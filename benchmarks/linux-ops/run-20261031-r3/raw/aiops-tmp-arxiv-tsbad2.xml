@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/H60eM+MG0NaFzts3lqrpTGRHVDI</id>
+  <title>arXiv Query: search_query=all:"TSB-AD" AND all:"anomaly detection"&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-10-31T13:39:21Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22TSB-AD%22+AND+all:%22anomaly+detection%22&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>23</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2604.02445v3</id>
+    <title>Matrix Profile for Time-Series Anomaly Detection: A Reproducible Open-Source Benchmark on TSB-AD</title>
+    <updated>2026-04-24T22:18:49Z</updated>
+    <link href="https://arxiv.org/abs/2604.02445v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.02445v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Matrix Profile (MP) methods are an interpretable and scalable family of distance-based methods for time-series anomaly detection, but strong benchmark performance still depends on design choices beyond a vanilla nearest-neighbor profile. This technical report documents an open-source Matrix Profile for Anomaly Detection (MMPAD) submission to TSB-AD, a benchmark that covers both univariate and multivariate time series. The submitted system combines pre-sorted multidimensional aggregation, efficient exclusion-zone-aware k-nearest-neighbor (kNN) retrieval for repeated anomalies, and moving-average post-processing. To serve as a reproducible reference for MP-based anomaly detection on TSB-AD, we detail the released implementation, the hyperparameter settings for the univariate and multivariate tracks, and the corresponding benchmark results. We further analyze how the system performs on the aggregate leaderboard and across specific dataset characteristics.The open-source implementation is available at https://github.com/mcyeh/mmpad_tsb.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-02T18:16:33Z</published>
+    <arxiv:comment>https://github.com/mcyeh/mmpad_tsb</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Chin-Chia Michael Yeh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.09874v1</id>
+    <title>Disjoint or Overlapping? Inference Windowing for Reconstruction-Based Time Series Anomaly Detection</title>
+    <updated>2026-06-02T19:42:30Z</updated>
+    <link href="https://arxiv.org/abs/2606.09874v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.09874v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reconstruction-based methods are widely used for time series anomaly detection, where models are trained to reconstruct subsequences, and anomalies are identified through reconstruction errors. However, reported results are often hard to compare due to heterogeneous evaluation practices and underspecified inference procedures. In this paper, we revisit reconstruction-based anomaly detection in the univariate offline setting and study the role of the inference stride, which controls whether subsequences are processed as disjoint windows or with overlap. We propose a unified training, tuning, and multi-seed evaluation protocol on the curated TSB-AD benchmark, and study how overlapping inference affects anomaly detection performance for a range of reconstruction models, including PCA-based baselines, DLinear, an AutoEncoder, TimesNet, and Transformer variants. The results show that across all models, overlapping windows yield consistent improvements, with average relative gain up to +28%, and can alter method rankings. We further analyze variability across datasets, random seeds, and hyperparameter configurations. Finally, we complement the benchmark study with an evaluation on the full UCR archive using localization criteria aligned with sliding-window reconstruction. Overall, our results highlight that reconstruction-based anomaly detection performance depends not only on model architecture and training, but also on inference choices, motivating a clear and reproducible protocol. Our results show that reconstructionbased baselines achieve strong performance on both TSB-AD and UCR benchmarks, supporting them as competitive and practical approaches for univariate time series anomaly detection.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-02T19:42:30Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Guillaume Coulaud</name>
+      <arxiv:affiliation>UM, IROKO</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Reza Akbarinia</name>
+      <arxiv:affiliation>IROKO</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Florent Masseglia</name>
+      <arxiv:affiliation>IROKO</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.01359v3</id>
+    <title>PaAno: Patch-Based Representation Learning for Time-Series Anomaly Detection</title>
+    <updated>2026-07-01T06:25:06Z</updated>
+    <link href="https://arxiv.org/abs/2602.01359v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.01359v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Although recent studies on time-series anomaly detection have increasingly adopted ever-larger neural network architectures such as transformers and foundation models, they incur high computational costs and memory usage, making them impractical for real-time and resource-constrained scenarios. Moreover, they often fail to demonstrate significant performance gains over simpler methods under rigorous evaluation protocols. In this study, we propose Patch-based representation learning for time-series Anomaly detection (PaAno), a lightweight yet effective method for fast and efficient time-series anomaly detection. PaAno extracts short temporal patches from time-series training data and uses a 1D convolutional neural network to embed each patch into a vector representation. The model is trained using a combination of triplet loss and pretext loss to ensure the embeddings capture informative temporal patterns from input patches. During inference, the anomaly score at each time step is computed by comparing the embeddings of its surrounding patches to those of normal patches extracted from the training time-series. Evaluated on the TSB-AD benchmark, PaAno achieved state-of-the-art performance, significantly outperforming existing methods, including those based on heavy architectures, on both univariate and multivariate time-series anomaly detection across various range-wise and point-wise performance measures.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-01T17:52:59Z</published>
+    <arxiv:comment>Accepted by the 14th International Conference on Learning Representations (ICLR 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jinju Park</name>
+    </author>
+    <author>
+      <name>Seokho Kang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.25956v2</id>
+    <title>ARTA: Adversarial-Robust Multivariate Time--Series Anomaly Detection via Sparsity-Constrained Perturbations</title>
+    <updated>2026-05-06T03:00:22Z</updated>
+    <link href="https://arxiv.org/abs/2603.25956v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.25956v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time-series anomaly detection (TSAD) is a critical component in monitoring complex systems, yet modern deep learning-based detectors are often highly sensitive to localized input corruptions and structured noise. We propose ARTA (Adversarially Robust multivariate Time-series Anomaly detection via sparsity-constrained perturbations), a joint training framework that improves detector robustness through a principled min-max optimization objective. ARTA comprises an anomaly detector and a sparsity-constrained mask generator that are trained simultaneously. The generator identifies minimal, task-relevant temporal perturbations that maximally increase the detector's anomaly score, while the detector is optimized to remain stable under these structured perturbations. The resulting masks characterize the detector's sensitivity to adversarial temporal corruptions and can serve as explanatory signals for the detector's decisions. This adversarial training strategy exposes brittle decision pathways and encourages the detector to rely on distributed and stable temporal patterns rather than spurious localized artifacts. We conduct extensive experiments on the TSB-AD benchmark, demonstrating that ARTA consistently improves anomaly detection performance across diverse datasets and exhibits significantly more graceful degradation under increasing noise levels compared to state-of-the-art baselines.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-26T22:53:03Z</published>
+    <arxiv:comment>12 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Hadi Hojjati</name>
+    </author>
+    <author>
+      <name>Narges Armanfard</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.09298v2</id>
+    <title>Matrix Profile for Anomaly Detection on Multidimensional Time Series</title>
+    <updated>2026-04-07T23:39:53Z</updated>
+    <link href="https://arxiv.org/abs/2409.09298v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.09298v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Matrix Profile (MP), a versatile tool for time series data mining, has been shown effective in time series anomaly detection (TSAD). This paper delves into the problem of anomaly detection in multidimensional time series, a common occurrence in real-world applications. For instance, in a manufacturing factory, multiple sensors installed across the site collect time-varying data for analysis. The Matrix Profile, named for its role in profiling the matrix storing pairwise distance between subsequences of univariate time series, becomes complex in multidimensional scenarios. If the input univariate time series has n subsequences, the pairwise distance matrix is a n x n matrix. In a multidimensional time series with d dimensions, the pairwise distance information must be stored in a n x n x d tensor. In this paper, we first analyze different strategies for condensing this tensor into a profile vector. We then investigate the potential of extending the MP to efficiently find k-nearest neighbors for anomaly detection. Finally, we benchmark the multidimensional MP against 19 baseline methods on 119 multidimensional TSAD datasets. The experiments covers three learning setups: unsupervised, supervised, and semi-supervised. MP is the only method that consistently delivers high performance across all setups.
+  To ensure complete transparency and facilitate future research, our full Matrix Profile-based implementation, which includes newly added evaluations against the TSB-AD benchmark, is publicly available at: https://github.com/mcyeh/mmpad_tsb</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-14T04:22:45Z</published>
+    <arxiv:comment>https://github.com/mcyeh/mmpad_tsb</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Chin-Chia Michael Yeh</name>
+    </author>
+    <author>
+      <name>Audrey Der</name>
+    </author>
+    <author>
+      <name>Uday Singh Saini</name>
+    </author>
+    <author>
+      <name>Vivian Lai</name>
+    </author>
+    <author>
+      <name>Yan Zheng</name>
+    </author>
+    <author>
+      <name>Junpeng Wang</name>
+    </author>
+    <author>
+      <name>Xin Dai</name>
+    </author>
+    <author>
+      <name>Zhongfang Zhuang</name>
+    </author>
+    <author>
+      <name>Yujie Fan</name>
+    </author>
+    <author>
+      <name>Huiyuan Chen</name>
+    </author>
+    <author>
+      <name>Prince Osei Aboagye</name>
+    </author>
+    <author>
+      <name>Liang Wang</name>
+    </author>
+    <author>
+      <name>Wei Zhang</name>
+    </author>
+    <author>
+      <name>Eamonn Keogh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.22837v2</id>
+    <title>xLSTMAD: A Powerful xLSTM-based Method for Anomaly Detection</title>
+    <updated>2025-11-12T22:12:47Z</updated>
+    <link href="https://arxiv.org/abs/2506.22837v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.22837v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The recently proposed xLSTM is a powerful model that leverages expressive multiplicative gating and residual connections, providing the temporal capacity needed for long-horizon forecasting and representation learning. This architecture has demonstrated success in time series forecasting, lossless compression, and even large-scale language modeling tasks, where its linear memory footprint and fast inference make it a viable alternative to Transformers. Despite its growing popularity, no prior work has explored xLSTM for anomaly detection. In this work, we fill this gap by proposing xLSTMAD, the first anomaly detection method that integrates a full encoder-decoder xLSTM architecture, purpose-built for multivariate time series data. Our encoder processes input sequences to capture historical context, while the decoder is devised in two separate variants of the method. In the forecasting approach, the decoder iteratively generates forecasted future values xLSTMAD-F, while the reconstruction approach reconstructs the input time series from its encoded counterpart xLSTMAD-R. We investigate the performance of two loss functions: Mean Squared Error (MSE), and Soft Dynamic Time Warping (SoftDTW) to consider local reconstruction fidelity and global sequence alignment, respectively. We evaluate our method on the comprehensive TSB-AD-M benchmark, which spans 17 real-world datasets, using state-of-the-art challenging metrics such as VUS-PR. In our results, xLSTM showcases state-of-the-art accuracy, outperforming 23 popular anomaly detection baselines. Our paper is the first work revealing the powerful modeling capabilities of xLSTM for anomaly detection, paving the way for exciting new developments on this subject. Our code is available at: https://github.com/Nyderx/xlstmad</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-28T10:39:09Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Kamil Faber</name>
+    </author>
+    <author>
+      <name>Marcin Pietroń</name>
+    </author>
+    <author>
+      <name>Dominik Żurek</name>
+    </author>
+    <author>
+      <name>Roberto Corizzo</name>
+    </author>
+    <arxiv:doi>10.1109/ICDM65498.2025.00032</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ICDM65498.2025.00032" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.35190v1</id>
+    <title>LEAP: a Latent Embedding Anomaly Patch-Transformer for time-series anomaly detection</title>
+    <updated>2026-10-26T10:44:28Z</updated>
+    <link href="https://arxiv.org/abs/2610.35190v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.35190v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time-series anomaly detection is dominated by reconstruction-based neural detectors, whose objective is structurally flawed. Since the target is also the input, an expressive model can learn to reconstruct anomalies too, leaving uninformative residuals. Recent large-scale benchmarks show that, on curated data, elaborate deep detectors rarely beat simple statistical baselines, while current leaders rely on representation learning. We propose LEAP (Latent Embedding Anomaly Patch-Transformer), which combines masked prediction with latent representation-based anomaly evidence, without relying on reconstruction or attention-based scoring. The model removes patches from a window and predicts them from the remaining temporal and cross-channel context, so prediction errors measure how well learned dynamics explain hidden segments. Deterministic complementary group masking ensures every time step is scored while hidden, with identical visible fractions during training and inference. LEAP adds three label-free evidence sources: latent-embedding novelty calibrated by local density, local temporal contrast, and per-channel novelty pooled over channels selected by six label-free criteria. Under the TSB-AD protocol, the full model achieves a VUS-PR of $0.5179 \pm 0.0022$ on $180$ held-out multivariate series. On TSB-AD-U, a univariate variant combining multi-scale masked-prediction scoring with latent novelty, without contrast or channel-pool novelty, achieves $0.6194 \pm 0.0016$ on $350$ held-out series. Both results average three random seeds. A five-stage ablation on TSB-AD-M, supported by paired Wilcoxon signed-rank tests, shows statistically significant gains from each successive component.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T10:44:28Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Cristhian Moya-Mota</name>
+    </author>
+    <author>
+      <name>Ignacio Aguilera-Martos</name>
+    </author>
+    <author>
+      <name>Diego García-Gil</name>
+    </author>
+    <author>
+      <name>Julián Luengo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.20055v1</id>
+    <title>PaAno+: Multiscale Encoding and Cross-Variable Attention for Time Series Anomaly Detection</title>
+    <updated>2026-06-18T10:27:59Z</updated>
+    <link href="https://arxiv.org/abs/2606.20055v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.20055v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time-series anomaly detection has significant practical value for industrial and medical monitoring, as well as other critical domains. Current Transformer- and large-model-based detection approaches incur excessive computational overhead, while existing lightweight alternatives are constrained by insufficient feature extraction and inadequate modeling of dependencies across multivariate variables. To mitigate the above drawbacks, this study develops a lightweight, efficient anomaly detection model, dubbed PaAno, within the patch-oriented representation learning paradigm. In the encoder module, a multiscale feature-extraction backbone is constructed using convolutional kernels with differentiated receptive fields to capture hierarchical temporal characteristics; subsequent cross-scale adaptive attention aggregation, combined with residual connection optimization, further stabilizes feature representation learning. A cross-variable fusion attention module is embedded to explicitly characterize inter-variable correlations, empowering the model to identify anomalous patterns amid intricate operational conditions. Moreover, a novel pretext task based on temporal patch-window sorting is customized to uncover intrinsic structural properties of time series, and triplet loss is leveraged to optimize the patch embedding space for enhanced feature discrimination. Extensive experiments on the TSB-AD benchmark demonstrate that the proposed PaAno achieves state-of-the-art detection accuracy on both univariate and multivariate tasks, yielding significant performance gains across evaluation metrics, including VUS-PR, relative to the original PaAno. Leveraging a compact network design, the presented model achieves favorable computational efficiency, enabling deployment on resource-limited terminals for real-time anomaly inference.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-18T10:27:59Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Youji Zhu</name>
+    </author>
+    <author>
+      <name>Hongbing Wang</name>
+    </author>
+    <author>
+      <name>Wenchao Liu</name>
+    </author>
+    <author>
+      <name>Xiaodong Liu</name>
+    </author>
+    <author>
+      <name>Xiangguang Xiong</name>
+    </author>
+  </entry>
+</feed>

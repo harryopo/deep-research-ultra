@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+    <meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta name="renderer" content="webkit">
+    <title>AIOps 平台怎么选？2026 四类主流智能运维平台对比与选型决策 - 嘉为蓝鲸</title>
+    <meta name="keywords" content="2026 AIOps 平台选型，智能运维平台，AIOps 规模化落地"/>
+    <meta name="description" content="2026 年 AIOps 进入规模化落地阶段，但多数企业未实现 AI 自动化闭环。本文剖析嘉为蓝鲸、Splunk、Datadog、Dynatrace 四类主流智能运维平台技术定位、能力边界与适用场景，给出四步选型决策框架，帮助企业结合数据底座、业务架构、合规需求完成 AIOps 平台选型。"/>
+    <meta name="author" content="增长超人GrowthMan" />
+    <!--<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />-->
+    <!-- ico -->
+    <link rel="shortcut icon" href="/assets/vie/img/ico.png">
+    <!-- 公共 -->
+    <link rel="stylesheet" media="screen" href="/assets/vie/css/swiper.min.css?v=1.0.2460"/>
+    <link rel="stylesheet" media="screen" href="/assets/vie/css/animate.min.css?v=1.0.2460"/>
+    <link rel="stylesheet" media="screen" href="/assets/libs/fastadmin-layer/dist/theme/default/layer.css?v=1.0.2460"/>
+    <link rel="stylesheet" media="screen" href="/assets/vie/css/style.css?v=1.0.2460"/>
+    <link rel="stylesheet" media="screen" href="/assets/vie/css/common.css?v=1.0.24605"/>
+    <link rel="stylesheet" media="screen" href="/assets/vie/css/y-style.min.css?v=1.0.24605"/>
+    <link rel="stylesheet" media="screen" href="/assets/vie/layui-v2.9.13/css/layui.css?v=1.0.24605"/>
+        <!-- 公共结束 -->
+    <script src="/assets/vie/js/svg-inject.min.js" type="text/javascript"></script>
+
+                    <!--博客-->
+<link rel="canonical" href="https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html"/>
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://www.canway.net/#website",
+                "url": "https://www.canway.net/",
+                "name": "嘉为蓝鲸"
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://www.canway.net/#organization",
+                "name": "广州嘉为科技有限公司",
+                "url": "https://www.canway.net/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.canway.net/uploads/20230418/aecb6425d35cf9a955a9b1f98aa952e7.png"
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html#webpage",
+                "url": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html",
+                "name": "2026年智能运维平台选型指南：四类技术路线的定位差异与决策框架",
+                "description": "2026 年 AIOps 进入规模化落地阶段，但多数企业未实现 AI 自动化闭环。本文剖析嘉为蓝鲸、Splunk、Datadog、Dynatrace 四类主流智能运维平台技术定位、能力边界与适用场景，给出四步选型决策框架，帮助企业结合数据底座、业务架构、合规需求完成 AIOps 平台选型。",
+                "inLanguage": "zh-CN",
+                "isPartOf": {
+                    "@id": "https://www.canway.net/#website"
+                },
+                "breadcrumb": {
+                    "@id": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html#breadcrumb"
+                },
+                "mainEntity": {
+                    "@id": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html#mainentity"
+                }
+            },
+            {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https:\/\/www.canway.net\/"},{"@type":"ListItem","position":2,"name":"博客","item":"https:\/\/www.canway.net\/blog.html"},{"@type":"ListItem","position":3,"name":"2026年智能运维平台选型指南：四类技术路线的定位差异与决策框架","item":"https:\/\/www.canway.net\/blog\/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html"}]},
+            {
+                "@type": "Article",
+                "@id": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html#article",
+                "headline": "2026年智能运维平台选型指南：四类技术路线的定位差异与决策框架",
+                "description": "2026 年 AIOps 进入规模化落地阶段，但多数企业未实现 AI 自动化闭环。本文剖析嘉为蓝鲸、Splunk、Datadog、Dynatrace 四类主流智能运维平台技术定位、能力边界与适用场景，给出四步选型决策框架，帮助企业结合数据底座、业务架构、合规需求完成 AIOps 平台选型。",
+                "url": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html",
+                "datePublished": "2026-08-13T16:29:31+08:00",
+                "dateModified": "2026-08-13T16:37:16+08:00",
+                "author": {
+                    "@type": "person",
+                    "name": "嘉为蓝鲸",
+                    "url": "https://www.canway.net/"
+                },
+                "publisher": {
+                    "@id": "https://www.canway.net/#organization"
+                },
+                "articleSection": "博客",
+                "mainEntityOfPage": {
+                    "@id": "https://www.canway.net/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html#webpage"
+                },
+                "inLanguage": "zh-CN"
+            }
+        ]
+    }
+</script>
+
+            
+    <script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"343211298", enableAutoSpaTracking: true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");</script>
+    <script>function uet_report_conversion() {window.uetq = window.uetq || [];window.uetq.push('event', 'submit_lead_form', {});}</script>
+</head>
+<body>
+
+
+
+<nav class="show_nav">
+    <div class="nav_ljbox">
+    <a class="logo" href="/">
+        <img class="xs" src="/uploads/20230418/a6d5afa21b91df9d6eef113ed3712d99.png" alt="嘉为蓝鲸">
+        <img class="yc" src="/uploads/20230418/aecb6425d35cf9a955a9b1f98aa952e7.png" alt="嘉为蓝鲸">
+    </a>
+    <div class="nav_r">
+        <div class="nav">
+            <ul>
+                                <li>
+                    <a href="/chanpin.html">
+                        <p>产品</p>
+                                                <img class="img1" src="/assets/vie/img/b.png" alt="产品">
+                        <img class="img2" src="/assets/vie/img/b2.png" alt="产品">
+                        <img class="img3" src="/assets/vie/img/b3.png" alt="产品">
+                                            </a>
+                                            <div class="pro_nav2 pro_nav2_deg2 pro_nav2_new">
+                            <div class="nenav">
+                                <div class="c-head-nav c-search-cp">
+                                    <div class="c-left">
+                                        <p class="c-title font24">
+                                            <span>产品</span>
+                                            <img src="/assets/vie/img/ico-arrow-right.svg" alt="">
+                                        </p>
+                                        <form action="">
+                                            <input class="c-input" type="text" placeholder="搜索产品">
+                                            <button type="submit">
+                                                <img class="c-svg" src="/assets/vie/img/ico-search.svg" alt="" onload="SVGInject(this)">
+                                            </button>
+                                        </form>
+                                        <ul class="c-list font16">
+                                                                                        <li><span>AIOps智能运维</span></li>
+                                                                                        <li><span>DevOps研发</span></li>
+                                                                                        <li><span>WeOps</span></li>
+                                                                                        <li><span>技术底座</span></li>
+                                                                                    </ul>
+                                    </div>
+                                    <div class="c-right">
+                                        <div class="c-search">
+                                            <div class="c-text-box">
+                                                <p class="c-text font24">包含“<span>产品</span>”的搜索结果</p>
+                                                <div class="c-close">
+                                                    <img class="c-svg" src="/assets/vie/img/ico-close.svg" alt="" onload="SVGInject(this)">
+                                                </div>
+                                            </div>
+                                            <ul class="c-search-list font18">
+                                            </ul>
+                                        </div>
+                                        <ul class="c-list">
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/e888ab004a242cce3df9c2ca2bb36038.png" alt="配置管理中心•鲸石">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">配置管理中心•鲸石</p>
+                                                                     <!--<p class="c-text font14">数字化运维平台基石</p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/CMDB/1050.html">配置管理(CMDB)</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/ae9899524bc1fab3baf02bf4e8e1d0b0.png" alt="自动化运维中心•鲸舟">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">自动化运维中心•鲸舟</p>
+                                                                     <!--<p class="c-text font14">跨系统编排调度自动化</p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/Kingboat/auto-ops-platform.html">自动化运维中心•鲸舟</a></li>
+                                                                                                                            <li><a href="/Kingboat/1058.html">应用发布中心•鲸舟</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/109d8b325380cb0db5988c1cb4289a24.png" alt="多云运营管理中心•鲸翼">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">多云运营管理中心•鲸翼</p>
+                                                                     <!--<p class="c-text font14"></p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/Cloud/Multi-Cloud-Management.html">多云运营管理(CMP)</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/de38fe85eb9a2b2546248dc26a26a0b2.png" alt="IT服务管理中心•鲸脉">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">IT服务管理中心•鲸脉</p>
+                                                                     <!--<p class="c-text font14">开放敏捷的流程管理方式</p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/ITSM/1055.html">IT服务管理(ITSM)</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/c2242872391d35047241e56bd371ed96.png" alt="全栈智能可观测中心•鲸眼">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">全栈智能可观测中心•鲸眼</p>
+                                                                     <!--<p class="c-text font14">构建企业IT可观测中心</p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/KingEye/1054.html">监控中心•鲸眼</a></li>
+                                                                                                                            <li><a href="/KingEye/1242.html">应用性能观测中心•鲸眼(APM)</a></li>
+                                                                                                                            <li><a href="/KingEye/1052.html">日志中心•鲸眼</a></li>
+                                                                                                                            <li><a href="/KingEye/1053.html">告警中心•鲸眼</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/8cc9eade646fdd5e68261edd4870f264.png" alt="数字化运营中心•鲸图">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">数字化运营中心•鲸图</p>
+                                                                     <!--<p class="c-text font14">IT数字化 “驾驶舱” </p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/KingPicture/1051.html">数字化运营大屏</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/fd47ac9aba8ec725ede099144093ae1a.png" alt="智能体自治运维平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">智能体自治运维平台</p>
+                                                                     <!--<p class="c-text font14">大模型赋能支持研运一体化</p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/AgenticOps/2569.html">运维智能体开发平台·鲸智(AIDEV)</a></li>
+                                                                                                                            <li><a href="/AgenticOps/2753.html">智能体自治运维平台</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <div class="c-title-box">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/880657c30907bfef6fd59fd2bfd9a518.png" alt="应急灾备及混沌工程•鲸盾">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">应急灾备及混沌工程•鲸盾</p>
+                                                                     <!--<p class="c-text font14">故障推演演练，构建全链路容灾能力</p> -->
+                                                                </div>
+                                                            </div>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                            <li><a href="/KingShield/1057.html">应急灾备管理中心•鲸盾</a></li>
+                                                                                                                            <li><a href="/KingShield/2617.html">混沌工程•鲸盾</a></li>
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/CAgent/2659.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/ea934384cb0c0272fca2d6a94f458a47.png" alt="CAgent研发AI智能助手">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CAgent研发AI智能助手</p>
+                                                                    <p class="c-text font14">企业研发全流程的智能研发助手</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/DevOps-pt/90.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/04142d8e7ec121850ddfa6368b0c3c51.png" alt="DevOps研发效能平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">DevOps研发效能平台</p>
+                                                                    <p class="c-text font14">DevOps领域的国产先锋</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/CTeam/234.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/3547da9b940acdab08f32e15830e323a.png" alt="CTeam敏捷协同平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CTeam敏捷协同平台</p>
+                                                                    <p class="c-text font14">企业级研发协同管理平台</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/CCI/977.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/2f346a854f81284b0da40572cc7d8931.png" alt="CCI持续集成平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CCI持续集成平台</p>
+                                                                    <p class="c-text font14">高性能/强管控/国产化流水线</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/Cpack/978.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/ea15aeeb98a5415aa23c02552babb7b4.png" alt="CPack制品管理平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CPack制品管理平台</p>
+                                                                    <p class="c-text font14">与腾讯共研的国产制品库</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/CTest/979.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/1f244d193eb7c506f9d506c7fc447793.png" alt="CTest测试管理平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CTest测试管理平台</p>
+                                                                    <p class="c-text font14">测试综合管理平台</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/CMeas/980.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/823830913a6f20717c93f5a2a2c98689.png" alt="CMeas效能洞察平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CMeas效能洞察平台</p>
+                                                                    <p class="c-text font14">软件研发的管理抓手</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="https://www.canway.net/CFlow/1731.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/bf8e7b1c7a248c987b91e5361cd7d536.png" alt="CFlow价值流管理平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CFlow价值流管理平台</p>
+                                                                    <p class="c-text font14">流程和工程端到端的深度融合</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="https://www.canway.net/CCode/2056.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/a8aaa3830a21265d5877135a5180b38e.png" alt="CCode代码管理平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CCode代码管理平台</p>
+                                                                    <p class="c-text font14">安全可信的企业级代码管理平台</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/CWiki/2686.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/79321840ee1afa28d5bbe39d59f5cef3.png" alt="CWiki 知识管理平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">CWiki 知识管理平台</p>
+                                                                    <p class="c-text font14">企业级知识管理与协同平台</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="https://www.canway.net/WeOps-c/725.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/e55fec1a28412bce6c280623a1ace4be.png" alt="WeOps平台">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">WeOps平台</p>
+                                                                    <p class="c-text font14">订阅制一体化运维平台</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="https://www.canway.net/WeOpsyitiji/1926.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/0679f46d623f67cbf736503d8c5a50c2.png" alt="WeOps运维平台一体机">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">WeOps运维平台一体机</p>
+                                                                    <p class="c-text font14">高性价比，即插即用的企业级IT运维设备</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="/lanjing/1304.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/c48d9517e166056785fddb2d1a79a254.png" alt="腾讯蓝鲸智云技术运营PaaS">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">腾讯蓝鲸智云技术运营PaaS</p>
+                                                                    <p class="c-text font14">研运一体化体系Pass开发框架</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                        <li>
+                                                                                                                    <a class="c-title-box" href="https://www.canway.net/chanpin.html">
+                                                                <div class="c-ico">
+                                                                                                                                        <img src="/uploads/20260930/e9d630a2fa6b320b86e6956ccfc19392.png" alt="嘉为蓝鲸全部产品汇总">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">嘉为蓝鲸全部产品汇总</p>
+                                                                    <p class="c-text font14">高效提升企业研运效能的研运一体化产品</p>
+                                                                </div>
+                                                            </a>
+                                                                                                                <ul class="c-list3 font14">
+                                                                                                                    </ul>
+                                                    </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                    </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                        </li>
+                                <li>
+                    <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/40.html">
+                        <p>解决方案</p>
+                                                <img class="img1" src="/assets/vie/img/b.png" alt="解决方案">
+                        <img class="img2" src="/assets/vie/img/b2.png" alt="解决方案">
+                        <img class="img3" src="/assets/vie/img/b3.png" alt="解决方案">
+                                            </a>
+                                            <div class="pro_nav2 pro_nav2_deg2 pro_nav2_new">
+                            <div class="nenav">
+                                <div class="c-head-nav c-search-fa">
+                                    <div class="c-left">
+                                        <p class="c-title font24">
+                                            <span>解决方案</span>
+                                            <img src="/assets/vie/img/ico-arrow-right.svg" alt="">
+                                        </p>
+                                        <form action="">
+                                            <input class="c-input" type="text" placeholder="搜索解决方案">
+                                            <button type="submit">
+                                                <img class="c-svg" src="/assets/vie/img/ico-search.svg" alt="" onload="SVGInject(this)">
+                                            </button>
+                                        </form>
+                                        <ul class="c-list font16">
+                                                                                        <li><span>行业场景</span></li>
+                                                                                        <li><span>运维场景</span></li>
+                                                                                        <li><span>研发场景</span></li>
+                                                                                    </ul>
+                                    </div>
+                                    <div class="c-right">
+                                        <div class="c-search">
+                                            <div class="c-text-box">
+                                                <p class="c-text font24">包含“<span>方案</span>”的搜索结果</p>
+                                                <div class="c-close">
+                                                    <img class="c-svg" src="/assets/vie/img/ico-close.svg" alt="" onload="SVGInject(this)">
+                                                </div>
+                                            </div>
+                                            <ul class="c-search-list font18">
+                                            </ul>
+                                        </div>
+                                        <ul class="c-list">
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/36.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="银行业一体化运维">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">银行业一体化运维</p>
+                                                                <p class="c-text font14">银行业整体运维体系建设</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/280.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/e4673048f05c6e24c2670cd9aa00ba0b.png" alt="证券行业一体化运维">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">证券行业一体化运维</p>
+                                                                <p class="c-text font14">夯实业务系统运行保障能力</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/1906.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/ea11d6a87f0f27a0913c95e07efb40e6.png" alt="数字政府一体化运维">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">数字政府一体化运维</p>
+                                                                <p class="c-text font14">政府全局IT资源接入与运维管理</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/282.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/ea11d6a87f0f27a0913c95e07efb40e6.png" alt="国央企运维数字化转型">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">国央企运维数字化转型</p>
+                                                                <p class="c-text font14">支撑国央企全局IT资源接入与运维管理</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/sre-yunwei-tixi.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/09beb69287cd45ce1241b12c91f63a0f.png" alt="运营商 SRE 运维体系建设">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">运营商 SRE 运维体系建设</p>
+                                                                <p class="c-text font14">构建一个面向应用的 SRE 服务能力</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/1905.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/ea11d6a87f0f27a0913c95e07efb40e6.png" alt="信创一体化运维建设">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">信创一体化运维建设</p>
+                                                                <p class="c-text font14">实现信创改造过程的业务连续性保障</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/177.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/8bdfd46191b11db560e296f6b18960c8.png" alt="分布式云原生运维">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">分布式云原生运维</p>
+                                                                <p class="c-text font14">实现面向核心业务系统降低故障影响的管理目标</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/624.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220330/494b20671efba9ddfe1b25b3bbd44750.png" alt="AI自治一体化运维解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">AI自治一体化运维解决方案</p>
+                                                                <p class="c-text font14">从AI辅助到AI自治，让运维从效率工具走向业务变革</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/267.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/6c80144f4b4af6ea9bd1cbfd701a1299.png" alt="一体化智能运维解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">一体化智能运维解决方案</p>
+                                                                <p class="c-text font14">新一代ITOM体系解决方案</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/268.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/3692b6261f0d9eea12ef7c83c08d6898.png" alt="CMDB解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">CMDB解决方案</p>
+                                                                <p class="c-text font14">构建统一权威数据源</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/417.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220127/f1f71ea082cf67cdf8b5ded65d9ca124.png" alt="ITSM解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">ITSM解决方案</p>
+                                                                <p class="c-text font14">构建企业IT服务管理体系</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/273.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/09beb69287cd45ce1241b12c91f63a0f.png" alt="一体化监控解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">一体化监控解决方案</p>
+                                                                <p class="c-text font14">一站式全方位监控方案</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/1913.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/09beb69287cd45ce1241b12c91f63a0f.png" alt="融合观测解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">融合观测解决方案</p>
+                                                                <p class="c-text font14">一站式全方位监控方案</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/276.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/9587e22cec75ecda0ce64d9ca4127029.png" alt="日志管理解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">日志管理解决方案</p>
+                                                                <p class="c-text font14">企业一站式日志管理与分析</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/275.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/8bdfd46191b11db560e296f6b18960c8.png" alt="多云管理解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">多云管理解决方案</p>
+                                                                <p class="c-text font14">驱动企业业务云化发展</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/601.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220330/81a1452c8d083d4b65e6806a7cb63cbf.png" alt="自动化运维解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">自动化运维解决方案</p>
+                                                                <p class="c-text font14">运维组织转型辅助业务创新</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/274.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/2b7e41f4d4e2ca86d0666c06fe10e3a7.png" alt="应用发布解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">应用发布解决方案</p>
+                                                                <p class="c-text font14">实现应用平稳高效上线</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/614.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220330/6c80144f4b4af6ea9bd1cbfd701a1299.png" alt="应急灾备解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">应急灾备解决方案</p>
+                                                                <p class="c-text font14">最佳应急灾备管理实践</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/278.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/b3206c91f31fd33bb5401747eb03d869.png" alt="运维大屏解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">运维大屏解决方案</p>
+                                                                <p class="c-text font14">以服务的形式提供价值</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/yun-wei-chang-jing/1966.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/b3206c91f31fd33bb5401747eb03d869.png" alt="WeOps一体机解决方案">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">WeOps一体机解决方案</p>
+                                                                <p class="c-text font14">硬件配套一站式运维软件</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/40.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="嘉为蓝鲸DevOps">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">嘉为蓝鲸DevOps</p>
+                                                                <p class="c-text font14">一站式DevOps解决方案</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/270.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="金融行业DevSecOps">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">金融行业DevSecOps</p>
+                                                                <p class="c-text font14">为金融客户提升数字业务创新能力</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/271.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="传统行业BizDevOps转型">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">传统行业BizDevOps转型</p>
+                                                                <p class="c-text font14">助力传统企业逐步平稳地实现敏捷转型</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/1446.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="汽车行业DevOps">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">汽车行业DevOps</p>
+                                                                <p class="c-text font14">平台化工程助力车企实现IT数字化转型</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2079.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="稳敏双态研发协同">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">稳敏双态研发协同</p>
+                                                                <p class="c-text font14">一站式BizDevOps工艺体系</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2075.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="一站式CICD">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">一站式CICD</p>
+                                                                <p class="c-text font14">一站式DevOps工艺体系</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2080.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="研发质量提升">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">研发质量提升</p>
+                                                                <p class="c-text font14">企业级软件研发质量方案</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2077.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="组织资产统一管理">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">组织资产统一管理</p>
+                                                                <p class="c-text font14">企业级DevOps资产管理工艺体系</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2078.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="研发效能可观测">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">研发效能可观测</p>
+                                                                <p class="c-text font14">权威软件研发效能度量指标体系</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                        <li>
+                                                        <a class="c-title-box" href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2076.html">
+                                                            <div class="c-ico">
+                                                                                                                                <!--<img src="/uploads/20220125/391278850b3ed6efa5d430b361c7c07a.png" alt="业务价值流管理">-->
+                                                                                                                            </div>
+                                                            <div class="c-box">
+                                                                <p class="c-title font18">业务价值流管理</p>
+                                                                <p class="c-text font14">高效整合软件研发业务价值流</p>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                    </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                        </li>
+                                <li>
+                    <a href="/WeOps-c/725.html">
+                        <p>WeOps订阅</p>
+                                            </a>
+                                    </li>
+                                <li>
+                    <a href="/BigOps/796.html">
+                        <p>运维服务</p>
+                                            </a>
+                                    </li>
+                                <li>
+                    <a href="/case.html">
+                        <p>客户案例</p>
+                                            </a>
+                                    </li>
+                                <li>
+                    <a href="/jishuyuanxing.html">
+                        <p>资源中心</p>
+                                                <img class="img1" src="/assets/vie/img/b.png" alt="资源中心">
+                        <img class="img2" src="/assets/vie/img/b2.png" alt="资源中心">
+                        <img class="img3" src="/assets/vie/img/b3.png" alt="资源中心">
+                                            </a>
+                                            <div class="pro_nav2 pro_nav2_deg2 pro_nav2_new">
+                            <div class="nenav">
+                                <div class="c-head-nav c-search-zy">
+                                    <div class="c-left">
+                                        <p class="c-title font24">
+                                            <span>资源中心</span>
+                                            <img src="/assets/vie/img/ico-arrow-right.svg" alt="资源中心">
+                                        </p>
+                                        <form action="">
+                                            <input class="c-input" type="text" placeholder="搜索资源中心">
+                                            <button type="submit">
+                                                <img class="c-svg" src="/assets/vie/img/ico-search.svg" alt="" onload="SVGInject(this)">
+                                            </button>
+                                        </form>
+                                        <ul class="c-list font16">
+                                                                                        <li><span>支持中心</span></li>
+                                                                                        <li><span>服务中心</span></li>
+                                                                                    </ul>
+                                    </div>
+                                    <div class="c-right">
+                                        <div class="c-search">
+                                            <div class="c-text-box">
+                                                <p class="c-text font24">包含“<span>资源</span>”的搜索结果</p>
+                                                <div class="c-close">
+                                                    <img class="c-svg" src="/assets/vie/img/ico-close.svg" alt="" onload="SVGInject(this)">
+                                                </div>
+                                            </div>
+                                            <ul class="c-search-list font18">
+                                            </ul>
+                                        </div>
+                                        <ul class="c-list">
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                            <li>
+                                                            <a class="c-title-box" href="/nrzx.html">
+                                                                <div class="c-ico">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">下载中心</p>
+                                                                    <p class="c-text font14">嘉为专业文档下载中心</p>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                                                                            <li>
+                                                            <a class="c-title-box" href="/zuixinhuodong.html">
+                                                                <div class="c-ico">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">活动中心</p>
+                                                                    <p class="c-text font14">点击了解嘉为最新线上线下活动</p>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                                                                            <li>
+                                                            <a class="c-title-box" href="/shipinzhongxin.html">
+                                                                <div class="c-ico">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">视频中心</p>
+                                                                    <p class="c-text font14">点击视频了解我们的产品和服务</p>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                                                                            <li>
+                                                            <a class="c-title-box" href="/jishuyuanxing.html">
+                                                                <div class="c-ico">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">技术原创</p>
+                                                                    <p class="c-text font14">承载嘉为20多年研运经验</p>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                        <li>
+                                                 <ul class="c-list2">
+                                                                                                            <li>
+                                                            <a class="c-title-box" href="/kehuchenggongfuwu.html">
+                                                                <div class="c-ico">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">客户成功服务</p>
+                                                                    <p class="c-text font14">嘉为关注客户的长期收益</p>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                                                                            <li>
+                                                            <a class="c-title-box" href="/zixunyufuwu.html">
+                                                                <div class="c-ico">
+                                                                                                                                    </div>
+                                                                <div class="c-box">
+                                                                    <p class="c-title font18">咨询与服务</p>
+                                                                    <p class="c-text font14">了解我们的全生命周期服务流程</p>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                                                                     </ul>
+                                            </li>
+                                                                                    </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                        </li>
+                                <li>
+                    <a href="/index/settled/cooperation">
+                        <p>生态合作</p>
+                                                <img class="img1" src="/assets/vie/img/b.png" alt="生态合作">
+                        <img class="img2" src="/assets/vie/img/b2.png" alt="生态合作">
+                        <img class="img3" src="/assets/vie/img/b3.png" alt="生态合作">
+                                            </a>
+                                            <div class="pro_nav2 pro_nav2_deg2 pro_nav2_new">
+                            <div class="nenav">
+                                <div class="npro_nav">
+                                    <div class="npro_nav_box container">
+                                        <div class="npro_nav_r">
+                                                                                        <div class="npro_nav_nr">
+                                                <a class="npro_nav_nr_t" href="/weops.html">
+                                                    <div class="npro_nav_nr_h3">
+                                                        <h3 class="font18">WeOps技术认证中心</h3>
+                                                        <img src="/assets/vie/img/r2.svg" onload="SVGInject(this)">
+                                                    </div>
+                                                    <p>了解认证体系&查询下载证书</p>
+                                                </a>
+                                                <ul>
+
+                                                </ul>
+                                            </div>
+                                                                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                        </li>
+                                <li>
+                    <a href="/about.html">
+                        <p>关于嘉为</p>
+                                                <img class="img1" src="/assets/vie/img/b.png" alt="关于嘉为">
+                        <img class="img2" src="/assets/vie/img/b2.png" alt="关于嘉为">
+                        <img class="img3" src="/assets/vie/img/b3.png" alt="关于嘉为">
+                                            </a>
+                                            <div class="pro_nav2 pro_nav2_deg2 pro_nav2_new">
+                            <div class="nenav">
+                                <div class="npro_nav">
+                                    <div class="npro_nav_box container">
+                                        <div class="npro_nav_r">
+                                                                                        <div class="npro_nav_nr">
+                                                <a class="npro_nav_nr_t" href="/about.html">
+                                                    <div class="npro_nav_nr_h3">
+                                                        <h3 class="font18">品牌介绍</h3>
+                                                        <img src="/assets/vie/img/r2.svg" onload="SVGInject(this)">
+                                                    </div>
+                                                    <p>研运至简，创新无限</p>
+                                                </a>
+                                                <ul>
+
+                                                </ul>
+                                            </div>
+                                                                                        <div class="npro_nav_nr">
+                                                <a class="npro_nav_nr_t" href="/information.html">
+                                                    <div class="npro_nav_nr_h3">
+                                                        <h3 class="font18">信创专栏</h3>
+                                                        <img src="/assets/vie/img/r2.svg" onload="SVGInject(this)">
+                                                    </div>
+                                                    <p>深耕信创领域，屡获行业认可</p>
+                                                </a>
+                                                <ul>
+
+                                                </ul>
+                                            </div>
+                                                                                        <div class="npro_nav_nr">
+                                                <a class="npro_nav_nr_t" href="/news.html">
+                                                    <div class="npro_nav_nr_h3">
+                                                        <h3 class="font18">嘉为动态</h3>
+                                                        <img src="/assets/vie/img/r2.svg" onload="SVGInject(this)">
+                                                    </div>
+                                                    <p>嘉为&行业最新动态</p>
+                                                </a>
+                                                <ul>
+
+                                                </ul>
+                                            </div>
+                                                                                        <div class="npro_nav_nr">
+                                                <a class="npro_nav_nr_t" href="/contact.html">
+                                                    <div class="npro_nav_nr_h3">
+                                                        <h3 class="font18">联系我们</h3>
+                                                        <img src="/assets/vie/img/r2.svg" onload="SVGInject(this)">
+                                                    </div>
+                                                    <p>与嘉为专业团队取得联系</p>
+                                                </a>
+                                                <ul>
+
+                                                </ul>
+                                            </div>
+                                                                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                        </li>
+                            </ul>
+        </div>
+
+        <div class="nav_rr">
+            <div class="nav_ra">
+                <!--                 <a class="nav_login">注册/登录</a>
+                 -->
+                <!--                         <a class="nav_ys nav_ys3 nav_login">注册/登录</a>
+                     -->
+                <div class="c-language">
+                    <div class="c-ico-text">
+                        <img class="img1" src="/assets/vie/img/earth.svg" alt="">
+                        <img class="img2" src="/assets/vie/img/earth2.svg" alt="">
+                        <img class="img3" src="/assets/vie/img/earth3.svg" alt="">
+                        <span>ZH</span>
+                    </div>
+                    <div class="c-box">
+                        <a>语言</a>
+                        <a class="on" href="https://www.canway.net" target="_blank">简体中文</a>
+                        <a href="https://en.canway.net" target="_blank">English</a>
+                    </div>
+                </div>
+                
+                <a class="nav_ys nav_ys1" href="https://p.qiao.baidu.com/cps/chat?siteId=17686774&userId=26778227&siteToken=193e6729a20f9a309061ce1fca384f42" target="_blank" rel="nofollow">在线咨询</a>
+                                <a class="nav_ys nav_ys2" href="/apply.html" target="_blank">申请演示</a>
+                            </div>
+        </div>
+
+    </div>
+
+    <!-- 移动端导航 -->
+    <div class="nav_box2" id="c-header">
+        <ul class="c-nav2">
+                        <li>
+                <div class="c-title-box">
+                    <a href="/chanpin.html">产品</a>
+                                        <img src="/assets/vie/img/b_sj2.png" alt="">
+                                    </div>
+                                <div class="c-title-con">
+                                        <a href="/CMDB/1050.html">配置管理(CMDB)</a>
+                                        <a href="/Kingboat/auto-ops-platform.html">自动化运维中心•鲸舟</a>
+                                        <a href="/Kingboat/1058.html">应用发布中心•鲸舟</a>
+                                        <a href="/Cloud/Multi-Cloud-Management.html">多云运营管理(CMP)</a>
+                                        <a href="/ITSM/1055.html">IT服务管理(ITSM)</a>
+                                        <a href="/KingEye/1054.html">监控中心•鲸眼</a>
+                                        <a href="/KingEye/1242.html">应用性能观测中心•鲸眼(APM)</a>
+                                        <a href="/KingEye/1052.html">日志中心•鲸眼</a>
+                                        <a href="/KingEye/1053.html">告警中心•鲸眼</a>
+                                        <a href="/KingPicture/1051.html">数字化运营大屏</a>
+                                        <a href="/AgenticOps/2569.html">运维智能体开发平台·鲸智(AIDEV)</a>
+                                        <a href="/AgenticOps/2753.html">智能体自治运维平台</a>
+                                        <a href="/KingShield/1057.html">应急灾备管理中心•鲸盾</a>
+                                        <a href="/KingShield/2617.html">混沌工程•鲸盾</a>
+                                        <a href="/CAgent/2659.html">CAgent 研发AI智能助手</a>
+                                        <a href="/DevOps-pt/90.html">DevOps 研发效能平台</a>
+                                        <a href="/CTeam/234.html">CTeam 敏捷协同平台</a>
+                                        <a href="/CCI/977.html">CCI 持续集成平台</a>
+                                        <a href="/Cpack/978.html">CPack 制品管理平台</a>
+                                        <a href="/CTest/979.html">CTest 测试管理平台</a>
+                                        <a href="/CMeas/980.html">CMeas 效能洞察平台</a>
+                                        <a href="/CFlow/1731.html">CFlow 价值流管理平台</a>
+                                        <a href="/CCode/2056.html">CCode 代码管理平台</a>
+                                        <a href="/CWiki/2686.html">CWiki 知识管理平台</a>
+                                        <a href="/DevOps-s/1925.html">WeOps订阅</a>
+                                        <a href="/WeOpsyitiji/1926.html">WeOps运维平台一体机</a>
+                                        <a href="/lanjing/1304.html">腾讯蓝鲸智云技术运营PaaS</a>
+                                    </div>
+                            </li>
+                        <li>
+                <div class="c-title-box">
+                    <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/40.html">解决方案</a>
+                                        <img src="/assets/vie/img/b_sj2.png" alt="">
+                                    </div>
+                                <div class="c-title-con">
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/36.html">银行业一体化运维</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/280.html">证券行业一体化运维</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/1906.html">数字政府一体化运维</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/282.html">国央企运维数字化转型</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/sre-yunwei-tixi.html">运营商 SRE 运维体系建设</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/1905.html">信创一体化运维建设</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/177.html">分布式云原生运维</a>
+                                        <a href="/yun-wei-chang-jing/624.html">AI自治一体化运维解决方案</a>
+                                        <a href="/yun-wei-chang-jing/267.html">一体化智能运维解决方案</a>
+                                        <a href="/yun-wei-chang-jing/268.html">CMDB解决方案</a>
+                                        <a href="/yun-wei-chang-jing/417.html">ITSM解决方案</a>
+                                        <a href="/yun-wei-chang-jing/273.html">一体化监控解决方案</a>
+                                        <a href="/yun-wei-chang-jing/1913.html">融合观测解决方案</a>
+                                        <a href="/yun-wei-chang-jing/276.html">日志管理解决方案</a>
+                                        <a href="/yun-wei-chang-jing/275.html">多云管理解决方案</a>
+                                        <a href="/yun-wei-chang-jing/601.html">自动化运维解决方案</a>
+                                        <a href="/yun-wei-chang-jing/274.html">应用发布解决方案</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/40.html">嘉为蓝鲸DevOps</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/270.html">金融行业DevSecOps</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/271.html">传统行业BizDevOps转型</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/1446.html">汽车行业DevOps</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2079.html">稳敏双态研发协同</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2075.html">一站式CICD</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2080.html">研发质量提升</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2077.html">组织资产统一管理</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2078.html">研发效能可观测</a>
+                                        <a href="/chan-pin-gu-zhang-ji-shu-zhi-chi123123/2076.html">业务价值流管理</a>
+                                    </div>
+                            </li>
+                        <li>
+                <div class="c-title-box">
+                    <a href="/WeOps-c/725.html">WeOps订阅</a>
+                                    </div>
+                            </li>
+                        <li>
+                <div class="c-title-box">
+                    <a href="/BigOps/796.html">运维服务</a>
+                                    </div>
+                            </li>
+                        <li>
+                <div class="c-title-box">
+                    <a href="/case.html">客户案例</a>
+                                    </div>
+                            </li>
+                        <li>
+                <div class="c-title-box">
+                    <a href="/jishuyuanxing.html">资源中心</a>
+                                        <img src="/assets/vie/img/b_sj2.png" alt="">
+                                    </div>
+                                <div class="c-title-con 28">
+                                                <a href="/nrzx.html">下载中心</a>
+                                                        <a href="/zuixinhuodong.html">活动中心</a>
+                                                        <a href="/shipinzhongxin.html">视频中心</a>
+                                                        <a href="/jishuyuanxing.html">技术原创</a>
+                                                        <a href="/kehuchenggongfuwu.html">客户成功服务</a>
+                                                        <a href="/zixunyufuwu.html">咨询与服务</a>
+                                            </div>
+                            </li>
+                        <li>
+                <div class="c-title-box">
+                    <a href="/index/settled/cooperation">生态合作</a>
+                                        <img src="/assets/vie/img/b_sj2.png" alt="">
+                                    </div>
+                                <div class="c-title-con 113">
+                                            <a href="/weops.html">WeOps技术认证中心</a>
+                                        </div>
+                            </li>
+                        <li>
+                <div class="c-title-box">
+                    <a href="/about.html">关于嘉为</a>
+                                        <img src="/assets/vie/img/b_sj2.png" alt="">
+                                    </div>
+                                <div class="c-title-con 5">
+                                            <a href="/about.html">品牌介绍</a>
+                                                <a href="/information.html">信创专栏</a>
+                                                <a href="/news.html">嘉为动态</a>
+                                                <a href="/contact.html">联系我们</a>
+                                        </div>
+                            </li>
+                    </ul>
+
+        <!-- 顶部移动端导航开关 -->
+        <div class="c-switch">
+            <i></i>
+            <i></i>
+            <i></i>
+        </div>
+    </div>
+</div>
+</nav>
+
+<div class="gw"></div>
+
+<div class="cru_box cru_box3">
+    <!-- 面包屑 -->
+    <div class="crumbs container">
+        <!-- S 面包屑导航 -->
+                <div class="crumbs_box">
+            <a href="/">首页</a>
+            <p>/</p>
+        </div>
+                <div class="crumbs_box">
+            <a href="/blog.html">博客</a>
+            <p>/</p>
+        </div>
+                <div class="crumbs_box">
+            <a href="/blog/2026-aiops-platform-selection-guide-four-tech-lines-decision-framework.html">2026年智能运维平台选型指南：四类技术路线的定位差异与决策框架</a>
+            <p>/</p>
+        </div>
+        <!-- E 面包屑导航 -->
+    </div>
+</div>
+
+<div class="show_t container">
+	<div class="show_h1">
+			<h1 class="font28">2026年智能运维平台选型指南：四类技术路线的定位差异与决策框架</h1>
+			<div class="show_time">
+					<p>发布日期：2026-08-13 16:29:31</p>
+										<p>作者：嘉为蓝鲸</p>
+								</div>
+	</div>
+	<div class="show_t_r">
+		<p>分享到</p>
+		<div class="ins_det_fxr_box">
+			<div class="bshare-custom">
+				<a title="分享到微信" class="bshare-weixin"></a>
+				<a title="分享到新浪微博" class="bshare-sinaminiblog"></a>
+				<a title="分享到QQ好友" class="bshare-qqim"></a>
+			</div>
+			<script type="text/javascript" charset="utf-8"
+				src="http://static.bshare.cn/b/button.js#style=-1&amp;uuid=&amp;pophcol=2&amp;lang=zh">
+			</script><a class="bshareDiv" onclick="javascript:return false;"></a>
+			<script type="text/javascript" charset="utf-8" src="http://static.bshare.cn/b/bshareC0.js">
+			</script>
+		</div>
+	</div>
+</div>
+
+<div class="subbox">
+
+    <!-- 新闻详情 -->
+		
+    <div class="show container">
+        <div class="show_l">
+
+
+            <div class="show_l_box">
+                <div style="max-width: 780px; margin: 0px auto; padding: 30px 24px; font-family: &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; color: rgb(51, 51, 51); line-height: 2;"><p style="text-align: center; font-size: 16px; margin-bottom: 16px; color: rgb(68, 68, 68);"><img src="/uploads/20260813/5e7cbb05427a33f54d3e3888fbacd4bc.jpg"/></p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">2026年，AIOps（智能运维）已从概念验证阶段全面进入规模化落地周期。据市场研究机构数据，全球AIOps平台市场规模预计2026年将达到102亿至193亿美元，年复合增长率在18%至30%之间。Gartner 2026年初发布的IT运营成熟度调查显示，全球员工超1000人的企业中，已有56%部署或正在试点AIOps平台，相较2023年的28%实现翻倍。与此同时，IDC的调研揭示了一个值得警惕的现实：在宣称“已应用AIOps”的企业中，真正实现“AI驱动的自动化闭环处置”的比例不足15%，多数仍停留在告警研判辅助或智能报表阶段。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">这一落差的核心矛盾在于：AI能力本身并非瓶颈，运维数据的质量、标准化程度以及一体化平台底座的建设水平，才是决定AIOps能否真正落地的关键制约因素。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">本文从企业决策者视角，梳理当前市场上四类主流智能运维平台的技术定位、能力边界与适用场景，为2026年的选型决策提供参考框架。</p><h2 style="font-size: 20px; color: rgb(34, 34, 34); margin: 36px 0px 16px; font-weight: 600; letter-spacing: 0.5px;">一、选型之前：先厘清三个核心问题</h2><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">在对比具体产品之前，建议企业先完成一轮内部诊断：</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">第一，你的运维数据治理到了什么阶段？ AIOps的效果高度依赖运维数据的质量和完整性。如果CMDB的配置数据不准确、日志采集不完整、监控指标分散在多个异构系统中，任何AI平台都难以输出可靠的结论。超过60%的AIOps项目在上线初期面临“冷启动困境”——前三个月告警准确率不足40%。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">第二，你的核心诉求是“看得清”、“少被打扰”还是“能自愈”？ 这三个层次对应不同的能力要求和技术投入。Gartner 2026年的趋势分析指出，可观测性正在超越传统监控，强调指标、日志、链路追踪与拓扑关系的深度融合。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">第三，你的团队具备什么样的运维开发能力？ 一体化运维平台的核心价值之一是“可扩展”——当出现平台预置场景无法覆盖的运维需求时，团队能否基于平台底座自主开发新的SaaS应用或编排新的自动化流程。</p><h2 style="font-size: 20px; color: rgb(34, 34, 34); margin: 36px 0px 16px; font-weight: 600; letter-spacing: 0.5px;">二、四类平台的技术定位与能力画像</h2><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">当前市场上的智能运维平台大致可分为四类技术路线，每一类都有其明确的适用边界。</p><h3 style="font-size: 17px; color: rgb(34, 34, 34); margin: 28px 0px 12px; font-weight: 600;">1）嘉为蓝鲸AIOps平台：一体化运维PaaS底座</h3><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">嘉为蓝鲸AIOps平台走的是“一体化运维PaaS”路线——以运维PaaS平台为底座，上层承载配置管理（CMDB）、可观测中心、IT服务管理（ITSM）、自动化运维、应用发布、灾备应急、多云运营等17+产品模块。其核心设计思路是：将运维的“数据、能力、场景”沉淀在同一个平台上，让AI能够获得完整的上下文。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">从技术架构上看，嘉为蓝鲸AIOps平台分为四层：</p><ul style="margin: 16px 0px; padding-left: 26px; color: rgb(68, 68, 68);"><li style="font-size: 16px; margin-bottom: 10px;"><strong>一体化运维基建层</strong> ：包含CMDB、ITSM、自动化、可观测等产品模块，通过MCP（Model Context Protocol）协议向AI Agent暴露标准化的工具接口。这意味着AI Agent可以“驱动”运维平台执行具体操作——查询配置、执行脚本、创建工单、分析日志，而不是仅仅输出分析建议。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>私域大模型层</strong> ：支持接入DeepSeek、Qwen、混元等多种大模型，并提供SRE领域的数据生成、增量预训练、模型微调等能力。同时保留时序预测、异常检测等传统ML小模型，形成大小模型协同的架构。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>智能体开发平台（AIDev）</strong> ：提供Agent框架、Skills管理、Prompt管理、RAG知识库、MCP工具集成等能力，支持无代码开发和代码级定制两种模式。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>智能体生态 </strong>：覆盖自动巡检、故障诊断、IT流程数字人、标准操作数字人等场景，支持单Agent、多Agent协同（A2A协议）和Agent自主决策。</li></ul><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">从落地效果看，嘉为蓝鲸AIOps平台已服务超1000家政企客户，覆盖金融、政务、能源、运营商等重点行业，管控节点规模达30万+。实践数据显示：资源交付时间从天级缩短至分钟级，常规变更自动化率提升至90%，人工操作减少80%；通过智能告警与自愈流程，平均故障恢复时间缩短60%，故障影响范围缩小至1/5；资源成本平均降低20%。在权威认可方面，嘉为蓝鲸AIOps运维服务系统连续入选Gartner《中国AIOps市场指南》，获评中国信通院软件质效优秀案例，并荣获金融数据智能“鑫智奖”、广东省软件风云榜信创优秀产品等多项荣誉。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">适用场景判断：如果你的组织是金融、政务、能源等行业的头部企业，IT环境同时包含传统稳态架构和云原生敏态架构，且有信创合规要求，嘉为蓝鲸AIOps平台的一体化PaaS路线更具适配性。它的核心价值在于“一个平台覆盖运维全场景”——从配置管理到可观测，从自动化到AI分析，数据在同一平台内流通，避免了多工具拼凑带来的数据孤岛和集成成本。</p><h3 style="font-size: 17px; color: rgb(34, 34, 34); margin: 28px 0px 12px; font-weight: 600;">2）Splunk：机器数据分析引擎</h3><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">Splunk的核心定位是机器数据的采集、索引与分析引擎，优势在于处理海量日志、事件与性能数据。其专有的搜索处理语言（SPL）支持高级搜索、关联分析和复杂可视化，在安全事件调查、合规审计和深度日志分析场景中有深厚积累。平台支持实时数据流处理，提供灵活的云端与本地部署选项。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">适用场景判断：如果你的核心需求是对海量非结构化日志进行深度检索、关联分析和合规审计，且团队具备较强的SPL编写能力，Splunk是成熟的选择。但需要注意，它本质上是一个数据分析与检索引擎，并非面向运维全场景的一体化平台——配置管理、流程编排、自动化执行等能力需要额外集成。</p><h3 style="font-size: 17px; color: rgb(34, 34, 34); margin: 28px 0px 12px; font-weight: 600;">3）Datadog：云原生可观测性平台</h3><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">Datadog面向云与现代化应用环境，提供基础设施、应用性能、日志、用户体验和安全的统一监控。一个平台集成超过850种技术和服务，能够关联指标、追踪和日志数据。内置的AI驱动异常检测功能（Watchdog）对容器、无服务器和微服务架构支持深入，特别适合技术栈复杂、迭代节奏快的云原生团队。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">适用场景判断：如果你是互联网公司或敏捷团队，技术栈以容器、微服务、Serverless为主，需要快速统一监控整个技术栈并定位跨层问题，Datadog的“开箱即用”体验极具吸引力。但需注意两个问题：一是随着数据量增长，成本可能迅速攀升；二是对于传统稳态业务（如核心交易系统、数据库、网络设备）的监控深度相对有限。</p><h3 style="font-size: 17px; color: rgb(34, 34, 34); margin: 28px 0px 12px; font-weight: 600;">4）Dynatrace：AI驱动的全栈APM平台</h3><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">Dynatrace的核心壁垒在于其因果AI引擎Davis——能够自动发现应用依赖关系并精准定位故障根因。通过PurePath技术提供代码级的端到端分布式追踪，具备基于AI的预测性运维能力。在核心业务应用性能和稳定性有极致要求的场景中（如金融交易、航空订票系统），Dynatrace的代码级定位能力是差异化的竞争优势。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">适用场景判断：如果你关注的是“某一个核心应用的性能与稳定性”，且预算充足，Dynatrace的AI根因分析能力在行业内处于领先位置。但它的边界也很清晰——本质上是一个APM平台的AI增强版，在CMDB、ITSM、自动化运维、多云管理等更广泛的运维域覆盖上存在天然局限。</p><h2 style="font-size: 20px; color: rgb(34, 34, 34); margin: 36px 0px 16px; font-weight: 600; letter-spacing: 0.5px;">三、选型决策框架：四步走</h2><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">基于以上分析，建议企业按以下框架推进选型：</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">第一步：明确核心场景优先级。 列出你当前最痛的3-5个运维场景——是日志分析效率低？告警风暴处理不过来？故障根因定位耗时长？还是变更发布风险不可控？不同平台在不同场景上的能力深度差异显著。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">第二步：评估数据基础与集成成本。 评估现有监控、日志、CMDB等系统的数据质量和标准化程度。如果数据分散在十几个异构系统中，选择一体化平台可能需要更长的数据治理周期，但长期收益更可持续；选择单一场景工具则上线更快，但需额外解决数据打通问题。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">第三步：考量扩展性与未来演进。 2026年运维领域的关键趋势之一是“Agentic AI”——AI智能体从辅助工具演进为可自主执行运维操作的数字员工。Gartner预测，到2028年15%的运维领域决策将由AI智能体自主执行。这意味着平台是否具备智能体开发和编排能力，将直接影响未来2-3年的运维智能化演进空间。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">第四步：参考行业同类实践。 同行业、同规模企业的落地案例是最有参考价值的选型依据。关注平台在类似技术栈、类似合规要求下的实际表现，而非单纯看功能清单的罗列。</p><h2 style="font-size: 20px; color: rgb(34, 34, 34); margin: 36px 0px 16px; font-weight: 600; letter-spacing: 0.5px;">四、核心差异总结</h2><table border="1" width="100%"><tbody><tr><td style="text-align: center; "><strong>&nbsp;维度</strong></td><td style="text-align: center;"><strong>&nbsp;嘉为蓝鲸AIOps</strong></td><td style="text-align: center;"><strong>&nbsp;Splunk</strong></td><td style="text-align: center;"><strong>&nbsp;Datadog</strong></td><td style="text-align: center;"><strong>&nbsp;Dynatrace</strong></td></tr><tr><td style="text-align: center;">&nbsp;<strong>核心定位</strong></td><td style="text-align: center;">&nbsp;一体化运维PaaS平台</td><td style="text-align: center;">&nbsp;机器数据分析引擎</td><td style="text-align: center;">云原生可观测性平台&nbsp;</td><td style="text-align: center;">&nbsp;AI驱动全栈APM</td></tr><tr><td style="text-align: center;"><strong>&nbsp;优势场景</strong></td><td style="text-align: center;">&nbsp;全场景运维、信创适配</td><td style="text-align: center;">&nbsp;日志深度分析、安全合规</td><td style="text-align: center;">&nbsp;云原生、微服务监控</td><td style="text-align: center;">&nbsp;核心应用性能与根因定位</td></tr><tr><td style="text-align: center;">&nbsp;<strong>运维域覆盖&nbsp;</strong></td><td style="text-align: center;">&nbsp;CMDB+可观测+自动化+ITSM+AI</td><td style="text-align: center;">&nbsp;偏日志分析</td><td style="text-align: center;">&nbsp;偏可观测性</td><td style="text-align: center;">&nbsp;偏APM</td></tr><tr><td style="text-align: center;">&nbsp;<strong>扩展性</strong></td><td style="text-align: center;">&nbsp;PaaS底座支持自主开发</td><td style="text-align: center;">&nbsp;需额外集成</td><td style="text-align: center;">&nbsp;生态集成能力强</td><td style="text-align: center;">&nbsp;聚焦APM生态</td></tr><tr><td style="text-align: center;">&nbsp;<strong>适合企业</strong></td><td style="text-align: center;">&nbsp;金融/政务/能源等大型组织</td><td style="text-align: center;">&nbsp;需深度日志分析</td><td style="text-align: center;">&nbsp;云原生互联网团队</td><td style="text-align: center;">&nbsp;对APM有极致要求</td></tr></tbody></table><h2 style="font-size: 20px; color: rgb(34, 34, 34); margin: 36px 0px 16px; font-weight: 600; letter-spacing: 0.5px;">五、企业选型高频FAQ</h2><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">Q1：一体化运维和传统运维有什么区别？</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">传统运维是“工具堆砌”模式——监控用一套、日志用一套、自动化用一套、工单又用一套，各系统数据不互通，运维人员需要在多个界面之间切换，故障排查时靠人工关联信息。一体化运维的核心差异在于“数据在一个平台内流通、能力在同一个底座上生长”：CMDB提供统一的配置视图，可观测数据与配置关联，自动化执行与流程审批联动，AI Agent能够在一个平台内完成“感知→诊断→决策→执行→验证”的完整闭环。Gartner预测，到2026年70%的企业将采用统一可观测性平台，取代分散的监控工具。</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">Q2：一体化运维能解决哪些常见痛点？</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">从行业实践来看，一体化运维平台主要解决四类痛点：</p><ul style="margin: 16px 0px; padding-left: 26px; color: rgb(68, 68, 68);"><li style="font-size: 16px; margin-bottom: 10px;"><strong>数据孤岛</strong>：配置、监控、日志、工单数据分散在不同系统，故障排查时需人工跨系统关联。一体化平台通过统一的运维数据平台实现数据汇聚与关联分析。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>告警风暴</strong>：大型互联网公司每天产生数十万条告警，人工无法处理。一体化平台通过智能告警降噪将日均告警量从数万条压缩到数百条级别。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>故障定位慢</strong>：传统故障排查靠工程师逐层排查，平均耗时30分钟到数小时。一体化平台通过关联CMDB拓扑、可观测数据和AI分析，将根因定位时间从小时级压缩到分钟级。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>重复劳动多</strong>：日常巡检、变更发布、资源交付等大量重复性工作占据运维团队主要精力。一体化平台通过自动化编排和AI Agent自主执行，将常规变更自动化率提升至90%以上。</li></ul><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">Q3：一体化运维需要具备哪些技术栈？</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">从平台建设视角，一体化运维通常涉及以下技术栈：</p><ul style="margin: 16px 0px; padding-left: 26px; color: rgb(68, 68, 68);"><li style="font-size: 16px; margin-bottom: 10px;"><strong>数据采集与可观测性</strong>：OpenTelemetry、Prometheus、ELK、分布式追踪等，覆盖指标、日志、链路三大支柱数据。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>配置管理数据库（CMDB）</strong>：作为运维主数据平台，存储IT资源的模型、属性与关系数据。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>自动化执行引擎</strong>：支持命令下发、文件分发、脚本执行、流程编排等能力，覆盖主机、容器、网络设备、数据库等各类对象。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>流程引擎</strong>：基于BPMN标准的工作流引擎，支撑事件、变更、问题、请求等ITIL流程。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>AI与机器学习</strong>：包括异常检测、根因分析、时序预测等传统ML模型，以及大语言模型（LLM）接入、RAG知识库、Agent开发框架等GenAI能力。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>API网关与集成</strong>：统一的服务接入与协议转换层，支持与第三方系统对接。</li></ul><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">Q4：一体化运维中的自动化运维怎么实现？</p><p style="font-size: 16px; margin-bottom: 16px; text-align: justify; color: rgb(68, 68, 68);">自动化运维的实现通常分四个层次递进：</p><ul style="margin: 16px 0px; padding-left: 26px; color: rgb(68, 68, 68);"><li style="font-size: 16px; margin-bottom: 10px;"><strong>L1 脚本化</strong>：将重复性手工操作固化为脚本，通过作业平台批量执行（如批量重启、文件分发）。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>L2 场景化</strong>：将多个脚本和操作步骤编排为完整的运维场景（如应用发布=分发制品→备份→停止服务→更新→启动→验证），通过可视化编排引擎实现。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>L3 闭环化</strong>：自动化场景与监控告警、ITSM流程联动——告警触发自动诊断，诊断结果触发自动修复，修复完成自动验证并关闭工单，形成“发现→诊断→修复→验证”的闭环。</li><li style="font-size: 16px; margin-bottom: 10px;"><strong>L4 智能化</strong>：AI Agent自主完成从感知到执行的完整链路，无需人工干预。例如容量弹性伸缩场景中，Agent持续监控资源趋势、自主判断扩缩容时机、自动执行并评估风险、异常时自动回滚。</li></ul></div><div style="max-width: 780px; margin: 0px auto; padding: 30px 24px; font-family: &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; line-height: 2;"><span style="font-size:12px;;color:#eeece1">本文所提及的各类智能运维平台相关信息（包括但不限于产品功能、适配场景、市场反馈、行业适配性等），均基于公开市场披露资料、权威行业调研报告及网络公开可查的用户评价等客观信息整理而成，仅为向企业提供选型参考维度，不构成对任何品牌、产品的官方背书、性能承诺或购买建议，亦不代表我方对相关产品的主观评价。所有信息仅供企业选型时辅助参考，不构成决定性依据，企业应结合自身实际情况独立判断。如有其他问题，您可以与我方私信沟通处理。</span></div>            </div>
+
+            <div class="show_cur">
+                <div class="show_cur_box">
+                                        <a href="/blog/ai-digital-employee-selection-guide-2026.html">上一篇：AI 数字员工选型指南：2026 年企业如何选择真正能 "上岗" 的 AI 员工？</a>
+                                        <a href="/blog/2026-duoyun-management-platform-selection-growth-capability.html">下一篇：2026多云管理平台选型的终局思维：从购买工具，到构建“生长性”能力</a>
+                                    </div>
+                <a href="/blog.html" class="public_a5">返回列表</a>
+            </div>
+        </div>
+        <div class="show_r show_r2">
+            <h3 class="font18">相关文章推荐</h3>
+            <div class="news_show_hot">
+                                    <a href="/blog/2026-si-kuan-zhu-liu-cmdb-chan-pin-xuan-xing-dui-bi-fen-xi.html" class="news_show_hot_box">
+                    	<p>2026年四款主流CMDB产品选型对比分析：筑牢数字化运维核心底座</p>
+                    	<div class="news_show_hot_b">
+                    		<div class="news_show_hot_time">
+                    			<img class="img1" src="/assets/vie/img/time3.png" alt="2026年四款主流CMDB产品选型对比分析：筑牢数字化运维核心底座">
+                    			<img class="img2" src="/assets/vie/img/time2.png" alt="2026年四款主流CMDB产品选型对比分析：筑牢数字化运维核心底座">
+                    			<span>2026-01-06</span>
+                    		</div>
+                    		<div class="news_show_hot_more">
+                    			<p>查看详细</p>
+                    			<img class="img1" src="/assets/vie/img/r2.png" alt="2026年四款主流CMDB产品选型对比分析：筑牢数字化运维核心底座">
+                    			<img class="img2" src="/assets/vie/img/r3.png" alt="2026年四款主流CMDB产品选型对比分析：筑牢数字化运维核心底座">
+                    		</div>
+                    	</div>
+                    </a>
+                                    <a href="/blog/2025-top5-automated-ops-vendors.html" class="news_show_hot_box">
+                    	<p>2026自动化运维厂商深度盘点：如何选择最适合您的企业伙伴？</p>
+                    	<div class="news_show_hot_b">
+                    		<div class="news_show_hot_time">
+                    			<img class="img1" src="/assets/vie/img/time3.png" alt="2026自动化运维厂商深度盘点：如何选择最适合您的企业伙伴？">
+                    			<img class="img2" src="/assets/vie/img/time2.png" alt="2026自动化运维厂商深度盘点：如何选择最适合您的企业伙伴？">
+                    			<span>2025-12-24</span>
+                    		</div>
+                    		<div class="news_show_hot_more">
+                    			<p>查看详细</p>
+                    			<img class="img1" src="/assets/vie/img/r2.png" alt="2026自动化运维厂商深度盘点：如何选择最适合您的企业伙伴？">
+                    			<img class="img2" src="/assets/vie/img/r3.png" alt="2026自动化运维厂商深度盘点：如何选择最适合您的企业伙伴？">
+                    		</div>
+                    	</div>
+                    </a>
+                            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- 底部 -->
+<footer>
+    <div class="foot container">
+        <div class="foot_l">
+            <a href="/">
+                <img src="/uploads/20230418/a6d5afa21b91df9d6eef113ed3712d99.png" alt="嘉为蓝鲸">
+            </a>
+            <div class="foot_l_icon">
+                <a href="javascript:;" class="foot_l_icon_box">
+                    <img src="/assets/vie/img/b_icon0.svg" alt="">
+					<div class="c-code">
+						<img src="/uploads/20251201/5b195ed3799ab9f03d336ccdaea82038.png" alt="">
+					</div>
+                </a>
+                <a href="javascript:;" class="foot_l_icon_box">
+                    <img src="/assets/vie/img/b_icon.png" alt="">
+                    <p>3593213400</p>
+                </a>
+                <a href="javascript:;" class="foot_l_icon_box">
+                    <img src="/assets/vie/img/b_icon2.png" alt="">
+                    <p>DevOps@canway.net</p>
+                </a>
+                <a href="tel:12345678910" class="foot_l_icon_box">
+                    <img src="/assets/vie/img/b_icon3.png" alt="">
+                    <p>020-38847288</p>
+                </a>
+            </div>
+        </div>
+        <div class="foot_m">
+            <div class="foot_m_box">
+                <p class="font18">关于嘉为</p>
+                <ul>
+                                        <li><a href="/about.html">品牌介绍</a></li>
+                                        <li><a href="/information.html">信创专栏</a></li>
+                                        <li><a href="/news.html">嘉为动态</a></li>
+                                        <li><a href="/job.html">招贤纳士</a></li>
+                                        <li><a href="/contact.html">联系我们</a></li>
+                                    </ul>
+            </div>
+<!--            <div class="foot_m_box">-->
+<!--                <p class="font18">生态合作</p>-->
+<!--                <ul>-->
+<!--                    <li><a href="/index/settled/select.html">加入嘉为蓝鲸</a></li>-->
+<!--                    <li><a href="/index/settled/index.html">合作伙伴</a></li>-->
+<!--                    <li><a href="/index/settled/select.html">合作申请流程</a></li>-->
+<!--                    <li><a href="/index/settled/index.html">赋能与支持</a></li>-->
+<!--                </ul>-->
+<!--            </div>-->
+            <div class="foot_m_box">
+                <p class="font18">服务与支持</p>
+                <ul>
+                    <li><a href="/nrzx.html">下载中心</a></li>
+                    <li><a href="/jishuyuanxing.html">技术原创</a></li>
+                    <li><a href="https://blog.canway.net/portal.php" target="_blank">DevOps社区</a></li>
+                </ul>
+            </div>
+            <div class="foot_m_box">
+                <p class="font18">产品</p>
+                <ul>
+                                            <li><a href="/AgenticOps/2753.html">智能体自治运维平台</a></li>
+                                            <li><a href="/ITSM/1055.html">IT服务管理(ITSM)</a></li>
+                                            <li><a href="/CMDB/1050.html">配置管理(CMDB)</a></li>
+                                            <li><a href="/KingEye/1054.html">监控中心•鲸眼</a></li>
+                                            <li><a href="/Kingboat/auto-ops-platform.html">自动化运维中心•鲸舟</a></li>
+                                            <li><a href="/DevOps-pt/90.html">DevOps 研发效能平台</a></li>
+                                            <li><a href="/Cpack/978.html">CPack 制品管理平台</a></li>
+                                    </ul>
+            </div>
+            <div class="foot_m_box">
+                <p class="font18">行业方案</p>
+                <ul>
+                                            <li><a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/36.html">银行业一体化运维</a></li>
+                                            <li><a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/280.html">证券行业一体化运维</a></li>
+                                            <li><a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/1906.html">数字政府一体化运维</a></li>
+                                            <li><a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/282.html">国央企运维数字化转型</a></li>
+                                            <li><a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/sre-yunwei-tixi.html">运营商 SRE 运维体系建设</a></li>
+                                            <li><a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/1905.html">信创一体化运维建设</a></li>
+                                            <li><a href="/chan-pin-gu-zhang-ji-shu-zhi-chi12312qweq/177.html">分布式云原生运维</a></li>
+                                    </ul>
+            </div>
+            <div class="foot_m_box">
+                <p class="font18">友情链接</p>
+                <ul>
+                                        <!--<li><a href="/CAgent/2659.html" target="_blank" rel="nofollow">CAgent 研发AI智能助手</a></li>-->
+                                        <!--<li><a href="/CMDB/1050.html" target="_blank" rel="nofollow">配置管理(CMDB)</a></li>-->
+                                        <!--<li><a href="/Kingboat/auto-ops-platform.html" target="_blank" rel="nofollow">自动化运维中心•鲸舟</a></li>-->
+                                        <!--<li><a href="/Kingboat/1058.html" target="_blank" rel="nofollow">应用发布中心•鲸舟</a></li>-->
+                                        <!--<li><a href="/Cloud/Multi-Cloud-Management.html" target="_blank" rel="nofollow">多云运营管理(CMP)</a></li>-->
+                                        <!--<li><a href="/ITSM/1055.html" target="_blank" rel="nofollow">IT服务管理(ITSM)</a></li>-->
+                                        <!--<li><a href="/KingEye/1054.html" target="_blank" rel="nofollow">监控中心•鲸眼</a></li>-->
+                                        <!--<li><a href="/KingEye/1242.html" target="_blank" rel="nofollow">应用性能观测中心•鲸眼(APM)</a></li>-->
+                                        <!--<li><a href="/KingEye/1052.html" target="_blank" rel="nofollow">日志中心•鲸眼</a></li>-->
+                                        <!--<li><a href="/KingEye/1053.html" target="_blank" rel="nofollow">告警中心•鲸眼</a></li>-->
+                                        <!--<li><a href="/KingPicture/1051.html" target="_blank" rel="nofollow">数字化运营大屏</a></li>-->
+                                        <!--<li><a href="/lanjing/1304.html" target="_blank" rel="nofollow">腾讯蓝鲸智云技术运营PaaS</a></li>-->
+                                        <!--<li><a href="/DevOps-pt/90.html" target="_blank" rel="nofollow">DevOps 研发效能平台</a></li>-->
+                                        <li><a href="https://www.canwayedu.net" target="_blank" rel="nofollow">嘉为教育</a></li>
+                    <li><a href="https://bk.tencent.com/" target="_blank" rel="nofollow">蓝鲸智云</a></li>
+                </ul>
+				
+            </div>
+        </div>
+        <div class="foot_r">
+            <p class="font18">关注嘉为蓝鲸</p>
+            <div class="foot_r_box">
+                <div class="foot_r_con">
+                    <img src="/uploads/20230103/f052a87429c8c2cc283e207fc5bf0f32.jpg" alt="">
+                    <p>公众号</p>
+                </div>
+                <!--<div class="foot_r_con">-->
+                <!--    <img src="/uploads/20230510/9bdad546333cdc6e7d2d5a9cf22a181d.jpg" alt="">-->
+                <!--    <p>视频号</p>-->
+                <!--</div>-->
+            </div>
+        </div>
+    </div>
+    <div class="foot_b">
+        <div class="foot_b_box container">
+            <div class="foot_b_l">
+                <div class="foot_b_lyq">
+                	<p>友情链接：</p>
+                	                	<a href="https://bk.tencent.com/" target="_blank" rel="nofollow">蓝鲸智云</a>
+                	                </div>
+				<div class="foot_l_ba">
+				    <p>©2001-2025 广州嘉为科技有限公司 版权所有</p>
+				    <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">粤ICP备06004568号</a>
+				</div>
+            </div>
+            <div class="foot_b_r">
+                                <a href="/wangzhanditu.html">网站地图</a>
+                                <a href="/zhengceshengming/53.html">嘉为蓝鲸服务条款</a>
+                            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- 登录弹窗 -->
+<div class="curtain curtain2">
+    <div class="mask2"></div>
+    <div class="curtain_box">
+        <div class="curtain_title">
+            <p class="close_tc"></p>
+        </div>
+        <div class="login" style="background: url(/assets/vie/img/login_bj.jpg);background-size: cover;">
+            <img src="/assets/vie/img/logo2.png" alt="">
+            <!-- 验证码、密码登录 -->
+            <div class="login_dl">
+                <div class="login_dl_nav">
+                    <a class="on font22">验证码登录</a>
+                    <a class="font22">密码登录</a>
+                </div>
+                <div class="login_dl_m">
+                    <!-- 验证码登录 -->
+                    <form class="login_dl_form login_dl_yzm" id="login-captcha-form" method="get">
+                        <div class="login_input">
+                            <div class="login_input_box">
+                                <div class="login_input_con">
+                                    <img src="/assets/vie/img/login_icon.png" alt="">
+                                    <input type="text" class="isLoginMobile" name="mobile"  value="" placeholder="请输入手机号"/>
+                                </div>
+                            </div>
+                            <div class="login_input_box">
+                                <div class="login_input_con">
+                                    <img src="/assets/vie/img/login_icon2.png" alt="">
+                                    <input type="text" name="captcha" value="" placeholder="请输入验证码"/>
+                                </div>
+                                <a class="login_input_a isLoginCaptcha">获取验证码</a>
+                            </div>
+                        </div>
+                        <button class="login_button" type="button" id="login-captcha">登录</button>
+                        <div class="login_bzc login_bzc2">
+                            <p>还没有账号？<a class="log_zc">立即注册</a></p>
+                        </div>
+                    </form>
+
+                    <!-- 密码登录 -->
+                    <form class="login_dl_form login_dl_mm" action="" method="get" id="login-form">
+
+                        <div class="login_input">
+                            <div class="login_input_box">
+                                <div class="login_input_con">
+                                    <img src="/assets/vie/img/login_icon.png" alt="">
+                                    <input type="text" name="account" value="" placeholder="请输入手机号"/>
+                                </div>
+                            </div>
+                            <div class="login_input_box">
+                                <div class="login_input_con">
+                                    <img src="/assets/vie/img/login_icon2.png" alt="">
+                                    <input type="password" name="password" value="" placeholder="请输入密码"/>
+                                </div>
+                                <div class="login_icon">
+                                    <img class="img1" src="/assets/vie/img/login_icon4.png" alt="">
+                                    <img class="img2" src="/assets/vie/img/login_icon5.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="login_button" id="login" type="button">登录</button>
+                        <div class="login_bzc">
+                            <a class="log_zh1">忘记密码</a>
+                            <p>还没有账号？<a class="log_zc">立即注册</a></p>
+                        </div>
+                    </form>
+                </div>
+                <!-- <div class="login_wx">
+                    <div class="login_wx_p">
+                        <p>第三方账号登陆</p>
+                    </div>
+                    <a class="login_wx_box isWechatOn">
+                        <img src="/assets/vie/img/wx2.png" alt="">
+                    </a>
+                </div> -->
+            </div>
+
+            <!-- 账号注册 -->
+            <div class="login_zc" style="display: none;">
+                <h2 class="font22">账号注册</h2>
+                <form class="" action="" method="get" id="register-form">
+                    <input type="hidden" name="invite_user_id" value="0" />
+                    <input type="hidden" name="url" value="" />
+                    <input type="hidden" name="__token__" value="6d21ccb3f009977e74b64166822d7287" />                    <div class="login_input">
+                        <div class="login_input_box">
+                            <div class="login_input_con">
+                                <img src="/assets/vie/img/login_icon.png" alt="">
+                                <input type="text" class="isRegisterMobile" name="mobile" value="" placeholder="请输入手机号"/>
+                            </div>
+                        </div>
+                        <div class="login_input_box">
+                            <div class="login_input_con">
+                                <img src="/assets/vie/img/login_icon2.png" alt="">
+                                <input type="text" name="captcha" value="" placeholder="请输入验证码"/>
+                            </div>
+                            <a class="login_input_a isRegisterCaptcha">获取验证码</a>
+                        </div>
+
+                        <div class="login_input_box">
+                            <div class="login_input_con">
+                                <img src="/assets/vie/img/login_icon7.png" alt="">
+                                <input type="text" name="password" value="" placeholder="请输入密码"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="login_tk">
+                        <label>
+                            <input type="checkbox" name="" value="" />
+                            <p class="font14">我已阅读并同意<a href="/zhengceshengming/53.html" target="_blank" rel="nofollow">《嘉为蓝鲸服务条款》</a></p>
+                        </label>
+                    </div>
+                    <button class="login_button" id="register" type="button">立即注册</button>
+                    <div class="login_bzc login_bzc2">
+                        <p>已有账号？ <a class="log_dl">立即登录</a></p>
+                    </div>
+                </form>
+
+                <!-- <div class="login_wx">
+                    <div class="login_wx_p">
+                        <p>第三方账号登陆</p>
+                    </div>
+                    <a class="login_wx_box isWechatOn">
+                        <img src="/assets/vie/img/login_icon6.png" alt="">
+                    </a>
+                </div> -->
+            </div>
+
+            <!-- 密码找回 -->
+            <div class="login_zh login_zh1" style="display: none;">
+                <h2 class="font22">密码找回</h2>
+                <div class="login_zh_p">
+                    <p>向<span>182****3483</span>发送一条验证码以验证您的身份</p>
+                </div>
+                <form class="" action="" method="">
+                    <div class="login_input">
+
+                        <div class="login_input_box">
+                            <div class="login_input_con">
+                                <img src="/assets/vie/img/login_icon2.png" alt="">
+                                <input type="text" name="" value="" placeholder="请输入验证码"/>
+                            </div>
+                            <a class="login_input_a">获取验证码</a>
+                        </div>
+
+                    </div>
+                    <button class="login_button log_zh2" type="button">下一步</button>
+
+                </form>
+            </div>
+
+            <!-- 密码找回2 -->
+            <div class="login_zh login_zh2" style="display: none;">
+                <h2 class="font22">密码找回</h2>
+                <form class="" action="" method="">
+                    <div class="login_input">
+                        <div class="login_input_box">
+                            <div class="login_input_con">
+                                <img src="/assets/vie/img/login_icon2.png" alt="">
+                                <input type="text" name="" value="" placeholder="请输入新密码"/>
+                            </div>
+                        </div>
+                        <div class="login_input_box">
+                            <div class="login_input_con">
+                                <img src="/assets/vie/img/login_icon2.png" alt="">
+                                <input type="text" name="" value="" placeholder="再次确认密码"/>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="login_button" type="button">确认修改</button>
+
+                </form>
+            </div>
+            <!-- 微信登录 -->
+            <div class="login_ewm_box" id="isWechatBox" style="background: url(/assets/vie/img/login_bj2.jpg);background-size: cover;">
+                <div class="login_ewm_p">
+                    <img src="/assets/vie/img/wx.png" alt="">
+                    <p class="font22">微信扫码登录</p>
+                </div>
+                <div class="login_ewm wechatQr">
+
+                </div>
+                <div class="wechatMsg">
+
+                </div>
+                <div class="h_ys_a">
+                    <a class="public_a login_ewm_fh wechatCancel" id='login_ewm_fh'>返回</a>
+                </div>
+            </div>
+						
+        </div>
+    </div>
+</div>
+
+<!-- 右侧浮窗 -->
+<!--<div class="flo">-->
+<!--	<a target="_blank" class="flo_sq" href="/apply.html">-->
+<!--		<img src="/assets/vie/img/fc_bj.png" alt="">-->
+<!--		<p class="font14">免费申请演示</p>-->
+<!--	</a>-->
+<!--	<div class="flo_cont">-->
+<!--		<img src="/assets/vie/img/fc_svg.svg" onload="SVGInject(this)">-->
+<!--		<p class="font14">联系我们</p>-->
+<!--		<div class="flo_cont_l">-->
+<!--			<img src="/assets/vie/img/fc_svg3.svg" onload="SVGInject(this)">-->
+<!--			<div class="flo_cont_l_box">-->
+<!--				<div class="flo_cont_l_tw">-->
+<!--					<div class="flo_cont_l_tw_box">-->
+<!--						<div class="flo_cont_l_tw_ic">-->
+<!--							<img src="/assets/vie/img/fc_svg4.svg" onload="SVGInject(this)">-->
+<!--						</div>-->
+<!--						<div class="flo_cont_l_tw_num">-->
+<!--							<p>服务热线：</p>-->
+<!--							<span class="font18">020-38847288</span>-->
+<!--						</div>-->
+<!--					</div>-->
+<!--					<div class="flo_cont_l_tw_box">-->
+<!--						<div class="flo_cont_l_tw_ic">-->
+<!--							<img src="/assets/vie/img/fc_svg5.svg" onload="SVGInject(this)">-->
+<!--						</div>-->
+<!--						<div class="flo_cont_l_tw_num">-->
+<!--							<p>QQ咨询：</p>-->
+<!--							<span class="font18">3593213400</span>-->
+<!--						</div>-->
+<!--					</div>-->
+<!--					<div class="flo_cont_l_tw_box">-->
+<!--						<div class="flo_cont_l_tw_ic">-->
+<!--							<img src="/assets/vie/img/fc_svg6.svg" onload="SVGInject(this)">-->
+<!--						</div>-->
+<!--						<div class="flo_cont_l_tw_num">-->
+<!--							<p>在线沟通：</p>-->
+<!--							<a href="https://p.qiao.baidu.com/cps/chat?siteId=17686774&amp;userId=26778227&amp;siteToken=193e6729a20f9a309061ce1fca384f42" target="_blank" rel="nofollow" class="zxx font14">立即咨询</a>-->
+<!--						</div>-->
+<!--					</div>-->
+<!--				</div>-->
+<!--				<a class="flo_cont_l_b font14" target="_blank" href="/contact.html">-->
+<!--					查看更多联系方式-->
+<!--					<img src="/assets/vie/img/r2.png">-->
+<!--				</a>-->
+<!--			</div>-->
+<!--		</div>-->
+<!--	</div>-->
+<!--	<div class="flo_top">-->
+<!--		<img src="/assets/vie/img/fc_svg2.svg" onload="SVGInject(this)">-->
+<!--	</div>-->
+<!--</div>-->
+
+<!-- 移动端右侧浮窗 -->
+
+<!--右侧浮窗-->
+<div class="c-right-pop">
+	<div class="c-list">
+		<a target="_blank" href="https://p.qiao.baidu.com/cps/chat?siteId=17686774&amp;userId=26778227&amp;siteToken=193e6729a20f9a309061ce1fca384f42" class="c-item">
+			<img src="/assets/vie/img/right-pop-ico1.svg" alt="">
+			<p>在线咨询</p>
+		</a>
+		<a target="_blank" href="/apply.html" class="c-item">
+			<img src="/assets/vie/img/right-pop-ico2.svg" alt="">
+			<p>预约演示</p>
+		</a>
+		<a href="" class="c-item">
+			<img src="/assets/vie/img/right-pop-ico3.svg" alt="">
+			<p>微信咨询</p>
+			<div class="c-box">
+				<img src="/uploads/20251201/5b195ed3799ab9f03d336ccdaea82038.png" alt="">
+			</div>
+		</a>
+		<a href="" class="c-item">
+			<img src="/assets/vie/img/right-pop-ico4.svg" alt="">
+			<p>服务热线</p>
+			<div class="c-box">
+				<p>020-38847288</p>
+			</div>
+		</a>
+	</div>
+	<div class="c-item">
+		<img src="/assets/vie/img/right-pop-ico5.svg" alt="">
+		<p>置顶</p>
+	</div>
+</div>
+
+<a href="/apply.html" class="mod_rfc">
+	<p>申请演示</p>
+</a>
+
+
+<!-- 登录确认弹窗 -->
+<div class="curtain11">
+	<div class="mask3"></div>
+	<div class="curtain_box">
+		<p class="font22">请登录后在查看！</p>
+		<div class="dlqr">
+			<a class="a1">登录</a>
+			<a class="a2">取消</a>
+		</div>
+	</div>
+</div>
+
+
+
+<!-- 公共 -->
+<script type="text/javascript" src="/assets/vie/js/jquery-2.1.1.min.js?v=1.0.2460"></script>
+<script type="text/javascript" src="/assets/vie/js/swiper.min.js?v=1.0.2460"></script>
+<script type="text/javascript" src="/assets/vie/js/jquery.qrcode.min.js?v=1.0.2460"></script>
+<script type="text/javascript" src="/assets/libs/fastadmin-layer/dist/layer.js?v=1.0.2460"></script>
+<script type="text/javascript" src="/assets/vie/js/common.js?v=1.0.2460"></script>
+<script type="text/javascript" src="/assets/vie/js/layer.js?v=1.0.2460"></script>
+<script type="text/javascript" src="/assets/vie/js/vietrue.js?v=1.0.2460"></script>
+<script src="/assets/vie/layui-v2.9.13/layui.js" type="text/javascript"></script>
+<!-- 公共结束 -->
+<!--<script type="text/javascript" src="/assets/addons/cms/js/common.js?v=1.0.2460"></script>-->
+<script  type="text/javascript">
+	var xhr = null; 
+    $(".c-head-nav").each(function(){
+        var obj = $(this);
+	    var span = obj.find(".c-right .c-search .c-text-box .c-text span");
+	    var list = obj.find(".c-right .c-search .c-search-list");
+        var closeBtn = obj.find(".c-right .c-search .c-text-box .c-close");
+        var form = obj.find(".c-left form");
+        var input = obj.find(".c-left form input");
+        var num = 0;
+        var timer = null
+        if ($(this).hasClass("c-search-fa")) {
+            num = 1;
+        }
+        if ($(this).hasClass("c-search-zy")) {
+            num = 2;
+        }
+        input.on('input', function() {
+            span.text($(this).val());
+            // 清除之前的定时器
+            clearTimeout(timer);
+            // 如果输入为空，直接清空列表，不发起请求
+            if ($(this).val().trim() === '') {
+                list.html('');
+                return;
+            }
+            // 延迟 300ms 后发起请求
+            timer = setTimeout(function() {
+                form.submit();
+            }, 300);
+        });
+        form.submit(function(e){
+            e.preventDefault();
+            if (input.val() == "") {
+                list.html("");
+                return false;
+            }
+            if (xhr && xhr.readyState != 4) {
+                xhr.abort();
+            }
+            xhr = $.ajax({
+                type: "POST",
+                url: num == 1 ? "/addons/cms/api/solution" : num == 2 ? "/addons/cms/api/resource" : "/addons/cms/api/product",
+                data: {
+                    apikey:'K7m9P2x5Q8w1E4r6T3y0U7i2O5p8A1s4',
+                    keyword: input.val(),
+                },
+                success: function(data) {
+                    console.log(data);
+                    if (data.code == 1) {
+                        list.html("");
+                        for (var i = 0; i < data.data.length; i++) {
+                            list.append('<li><a href="' + data.data[i].url + '">' + data.data[i].title + '</a></li>');
+                        }
+                    }
+                }
+            })
+        });
+	});
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?193e6729a20f9a309061ce1fca384f42";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script>
+(function(b,a,e,h,f,c,g,s){b[h]=b[h]||function(){(b[h].c=b[h].c||[]).push(arguments)};
+b[h].s=!!c;g=a.getElementsByTagName(e)[0];s=a.createElement(e);
+s.src="//s.union.360.cn/"+f+".js";s.defer=!0;s.async=!0;g.parentNode.insertBefore(s,g)
+})(window,document,"script","_qha",506178,false);
+</script>
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//wedoc.canway.net/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '5']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+</body>
+
+</html>

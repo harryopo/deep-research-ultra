@@ -1,0 +1,25 @@
+{
+ "title": "2026 Gartner Magic Quadrant for Observability Pipelines | Apica",
+ "url": "https://www.apica.io/gartner-observability-pipelines-mq-2026/",
+ "content": "We're bringing agentic AI into the pipeline itself, so anomaly detection, enrichment and root-cause analysis happen while data is still in motion, under the controls you already set. [GARTNER QUOTE: Strengths, \"Customer-controlled AI integration.\" 25 words or fewer from the published report.] Gartner, Magic Quadrant for Observability Pipelines ...",
+ "source": "duckduckgo",
+ "score": 0.0,
+ "craap_score": {
+  "currency": 40.0,
+  "relevance": 74.3,
+  "relevance_reliable": true,
+  "relevance_capped": false,
+  "authority": 50.0,
+  "accuracy": 60.0,
+  "purpose": 60.0,
+  "total": 60.0,
+  "grade": "medium",
+  "llm_evaluated": false,
+  "tier": 3,
+  "tier_label": "一般"
+ },
+ "published_date": "",
+ "author": "",
+ "engine": "duckduckgo",
+ "query": "AIOps Gartner observability magic quadrant anomaly detection"
+}
