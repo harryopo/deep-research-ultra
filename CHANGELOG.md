@@ -5,7 +5,45 @@
 
 ---
 
-## v6.117.0（2026-11-01）— R3 收口：引文对账内存规范化 + "GBK 乱码"证实为显示层错觉
+## v6.118.0（2026-11-06）— 接手旧工作线：X-D16 编排层断链收口（search_depth/time_range 透传到引擎层）
+
+**背景**：仓库出现 2026-09-20 Side 会话遗留的未跟踪工作线（`docs/dev/搜索准确度与广度
+缺陷清单.md` X-D16~D21 六条 + `docs/plans/v6.15-实施计划.md`，对照 v6.14.0/基线 315 测试
+——落后当前 1527 九个版本）。逐条核对现状后接手：**X-D16 仍存在**（引擎层
+`mcp_engines.py:182` 支持 `search_depth` 等参数，research.py 两处调用点只传
+max_results——九天前的缺陷在 v6.88 代码上原样成立）；**X-D21 已被 v6.67 的
+claim_support.py 部分实现**；X-D18 query_facets 未实现（记待办）。
+
+### X-D16 收口（kwargs 透传）
+
+- `research.py` 新增 `--search-depth`（basic/advanced）；`--time-range` 复用已有参数
+  （v6.55 加的，此前只在 plan 层流转，引擎层收不到）
+- 两处 `engine.search()` 调用点透传 `search_depth`/`time_range`
+- **getattr 防御式取参**（与 972 行既有写法一致）：测试用手工 Namespace 不含全部字段
+  是常态——首版直访问 args.search_depth 令 17 个既有测试 AttributeError（被外层 except
+  吞成 unavailable→exit 1），防御式后 87 个受影响测试全过
+- 真跑验证：`--search-depth advanced --time-range "近1年"` 参数链路直通引擎层
+
+### 附带修复
+
+- R3 新增的 `raw/trends-07.txt` 31 个 U+FFFD 坏字符清除（itu.int 页 curl 解码损坏，
+  与 R1 trends-09 同源——该站点对 curl 返回的编码不稳定）
+- PIN_ANCHORS 三表 6 条随 research.py 行号平移同步（relocate 脚本 Temp 隔天被清，
+  手工三表同步第三次——两表合一必要性再次升级）
+
+### 核对结论（记档）
+
+X-D17（Tavily 档位数）/X-D18（query_facets 扇出）/X-D19（MCP 默认拿摘要）/
+X-D20（site: 算子进查询生成层）**未实现**，记入 HANDOFF 待办——X-D16 是六条里
+唯一"参数已到引擎层、编排层断链"的断链型缺陷，最小改动最大收益故先行。
+X-D21 支持度回查已由 claim_support.py 覆盖（数字/极性反转/范围扩大三类），
+与 v6.15 计划的"高风险 claim 规则筛查"重叠度待评估后再决定是否扩展。
+
+### 新增测试
+
+无新增测试文件——X-D16 由既有 87 个调用点相关测试（v688/v6164/v6170/v6171 族）+
+真跑参数链路验证覆盖。全量 **1527 项**不变。
+（2026-11-01）— R3 收口：引文对账内存规范化 + "GBK 乱码"证实为显示层错觉
 
 **背景**：第三轮基准（run-20261031-r3，75 claim 盖章 81be90266f993dc9）暴露两件事，
 本轮收口其一、更正其一。

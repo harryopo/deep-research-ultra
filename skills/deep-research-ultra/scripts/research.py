@@ -1092,7 +1092,9 @@ def cmd_search(args, registry):
             print(f"🔍 搜索中: {name}...", file=sys.stderr)
             q = source_queries.get(name) or args.query
             try:
-                results = engine.search(q, max_results=args.limit)
+                results = engine.search(q, max_results=args.limit,
+                                search_depth=getattr(args, 'search_depth', 'basic'),
+                                time_range=getattr(args, 'time_range', '') or None)
                 if results is None:
                     # 基类契约：None = 引擎没取到数据（依赖/鉴权/契约变更）
                     _breaker_record(name, False)
@@ -1122,7 +1124,9 @@ def cmd_search(args, registry):
             print(f"🔍 搜索中: {name}...", file=sys.stderr)
             q = source_queries.get(name) or args.query
             try:
-                results = engine.search(q, max_results=args.limit)
+                results = engine.search(q, max_results=args.limit,
+                                search_depth=getattr(args, 'search_depth', 'basic'),
+                                time_range=getattr(args, 'time_range', '') or None)
                 if results is None:
                     _breaker_record(name, False)
                     unavailable.append(name)
@@ -1808,6 +1812,13 @@ v3 兼容（自动降级到 Layer 4）:
                         help='输出文件路径（html 格式推荐）')
     parser.add_argument('--limit', '-n', type=int, default=10,
                         help='每个引擎最大结果数')
+    # v6.118（X-D16 编排层断链收口）：引擎层早已支持的关键检索参数，此前在
+    # 编排层收不到值（调用点只传 max_results）——search_depth 形同虚设；
+    # time_range 复用已有 --time-range（v6.55），本轮起也透传到引擎层。
+    parser.add_argument('--search-depth', choices=['basic', 'advanced'],
+                        default='basic',
+                        help='Tavily 类引擎检索深度（advanced 更深入，多消耗配额）')
+
 
     # 评分
     parser.add_argument('--min-score', type=float, default=0,
