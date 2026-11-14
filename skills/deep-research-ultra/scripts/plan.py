@@ -126,17 +126,34 @@ QUERY_FACETS = {
 FACET_COUNT_BY_PRESET = {'quick': 3, 'standard': 4, 'deep': 5, 'extreme': 5}
 
 
-def generate_query_facets(question: str, preset_key: str = 'standard') -> list:
+def generate_query_facets(question: str, preset_key: str = 'standard',
+                          skip_facets: Optional[set] = None) -> list:
     """为子问题生成 3~5 条分类型查询词（X-D18），primary 类含检索算子（X-D20）。
 
     返回 [{'facet': 类型名, 'query': 完整查询词, 'cures': 治什么病}, ...]，
     按 QUERY_FACETS 声明顺序截断到档位数——fact 永远在（基础面），
     primary 收尾（算子收窄放最后）。
+    v6.123：内置维度关键词裁剪——按 question 内容自动跳过不适用的 facet
+    （趋势判断不需要 counter、论文盘点不需要 fresh、落地不需要 evaluation），
+    调用方也可通过 skip_facets 显式追加。
     """
     q = (question or '').strip()
     count = FACET_COUNT_BY_PRESET.get(preset_key, 4)
+    skip = set(skip_facets or set())
+    # v6.123 内置裁剪：按 question 内容自动判断不适用的 facet
+    _q_lower = q.lower()
+    if any(w in _q_lower for w in ('趋势', 'trend', '预测', 'future', '2027', '2028')):
+        skip.add('counter')     # 趋势判断不需要反方
+    if any(w in _q_lower for w in ('github', '开源', '论文', 'paper', 'benchmark',
+                                    '盘点', '前沿', 'frontier')):
+        skip.add('fresh')       # 论文/项目盘点不需要时效性
+    if any(w in _q_lower for w in ('落地', 'adoption', '成本', 'cost', '中小企业', ' sme',
+                                    '部署', 'deployment', '选型')):
+        skip.add('evaluation')  # 落地路径不需要评测方法论
     facets = []
     for name, spec in QUERY_FACETS.items():
+        if name in skip:
+            continue
         if len(facets) >= count:
             break
         facets.append({'facet': name, 'query': f'{q} {spec["suffix"]}'.strip(),
