@@ -1,0 +1,522 @@
+{
+  "query": "运维 Agent 智能化 趋势 2027 未来",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "智能运维一体化平台 - 百度百科",
+      "url": "http://www.baidu.com/link?url=IAdq-H7dIH5cuYv8yEDPgINtrDHczC7cQsEApQ79bj5RjROSvlweSYrdLUmwtXfDrXdIcCP5KXCahfb57llSxBBQ79XaAw2wBwtjD8n5EenrILzMclm_fDD-t5fZtmXlQ8-fkeOS9S9KT_B9jcCHo2IFhqVnfNvOM0nXwWPsWRMqOWBQAVfyz7h274m7Cs3q",
+      "content": "AIOps全球市场规模预计将从2025年的159.6亿美元增长至2026年的193.3亿美元，年复合增长率达21.1%。近年来，平台发展的重点转向与大模型、智能体技术的深度融合。AI运维（AIOps）已成为企业标配，能将故障发现时间从小时级降至分钟级，运维人力成本减少30%以上...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 40.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "智能运维 AIOps 智能体 发展趋势 2027"
+    },
+    {
+      "title": "AIOPS智能运维是未来发展方向吗? - 知乎",
+      "url": "http://www.baidu.com/link?url=IrtuxzI8jMpK9dMydupwRHgmRXeW1Blf5aQ3FC-lMTik8pbVEHdPRfF4iqvsiIzRGHc-_5tby_teVvu1mxaTNqqDaaWjNABz3UZxiwmnEsio7SdjoR3x2FYp80WuE3WT",
+      "content": "7天前这两年名词实在太多了。运维智能体、智能运维、AIOps、AgenticOps、Agentic AIOps，会上每个人都在讲，讲...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 66.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 51.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-11-06",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "智能运维 AIOps 智能体 发展趋势 2027"
+    },
+    {
+      "title": "AIOps行业演进全景:传统人工运维向智能运维转型发展路径-腾讯云开发者社区-腾讯云",
+      "url": "http://www.baidu.com/link?url=6Y5cKNhJmi8zyJbQWA7Ft-RWH4VkrBoLwNZacVABYdi8SLvxRO94Pqh5eqAkj9PAmkPzh6a6Glo5orJKvnpFca",
+      "content": "2026年7月7日AIOps行业演进全景:传统人工运维向智能运维转型发展路径 在数字化深度落地的当下,企业IT架构从单一机房架构演进为云原生、微服务、分布式混合架构,业务系统复杂度呈指数级增长。传统人工运维模式效率低下、容错率低、响应滞后的短板彻底凸显,AIOps智能运维成为运维行业转型升级的核心方向,实现运维从“被动救火”向“主动预判、...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 63.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 51.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-07",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "智能运维 AIOps 智能体 发展趋势 2027"
+    },
+    {
+      "title": "AIOps(智能运维)全景调研与发展趋势分析_中研普华_中研网",
+      "url": "http://www.baidu.com/link?url=uoerXq_n9ks8vs4ER_aiDGBzKvSQf-2Lxj5H9pu5kvRYURxx4hOes4GBgZjHl-mfDW_nKzNumKnEYBK-mX7io_",
+      "content": "2026年1月19日AIOps(智能运维)全景调研与发展趋势分析 在数字经济时代,企业IT系统的复杂性与日俱增。传统运维模式因依赖人工经验、响应滞后、难以处理海量异构数据等问题,已无法满足云原生、微服务架构下的运维需求。AIOps(智能运维)作为人工智能与IT运维深度融合的产物,通过机器学习、大数据分析、自动化技术重构运维体系,成为企业提升系统...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 78.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-01-19",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "智能运维 AIOps 智能体 发展趋势 2027"
+    },
+    {
+      "title": "AIOps智能安全运维:未来运维的发展趋势与就业前景",
+      "url": "http://www.baidu.com/link?url=bqn-pWBwmGFp_agOjmIW2a9a_kSgUFzS1jDIfpyuZZ4kdCtaaXAhAa3SY_u85GrAEjLvtfKYmGlbf6m_lrA7yi_Mq509KrXvGyoLH39pPfW",
+      "content": "",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 51.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 30.0,
+        "purpose": 70.0,
+        "total": 41.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-03-26",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "智能运维 AIOps 智能体 发展趋势 2027"
+    },
+    {
+      "title": "Agentic AIOps: 5 IT Infrastructure Trends for 2027",
+      "url": "https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027",
+      "content": "Aug 20, 2026 · Explore 5 Agentic AIOps trends shaping IT infrastructure in 2027, from autonomous operations and observability to AI-driven remediation, governance, and cloud optimization.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 78.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 62.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic AI operations future trends 2027"
+    },
+    {
+      "title": "The 8 AI Trends That Will Change Everything in 2027",
+      "url": "https://www.intellectyx.com/ai-technology-trends-2027/",
+      "content": "Sep 16, 2026 · Explore 8 AI technology trends shaping 2027, from agentic and physical AI to multimodal systems, sovereign AI, security, and AI cost governance.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic AI operations future trends 2027"
+    },
+    {
+      "title": "Future of Agentic AI: Top Trends & Predictions for 2027",
+      "url": "https://www.linkedin.com/pulse/future-agentic-ai-trends-predictions-2027-beyond-scalacode-ftjvf",
+      "content": "Jul 31, 2026 · Discover the top Agentic AI trends for 2027, including multi-agent systems, governance, task-specific AI models, and enterprise adoption.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 57.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic AI operations future trends 2027"
+    },
+    {
+      "title": "Future of AI agents: 9 trends to watch in 2027 - salesmate.io",
+      "url": "https://www.salesmate.io/blog/future-of-ai-agents/",
+      "content": "Discover the future of AI agents in 2027, including multi-agent systems, context engineering, integrations, observability, governance, and human-AI work.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic AI operations future trends 2027"
+    },
+    {
+      "title": "Future Of Agentic AI: 7 Trends That Will Dominate 2027-2030!",
+      "url": "https://iceteasoftware.com/blog/future-of-agentic-ai",
+      "content": "May 22, 2026 · The future of agentic AI will reshape every industry by 2030. Discover 7 data-backed trends from Gartner, Deloitte & McKinsey. Read the full forecast now.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 59.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic AI operations future trends 2027"
+    }
+  ],
+  "verification": {
+    "query": "运维 Agent 智能化 趋势 2027 未来",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "智能运维一体化平台 - 百度百科",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=IAdq-H7dIH5cuYv8yEDPgINtrDHczC7cQsEApQ79bj5RjROSvlweSYrdLUmwtXfDrXdIcCP5KXCahfb57llSxBBQ79XaAw2wBwtjD8n5EenrILzMclm_fDD-t5fZtmXlQ8-fkeOS9S9KT_B9jcCHo2IFhqVnfNvOM0nXwWPsWRMqOWBQAVfyz7h274m7Cs3q",
+            "source_domain": "baidu.com",
+            "source_title": "智能运维一体化平台 - 百度百科",
+            "source_author": "",
+            "quote": "AIOps全球市场规模预计将从2025年的159.6亿美元增长至2026年的193.3亿美元，年复合增长率达21.1%。近年来，平台发展的重点转向与大模型、智能体技术的深度融合。AI运维（AIOps）已成为企业标配，能将故障发现时间从小时级降至分钟级，运维人力成本减少30%以上...",
+            "reasoning": "",
+            "craap_score": 40.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=IrtuxzI8jMpK9dMydupwRHgmRXeW1Blf5aQ3FC-lMTik8pbVEHdPRfF4iqvsiIzRGHc-_5tby_teVvu1mxaTNqqDaaWjNABz3UZxiwmnEsio7SdjoR3x2FYp80WuE3WT",
+            "source_domain": "baidu.com",
+            "source_title": "AIOPS智能运维是未来发展方向吗? - 知乎",
+            "source_author": "",
+            "quote": "7天前这两年名词实在太多了。运维智能体、智能运维、AIOps、AgenticOps、Agentic AIOps，会上每个人都在讲，讲...",
+            "reasoning": "",
+            "craap_score": 51.2,
+            "published_date": "2026-11-06"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=6Y5cKNhJmi8zyJbQWA7Ft-RWH4VkrBoLwNZacVABYdi8SLvxRO94Pqh5eqAkj9PAmkPzh6a6Glo5orJKvnpFca",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps行业演进全景:传统人工运维向智能运维转型发展路径-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月7日AIOps行业演进全景:传统人工运维向智能运维转型发展路径 在数字化深度落地的当下,企业IT架构从单一机房架构演进为云原生、微服务、分布式混合架构,业务系统复杂度呈指数级增长。传统人工运维模式效率低下、容错率低、响应滞后的短板彻底凸显,AIOps智能运维成为运维行业转型升级的核心方向,实现运维从“被动救火”向“主动预判、...",
+            "reasoning": "",
+            "craap_score": 51.3,
+            "published_date": "2026-07-07"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=6Y5cKNhJmi8zyJbQWA7Ft-RWH4VkrBoLwNZacVABYdi8SLvxRO94Pqh5eqAkj9PAmkPzh6a6Glo5orJKvnpFca",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps行业演进全景:传统人工运维向智能运维转型发展路径-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月7日AIOps行业演进全景:传统人工运维向智能运维转型发展路径 在数字化深度落地的当下,企业IT架构从单一机房架构演进为云原生、微服务、分布式混合架构,业务系统复杂度呈指数级增长",
+            "reasoning": "",
+            "craap_score": 51.3,
+            "published_date": "2026-07-07"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=uoerXq_n9ks8vs4ER_aiDGBzKvSQf-2Lxj5H9pu5kvRYURxx4hOes4GBgZjHl-mfDW_nKzNumKnEYBK-mX7io_",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps(智能运维)全景调研与发展趋势分析_中研普华_中研网",
+            "source_author": "",
+            "quote": "2026年1月19日AIOps(智能运维)全景调研与发展趋势分析 在数字经济时代,企业IT系统的复杂性与日俱增。传统运维模式因依赖人工经验、响应滞后、难以处理海量异构数据等问题,已无法满足云原生、微服务架构下的运维需求。AIOps(智能运维)作为人工智能与IT运维深度融合的产物,通过机器学习、大数据分析、自动化技术重构运维体系,成为企业提升系统...",
+            "reasoning": "",
+            "craap_score": 56.4,
+            "published_date": "2026-01-19"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=uoerXq_n9ks8vs4ER_aiDGBzKvSQf-2Lxj5H9pu5kvRYURxx4hOes4GBgZjHl-mfDW_nKzNumKnEYBK-mX7io_",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps(智能运维)全景调研与发展趋势分析_中研普华_中研网",
+            "source_author": "",
+            "quote": "2026年1月19日AIOps(智能运维)全景调研与发展趋势分析 在数字经济时代,企业IT系统的复杂性与日俱增",
+            "reasoning": "",
+            "craap_score": 56.4,
+            "published_date": "2026-01-19"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=bqn-pWBwmGFp_agOjmIW2a9a_kSgUFzS1jDIfpyuZZ4kdCtaaXAhAa3SY_u85GrAEjLvtfKYmGlbf6m_lrA7yi_Mq509KrXvGyoLH39pPfW",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps智能安全运维:未来运维的发展趋势与就业前景",
+            "source_author": "",
+            "quote": "",
+            "reasoning": "",
+            "craap_score": 41.1,
+            "published_date": "2026-03-26"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 5,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_2",
+        "statement": "AIOps全球市场规模预计将从2025年的159",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=IAdq-H7dIH5cuYv8yEDPgINtrDHczC7cQsEApQ79bj5RjROSvlweSYrdLUmwtXfDrXdIcCP5KXCahfb57llSxBBQ79XaAw2wBwtjD8n5EenrILzMclm_fDD-t5fZtmXlQ8-fkeOS9S9KT_B9jcCHo2IFhqVnfNvOM0nXwWPsWRMqOWBQAVfyz7h274m7Cs3q",
+            "source_domain": "baidu.com",
+            "source_title": "智能运维一体化平台 - 百度百科",
+            "source_author": "",
+            "quote": "AIOps全球市场规模预计将从2025年的159",
+            "reasoning": "",
+            "craap_score": 40.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "6亿美元增长至2026年的193",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=IAdq-H7dIH5cuYv8yEDPgINtrDHczC7cQsEApQ79bj5RjROSvlweSYrdLUmwtXfDrXdIcCP5KXCahfb57llSxBBQ79XaAw2wBwtjD8n5EenrILzMclm_fDD-t5fZtmXlQ8-fkeOS9S9KT_B9jcCHo2IFhqVnfNvOM0nXwWPsWRMqOWBQAVfyz7h274m7Cs3q",
+            "source_domain": "baidu.com",
+            "source_title": "智能运维一体化平台 - 百度百科",
+            "source_author": "",
+            "quote": "6亿美元增长至2026年的193",
+            "reasoning": "",
+            "craap_score": 40.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "AI运维（AIOps）已成为企业标配，能将故障发现时间从小时级降至分钟级，运维人力成本减少30%以上",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=IAdq-H7dIH5cuYv8yEDPgINtrDHczC7cQsEApQ79bj5RjROSvlweSYrdLUmwtXfDrXdIcCP5KXCahfb57llSxBBQ79XaAw2wBwtjD8n5EenrILzMclm_fDD-t5fZtmXlQ8-fkeOS9S9KT_B9jcCHo2IFhqVnfNvOM0nXwWPsWRMqOWBQAVfyz7h274m7Cs3q",
+            "source_domain": "baidu.com",
+            "source_title": "智能运维一体化平台 - 百度百科",
+            "source_author": "",
+            "quote": "AI运维（AIOps）已成为企业标配，能将故障发现时间从小时级降至分钟级，运维人力成本减少30%以上",
+            "reasoning": "",
+            "craap_score": 40.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "Agentic AIOps: 5 IT Infrastructure Trends for 2027",
+        "evidence": [
+          {
+            "source_url": "https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027",
+            "source_domain": "calsoftinc.com",
+            "source_title": "Agentic AIOps: 5 IT Infrastructure Trends for 2027",
+            "source_author": "",
+            "quote": "Aug 20, 2026 · Explore 5 Agentic AIOps trends shaping IT infrastructure in 2027, from autonomous operations and observability to AI-driven remediation, governance, and cloud optimization.",
+            "reasoning": "",
+            "craap_score": 62.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "The 8 AI Trends That Will Change Everything in 2027",
+        "evidence": [
+          {
+            "source_url": "https://www.intellectyx.com/ai-technology-trends-2027/",
+            "source_domain": "intellectyx.com",
+            "source_title": "The 8 AI Trends That Will Change Everything in 2027",
+            "source_author": "",
+            "quote": "Sep 16, 2026 · Explore 8 AI technology trends shaping 2027, from agentic and physical AI to multimodal systems, sovereign AI, security, and AI cost governance.",
+            "reasoning": "",
+            "craap_score": 53.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Future of Agentic AI: Top Trends & Predictions for 2027",
+        "evidence": [
+          {
+            "source_url": "https://www.linkedin.com/pulse/future-agentic-ai-trends-predictions-2027-beyond-scalacode-ftjvf",
+            "source_domain": "linkedin.com",
+            "source_title": "Future of Agentic AI: Top Trends & Predictions for 2027",
+            "source_author": "",
+            "quote": "Jul 31, 2026 · Discover the top Agentic AI trends for 2027, including multi-agent systems, governance, task-specific AI models, and enterprise adoption.",
+            "reasoning": "",
+            "craap_score": 57.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "Future of AI agents: 9 trends to watch in 2027 - salesmate.io",
+        "evidence": [
+          {
+            "source_url": "https://www.salesmate.io/blog/future-of-ai-agents/",
+            "source_domain": "salesmate.io",
+            "source_title": "Future of AI agents: 9 trends to watch in 2027 - salesmate.io",
+            "source_author": "",
+            "quote": "Discover the future of AI agents in 2027, including multi-agent systems, context engineering, integrations, observability, governance, and human-AI work.",
+            "reasoning": "",
+            "craap_score": 54.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "Future Of Agentic AI: 7 Trends That Will Dominate 2027-2030!",
+        "evidence": [
+          {
+            "source_url": "https://iceteasoftware.com/blog/future-of-agentic-ai",
+            "source_domain": "iceteasoftware.com",
+            "source_title": "Future Of Agentic AI: 7 Trends That Will Dominate 2027-2030!",
+            "source_author": "",
+            "quote": "May 22, 2026 · The future of agentic AI will reshape every industry by 2030. Discover 7 data-backed trends from Gartner, Deloitte & McKinsey. Read the full forecast now.",
+            "reasoning": "",
+            "craap_score": 59.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 9,
+    "verification_rate": 0.11,
+    "created_at": "2026-11-13T00:26:20.776959"
+  },
+  "reflections": [],
+  "used_engines": [
+    "baidu-serp",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

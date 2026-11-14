@@ -1,0 +1,151 @@
+==================== trends-main ====================
+-- baidu-serp: 5
+  T: 智能运维一体化平台 - 百度百科
+  U: http://www.baidu.com/link?url=IAdq-H7dIH5cuYv8yEDPgINtrDHczC7cQsEApQ79bj5RjROSvlweSYrdLUmwtXfDrXdIcCP5KXCahfb57llSxBBQ79XaAw2wBwtjD8n5EenrILzMclm_fDD-t5fZtmXlQ8-fkeOS9S9KT_B9jcCHo2IFhqVnfNvOM0nXwWPsWRMqOWBQAVfyz7h274m7Cs3q
+  S: AIOps全球市场规模预计将从2025年的159.6亿美元增长至2026年的193.3亿美元，年复合增长率达21.1%。近年来，平台发展的重点转向与大模型、智能体技术的深度融合。AI运维（AIOps）已成为企业标配，能将故障发现时间从小时级降至分钟级，运维人力成本减少30%以上...
+  T: AIOPS智能运维是未来发展方向吗? - 知乎
+  U: http://www.baidu.com/link?url=IrtuxzI8jMpK9dMydupwRHgmRXeW1Blf5aQ3FC-lMTik8pbVEHdPRfF4iqvsiIzRGHc-_5tby_teVvu1mxaTNqqDaaWjNABz3UZxiwmnEsio7SdjoR3x2FYp80WuE3WT
+  S: 7天前这两年名词实在太多了。运维智能体、智能运维、AIOps、AgenticOps、Agentic AIOps，会上每个人都在讲，讲...
+  T: AIOps行业演进全景:传统人工运维向智能运维转型发展路径-腾讯云开发者社区-腾讯云
+  U: http://www.baidu.com/link?url=6Y5cKNhJmi8zyJbQWA7Ft-RWH4VkrBoLwNZacVABYdi8SLvxRO94Pqh5eqAkj9PAmkPzh6a6Glo5orJKvnpFca
+  S: 2026年7月7日AIOps行业演进全景:传统人工运维向智能运维转型发展路径 在数字化深度落地的当下,企业IT架构从单一机房架构演进为云原生、微服务、分布式混合架构,业务系统复杂度呈指数级增长。传统人工运维模式效率低下、容错率低、响应滞后的短板彻底凸显,AIOps智能运维成为运维行业转型升级的核心方向,实现运维从“被动救火”向“主动预判、...
+  T: AIOps(智能运维)全景调研与发展趋势分析_中研普华_中研网
+  U: http://www.baidu.com/link?url=uoerXq_n9ks8vs4ER_aiDGBzKvSQf-2Lxj5H9pu5kvRYURxx4hOes4GBgZjHl-mfDW_nKzNumKnEYBK-mX7io_
+  S: 2026年1月19日AIOps(智能运维)全景调研与发展趋势分析 在数字经济时代,企业IT系统的复杂性与日俱增。传统运维模式因依赖人工经验、响应滞后、难以处理海量异构数据等问题,已无法满足云原生、微服务架构下的运维需求。AIOps(智能运维)作为人工智能与IT运维深度融合的产物,通过机器学习、大数据分析、自动化技术重构运维体系,成为企业提升系统...
+  T: AIOps智能安全运维:未来运维的发展趋势与就业前景
+  U: http://www.baidu.com/link?url=bqn-pWBwmGFp_agOjmIW2a9a_kSgUFzS1jDIfpyuZZ4kdCtaaXAhAa3SY_u85GrAEjLvtfKYmGlbf6m_lrA7yi_Mq509KrXvGyoLH39pPfW
+  S: 
+-- duckduckgo: 5
+  T: Agentic AIOps: 5 IT Infrastructure Trends for 2027
+  U: https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027
+  S: Aug 20, 2026 · Explore 5 Agentic AIOps trends shaping IT infrastructure in 2027, from autonomous operations and observability to AI-driven remediation, governance, and cloud optimi
+  T: The 8 AI Trends That Will Change Everything in 2027
+  U: https://www.intellectyx.com/ai-technology-trends-2027/
+  S: Sep 16, 2026 · Explore 8 AI technology trends shaping 2027, from agentic and physical AI to multimodal systems, sovereign AI, security, and AI cost governance.
+  T: Future of Agentic AI: Top Trends & Predictions for 2027
+  U: https://www.linkedin.com/pulse/future-agentic-ai-trends-predictions-2027-beyond-scalacode-ftjvf
+  S: Jul 31, 2026 · Discover the top Agentic AI trends for 2027, including multi-agent systems, governance, task-specific AI models, and enterprise adoption.
+  T: Future of AI agents: 9 trends to watch in 2027 - salesmate.io
+  U: https://www.salesmate.io/blog/future-of-ai-agents/
+  S: Discover the future of AI agents in 2027, including multi-agent systems, context engineering, integrations, observability, governance, and human-AI work.
+  T: Future Of Agentic AI: 7 Trends That Will Dominate 2027-2030!
+  U: https://iceteasoftware.com/blog/future-of-agentic-ai
+  S: May 22, 2026 · The future of agentic AI will reshape every industry by 2030. Discover 7 data-backed trends from Gartner, Deloitte & McKinsey. Read the full forecast now.
+used_engines: ['baidu-serp', 'duckduckgo', 'bing-html']
+==================== trends-data ====================
+-- baidu-serp: 3
+  T: 2025-2030年中国AI智能体市场规模同比增长及预测分析:增速自高位持续回落,长期依旧维持可观增长活力-艾媒网
+  U: http://www.baidu.com/link?url=5HmLXOiQpxghfQ85ZCrF3DJCWNUki74nQMQETbEr7kazM3j5_NuWqA0tG3coKJopONLnLhcgNdx8OguSMG1j5q
+  S: 2026年8月3日iiMedia Research(艾媒咨询)数据显示,2025年中国AI智能体市场规模已达804亿元,同比增长123.2%,预计2030年将达6968亿元。 艾媒数据中心(data.iimedia.cn)显示,AI智能体作为人工智能落地应用的核心载体,行业初期依托技术革新、企业数字化改造、各类场景落地实现爆发式上涨,随着市场逐步成熟、产业配
+  T: 2026年中国企业级AI智能体市场规模及行业发展前景预测分析(图)
+  U: http://www.baidu.com/link?url=iDT3tYO91lq1lg7QGxXSjDgRUV6DiEcwd2UxtUlzKKstWWuQwcmve7Lkio7baYdh5dOHJalXHnMEd74kDnOi_K
+  S: 2026年3月19日级AI智能体解决方案市场规模预计将从2024年的56亿元增至2029年的591亿
+  T: 智能体 AI 采用率 市场规模 预测 报告
+             - 精选笔记
+  U: http://www.baidu.com/link?url=Y3cskh0Du0oVRaQqz9ag2MmwLEj3vWDgcDuO5rtKrZ6cCnMdpd98DJTtXr4aQ5vINHi2752LR3m0b5-1-pOU1M5VQeIbbShuJVX-P4-PiSz1hVOs9nrI_Y1IeexB2dJXMXQV6eaweFfcy2CO8XbZ60MQIAQ9Tj-TrpWS-azG2KKdNg9f85CVZSm3MeJgh9JZVW2o_E3b4kX6xHtyX4AVYmt5dwfd8hg7KWUKwd9PNNFlrwdjrrr5Mx-RiUYY5A9HUfZXD04voGA1VVAX8AOK_K
+  S: 从WAIC看AI智能体产业:2026年市场规模已449亿 - 知乎知乎
+-- duckduckgo: 7
+  T: Agentic AI Statistic 2026: Market Size & Adoption - Quash
+  U: https://quashbugs.com/blog/agentic-ai-statistics-2026-adoption-market-size-and-deployment-reality
+  S: Sep 9, 2026 · Get every essential agentic ai statistic for 2026: market size forecasts, enterprise adoption rates, coding-agent growth, and why pilot deployments stall.
+  T: Agentic AI Market Size 2026: Every Major Forecast Compared
+  U: https://softwarestrategiesblog.com/2026/02/26/roundup-of-agentic-ai-forecasts-and-market-estimates-2026/
+  S: Feb 26, 2026 · Every major agentic AI market size forecast from 2025 and 2026 in one place: four firms, estimates from $7B to $201.9B, and what the gaps between them mean.
+  T: Agentic AI Statistics 2026: Global Enterprise Adoption and ...
+  U: https://www.accelirate.com/agentic-ai-statistics-2026/
+  S: Mar 23, 2026 · Explore the latest agentic AI statistics for 2026, including enterprise adoption rates, market growth, ROI insights, and key industry trends driving AI agent adoptio
+  T: Agentic AI Market Size 2026: Adoption | Space-O Technologies
+  U: https://www.spaceotechnologies.com/blog/ai-agent-adoption-statistics/
+  S: 6 days ago · Agentic AI is a 7B–8.5B market in 2026, yet far fewer enterprises run agents in production. See adoption by function, ROI, and post-launch costs.
+  T: Agentic AI Adoption Statistics for 2026 - First Page Sage
+  U: https://firstpagesage.com/reports/agentic-ai-adoption-statistics/
+  S: Nov 2, 2026 · Key agentic AI adoption statistics for 2026, including rates by industry, company size, and implementation stage. Includes free PDF download.
+  T: Agentic AI Statistics 2026, Adoption & ROI | Unico Connect
+  U: https://unicoconnect.com/blogs/agentic-ai-statistics-2026
+  S: Jun 6, 2026 · Below are verified agentic AI statistics for 2026 on market size, adoption, the production gap, ROI, use cases and failure rates, each linked to its source. In 2026, 
+  T: The Enterprise Agentic AI Market Size: 2026 Statistics ...
+  U: https://keyholesoftware.com/enterprise-agentic-ai-market-2026/
+  S: Aug 6, 2026 · In the second quarter of 2026, the Keyhole research team analyzed more than 20 analyst reports, vendor earnings disclosures, and enterprise surveys published between 
+used_engines: ['baidu-serp', 'duckduckgo', 'bing-html']
+==================== trends-counter ====================
+-- duckduckgo: 6
+  T: Why 40% Of Agentic AI Projects May Be Canceled By 2027 - Forbes
+  U: https://www.forbes.com/sites/robertszczerba/2026/07/07/why-40-of-agentic-ai-projects-may-be-canceled-by-2027/
+  S: Jul 7, 2026 · Gartner warned that over 40% of agentic AI projects may be canceled by 2027. The problem is governance, data access, ownership and ROI.
+  T: The Agentic Bubble: What Happens When Hype Meets Reality
+  U: https://www.linkedin.com/pulse/agentic-bubble-what-happens-when-hype-meets-reality-silvio-fontaneto-e2cle/
+  S: Mar 20, 2026 · Gartner predicts that over 40% of agentic AI projects will be canceled by end of 2027, due to escalating costs, unclear business value, or inadequate risk controls.
+  T: 40% of Agentic AI Projects to Be Canceled by 2027 - Medium
+  U: https://medium.com/@rsatech/40-of-agentic-ai-projects-to-be-canceled-by-2027-bad392914ed0
+  S: According to the firm, more than 40% of agentic AI projects will be canceled by the end of 2027, driven by escalating costs, unclear business value, and inadequate risk controls.
+  T: Why Agentic AI Projects Get Canceled (and How to Ship)
+  U: https://www.digitalapplied.com/blog/agentic-ai-project-cancellations-gartner-40-percent-2026
+  S: Jul 11, 2026 · Agentic AI project cancellations are back in the headlines — but the headline number is not new. Gartner predicted on June 25, 2025 that over 40% of agentic AI proje
+  T: Gartner Predicts Over 40% of Agentic AI Projects Will Be ...
+  U: https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
+  S: Jun 25, 2025 · Over 40% of agentic AI projects will be canceled by the end of 2027, due to escalating costs, unclear business value or inadequate risk controls, according to Gartne
+  T: Why Agentic AI Projects Get Cancelled | Royal On Tech
+  U: https://royalontech.com/why-agentic-ai-projects-get-cancelled/
+  S: Nov 2, 2026 · In June 2025 Gartner forecast that more than 40% of agentic AI projects would be cancelled by the end of 2027, citing rising cost, unclear business value and weak ris
+used_engines: ['duckduckgo', 'bing-html']
+==================== trends-fresh ====================
+-- duckduckgo: 9
+  T: Operating in the agentic era: AIOps sessions at re:Invent 2026
+  U: https://aws.amazon.com/blogs/mt/operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026/
+  S: Oct 26, 2026 · This post walk you through the key themes of AI Operations (AIOps) sessions and how customers are leveraging AWS DevOps Agent to help you build an agenda. Use the AW
+  T: Operating in the agentic era: AIOps sessions at re:Invent 2026
+  U: https://aws-news.com/article/2026-10-26-operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026
+  S: Oct 26, 2026 · This article outlines the AIOps track at AWS re:Invent 2026, showcasing how AI agents handle operational work including incident investigation, code review, and proa
+  T: Agentic AIOps: 5 IT Infrastructure Trends for 2027
+  U: https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027
+  S: Aug 20, 2026 · Explore 5 Agentic AIOps trends shaping IT infrastructure in 2027, from autonomous operations and observability to AI-driven remediation, governance, and cloud optimi
+  T: Cisco AI Research: AgenticOps Scaling Quickly in the Enterprise
+  U: https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html
+  S: Sep 23, 2026 · SAN JOSE, Calif., September 23, 2026 — Cisco (NASDAQ: CSCO) today announced the release of The Impact of Agentic AI on Network Operations, new research examining the
+  T: AgentOps: Operationalize agentic AI at scale with Amazon ...
+  U: https://aws.amazon.com/blogs/machine-learning/agentops-operationalize-agentic-ai-at-scale-with-amazon-bedrock-agentcore/
+  S: Jun 1, 2026 · In this post, we show how to accelerate the path to production for agentic AI workloads, check the quality of your agents and tools, and drive agentic AI adoption in 
+  T: The Impact of Agentic AI on Network Operations | 2026 Cisco ...
+  U: https://www.cisco.com/c/dam/en/us/solutions/artificial-intelligence/the-impact-of-agentic-ai-on-network-operations.pdf
+  S: Agentic Operations, or AgenticOps, is a human-led, agent-driven operating model for IT where people and AI agents partner to solve complex operational issues. Agents sense, reason 
+  T: Traversal SRE AIOps - Self-Healing AI SRE - Enterprise AI SRE
+  U: https://www.bing.com/aclick?ld=e8p_Z9eSSZjX_WY-wjAUe7LjVUCUwelzRuplMqG0EaydwiwZzIcUjYBdtmYFgkd29WyL1BKE_vnpkMbSwxDOtYxFySaYsPypPxhRmRpaQTqJXIgCiNNvMk8ghqdWsc4KHKKAtYgsCodACsg7jar4x8DPpm2QzpfSfYOFKTe2FysPCZAP7aEo7RrZBH-fO9UtgFdF-Po-bXK2pOILbCq-U2BJ6OCjE&u=aHR0cHMlM2ElMmYlMmZ0cmF2ZXJzYWwuY29tJTJmYm9vay1hLWRlbW8lM2Z1dG1fdGVybSUzZFNSRSUyNTIwQUlPcHMlMjZ1dG1fY2FtcGFpZ24lM2RTZWFyY2glMmItJTJiQUklMmJTUkUlMjZ1dG1fc291cmNlJTNkYmluZyUyNnV0bV9tZWRpdW0lM2RwcGMlMjZoc2FfYWNjJTNkNDcwODgwNzkyNyUyNmhzYV9jYW0lM2QyMzU2OTUwODExMSUyNmhzYV9ncnAlM2QxMjM5MTUwOTg1ODQ4MzY1JTI2aHNhX2FkJTNkJTI2aHNhX3NyYyUzZG8lMjZoc2FfdGd0JTNka3dkLTc3NDQ3NDEzNzUwNTk4JTNhbG9jLTk2JTI2aHNhX2t3JTNkU1JFJTI1MjBBSU9wcyUyNmhzYV9tdCUzZHAlMjZoc2FfbmV0JTNkYmluZyUyNmhzYV92ZXIlM2QzJTI2bXNjbGtpZCUzZDkzZThiZmE5ZjdmYzE1NDMwMjk2ZDU1YzFmMzRhZTQ0&rlid=93e8bfa9f7fc15430296d55c1f34ae44
+  S: Traversal’s AI SRE Finds Root Cause Before Your Team Opens Slack. Book a Demo. Traversal: The First and Only AI SRE Proven at Fortune 100 Scale. Learn More. Service Categories, AI 
+  T: IBM Agentic AI for Oil and Gas - Field Diagnostics with AI
+  U: https://www.bing.com/aclick?ld=e8I0NIewAVpn-2lLqn-JZ1GjVUCUyasbV4DrKFhFpVn7SB8jCVVCqVxfAsHmxB_lcfZHLaPWDSBGD-K_T4-gJUIOTF-fEl3YuTthO7MGJTAFzeDJJslA2eDHWOx3U1PfreNyROmwUa6rCkOh3q5FRk5U3zL7-hNvmRRFsRNtvS-a29g3WiqKxvEDweknoe5n-3QQxeYBC6hQ456lnSO3_J_l2DMaI&u=aHR0cHMlM2ElMmYlMmZhZC5kb3VibGVjbGljay5uZXQlMmZzZWFyY2hhZHMlMmZsaW5rJTJmY2xpY2slM2ZsaWQlM2Q0MzcwMDA4NDQ5NjAxMjgwNiUyNmRzX3Nfa3dnaWQlM2Q1ODcwMDAwOTE0NTE4MzI1MCUyNmRzX2FfY2lkJTNkNDA1NTA3ODI5JTI2ZHNfYV9jYWlkJTNkMjQyNTY5MDg5MzglMjZkc19hX2FnaWQlM2QxOTgwOTEwNDI3ODElMjZkc19hX2xpZCUzZGt3ZC0zMDAzNDYwMzQzNzIlMjYlMjZkc19lX2FkaWQlM2Q4MTAyMDQxMjE1NzcwNSUyNmRzX2VfdGFyZ2V0X2lkJTNka3dkLTgxMDIwNzEzNjM3NTI1JTNhbG9jLTk2JTI2JTI2ZHNfZV9uZXR3b3JrJTNkbyUyNmRzX3VybF92JTNkMiUyNmRzX2Rlc3RfdXJsJTNkaHR0cHMlM2ElMmYlMmZ3d3cuaWJtLmNvbSUyZmNhbXBhaWduJTJmYWktZmllbGQtb3BlcmF0aW9ucy1hc3Npc3RhbnQlM2Z1dG1fY29udGVudCUzZFNSQ1dXJTI2cDElM2RTZWFyY2glMjZwNCUzZDMwMDM0NjAzNDM3MiUyNnA1JTNkcCUyNnA5JTNkMTk4MDkxMDQyNzgxJTI2Z2NsaWQlM2QzZDQ1N2RmMWU3MGMxZjgwOTI4ZjE3MDQwZmM0ZTA4OSUyNmdjbHNyYyUzZDNwLmRzJTI2JTI2bXNjbGtpZCUzZDNkNDU3ZGYxZTcwYzFmODA5MjhmMTcwNDBmYzRlMDg5&rlid=3d457df1e70c1f80928f17040fc4e089
+  S: AI-powered workflows boost field productivity in remote, high-pressure environments. Access operational intelligence, troubleshooting support and guided workflows.
+  T: Reinventing the Operating System of Work with AI | BCG
+  U: https://www.bcg.com/publications/2026/reinventing-the-operating-system-of-work-with-ai
+  S: Jun 8, 2026 · Agentic AI is still maturing, but its exponential development makes it essential to build capability now. Organizations that move early to reinvent their operating sy
+-- bing-html: 10
+  T: 运（汉语文字）_百度百科
+  U: https://baike.baidu.com/item/%E8%BF%90/5873387
+  S: 古汉语中“运”字可以假借为“晕”字，如《淮南子·览冥训》：“画随灰而月运阙。 ”《周礼·大卜》：“其经运十。 ”前者是说月晕，后者是说 …
+  T: 运 yùn、yǔn - 汉典
+  U: https://www.zdic.net/hans/%E8%BF%90
+  S: 本义:运行;运转;转动) 同本义 [revolve] 书证 運，移徙也 —— 《说文》 日、月运行 —— 《易·系辞》 日运为躔，月运为逡 —— 《方言 …
+  T: 运的意思,运的解释,运的拼音,运的部首,运的笔顺-汉语国学
+  U: https://www.hanyuguoxue.com/zidian/zi-36816
+  S: 运的拼音是yùn，运字共7画，部首是辶部，本页介绍运字的意思，运的详细解释，运的读音、笔顺，还包括运的翻译、输入法、异体 …
+  T: 運 yùn - 汉典
+  U: https://www.zdic.net/hans/%E9%81%8B
+  S: 【酉集下】【辵字部】 康熙笔画：16 部外笔画：9 〔古文〕 𨔪 【廣韻】【正韻】禹慍切【集韻】【韻會】王問切， 𠀤 音韻。【玉篇】 …
+  T: 《运》的拼音,运字的意思、组词、部首、笔画、笔顺 - 汉语查
+  U: https://www.hgcha.com/zidian/e3fc7630.html
+  S: 4 天之前 · 例 运隆祚永（国运隆盛兴旺，帝统传世久远）；运乖时蹇（运气很不好）；运合中兴（气数到了复兴的时候）；好运；走运 …
+  T: 运气（词语）_百度百科
+  U: https://baike.baidu.com/item/%E8%BF%90%E6%B0%94/991126
+  S: 运气学说 是中华先民探索自然界周期变化规律及其对人体健康和疾病影响的一门学说，全称‘ 五运 六气’。 [11]其核心主要由‘五运’和‘六 …
+  T: 运怎么读_运的拼音 - 新华字典
+  U: https://zidian.gushici.net/7/8fd0.html
+  S: 2026年10月9日 · 又如:运衡 (指运转的玉衡星);运玑 (谓运转测天之器。 玑，璇玑);运斡 (运转);运掌 (放在手掌上运转。 比喻极为轻易的 …
+  T: 《说文解字》第250课：细说“運（运）”字_庄子
+  U: https://www.sohu.com/a/356920654_120418074
+  S: 2019年11月27日 · “運”字1986年《简化字总表》简化为“运”，运是现代汉语常用字，详情如下： 運。 读yùn。 《说文解字》给的解释 …
+  T: 跨越速运|千万家企业首选定制化限时速运服务专家
+  U: https://www.ky-express.com/
+  S: 5 天之前 · 跨越速运集团有限公司是一家主营“限时速运”服务的大型科技速运企业,旗下拥有员工9.5万余人,全货机21架,自有运输车辆3.8 …
+  T: 运的康熙字典解释_运的康熙字典原文-汉语国学
+  U: https://www.hanyuguoxue.com/kangxi/zi-36816
+  S: 注解 〔运〕字收录于《康熙字典》 正文・酉集下，康熙部首是 辵部。 〔运〕字拼音是 yùn，半包围结构，可拆字为 辶、云，五行属  …
+used_engines: ['duckduckgo', 'bing-html']

@@ -1,0 +1,861 @@
+{
+  "query": "运维 Agent 2026 2027 发布 标准 最新",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Operating in the agentic era: AIOps sessions at re:Invent 2026",
+      "url": "https://aws.amazon.com/blogs/mt/operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026/",
+      "content": "Oct 26, 2026 · This post walk you through the key themes of AI Operations (AIOps) sessions and how customers are leveraging AWS DevOps Agent to help you build an agenda. Use the AWS Events app to favorite, build schedule, and reserve your seat.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 42.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 50.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "Operating in the agentic era: AIOps sessions at re:Invent 2026",
+      "url": "https://aws-news.com/article/2026-10-26-operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026",
+      "content": "Oct 26, 2026 · This article outlines the AIOps track at AWS re:Invent 2026, showcasing how AI agents handle operational work including incident investigation, code review, and proactive improvements.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 38.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 48.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "Agentic AIOps: 5 IT Infrastructure Trends for 2027",
+      "url": "https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027",
+      "content": "Aug 20, 2026 · Explore 5 Agentic AIOps trends shaping IT infrastructure in 2027, from autonomous operations and observability to AI-driven remediation, governance, and cloud optimization.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 47.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 51.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "Cisco AI Research: AgenticOps Scaling Quickly in the Enterprise",
+      "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html",
+      "content": "Sep 23, 2026 · SAN JOSE, Calif., September 23, 2026 — Cisco (NASDAQ: CSCO) today announced the release of The Impact of Agentic AI on Network Operations, new research examining the state of network operations (NetOps), AI adoption, and attitudes toward AI autonomy and trust.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 44.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 50.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "AgentOps: Operationalize agentic AI at scale with Amazon ...",
+      "url": "https://aws.amazon.com/blogs/machine-learning/agentops-operationalize-agentic-ai-at-scale-with-amazon-bedrock-agentcore/",
+      "content": "Jun 1, 2026 · In this post, we show how to accelerate the path to production for agentic AI workloads, check the quality of your agents and tools, and drive agentic AI adoption in your organization by implementing AgentOps with Amazon Bedrock AgentCore.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 45.0,
+        "total": 49.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "The Impact of Agentic AI on Network Operations | 2026 Cisco ...",
+      "url": "https://www.cisco.com/c/dam/en/us/solutions/artificial-intelligence/the-impact-of-agentic-ai-on-network-operations.pdf",
+      "content": "Agentic Operations, or AgenticOps, is a human-led, agent-driven operating model for IT where people and AI agents partner to solve complex operational issues. Agents sense, reason across domains, and act within defined guardrails, while humans set intent, guide decisions, and retain oversight.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 42.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 50.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "Traversal SRE AIOps - Self-Healing AI SRE - Enterprise AI SRE",
+      "url": "https://www.bing.com/aclick?ld=e8p_Z9eSSZjX_WY-wjAUe7LjVUCUwelzRuplMqG0EaydwiwZzIcUjYBdtmYFgkd29WyL1BKE_vnpkMbSwxDOtYxFySaYsPypPxhRmRpaQTqJXIgCiNNvMk8ghqdWsc4KHKKAtYgsCodACsg7jar4x8DPpm2QzpfSfYOFKTe2FysPCZAP7aEo7RrZBH-fO9UtgFdF-Po-bXK2pOILbCq-U2BJ6OCjE&u=aHR0cHMlM2ElMmYlMmZ0cmF2ZXJzYWwuY29tJTJmYm9vay1hLWRlbW8lM2Z1dG1fdGVybSUzZFNSRSUyNTIwQUlPcHMlMjZ1dG1fY2FtcGFpZ24lM2RTZWFyY2glMmItJTJiQUklMmJTUkUlMjZ1dG1fc291cmNlJTNkYmluZyUyNnV0bV9tZWRpdW0lM2RwcGMlMjZoc2FfYWNjJTNkNDcwODgwNzkyNyUyNmhzYV9jYW0lM2QyMzU2OTUwODExMSUyNmhzYV9ncnAlM2QxMjM5MTUwOTg1ODQ4MzY1JTI2aHNhX2FkJTNkJTI2aHNhX3NyYyUzZG8lMjZoc2FfdGd0JTNka3dkLTc3NDQ3NDEzNzUwNTk4JTNhbG9jLTk2JTI2aHNhX2t3JTNkU1JFJTI1MjBBSU9wcyUyNmhzYV9tdCUzZHAlMjZoc2FfbmV0JTNkYmluZyUyNmhzYV92ZXIlM2QzJTI2bXNjbGtpZCUzZDkzZThiZmE5ZjdmYzE1NDMwMjk2ZDU1YzFmMzRhZTQ0&rlid=93e8bfa9f7fc15430296d55c1f34ae44",
+      "content": "Traversal’s AI SRE Finds Root Cause Before Your Team Opens Slack. Book a Demo. Traversal: The First and Only AI SRE Proven at Fortune 100 Scale. Learn More. Service Categories, AI Observability, Root Cause Analysis, Self-Driving Systems and more",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 27.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 44.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "IBM Agentic AI for Oil and Gas - Field Diagnostics with AI",
+      "url": "https://www.bing.com/aclick?ld=e8I0NIewAVpn-2lLqn-JZ1GjVUCUyasbV4DrKFhFpVn7SB8jCVVCqVxfAsHmxB_lcfZHLaPWDSBGD-K_T4-gJUIOTF-fEl3YuTthO7MGJTAFzeDJJslA2eDHWOx3U1PfreNyROmwUa6rCkOh3q5FRk5U3zL7-hNvmRRFsRNtvS-a29g3WiqKxvEDweknoe5n-3QQxeYBC6hQ456lnSO3_J_l2DMaI&u=aHR0cHMlM2ElMmYlMmZhZC5kb3VibGVjbGljay5uZXQlMmZzZWFyY2hhZHMlMmZsaW5rJTJmY2xpY2slM2ZsaWQlM2Q0MzcwMDA4NDQ5NjAxMjgwNiUyNmRzX3Nfa3dnaWQlM2Q1ODcwMDAwOTE0NTE4MzI1MCUyNmRzX2FfY2lkJTNkNDA1NTA3ODI5JTI2ZHNfYV9jYWlkJTNkMjQyNTY5MDg5MzglMjZkc19hX2FnaWQlM2QxOTgwOTEwNDI3ODElMjZkc19hX2xpZCUzZGt3ZC0zMDAzNDYwMzQzNzIlMjYlMjZkc19lX2FkaWQlM2Q4MTAyMDQxMjE1NzcwNSUyNmRzX2VfdGFyZ2V0X2lkJTNka3dkLTgxMDIwNzEzNjM3NTI1JTNhbG9jLTk2JTI2JTI2ZHNfZV9uZXR3b3JrJTNkbyUyNmRzX3VybF92JTNkMiUyNmRzX2Rlc3RfdXJsJTNkaHR0cHMlM2ElMmYlMmZ3d3cuaWJtLmNvbSUyZmNhbXBhaWduJTJmYWktZmllbGQtb3BlcmF0aW9ucy1hc3Npc3RhbnQlM2Z1dG1fY29udGVudCUzZFNSQ1dXJTI2cDElM2RTZWFyY2glMjZwNCUzZDMwMDM0NjAzNDM3MiUyNnA1JTNkcCUyNnA5JTNkMTk4MDkxMDQyNzgxJTI2Z2NsaWQlM2QzZDQ1N2RmMWU3MGMxZjgwOTI4ZjE3MDQwZmM0ZTA4OSUyNmdjbHNyYyUzZDNwLmRzJTI2JTI2bXNjbGtpZCUzZDNkNDU3ZGYxZTcwYzFmODA5MjhmMTcwNDBmYzRlMDg5&rlid=3d457df1e70c1f80928f17040fc4e089",
+      "content": "AI-powered workflows boost field productivity in remote, high-pressure environments. Access operational intelligence, troubleshooting support and guided workflows.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 27.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 44.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "Reinventing the Operating System of Work with AI | BCG",
+      "url": "https://www.bcg.com/publications/2026/reinventing-the-operating-system-of-work-with-ai",
+      "content": "Jun 8, 2026 · Agentic AI is still maturing, but its exponential development makes it essential to build capability now. Organizations that move early to reinvent their operating system of work will be the ones that benefit first from the shift from incremental task gains to transformational reinvention.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 24.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 44.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps agentic operations 2026 2027 new standard release announcement"
+    },
+    {
+      "title": "运（汉语文字）_百度百科",
+      "url": "https://baike.baidu.com/item/%E8%BF%90/5873387",
+      "content": "古汉语中“运”字可以假借为“晕”字，如《淮南子·览冥训》：“画随灰而月运阙。 ”《周礼·大卜》：“其经运十。 ”前者是说月晕，后者是说 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "运 yùn、yǔn - 汉典",
+      "url": "https://www.zdic.net/hans/%E8%BF%90",
+      "content": "本义:运行;运转;转动) 同本义 [revolve] 书证 運，移徙也 —— 《说文》 日、月运行 —— 《易·系辞》 日运为躔，月运为逡 —— 《方言 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "运的意思,运的解释,运的拼音,运的部首,运的笔顺-汉语国学",
+      "url": "https://www.hanyuguoxue.com/zidian/zi-36816",
+      "content": "运的拼音是yùn，运字共7画，部首是辶部，本页介绍运字的意思，运的详细解释，运的读音、笔顺，还包括运的翻译、输入法、异体 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "運 yùn - 汉典",
+      "url": "https://www.zdic.net/hans/%E9%81%8B",
+      "content": "【酉集下】【辵字部】 康熙笔画：16 部外笔画：9 〔古文〕 𨔪 【廣韻】【正韻】禹慍切【集韻】【韻會】王問切， 𠀤 音韻。【玉篇】 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "《运》的拼音,运字的意思、组词、部首、笔画、笔顺 - 汉语查",
+      "url": "https://www.hgcha.com/zidian/e3fc7630.html",
+      "content": "4 天之前 · 例 运隆祚永（国运隆盛兴旺，帝统传世久远）；运乖时蹇（运气很不好）；运合中兴（气数到了复兴的时候）；好运；走运 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "运气（词语）_百度百科",
+      "url": "https://baike.baidu.com/item/%E8%BF%90%E6%B0%94/991126",
+      "content": "运气学说 是中华先民探索自然界周期变化规律及其对人体健康和疾病影响的一门学说，全称‘ 五运 六气’。 [11]其核心主要由‘五运’和‘六 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "运怎么读_运的拼音 - 新华字典",
+      "url": "https://zidian.gushici.net/7/8fd0.html",
+      "content": "2026年10月9日 · 又如:运衡 (指运转的玉衡星);运玑 (谓运转测天之器。 玑，璇玑);运斡 (运转);运掌 (放在手掌上运转。 比喻极为轻易的 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-09",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "《说文解字》第250课：细说“運（运）”字_庄子",
+      "url": "https://www.sohu.com/a/356920654_120418074",
+      "content": "2019年11月27日 · “運”字1986年《简化字总表》简化为“运”，运是现代汉语常用字，详情如下： 運。 读yùn。 《说文解字》给的解释 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 35,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 29.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2019-11-27",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "跨越速运|千万家企业首选定制化限时速运服务专家",
+      "url": "https://www.ky-express.com/",
+      "content": "5 天之前 · 跨越速运集团有限公司是一家主营“限时速运”服务的大型科技速运企业,旗下拥有员工9.5万余人,全货机21架,自有运输车辆3.8 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    },
+    {
+      "title": "运的康熙字典解释_运的康熙字典原文-汉语国学",
+      "url": "https://www.hanyuguoxue.com/kangxi/zi-36816",
+      "content": "注解 〔运〕字收录于《康熙字典》 正文・酉集下，康熙部首是 辵部。 〔运〕字拼音是 yùn，半包围结构，可拆字为 辶、云，五行属  …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "运维 Agent 2026 2027 发布 标准 最新"
+    }
+  ],
+  "verification": {
+    "query": "运维 Agent 2026 2027 发布 标准 最新",
+    "verified_claims": [
+      {
+        "id": "claim_10",
+        "statement": "运（汉语文字）_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/%E8%BF%90/5873387",
+            "source_domain": "baidu.com",
+            "source_title": "运（汉语文字）_百度百科",
+            "source_author": "",
+            "quote": "古汉语中“运”字可以假借为“晕”字，如《淮南子·览冥训》：“画随灰而月运阙。 ”《周礼·大卜》：“其经运十。 ”前者是说月晕，后者是说 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/%E8%BF%90%E6%B0%94/991126",
+            "source_domain": "baidu.com",
+            "source_title": "运气（词语）_百度百科",
+            "source_author": "",
+            "quote": "运气学说 是中华先民探索自然界周期变化规律及其对人体健康和疾病影响的一门学说，全称‘ 五运 六气’。 [11]其核心主要由‘五运’和‘六 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "运 yùn、yǔn - 汉典",
+        "evidence": [
+          {
+            "source_url": "https://www.zdic.net/hans/%E8%BF%90",
+            "source_domain": "zdic.net",
+            "source_title": "运 yùn、yǔn - 汉典",
+            "source_author": "",
+            "quote": "本义:运行;运转;转动) 同本义 [revolve] 书证 運，移徙也 —— 《说文》 日、月运行 —— 《易·系辞》 日运为躔，月运为逡 —— 《方言 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.zdic.net/hans/%E9%81%8B",
+            "source_domain": "zdic.net",
+            "source_title": "運 yùn - 汉典",
+            "source_author": "",
+            "quote": "【酉集下】【辵字部】 康熙笔画：16 部外笔画：9 〔古文〕 𨔪 【廣韻】【正韻】禹慍切【集韻】【韻會】王問切， 𠀤 音韻。【玉篇】 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "运的意思,运的解释,运的拼音,运的部首,运的笔顺-汉语国学",
+        "evidence": [
+          {
+            "source_url": "https://www.hanyuguoxue.com/zidian/zi-36816",
+            "source_domain": "hanyuguoxue.com",
+            "source_title": "运的意思,运的解释,运的拼音,运的部首,运的笔顺-汉语国学",
+            "source_author": "",
+            "quote": "运的拼音是yùn，运字共7画，部首是辶部，本页介绍运字的意思，运的详细解释，运的读音、笔顺，还包括运的翻译、输入法、异体 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.hgcha.com/zidian/e3fc7630.html",
+            "source_domain": "hgcha.com",
+            "source_title": "《运》的拼音,运字的意思、组词、部首、笔画、笔顺 - 汉语查",
+            "source_author": "",
+            "quote": "4 天之前 · 例 运隆祚永（国运隆盛兴旺，帝统传世久远）；运乖时蹇（运气很不好）；运合中兴（气数到了复兴的时候）；好运；走运 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zidian.gushici.net/7/8fd0.html",
+            "source_domain": "gushici.net",
+            "source_title": "运怎么读_运的拼音 - 新华字典",
+            "source_author": "",
+            "quote": "2026年10月9日 · 又如:运衡 (指运转的玉衡星);运玑 (谓运转测天之器。 玑，璇玑);运斡 (运转);运掌 (放在手掌上运转。 比喻极为轻易的 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-10-09"
+          },
+          {
+            "source_url": "https://www.hanyuguoxue.com/kangxi/zi-36816",
+            "source_domain": "hanyuguoxue.com",
+            "source_title": "运的康熙字典解释_运的康熙字典原文-汉语国学",
+            "source_author": "",
+            "quote": "注解 〔运〕字收录于《康熙字典》 正文・酉集下，康熙部首是 辵部。 〔运〕字拼音是 yùn，半包围结构，可拆字为 辶、云，五行属  …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 4,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "2026年10月9日 · 又如:运衡 (指运转的玉衡星);运玑 (谓运转测天之器",
+        "evidence": [
+          {
+            "source_url": "https://zidian.gushici.net/7/8fd0.html",
+            "source_domain": "gushici.net",
+            "source_title": "运怎么读_运的拼音 - 新华字典",
+            "source_author": "",
+            "quote": "2026年10月9日 · 又如:运衡 (指运转的玉衡星);运玑 (谓运转测天之器",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-10-09"
+          },
+          {
+            "source_url": "https://www.sohu.com/a/356920654_120418074",
+            "source_domain": "sohu.com",
+            "source_title": "《说文解字》第250课：细说“運（运）”字_庄子",
+            "source_author": "",
+            "quote": "2019年11月27日 · “運”字1986年《简化字总表》简化为“运”，运是现代汉语常用字，详情如下： 運",
+            "reasoning": "",
+            "craap_score": 29.8,
+            "published_date": "2019-11-27"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Operating in the agentic era: AIOps sessions at re:Invent 2026",
+        "evidence": [
+          {
+            "source_url": "https://aws.amazon.com/blogs/mt/operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026/",
+            "source_domain": "amazon.com",
+            "source_title": "Operating in the agentic era: AIOps sessions at re:Invent 2026",
+            "source_author": "",
+            "quote": "Oct 26, 2026 · This post walk you through the key themes of AI Operations (AIOps) sessions and how customers are leveraging AWS DevOps Agent to help you build an agenda. Use the AWS Events app to favo",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://aws-news.com/article/2026-10-26-operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026",
+            "source_domain": "aws-news.com",
+            "source_title": "Operating in the agentic era: AIOps sessions at re:Invent 2026",
+            "source_author": "",
+            "quote": "Oct 26, 2026 · This article outlines the AIOps track at AWS re:Invent 2026, showcasing how AI agents handle operational work including incident investigation, code review, and proactive improvements.",
+            "reasoning": "",
+            "craap_score": 48.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Agentic AIOps: 5 IT Infrastructure Trends for 2027",
+        "evidence": [
+          {
+            "source_url": "https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027",
+            "source_domain": "calsoftinc.com",
+            "source_title": "Agentic AIOps: 5 IT Infrastructure Trends for 2027",
+            "source_author": "",
+            "quote": "Aug 20, 2026 · Explore 5 Agentic AIOps trends shaping IT infrastructure in 2027, from autonomous operations and observability to AI-driven remediation, governance, and cloud optimization.",
+            "reasoning": "",
+            "craap_score": 51.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Cisco AI Research: AgenticOps Scaling Quickly in the Enterprise",
+        "evidence": [
+          {
+            "source_url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html",
+            "source_domain": "cisco.com",
+            "source_title": "Cisco AI Research: AgenticOps Scaling Quickly in the Enterprise",
+            "source_author": "",
+            "quote": "Sep 23, 2026 · SAN JOSE, Calif., September 23, 2026 — Cisco (NASDAQ: CSCO) today announced the release of The Impact of Agentic AI on Network Operations, new research examining the state of network op",
+            "reasoning": "",
+            "craap_score": 50.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "AgentOps: Operationalize agentic AI at scale with Amazon ...",
+        "evidence": [
+          {
+            "source_url": "https://aws.amazon.com/blogs/machine-learning/agentops-operationalize-agentic-ai-at-scale-with-amazon-bedrock-agentcore/",
+            "source_domain": "amazon.com",
+            "source_title": "AgentOps: Operationalize agentic AI at scale with Amazon ...",
+            "source_author": "",
+            "quote": "Jun 1, 2026 · In this post, we show how to accelerate the path to production for agentic AI workloads, check the quality of your agents and tools, and drive agentic AI adoption in your organization by",
+            "reasoning": "",
+            "craap_score": 49.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "The Impact of Agentic AI on Network Operations | 2026 Cisco ...",
+        "evidence": [
+          {
+            "source_url": "https://www.cisco.com/c/dam/en/us/solutions/artificial-intelligence/the-impact-of-agentic-ai-on-network-operations.pdf",
+            "source_domain": "cisco.com",
+            "source_title": "The Impact of Agentic AI on Network Operations | 2026 Cisco ...",
+            "source_author": "",
+            "quote": "Agentic Operations, or AgenticOps, is a human-led, agent-driven operating model for IT where people and AI agents partner to solve complex operational issues. Agents sense, reason across domains, and ",
+            "reasoning": "",
+            "craap_score": 50.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Traversal SRE AIOps - Self-Healing AI SRE - Enterprise AI SRE",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8p_Z9eSSZjX_WY-wjAUe7LjVUCUwelzRuplMqG0EaydwiwZzIcUjYBdtmYFgkd29WyL1BKE_vnpkMbSwxDOtYxFySaYsPypPxhRmRpaQTqJXIgCiNNvMk8ghqdWsc4KHKKAtYgsCodACsg7jar4x8DPpm2QzpfSfYOFKTe2FysPCZAP7aEo7RrZBH-fO9UtgFdF-Po-bXK2pOILbCq-U2BJ6OCjE&u=aHR0cHMlM2ElMmYlMmZ0cmF2ZXJzYWwuY29tJTJmYm9vay1hLWRlbW8lM2Z1dG1fdGVybSUzZFNSRSUyNTIwQUlPcHMlMjZ1dG1fY2FtcGFpZ24lM2RTZWFyY2glMmItJTJiQUklMmJTUkUlMjZ1dG1fc291cmNlJTNkYmluZyUyNnV0bV9tZWRpdW0lM2RwcGMlMjZoc2FfYWNjJTNkNDcwODgwNzkyNyUyNmhzYV9jYW0lM2QyMzU2OTUwODExMSUyNmhzYV9ncnAlM2QxMjM5MTUwOTg1ODQ4MzY1JTI2aHNhX2FkJTNkJTI2aHNhX3NyYyUzZG8lMjZoc2FfdGd0JTNka3dkLTc3NDQ3NDEzNzUwNTk4JTNhbG9jLTk2JTI2aHNhX2t3JTNkU1JFJTI1MjBBSU9wcyUyNmhzYV9tdCUzZHAlMjZoc2FfbmV0JTNkYmluZyUyNmhzYV92ZXIlM2QzJTI2bXNjbGtpZCUzZDkzZThiZmE5ZjdmYzE1NDMwMjk2ZDU1YzFmMzRhZTQ0&rlid=93e8bfa9f7fc15430296d55c1f34ae44",
+            "source_domain": "bing.com",
+            "source_title": "Traversal SRE AIOps - Self-Healing AI SRE - Enterprise AI SRE",
+            "source_author": "",
+            "quote": "Traversal’s AI SRE Finds Root Cause Before Your Team Opens Slack. Book a Demo. Traversal: The First and Only AI SRE Proven at Fortune 100 Scale. Learn More. Service Categories, AI Observability, Root ",
+            "reasoning": "",
+            "craap_score": 44.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "IBM Agentic AI for Oil and Gas - Field Diagnostics with AI",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8I0NIewAVpn-2lLqn-JZ1GjVUCUyasbV4DrKFhFpVn7SB8jCVVCqVxfAsHmxB_lcfZHLaPWDSBGD-K_T4-gJUIOTF-fEl3YuTthO7MGJTAFzeDJJslA2eDHWOx3U1PfreNyROmwUa6rCkOh3q5FRk5U3zL7-hNvmRRFsRNtvS-a29g3WiqKxvEDweknoe5n-3QQxeYBC6hQ456lnSO3_J_l2DMaI&u=aHR0cHMlM2ElMmYlMmZhZC5kb3VibGVjbGljay5uZXQlMmZzZWFyY2hhZHMlMmZsaW5rJTJmY2xpY2slM2ZsaWQlM2Q0MzcwMDA4NDQ5NjAxMjgwNiUyNmRzX3Nfa3dnaWQlM2Q1ODcwMDAwOTE0NTE4MzI1MCUyNmRzX2FfY2lkJTNkNDA1NTA3ODI5JTI2ZHNfYV9jYWlkJTNkMjQyNTY5MDg5MzglMjZkc19hX2FnaWQlM2QxOTgwOTEwNDI3ODElMjZkc19hX2xpZCUzZGt3ZC0zMDAzNDYwMzQzNzIlMjYlMjZkc19lX2FkaWQlM2Q4MTAyMDQxMjE1NzcwNSUyNmRzX2VfdGFyZ2V0X2lkJTNka3dkLTgxMDIwNzEzNjM3NTI1JTNhbG9jLTk2JTI2JTI2ZHNfZV9uZXR3b3JrJTNkbyUyNmRzX3VybF92JTNkMiUyNmRzX2Rlc3RfdXJsJTNkaHR0cHMlM2ElMmYlMmZ3d3cuaWJtLmNvbSUyZmNhbXBhaWduJTJmYWktZmllbGQtb3BlcmF0aW9ucy1hc3Npc3RhbnQlM2Z1dG1fY29udGVudCUzZFNSQ1dXJTI2cDElM2RTZWFyY2glMjZwNCUzZDMwMDM0NjAzNDM3MiUyNnA1JTNkcCUyNnA5JTNkMTk4MDkxMDQyNzgxJTI2Z2NsaWQlM2QzZDQ1N2RmMWU3MGMxZjgwOTI4ZjE3MDQwZmM0ZTA4OSUyNmdjbHNyYyUzZDNwLmRzJTI2JTI2bXNjbGtpZCUzZDNkNDU3ZGYxZTcwYzFmODA5MjhmMTcwNDBmYzRlMDg5&rlid=3d457df1e70c1f80928f17040fc4e089",
+            "source_domain": "bing.com",
+            "source_title": "IBM Agentic AI for Oil and Gas - Field Diagnostics with AI",
+            "source_author": "",
+            "quote": "AI-powered workflows boost field productivity in remote, high-pressure environments. Access operational intelligence, troubleshooting support and guided workflows.",
+            "reasoning": "",
+            "craap_score": 44.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Reinventing the Operating System of Work with AI | BCG",
+        "evidence": [
+          {
+            "source_url": "https://www.bcg.com/publications/2026/reinventing-the-operating-system-of-work-with-ai",
+            "source_domain": "bcg.com",
+            "source_title": "Reinventing the Operating System of Work with AI | BCG",
+            "source_author": "",
+            "quote": "Jun 8, 2026 · Agentic AI is still maturing, but its exponential development makes it essential to build capability now. Organizations that move early to reinvent their operating system of work will be",
+            "reasoning": "",
+            "craap_score": 44.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "《说文解字》第250课：细说“運（运）”字_庄子",
+        "evidence": [
+          {
+            "source_url": "https://www.sohu.com/a/356920654_120418074",
+            "source_domain": "sohu.com",
+            "source_title": "《说文解字》第250课：细说“運（运）”字_庄子",
+            "source_author": "",
+            "quote": "2019年11月27日 · “運”字1986年《简化字总表》简化为“运”，运是现代汉语常用字，详情如下： 運。 读yùn。 《说文解字》给的解释 …",
+            "reasoning": "",
+            "craap_score": 29.8,
+            "published_date": "2019-11-27"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_20",
+        "statement": "跨越速运|千万家企业首选定制化限时速运服务专家",
+        "evidence": [
+          {
+            "source_url": "https://www.ky-express.com/",
+            "source_domain": "ky-express.com",
+            "source_title": "跨越速运|千万家企业首选定制化限时速运服务专家",
+            "source_author": "",
+            "quote": "5 天之前 · 跨越速运集团有限公司是一家主营“限时速运”服务的大型科技速运企业,旗下拥有员工9.5万余人,全货机21架,自有运输车辆3.8 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 19,
+    "total_claims": 14,
+    "verification_rate": 0.29,
+    "created_at": "2026-11-13T00:26:53.288512"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        10
+      ]
+    ]
+  }
+}

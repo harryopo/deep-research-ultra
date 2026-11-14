@@ -1,0 +1,4 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer
+# 用于 c-agent-para-12（counter，conflict）：Mezmo 综述中转述 AWS DevOps Agent 官方 preview 期数字的段落
+
+AWS DevOps Agent reached general availability in April 2026, after debuting in preview at re:Invent 2025, and it brings the strongest public benchmark evidence of any entrant in this category. AWS built it on Amazon Bedrock AgentCore. Preview-period figures cited by AWS point to up to 75% lower MTTR, 94% root cause accuracy, and 80% faster investigations. Two named customers back the claims. Western Governors University cut resolution time from two hours to 28 minutes, and Zenchef resolved an API integration issue in 20 to 30 minutes instead of one to two hours.

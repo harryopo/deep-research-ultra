@@ -1,0 +1,13 @@
+通道: 宿主 WebFetch (https://www.pagerduty.com/resources/incident-management-response/reports/digital-pressures-2020)
+抓取时间: 2026-11-11
+页面标题: 2020/21 Global Developer and ITOps Report – Digital Pressures in 2020 (PagerDuty)
+---- WebFetch 摘录原文 (英文原句逐字) ----
+"3 out of 5 are working an additional 10+ hours per week, and 2 out of 5 think burnout will be an issue"
+
+"4 out of 5 feel automation can help with on-call and incident management—but opinions are more divided about AIOps"
+
+"4 out of 5 have seen increased pressure on digital services, and over half say it has reached never-before-seen levels"
+
+"our recent global survey of 700 developers and IT operations professionals"
+---- 对应 claim ----
+c-baseline-06 (facet=data)

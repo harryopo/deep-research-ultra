@@ -1,0 +1,19 @@
+{
+  "title": "Article 86 — Right to explanation of individual decision-making (EU AI Act, Regulation (EU) 2024/1689)",
+  "url": "https://artificialintelligenceact.eu/article/86/",
+  "source_channel": "WebFetch (host tool) of artificialintelligenceact.eu AI Act Explorer",
+  "archived_at": "2026-11-13",
+  "session": "run-20261111-r4",
+  "dimension": "safety",
+  "note": "Page renders legal text with inline definitions embedded; quotes below are operative wording as shown, minus inline annotations. WebFetch reported the following."
+}
+--- content ---
+Paragraph 1 covers Annex III high-risk systems "with the exception of systems listed under point 2 thereof" — so Annex III, point 2 systems are carved out of the right to explanation.
+
+Affected person right (paraphrase of para 1 operative text): has the right to obtain "clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken." The decision must produce legal effects or similarly significantly affect the person adversely in terms of health, safety, or fundamental rights.
+
+Paragraph 2 scope condition: the right does not apply where "exceptions from, or restrictions to, the obligation under that paragraph follow from Union or national law in compliance with Union law."
+
+Paragraph 3 (lex generalis): the Article applies "only to the extent that the right referred to in paragraph 1 is not otherwise provided for under Union law."
+
+Entry into force noted on page: 2 August 2026 (per Article 113); related recital: 171.

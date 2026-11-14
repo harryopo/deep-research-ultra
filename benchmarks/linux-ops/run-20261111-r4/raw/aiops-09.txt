@@ -1,0 +1,10 @@
+# channel=webfetch # retrieved=2026-11-12 # url=https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025
+page: Gartner official press release, dated August 26, 2025 (STAMFORD, Conn.; updated September 5, 2025)
+headline verbatim: "Gartner Predicts 40% of Enterprise Apps Will Feature Task-Specific AI Agents by 2026, Up from Less Than 5% in 2025"
+verbatim quotes extracted:
+- "Forty percent of enterprise applications will be integrated with task-specific AI agents by the end of 2026"
+- "up from less than 5% today, according to Gartner Inc."
+- "Gartner predicts up to 40% of enterprise applications will include integrated task-specific agents by 2026"
+- "C-level executives at software organizations have a crucial three- to six-month window to define their agentic AI product strategy"
+- "agentic AI could drive approximately 30% of enterprise application software revenue by 2035"
+note: page contains no statements about AI agents in IT operations generally.

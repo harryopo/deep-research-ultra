@@ -1,0 +1,24 @@
+[trends-raw-01] 通道: mcp webReader(webReader) 全文抓取 | URL: https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027 | 标题: Agentic AIOps: 5 IT Infrastructure Trends for 2027 | 发布: 页面未显式标注发布日，检索快照与页面截图时间戳为 2026-08-20 | 抓取日期: 2026-11-13 | 性质: 厂商（IT 服务公司 Calsoft）技术博客，含营销导向，tier 3
+以下为本次『』引文所依据的 webReader 返回 content 段落摘抄（原文照抄）：
+
+--- What Is Agentic AIOps? 一节 ---
+The term gets stretched to cover almost anything with a dashboard. Worth being precise. Traditional IT operations needed a human to notice a problem and act on it. AIOps added machine detection and correlation, but a person still owned the decision and the action. Agentic AIOps closes that last gap, moving AI for IT operations from advisor to operator. Some vendors have started calling this AgenticOps instead. The label matters less than the shift it names.
+
+--- 5 Agentic AIOps Trends Shaping 2027 一节 ---
+These are the AIOps trends 2027 infrastructure leaders keep circling back to, whether the conversation starts with budget, headcount, or a bad night on call.
+
+AIOps stops being a dashboard. It starts being an operator. Gartner (June 2025) projects more than 40% of agentic AI projects will be canceled by 2027. Most fail because teams skipped defining what ‘done' looks like. The projects that survive will be scoped narrow, not scoped ambitious.
+
+Observability becomes the surface agents act on, not just the surface humans read. Inconsistent telemetry across a hybrid stack means an agent reasoning over it inherits that inconsistency, and acts on bad information faster than a person would.
+
+Inference efficiency becomes a matter of AI infrastructure management, not just model quality. Every agent reasoning continuously over live infrastructure burns compute doing it. The trend isn't a bigger model. It's cheaper reasoning, run constantly, close to where the data lives.
+
+Hybrid and edge operations get their own agents, not one shared brain. A single orchestrator reasoning across a data center, three clouds, and a factory floor hits its ceiling fast. Autonomous infrastructure in 2027 looks like specialized agents per domain, coordinated, not one generalist doing everything badly.
+
+Governance stops being a policy document. It becomes a runtime requirement. Greg Freeman, VP of Network and Customer Transformation at Lumen, put it plainly: “AI is non-deterministic, and we need to make it deterministic.” That's the governance conversation in one sentence. The agent's reasoning can be probabilistic. Its permission to act cannot.
+
+--- 正文前段（Gartner 2025-08 转述句） ---
+According to Gartner (August 2025), 40% of enterprise applications will carry task-specific AI agents by the end of 2026, up from less than 5% today. The agents are arriving fast. The approval queue in front of them hasn't moved.
+
+--- 2027 收束段 ---
+What they'll share by 2027 isn't a tool. It's a decision. How much of the loop, from detection to action, are you willing to hand to AI-driven IT operations that don't sleep and don't wait for a click? That question is what agentic AIOps forces onto every 2027 roadmap.

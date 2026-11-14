@@ -1,0 +1,4 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://learn.microsoft.com/en-us/azure/sre-agent/
+# 用于 c-agent-para-02（主查询）：Azure SRE Agent 官方产品定位（文档 ms.date=2026-06-18，updated_at=2026-08-25）
+
+Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs governed mitigations across your Azure environment.

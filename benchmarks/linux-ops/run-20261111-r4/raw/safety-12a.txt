@@ -1,0 +1,34 @@
+{
+  "title": "EU AI Act Unpacked #34: The final Digital Omnibus on AI — key amendments (Freshfields)",
+  "url": "https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-34-the-final-digital-omnibus-on-ai-key-amendments-to-the-a-102nber",
+  "source_channel": "WebFetch (host tool) of freshfields.com",
+  "archived_at": "2026-11-13",
+  "session": "run-20261111-r4",
+  "dimension": "safety"
+}
+--- content ---
+Verbatim quotes returned by WebFetch (each kept under 125 characters by the fetch tool):
+
+[Adoption / entry into force]
+"The EU's policy makers have adopted the final text of the Digital Omnibus on AI"
+"with entry into force in July 2026"
+"The Digital Omnibus on AI is final and will enter into force in July 2026 following its publication in the EU's Official Journal."
+(Note: the article does not mention a specific day like 27 July 2026 — only "July 2026.")
+
+[New application dates for high-risk AI systems]
+"The Digital Omnibus resolves this by deferring the stand-alone high-risk AI obligations to 2 December 2027."
+"the deadline shifts further to 2 August 2028." (for Annex I products like medical devices, machinery, toys)
+"The original AI Act set 2 August 2026 as the general application date"
+
+[Delay, not cancellation]
+"Businesses in scope gain a meaningful runway but that time should be used productively as the underlying obligations have not changed."
+"The extended runway is welcome but businesses that have not yet started substantive compliance work should not treat it as an invitation to delay further."
+"the underlying risk management, documentation and governance frameworks take time to build and the obligations themselves remain unchanged."
+
+[Grace period (transparency obligations)]
+"For systems that were placed on the market before 2 August 2026, a grace period of three months has been agreed"
+"those systems must comply with the marking and detection obligations by 2 December 2026"
+"All other transparency obligations under Art. 50 AIA... will still apply from 2 August 2026."
+
+[Prohibitions]
+"Providers of in-scope systems have until 2 December 2026 to implement the technical safeguards required to comply"

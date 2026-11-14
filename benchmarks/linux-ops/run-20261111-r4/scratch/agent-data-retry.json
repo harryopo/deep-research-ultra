@@ -1,0 +1,331 @@
+{
+  "query": "SRE Agent MTTR 准确率 评测 数据",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "How AI Cuts MTTR: Benchmarks + a 10-Step Runbook | IrisAgent",
+      "url": "https://irisagent.com/blog/ai-for-mttr-reduction-how-to-cut-resolution-times-with-intelligent/",
+      "content": "Jan 15, 2026 · See how AI reduces MTTR across the incident lifecycle, with an industry benchmark table and a 10-step runbook to cut mean time to resolution this quarter.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 52.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI SRE agent benchmark MTTR reduction accuracy evaluation results"
+    },
+    {
+      "title": "AI SRE Accuracy: What the Benchmarks Show (2026) | Arvo",
+      "url": "https://www.aurorasre.ai/blog/ai-sre-accuracy-benchmarks",
+      "content": "Jul 28, 2026 · AI SRE accuracy is the rate at which an agent identifies the actual cause of an incident, and as of July 2026 the best independently measured result on a public incident benchmark is 56.2%.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 57.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI SRE agent benchmark MTTR reduction accuracy evaluation results"
+    },
+    {
+      "title": "SRE Agent Benchmark Report - 2026 | PagerDuty",
+      "url": "https://www.pagerduty.com/resources/ai/learn/sre-agent-benchmark-report/",
+      "content": "Initial comparative results demonstrate that PagerDuty’s SRE Agent consistently led the benchmark across 17 scenarios on issue localization, diagnosis, evidence grounding, mitigation recommendations, and explanation quality.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI SRE agent benchmark MTTR reduction accuracy evaluation results"
+    },
+    {
+      "title": "[2605.07161] SREGym: A Live Benchmark for AI SRE Agents with ...AI SRE & AIOps Incident Response: Cut MTTR | SquareOpsThe AI SRE Benchmark | NOFireSRE Bench Leaderboard & Scores — November 2026 | BenchLM.ai",
+      "url": "https://arxiv.org/abs/2605.07161",
+      "content": "May 8, 2026 · Current SRE benchmarks are limited to oversimplistic SRE tasks and are unfortunately hard to extend due to bespoke designs. We present SREGym, a high-fidelity benchmark for SRE agents. May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%. AWS DevOps Agent, Azure SRE Agent, Rootly, and Datadog Bits AI lead the tooling space. The 2026 playbook: automate L1/L2 triage, layer RAG over your runbooks, and keep humans in the loop for novel failures. The AI SRE Benchmark. How AI systems perform on causal root cause analysis, evaluated on RCAEval, a public fault-injection benchmark from ACM Web Conference 2025. Methodology, dataset, results. Nov 5, 2026 · We keep external benchmark mirrors separate from the weighted global scoring system, so these results remain source-specific evidence. SRE Bench is currently displayed for reference but excluded from the scoring formula, so it does not directly affect overall rankings.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 80.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI SRE agent benchmark MTTR reduction accuracy evaluation results"
+    },
+    {
+      "title": "AI SRE & AIOps Incident Response: Cut MTTR | SquareOps",
+      "url": "https://squareops.com/blog/ai-powered-incident-response-reduce-mttr-sre/",
+      "content": "May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%. AWS DevOps Agent, Azure SRE Agent, Rootly, and Datadog Bits AI lead the tooling space. The 2026 playbook: automate L1/L2 triage, layer RAG over your runbooks, and keep humans in the loop for novel failures.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 60.0,
+        "total": 53.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI SRE agent benchmark MTTR reduction accuracy evaluation results"
+    },
+    {
+      "title": "The AI SRE Benchmark | NOFire",
+      "url": "https://www.nofire.ai/resources/ai-sre-benchmark",
+      "content": "The AI SRE Benchmark. How AI systems perform on causal root cause analysis, evaluated on RCAEval, a public fault-injection benchmark from ACM Web Conference 2025. Methodology, dataset, results.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI SRE agent benchmark MTTR reduction accuracy evaluation results"
+    }
+  ],
+  "verification": {
+    "query": "SRE Agent MTTR 准确率 评测 数据",
+    "verified_claims": [
+      {
+        "id": "claim_5",
+        "statement": "May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2605.07161",
+            "source_domain": "arxiv.org",
+            "source_title": "[2605.07161] SREGym: A Live Benchmark for AI SRE Agents with ...AI SRE & AIOps Incident Response: Cut MTTR | SquareOpsThe AI SRE Benchmark | NOFireSRE Bench Leaderboard & Scores — November 2026 | BenchLM.ai",
+            "source_author": "",
+            "quote": "May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%",
+            "reasoning": "",
+            "craap_score": 80.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://squareops.com/blog/ai-powered-incident-response-reduce-mttr-sre/",
+            "source_domain": "squareops.com",
+            "source_title": "AI SRE & AIOps Incident Response: Cut MTTR | SquareOps",
+            "source_author": "",
+            "quote": "May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%",
+            "reasoning": "",
+            "craap_score": 53.5,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "How AI Cuts MTTR: Benchmarks + a 10-Step Runbook | IrisAgent",
+        "evidence": [
+          {
+            "source_url": "https://irisagent.com/blog/ai-for-mttr-reduction-how-to-cut-resolution-times-with-intelligent/",
+            "source_domain": "irisagent.com",
+            "source_title": "How AI Cuts MTTR: Benchmarks + a 10-Step Runbook | IrisAgent",
+            "source_author": "",
+            "quote": "Jan 15, 2026 · See how AI reduces MTTR across the incident lifecycle, with an industry benchmark table and a 10-step runbook to cut mean time to resolution this quarter.",
+            "reasoning": "",
+            "craap_score": 53.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "AI SRE Accuracy: What the Benchmarks Show (2026) | Arvo",
+        "evidence": [
+          {
+            "source_url": "https://www.aurorasre.ai/blog/ai-sre-accuracy-benchmarks",
+            "source_domain": "aurorasre.ai",
+            "source_title": "AI SRE Accuracy: What the Benchmarks Show (2026) | Arvo",
+            "source_author": "",
+            "quote": "Jul 28, 2026 · AI SRE accuracy is the rate at which an agent identifies the actual cause of an incident, and as of July 2026 the best independently measured result on a public incident benchmark is 56",
+            "reasoning": "",
+            "craap_score": 57.6,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "SRE Agent Benchmark Report - 2026 | PagerDuty",
+        "evidence": [
+          {
+            "source_url": "https://www.pagerduty.com/resources/ai/learn/sre-agent-benchmark-report/",
+            "source_domain": "pagerduty.com",
+            "source_title": "SRE Agent Benchmark Report - 2026 | PagerDuty",
+            "source_author": "",
+            "quote": "Initial comparative results demonstrate that PagerDuty’s SRE Agent consistently led the benchmark across 17 scenarios on issue localization, diagnosis, evidence grounding, mitigation recommendations, ",
+            "reasoning": "",
+            "craap_score": 52.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "[2605.07161] SREGym: A Live Benchmark for AI SRE Agents with ...AI SRE & AIOps Incident Response: Cut MTTR | SquareOpsThe AI SRE Benchmark | NOFireSRE Bench Leaderboard & Scores — November 2026 | BenchLM.ai",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2605.07161",
+            "source_domain": "arxiv.org",
+            "source_title": "[2605.07161] SREGym: A Live Benchmark for AI SRE Agents with ...AI SRE & AIOps Incident Response: Cut MTTR | SquareOpsThe AI SRE Benchmark | NOFireSRE Bench Leaderboard & Scores — November 2026 | BenchLM.ai",
+            "source_author": "",
+            "quote": "May 8, 2026 · Current SRE benchmarks are limited to oversimplistic SRE tasks and are unfortunately hard to extend due to bespoke designs. We present SREGym, a high-fidelity benchmark for SRE agents. M",
+            "reasoning": "",
+            "craap_score": 80.6,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "AI SRE & AIOps Incident Response: Cut MTTR | SquareOps",
+        "evidence": [
+          {
+            "source_url": "https://squareops.com/blog/ai-powered-incident-response-reduce-mttr-sre/",
+            "source_domain": "squareops.com",
+            "source_title": "AI SRE & AIOps Incident Response: Cut MTTR | SquareOps",
+            "source_author": "",
+            "quote": "May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%. AWS DevOps Agent, Azure SRE Agent, Rootly, and Datadog Bits AI lead the tooling space. The 2026 playbook: ",
+            "reasoning": "",
+            "craap_score": 53.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "The AI SRE Benchmark | NOFire",
+        "evidence": [
+          {
+            "source_url": "https://www.nofire.ai/resources/ai-sre-benchmark",
+            "source_domain": "nofire.ai",
+            "source_title": "The AI SRE Benchmark | NOFire",
+            "source_author": "",
+            "quote": "The AI SRE Benchmark. How AI systems perform on causal root cause analysis, evaluated on RCAEval, a public fault-injection benchmark from ACM Web Conference 2025. Methodology, dataset, results.",
+            "reasoning": "",
+            "craap_score": 52.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 6,
+    "total_claims": 7,
+    "verification_rate": 0.14,
+    "created_at": "2026-11-12T23:31:39.605306"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

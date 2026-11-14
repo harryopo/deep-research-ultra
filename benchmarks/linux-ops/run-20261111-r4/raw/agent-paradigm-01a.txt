@@ -1,0 +1,6 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://www.unite.ai/agentic-sre-how-self-healing-infrastructure-is-redefining-enterprise-aiops-in-2026/
+# 用于 c-agent-para-01（主查询）：Agentic SRE 范式定义与多智能体分工（页面上线时间 2026-02-11，作者 Dr. Assad Abbas）
+
+Enterprises are adopting Agentic SRE in 2026, where intelligent agents take responsibility for reliability outcomes. These agents continuously analyze system state, execute remediations, and verify results. Moreover, human engineers focus on defining policies, setting guardrails, and establishing business intent. Therefore, this approach creates truly self-healing infrastructure and reshapes what enterprise AIOps can deliver in large-scale, always-on environments.
+
+Moreover, Agentic SRE operates through coordinated multi-agent structures. In this model, responsibility is distributed across agents with distinct roles. One agent detects anomalies. Another evaluates probable root causes. A third executes remediation actions. A fourth verifies recovery against defined reliability objectives. This coordinated flow mirrors human operational teams but removes delays caused by handoffs and approvals.

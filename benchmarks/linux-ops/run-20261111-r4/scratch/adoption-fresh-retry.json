@@ -1,0 +1,344 @@
+{
+  "query": "AIOps 2026 maturity latest",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "2026 Strategic Roadmap for Agentic AI in ... - Gartner",
+      "url": "https://www.gartner.com/en/documents/8086165",
+      "content": "Jul 1, 2026 · Agentic AI will drive an I&O operating model shift over the next three to five years, but successful adoption will depend less on model intelligence and more on the readiness of operational data, automation pipelines, governance controls, team skills, org structures, and trust mechanisms.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 38.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 48.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 2026 Gartner agentic IT operations market guide"
+    },
+    {
+      "title": "Market Guide for Agentic NetOps Software | Gartner IT ...",
+      "url": "https://www.gartner.com/en/conferences/na/infrastructure-operations-cloud-us/sessions/detail/6079255-Market-Guide-for-Agentic-NetOps-Software",
+      "content": "This session introduces Gartner’s Market Guide for Agentic NetOps, differentiating it from AIOps and AI assistants. Attendees will learn where to begin, identify high-value use cases, and adopt this technology safely without increasing operational risk.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 81.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 65.0,
+        "total": 63.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 2026 Gartner agentic IT operations market guide"
+    },
+    {
+      "title": "Gartner Market Guide for AIOps: Essential Reading for ITOps ...",
+      "url": "https://www.ibm.com/think/insights/gartner-market-guide-for-aiops-essential-reading-for-itops-and-sre",
+      "content": "Read the Gartner Market Guide for AIOps to understand key market trends, use cases and recommendations to improve ITOps, DevOps and SRE practices.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 77.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 65.0,
+        "total": 60.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 2026 Gartner agentic IT operations market guide"
+    },
+    {
+      "title": "2026 Gartner® Market Guide for Agentic NetOps Software",
+      "url": "https://www.selector.ai/landing-pages/2026-gartner-market-guide-for-agentic-netops-software/",
+      "content": "The 2026 Gartner® Market Guide for Agentic NetOps Software provides an independent view of how this early-stage market is evolving, including mandatory and optional product capabilities, adoption patterns, and pricing considerations.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 65.0,
+        "total": 60.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 2026 Gartner agentic IT operations market guide"
+    },
+    {
+      "title": "Gartner® Report: Predicts 2026 — AI Agents Will Transform IT ...",
+      "url": "https://www.pagerduty.com/resources/itops/analyst-report/gartner-predicts-report-2026-ai-agents-transform-it-infrastructure-operations/",
+      "content": "In this Gartner Predicts report, we feel analysts examine how AI agents will reshape the future of IT operations, from automated incident diagnostics to autonomous infrastructure management.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 47.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 50.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 2026 Gartner agentic IT operations market guide"
+    },
+    {
+      "title": "Gartner Predicts 2026: AI Agents Will Reshape Infrastructure ...",
+      "url": "https://www.itential.com/resource/analyst-report/gartner-predicts-2026-ai-agents-will-reshape-infrastructure-operations/",
+      "content": "Gartner predicts AI agents will transform infrastructure and operations. Download the 2026 Predicts report to prepare for agentic automation, governance, and scale.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 48.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 2026 Gartner agentic IT operations market guide"
+    },
+    {
+      "title": "Gartner® just set the bar for agentic network operations.",
+      "url": "https://www.netbrain.com/resources/gartner-research/",
+      "content": "The first-ever Market Guide for Agentic NetOps Software defines what production-grade AI in the network actually requires — and what separates real capability from vendor noise.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 65.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 2026 Gartner agentic IT operations market guide"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 2026 maturity latest",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "2026 Strategic Roadmap for Agentic AI in ... - Gartner",
+        "evidence": [
+          {
+            "source_url": "https://www.gartner.com/en/documents/8086165",
+            "source_domain": "gartner.com",
+            "source_title": "2026 Strategic Roadmap for Agentic AI in ... - Gartner",
+            "source_author": "",
+            "quote": "Jul 1, 2026 · Agentic AI will drive an I&O operating model shift over the next three to five years, but successful adoption will depend less on model intelligence and more on the readiness of operatio",
+            "reasoning": "",
+            "craap_score": 48.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Market Guide for Agentic NetOps Software | Gartner IT ...",
+        "evidence": [
+          {
+            "source_url": "https://www.gartner.com/en/conferences/na/infrastructure-operations-cloud-us/sessions/detail/6079255-Market-Guide-for-Agentic-NetOps-Software",
+            "source_domain": "gartner.com",
+            "source_title": "Market Guide for Agentic NetOps Software | Gartner IT ...",
+            "source_author": "",
+            "quote": "This session introduces Gartner’s Market Guide for Agentic NetOps, differentiating it from AIOps and AI assistants. Attendees will learn where to begin, identify high-value use cases, and adopt this t",
+            "reasoning": "",
+            "craap_score": 63.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Gartner Market Guide for AIOps: Essential Reading for ITOps ...",
+        "evidence": [
+          {
+            "source_url": "https://www.ibm.com/think/insights/gartner-market-guide-for-aiops-essential-reading-for-itops-and-sre",
+            "source_domain": "ibm.com",
+            "source_title": "Gartner Market Guide for AIOps: Essential Reading for ITOps ...",
+            "source_author": "",
+            "quote": "Read the Gartner Market Guide for AIOps to understand key market trends, use cases and recommendations to improve ITOps, DevOps and SRE practices.",
+            "reasoning": "",
+            "craap_score": 60.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "2026 Gartner® Market Guide for Agentic NetOps Software",
+        "evidence": [
+          {
+            "source_url": "https://www.selector.ai/landing-pages/2026-gartner-market-guide-for-agentic-netops-software/",
+            "source_domain": "selector.ai",
+            "source_title": "2026 Gartner® Market Guide for Agentic NetOps Software",
+            "source_author": "",
+            "quote": "The 2026 Gartner® Market Guide for Agentic NetOps Software provides an independent view of how this early-stage market is evolving, including mandatory and optional product capabilities, adoption patt",
+            "reasoning": "",
+            "craap_score": 60.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Gartner® Report: Predicts 2026 — AI Agents Will Transform IT ...",
+        "evidence": [
+          {
+            "source_url": "https://www.pagerduty.com/resources/itops/analyst-report/gartner-predicts-report-2026-ai-agents-transform-it-infrastructure-operations/",
+            "source_domain": "pagerduty.com",
+            "source_title": "Gartner® Report: Predicts 2026 — AI Agents Will Transform IT ...",
+            "source_author": "",
+            "quote": "In this Gartner Predicts report, we feel analysts examine how AI agents will reshape the future of IT operations, from automated incident diagnostics to autonomous infrastructure management.",
+            "reasoning": "",
+            "craap_score": 50.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Gartner Predicts 2026: AI Agents Will Reshape Infrastructure ...",
+        "evidence": [
+          {
+            "source_url": "https://www.itential.com/resource/analyst-report/gartner-predicts-2026-ai-agents-will-reshape-infrastructure-operations/",
+            "source_domain": "itential.com",
+            "source_title": "Gartner Predicts 2026: AI Agents Will Reshape Infrastructure ...",
+            "source_author": "",
+            "quote": "Gartner predicts AI agents will transform infrastructure and operations. Download the 2026 Predicts report to prepare for agentic automation, governance, and scale.",
+            "reasoning": "",
+            "craap_score": 48.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Gartner® just set the bar for agentic network operations.",
+        "evidence": [
+          {
+            "source_url": "https://www.netbrain.com/resources/gartner-research/",
+            "source_domain": "netbrain.com",
+            "source_title": "Gartner® just set the bar for agentic network operations.",
+            "source_author": "",
+            "quote": "The first-ever Market Guide for Agentic NetOps Software defines what production-grade AI in the network actually requires — and what separates real capability from vendor noise.",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 7,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:54:03.440472"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": false,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

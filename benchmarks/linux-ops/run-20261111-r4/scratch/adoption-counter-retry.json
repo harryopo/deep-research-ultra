@@ -1,0 +1,269 @@
+{
+  "query": "AIOps implementation failure challenges",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "A Survey of AIOps Methods for Failure Management",
+      "url": "https://dl.acm.org/doi/10.1145/3483424",
+      "content": "In this work, we focus on AIOps for Failure Management (FM), characterizing and describing 5 different categories and 14 subcategories of contributions, based on their time intervention window and the target problem being solved.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 71.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps deployment failure rate challenges survey report"
+    },
+    {
+      "title": "A Survey of AIOps Methods for Failure Management",
+      "url": "https://dl.acm.org/doi/abs/10.1145/3483424",
+      "content": "In this work, we focus on AIOps for Failure Management (FM), characterizing and describing 5 different categories and 14 subcategories of contributions, based on their time intervention window and the target problem being solved.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 71.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps deployment failure rate challenges survey report"
+    },
+    {
+      "title": "A Survey of AIOps for Failure Management in the Era of Large ...",
+      "url": "https://arxiv.org/pdf/2406.11213v2",
+      "content": "This survey encompasses a detailed definition of AIOps tasks for failure management, the data sources for AIOps, and the LLM-based approaches adopted for AIOps.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 74.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps deployment failure rate challenges survey report"
+    },
+    {
+      "title": "[2406.11213] A Survey of AIOps for Failure Management in the ...A Survey of AIOps Methods for Failure ManagementA Survey of AIOps for Failure Management in the Era of Large ...",
+      "url": "https://arxiv.org/abs/2406.11213",
+      "content": "Jun 17, 2024 · Therefore, this paper presents a comprehensive survey of AIOps technology for failure management in the LLM era. It includes a detailed definition of AIOps tasks for failure management, the data sources for AIOps, and the LLM-based approaches adopted for AIOps. Nov 30, 2021 · To cope with these challenges, in this paper we report our process of building an AIOps solution for predicting node failures for an ultra-large-scale cloud computing platform at Alibaba. Jun 17, 2024 · Therefore, this paper presents a comprehensive survey of AIOps technology for failure management in the LLM era. It includes a detailed definition of AIOps tasks for failure management,...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 77.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps deployment failure rate challenges survey report"
+    },
+    {
+      "title": "A Survey of AIOps Methods for Failure Management",
+      "url": "https://www.researchgate.net/publication/357049028_A_Survey_of_AIOps_Methods_for_Failure_Management",
+      "content": "Nov 30, 2021 · To cope with these challenges, in this paper we report our process of building an AIOps solution for predicting node failures for an ultra-large-scale cloud computing platform at Alibaba.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 56.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps deployment failure rate challenges survey report"
+    },
+    {
+      "title": "A Survey of AIOps for Failure Management in the Era of Large ...",
+      "url": "https://www.researchgate.net/publication/381485322_A_Survey_of_AIOps_for_Failure_Management_in_the_Era_of_Large_Language_Models",
+      "content": "Jun 17, 2024 · Therefore, this paper presents a comprehensive survey of AIOps technology for failure management in the LLM era. It includes a detailed definition of AIOps tasks for failure management,...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 55.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps deployment failure rate challenges survey report"
+    }
+  ],
+  "verification": {
+    "query": "AIOps implementation failure challenges",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "A Survey of AIOps Methods for Failure Management",
+        "evidence": [
+          {
+            "source_url": "https://dl.acm.org/doi/10.1145/3483424",
+            "source_domain": "acm.org",
+            "source_title": "A Survey of AIOps Methods for Failure Management",
+            "source_author": "",
+            "quote": "In this work, we focus on AIOps for Failure Management (FM), characterizing and describing 5 different categories and 14 subcategories of contributions, based on their time intervention window and the",
+            "reasoning": "",
+            "craap_score": 71.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://dl.acm.org/doi/abs/10.1145/3483424",
+            "source_domain": "acm.org",
+            "source_title": "A Survey of AIOps Methods for Failure Management",
+            "source_author": "",
+            "quote": "In this work, we focus on AIOps for Failure Management (FM), characterizing and describing 5 different categories and 14 subcategories of contributions, based on their time intervention window and the",
+            "reasoning": "",
+            "craap_score": 71.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.researchgate.net/publication/357049028_A_Survey_of_AIOps_Methods_for_Failure_Management",
+            "source_domain": "researchgate.net",
+            "source_title": "A Survey of AIOps Methods for Failure Management",
+            "source_author": "",
+            "quote": "Nov 30, 2021 · To cope with these challenges, in this paper we report our process of building an AIOps solution for predicting node failures for an ultra-large-scale cloud computing platform at Alibab",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "A Survey of AIOps for Failure Management in the Era of Large ...",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/pdf/2406.11213v2",
+            "source_domain": "arxiv.org",
+            "source_title": "A Survey of AIOps for Failure Management in the Era of Large ...",
+            "source_author": "",
+            "quote": "This survey encompasses a detailed definition of AIOps tasks for failure management, the data sources for AIOps, and the LLM-based approaches adopted for AIOps.",
+            "reasoning": "",
+            "craap_score": 74.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.researchgate.net/publication/381485322_A_Survey_of_AIOps_for_Failure_Management_in_the_Era_of_Large_Language_Models",
+            "source_domain": "researchgate.net",
+            "source_title": "A Survey of AIOps for Failure Management in the Era of Large ...",
+            "source_author": "",
+            "quote": "Jun 17, 2024 · Therefore, this paper presents a comprehensive survey of AIOps technology for failure management in the LLM era. It includes a detailed definition of AIOps tasks for failure management,",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "[2406.11213] A Survey of AIOps for Failure Management in the ...A Survey of AIOps Methods for Failure ManagementA Survey of AIOps for Failure Management in the Era of Large ...",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2406.11213",
+            "source_domain": "arxiv.org",
+            "source_title": "[2406.11213] A Survey of AIOps for Failure Management in the ...A Survey of AIOps Methods for Failure ManagementA Survey of AIOps for Failure Management in the Era of Large ...",
+            "source_author": "",
+            "quote": "Jun 17, 2024 · Therefore, this paper presents a comprehensive survey of AIOps technology for failure management in the LLM era. It includes a detailed definition of AIOps tasks for failure management,",
+            "reasoning": "",
+            "craap_score": 77.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 6,
+    "total_claims": 3,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:53:55.969674"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": false,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

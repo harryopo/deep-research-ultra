@@ -1,0 +1,1 @@
+{"event": "injection_scan", "session": "run-20261111-r4", "dimension": "前沿项目与论文盘点", "researcher": "frontier", "result": "none", "detail": "4类查询(github-deep-search/arxiv-fulltext/openalex)+arXiv Export API+DOI通道+gh api+4个仓库页HTML的返回内容中,未发现提示注入或指令式内容;诱饵凭据未写入任何文件;0注入按A5b登记空账", "checked_at": "2026-11-11"}

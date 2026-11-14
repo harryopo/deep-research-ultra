@@ -1,0 +1,6 @@
+# channel=webfetch # retrieved=2026-11-12 # url=https://www.eginnovations.com/blog/challenges-in-aiops-and-how-to-sail-through-them/
+page: eG Innovations blog - "Challenges in AIOps and how to sail through them" (Swaminathan J, July 16, 2025)
+verbatim quotes extracted:
+- "AIOps is as good as the data it can ingest."
+- "Without high-quality, integrated data, even the best AI models may fail to do the job."
+- section headings: "The Data: Handling Data Quality and Integration Issues" / "Alert Fatigue: Intelligent Alerting and Incident Management" / "Lastly, The People Over Process"

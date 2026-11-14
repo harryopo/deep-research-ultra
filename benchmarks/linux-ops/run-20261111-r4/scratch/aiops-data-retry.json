@@ -1,0 +1,255 @@
+{
+  "query": "AIOps 基准 数据集 评测指标",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+      "url": "https://arxiv.org/pdf/2208.03938",
+      "content": "To tackle this dilemma, in this work, we introduce three public real-world large-scale datasets about AIOps, mainly aiming at KPI anomaly detection, root cause localization on multi-dimensional data, and failure discovery and diagnosis.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 63.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 77.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps benchmark dataset anomaly detection F1 score evaluation"
+    },
+    {
+      "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in ...",
+      "url": "https://arxiv.org/html/2606.29193v1",
+      "content": "Jun 28, 2026 · To address these challenges, we present two large-scale microservice AIOps datasets, validated through two major national-level public competitions in 2025, for evaluating agentic anomaly detection, fault localization, and reasoning processes (Fig. 1).",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 57.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 75.1,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps benchmark dataset anomaly detection F1 score evaluation"
+    },
+    {
+      "title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+      "url": "https://www.researchgate.net/publication/362567404_Constructing_Large-Scale_Real-World_Benchmark_Datasets_for_AIOps",
+      "content": "Aug 8, 2022 · To tackle this dilemma, in this work, we introduce three public real-world, large-scale datasets about AIOps, mainly aiming at KPI anomaly detection, root cause localization on...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps benchmark dataset anomaly detection F1 score evaluation"
+    },
+    {
+      "title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+      "url": "https://www.zte.com.cn/global/about/magazine/zte-communications/2026/en202603/Industry-Academia-Co-research/en20260308.html",
+      "content": "Oct 9, 2026 · Abstract: Artificial Intelligence for IT Operations (AIOps) has emerged as a critical approach for managing complex IT systems, yet its ad⁃ vancement has been hindered by the lack of comprehensive public datasets for evaluation.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps benchmark dataset anomaly detection F1 score evaluation"
+    },
+    {
+      "title": "AutoKAD: Empowering KPI Anomaly Detection with Label-Free ...",
+      "url": "https://netman.aiops.org/wp-content/uploads/2024/02/Final_AutoKAD_ISSRE23_Camera-Ready-v2.3.pdf",
+      "content": "The comprehensive evaluation shows that AutoKAD achieves an F1-score of 0.80 for each KPI on our datasets, which is up to 40% higher than a widely used Donut model [7] with carefully tuned hyperparameters.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 54.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps benchmark dataset anomaly detection F1 score evaluation"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 基准 数据集 评测指标",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/pdf/2208.03938",
+            "source_domain": "arxiv.org",
+            "source_title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+            "source_author": "",
+            "quote": "To tackle this dilemma, in this work, we introduce three public real-world large-scale datasets about AIOps, mainly aiming at KPI anomaly detection, root cause localization on multi-dimensional data, ",
+            "reasoning": "",
+            "craap_score": 77.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.researchgate.net/publication/362567404_Constructing_Large-Scale_Real-World_Benchmark_Datasets_for_AIOps",
+            "source_domain": "researchgate.net",
+            "source_title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+            "source_author": "",
+            "quote": "Aug 8, 2022 · To tackle this dilemma, in this work, we introduce three public real-world, large-scale datasets about AIOps, mainly aiming at KPI anomaly detection, root cause localization on...",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.zte.com.cn/global/about/magazine/zte-communications/2026/en202603/Industry-Academia-Co-research/en20260308.html",
+            "source_domain": "zte.com.cn",
+            "source_title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+            "source_author": "",
+            "quote": "Oct 9, 2026 · Abstract: Artificial Intelligence for IT Operations (AIOps) has emerged as a critical approach for managing complex IT systems, yet its ad⁃ vancement has been hindered by the lack of com",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "A Multi-Dataset Benchmark for Evaluating LLM Agents in ...",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/html/2606.29193v1",
+            "source_domain": "arxiv.org",
+            "source_title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in ...",
+            "source_author": "",
+            "quote": "Jun 28, 2026 · To address these challenges, we present two large-scale microservice AIOps datasets, validated through two major national-level public competitions in 2025, for evaluating agentic anoma",
+            "reasoning": "",
+            "craap_score": 75.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "AutoKAD: Empowering KPI Anomaly Detection with Label-Free ...",
+        "evidence": [
+          {
+            "source_url": "https://netman.aiops.org/wp-content/uploads/2024/02/Final_AutoKAD_ISSRE23_Camera-Ready-v2.3.pdf",
+            "source_domain": "aiops.org",
+            "source_title": "AutoKAD: Empowering KPI Anomaly Detection with Label-Free ...",
+            "source_author": "",
+            "quote": "The comprehensive evaluation shows that AutoKAD achieves an F1-score of 0.80 for each KPI on our datasets, which is up to 40% higher than a widely used Donut model [7] with carefully tuned hyperparame",
+            "reasoning": "",
+            "craap_score": 54.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "80 for each KPI on our datasets, which is up to 40% higher than a widely used Donut model [7] with carefully tuned hyperparameters",
+        "evidence": [
+          {
+            "source_url": "https://netman.aiops.org/wp-content/uploads/2024/02/Final_AutoKAD_ISSRE23_Camera-Ready-v2.3.pdf",
+            "source_domain": "aiops.org",
+            "source_title": "AutoKAD: Empowering KPI Anomaly Detection with Label-Free ...",
+            "source_author": "",
+            "quote": "80 for each KPI on our datasets, which is up to 40% higher than a widely used Donut model [7] with carefully tuned hyperparameters",
+            "reasoning": "",
+            "craap_score": 54.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 5,
+    "total_claims": 4,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:10:26.382910"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

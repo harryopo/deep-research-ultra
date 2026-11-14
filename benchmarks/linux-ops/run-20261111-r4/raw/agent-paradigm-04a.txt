@@ -1,0 +1,6 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://cloud.google.com/blog/products/devops-sre/how-google-sre-is-using-agentic-ai-to-improve-operations
+# 用于 c-agent-para-04（主查询）：Google Cloud 官方博客 SRE AI 蓝图（publishedTime=2026-05-28，作者 Stevan Malesevic, Christopher Heiser）
+
+Google SRE is on the path to fully adopt AI and agentic technologies, leveraging AI as a force multiplier while also maintaining control. We call this SRE AI.
+
+In this model, when the SRE AI agent detects an anomaly, it triggers an alert. Then, the SRE AI alerting agent groups, pre-processes, and enriches the alerts with the necessary context and information. These alerts in turn are run through autonomous AI alert handlers, which can address or mitigate a multitude of issues. The outcome of this system is faster issue resolution and a likely significant reduction in the number of alerts that SREs need to review.

@@ -1,0 +1,10 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://www.aurorasre.ai/blog/ai-sre-accuracy-benchmarks
+# 用于 c-agent-para-12（counter，conflict）：Arvo 综述中的独立基准天花板与厂商宣称对照段
+
+56.2%, on ITBench-AA.
+
+That evaluation matters because it is the only leaderboard in this category where an independent party grades the work. Artificial Analysis runs the harness; the task set comes from IBM Research's ITBench team. The setup, in their words: "We evaluate 59 Kubernetes incident tasks (40 from IBM's public release and 19 private shared with us by the ITBench team), with 3 repeats per task."
+
+The published evidence says AI agents are useful at incident investigation and much weaker than the marketing implies. Independent ceiling 56.2%. Exact root-cause recovery 20.7%. Grounded diagnosis 61.5%. Meta's 42% top-5 in a single monorepo. Microsoft's 0.766 on the easier categorisation task.
+
+Against that: 92%, up to 95%, 5x, all undefined.

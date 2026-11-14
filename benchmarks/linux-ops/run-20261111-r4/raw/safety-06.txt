@@ -1,0 +1,14 @@
+{
+ "title": "A pragmatic classification framework for AI incident monitoring",
+ "url": "https://arxiv.org/abs/2604.21412",
+ "source_channel": "research.py/openalex",
+ "published_date": "2026-04-23",
+ "author": "Isaak Mengesha; Branwen Owen; Charlie Collins; Tina Wong; Simon Mylius; Peter Slattery; Sean McGregor",
+ "archived_at": "2026-11-13",
+ "session": "run-20261111-r4",
+ "dimension": "safety"
+}
+--- content ---
+Incident monitoring can drive safety improvements in high-reliability industries and population-scale technologies, but remains underdeveloped in AI governance. Public databases catalog thousands of AI incidents, but simple incident counts conflate media reporting propensity, system deployment ("exposure"), and harm frequency per unit exposure. We propose a methodological framework that accounts for these factors and calibrates confidence to available evidence in analyzing how AI incidents change over time. The framework comprises three components: a structured monitoring question that defines the scope of the analysis; a tiered estimation process that separately derives harm and exposure trends, including through LLM-assisted filtering of public incident databases; and a classification scheme that maps the resulting trend estimates onto actionable governance categories (Escalating, Mitigating, Concentrating, Receding or Unclassifiable). Through case studies, we examine the framework's clarifying power and limitations, demonstrate governance insight despite real-world data constraints, and provide a proof of concept for AI incident monitoring as a practical governance tool.
+[Concepts] Conflation, Computer science, Software deployment, Corporate governance, Trajectory
+[Cited by 3]

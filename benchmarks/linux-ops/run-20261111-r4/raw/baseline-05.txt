@@ -1,0 +1,11 @@
+通道: research.py --sources baidu-serp (SERP content 原文, 未改写)
+检索时间: 2026-11-11T08:47 (主查询: "Linux 运维工程师 日常工作流 痛点", baidu 子查询: "Linux 运维工程师 日常工作 痛点 告警")
+SERP title: Linux运维故障排查"作战地图":从告警分级到四层递进的实战指南-CSDN博客
+SERP url(百度跳转): http://www.baidu.com/link?url=8z1OMdB5vbaZP8QrJHDWIMKkTIHdEOg4bRk7jWZf9VpCU9ICwby4xjn3NYK_ZupKwY6-rakrwB6s832XHgO0vAqmJOh-N1GnhK868TvpsIe
+真实URL(302解析): https://blog.csdn.net/weixin_33507732/article/details/164458456
+published_date: 2026-09-06
+craap tier: 4 (社区/低质)
+---- SERP content 原文 ----
+但说实话,干了好几年Linux运维之后,我反而对这种深夜告警没有那么慌了。不是因为习惯了,而是因为我给自己整理了一套排查Linux故障的"作战地图"。这套地图的核心不是某条命令、某个脚本,而是一套固定的思路:先别慌,判断这是不是一个真故障;再看变化,找到引发问题的那个"变量";最后顺着系统层、应用层、依赖层...
+---- 对应 claim ----
+c-baseline-05 (facet=主查询)

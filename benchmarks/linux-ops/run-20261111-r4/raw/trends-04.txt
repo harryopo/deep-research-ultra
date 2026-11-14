@@ -1,0 +1,21 @@
+[trends-raw-04] 通道: mcp webReader(webReader) 全文抓取 | URL: https://aws.amazon.com/blogs/mt/operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026/ | 标题: Operating in the agentic era: AIOps sessions at re:Invent 2026 | Amazon Web Services | 发布: 2026-10-26T11:04:40-07:00（article:modified_time 2026-10-27T17:57:45-07:00） | 抓取日期: 2026-11-13 | 性质: AWS 官方博客（一手发布方），tier 1
+以下为本次『』引文所依据的 webReader 返回 content 段落摘抄（原文照抄）：
+
+--- 开篇段（原文含语病，照抄） ---
+Telemetry volume and incident counts keep growing while operations headcount stays flat, and coding tools now produce changes faster than most release processes can review them. The AIOps topic on the re:Invent 2026 Cloud Operations (COP) track covers how AI agents handle operational work: investigating incidents, recommending fixes, reviews code changes to catch issues before the reach productions, handles on-demand SRE tasks, and drive proactive improvements, and leaving the audit trail production environments require. This post walk you through the key themes of AI Operations (AIOps) sessions and how customers are leveraging AWS DevOps Agent to help you build an agenda. Use the AWS Events app to favorite, build schedule, and reserve your seat.
+
+--- 议题主题列表（原文照抄） ---
+Jump to a theme:
+- Agentic operations: strategy and architecture
+- Investigate and resolve incidents with AWS DevOps Agent
+- Building and extending agents
+- Acting safely: remediation, auditability, releases, and modernization
+
+--- COP302 议程描述（Best Buy 客户案例，原文照抄） ---
+AI agents are moving from assistants to operators. This session covers the architecture of agents that detect anomalies, diagnose root cause across distributed systems, and run remediation such as rollbacks, scaling, and traffic shifts. Learn how agents reason over telemetry, sequence actions, and decide when to escalate, and how guardrails, approval gates, and feedback loops shape their behavior. Best Buy shares how it decides where agents act alone and where people stay in control.
+
+--- COP202 议程描述（BMG 银行案例，原文照抄） ---
+Banco BMG, one of Brazil's most established financial institutions, handled roughly 350 operational events a day, each taking hours to investigate manually. In this lightning talk, see how AWS DevOps Agent began investigating those events autonomously and cut root cause identification from hours to minutes.
+
+--- COP406 议程描述（发布管理，原文照抄） ---
+GitOps was designed for human-speed change, and agentic coding tools now open pull requests faster than teams can review and release them. In this code talk, live-code a GitOps workflow where AWS DevOps Agent acts as release manager at every promotion gate. Instead of manual approvals, the agent uses runtime dependencies, service health, and deployment risk to make go/no-go calls, so releases keep pace with code generation without giving up safety.

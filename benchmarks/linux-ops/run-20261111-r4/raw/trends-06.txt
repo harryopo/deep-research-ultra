@@ -1,0 +1,18 @@
+[trends-raw-06] 通道: mcp webReader(webReader) 全文抓取 | URL: https://firstpagesage.com/reports/agentic-ai-adoption-statistics/ | 标题: Agentic AI Adoption Statistics for 2026 – First Page Sage | 发布: Last updated November 2, 2026（published_time 2026-11-02T17:24:10+00:00） | 抓取日期: 2026-11-13 | 性质: 营销研究机构 First Page Sage 聚合报告（汇总 McKinsey/Gartner/IDC 等来源与自有分析，样本 15600+ 企业，数据收集截至 2026-10-27），tier 2-3
+以下为本次『』引文所依据的 webReader 返回 content 段落摘抄（原文照抄）：
+
+--- 方法段 ---
+Our research team analyzed agentic AI adoption across enterprise, mid-market, and SMB organizations in the United States and globally. The team compiled data from leading consulting firms, including McKinsey, Gartner, and IDC, as well as academic research institutions and AI companies.
+This report brings together insights from research reports and industry surveys spanning more than 15,600 businesses, with data collected through October 27, 2026.
+
+--- 规模分组采用率（表格数据【摘要】：Enterprise (5,000+ employees) 2025=16% 2026=29% YoY +81%；Mid-Market (500-4,999) 9%→20% +122%；SMB (50-499) 7%→14% +100%） ---
+Enterprise organizations dominate current agentic AI adoption at 29%, largely due to greater technical resources and dedicated AI budgets.
+
+--- McKinsey 口径（原文照抄） ---
+This is consistent with McKinsey's August 2026 survey, in which 40% of respondents from organizations with more than $1 billion in annual revenue reported scaling AI agents, up from 27% a year earlier.
+
+--- 部署阶段段（原文照抄） ---
+These findings suggest that the majority of organizations remain in early-stage exploration, while a small minority push toward production deployment. Enterprises are furthest along, with 45% of adopting enterprises past the experimentation stage, compared with 34% of mid-market adopters and 22% of SMB adopters.
+
+--- 用例表（表格数据【摘要】：IT Monitoring & Threat Detection 行=57% 采用率 / 31% fewer critical incidents; autonomous threat detection；Customer Service Automation 70%；Software Generation & Development Acceleration 58%） ---
+The disparity between use cases reveals infrastructure barriers within industries. Customer service, supply chain logistics, and IT operations, for example, have well-defined processes that allow for widespread adoption.

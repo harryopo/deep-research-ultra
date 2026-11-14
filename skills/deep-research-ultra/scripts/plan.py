@@ -103,6 +103,47 @@ def resolve_preset_key(effort: Optional[str] = None,
     return key
 
 
+# ---------------------------------------------------------------------------
+# v6.119（X-D18+X-D20）：按信息需求类型扇出查询词——广度的第二维。
+# 广度此前只有一维（子问题数）；单一表述只能命中一种信息需求：
+# 「X 框架 对比」搜不出「X 的失败案例」，也搜不出官方架构文档。
+# 类型化而非同义改写——同义改写等于白搜。条数按档位 3~5（LangChain 开源 DR
+# 实证消融 Nquery=3 附近最优，超过是噪声）。
+# X-D20：算子（site:/filetype:）只在 primary 类使用——一条查询最多 1 个算子，
+# 其余类加了会过度收窄导致 0 结果。
+# ---------------------------------------------------------------------------
+QUERY_FACETS = {
+    'fact':    {'suffix': '原理 是什么 机制',                     'cures': '基础面'},
+    'data':    {'suffix': '占比 排名 基准测试 数据',              'cures': '缺量化'},
+    'counter': {'suffix': '失败 缺陷 批评 反例',                  'cures': '只搜到吹的'},
+    # v6.121（研究范式更新）：评测方法论类——2026 最佳实践（task-specific rubrics/
+    # trace-based eval），让调研不漏"怎么评"这个维度
+    'evaluation': {'suffix': '评测 基准 方法论 最佳实践',       'cures': '缺评测方法论'},
+    'fresh':   {'suffix': '发布 更新 最新',                       'cures': '引用过期'},
+    'primary': {'suffix': 'filetype:pdf 原文 报告',            'cures': '二手转述污染'},
+}
+# 档位 → 扇出条数（quick=3/standard=4/deep=5/extreme=5：extreme 多轮而非单轮加量）
+FACET_COUNT_BY_PRESET = {'quick': 3, 'standard': 4, 'deep': 5, 'extreme': 5}
+
+
+def generate_query_facets(question: str, preset_key: str = 'standard') -> list:
+    """为子问题生成 3~5 条分类型查询词（X-D18），primary 类含检索算子（X-D20）。
+
+    返回 [{'facet': 类型名, 'query': 完整查询词, 'cures': 治什么病}, ...]，
+    按 QUERY_FACETS 声明顺序截断到档位数——fact 永远在（基础面），
+    primary 收尾（算子收窄放最后）。
+    """
+    q = (question or '').strip()
+    count = FACET_COUNT_BY_PRESET.get(preset_key, 4)
+    facets = []
+    for name, spec in QUERY_FACETS.items():
+        if len(facets) >= count:
+            break
+        facets.append({'facet': name, 'query': f'{q} {spec["suffix"]}'.strip(),
+                       'cures': spec['cures']})
+    return facets
+
+
 @dataclass
 class SubQuestion:
     """
@@ -123,6 +164,9 @@ class SubQuestion:
     children: List['SubQuestion'] = field(default_factory=list)  # 子问题
     parent_id: Optional[str] = None            # 父节点 ID
     keywords: List[str] = field(default_factory=list)  # 搜索关键词
+    # v6.119（X-D18）：按信息需求类型扇出的查询词集
+    # [{'facet': 'fact', 'query': '...', 'cures': '基础面'}, ...]
+    query_facets: List[Dict] = field(default_factory=list)
     status: str = 'pending'  # pending/searching/verified/conflict/supplementing/completed
     search_count: int = 0                      # 已搜索次数
     findings_count: int = 0                    # 已发现证据数
@@ -155,6 +199,7 @@ class SubQuestion:
             'depth': self.depth,
             'parent_id': self.parent_id,
             'keywords': self.keywords,
+            'query_facets': self.query_facets,
             'status': self.status,
             'search_count': self.search_count,
             'findings_count': self.findings_count,
@@ -840,6 +885,8 @@ class PlanGenerator:
                     data_sources=self.match_data_sources(dim),
                     depth=0,
                     keywords=[dim.lower()],
+                    # v6.119（X-D18）：按信息需求类型扇出 3~5 条分类型查询
+                    query_facets=generate_query_facets(dim, preset_key),
                 )
                 issue_tree.append(q)
 

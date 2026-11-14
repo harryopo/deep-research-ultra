@@ -1,0 +1,86 @@
+##### safety-fresh
+[0] openalex | 2026-04-30 | The EU Artificial Intelligence Act
+   URL: https://doi.org/10.5281/zenodo.19926983
+   TXT: Description The EU Artificial Intelligence Act: A Structured Executive Reference Guide is an independent analytical work that presents a clear and systematic representation of Regulation (EU) 2024/1689, the European Union Artificial Intelligence Act. The document is designed as a structured reference guide rather than a narrative or interpretive commentary. It reorganises the Regulation into a coh
+[1] openalex | 2026-11-06 | Data Minimisation at the Moment of Egress: Enforcing GDPR and EU AI Act Obligations on Precise Location Shared by Apps, SDKs and AI Agents
+   URL: https://doi.org/10.5281/zenodo.23995125
+   TXT: Abstract The GDPR requires that personal data be adequate, relevant and limited to what is necessary (Article 5(1)(c)), used only for specified purposes (Article 5(1)(b)), and protected by design and by default (Article 25). In practice, location is where these principles most often fail quietly. A phone legitimately holds an exact GPS fix for navigation or emergency use. Yet the same coordinate c
+[2] openalex | 2025-07-23 | European AI Standards – Technical Standardisation and Implementation Challenges under the EU AI Act
+   URL: https://doi.org/10.1017/err.2025.10032
+   TXT: Abstract Harmonised standards are the cornerstone of efficient EU AI Act compliance. This paper presents one of the first systematic analyses of European technical and soon to be harmonised standardisation for organisations providing AI systems. Based on in-depth qualitative interviews with twenty-three leading European organisations developing AI applications across different sectors, such as Mis
+[3] openalex | 2026-04-25 | CRSA-1 EU Edition: Compositional Runtime Safety Attestation — EU AI Act Compliance Profile for Multi-Model AI Systems
+   URL: https://doi.org/10.5281/zenodo.19751068
+   TXT: The first published compositional safety framework aligned to the obligations of Regulation (EU) 2024/1689 (the EU AI Act) for multi-model AI systems. No harmonized European standard, no notified body methodology, and no AI Office guidance addresses compositional safety as of March 2026. This document fills that gap. The specification applies to any high-risk AI system composed of two or more inte
+[4] openalex | 2026-09-01 | High-risk without safeguards? The EU AI Act and the push for deregulation of medical AI
+   URL: https://doi.org/10.1136/bmjdh-2026-000184
+   TXT: Artificial intelligence (AI) is increasingly embedded in clinical decision-making, yet recent proposals to simplify the European Union (EU) Artificial Intelligence Act (AI Act) have reopened the question of whether AI-enabled medical devices should remain subject to the AI Act's full high-risk regime. Under the current framework, AI-enabled medical devices are regulated through a combination of se
+[5] openalex | 2026-09-11 | From Legal Text to AI-specific Risk Sources: A Systematic Analysis of the EU AI Act's High-Risk Requirements
+   URL: https://arxiv.org/abs/2609.13535
+   TXT: The EU AI Act introduces mandatory requirements for high-risk AI systems with the explicit goal of ensuring the development and operation of trustworthy AI. At the same time, AI risk management practices rely on structured risk taxonomies to systematically identify and treat AI-specific risk sources. As both the AI Act and established risk taxonomies aim to address AI-induced risks, a natural ques
+[6] openalex | 2026-05-18 | From Obligation to Specification: A Survey on Validating EU AI Act Requirements in RE
+   URL: https://arxiv.org/abs/2607.21608
+   TXT: With the EU AI Act entering into force, organizations developing or operating AI systems face new obligations on transparency, risk management, and traceability. For Requirements Engineering (RE), these obligations must be translated into testable, auditable requirements and verifiable evidence. However, many organizations currently lack systematic processes to achieve this. We hypothesize that LL
+[7] openalex | 2025-11-12 | Bridging Ethics and Regulation: How VBE Facilitates Compliance with the EU AI Act in High-Risk and General Purpose AI
+   URL: https://doi.org/10.1007/978-3-032-11108-1_15
+   TXT: The EU AI Act introduces the world’s first comprehensive legal framework for regulating artificial intelligence. Built on a risk-based approach, it aims to protect public safety and fundamental rights. While the Act is a significant step towards harmonised governance, its implementation raises several questions. These include the complexity of risk classification, regulatory gaps in general-purpos
+[8] openalex | 2026-01-01 | Decision Support or High-Risk? Classifying AI Workforce-Intelligence Systems Under the EU AI Act
+   URL: https://doi.org/10.32388/yxjx0t
+   TXT: The EU Artificial Intelligence Act (Regulation (EU) 2024/1689) designates AI systems used in employment, worker management, and access to self-employment as high-risk under Annex III. Such systems attract stringent obligations for risk management, data governance, transparency, human oversight, record-keeping, and conformity assessment. A fast-growing class of enterprise systems sits ambiguously a
+[9] openalex | 2025-09-10 | Explainable AI for EU AI Act compliance audits
+   URL: https://doi.org/10.5117/mab.99.150303
+   TXT: Internal auditors play a key role in ensuring artificial intelligence (AI) compliance with the EU AI Act. This article will examine how Explainable AI (XAI) can play a critical role in assessing AI systems for meeting the specific requirements of transparency, human oversight, and fairness. When effectively implemented, XAI enables traceability, accountability, intervention in AI decisions and can
+##### safety-counter-retry
+[0] sogou-zhihu | 2020-07-08 | 如何防止删库跑路？运维堡垒机高效安全运维设计与实践落地 - 知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBpii2WWk4I2O3iyK16kNIzQ..
+   TXT: 这个案例反映出一些企业对于运维权限的管控存在巨大漏洞，如此危险的删库... 随着日常生产、生活对信息化系统依赖程度逐渐增加，近些年运维事故层出不...
+[1] sogou-zhihu | 2022-03-14 | 恒辉信达全数据AI管控云平台动态运维管控_知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5GbCsQQ6r3rKAJygusxSKw..
+   TXT: 担心生产数据泄露,害怕误删数据,数据库的生产事故让人胆战心惊!那试试全数据管控平台吧,拥有管控3000个数据库节点的案例,让数据库权限回流企业...
+[2] sogou-zhihu |  | 微盟系统被员工删库,这事到底有多严重?相关各方将会面临什么..._知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9O_poi2Wh1jK0_tbjwe1zSrJHoyzodE747h_EYFTlm3bu_CxjhvVvSA..
+   TXT: 初感受删生产库涉及商业犯罪,既然当事人决定了这么做,作为专业的运维工... 那么删库的行为将风险极大,得不偿失.后续被追责的意识也会被警示案例深...更多
+[3] sogou-zhihu | 2020-03-02 | 从专业角度看微盟集团删库事件 - 知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB61fFGiDHRsPkslHpO-1-bw..
+   TXT: 公司与员工的纠纷、员工之间的竞争报复、员工个人情绪失控，常造成如删库... “写”权限 ，不在白名单范围以内的，都会被过滤、拦截。 点击添加图片描...
+[4] sogou-zhihu | 2024-12-04 | 大模型Agent（一） - 知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXZEBxjEtc3cAM8_JCK9NDK3mlRzfPLR2
+   TXT: 下面的案例部分来自于DataFun 1.Agent在混元中的实现 Agent流程和指令 ... 当AI Agent 以群体形式展现出智能特性的那一刻，这或许将成为我们通向通...
+[5] sogou-zhihu | 2026-03-17 | “由于启动计算机时出现了页面文件配置问题,Windows 在你的计算...
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBWA8e8eJpz-YRatIrI9N7gg..
+   TXT: 目录 收起 前情 解决方案 参考文献 前情 如图，可以看见每次开机都会显示以下窗口 问题 解决方案 打开设置——系统——关于 步骤1 点击高级系统设置——...
+[6] sogou-zhihu | 2022-05-17 | 【零信任落地案例】厦门服云招商局零信任落地案例_知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXH4d_mPFfCqswMPCD1qKHQ..
+   TXT: 1方案背景数据中心承载的业务多种多样,早期数据中心的流量,80%为南北... 2020年发生了微盟删库重大恶意事件.在事件发生前,微盟已经有了一些 安全...
+[7] sogou-zhihu | 2024-01-13 | 我们做了个写论文解读的agent_知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBBrag3jwm43AAKt2bzL8-Jg..
+   TXT: 已经2024年了,该出现一个论文解读AI Agent了.尽管我们公司的主营业务不是做这块的,但,我们还是顺手做了这样一个agent,因为——我们公司的算法...
+[8] sogou-zhihu | 2023-10-23 | AI Agent万字长文总结 - 知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBF43xuBp3mNktU34pFxmb0w..
+   TXT: 下面介绍一些目前比较流行的AI Agent例子： AutoGPT： 其创新还是在 prompt 层面，通过更好的提示词来激发模型的能力，把更多原先需要通过代码来...
+[9] sogou-zhihu | 2024-02-06 | 详解AI Agent系列|万字长文详解（1）AI Agent到底是什么 - 知乎
+   URL: https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5NUAoelZQcapJ3D3nrMShw..
+   TXT: 我们来看一些具体的案例对比，以更好地阐明AI Agent所具有的能力 3.2.1 LLM vs AI Agent 我们将角色设为“An AI that finds the most relevant job postings ...
+[10] bing-html |  | AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全
+   URL: https://ai-bot.cn/
+   TXT: 16 小时之前 · AI工具集官网收录了国内外数百个AI工具，该导航网站包括AI写作工具、AI图像生成和背景移除、AI视频制作、AI音频转 …
+[11] bing-html |  | Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级
+   URL: https://www.kimi.com/
+   TXT: 全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …
+[12] bing-html |  | 即梦AI - 一站式AI创作平台
+   URL: https://jimeng.jianying.com/ai-tool/home/
+   TXT: 即梦AI是一个AI创作平台，可激发艺术创意、提升绘画和视频创作体验。 您可以利用AI智能，将想象变为现实。 即梦AI支持文字绘图 …
+[13] bing-html |  | 百度AI开放平台-全球领先的人工智能服务平台
+   URL: https://ai.baidu.com/
+   TXT: 百度AI开放平台提供全球领先的语音、图像、NLP等多项人工智能技术，开放对话式人工智能系统、智能驾驶系统两大行业生态，共 …
+[14] bing-html |  | 目前有哪些主流的AI？ - 知乎
+   URL: https://www.zhihu.com/question/591009674
+   TXT: 1、AI 写作类 ①ChatGPT： chat.openai.com 知名度最高的AI，最好用 ②Ntion AI： notion.ai 非常流畅好用的文档写作类工具 …
+[15] bing-html |  | 人工智能（智能科学与技术专业术语）_百度百科
+   URL: https://baike.baidu.com/item/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/9180
+   TXT: 人工智能的传说可以追溯到古 埃及，但随着1941年以来电子计算机的发展，技术已最终可以创造出机器智能，“人工智 …
+[16] bing-html |  | Sign in or create an account | Claude.ai
+   URL: https://claude.ai/
+   TXT: Log in to Claude or create an account to start using the web app online. Hand off tasks, write, analyze, and code with Anthropic’s AI …
+[17] bing-html | 2026-06-10 | Google AI Studio | Gemini API | Google AI for Developers
+   URL: https://ai.google.dev/aistudio?hl=zh-cn
+   TXT: 2026年6月10日 · Google AI Studio 是使用 Gemini（新一代多模态生成式 AI 模型系列）进行构建的最快捷方式。

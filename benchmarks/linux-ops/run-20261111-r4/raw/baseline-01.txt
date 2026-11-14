@@ -1,0 +1,11 @@
+通道: research.py --sources baidu-serp (SERP content 原文, 未改写)
+检索时间: 2026-11-11T08:47 (主查询: "Linux 运维工程师 日常工作流 痛点", baidu 子查询: "Linux 运维工程师 日常工作 痛点 告警")
+SERP title: 运维排查线上问题实战指南:从告警定位到根因恢复的完整方法论 - CSDN
+SERP url(百度跳转): http://www.baidu.com/link?url=aYfoRQbOhtOpWtUQRyQlI1Aqpzz1jqHZzGV2zoyqUG8DxxGM2a8DnnDUXc-S51H2tbMmEY2AixZxwu6oGO9-Va
+真实URL(302解析): https://www.csdn.net/detail/webblog_28955315/34526
+published_date: (空)
+craap tier: 4 (社区/低质)
+---- SERP content 原文 ----
+我刚工作那会儿,每天上班先手动敲top、free、df各一次,后来写了一个shell巡检脚本,SSH到每台机器跑一遍关键指标,超过阈值就告警,省了大量重复时间。 一个实用的巡检脚本,至少要覆盖CPU负载、内存使用率、磁盘空间、IO负载、关键进程存活状态、端口监听状态。我自己维护了一个版本,简化后大概是这样的结构: #!/bin/...
+---- 对应 claim ----
+c-baseline-01 (facet=主查询)

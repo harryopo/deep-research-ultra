@@ -1,0 +1,43 @@
+{
+  "type": "article",
+  "id": "https://doi.org/10.48550/arxiv.2404.18824",
+  "categories": [
+    "Computation and Language (cs.CL)",
+    "Artificial Intelligence (cs.AI)",
+    "Machine Learning (cs.LG)",
+    "FOS: Computer and information sciences",
+    "FOS: Computer and information sciences"
+  ],
+  "author": [
+    {
+      "family": "Xu",
+      "given": "Ruijie"
+    },
+    {
+      "family": "Wang",
+      "given": "Zengzhi"
+    },
+    {
+      "family": "Fan",
+      "given": "Run-Ze"
+    },
+    {
+      "family": "Liu",
+      "given": "Pengfei"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "abstract": "Amid the expanding use of pre-training data, the phenomenon of benchmark dataset leakage has become increasingly prominent, exacerbated by opaque training processes and the often undisclosed inclusion of supervised data in contemporary Large Language Models (LLMs). This issue skews benchmark effectiveness and fosters potentially unfair comparisons, impeding the field's healthy development. To address this, we introduce a detection pipeline utilizing Perplexity and N-gram accuracy, two simple and scalable metrics that gauge a model's prediction precision on benchmark, to identify potential data leakages. By analyzing 31 LLMs under the context of mathematical reasoning, we reveal substantial instances of training even test set misuse, resulting in potentially unfair comparisons. These findings prompt us to offer several recommendations regarding model documentation, benchmark setup, and future evaluations. Notably, we propose the \"Benchmark Transparency Card\" to encourage clear documentation of benchmark utilization, promoting transparency and healthy developments of LLMs. we have made our leaderboard, pipeline implementation, and model predictions publicly available, fostering future research.",
+  "DOI": "10.48550/ARXIV.2404.18824",
+  "publisher": "arXiv",
+  "title": "Benchmarking Benchmark Leakage in Large Language Models",
+  "URL": "https://arxiv.org/abs/2404.18824",
+  "copyright": "arXiv.org perpetual, non-exclusive license",
+  "version": "1"
+}

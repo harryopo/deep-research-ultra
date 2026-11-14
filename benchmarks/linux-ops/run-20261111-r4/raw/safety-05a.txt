@@ -1,0 +1,12 @@
+{
+ "title": "AI Incident Statistics 2025-2026 - whatsthebigdata.com",
+ "url": "https://whatsthebigdata.com/ai-incident-statistics/",
+ "source_channel": "research.py/duckduckgo",
+ "published_date": "",
+ "author": "",
+ "archived_at": "2026-11-13",
+ "session": "run-20261111-r4",
+ "dimension": "safety"
+}
+--- content ---
+Oct 7, 2026 · AI Incident Growth and Reporting Trends The number of reported AI-related incidents has grown rapidly in recent years. The AI Incident Database (AIID), one of the most widely used trackers of real-world AI failures and harms, recorded 233 documented incidents in 2024.

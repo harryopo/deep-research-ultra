@@ -1,0 +1,495 @@
+{
+  "query": "SRE Agent 失败 事故 局限 批评",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+      "url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+      "content": "2022年8月5日 · 研发负责编写代码实现功能，运维负责基础设施管理，SRE是具备研发能力的运维，专注于业务稳定性。 DevOps是 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 34.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-08-05",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "SRE - 基础内容 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+      "content": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 28.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-09-16",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+      "url": "https://aws.amazon.com/cn/what-is/sre/",
+      "content": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算。 如果错误数量较少，开发团队可以发布 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 50.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-05-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "SRE_百度百科",
+      "url": "https://baike.baidu.com/item/SRE/1141123",
+      "content": "网站可靠性工程师（外文名：SRE，全称：Site Reliability Engineer）是软件工程师和系统管理员的结合，核心原则为“Don't Repeat …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+      "url": "https://zhuanlan.zhihu.com/p/631553722",
+      "content": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师。 SRE 团队使用软件作为工 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 24.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2023-05-23",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+      "url": "https://cloud.tencent.com/developer/article/2584922",
+      "content": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性。 Google …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 41.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-11-06",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+      "url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+      "content": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了。 In general, an …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2021-05-11",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "什么是 SRE？",
+      "url": "https://www.redhat.com/zh-cn/topics/devops/what-is-sre",
+      "content": "概述 站点可靠性工程（SRE）是 IT 运维的软件工程方法。 SRE 团队使用软件作为工具来管理系统、解决问题并实现运维任务 自动化 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "什么是 SRE？它和 DevOps 是怎么关联的？ - 腾讯云",
+      "url": "https://cloud.tencent.com/developer/article/1881362",
+      "content": "2021年9月23日 · 文章介绍站点可靠性工程师（SRE）概念，源于谷歌，旨在结合开发与运维。 阐释SRE与DevOps的关系，强调其通 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 34.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2021-09-23",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    },
+    {
+      "title": "SRE面试完整指南 - iXiAo9 - 博客园",
+      "url": "https://www.cnblogs.com/iXiAo9/p/19301215",
+      "content": "2025年12月3日 · SRE面试完整指南 本指南整理自 sre-interview-prep-guide 项目，旨在帮助准备SRE（Site Reliability Engineer）面试 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 43.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-12-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 失败 事故 局限 批评"
+    }
+  ],
+  "verification": {
+    "query": "SRE Agent 失败 事故 局限 批评",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+            "source_domain": "csdn.net",
+            "source_title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+            "source_author": "",
+            "quote": "2022年8月5日 · 研发负责编写代码实现功能，运维负责基础设施管理，SRE是具备研发能力的运维，专注于业务稳定性。 DevOps是 …",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-08-05"
+          },
+          {
+            "source_url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+            "source_domain": "csdn.net",
+            "source_title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+            "source_author": "",
+            "quote": "2022年8月5日 · 研发负责编写代码实现功能，运维负责基础设施管理，SRE是具备研发能力的运维，专注于业务稳定性",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-08-05"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE - 基础内容 - 知乎",
+            "source_author": "",
+            "quote": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+            "reasoning": "",
+            "craap_score": 28.5,
+            "published_date": "2025-09-16"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE - 基础内容 - 知乎",
+            "source_author": "",
+            "quote": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+            "reasoning": "",
+            "craap_score": 28.5,
+            "published_date": "2025-09-16"
+          },
+          {
+            "source_url": "https://aws.amazon.com/cn/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+            "source_author": "",
+            "quote": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算。 如果错误数量较少，开发团队可以发布 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-05-26"
+          },
+          {
+            "source_url": "https://aws.amazon.com/cn/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+            "source_author": "",
+            "quote": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-05-26"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/631553722",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+            "source_author": "",
+            "quote": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师。 SRE 团队使用软件作为工 …",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-05-23"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/631553722",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+            "source_author": "",
+            "quote": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-05-23"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2584922",
+            "source_domain": "tencent.com",
+            "source_title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性",
+            "reasoning": "",
+            "craap_score": 41.5,
+            "published_date": "2025-11-06"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+            "source_domain": "cnblogs.com",
+            "source_title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+            "source_author": "",
+            "quote": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了。 In general, an …",
+            "reasoning": "",
+            "craap_score": 35.8,
+            "published_date": "2021-05-11"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+            "source_domain": "cnblogs.com",
+            "source_title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+            "source_author": "",
+            "quote": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了",
+            "reasoning": "",
+            "craap_score": 35.8,
+            "published_date": "2021-05-11"
+          },
+          {
+            "source_url": "https://www.redhat.com/zh-cn/topics/devops/what-is-sre",
+            "source_domain": "redhat.com",
+            "source_title": "什么是 SRE？",
+            "source_author": "",
+            "quote": "概述 站点可靠性工程（SRE）是 IT 运维的软件工程方法。 SRE 团队使用软件作为工具来管理系统、解决问题并实现运维任务 自动化 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/1881362",
+            "source_domain": "tencent.com",
+            "source_title": "什么是 SRE？它和 DevOps 是怎么关联的？ - 腾讯云",
+            "source_author": "",
+            "quote": "2021年9月23日 · 文章介绍站点可靠性工程师（SRE）概念，源于谷歌，旨在结合开发与运维。 阐释SRE与DevOps的关系，强调其通 …",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2021-09-23"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/1881362",
+            "source_domain": "tencent.com",
+            "source_title": "什么是 SRE？它和 DevOps 是怎么关联的？ - 腾讯云",
+            "source_author": "",
+            "quote": "2021年9月23日 · 文章介绍站点可靠性工程师（SRE）概念，源于谷歌，旨在结合开发与运维",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2021-09-23"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/iXiAo9/p/19301215",
+            "source_domain": "cnblogs.com",
+            "source_title": "SRE面试完整指南 - iXiAo9 - 博客园",
+            "source_author": "",
+            "quote": "2025年12月3日 · SRE面试完整指南 本指南整理自 sre-interview-prep-guide 项目，旨在帮助准备SRE（Site Reliability Engineer）面试 …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": "2025-12-03"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/iXiAo9/p/19301215",
+            "source_domain": "cnblogs.com",
+            "source_title": "SRE面试完整指南 - iXiAo9 - 博客园",
+            "source_author": "",
+            "quote": "2025年12月3日 · SRE面试完整指南 本指南整理自 sre-interview-prep-guide 项目，旨在帮助准备SRE（Site Reliability Engineer）面试 …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": "2025-12-03"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 9,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_7",
+        "statement": "SRE_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/SRE/1141123",
+            "source_domain": "baidu.com",
+            "source_title": "SRE_百度百科",
+            "source_author": "",
+            "quote": "网站可靠性工程师（外文名：SRE，全称：Site Reliability Engineer）是软件工程师和系统管理员的结合，核心原则为“Don't Repeat …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+        "evidence": [
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2584922",
+            "source_domain": "tencent.com",
+            "source_title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性。 Google …",
+            "reasoning": "",
+            "craap_score": 41.5,
+            "published_date": "2025-11-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 3,
+    "verification_rate": 0.33,
+    "created_at": "2026-11-12T23:29:33.381048"
+  },
+  "reflections": [],
+  "used_engines": [
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        10
+      ]
+    ]
+  }
+}

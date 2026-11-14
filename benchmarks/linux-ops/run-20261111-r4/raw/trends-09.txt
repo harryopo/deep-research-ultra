@@ -1,0 +1,17 @@
+[trends-raw-09] 通道: mcp webReader(webReader) 全文抓取 | URL: https://www.forbes.com/sites/robertszczerba/2026/07/07/why-40-of-agentic-ai-projects-may-be-canceled-by-2027/ | 标题: Why 40% Of Agentic AI Projects May Be Canceled By 2027（Forbes） | 发布: 2026-07-07，作者 Robert J. Szczerba | 抓取日期: 2026-11-13 | 性质: Forbes 署名评论文章（转述并解读 Gartner 预测与多项行业研究），tier 2
+以下为本次『』引文所依据的 webReader 返回 content 段落摘抄（原文照抄）：
+
+--- 开篇段 ---
+When Gartner put a hard number on agentic AI's coming reckoning last summer, it sounded like a warning about the future. A year later, it reads more like a description of the present. The forecast got passed around as proof that the agent boom was mostly hot air, which misses what actually kills these projects. The ones that fail rarely die because the models were too dumb to do the work. They die because companies turn agents loose without a success metric, without access to the right data, and without a plan for what happens when the thing goes sideways. The coming cancellation wave is a management problem wearing a technology costume.
+
+--- The Forecast Was Never About Bad Models 一节（原文照抄） ---
+When Gartner published that 40% figure in June 2025, it named three causes: escalating costs, unclear business value, and inadequate risk controls. Notice what's absent. Model capability didn't make the list, and none of the three failure modes the analysts flagged is something a smarter foundation model would fix. Drop GPT-6 into a project with no defined outcome and no owner, and all you get is a more eloquent failure.
+
+--- agent washing 段（原文照抄） ---
+The same analysis flagged something the vendor pitches don't advertise. Gartner estimated that of the thousands of companies claiming agentic capabilities, only about 130 were building anything that deserved the label. Much of the rest looked more like chatbots, robotic process automation, and assistants in new packaging. The industry even has a name for it now: agent washing. So before that reckoning reaches real projects, a chunk of the market is already counting work that was never agentic to begin with.
+
+--- Forrester 段（原文照抄） ---
+Forrester's 2026 assessment of the category, pointedly titled “Companies Are Chasing, Few Are Catching,” found roughly three-quarters of enterprises adopting agentic AI but only a sliver running it in real production. In the same firm's 2026 security survey, 49% of security decision-makers flagged agentic AI as a concern.
+
+--- 收束段 ---
+Gartner's forecast may well prove right, and it will get read as a verdict on the technology. That's the wrong reading. The agents that survive 2027 won't be the ones running the largest models. They'll be the ones with a number attached to their job and a name on the override switch.

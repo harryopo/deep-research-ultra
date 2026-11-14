@@ -1,0 +1,896 @@
+{
+  "query": "AIOps 落地 失败 挑战 不足",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AIOps 落地失败复盘:多数团队智能化运维踩过的相同坑-腾讯云开发者社区-腾讯云",
+      "url": "http://www.baidu.com/link?url=EniByD3n89HLWyOce1eMEhSs4ElaeQ40DuUMX-h8T7VggBW0tzxGT0gixdFDd5-Xb4vV8jjkgzscZoyXJqaGXa",
+      "content": "2026年7月20日我们单纯依靠通用大模型的通用能力,直接对接企业私有化业务场景,完全忽略了企业运维数据的私有化、定制化属性,这也是所有AIOps落地失败的根本核心。 三、深度复盘:多数团队通用的AIOps落地深坑 结合本次失败项目和行业多个案例,我整理出四个运维团队最容易踩、危害最大的共性问题,也是AIOps落地成功率极低的核心原因,每一个坑都",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-20",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "AIOps落地面临的困难有哪些?-CSDN博客",
+      "url": "http://www.baidu.com/link?url=Vum-sBCNpDcuec92nMrRpTDSE2Rt-cfoiS6RuAN421JVNkmfNqXTwhxJUrPbfh5LlJ937h39xY3fepKZwrYz1RWtZw3ioK5pE4RYaJXrOgi",
+      "content": "2025年12月2日3.成熟度不足 Gar",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 36.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 45.0,
+        "purpose": 70.0,
+        "total": 37.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-12-02",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "AIOps落地2026:大模型驱动智能运维的真实进展与误区解析_IT运维_IT资讯-中培伟业官网",
+      "url": "http://www.baidu.com/link?url=deAFi51Xl2fUSoJ0ImW7EN0_e8tlAqyogfU6_X03Q6rZ0oTlIrf7kK_jn_lY0gZBnay0JUjcovzZVlXyRsA6zK",
+      "content": "2026年5月18日然而,跳过基础数据治理、直接追求AI魔法的思路,正在成为AIOps落地失败的新型陷阱。 2026年IDC的AIOps落地调研显示,在宣称「已应用AIOps」的企业中,真正实现「AI驱动的自动化闭环处置」的比例不到15%,大多数企业停留在「AI辅助告警研判」(人工仍是决策主体)或「智能报表和可视化」(仅提升了运维可视性)阶段。这一数据揭...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 47.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 46.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-05-18",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "大模型在AIOPS落地的主要阻碍是什么? - 墨天轮",
+      "url": "http://www.baidu.com/link?url=_Zfdzl4ZaVypHSP5tEEp1_0pBqNKPKtMY97YjWakafF-kTsAHSVtm2qFrZQEPyyEGeVI4sR9GfWRSsjOKGOAK_",
+      "content": "",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 32.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 30.0,
+        "purpose": 70.0,
+        "total": 28.4,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2023-12-18",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "AIOps落地难在何处?-ZOL问答",
+      "url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuXNWEN_-V1OIGpKBbPgsLaLaI2jPpzab7FZHhDsjF8PY",
+      "content": "当前AIOps落地面临两大核心挑战。首要难点在于建模——即算法能力与业务场景的深度耦合。同一算法在告警压缩...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 43.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "清华教授裴丹:大模型与智能运维的融合|清华大学|AI|智能体|工具|数据_新浪新闻",
+      "url": "http://www.baidu.com/link?url=FiK-yZaxzKt-W1vN4_sdUjUDN_IZFCqJYNTbjzAdWtwaHdIUz6l2Or_iU7fA0UZBKMFnaXBScfJ8MuoA9QmR8wU41M18TOBicyyTKwnFZvW",
+      "content": "",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 30.0,
+        "purpose": 70.0,
+        "total": 17.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2023-12-08",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "AIOps干货FAQ|智慧运维落地三大核心问题解答",
+      "url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuYsqfFu9MiCrlOtb0WT9i4o-VQN_TL4tB5etKbD8XVAphVWkq_yOUzUap_u5UTRAWQTsa4_kVI0uErHhMgRSwe3",
+      "content": "",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 32.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 30.0,
+        "purpose": 70.0,
+        "total": 34.4,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-31",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "AIOPS落地难?如何解决运维不准问题?",
+      "url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuYsqfFu9MiCrlOtb0WT9i4md-bj5IZzcwPEQzeVsmV7kJftxvMSitN0rlrsD_4n1EiwSHceACGKaPOFTyPEtNSK",
+      "content": "",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 32.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 30.0,
+        "purpose": 70.0,
+        "total": 32.9,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-11-13",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "从工具堆叠到一体化运维:破解AIOps落地“最后一公里”难题-CSDN博客",
+      "url": "http://www.baidu.com/link?url=Vum-sBCNpDcuec92nMrRpTDSE2Rt-cfoiS6RuAN421IEdN_WKfSUKYTi5AqcvP2B6rZq60Ceryxf96iCjH1Di2iGbxsVzn02Z7o1P-8l-ce",
+      "content": "4天前本文深入剖析AIOps落地难的根源,指出工具堆叠导致的数据孤岛、告警噪声与组织割裂是“最后一公里”失效主因。提出以统一数据模型为基石,构建可观测性底座、场景化智能分析引擎与自动化处置闭环的一体化架构。强调数据治理优先于算法调优,主张分步实施:先减法盘点、再建模打标、三做端到端小闭环、四推组织流程协同、五建量...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 42.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-11-08",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "aiops-challenge比赛简单总结",
+      "url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuYsqfFu9MiCrlOtb0WT9i4pIBx8h9bQAYg2RpW729ToZU1iIb4NBGZIbVot6vJma1OSEV7WO3HJ7UW8oLHg8RQ3",
+      "content": "",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 30.0,
+        "purpose": 70.0,
+        "total": 19.2,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2024-12-30",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 失败 挑战 不足"
+    },
+    {
+      "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+      "content": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-17",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+      "url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+      "content": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径。 重点涵盖 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-03-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "睿象云-智能运维管理平台-智能运维系统-自动化运维性能 ...",
+      "url": "https://aiops.com/",
+      "content": "2026年10月16日 · 联系我们 公司介绍 Cloud Alert 交流群 CPT&CT 交流群 友情链接 问询邮箱 info@aiops.com 400-151-0800 028 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 27.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-16",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "国际AIOps挑战赛",
+      "url": "https://competition.aiops.cn/",
+      "content": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 55.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-06-08",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "从概念到落地：2026年AIOps实战观察与思考_aiops2026 ...",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "content": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-07-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "AIOps 智能运维：从“人肉救火”到“数据驱动”的运维体系升级 ...",
+      "url": "https://cloud.tencent.com/developer/article/2778991",
+      "content": "5 天之前 · AIOps用数据与算法将运维从被动响应转向主动预测，解决告警风暴、阈值僵化、经验流失三大痛点。本文解析动态基线异 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 47.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "AIOps 解决方案 | IBM",
+      "url": "https://www.ibm.com/cn-zh/solutions/aiops",
+      "content": "4 天之前 · IBM 的 AIOps 解决方案组合提供最完整且综合程度最高的其中一套模块化自动化技术。 客户通过使用我们的 AI 驱动解决方 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 47.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "什么是 AIOps？ | Oracle 中国",
+      "url": "https://www.oracle.com/cn/artificial-intelligence/aiops/",
+      "content": "2026年11月3日 · AIOps 能有效减少停机时间、控制成本并提高服务的可靠性与安全性。 AIOps 系统无需等待员工或客户报告问题，而 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-11-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "AIOps系列 | 基础理论学习-腾讯云开发者社区-腾讯云",
+      "url": "https://cloud.tencent.com/developer/article/2536951",
+      "content": "2025年7月2日 · 文章介绍从精益、敏捷、DevOps到AIOps的知识，阐述各理念特点及联系，探讨大模型对AIOps的影响，包括优势、 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 55.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-07-02",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    },
+    {
+      "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+      "url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+      "content": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-22",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps implementation failure challenges"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 落地 失败 挑战 不足",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AIOps 落地失败复盘:多数团队智能化运维踩过的相同坑-腾讯云开发者社区-腾讯云",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=EniByD3n89HLWyOce1eMEhSs4ElaeQ40DuUMX-h8T7VggBW0tzxGT0gixdFDd5-Xb4vV8jjkgzscZoyXJqaGXa",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps 落地失败复盘:多数团队智能化运维踩过的相同坑-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月20日我们单纯依靠通用大模型的通用能力,直接对接企业私有化业务场景,完全忽略了企业运维数据的私有化、定制化属性,这也是所有AIOps落地失败的根本核心。 三、深度复盘:多数团队通用的AIOps落地深坑 结合本次失败项目和行业多个案例,我整理出四个运维团队最容易踩、危害最大的共性问题,也是AIOps落地成功率极低的核心原因,每一个坑都",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": "2026-07-20"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=EniByD3n89HLWyOce1eMEhSs4ElaeQ40DuUMX-h8T7VggBW0tzxGT0gixdFDd5-Xb4vV8jjkgzscZoyXJqaGXa",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps 落地失败复盘:多数团队智能化运维踩过的相同坑-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月20日我们单纯依靠通用大模型的通用能力,直接对接企业私有化业务场景,完全忽略了企业运维数据的私有化、定制化属性,这也是所有AIOps落地失败的根本核心",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": "2026-07-20"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=Vum-sBCNpDcuec92nMrRpTDSE2Rt-cfoiS6RuAN421JVNkmfNqXTwhxJUrPbfh5LlJ937h39xY3fepKZwrYz1RWtZw3ioK5pE4RYaJXrOgi",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps落地面临的困难有哪些?-CSDN博客",
+            "source_author": "",
+            "quote": "2025年12月2日3.成熟度不足 Gar",
+            "reasoning": "",
+            "craap_score": 37.2,
+            "published_date": "2025-12-02"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=Vum-sBCNpDcuec92nMrRpTDSE2Rt-cfoiS6RuAN421JVNkmfNqXTwhxJUrPbfh5LlJ937h39xY3fepKZwrYz1RWtZw3ioK5pE4RYaJXrOgi",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps落地面临的困难有哪些?-CSDN博客",
+            "source_author": "",
+            "quote": "2025年12月2日3",
+            "reasoning": "",
+            "craap_score": 37.2,
+            "published_date": "2025-12-02"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=deAFi51Xl2fUSoJ0ImW7EN0_e8tlAqyogfU6_X03Q6rZ0oTlIrf7kK_jn_lY0gZBnay0JUjcovzZVlXyRsA6zK",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps落地2026:大模型驱动智能运维的真实进展与误区解析_IT运维_IT资讯-中培伟业官网",
+            "source_author": "",
+            "quote": "2026年5月18日然而,跳过基础数据治理、直接追求AI魔法的思路,正在成为AIOps落地失败的新型陷阱。 2026年IDC的AIOps落地调研显示,在宣称「已应用AIOps」的企业中,真正实现「AI驱动的自动化闭环处置」的比例不到15%,大多数企业停留在「AI辅助告警研判」(人工仍是决策主体)或「智能报表和可视化」(仅提升了运维可视性)阶段。这一数据揭...",
+            "reasoning": "",
+            "craap_score": 46.6,
+            "published_date": "2026-05-18"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=deAFi51Xl2fUSoJ0ImW7EN0_e8tlAqyogfU6_X03Q6rZ0oTlIrf7kK_jn_lY0gZBnay0JUjcovzZVlXyRsA6zK",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps落地2026:大模型驱动智能运维的真实进展与误区解析_IT运维_IT资讯-中培伟业官网",
+            "source_author": "",
+            "quote": "2026年5月18日然而,跳过基础数据治理、直接追求AI魔法的思路,正在成为AIOps落地失败的新型陷阱",
+            "reasoning": "",
+            "craap_score": 46.6,
+            "published_date": "2026-05-18"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=deAFi51Xl2fUSoJ0ImW7EN0_e8tlAqyogfU6_X03Q6rZ0oTlIrf7kK_jn_lY0gZBnay0JUjcovzZVlXyRsA6zK",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps落地2026:大模型驱动智能运维的真实进展与误区解析_IT运维_IT资讯-中培伟业官网",
+            "source_author": "",
+            "quote": "2026年IDC的AIOps落地调研显示,在宣称「已应用AIOps」的企业中,真正实现「AI驱动的自动化闭环处置」的比例不到15%,大多数企业停留在「AI辅助告警研判」(人工仍是决策主体)或「智能报表和可视化」(仅提升了运维可视性)阶段",
+            "reasoning": "",
+            "craap_score": 46.6,
+            "published_date": "2026-05-18"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=_Zfdzl4ZaVypHSP5tEEp1_0pBqNKPKtMY97YjWakafF-kTsAHSVtm2qFrZQEPyyEGeVI4sR9GfWRSsjOKGOAK_",
+            "source_domain": "baidu.com",
+            "source_title": "大模型在AIOPS落地的主要阻碍是什么? - 墨天轮",
+            "source_author": "",
+            "quote": "",
+            "reasoning": "",
+            "craap_score": 28.4,
+            "published_date": "2023-12-18"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuXNWEN_-V1OIGpKBbPgsLaLaI2jPpzab7FZHhDsjF8PY",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps落地难在何处?-ZOL问答",
+            "source_author": "",
+            "quote": "当前AIOps落地面临两大核心挑战。首要难点在于建模——即算法能力与业务场景的深度耦合。同一算法在告警压缩...",
+            "reasoning": "",
+            "craap_score": 34.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=FiK-yZaxzKt-W1vN4_sdUjUDN_IZFCqJYNTbjzAdWtwaHdIUz6l2Or_iU7fA0UZBKMFnaXBScfJ8MuoA9QmR8wU41M18TOBicyyTKwnFZvW",
+            "source_domain": "baidu.com",
+            "source_title": "清华教授裴丹:大模型与智能运维的融合|清华大学|AI|智能体|工具|数据_新浪新闻",
+            "source_author": "",
+            "quote": "",
+            "reasoning": "",
+            "craap_score": 17.0,
+            "published_date": "2023-12-08"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuYsqfFu9MiCrlOtb0WT9i4o-VQN_TL4tB5etKbD8XVAphVWkq_yOUzUap_u5UTRAWQTsa4_kVI0uErHhMgRSwe3",
+            "source_domain": "baidu.com",
+            "source_title": "AIOps干货FAQ|智慧运维落地三大核心问题解答",
+            "source_author": "",
+            "quote": "",
+            "reasoning": "",
+            "craap_score": 34.4,
+            "published_date": "2026-07-31"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuYsqfFu9MiCrlOtb0WT9i4md-bj5IZzcwPEQzeVsmV7kJftxvMSitN0rlrsD_4n1EiwSHceACGKaPOFTyPEtNSK",
+            "source_domain": "baidu.com",
+            "source_title": "AIOPS落地难?如何解决运维不准问题?",
+            "source_author": "",
+            "quote": "",
+            "reasoning": "",
+            "craap_score": 32.9,
+            "published_date": "2025-11-13"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=Vum-sBCNpDcuec92nMrRpTDSE2Rt-cfoiS6RuAN421IEdN_WKfSUKYTi5AqcvP2B6rZq60Ceryxf96iCjH1Di2iGbxsVzn02Z7o1P-8l-ce",
+            "source_domain": "baidu.com",
+            "source_title": "从工具堆叠到一体化运维:破解AIOps落地“最后一公里”难题-CSDN博客",
+            "source_author": "",
+            "quote": "4天前本文深入剖析AIOps落地难的根源,指出工具堆叠导致的数据孤岛、告警噪声与组织割裂是“最后一公里”失效主因。提出以统一数据模型为基石,构建可观测性底座、场景化智能分析引擎与自动化处置闭环的一体化架构。强调数据治理优先于算法调优,主张分步实施:先减法盘点、再建模打标、三做端到端小闭环、四推组织流程协同、五建量...",
+            "reasoning": "",
+            "craap_score": 42.0,
+            "published_date": "2026-11-08"
+          },
+          {
+            "source_url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+            "source_domain": "huawei.com",
+            "source_title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+            "source_author": "",
+            "quote": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-06-17"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+            "source_domain": "csdn.net",
+            "source_title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+            "source_author": "",
+            "quote": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径。 重点涵盖 …",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-03-03"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+            "source_domain": "csdn.net",
+            "source_title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+            "source_author": "",
+            "quote": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-03-03"
+          },
+          {
+            "source_url": "https://aiops.com/",
+            "source_domain": "aiops.com",
+            "source_title": "睿象云-智能运维管理平台-智能运维系统-自动化运维性能 ...",
+            "source_author": "",
+            "quote": "2026年10月16日 · 联系我们 公司介绍 Cloud Alert 交流群 CPT&CT 交流群 友情链接 问询邮箱 info@aiops.com 400-151-0800 028 …",
+            "reasoning": "",
+            "craap_score": 52.6,
+            "published_date": "2026-10-16"
+          },
+          {
+            "source_url": "https://aiops.com/",
+            "source_domain": "aiops.com",
+            "source_title": "睿象云-智能运维管理平台-智能运维系统-自动化运维性能 ...",
+            "source_author": "",
+            "quote": "2026年10月16日 · 联系我们 公司介绍 Cloud Alert 交流群 CPT&CT 交流群 友情链接 问询邮箱 info@aiops",
+            "reasoning": "",
+            "craap_score": 52.6,
+            "published_date": "2026-10-16"
+          },
+          {
+            "source_url": "https://competition.aiops.cn/",
+            "source_domain": "aiops.cn",
+            "source_title": "国际AIOps挑战赛",
+            "source_author": "",
+            "quote": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": "2025-06-08"
+          },
+          {
+            "source_url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+            "source_domain": "csdn.net",
+            "source_title": "从概念到落地：2026年AIOps实战观察与思考_aiops2026 ...",
+            "source_author": "",
+            "quote": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-07-12"
+          },
+          {
+            "source_url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+            "source_domain": "csdn.net",
+            "source_title": "从概念到落地：2026年AIOps实战观察与思考_aiops2026 ...",
+            "source_author": "",
+            "quote": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-07-12"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2778991",
+            "source_domain": "tencent.com",
+            "source_title": "AIOps 智能运维：从“人肉救火”到“数据驱动”的运维体系升级 ...",
+            "source_author": "",
+            "quote": "5 天之前 · AIOps用数据与算法将运维从被动响应转向主动预测，解决告警风暴、阈值僵化、经验流失三大痛点。本文解析动态基线异 …",
+            "reasoning": "",
+            "craap_score": 47.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/solutions/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "AIOps 解决方案 | IBM",
+            "source_author": "",
+            "quote": "4 天之前 · IBM 的 AIOps 解决方案组合提供最完整且综合程度最高的其中一套模块化自动化技术。 客户通过使用我们的 AI 驱动解决方 …",
+            "reasoning": "",
+            "craap_score": 47.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.oracle.com/cn/artificial-intelligence/aiops/",
+            "source_domain": "oracle.com",
+            "source_title": "什么是 AIOps？ | Oracle 中国",
+            "source_author": "",
+            "quote": "2026年11月3日 · AIOps 能有效减少停机时间、控制成本并提高服务的可靠性与安全性",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-11-03"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2536951",
+            "source_domain": "tencent.com",
+            "source_title": "AIOps系列 | 基础理论学习-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年7月2日 · 文章介绍从精益、敏捷、DevOps到AIOps的知识，阐述各理念特点及联系，探讨大模型对AIOps的影响，包括优势、 …",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": "2025-07-02"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2536951",
+            "source_domain": "tencent.com",
+            "source_title": "AIOps系列 | 基础理论学习-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年7月2日 · 文章介绍从精益、敏捷、DevOps到AIOps的知识，阐述各理念特点及联系，探讨大模型对AIOps的影响，包括优势、 …",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": "2025-07-02"
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件 …",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-10-22"
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)？ | IBM",
+            "source_author": "",
+            "quote": "2026年10月22日 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-10-22"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 19,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+        "evidence": [
+          {
+            "source_url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+            "source_domain": "huawei.com",
+            "source_title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+            "source_author": "",
+            "quote": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-06-17"
+          },
+          {
+            "source_url": "https://www.oracle.com/cn/artificial-intelligence/aiops/",
+            "source_domain": "oracle.com",
+            "source_title": "什么是 AIOps？ | Oracle 中国",
+            "source_author": "",
+            "quote": "2026年11月3日 · AIOps 能有效减少停机时间、控制成本并提高服务的可靠性与安全性。 AIOps 系统无需等待员工或客户报告问题，而 …",
+            "reasoning": "",
+            "craap_score": 57.0,
+            "published_date": "2026-11-03"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_14",
+        "statement": "aiops-challenge比赛简单总结",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=7uygpyU0M-ZnZwk71GFtuYsqfFu9MiCrlOtb0WT9i4pIBx8h9bQAYg2RpW729ToZU1iIb4NBGZIbVot6vJma1OSEV7WO3HJ7UW8oLHg8RQ3",
+            "source_domain": "baidu.com",
+            "source_title": "aiops-challenge比赛简单总结",
+            "source_author": "",
+            "quote": "",
+            "reasoning": "",
+            "craap_score": 19.2,
+            "published_date": "2024-12-30"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_21",
+        "statement": "国际AIOps挑战赛",
+        "evidence": [
+          {
+            "source_url": "https://competition.aiops.cn/",
+            "source_domain": "aiops.cn",
+            "source_title": "国际AIOps挑战赛",
+            "source_author": "",
+            "quote": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": "2025-06-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 20,
+    "total_claims": 4,
+    "verification_rate": 0.5,
+    "created_at": "2026-11-12T23:51:53.483167"
+  },
+  "reflections": [],
+  "used_engines": [
+    "baidu-serp",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 2,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "baidu-serp",
+        2
+      ]
+    ]
+  }
+}

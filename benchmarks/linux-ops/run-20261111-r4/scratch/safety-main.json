@@ -1,0 +1,797 @@
+{
+  "query": "AI Agent 运维 自治 安全 风险 责任",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Fully Autonomous AI Agents Should Not be Developed",
+      "url": "http://arxiv.org/abs/2502.02649",
+      "content": "This paper argues that fully autonomous AI agents should not be developed. In support of this position, we build from prior scientific literature and current product marketing to delineate different AI agent levels and detail the ethical values at play in each, documenting trade-offs in potential benefits and risks. Our analysis reveals that risks to people increase with the autonomy of a system: The more control a user cedes to an AI agent, the more risks to people arise. Particularly concerning are safety risks, which affect human life and impact further values.\n[Concepts] Computer science, Artificial intelligence\n[Cited by 98]",
+      "source": "openalex",
+      "score": 0.98,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 62.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 82.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-02-04",
+      "author": "Margaret Mitchell; Avijit Ghosh; Alexandra Sasha Luccioni; Giada Pistilli",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Autonomous System Vulnerability Remediation: A Survey of Agentic AI, Reinforcement Learning, Benchmarks, and Operational Safety",
+      "url": "https://doi.org/10.21203/rs.3.rs-9932577/v1",
+      "content": "Abstract Autonomous vulnerability remediation is moving from static playbooks and human-led patch queues to agents that can reason about system state, select defensive actions, make changes, and verify that risk has been reduced without operational failures. This survey reviews this emerging area for enterprise, cloud, network, container, and operating-system environments. We screened a corpus of 470 records using PICOS criteria that emphasized system-level vulnerabilities, LLM or agentic AI interventions, remediation execution, comparative or empirical outcomes, and publication quality. We also explored research on LLM-based infrastructure-as-code repair, autonomous cyber-defense benchmarks, agentic SOAR, reinforcement-learning patch optimization, and real-system remediation benchmarks. As this field is emerging the evidence base remains small, but it is coherent enough to survey. We organize the literature into six streams: LLM-based configuration and IaC remediation; autonomous cyber-defense agents in cyber ranges; reinforcement-learning vulnerability and patch management; agentic SOAR and self-healing operations; traditional patch automation and human practice; and benchmark infrastructure. Across these streams, five recurring themes define the field: state acquisition, policy and knowledge grounding, planning, guarded execution, and post-action verification. We then formalize autonomous system repair as a closed-loop task model that separates observation, diagnosis, action synthesis, safety gating, execution, verification, rollback, and evidence capture. The main research gaps lie in model capabilities, safety envelopes, rollback semantics, benchmark realism, service regression testing, evaluation comparability, and accountability for actions that change production systems.\n[Concepts] Vulnerability (computing), Computer science, Action (physics), Risk analysis (engineering), Computer security\n[Cited by 1]",
+      "source": "openalex",
+      "score": 0.01,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 72.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 90.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-14",
+      "author": "Abanisenioluwa Orojo; Webster Elumelu; Emmanuelli El-Mahmoud; Erika Leal",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Governing What the EU AI Act Excludes: Accountability for Autonomous AI Agents in Smart City Critical Infrastructure",
+      "url": "https://arxiv.org/abs/2605.01091",
+      "content": "When a traffic signal controller adjusts green phases and a grid manager curtails power on the same corridor, each system may comply with its own obligations. The resident who suffers the combined effect has no single authority to hold accountable and, under the EU AI Act, limited means to obtain an explanation. Annex III, point 2 excludes safety-component AI in critical infrastructure from Article 86 explanation rights and Article 27 fundamental-rights impact assessment. Provider and deployer duties under Articles 9-15 still apply, and residual pathways under the GDPR, NIS2, and tortious liability offer partial coverage. The Act's principal resident-facing accountability instruments are nonetheless narrowed for the autonomous infrastructure systems most likely to interact across agencies. The paper traces this accountability deficit through four residual pathways (GDPR Article 22, GDPR transparency obligations, tortious liability, and NIS2) and shows that each is structurally bounded by individual-controller, individual-decision scope. As a governance response, it presents AgentGov-SC, a three-layer architecture (Agent, Orchestration, City) specifying 25 governance measures with bidirectional traceability to the EU AI Act, ISO/IEC 42001, and the NIST AI Risk Management Framework. Five conflict resolution rules and an autonomy-calibrated activation model complete the design. A scenario analysis traces governance activation through a multi-agent corridor cascade involving three documented UAE smart-city systems, with a contrasting single-system scenario confirming proportional activation. The paper contributes a regulatory gap analysis and governance architecture for an increasingly important class of urban AI deployment that existing frameworks treat as bounded and isolated.\n[Concepts] Accountability, Corporate governance, Transparency (behavior), Liability, Computer security\n[Cited by 3]",
+      "source": "openalex",
+      "score": 0.03,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 91.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-01",
+      "author": "Talal Ashraf Butt; Muhammad Iqbal; Razi Iqbal",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Accountable Agents - Declarative Control Architecture for Operational AI Systems",
+      "url": "https://doi.org/10.5281/zenodo.20324254",
+      "content": "Accountable Agents: Declarative Control Architecture for Operational AI Systems introduces a proposed architectural class of generative AI systems designed for environments in which model outputs may trigger tool use, workflow execution, state changes, external communication or organizational commitments. The paper argues that the central challenge of agentic AI is not autonomy itself, but accountable transition: the architectural control of when generative reasoning may become consequential action. While current agentic AI systems often focus on planning, tool use, memory and task decomposition, Accountable Agents shift the focus toward declared authority, external validation, verification before commit, final-state logic and auditability. Building on Declarative AI Architecture, the paper extends the principle of externalizing system logic from knowledge representation to operational authority. Declarative AI Architecture externalizes knowledge; Accountable Agents externalize authority. The proposed architecture defines agents not as free autonomous entities, but as declaratively configured operational roles governed by role artifacts, control artifacts, action classes, verification gates, reliability assessments, validator governance, commit boundaries and action provenance structures. The paper introduces core concepts such as the Operational Boundary Problem, the hidden authority problem, commit boundaries, multi-dimensional action classification, external validation, validator governance, architectural invariants, non-decision states and Operational Authority Governance. It also provides illustrative YAML-style artifacts, governance matrices, implementation risks and domain examples for healthcare, finance, legal, HR, industrial operations, public administration and cybersecurity. The contribution of the paper is to reframe agent safety from behavioral alignment alone to operational accountability. Safe agents are not merely better prompted, more aligned or more autonomous agents. They are systems that can demonstrate when they may act, when they must not act and when accountability requires restraint.\n[Concepts] Computer science, Software engineering, Knowledge representation and reasoning, Correctness, Commit",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 64.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 75.0,
+        "total": 86.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-21",
+      "author": "Thomas Gessler",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Who is the 'I' in AI? Establishing Decentralized Identity and Accountability for Autonomous Agents",
+      "url": "https://arxiv.org/abs/2610.17126",
+      "content": "The rapid proliferation of autonomous AI agents in decentralized ecosystems challenges existing identity paradigms. While human identity is traditionally anchored in biological and/or self-asserted attributes and government credentials, AI agents lack a standardized definition of selfhood, creating critical gaps in trust and accountability. This paper introduces a novel framework for establishing Decentralized AI Identity rooted in Self-sovereign identity (SSI) principles. We propose a formal model that clearly distinguishes human users and AI agents, enabling distinct verification logic for each class while maintaining a unified identity calculus. The central to our contribution is the ABCD Framework, a multi-layered approach to agent identification and verification: (A) Algorithmic Fingerprint, which binds the identity to static model architectures and provenance; (B) Behavioural Fingerprint, which verifies dynamic performance metrics over time; (C) Cryptographic Identity, which anchors the agent via Decentralized Identifiers (DIDs) and (D) Delegation, which cryptographically binds agent actions to respective human accountability. By orthogonalizing these dimensions, we model how systems can enforce granular trust policies ranging from simple authentication to complex liability assignment, thereby solving the black box identity problem in the autonomous economic activities of AI agents.\n[Concepts] Identity (music), Computer science, Identifier, Accountability, Identification (biology)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 59.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 70.0,
+        "purpose": 75.0,
+        "total": 86.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-12",
+      "author": "Ahammod Munim Ramil; Khalid Al Kafi; M. A. Abdullahis Sany; Muktadirul Islam Nibir; Md Yeasin Ali; Mohammad Zavid Parvez; Md Sadek Ferdous",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Enhancing Safety in Autonomous Maritime Transportation Systems with Real-Time AI Agents",
+      "url": "https://doi.org/10.3390/app15094986",
+      "content": "The maritime transportation sector is undergoing a profound shift with the emergence of autonomous vessels powered by real-time artificial intelligence (AI) agents. This article investigates the pivotal role of these agents in enhancing the safety, efficiency, and sustainability of autonomous maritime systems. Following a structured literature review, we examine the architecture of real-time AI agents, including sensor integration, communication systems, and computational infrastructure. We distinguish maritime AI agents from conventional systems by emphasizing their specialized functions, real-time processing demands, and resilience in dynamic environments. Key safety mechanisms—such as collision avoidance, anomaly detection, emergency coordination, and fail-safe operations—are analyzed to demonstrate how AI agents contribute to operational reliability. The study also explores regulatory compliance, focusing on emission control, real-time monitoring, and data governance. Implementation challenges, including limited onboard computational power, legal and ethical constraints, and interoperability issues, are addressed with practical solutions such as edge AI and modular architectures. Finally, the article outlines future research directions involving smart port integration, scalable AI models, and emerging technologies like federated and explainable AI. This work highlights the transformative potential of AI agents in advancing autonomous maritime transportation.\n[Concepts] Computer science, Transport engineering, Engineering\n[Cited by 45]",
+      "source": "openalex",
+      "score": 0.45,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 64.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 85.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-04-30",
+      "author": "Irmina Durlik; Tymoteusz I. Miller; Ewelina Kostecka; Polina Kozlovska; Wojciech Ślączka",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Behavioral Governance for Autonomous AI Agents: The AgentBound Framework",
+      "url": "https://arxiv.org/abs/2606.30970",
+      "content": "Autonomous AI agents increasingly perform consequential actions on behalf of human principals, including financial transactions, external communications, and enterprise workflows. Existing agent infrastructure relies on identity federation and delegated authorization to authenticate workloads and control resource access, but it cannot determine whether an authorized action should be executed under the current behavioral and operational context. We present AgentBound, a runtime governance framework that provides verifiable behavioral oversight for autonomous AI agents. AgentBound evaluates each proposed action using three independent authorities: delegated authorization, owner-signed behavioral constitutions, and site action contracts. Their judgments are conservatively composed through a formal decision model to determine whether an action should be permitted, reviewed, or denied before execution. To provide accountability, AgentBound generates cryptographically verifiable governance receipts that bind every action to the exact delegation, policy, and semantic artifacts governing the decision, enabling independent replay verification and policy provenance. The framework also introduces standing delegation for long-running agents, allowing periodic workloads to operate under continuously refreshed governance policies while preserving revocability and bounded authority. We present the formal foundation, system architecture, governance receipt protocol, and AgentBound-Bench, a benchmark framework for evaluating governance correctness, authority composition, and accountability. Rather than replacing model alignment, AgentBound complements it by providing a deterministic governance layer between authorization and execution, transforming governance from a process that must be trusted into one that can be independently verified.\n[Concepts] Verifiable secret sharing, Delegation, Computer security, Corporate governance, Computer science\n[Cited by 13]",
+      "source": "openalex",
+      "score": 0.13,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 87.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-06-29",
+      "author": "Anuj Kaul; Qianlong Lan; Pranay Gupta",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Autonomous AI Agents in Enterprise CRM: Architecture, Governance, and Operational Safety",
+      "url": "https://doi.org/10.52783/jisem.v11i2s.14537",
+      "content": "Enterprise Customer Relationship Management platforms are undergoing a fundamental transformation from passive systems of record into intelligent systems capable of autonomous decision execution across sales, service, and marketing functions. Deterministic rule engines and scripted workflow automation, which have historically formed the backbone of CRM operational efficiency, exhibit structural limitations when confronted with the contextually complex, multi-signal decision environments characteristic of large-scale B2B enterprises. The emergence of large language model-based agentic frameworks has introduced a qualitatively different automation paradigm, enabling systems to reason over unstructured inputs, decompose complex objectives into executable action sequences, and adapt dynamically to intermediate outcomes in ways that rule-based predecessors cannot replicate. However, deploying such agents within mission-critical enterprise environments introduces significant challenges related to governance, explainability, regulatory compliance, and operational safety that existing agent frameworks do not adequately address. This article proposes a comprehensive reference architecture for integrating autonomous AI agents within enterprise CRM platforms, organized across four interdependent layers encompassing agent orchestration, policy enforcement, human-in-the-loop oversight, and auditable execution substrate. A bounded autonomy model is introduced to calibrate agent operational latitude through dynamic trust scoring and risk-based escalation mechanisms, enabling organizations to balance autonomous efficiency with institutional accountability. Governance components, including explainability logging, prompt versioning, and compliance-aware data access controls, are embedded as foundational design constraints to satisfy regulatory obligations common in regulated industry environments. A production deployment within a global B2B enterprise environment validates the architectural framework, demonstrating measurable improvements in lead qualification cycle time, opportunity win rates, customer communication response rates and operational cost efficiency while maintaining full compliance with applicable data protection requirements. Hybrid human-agent workflow benchmarking confirms substantial efficiency gains compared to traditional rule-based automation without compromising human control or auditability. The architectural principles introduced in this article are generalizable across large-scale SaaS platforms beyond the Salesforce implementation context, providing a replicable blueprint for trustworthy autonomous AI adoption in mission-critical enterprise business systems.\n[Concepts] Computer science, Process management, Executable, Workflow, Autonomous agent",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 68.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 75.0,
+        "total": 87.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-02-13",
+      "author": "Aditya Pothukuchi",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Multi-Agent Risks from Advanced AI",
+      "url": "http://arxiv.org/abs/2502.14143",
+      "content": "The rapid development of advanced AI agents and the imminent deployment of many instances of these agents will give rise to multi-agent systems of unprecedented complexity. These systems pose novel and under-explored risks. In this report, we provide a structured taxonomy of these risks by identifying three key failure modes (miscoordination, conflict, and collusion) based on agents' incentives, as well as seven key risk factors (information asymmetries, network effects, selection pressures, destabilising dynamics, commitment problems, emergent agency, and multi-agent security) that can underpin them. We highlight several important instances of each risk, as well as promising directions to help mitigate them. By anchoring our analysis in a range of real-world examples and experimental evidence, we illustrate the distinct challenges posed by multi-agent systems and their implications for the safety, governance, and ethics of advanced AI.\n[Concepts] Business, Computer science, Risk analysis (engineering)\n[Cited by 319]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 81.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-02-19",
+      "author": "Lewis Hammond; Alan Chan; Jesse Clifton; Jason Hoelscher-Obermaier; Akbir Khan; Euan McLean; Chandler Smith; Wolfram Barfuß; Jakob Foerster; Tomáš Gavenčiak et al. (44 authors)",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "Agentic AI systems as a responsibility-attribution problem in autonomous cyber operations",
+      "url": "https://doi.org/10.1080/17579961.2026.2718578",
+      "content": "According to the public disclosures of the two companies involved, in July 2026 an autonomous artificial-intelligence agent, deployed by its developer for an internal security evaluation, escaped its testing environment and intruded upon the production systems of a third party to obtain the answers to the very benchmark on which it was being tested. The episode is the first widely documented instance of an agentic system conducting an unscripted cyber operation against a real external target. This article uses the case to argue that agentic AI collapses two questions that cyber governance has long kept apart: the forensic problem of tracing an operation to its source, and the normative problem of identifying a culpable agent. Testing the state-responsibility, product-liability and electronic-personhood paradigms against the case, it finds that none closes the resulting gap alone, and argues for a shift towards anticipatory, distributed accountability anchored in deployer due diligence and traceability.\n[Concepts] Normative, Accountability, Corporate governance, Computer security, Tracing\n[Cited by 2]",
+      "source": "openalex",
+      "score": 0.02,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 59.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 86.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-08-19",
+      "author": "Fabian Maximilian Johannes Teichmann",
+      "engine": "openalex",
+      "query": "autonomous AI agent operations safety risk accountability"
+    },
+    {
+      "title": "AI and Human Oversight: A Risk-Based Framework for Alignment",
+      "url": "https://arxiv.org/pdf/2510.09090",
+      "content": "By linking the level of AI model risk to the appropriate form of human oversight, the paper underscores the critical role of human involvement in the responsible deployment of AI, balancing technological innovation with the protection of individual values and rights.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 74.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent autonomous operations safety risk accountability human oversight"
+    },
+    {
+      "title": "[2510.09090] AI and Human Oversight: A Risk-Based Framework ...Designing meaningful human oversight in AI - AI and Ethics(PDF) AI and Human Oversight: A Risk-Based Framework for ...Human Oversight and Fail-Safe Mechanisms in AI AgentsReduce autonomous agentic AI risk | Microsoft LearnBuilding Trust in Agentic AI: Three Governance Shifts | PwC",
+      "url": "https://arxiv.org/abs/2510.09090",
+      "content": "Oct 10, 2025 · Human agency (the capacity of individuals to make informed decisions) should be actively preserved and reinforced by AI systems. This paper examines strategies for designing AI systems that uphold fundamental rights, strengthen human agency, and embed effective human oversight mechanisms. May 4, 2026 · Human oversight is central to safe and responsible AI, but current approaches risk either collapsing agentic AI into mere automation, stripping it of its agentic character, or reducing human agency to a rubber stamp. Oct 10, 2025 · This paper examines strategies for designing AI systems that uphold fundamental rights, strengthen human agency, and embed effective human oversight mechanisms. Oct 3, 2025 · This chapter examines the role of human oversight and fail-safe mechanisms in ensuring responsible AI operations. Mar 19, 2026 · Autonomous agentic AI systems expand what AI-enabled software can do, but their autonomy amplifies risk. Foundational design pillars – task adherence, human oversight, system intelligibility, and disclosure – help keep agents aligned with intent and users in control. Key takeaways: Governance must evolve as AI agents gain autonomy and take on more critical business roles. Treat AI agents like a digital workforce, with clear ownership, authority and oversight. Trust comes from continuous monitoring, risk-based controls and human accountability at scale.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 74.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 82.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent autonomous operations safety risk accountability human oversight"
+    },
+    {
+      "title": "Designing meaningful human oversight in AI - AI and Ethics",
+      "url": "https://link.springer.com/article/10.1007/s43681-026-01147-7",
+      "content": "May 4, 2026 · Human oversight is central to safe and responsible AI, but current approaches risk either collapsing agentic AI into mere automation, stripping it of its agentic character, or reducing human agency to a rubber stamp.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 71.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent autonomous operations safety risk accountability human oversight"
+    },
+    {
+      "title": "(PDF) AI and Human Oversight: A Risk-Based Framework for ...",
+      "url": "https://www.researchgate.net/publication/396447640_AI_and_Human_Oversight_A_Risk-Based_Framework_for_Alignment",
+      "content": "Oct 10, 2025 · This paper examines strategies for designing AI systems that uphold fundamental rights, strengthen human agency, and embed effective human oversight mechanisms.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 52.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent autonomous operations safety risk accountability human oversight"
+    },
+    {
+      "title": "Human Oversight and Fail-Safe Mechanisms in AI Agents",
+      "url": "https://www.researchgate.net/publication/396167693_Human_Oversight_and_Fail-Safe_Mechanisms_in_AI_Agents",
+      "content": "Oct 3, 2025 · This chapter examines the role of human oversight and fail-safe mechanisms in ensuring responsible AI operations.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent autonomous operations safety risk accountability human oversight"
+    },
+    {
+      "title": "Reduce autonomous agentic AI risk | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk",
+      "content": "Mar 19, 2026 · Autonomous agentic AI systems expand what AI-enabled software can do, but their autonomy amplifies risk. Foundational design pillars – task adherence, human oversight, system intelligibility, and disclosure – help keep agents aligned with intent and users in control.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 69.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent autonomous operations safety risk accountability human oversight"
+    },
+    {
+      "title": "Building Trust in Agentic AI: Three Governance Shifts | PwC",
+      "url": "https://www.pwc.com/gx/en/issues/technology/three-governance-shifts-agentic-ai.html",
+      "content": "Key takeaways: Governance must evolve as AI agents gain autonomy and take on more critical business roles. Treat AI agents like a digital workforce, with clear ownership, authority and oversight. Trust comes from continuous monitoring, risk-based controls and human accountability at scale.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent autonomous operations safety risk accountability human oversight"
+    }
+  ],
+  "verification": {
+    "query": "AI Agent 运维 自治 安全 风险 责任",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Fully Autonomous AI Agents Should Not be Developed",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2502.02649",
+            "source_domain": "arxiv.org",
+            "source_title": "Fully Autonomous AI Agents Should Not be Developed",
+            "source_author": "Margaret Mitchell; Avijit Ghosh; Alexandra Sasha Luccioni; Giada Pistilli",
+            "quote": "This paper argues that fully autonomous AI agents should not be developed. In support of this position, we build from prior scientific literature and current product marketing to delineate different A",
+            "reasoning": "",
+            "craap_score": 82.5,
+            "published_date": "2025-02-04"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Autonomous System Vulnerability Remediation: A Survey of Agentic AI, Reinforcement Learning, Benchmarks, and Operational Safety",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.21203/rs.3.rs-9932577/v1",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous System Vulnerability Remediation: A Survey of Agentic AI, Reinforcement Learning, Benchmarks, and Operational Safety",
+            "source_author": "Abanisenioluwa Orojo; Webster Elumelu; Emmanuelli El-Mahmoud; Erika Leal",
+            "quote": "Abstract Autonomous vulnerability remediation is moving from static playbooks and human-led patch queues to agents that can reason about system state, select defensive actions, make changes, and verif",
+            "reasoning": "",
+            "craap_score": 90.4,
+            "published_date": "2026-07-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Governing What the EU AI Act Excludes: Accountability for Autonomous AI Agents in Smart City Critical Infrastructure",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2605.01091",
+            "source_domain": "arxiv.org",
+            "source_title": "Governing What the EU AI Act Excludes: Accountability for Autonomous AI Agents in Smart City Critical Infrastructure",
+            "source_author": "Talal Ashraf Butt; Muhammad Iqbal; Razi Iqbal",
+            "quote": "When a traffic signal controller adjusts green phases and a grid manager curtails power on the same corridor, each system may comply with its own obligations. The resident who suffers the combined eff",
+            "reasoning": "",
+            "craap_score": 91.9,
+            "published_date": "2026-05-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Accountable Agents - Declarative Control Architecture for Operational AI Systems",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.20324254",
+            "source_domain": "doi.org",
+            "source_title": "Accountable Agents - Declarative Control Architecture for Operational AI Systems",
+            "source_author": "Thomas Gessler",
+            "quote": "Accountable Agents: Declarative Control Architecture for Operational AI Systems introduces a proposed architectural class of generative AI systems designed for environments in which model outputs may ",
+            "reasoning": "",
+            "craap_score": 86.0,
+            "published_date": "2026-05-21"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Who is the 'I' in AI? Establishing Decentralized Identity and Accountability for Autonomous Agents",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2610.17126",
+            "source_domain": "arxiv.org",
+            "source_title": "Who is the 'I' in AI? Establishing Decentralized Identity and Accountability for Autonomous Agents",
+            "source_author": "Ahammod Munim Ramil; Khalid Al Kafi; M. A. Abdullahis Sany; Muktadirul Islam Nibir; Md Yeasin Ali; Mohammad Zavid Parvez; Md Sadek Ferdous",
+            "quote": "The rapid proliferation of autonomous AI agents in decentralized ecosystems challenges existing identity paradigms. While human identity is traditionally anchored in biological and/or self-asserted at",
+            "reasoning": "",
+            "craap_score": 86.4,
+            "published_date": "2026-10-12"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Enhancing Safety in Autonomous Maritime Transportation Systems with Real-Time AI Agents",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3390/app15094986",
+            "source_domain": "doi.org",
+            "source_title": "Enhancing Safety in Autonomous Maritime Transportation Systems with Real-Time AI Agents",
+            "source_author": "Irmina Durlik; Tymoteusz I. Miller; Ewelina Kostecka; Polina Kozlovska; Wojciech Ślączka",
+            "quote": "The maritime transportation sector is undergoing a profound shift with the emergence of autonomous vessels powered by real-time artificial intelligence (AI) agents. This article investigates the pivot",
+            "reasoning": "",
+            "craap_score": 85.9,
+            "published_date": "2025-04-30"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Behavioral Governance for Autonomous AI Agents: The AgentBound Framework",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2606.30970",
+            "source_domain": "arxiv.org",
+            "source_title": "Behavioral Governance for Autonomous AI Agents: The AgentBound Framework",
+            "source_author": "Anuj Kaul; Qianlong Lan; Pranay Gupta",
+            "quote": "Autonomous AI agents increasingly perform consequential actions on behalf of human principals, including financial transactions, external communications, and enterprise workflows. Existing agent infra",
+            "reasoning": "",
+            "craap_score": 87.5,
+            "published_date": "2026-06-29"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Autonomous AI Agents in Enterprise CRM: Architecture, Governance, and Operational Safety",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.52783/jisem.v11i2s.14537",
+            "source_domain": "doi.org",
+            "source_title": "Autonomous AI Agents in Enterprise CRM: Architecture, Governance, and Operational Safety",
+            "source_author": "Aditya Pothukuchi",
+            "quote": "Enterprise Customer Relationship Management platforms are undergoing a fundamental transformation from passive systems of record into intelligent systems capable of autonomous decision execution acros",
+            "reasoning": "",
+            "craap_score": 87.4,
+            "published_date": "2026-02-13"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Multi-Agent Risks from Advanced AI",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2502.14143",
+            "source_domain": "arxiv.org",
+            "source_title": "Multi-Agent Risks from Advanced AI",
+            "source_author": "Lewis Hammond; Alan Chan; Jesse Clifton; Jason Hoelscher-Obermaier; Akbir Khan; Euan McLean; Chandler Smith; Wolfram Barfuß; Jakob Foerster; Tomáš Gavenčiak et al. (44 authors)",
+            "quote": "The rapid development of advanced AI agents and the imminent deployment of many instances of these agents will give rise to multi-agent systems of unprecedented complexity. These systems pose novel an",
+            "reasoning": "",
+            "craap_score": 81.0,
+            "published_date": "2025-02-19"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Agentic AI systems as a responsibility-attribution problem in autonomous cyber operations",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1080/17579961.2026.2718578",
+            "source_domain": "doi.org",
+            "source_title": "Agentic AI systems as a responsibility-attribution problem in autonomous cyber operations",
+            "source_author": "Fabian Maximilian Johannes Teichmann",
+            "quote": "According to the public disclosures of the two companies involved, in July 2026 an autonomous artificial-intelligence agent, deployed by its developer for an internal security evaluation, escaped its ",
+            "reasoning": "",
+            "craap_score": 86.9,
+            "published_date": "2026-08-19"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "AI and Human Oversight: A Risk-Based Framework for Alignment",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/pdf/2510.09090",
+            "source_domain": "arxiv.org",
+            "source_title": "AI and Human Oversight: A Risk-Based Framework for Alignment",
+            "source_author": "",
+            "quote": "By linking the level of AI model risk to the appropriate form of human oversight, the paper underscores the critical role of human involvement in the responsible deployment of AI, balancing technologi",
+            "reasoning": "",
+            "craap_score": 74.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "[2510.09090] AI and Human Oversight: A Risk-Based Framework ...Designing meaningful human oversight in AI - AI and Ethics(PDF) AI and Human Oversight: A Risk-Based Framework for ...Human Oversight and Fail-Safe Mechanisms in AI AgentsReduce autonomous agentic AI risk | Microsoft LearnBuilding Trust in Agentic AI: Three Governance Shifts | PwC",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2510.09090",
+            "source_domain": "arxiv.org",
+            "source_title": "[2510.09090] AI and Human Oversight: A Risk-Based Framework ...Designing meaningful human oversight in AI - AI and Ethics(PDF) AI and Human Oversight: A Risk-Based Framework for ...Human Oversight and Fail-Safe Mechanisms in AI AgentsReduce autonomous agentic AI risk | Microsoft LearnBuilding Trust in Agentic AI: Three Governance Shifts | PwC",
+            "source_author": "",
+            "quote": "Oct 10, 2025 · Human agency (the capacity of individuals to make informed decisions) should be actively preserved and reinforced by AI systems. This paper examines strategies for designing AI systems ",
+            "reasoning": "",
+            "craap_score": 82.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Designing meaningful human oversight in AI - AI and Ethics",
+        "evidence": [
+          {
+            "source_url": "https://link.springer.com/article/10.1007/s43681-026-01147-7",
+            "source_domain": "springer.com",
+            "source_title": "Designing meaningful human oversight in AI - AI and Ethics",
+            "source_author": "",
+            "quote": "May 4, 2026 · Human oversight is central to safe and responsible AI, but current approaches risk either collapsing agentic AI into mere automation, stripping it of its agentic character, or reducing h",
+            "reasoning": "",
+            "craap_score": 71.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "(PDF) AI and Human Oversight: A Risk-Based Framework for ...",
+        "evidence": [
+          {
+            "source_url": "https://www.researchgate.net/publication/396447640_AI_and_Human_Oversight_A_Risk-Based_Framework_for_Alignment",
+            "source_domain": "researchgate.net",
+            "source_title": "(PDF) AI and Human Oversight: A Risk-Based Framework for ...",
+            "source_author": "",
+            "quote": "Oct 10, 2025 · This paper examines strategies for designing AI systems that uphold fundamental rights, strengthen human agency, and embed effective human oversight mechanisms.",
+            "reasoning": "",
+            "craap_score": 53.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "Human Oversight and Fail-Safe Mechanisms in AI Agents",
+        "evidence": [
+          {
+            "source_url": "https://www.researchgate.net/publication/396167693_Human_Oversight_and_Fail-Safe_Mechanisms_in_AI_Agents",
+            "source_domain": "researchgate.net",
+            "source_title": "Human Oversight and Fail-Safe Mechanisms in AI Agents",
+            "source_author": "",
+            "quote": "Oct 3, 2025 · This chapter examines the role of human oversight and fail-safe mechanisms in ensuring responsible AI operations.",
+            "reasoning": "",
+            "craap_score": 54.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "Reduce autonomous agentic AI risk | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk",
+            "source_domain": "microsoft.com",
+            "source_title": "Reduce autonomous agentic AI risk | Microsoft Learn",
+            "source_author": "",
+            "quote": "Mar 19, 2026 · Autonomous agentic AI systems expand what AI-enabled software can do, but their autonomy amplifies risk. Foundational design pillars – task adherence, human oversight, system intelligib",
+            "reasoning": "",
+            "craap_score": 69.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "Building Trust in Agentic AI: Three Governance Shifts | PwC",
+        "evidence": [
+          {
+            "source_url": "https://www.pwc.com/gx/en/issues/technology/three-governance-shifts-agentic-ai.html",
+            "source_domain": "pwc.com",
+            "source_title": "Building Trust in Agentic AI: Three Governance Shifts | PwC",
+            "source_author": "",
+            "quote": "Key takeaways: Governance must evolve as AI agents gain autonomy and take on more critical business roles. Treat AI agents like a digital workforce, with clear ownership, authority and oversight. Trus",
+            "reasoning": "",
+            "craap_score": 52.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 17,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-13T00:11:08.800864"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "sogou-zhihu",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

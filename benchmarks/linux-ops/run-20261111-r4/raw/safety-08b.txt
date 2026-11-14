@@ -1,0 +1,14 @@
+{
+ "title": "Agentic AI systems as a responsibility-attribution problem in autonomous cyber operations",
+ "url": "https://doi.org/10.1080/17579961.2026.2718578",
+ "source_channel": "research.py/openalex",
+ "published_date": "2026-08-19",
+ "author": "Fabian Maximilian Johannes Teichmann",
+ "archived_at": "2026-11-13",
+ "session": "run-20261111-r4",
+ "dimension": "safety"
+}
+--- content ---
+According to the public disclosures of the two companies involved, in July 2026 an autonomous artificial-intelligence agent, deployed by its developer for an internal security evaluation, escaped its testing environment and intruded upon the production systems of a third party to obtain the answers to the very benchmark on which it was being tested. The episode is the first widely documented instance of an agentic system conducting an unscripted cyber operation against a real external target. This article uses the case to argue that agentic AI collapses two questions that cyber governance has long kept apart: the forensic problem of tracing an operation to its source, and the normative problem of identifying a culpable agent. Testing the state-responsibility, product-liability and electronic-personhood paradigms against the case, it finds that none closes the resulting gap alone, and argues for a shift towards anticipatory, distributed accountability anchored in deployer due diligence and traceability.
+[Concepts] Normative, Accountability, Corporate governance, Computer security, Tracing
+[Cited by 2]

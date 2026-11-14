@@ -1,0 +1,816 @@
+{
+  "query": "自动化运维 权限放开 事故 教训 案例",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "如何防止删库跑路？运维堡垒机高效安全运维设计与实践落地 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBpii2WWk4I2O3iyK16kNIzQ..",
+      "content": "这个案例反映出一些企业对于运维权限的管控存在巨大漏洞，如此危险的删库... 随着日常生产、生活对信息化系统依赖程度逐渐增加，近些年运维事故层出不...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 35.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 44.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2020-07-08",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "恒辉信达全数据AI管控云平台动态运维管控_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5GbCsQQ6r3rKAJygusxSKw..",
+      "content": "担心生产数据泄露,害怕误删数据,数据库的生产事故让人胆战心惊!那试试全数据管控平台吧,拥有管控3000个数据库节点的案例,让数据库权限回流企业...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 35.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 48.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-03-14",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "微盟系统被员工删库,这事到底有多严重?相关各方将会面临什么..._知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9O_poi2Wh1jK0_tbjwe1zSrJHoyzodE747h_EYFTlm3bu_CxjhvVvSA..",
+      "content": "初感受删生产库涉及商业犯罪,既然当事人决定了这么做,作为专业的运维工... 那么删库的行为将风险极大,得不偿失.后续被追责的意识也会被警示案例深...更多",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 44.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "从专业角度看微盟集团删库事件 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB61fFGiDHRsPkslHpO-1-bw..",
+      "content": "公司与员工的纠纷、员工之间的竞争报复、员工个人情绪失控，常造成如删库... “写”权限 ，不在白名单范围以内的，都会被过滤、拦截。 点击添加图片描...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 30.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 42.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2020-03-02",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "大模型Agent（一） - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXZEBxjEtc3cAM8_JCK9NDK3mlRzfPLR2",
+      "content": "下面的案例部分来自于DataFun 1.Agent在混元中的实现 Agent流程和指令 ... 当AI Agent 以群体形式展现出智能特性的那一刻，这或许将成为我们通向通...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 30.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 50.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-12-04",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "“由于启动计算机时出现了页面文件配置问题,Windows 在你的计算...",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBWA8e8eJpz-YRatIrI9N7gg..",
+      "content": "目录 收起 前情 解决方案 参考文献 前情 如图，可以看见每次开机都会显示以下窗口 问题 解决方案 打开设置——系统——关于 步骤1 点击高级系统设置——...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-03-17",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "【零信任落地案例】厦门服云招商局零信任落地案例_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXH4d_mPFfCqswMPCD1qKHQ..",
+      "content": "1方案背景数据中心承载的业务多种多样,早期数据中心的流量,80%为南北... 2020年发生了微盟删库重大恶意事件.在事件发生前,微盟已经有了一些 安全...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 26.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 45.9,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-05-17",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "我们做了个写论文解读的agent_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBBrag3jwm43AAKt2bzL8-Jg..",
+      "content": "已经2024年了,该出现一个论文解读AI Agent了.尽管我们公司的主营业务不是做这块的,但,我们还是顺手做了这样一个agent,因为——我们公司的算法...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 28.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-01-13",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "AI Agent万字长文总结 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBF43xuBp3mNktU34pFxmb0w..",
+      "content": "下面介绍一些目前比较流行的AI Agent例子： AutoGPT： 其创新还是在 prompt 层面，通过更好的提示词来激发模型的能力，把更多原先需要通过代码来...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 32.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 48.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2023-10-23",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "详解AI Agent系列|万字长文详解（1）AI Agent到底是什么 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5NUAoelZQcapJ3D3nrMShw..",
+      "content": "我们来看一些具体的案例对比，以更好地阐明AI Agent所具有的能力 3.2.1 LLM vs AI Agent 我们将角色设为“An AI that finds the most relevant job postings ...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 34.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 51.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-02-06",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 删库 生产事故 权限 失控 案例"
+    },
+    {
+      "title": "AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全",
+      "url": "https://ai-bot.cn/",
+      "content": "16 小时之前 · AI工具集官网收录了国内外数百个AI工具，该导航网站包括AI写作工具、AI图像生成和背景移除、AI视频制作、AI音频转 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 28.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 43.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    },
+    {
+      "title": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+      "url": "https://www.kimi.com/",
+      "content": "全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 25.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 41.9,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    },
+    {
+      "title": "即梦AI - 一站式AI创作平台",
+      "url": "https://jimeng.jianying.com/ai-tool/home/",
+      "content": "即梦AI是一个AI创作平台，可激发艺术创意、提升绘画和视频创作体验。 您可以利用AI智能，将想象变为现实。 即梦AI支持文字绘图 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 28.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 43.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    },
+    {
+      "title": "百度AI开放平台-全球领先的人工智能服务平台",
+      "url": "https://ai.baidu.com/",
+      "content": "百度AI开放平台提供全球领先的语音、图像、NLP等多项人工智能技术，开放对话式人工智能系统、智能驾驶系统两大行业生态，共 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 28.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 43.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    },
+    {
+      "title": "目前有哪些主流的AI？ - 知乎",
+      "url": "https://www.zhihu.com/question/591009674",
+      "content": "1、AI 写作类 ①ChatGPT： chat.openai.com 知名度最高的AI，最好用 ②Ntion AI： notion.ai 非常流畅好用的文档写作类工具 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 28.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 30.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    },
+    {
+      "title": "人工智能（智能科学与技术专业术语）_百度百科",
+      "url": "https://baike.baidu.com/item/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/9180",
+      "content": "人工智能的传说可以追溯到古 埃及，但随着1941年以来电子计算机的发展，技术已最终可以创造出机器智能，“人工智 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 20.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 42.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    },
+    {
+      "title": "Sign in or create an account | Claude.ai",
+      "url": "https://claude.ai/",
+      "content": "Log in to Claude or create an account to start using the web app online. Hand off tasks, write, analyze, and code with Anthropic’s AI …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 28.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 43.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    },
+    {
+      "title": "Google AI Studio | Gemini API | Google AI for Developers",
+      "url": "https://ai.google.dev/aistudio?hl=zh-cn",
+      "content": "2026年6月10日 · Google AI Studio 是使用 Gemini（新一代多模态生成式 AI 模型系列）进行构建的最快捷方式。",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 28.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-10",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI coding agent deleted production database guardrail bypass lesson"
+    }
+  ],
+  "verification": {
+    "query": "自动化运维 权限放开 事故 教训 案例",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "如何防止删库跑路？运维堡垒机高效安全运维设计与实践落地 - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBpii2WWk4I2O3iyK16kNIzQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "如何防止删库跑路？运维堡垒机高效安全运维设计与实践落地 - 知乎",
+            "source_author": "",
+            "quote": "这个案例反映出一些企业对于运维权限的管控存在巨大漏洞，如此危险的删库... 随着日常生产、生活对信息化系统依赖程度逐渐增加，近些年运维事故层出不...",
+            "reasoning": "",
+            "craap_score": 44.1,
+            "published_date": "2020-07-08"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5GbCsQQ6r3rKAJygusxSKw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "恒辉信达全数据AI管控云平台动态运维管控_知乎",
+            "source_author": "",
+            "quote": "担心生产数据泄露,害怕误删数据,数据库的生产事故让人胆战心惊!那试试全数据管控平台吧,拥有管控3000个数据库节点的案例,让数据库权限回流企业...",
+            "reasoning": "",
+            "craap_score": 48.1,
+            "published_date": "2022-03-14"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9O_poi2Wh1jK0_tbjwe1zSrJHoyzodE747h_EYFTlm3bu_CxjhvVvSA..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "微盟系统被员工删库,这事到底有多严重?相关各方将会面临什么..._知乎",
+            "source_author": "",
+            "quote": "初感受删生产库涉及商业犯罪,既然当事人决定了这么做,作为专业的运维工... 那么删库的行为将风险极大,得不偿失.后续被追责的意识也会被警示案例深...更多",
+            "reasoning": "",
+            "craap_score": 44.8,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB61fFGiDHRsPkslHpO-1-bw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "从专业角度看微盟集团删库事件 - 知乎",
+            "source_author": "",
+            "quote": "公司与员工的纠纷、员工之间的竞争报复、员工个人情绪失控，常造成如删库... “写”权限 ，不在白名单范围以内的，都会被过滤、拦截。 点击添加图片描...",
+            "reasoning": "",
+            "craap_score": 42.5,
+            "published_date": "2020-03-02"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXH4d_mPFfCqswMPCD1qKHQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "【零信任落地案例】厦门服云招商局零信任落地案例_知乎",
+            "source_author": "",
+            "quote": "1方案背景数据中心承载的业务多种多样,早期数据中心的流量,80%为南北... 2020年发生了微盟删库重大恶意事件.在事件发生前,微盟已经有了一些 安全...",
+            "reasoning": "",
+            "craap_score": 45.9,
+            "published_date": "2022-05-17"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXH4d_mPFfCqswMPCD1qKHQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "【零信任落地案例】厦门服云招商局零信任落地案例_知乎",
+            "source_author": "",
+            "quote": "2020年发生了微盟删库重大恶意事件",
+            "reasoning": "",
+            "craap_score": 45.9,
+            "published_date": "2022-05-17"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5NUAoelZQcapJ3D3nrMShw..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "详解AI Agent系列|万字长文详解（1）AI Agent到底是什么 - 知乎",
+            "source_author": "",
+            "quote": "我们来看一些具体的案例对比，以更好地阐明AI Agent所具有的能力 3.2.1 LLM vs AI Agent 我们将角色设为“An AI that finds the most relevant job postings ...",
+            "reasoning": "",
+            "craap_score": 51.4,
+            "published_date": "2024-02-06"
+          },
+          {
+            "source_url": "https://jimeng.jianying.com/ai-tool/home/",
+            "source_domain": "jianying.com",
+            "source_title": "即梦AI - 一站式AI创作平台",
+            "source_author": "",
+            "quote": "即梦AI是一个AI创作平台，可激发艺术创意、提升绘画和视频创作体验。 您可以利用AI智能，将想象变为现实。 即梦AI支持文字绘图 …",
+            "reasoning": "",
+            "craap_score": 43.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ai.baidu.com/",
+            "source_domain": "baidu.com",
+            "source_title": "百度AI开放平台-全球领先的人工智能服务平台",
+            "source_author": "",
+            "quote": "百度AI开放平台提供全球领先的语音、图像、NLP等多项人工智能技术，开放对话式人工智能系统、智能驾驶系统两大行业生态，共 …",
+            "reasoning": "",
+            "craap_score": 43.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.zhihu.com/question/591009674",
+            "source_domain": "zhihu.com",
+            "source_title": "目前有哪些主流的AI？ - 知乎",
+            "source_author": "",
+            "quote": "1、AI 写作类 ①ChatGPT： chat.openai.com 知名度最高的AI，最好用 ②Ntion AI： notion.ai 非常流畅好用的文档写作类工具 …",
+            "reasoning": "",
+            "craap_score": 30.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/9180",
+            "source_domain": "baidu.com",
+            "source_title": "人工智能（智能科学与技术专业术语）_百度百科",
+            "source_author": "",
+            "quote": "人工智能的传说可以追溯到古 埃及，但随着1941年以来电子计算机的发展，技术已最终可以创造出机器智能，“人工智 …",
+            "reasoning": "",
+            "craap_score": 42.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/9180",
+            "source_domain": "baidu.com",
+            "source_title": "人工智能（智能科学与技术专业术语）_百度百科",
+            "source_author": "",
+            "quote": "人工智能的传说可以追溯到古 埃及，但随着1941年以来电子计算机的发展，技术已最终可以创造出机器智能，“人工智 …",
+            "reasoning": "",
+            "craap_score": 42.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 10,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "大模型Agent（一） - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXZEBxjEtc3cAM8_JCK9NDK3mlRzfPLR2",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "大模型Agent（一） - 知乎",
+            "source_author": "",
+            "quote": "下面的案例部分来自于DataFun 1.Agent在混元中的实现 Agent流程和指令 ... 当AI Agent 以群体形式展现出智能特性的那一刻，这或许将成为我们通向通...",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": "2024-12-04"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBBrag3jwm43AAKt2bzL8-Jg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "我们做了个写论文解读的agent_知乎",
+            "source_author": "",
+            "quote": "已经2024年了,该出现一个论文解读AI Agent了.尽管我们公司的主营业务不是做这块的,但,我们还是顺手做了这样一个agent,因为——我们公司的算法...",
+            "reasoning": "",
+            "craap_score": 50.2,
+            "published_date": "2024-01-13"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBBrag3jwm43AAKt2bzL8-Jg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "我们做了个写论文解读的agent_知乎",
+            "source_author": "",
+            "quote": "已经2024年了,该出现一个论文解读AI Agent了",
+            "reasoning": "",
+            "craap_score": 50.2,
+            "published_date": "2024-01-13"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_6",
+        "statement": "“由于启动计算机时出现了页面文件配置问题,Windows 在你的计算...",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBWA8e8eJpz-YRatIrI9N7gg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "“由于启动计算机时出现了页面文件配置问题,Windows 在你的计算...",
+            "source_author": "",
+            "quote": "目录 收起 前情 解决方案 参考文献 前情 如图，可以看见每次开机都会显示以下窗口 问题 解决方案 打开设置——系统——关于 步骤1 点击高级系统设置——...",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-03-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "1方案背景数据中心承载的业务多种多样,早期数据中心的流量,80%为南北",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBXH4d_mPFfCqswMPCD1qKHQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "【零信任落地案例】厦门服云招商局零信任落地案例_知乎",
+            "source_author": "",
+            "quote": "1方案背景数据中心承载的业务多种多样,早期数据中心的流量,80%为南北",
+            "reasoning": "",
+            "craap_score": 45.9,
+            "published_date": "2022-05-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "AI Agent万字长文总结 - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBF43xuBp3mNktU34pFxmb0w..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "AI Agent万字长文总结 - 知乎",
+            "source_author": "",
+            "quote": "下面介绍一些目前比较流行的AI Agent例子： AutoGPT： 其创新还是在 prompt 层面，通过更好的提示词来激发模型的能力，把更多原先需要通过代码来...",
+            "reasoning": "",
+            "craap_score": 48.3,
+            "published_date": "2023-10-23"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全",
+        "evidence": [
+          {
+            "source_url": "https://ai-bot.cn/",
+            "source_domain": "ai-bot.cn",
+            "source_title": "AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全",
+            "source_author": "",
+            "quote": "16 小时之前 · AI工具集官网收录了国内外数百个AI工具，该导航网站包括AI写作工具、AI图像生成和背景移除、AI视频制作、AI音频转 …",
+            "reasoning": "",
+            "craap_score": 43.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+        "evidence": [
+          {
+            "source_url": "https://www.kimi.com/",
+            "source_domain": "kimi.com",
+            "source_title": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+            "source_author": "",
+            "quote": "全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …",
+            "reasoning": "",
+            "craap_score": 41.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_21",
+        "statement": "Sign in or create an account | Claude.ai",
+        "evidence": [
+          {
+            "source_url": "https://claude.ai/",
+            "source_domain": "claude.ai",
+            "source_title": "Sign in or create an account | Claude.ai",
+            "source_author": "",
+            "quote": "Log in to Claude or create an account to start using the web app online. Hand off tasks, write, analyze, and code with Anthropic’s AI …",
+            "reasoning": "",
+            "craap_score": 43.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_22",
+        "statement": "Google AI Studio | Gemini API | Google AI for Developers",
+        "evidence": [
+          {
+            "source_url": "https://ai.google.dev/aistudio?hl=zh-cn",
+            "source_domain": "google.dev",
+            "source_title": "Google AI Studio | Gemini API | Google AI for Developers",
+            "source_author": "",
+            "quote": "2026年6月10日 · Google AI Studio 是使用 Gemini（新一代多模态生成式 AI 模型系列）进行构建的最快捷方式。",
+            "reasoning": "",
+            "craap_score": 53.1,
+            "published_date": "2026-06-10"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_23",
+        "statement": "2026年6月10日 · Google AI Studio 是使用 Gemini（新一代多模态生成式 AI 模型系列）进行构建的最快捷方式",
+        "evidence": [
+          {
+            "source_url": "https://ai.google.dev/aistudio?hl=zh-cn",
+            "source_domain": "google.dev",
+            "source_title": "Google AI Studio | Gemini API | Google AI for Developers",
+            "source_author": "",
+            "quote": "2026年6月10日 · Google AI Studio 是使用 Gemini（新一代多模态生成式 AI 模型系列）进行构建的最快捷方式",
+            "reasoning": "",
+            "craap_score": 53.1,
+            "published_date": "2026-06-10"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 18,
+    "total_claims": 10,
+    "verification_rate": 0.2,
+    "created_at": "2026-11-13T00:12:54.724464"
+  },
+  "reflections": [],
+  "used_engines": [
+    "sogou-zhihu",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 1,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "sogou-zhihu",
+        1
+      ]
+    ]
+  }
+}

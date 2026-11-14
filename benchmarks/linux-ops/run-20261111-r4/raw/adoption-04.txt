@@ -1,0 +1,27 @@
+[adoption-raw-04] 通道: research.py(sogou-weixin 引擎) 返回结果 snippet | 存档自 scratch/adoption-main.json 与 scratch/adoption-data.json | 检索词: baidu-serp/sogou-weixin "AIOps 落地 企业 成本 中小企业 中国" 与 "AIOps 市场规模 定价 采用率 数据" | 抓取日期: 2026-11-12 | 说明: 微信公众号全文经 webReader 抓取被验证码拦截(返回"尝试太多了 2s后自动为您刷新验证码")，故仅登记 snippet 层证据，引文按【摘要】对待
+以下为 research.py 返回 JSON 中的相关 result 原文（照抄，含标题与 snippet）：
+
+(1) adoption-main.json / sogou-weixin:
+TITLE: 低成本落地AIOps:中小企业运维团队的三个锚点
+URL: https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=wt*IpLjrq1Tzj0WWBbjYOAqIAFjl0ynAM*qC0aPuhJ9ysoSskE8*D3bEPA19oHgVph6iCOye9Yo9yohd6*aDBoZYVf-NKazNAo9qLYv968u*Q0oDOvZxZgqO5ViS0BZC&new=1
+SNIPPET: 对中小企业而言,全面改造监控体系不现实,但最大化利用现有数... 对于资源有限的中小团队,理想的AIOps落地路径应是渐进式的"...
+
+(2) adoption-main.json / sogou-weixin:
+TITLE: AIOps,又一个独角兽乐园
+URL: https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=4ebZMStcMAw4CPvfKfpwJRihZOOSXHxKllpdKSKjIv9zQ1cahYbOj99HtxGJdlgs75viFIVlpM*jQ8fS5oR5KINEqJuemnxO*sN-aya0rfM6QJGyPh3leEgfU8BsQ0w0&new=1
+SNIPPET: AIOps的落地大幅缓解了上述问题,在多方面直击传统运维的痛点... 功能较为简单和基础,服务对象为中小企业.自2016年起,云智慧...
+
+(3) adoption-data.json / sogou-weixin:
+TITLE: 云智慧刘洪涛:中国AIOps正走向深水区
+URL: https://mp.weixin.qq.com/s?src=11&timestamp=1794498684&ver=7084&signature=TJyMWcZKMrKQnE-ptjQYrIFkmylQ7mHyiB00dPikzLgmXcnGHklF0VsvX4JnU4Ij*imWocFT-UduOXrpq5G4VMZTvZh2zlZZyRrneofI0T0bhjWWDD0Nw7zs3Lgi6SuS&new=1
+SNIPPET: (ITOM)的增长,2020年全球AIOps市场规模在9亿美元至15亿美元之间,2020年至2025年的年复合年增长率约为15%.“在全新的...
+
+(4) adoption-data.json / sogou-weixin:
+TITLE: 掘金千亿智能运维市场,谁将成为国内下一家AIOps独角兽?| 华映洞察
+URL: https://mp.weixin.qq.com/s?src=11&timestamp=1794498684&ver=7084&signature=Tl83Yfpq471cmnAtrV0TD7YG9phGgJFkGuHgYSLgnRLbAKCDdECTJToM8s4khDGjKqzz4b*fa-YLLobO9ij1IWAgb7GRGcr9qNQmfJara9xppOZLEGLWjpSyDOVL2xG*&new=1
+SNIPPET: 全球AIOps市场规模预计将从2018年的25.5亿美元增长到2023年的 110.2亿美元,预测2018年到2023年的复合年增长率为34.0%....
+
+(5) adoption-data.json / sogou-weixin:
+TITLE: 听云入选Gartner《AIOps中国市场指南》,获评代表厂商
+URL: https://mp.weixin.qq.com/s?src=11&timestamp=1794498684&ver=7084&signature=xNH2v6l978SHw0dwcLV7JIhJjX3H-Ele9yc*nYnwuAlfQsaM75uQz2FsftEO-R1IsvoGAj6RcziRbVs50u2Roa2xBCyvs4QRGMZe5eE138-3IagKBVAaezhwg5zqugLu&new=1
+SNIPPET: 全球AIOps平台每年的市场规模大约在3亿美元至5亿美元之间.国内企业对于AIOps的关注点,主要在AIOps平台可以解决现有的监控孤...

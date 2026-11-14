@@ -1,0 +1,481 @@
+{
+  "query": "AI 监管 2026 2027 生效 最新 进展",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "The EU Artificial Intelligence Act",
+      "url": "https://doi.org/10.5281/zenodo.19926983",
+      "content": "Description The EU Artificial Intelligence Act: A Structured Executive Reference Guide is an independent analytical work that presents a clear and systematic representation of Regulation (EU) 2024/1689, the European Union Artificial Intelligence Act. The document is designed as a structured reference guide rather than a narrative or interpretive commentary. It reorganises the Regulation into a coherent and navigable framework, enabling readers to understand its architecture, logic, and operational implications without reproducing the statutory text. The guide covers the full regulatory landscape of the AI Act, including scope of application, definition of AI systems, risk classification, obligations for high-risk AI systems, requirements for general-purpose AI models, conformity assessment procedures, transparency obligations, governance structures, enforcement mechanisms, and phased implementation timelines. A central feature of the work is its emphasis on structural clarity. The AI Act is presented as a risk-based regulatory system in which obligations are proportionate to the level of risk posed by artificial intelligence systems to health, safety, and fundamental rights. The document highlights how this risk-based logic drives compliance obligations across the lifecycle of AI systems. Beyond descriptive coverage, the guide incorporates operational frameworks designed for enterprise and policy application. These include a risk classification decision framework and a lifecycle compliance model for high-risk AI systems, translating regulatory provisions into practical governance structures. A consolidated appendix maps the guide’s structure directly to the Articles and Annexes of the Regulation, enabling precise cross-referencing with the official legal text. This work is intended for corporate executives, compliance professionals, legal practitioners, policymakers, and researchers who require a disciplined and structured understanding of the EU AI Act. It is particularly suited to organisations seeking to align internal governance frameworks with emerging regulatory requirements for artificial intelligence systems within the European Union. The document should be read alongside the official version of Regulation (EU) 2024/1689 published in the Official Journal of the European Union and accessible through EUR-Lex. It does not constitute legal advice and is not a substitute for the Regulation or applicable regulatory guidance. Key Features Structured decomposition of the EU AI Act into a coherent reference framework Comprehensive coverage of scope, definitions, and risk classification Detailed articulation of obligations for high-risk AI systems and general-purpose AI models Integrated view of conformity assessment and CE marking requirements Clear representation of governance, enforcement, and market surveillance structures Operational decision framework for AI system risk classification Lifecycle compliance model for high-risk AI systems Direct mapping to Articles and Annexes of Regulation (EU) 2024/1689 Designed for executive, compliance, and policy-level engagement Intended Audience Corporate executives and board members Chief Risk Officers, Chief Compliance Officers, and governance teams Legal practitioners and regulatory specialists Public policy professionals and government stakeholders Academic researchers in AI governance and digital regulation Usage Note This document is an independent analytical reference intended to support structured engagement with the EU AI Act. While reasonable care has been taken to ensure accuracy, readers should consult the official legal text and relevant regulatory guidance when assessing compliance obligations. Version Version 1.0April 2026 Author Chanukya Rajagopala\n[Concepts] Transparency (behavior), Scope (computer science), Corporate governance, Statutory law, Engineering",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 62.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 75.0,
+        "total": 86.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-04-30",
+      "author": "Chanukya Rajagopala",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "Data Minimisation at the Moment of Egress: Enforcing GDPR and EU AI Act Obligations on Precise Location Shared by Apps, SDKs and AI Agents",
+      "url": "https://doi.org/10.5281/zenodo.23995125",
+      "content": "Abstract The GDPR requires that personal data be adequate, relevant and limited to what is necessary (Article 5(1)(c)), used only for specified purposes (Article 5(1)(b)), and protected by design and by default (Article 25). In practice, location is where these principles most often fail quietly. A phone legitimately holds an exact GPS fix for navigation or emergency use. Yet the same coordinate can leave the device at full precision through the app, an embedded analytics or advertising SDK, a background sync or an AI agent’s tool call, when the receiving weather, search or model service needed only a city. Operating-system permissions decide whether an app may read location. They do not decide what precision may leave, to which recipient, for which purpose or under which jurisdiction. Repeated coarse releases can also add up to a movement history that reveals home, work, health visits and routines, exactly the profiling risk data protection law aims to prevent. The EU AI Act sharpens the same problem for AI systems. As assistants and agents act on users’ behalf, a model that decides to forward exact coordinates to a third-party tool creates a disclosure no consent screen described. The Act’s expectations on data governance (Article 10), record-keeping (Article 12), human oversight (Article 14), and robustness and cybersecurity against manipulation such as prompt injection (Article 15) all depend on technical control over what an AI system actually releases. This disclosure turns data minimisation from a written principle into a machine-enforced condition at the point where data leaves the device: Staging. Every outbound location release is held as a non-effective Candidate Act. Precision decision. A Protected Enforcement Domain evaluates the purpose, the requesting component (first-party code, SDK, analytics, advertising or AI agent), recipient, destination, jurisdiction, user authorisation, policy and revocation state, and prior disclosures. It then selects the coarsest sufficient precision on a ladder from EXACT through metre-level, grid, geohash, CITY, REGION and COUNTRY to NONE. Bound authority. It issues signed, single-use, non-bearer authority bound to that precision ceiling, the permitted fields, the recipient and the release point. Payload inspection. An independent egress Finality Sink inspects the actual outbound payload, not the declared label. It blocks any finer value hidden in extra fields, headers, encodings, split values or metadata, and treats unknown formats as non-compliant. Cumulative limit. A protected, device-local accumulator downgrades, delays, randomises or denies releases that would together form a movement profile. Accountability evidence. Each decision produces evidence supporting GDPR Article 5(2) accountability and AI Act record-keeping, without exporting a movement history. Purpose limitation, data minimisation and protection by default thus become verifiable properties of each release rather than policy statements. AI agents receive only the precision their task requires. Transfers to processors or third countries can be bound to approved destinations and jurisdictions. The mechanism is jurisdiction-neutral: it enforces whichever policy a controller adopts and does not itself determine legal compliance. JSON interoperability objects, failure codes, a threat model covering compromised SDKs and AI-agent exfiltration, and a Python reference implementation (98 tests; about 0.5 ms mean local decision time in one test environment) are included. Precise GPS access is not precise GPS-release authority. The GDPR and EU AI Act mapping in this work is AI-generated and is not legal advice. EU AI Act high-risk obligations apply on the timeline set by Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744. Readers must cross-check the mapping against the official legal texts and the original PCT filings before drawing any conclusion. This technical disclosure is based on the Mothership application PCT/IB2026/055615, filed 4 June 2026 and publicly disclosed 16 July 2026 (WO 2026/150382). That application claims priority from PCT/IB2026/053385, filed 7 April 2026 and publicly disclosed 4 June 2026 (WO 2026/115520). Related family applications are PCT/IB2026/054453 (WO 2026/150381), PCT/IB2026/055760 (WO 2026/150383), PCT/IB2026/055870 (WO 2026/150384) and PCT/IB2026/056058 (WO 2026/154461). The profile details are as published in Internet-Draft draft-das-precision-bounded-egress-03 on 8 September 2026, and all numbers can be cross-checked on WIPO PATENTSCOPE. Licensed under CC BY-NC 4.0. The author is open to acquihire or strategic collaboration.\n[Concepts] Computer science, sync, Computer security, Robustness (evolution), Data Protection Act 1998",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 69.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 75.0,
+        "total": 88.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-11-06",
+      "author": "Sangam Das",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "European AI Standards – Technical Standardisation and Implementation Challenges under the EU AI Act",
+      "url": "https://doi.org/10.1017/err.2025.10032",
+      "content": "Abstract Harmonised standards are the cornerstone of efficient EU AI Act compliance. This paper presents one of the first systematic analyses of European technical and soon to be harmonised standardisation for organisations providing AI systems. Based on in-depth qualitative interviews with twenty-three leading European organisations developing AI applications across different sectors, such as Mistral and Helsing, and providing transparency regarding the status quo of draft standards, it examines how companies, especially start-ups and SMEs, are dealing with the contemplated standardisation under the EU AI Act and sectoral standardisation. Industry sectors covered include mobility, finance, manufacturing, healthcare, as well as defense and legal tech. Key challenges identified comprise an insufficient effective implementation period of likely less than 6 months compared to at least 12 months actually required for around thirty (partially referenced) technical standards, an imbalance of participation and influence in standardisation committees, double regulation and technical implementation hurdles as well as significant annual costs for harmonised standards compliance. Technical standards are currently reshaping global AI competition and will have a massive influence on the AI landscape as market entry barriers, particularly on start-ups. Hence, the paper offers policy recommendations based on the revealed challenges for AI providers.\n[Concepts] Business, International trade, Political science, Regional science, Sociology\n[Cited by 51]",
+      "source": "openalex",
+      "score": 0.51,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 54.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 82.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-07-23",
+      "author": "Robert Kilian; Linda J auml ck; Dominik Ebel",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "CRSA-1 EU Edition: Compositional Runtime Safety Attestation — EU AI Act Compliance Profile for Multi-Model AI Systems",
+      "url": "https://doi.org/10.5281/zenodo.19751068",
+      "content": "The first published compositional safety framework aligned to the obligations of Regulation (EU) 2024/1689 (the EU AI Act) for multi-model AI systems. No harmonized European standard, no notified body methodology, and no AI Office guidance addresses compositional safety as of March 2026. This document fills that gap. The specification applies to any high-risk AI system composed of two or more interacting AI models, including RAG pipelines, agentic systems, ensemble architectures, cascade routing systems, and MCP-based multi-agent workflows. It maps every relevant obligation in the AI Act to specific compositional safety requirements through a comprehensive article-by-article analysis covering Articles 3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 25, 26, 27, 43, 51-56, 61, 72, and 86. Core contributions include an eight-category Compositional Risk Taxonomy (CRT-1 through CRT-8) covering cascade failure, semantic drift, aggregation bias, routing discrimination, capability drift, context poisoning, state corruption, and compositional opacity. Five architecture-specific compliance profiles are defined for RAG pipelines in regulated decision-making, agentic systems in safety-critical contexts, ensemble systems in automated assessment, cascade routing systems in public services, and MCP-based multi-agent systems in enterprise operations. The conformity assessment methodology for composed systems covers system boundary determination, provider determination under Article 25, six evidence domains, internal control procedures under Annex VI, third-party assessment under Annex VII, substantial modification triggers, and pre-determination strategy. The document identifies five critical regulatory gaps: no harmonized standard addresses compositional safety, no notified bodies possess multi-model assessment capability, the Digital Omnibus contains no composition language, the AI Office has not published Article 25(4) contract terms, and the gap is institutionally recognized by the Future Society, Bruegel, and the European Commission itself. The first published Article 25(4) model contract terms for multi-vendor composed AI systems are included. Intersecting EU regulatory obligations are mapped across DORA, MDR, NIS2, GDPR, the Product Liability Directive, and the Cyber Resilience Act. A phased implementation roadmap aligns to the enforcement timeline through August 2026 and the Digital Omnibus contingency. This work was previously hosted on Figshare, where the author maintained a portfolio of 29 publications with minted DOIs and an established ORCID record. The author's Figshare account was disabled without prior notice, without citation of a specific terms violation, and without opportunity for review, rendering all published items and their associated DOIs inaccessible. No communication was provided before or at the time of the disable action. This deposit and associated deposits on Zenodo ensure continued public accessibility of the author's research on institutional infrastructure with appropriate permanence guarantees.\n[Concepts] Computer science, Context (archaeology), Obligation, Computer security, Exception handling",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 62.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 60.0,
+        "total": 87.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-04-25",
+      "author": "Ryan Fields",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "High-risk without safeguards? The EU AI Act and the push for deregulation of medical AI",
+      "url": "https://doi.org/10.1136/bmjdh-2026-000184",
+      "content": "Artificial intelligence (AI) is increasingly embedded in clinical decision-making, yet recent proposals to simplify the European Union (EU) Artificial Intelligence Act (AI Act) have reopened the question of whether AI-enabled medical devices should remain subject to the AI Act's full high-risk regime. Under the current framework, AI-enabled medical devices are regulated through a combination of sectoral medical device legislation (the Medical Devices Regulation (MDR) and In Vitro Diagnostic Medical Devices Regulation (IVDR)) and additional AI-specific safeguards contained in the AI Act. This narrative review analyses the Health Innovation Package and related legislative developments under the EU simplification agenda and examines their impact on the relationship between the AI Act and medical device law. It shows that the proposed reform would retain the high-risk classification of AI-enabled medical devices while removing most associated AI Act obligations. In effect, this decouples risk classification from the safeguards that give it regulatory meaning, including requirements on data governance, risk management, human oversight and postmarket monitoring. Rather than resolving regulatory overlap, the amendments shift the centre of gravity back to product-focused medical device law without ensuring equivalent AI-specific safeguards. These changes may narrow attention to fundamental rights, weaken oversight in clinical use and increase legal uncertainty regarding accountability and responsibility. In a domain where AI systems directly shape clinical decisions and patient outcomes, these changes risk undermining the conditions for safe, equitable and accountable deployment of medical AI.\n[Concepts] Legislation, Medical device, Accountability, Legislature, Deregulation",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 67.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 86.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-01",
+      "author": "Hannah van Kolfschooten; Barry Solaiman; Daria Onitiu",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "From Legal Text to AI-specific Risk Sources: A Systematic Analysis of the EU AI Act's High-Risk Requirements",
+      "url": "https://arxiv.org/abs/2609.13535",
+      "content": "The EU AI Act introduces mandatory requirements for high-risk AI systems with the explicit goal of ensuring the development and operation of trustworthy AI. At the same time, AI risk management practices rely on structured risk taxonomies to systematically identify and treat AI-specific risk sources. As both the AI Act and established risk taxonomies aim to address AI-induced risks, a natural question is whether they align in the risk sources they cover. However, no clear mapping exists between the risks implicitly addressed by the Act's high-risk requirements and established taxonomies, leaving practitioners without a structured basis for aligning regulatory obligations with AI risk management practice. This paper presents a systematic classification of the requirements extracted from the EU AI Act Section 2 (Requirements for high-risk AI systems), revealing that only a minority directly address AI-specific risk sources, while the majority impose organizational process and documentation obligations. From the AI risk-related requirements, a consolidated list of distinct AI-specific risk sources is derived. The resulting EU AI Act Risk Source List takes an important step towards bridging the gap between legal obligation and AI risk management practice, providing a structured reference for explicit comparison between existing AI risk taxonomies and the risk sources implicitly addressed by the EU AI Act. Important Note: This is the authors' preprint. The paper was presented at the 4th International Conference on Frontiers of Artificial Intelligence, Ethics, and Multidisciplinary Applications. A link to the conference's official proceedings will be provided upon publication.\n[Concepts] Risk management, Obligation, Risk assessment, Risk analysis (engineering), Documentation",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 67.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 90.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-11",
+      "author": "Ronald Schnitzer; Mike Auer; R. Choudhury; A Hapfelmeier; Maximilian Hoeving; Isabelle Painter; Josiane Xavier Parreira; Sonja Zillner",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "From Obligation to Specification: A Survey on Validating EU AI Act Requirements in RE",
+      "url": "https://arxiv.org/abs/2607.21608",
+      "content": "With the EU AI Act entering into force, organizations developing or operating AI systems face new obligations on transparency, risk management, and traceability. For Requirements Engineering (RE), these obligations must be translated into testable, auditable requirements and verifiable evidence. However, many organizations currently lack systematic processes to achieve this. We hypothesize that LLM-based agentic validation tools can support this translation, thereby helping to close this gap. We present a mixed-method exploratory study with expert interviews (N=10) and an online survey (N=15) to assess organizational preparedness for EU AI Act-oriented RE and perceptions of LLM-based, agentic closed-loop validation tools, with participants spanning RE, data science, development, and compliance roles. Our results show that, although the EU AI Act is viewed as highly relevant, structured mechanisms to capture regulatory obligations, propagate updates into projects, and maintain lifecycle-wide traceability and evidence are often missing. Participants see LLM-based tools as promising for mapping obligations to requirements, assessing coverage, and organizing evidence, but express strong concerns about full automation and stress the need for safeguards. Based on these findings, we outline minimum requirements for an EU AI Act-ready closed-loop approach.\n[Concepts] Obligation, Business, Computer science, Traceability, Risk analysis (engineering)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 55.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 84.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-18",
+      "author": "T. Y. Emmy Lai; Sven Giesselbach; Matthias Albert Koch; Héctor Allende‐Cid",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "Bridging Ethics and Regulation: How VBE Facilitates Compliance with the EU AI Act in High-Risk and General Purpose AI",
+      "url": "https://doi.org/10.1007/978-3-032-11108-1_15",
+      "content": "The EU AI Act introduces the world’s first comprehensive legal framework for regulating artificial intelligence. Built on a risk-based approach, it aims to protect public safety and fundamental rights. While the Act is a significant step towards harmonised governance, its implementation raises several questions. These include the complexity of risk classification, regulatory gaps in general-purpose AI (GPAI) oversight, the absence of harmonised technical standards and uncertainties regarding the translation of fundamental rights into technical design. This white paper explores how Value-Based Engineering (VBE), a methodology based on the IEEE 7000™ standard, can address these challenges by providing a structured, context-sensitive and ethics-driven design process. It examines how VBE supports alignment with key EU AI Act obligations, including risk management, quality assurance, and fundamental rights impact assessments. Through its non-list approach to values, deep contextual analysis, structured elicitation of ethical value requirements (EVRs), and early stakeholder engagement, VBE helps bridge the gap between regulatory intent and technical implementation. The paper concludes that integrating VBE into AI system development not only supports compliance with evolving legal obligations, but also fosters trust, societal acceptance, and ethical robustness in high-risk AI.\n[Concepts] Bridging (networking), Stakeholder, Computer science, Risk analysis (engineering), Bridge (graph theory)\n[Cited by 1]",
+      "source": "openalex",
+      "score": 0.01,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 71.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 89.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-11-12",
+      "author": "Lukas Madl; Soner Bargu; Mert Cuhadaroglu",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "Decision Support or High-Risk? Classifying AI Workforce-Intelligence Systems Under the EU AI Act",
+      "url": "https://doi.org/10.32388/yxjx0t",
+      "content": "The EU Artificial Intelligence Act (Regulation (EU) 2024/1689) designates AI systems used in employment, worker management, and access to self-employment as high-risk under Annex III. Such systems attract stringent obligations for risk management, data governance, transparency, human oversight, record-keeping, and conformity assessment. A fast-growing class of enterprise systems sits ambiguously against this category: external workforce-intelligence platforms that convert public labour-market signals, such as job postings, competitor movements, and skill-demand shifts, into aggregate strategic guidance. These platforms inform workforce planning at the level of roles, functions, and populations rather than making decisions about identifiable individuals. The boundary between high-risk employment AI and governed strategic decision support is, however, neither self-evident nor consistently applied in practice. This paper develops a classification framework that distinguishes workforce-intelligence architectures falling within the Act's high-risk employment scope from those that constitute defensible decision support. Following the design-science research paradigm, and drawing on the derogation criteria in Article 6(3), it analyses four system archetypes and identifies five architectural properties that materially affect classification and defensibility: an aggregation boundary, deterministic and reproducible processing, explain-only outputs, human-in-the-loop escalation, and end-to-end provenance logging. The properties are instantiated on a generalised reference architecture, translated into an operational compliance checklist, and extended into a practice layer that covers vendor and product assurance, effectiveness and bias testing across the lifecycle, post-deployment monitoring and re-classification triggers, and an operating model of roles with worker-representative consultation. The paper offers HR leaders, system designers, and governance functions a practical instrument for the Act's phased enforcement, and sets out a research agenda for responsible workforce intelligence.\n[Concepts] Decision support system, Derogation, Scope (computer science), Computer science, Corporate governance",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 67.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 87.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Sathyaraj Aasaithambi",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    },
+    {
+      "title": "Explainable AI for EU AI Act compliance audits",
+      "url": "https://doi.org/10.5117/mab.99.150303",
+      "content": "Internal auditors play a key role in ensuring artificial intelligence (AI) compliance with the EU AI Act. This article will examine how Explainable AI (XAI) can play a critical role in assessing AI systems for meeting the specific requirements of transparency, human oversight, and fairness. When effectively implemented, XAI enables traceability, accountability, intervention in AI decisions and can be used as a tool by internal auditors. Effective AI compliance auditing requires understanding of the methods for AI monitoring, associated documentation, and user feedback mechanisms to assess risks, regulatory requirements, and ethical standards.\n[Concepts] Audit, Compliance (psychology), Key (lock), Intervention (counseling), Computer science\n[Cited by 9]",
+      "source": "openalex",
+      "score": 0.09,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 53.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 80.0,
+        "total": 82.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-09-10",
+      "author": "Vincent Damen; Menno Wiersma; Gokce Aydin; Rens van Haasteren",
+      "engine": "openalex",
+      "query": "EU AI Act implementation timeline high-risk obligations 2026"
+    }
+  ],
+  "verification": {
+    "query": "AI 监管 2026 2027 生效 最新 进展",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "The EU Artificial Intelligence Act",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.19926983",
+            "source_domain": "doi.org",
+            "source_title": "The EU Artificial Intelligence Act",
+            "source_author": "Chanukya Rajagopala",
+            "quote": "Description The EU Artificial Intelligence Act: A Structured Executive Reference Guide is an independent analytical work that presents a clear and systematic representation of Regulation (EU) 2024/168",
+            "reasoning": "",
+            "craap_score": 86.4,
+            "published_date": "2026-04-30"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Data Minimisation at the Moment of Egress: Enforcing GDPR and EU AI Act Obligations on Precise Location Shared by Apps, SDKs and AI Agents",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23995125",
+            "source_domain": "doi.org",
+            "source_title": "Data Minimisation at the Moment of Egress: Enforcing GDPR and EU AI Act Obligations on Precise Location Shared by Apps, SDKs and AI Agents",
+            "source_author": "Sangam Das",
+            "quote": "Abstract The GDPR requires that personal data be adequate, relevant and limited to what is necessary (Article 5(1)(c)), used only for specified purposes (Article 5(1)(b)), and protected by design and ",
+            "reasoning": "",
+            "craap_score": 88.7,
+            "published_date": "2026-11-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "European AI Standards – Technical Standardisation and Implementation Challenges under the EU AI Act",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1017/err.2025.10032",
+            "source_domain": "doi.org",
+            "source_title": "European AI Standards – Technical Standardisation and Implementation Challenges under the EU AI Act",
+            "source_author": "Robert Kilian; Linda J auml ck; Dominik Ebel",
+            "quote": "Abstract Harmonised standards are the cornerstone of efficient EU AI Act compliance. This paper presents one of the first systematic analyses of European technical and soon to be harmonised standardis",
+            "reasoning": "",
+            "craap_score": 82.4,
+            "published_date": "2025-07-23"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "CRSA-1 EU Edition: Compositional Runtime Safety Attestation — EU AI Act Compliance Profile for Multi-Model AI Systems",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.19751068",
+            "source_domain": "doi.org",
+            "source_title": "CRSA-1 EU Edition: Compositional Runtime Safety Attestation — EU AI Act Compliance Profile for Multi-Model AI Systems",
+            "source_author": "Ryan Fields",
+            "quote": "The first published compositional safety framework aligned to the obligations of Regulation (EU) 2024/1689 (the EU AI Act) for multi-model AI systems. No harmonized European standard, no notified body",
+            "reasoning": "",
+            "craap_score": 87.0,
+            "published_date": "2026-04-25"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "High-risk without safeguards? The EU AI Act and the push for deregulation of medical AI",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1136/bmjdh-2026-000184",
+            "source_domain": "doi.org",
+            "source_title": "High-risk without safeguards? The EU AI Act and the push for deregulation of medical AI",
+            "source_author": "Hannah van Kolfschooten; Barry Solaiman; Daria Onitiu",
+            "quote": "Artificial intelligence (AI) is increasingly embedded in clinical decision-making, yet recent proposals to simplify the European Union (EU) Artificial Intelligence Act (AI Act) have reopened the quest",
+            "reasoning": "",
+            "craap_score": 86.7,
+            "published_date": "2026-09-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "From Legal Text to AI-specific Risk Sources: A Systematic Analysis of the EU AI Act's High-Risk Requirements",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.13535",
+            "source_domain": "arxiv.org",
+            "source_title": "From Legal Text to AI-specific Risk Sources: A Systematic Analysis of the EU AI Act's High-Risk Requirements",
+            "source_author": "Ronald Schnitzer; Mike Auer; R. Choudhury; A Hapfelmeier; Maximilian Hoeving; Isabelle Painter; Josiane Xavier Parreira; Sonja Zillner",
+            "quote": "The EU AI Act introduces mandatory requirements for high-risk AI systems with the explicit goal of ensuring the development and operation of trustworthy AI. At the same time, AI risk management practi",
+            "reasoning": "",
+            "craap_score": 90.7,
+            "published_date": "2026-09-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "From Obligation to Specification: A Survey on Validating EU AI Act Requirements in RE",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.21608",
+            "source_domain": "arxiv.org",
+            "source_title": "From Obligation to Specification: A Survey on Validating EU AI Act Requirements in RE",
+            "source_author": "T. Y. Emmy Lai; Sven Giesselbach; Matthias Albert Koch; Héctor Allende‐Cid",
+            "quote": "With the EU AI Act entering into force, organizations developing or operating AI systems face new obligations on transparency, risk management, and traceability. For Requirements Engineering (RE), the",
+            "reasoning": "",
+            "craap_score": 84.3,
+            "published_date": "2026-05-18"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Bridging Ethics and Regulation: How VBE Facilitates Compliance with the EU AI Act in High-Risk and General Purpose AI",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1007/978-3-032-11108-1_15",
+            "source_domain": "doi.org",
+            "source_title": "Bridging Ethics and Regulation: How VBE Facilitates Compliance with the EU AI Act in High-Risk and General Purpose AI",
+            "source_author": "Lukas Madl; Soner Bargu; Mert Cuhadaroglu",
+            "quote": "The EU AI Act introduces the world’s first comprehensive legal framework for regulating artificial intelligence. Built on a risk-based approach, it aims to protect public safety and fundamental rights",
+            "reasoning": "",
+            "craap_score": 89.5,
+            "published_date": "2025-11-12"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Decision Support or High-Risk? Classifying AI Workforce-Intelligence Systems Under the EU AI Act",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.32388/yxjx0t",
+            "source_domain": "doi.org",
+            "source_title": "Decision Support or High-Risk? Classifying AI Workforce-Intelligence Systems Under the EU AI Act",
+            "source_author": "Sathyaraj Aasaithambi",
+            "quote": "The EU Artificial Intelligence Act (Regulation (EU) 2024/1689) designates AI systems used in employment, worker management, and access to self-employment as high-risk under Annex III. Such systems att",
+            "reasoning": "",
+            "craap_score": 87.7,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Explainable AI for EU AI Act compliance audits",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5117/mab.99.150303",
+            "source_domain": "doi.org",
+            "source_title": "Explainable AI for EU AI Act compliance audits",
+            "source_author": "Vincent Damen; Menno Wiersma; Gokce Aydin; Rens van Haasteren",
+            "quote": "Internal auditors play a key role in ensuring artificial intelligence (AI) compliance with the EU AI Act. This article will examine how Explainable AI (XAI) can play a critical role in assessing AI sy",
+            "reasoning": "",
+            "craap_score": 82.3,
+            "published_date": "2025-09-10"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 10,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-13T00:11:49.762868"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "sogou-zhihu",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

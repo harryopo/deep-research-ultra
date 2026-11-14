@@ -1,0 +1,26 @@
+[adoption-raw-03] 通道: mcp webReader(web_reader) 抓取全文 | URL: https://www.ibm.com/think/insights/gartner-market-guide-for-aiops-essential-reading-for-itops-and-sre | 标题: Gartner Market Guide for AIOps: Essential reading for ITOps and SRE | 作者: Jeffrey Palmer | dcterms.date: 2021-05-17 | 抓取日期: 2026-11-12 | 性质: IBM 官方 think 页对 Gartner Market Guide for AIOps 的转述(gated 内容)
+以下为 webReader 返回 content 全文（原文照抄）：
+
+## The estimated market size for AIOps is USD1.5 billion, with a compound annual growth rate (CAGR) of around 15% between 2020 and 2025.
+
+If you’re a Site Reliability Engineer (SRE) or IT Operations (ITOps) professional, there’s a good chance that your organization is considering an investment in an AIOps solution to improve the analysis and insights across the application lifecycle.
+
+Obviously, an investment into an AIOps solution is significant and requires thorough analysis. Getting answers to questions (like the ones below) is a first step towards making an informed decision:
+
+- What factors are driving the adoption of AIOps?
+- Can an AIOps solution entirely address use cases like monitoring, observability, incident remediation and application performance monitoring (APM)?
+- Can my enterprise calculate the estimated benefits of an AIOps solution?
+
+## The Gartner Market Guide for AIOps
+
+Read the Gartner Market Guide for AIOps to understand key market trends, use cases and recommendations to improve ITOps, DevOps and SRE practices.
+
+The Gartner Market Guide for AIOps also explores multiple categories of deeper interest (e.g., data ingestion and handling, machine learning (ML) analytics and incident remediation) and iterates the importance of automation, knowledge management and change analysis.
+
+It’s worth noting that in future editions of this market guide, Gartner will only focus on domain-agnostic AIOps vendors — which includes IBM.
+
+## AIOps means being more proactive, productive and collaborative
+
+As Gartner notes, “there is no future of IT Operations that does not include AIOps.”
+
+Once you understand the AIOps market, learn how IBM can help your ITOps team spend more time on initiatives that drive your business.

@@ -723,6 +723,14 @@ def cmd_plan_only(args, registry):
     print(f"  子问题（共 {len(plan.unanswered_questions)} 个待执行主题）:")
     for i, q in enumerate(plan.unanswered_questions, 1):
         print(f"    {i}. {q}")
+        # v6.119（X-D18）：分类型查询扇出展示——验收标准"计划里能看到每个子问题的
+        # 3~5 条分类型查询词"。子 Agent 派单时按 facets 逐类发查询（B9 通道各自存档）。
+        leaf = next((n for n in plan.get_all_questions()
+                     if n.question == q and n.query_facets), None)
+        if leaf:
+            for f in leaf.query_facets:
+                print(f"       [{f['facet']}] {f['query']}"
+                      f"  （治：{f['cures']}）")
     if plan.dropped_dimensions:
         # 丢弃告警原先只在 stderr：Lead 只看 stdout（或 `| tail`）就会以为维度齐了
         print(f"  ⚠️ 被档位上限丢弃的维度（{len(plan.dropped_dimensions)} 个）："
@@ -924,6 +932,10 @@ def cmd_search(args, registry):
         ledger=bool(args.ledger), effort=args.effort,
         breadth=args.breadth, perspectives=getattr(args, 'perspectives', None),
         reflect_rounds=args.reflect_rounds,
+        # v6.119（X-D16/D19）：深度/时间窗进缓存 key——advanced 与 basic 的结果集
+        # 不同，复用会串；include_raw_content 默认 True 后同理
+        search_depth=getattr(args, 'search_depth', 'basic'),
+        time_range=getattr(args, 'time_range', '') or None,
         # 专用查询词变了就是另一次检索，不得复用上一跑的缓存
         source_queries=';'.join(f'{k}={v}' for k, v in sorted(source_queries.items())),
     )

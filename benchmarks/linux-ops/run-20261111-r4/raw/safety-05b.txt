@@ -1,0 +1,12 @@
+{
+ "title": "AI Safety Statistics 2026: Incidents, Investment Gaps, and ...",
+ "url": "https://axis-intelligence.com/ai-safety-statistics/",
+ "source_channel": "research.py/duckduckgo",
+ "published_date": "",
+ "author": "",
+ "archived_at": "2026-11-13",
+ "session": "run-20261111-r4",
+ "dimension": "safety"
+}
+--- content ---
+Jul 18, 2026 · The AI Incident Database recorded 362 documented AI failures in 2025, up 55.4% from 233 in 2024, according to the Stanford HAI 2026 AI Index. In the same period, U.S. private AI investment reached $285.9 billion — while dedicated AI safety research spending remained under $100 million annually.

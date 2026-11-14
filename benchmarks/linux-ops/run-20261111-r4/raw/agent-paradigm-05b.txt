@@ -1,0 +1,13 @@
+# channel=host-webfetch # retrieved=2026-11-12 # url=https://www.datadoghq.com/about/latest-news/press-releases/datadog-launches-bits-ai-sre-agent-to-resolve-incidents-faster
+# 用于 c-agent-para-05（fresh）：Datadog 官方新闻稿（宿主 WebFetch 对页面逐字抽取，日期 2025-12-02 9:00 AM UTC，标题 Datadog Launches Bits AI SRE Agent to Resolve Incidents Faster）
+# 注：本文件为宿主 WebFetch 工具返回的引文原文，通道=host-webfetch
+
+(1) General availability announcement:
+"Bits AI SRE is the first of three AI agents unveiled at DASH that is Generally Available to all Datadog users."
+
+(2) What the agent does:
+"When an alert fires, Bits AI SRE rapidly analyzes runbooks, telemetry, and more, to separate signal from noise and uncover hypothetical root causes."
+
+(3) Statistics:
+- "It has already been tested against more than 2,000 customer environments"
+- "Tens of thousands of investigations have run to date, from routine alerts to high-severity incidents"

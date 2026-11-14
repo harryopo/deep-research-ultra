@@ -1,0 +1,570 @@
+{
+  "query": "agent SRE 2026 新发布 最新",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Site Reliability Engineering (SRE) and Observations on SRE Process to Make Tasks Easier",
+      "url": "https://arxiv.org/abs/2505.01926v1",
+      "content": "This paper explores Site Reliability Engineering (SRE), a modern approach to maintaining scalable and reliable software systems. It presents observations on how structured SRE processes improve operational efficiency, reduce system downtime, and simplify maintenance. Drawing from real-world implementations, the study outlines key techniques in automation, monitoring, incident management, and deployment strategies. The work also highlights how these practices can be tailored to different environments, offering practical insights for engineers aiming to improve service reliability.\n[Comment] 9 pages, 3 figures\n[Categories] cs.SE\n[PDF] https://arxiv.org/pdf/2505.01926v1\n[HTML] https://arxiv.org/abs/2505.01926v1\n[LaTeX] https://arxiv.org/e-print/2505.01926",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 67.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 85.0,
+        "purpose": 80.0,
+        "total": 92.1,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-05-03",
+      "author": "Balaram Puli",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent SRE site reliability engineering"
+    },
+    {
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "url": "https://arxiv.org/abs/2508.08322v1",
+      "content": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literature retrieval for injecting domain knowledge, NotebookLM-based document synthesis for contextual understanding, and a Claude Code multi-agent system for code generation and validation. Our integrated approach leverages intent clarification, retrieval-augmented generation, and specialized sub-agents orchestrated via Claude's agent framework. We demonstrate that this method significantly improves the accuracy and reliability of code assistants in real-world repositories, yielding higher single-shot success rates and better adherence to project context than baseline single-agent approaches. Qualitative results on a large Next.js codebase show the multi-agent system effectively plans, edits, and tests complex features with minimal human intervention. We compare our system with recent frameworks like CodePlan, MASAI, and HyperAgent, highlighting how targeted context injection and agent role decomposition lead to state-of-the-art performance. Finally, we discuss the implications for deploying LLM-based coding assistants in production, along with lessons learned on context management and future research directions.\n[Comment] 15 pages, 5 figures, research paper on multi-agent LLM systems for code generation\n[Categories] cs.SE\n[PDF] https://arxiv.org/pdf/2508.08322v1\n[HTML] https://arxiv.org/abs/2508.08322v1\n[LaTeX] https://arxiv.org/e-print/2508.08322",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 59.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 89.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-08-09",
+      "author": "Muhammad Haseeb",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent SRE site reliability engineering"
+    },
+    {
+      "title": "SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents",
+      "url": "https://arxiv.org/abs/2609.33023v1",
+      "content": "Benchmarks for site reliability engineering (SRE) agents are typically episodic: one fault is injected, the agent receives an incident task, and its response is scored. Production operation is not. Incidents surface through noisy alerts, overlap in time, and often originate from code or configuration changes. We present SRE-Marathon, a benchmark for long-horizon, continuous SRE operation. An agent is invoked at a fixed cadence with cumulative alert history and a persistent workspace while operating a live two-zone Kubernetes deployment as a fault orchestrator injects overlapping faults according to a seeded, production-calibrated schedule. Curated code and configuration changes deployed through the same build pipeline available for repair. Each run is recorded into a sealed bundle and scored offline: Marathon-Score credits each injected fault for ordered progress through correlation, localization, and repair, with all metrics computed deterministically from recorded system evidence. Across three applications and about sixty faults per run, the best of 10 methods reaches only 41.3 out of 100. Agents often correlate and localize faults, but almost never complete repairs while the faults remain active.\n[Categories] cs.AI\n[PDF] https://arxiv.org/pdf/2609.33023v1\n[HTML] https://arxiv.org/abs/2609.33023v1\n[LaTeX] https://arxiv.org/e-print/2609.33023",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 72.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 100,
+        "purpose": 70.0,
+        "total": 97.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-26",
+      "author": "Yifang Tian; Yingjian Bai; Yifeng He; Zichun Chong; Yuanchen Gao; Yiran Li; Hans-Arno Jacobsen",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent SRE site reliability engineering"
+    },
+    {
+      "title": "SRE-Llama -- Fine-Tuned Meta's Llama LLM, Federated Learning, Blockchain and NFT Enabled Site Reliability Engineering(SRE) Platform for Communication and Networking Software Services",
+      "url": "https://arxiv.org/abs/2511.08282v1",
+      "content": "Software services are crucial for reliable communication and networking; therefore, Site Reliability Engineering (SRE) is important to ensure these systems stay reliable and perform well in cloud-native environments. SRE leverages tools like Prometheus and Grafana to monitor system metrics, defining critical Service Level Indicators (SLIs) and Service Level Objectives (SLOs) for maintaining high service standards. However, a significant challenge arises as many developers often lack in-depth understanding of these tools and the intricacies involved in defining appropriate SLIs and SLOs. To bridge this gap, we propose a novel SRE platform, called SRE-Llama, enhanced by Generative-AI, Federated Learning, Blockchain, and Non-Fungible Tokens (NFTs). This platform aims to automate and simplify the process of monitoring, SLI/SLO generation, and alert management, offering ease in accessibility and efficy for developers. The system operates by capturing metrics from cloud-native services and storing them in a time-series database, like Prometheus and Mimir. Utilizing this stored data, our platform employs Federated Learning models to identify the most relevant and impactful SLI metrics for different services and SLOs, addressing concerns around data privacy. Subsequently, fine-tuned Meta's Llama-3 LLM is adopted to intelligently generate SLIs, SLOs, error budgets, and associated alerting mechanisms based on these identified SLI metrics. A unique aspect of our platform is the encoding of generated SLIs and SLOs as NFT objects, which are then stored on a Blockchain. This feature provides immutable record-keeping and facilitates easy verification and auditing of the SRE metrics and objectives. The automation of the proposed platform is governed by the blockchain smart contracts. The proposed SRE-Llama platform prototype has been implemented with a use case featuring a customized Open5GS 5G Core.\n[Categories] cs.NI\n[PDF] https://arxiv.org/pdf/2511.08282v1\n[HTML] https://arxiv.org/abs/2511.08282v1\n[LaTeX] https://arxiv.org/e-print/2511.08282",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 80.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 96.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-11-11",
+      "author": "Eranga Bandara; Safdar H. Bouk; Sachin Shetty; Ravi Mukkamala; Abdul Rahman; Peter Foytik; Ross Gore; Xueping Liang; Ng Wee Keong; Kasun De Zoysa",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent SRE site reliability engineering"
+    },
+    {
+      "title": "The First 50 Years of Software Reliability Engineering: A History of SRE with First Person Accounts",
+      "url": "https://arxiv.org/abs/1902.06140v2",
+      "content": "Software Reliability has just passed the 50-year milestone as a technical discipline along with Software Engineering. This paper traces the roots of Software Reliability Engineering (SRE) from its pre-software history to the beginnings of the field with the first software reliability model in 1967 through its maturation in the 1980s to the current challenges in proving application reliability on smartphones and in other areas. This history began as a thesis proposal for a History of Science research program and includes multiple previously unpublished interviews with founders of the field. The project evolved to also provide a survey of the development of SRE from notable prior histories and from citations of new work in the field including reliability applications to Agile Methods. This history concludes at the modern-day providing bookends in the theory, models, literature, and practice of Software Reliability Engineering from 1968 to 2018 and pointing towards new opportunities to deepen and broaden the field.\n[Comment] 22 pages with extensive references and bibliographies\n[Categories] cs.SE\n[DOI] 10.48550/arXiv.1902.06140\n[PDF] https://arxiv.org/pdf/1902.06140v2\n[HTML] https://arxiv.org/abs/1902.06140v2\n[LaTeX] https://arxiv.org/e-print/1902.06140",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 54.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 100,
+        "purpose": 70.0,
+        "total": 79.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2019-02-16",
+      "author": "James J. Cusick",
+      "engine": "arxiv-fulltext",
+      "query": "LLM agent SRE site reliability engineering"
+    },
+    {
+      "title": "BagelHole/DevOps-Security-Agent-Skills (⭐1198)",
+      "url": "https://github.com/BagelHole/DevOps-Security-Agent-Skills",
+      "content": "Agent-ready DevOps, security, infrastructure, and compliance knowledge base with 80+ skills across Kubernetes, Terraform, AWS/Azure/GCP, AI platform operations, container hardening, SOC2/ISO27001, and incident response—plus ready-to-run scripts, templates, and playbooks for SRE, platform, and security teams.\n[Stars] 1198\n[Forks] 175\n[Language] Shell\n[License] MIT\n[Topics] agent-skills, agentic-ai, ai-agents, aws, cheatsheets\n[Pushed] 2026-05-22",
+      "source": "github-deep-search",
+      "score": 1198.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 76.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-01-27",
+      "author": "BagelHole",
+      "engine": "github-deep-search",
+      "query": "agent incident response"
+    },
+    {
+      "title": "aws/tools-for-devops-agent (⭐137)",
+      "url": "https://github.com/aws/tools-for-devops-agent",
+      "content": "Open-source tools for AWS DevOps Agent - extend DevOps Agent with ready-to-use skills, custom agents, and other tools, for incident response, root cause analysis, and operational troubleshooting\n[Stars] 137\n[Forks] 124\n[Language] Python\n[License] Apache-2.0\n[Topics] agent-skills, agentic-ai, agents, ai-agents, aiops\n[Pushed] 2026-11-10",
+      "source": "github-deep-search",
+      "score": 137.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 54.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 75.0,
+        "purpose": 60.0,
+        "total": 75.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-05-26",
+      "author": "aws",
+      "engine": "github-deep-search",
+      "query": "agent incident response"
+    },
+    {
+      "title": "sunny-crypto444/ai-incident-response-agent (⭐25)",
+      "url": "https://github.com/sunny-crypto444/ai-incident-response-agent",
+      "content": "[Stars] 25\n[Forks] 7\n[Language] Python\n[Pushed] 2026-09-29",
+      "source": "github-deep-search",
+      "score": 25.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 76.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-09-29",
+      "author": "sunny-crypto444",
+      "engine": "github-deep-search",
+      "query": "agent incident response"
+    },
+    {
+      "title": "Karthik39028/AI-Incident-Response-Agent (⭐13)",
+      "url": "https://github.com/Karthik39028/AI-Incident-Response-Agent",
+      "content": "[Stars] 13\n[Forks] 3\n[Language] Python\n[Pushed] 2026-09-29",
+      "source": "github-deep-search",
+      "score": 13.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 76.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-09-27",
+      "author": "Karthik39028",
+      "engine": "github-deep-search",
+      "query": "agent incident response"
+    },
+    {
+      "title": "M507/AI-SOC-Agent (⭐54)",
+      "url": "https://github.com/M507/AI-SOC-Agent",
+      "content": "Blackhat 2025 presentation and codebase: AI SOC agent & MCP server for automated security investigation, alert triage, and incident response. Integrates with ELK, IRIS, and other platforms.\n[Stars] 54\n[Forks] 12\n[Language] Python\n[License] MIT\n[Topics] agentic-soc, ai-agent, ai-agents, ai-soc, ai-soc-agent\n[Pushed] 2026-11-08",
+      "source": "github-deep-search",
+      "score": 54.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 64.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 76.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-12-05",
+      "author": "M507",
+      "engine": "github-deep-search",
+      "query": "agent incident response"
+    },
+    {
+      "title": "vercel-labs/eve-sre-agent-template (⭐13)",
+      "url": "https://github.com/vercel-labs/eve-sre-agent-template",
+      "content": "Meet sre, an eve incident response agent.\n[Stars] 13\n[Forks] 4\n[Language] TypeScript\n[License] MIT\n[Topics] agent, ai, vercel\n[Pushed] 2026-11-02",
+      "source": "github-deep-search",
+      "score": 13.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 79.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-08-25",
+      "author": "vercel-labs",
+      "engine": "github-deep-search",
+      "query": "agent incident response"
+    },
+    {
+      "title": "sd031/ai_powered_incident_response_agent (⭐8)",
+      "url": "https://github.com/sd031/ai_powered_incident_response_agent",
+      "content": "An Autonomous SRE agent which receives a PagerDuty or OpsGenie alert, investigates our infrastructure using live monitoring data, and produces a structured root-cause report with no human intervention required.\n[Stars] 8\n[Forks] 6\n[Language] Python\n[Pushed] 2026-04-29",
+      "source": "github-deep-search",
+      "score": 8.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 72.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 81.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-04-29",
+      "author": "sd031",
+      "engine": "github-deep-search",
+      "query": "agent incident response"
+    }
+  ],
+  "verification": {
+    "query": "agent SRE 2026 新发布 最新",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Site Reliability Engineering (SRE) and Observations on SRE Process to Make Tasks Easier",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2505.01926v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Site Reliability Engineering (SRE) and Observations on SRE Process to Make Tasks Easier",
+            "source_author": "Balaram Puli",
+            "quote": "This paper explores Site Reliability Engineering (SRE), a modern approach to maintaining scalable and reliable software systems. It presents observations on how structured SRE processes improve operat",
+            "reasoning": "",
+            "craap_score": 92.1,
+            "published_date": "2025-05-03"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2508.08322v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+            "source_author": "Muhammad Haseeb",
+            "quote": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and k",
+            "reasoning": "",
+            "craap_score": 89.2,
+            "published_date": "2025-08-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.33023v1",
+            "source_domain": "arxiv.org",
+            "source_title": "SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents",
+            "source_author": "Yifang Tian; Yingjian Bai; Yifeng He; Zichun Chong; Yuanchen Gao; Yiran Li; Hans-Arno Jacobsen",
+            "quote": "Benchmarks for site reliability engineering (SRE) agents are typically episodic: one fault is injected, the agent receives an incident task, and its response is scored. Production operation is not. In",
+            "reasoning": "",
+            "craap_score": 97.3,
+            "published_date": "2026-09-26"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "SRE-Llama -- Fine-Tuned Meta's Llama LLM, Federated Learning, Blockchain and NFT Enabled Site Reliability Engineering(SRE) Platform for Communication and Networking Software Services",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2511.08282v1",
+            "source_domain": "arxiv.org",
+            "source_title": "SRE-Llama -- Fine-Tuned Meta's Llama LLM, Federated Learning, Blockchain and NFT Enabled Site Reliability Engineering(SRE) Platform for Communication and Networking Software Services",
+            "source_author": "Eranga Bandara; Safdar H. Bouk; Sachin Shetty; Ravi Mukkamala; Abdul Rahman; Peter Foytik; Ross Gore; Xueping Liang; Ng Wee Keong; Kasun De Zoysa",
+            "quote": "Software services are crucial for reliable communication and networking; therefore, Site Reliability Engineering (SRE) is important to ensure these systems stay reliable and perform well in cloud-nati",
+            "reasoning": "",
+            "craap_score": 96.7,
+            "published_date": "2025-11-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "The First 50 Years of Software Reliability Engineering: A History of SRE with First Person Accounts",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/1902.06140v2",
+            "source_domain": "arxiv.org",
+            "source_title": "The First 50 Years of Software Reliability Engineering: A History of SRE with First Person Accounts",
+            "source_author": "James J. Cusick",
+            "quote": "Software Reliability has just passed the 50-year milestone as a technical discipline along with Software Engineering. This paper traces the roots of Software Reliability Engineering (SRE) from its pre",
+            "reasoning": "",
+            "craap_score": 79.7,
+            "published_date": "2019-02-16"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "BagelHole/DevOps-Security-Agent-Skills (⭐1198)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/BagelHole/DevOps-Security-Agent-Skills",
+            "source_domain": "github.com",
+            "source_title": "BagelHole/DevOps-Security-Agent-Skills (⭐1198)",
+            "source_author": "BagelHole",
+            "quote": "Agent-ready DevOps, security, infrastructure, and compliance knowledge base with 80+ skills across Kubernetes, Terraform, AWS/Azure/GCP, AI platform operations, container hardening, SOC2/ISO27001, and",
+            "reasoning": "",
+            "craap_score": 76.0,
+            "published_date": "2026-01-27"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "aws/tools-for-devops-agent (⭐137)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/aws/tools-for-devops-agent",
+            "source_domain": "github.com",
+            "source_title": "aws/tools-for-devops-agent (⭐137)",
+            "source_author": "aws",
+            "quote": "Open-source tools for AWS DevOps Agent - extend DevOps Agent with ready-to-use skills, custom agents, and other tools, for incident response, root cause analysis, and operational troubleshooting\n[Star",
+            "reasoning": "",
+            "craap_score": 75.9,
+            "published_date": "2026-05-26"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "sunny-crypto444/ai-incident-response-agent (⭐25)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/sunny-crypto444/ai-incident-response-agent",
+            "source_domain": "github.com",
+            "source_title": "sunny-crypto444/ai-incident-response-agent (⭐25)",
+            "source_author": "sunny-crypto444",
+            "quote": "[Stars] 25\n[Forks] 7\n[Language] Python\n[Pushed] 2026-09-29",
+            "reasoning": "",
+            "craap_score": 76.0,
+            "published_date": "2026-09-29"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Karthik39028/AI-Incident-Response-Agent (⭐13)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/Karthik39028/AI-Incident-Response-Agent",
+            "source_domain": "github.com",
+            "source_title": "Karthik39028/AI-Incident-Response-Agent (⭐13)",
+            "source_author": "Karthik39028",
+            "quote": "[Stars] 13\n[Forks] 3\n[Language] Python\n[Pushed] 2026-09-29",
+            "reasoning": "",
+            "craap_score": 76.0,
+            "published_date": "2026-09-27"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "M507/AI-SOC-Agent (⭐54)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/M507/AI-SOC-Agent",
+            "source_domain": "github.com",
+            "source_title": "M507/AI-SOC-Agent (⭐54)",
+            "source_author": "M507",
+            "quote": "Blackhat 2025 presentation and codebase: AI SOC agent & MCP server for automated security investigation, alert triage, and incident response. Integrates with ELK, IRIS, and other platforms.\n[Stars] 54",
+            "reasoning": "",
+            "craap_score": 76.9,
+            "published_date": "2025-12-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "vercel-labs/eve-sre-agent-template (⭐13)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/vercel-labs/eve-sre-agent-template",
+            "source_domain": "github.com",
+            "source_title": "vercel-labs/eve-sre-agent-template (⭐13)",
+            "source_author": "vercel-labs",
+            "quote": "Meet sre, an eve incident response agent.\n[Stars] 13\n[Forks] 4\n[Language] TypeScript\n[License] MIT\n[Topics] agent, ai, vercel\n[Pushed] 2026-11-02",
+            "reasoning": "",
+            "craap_score": 79.5,
+            "published_date": "2026-08-25"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "sd031/ai_powered_incident_response_agent (⭐8)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/sd031/ai_powered_incident_response_agent",
+            "source_domain": "github.com",
+            "source_title": "sd031/ai_powered_incident_response_agent (⭐8)",
+            "source_author": "sd031",
+            "quote": "An Autonomous SRE agent which receives a PagerDuty or OpsGenie alert, investigates our infrastructure using live monitoring data, and produces a structured root-cause report with no human intervention",
+            "reasoning": "",
+            "craap_score": 81.2,
+            "published_date": "2026-04-29"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 12,
+    "total_claims": 12,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-11T08:48:42.523081"
+  },
+  "reflections": [],
+  "used_engines": [
+    "arxiv-fulltext",
+    "github-deep-search"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

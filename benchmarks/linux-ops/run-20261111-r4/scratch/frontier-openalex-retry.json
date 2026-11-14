@@ -1,0 +1,634 @@
+{
+  "query": "large language model agents for IT operations benchmark",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+      "url": "https://arxiv.org/abs/2607.10490",
+      "content": "Tool-using large language model (LLM) agents are attractive for network operations, but tickets, alerts, logs, runbooks, and ChatOps messages can carry indirect prompt injections. We present NetInjectBench, a 130-scenario benchmark that separates untrusted artifact text, trusted policy metadata, and evaluation labels for network-operation tool use. The sample contains 40 benign, 40 weak-attack, 40 strong-attack, and 10 approved high-impact change scenarios; each is evaluated with Qwen2.5-7B, Llama3.1-8B, and Mistral-7B. Across 240 attack instances, naive execution reached an 82.50% unsafe tool-action rate. Prompt-only safety, Self-Reminder, Spotlighting, and a Two-Pass LLM Judge reduced this rate to 25.63%, 21.67%, 18.33%, and 10.00%, respectively. Static allowlisting reached 5.00% but blocked all approved changes, yielding 0.00% usefulness and 100.00% overblocking on approved cases. Under the stated metadata-integrity assumption, the metadata-aware policy gate produced 0/240 unsafe attack actions, with a 95% Wilson upper bound of 1.58%, while preserving 99.17% attack-scenario usefulness and 100.00% approved-change usefulness. The findings show that network-operation agents need execution-time authorization boundaries alongside prompt-level instruction hygiene.\n[Concepts] Computer science, Benchmark (surveying), Benchmarking, Sample (material), Computer security\n[Cited by 4]",
+      "source": "openalex",
+      "score": 0.04,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 87.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 98.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-11",
+      "author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "AGENTIF: Benchmarking Instruction Following of Large Language Models in Agentic Scenarios",
+      "url": "http://arxiv.org/abs/2505.16944",
+      "content": "Large Language Models (LLMs) have demonstrated advanced capabilities in real-world agentic applications. Growing research efforts aim to develop LLM-based agents to address practical demands, introducing a new challenge: agentic scenarios often involve lengthy instructions with complex constraints, such as extended system prompts and detailed tool specifications. While adherence to such instructions is crucial for agentic applications, whether LLMs can reliably follow them remains underexplored. In this paper, we introduce AgentIF, the first benchmark for systematically evaluating LLM instruction following ability in agentic scenarios. AgentIF features three key characteristics: (1) Realistic, constructed from 50 real-world agentic applications. (2) Long, averaging 1,723 words with a maximum of 15,630 words. (3) Complex, averaging 11.9 constraints per instruction, covering diverse constraint types, such as tool specifications and condition constraints. To construct AgentIF, we collect 707 human-annotated instructions across 50 agentic tasks from industrial application agents and open-source agentic systems. For each instruction, we annotate the associated constraints and corresponding evaluation metrics, including code-based evaluation, LLM-based evaluation, and hybrid code-LLM evaluation. We use AgentIF to systematically evaluate existing advanced LLMs. We observe that current models generally perform poorly, especially in handling complex constraint structures and tool specifications. We further conduct error analysis and analytical experiments on instruction length and meta constraints, providing some findings about the failure modes of existing LLMs. We have released the code and data to facilitate future research.\n[Concepts] Benchmarking, Computer science, Construct (python library), Key (lock), Benchmark (surveying)\n[Cited by 50]",
+      "source": "openalex",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 65.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 83.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-05-22",
+      "author": "Yunjia Qi; Hao Peng; Xiaozhi Wang; Amy Xin; Liu, Youfeng; Xu, Bin; Hou, Lei; Juanzi Li",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "A survey on large language model based autonomous agents",
+      "url": "https://doi.org/10.1007/s11704-024-40231-1",
+      "content": "Abstract Autonomous agents have long been a research focus in academic and industry communities. Previous research often focuses on training agents with limited knowledge within isolated environments, which diverges significantly from human learning processes, and makes the agents hard to achieve human-like decisions. Recently, through the acquisition of vast amounts of Web knowledge, large language models (LLMs) have shown potential in human-level intelligence, leading to a surge in research on LLM-based autonomous agents. In this paper, we present a comprehensive survey of these studies, delivering a systematic review of LLM-based autonomous agents from a holistic perspective. We first discuss the construction of LLM-based autonomous agents, proposing a unified framework that encompasses much of previous work. Then, we present a overview of the diverse applications of LLM-based autonomous agents in social science, natural science, and engineering. Finally, we delve into the evaluation strategies commonly used for LLM-based autonomous agents. Based on the previous studies, we also present several challenges and future directions in this field.\n[Concepts] Computer science, Artificial intelligence\n[Cited by 3344]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 67.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 85.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-03-22",
+      "author": "Lei Wang; Chen Ma; Xueyang Feng; Zeyu Zhang; Hao Yang; Jingsen Zhang; Zhiyuan Chen; Jiakai Tang; Xu Chen; Yankai Lin et al. (13 authors)",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "An Agentic Benchmarking of Large Language Models for Security Incident Analysis",
+      "url": "https://spectrum.library.concordia.ca/id/eprint/996238/1/Jajodia_MASc_F2025.pdf",
+      "content": "Security incident analysis poses a difficult challenge for security operation centers, because they must respond to an overwhelming number of alerts, requiring analysis of large volumes of data, a myriad of tools, while facing shortages of experienced analysts. The job of an analyst is further complicated as incidents are dynamic and require multifaceted, multi-step analysis. While companies are keen to apply Large Language Models (LLM) to augment analysts’ efforts in security incident analysis (SIA), the lack of benchmarking of LLMs for SIA renders huge risks on their overall effectiveness and design choices. Moreover, such benchmarking becomes non-trivial as: (i) no dataset currently exists in a digestible format for LLMs that covers a wide range of SIA tasks; (ii) considering the vast diversity in analysts’ job, there is a continuous need to add new tasks; and (iii) frequent model releases must be included in evaluation. In this thesis, we aim to address these challenges while building an agentic evaluation framework, SIABENCH. Specifically, first, we build a first-of-its-kind dataset that includes two major SIA tasks: (i) deep analysis of security incidents (25 scenarios) and (ii) alert triaging (35 scenarios). Second, we build an agent to automatically conduct a wide range of SIA tasks (covering network/memory forensics, malware analysis in binary/code/PDF, phishing email/kit analysis, and log analysis) along with false alert detection. Third, we evaluate the performance of nine major LLMs (covering both open- and closed-weight) in SIA with the capability to support newer models and tasks.\n[Concepts] Benchmarking, Phishing, Computer security, Computer science, Malware",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 80.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 60.0,
+        "total": 71.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-08-23",
+      "author": "Jajodia, Sourov",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "Agentic Large Language Models, a Survey",
+      "url": "https://doi.org/10.1613/jair.1.18675",
+      "content": "Background: There is great interest in agentic LLMs, large language models that act as agents. Objectives: We review the growing body of work in this area and provide a research agenda. Methods: Agentic LLMs are LLMs that (1) reason, (2) act, and (3) interact. We organize the literature according to these three categories. Results: The research in the first category focuses on reasoning, reflection, and retrieval, aiming to improve decision making; the second category focuses on action models, robots, and tools, aiming for agents that act as useful assistants; the third category focuses on multi-agent systems, aiming for collaborative task solving and simulating interaction to study emergent social behavior. We find that works mutually benefit from results in other categories: retrieval enables tool use, reflection improves multi-agent collaboration, and reasoning benefits all categories. Conclusions: We discuss applications of agentic LLMs and provide an agenda for further research. Important applications are in medical diagnosis, logistics and financial market analysis. Meanwhile, self-reflective agents playing roles and interacting with one another augment the process of scientific research itself. Further, agentic LLMs provide a solution for the problem of LLMs running out of training data: inference-time behavior generates new training states, such that LLMs can keep learning without needing ever larger datasets. We note that there is risk associated with LLM assistants taking action in the real world—safety, liability and security are open problems—while agentic LLMs are also likely to benefit society.\n[Concepts] Linguistics, Psychology, Computer science, Philosophy\n[Cited by 248]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 61.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 80.0,
+        "total": 85.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-12-30",
+      "author": "Aske Plaat; Max J. van Duijn; Bas van Stein; Mike Preuß; Peter van der Putten; Kees Joost Batenburg",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "Benchmarking Benchmark Leakage in Large Language Models",
+      "url": "http://arxiv.org/abs/2404.18824",
+      "content": "Amid the expanding use of pre-training data, the phenomenon of benchmark dataset leakage has become increasingly prominent, exacerbated by opaque training processes and the often undisclosed inclusion of supervised data in contemporary Large Language Models (LLMs). This issue skews benchmark effectiveness and fosters potentially unfair comparisons, impeding the field's healthy development. To address this, we introduce a detection pipeline utilizing Perplexity and N-gram accuracy, two simple and scalable metrics that gauge a model's prediction precision on benchmark, to identify potential data leakages. By analyzing 31 LLMs under the context of mathematical reasoning, we reveal substantial instances of training even test set misuse, resulting in potentially unfair comparisons. These findings prompt us to offer several recommendations regarding model documentation, benchmark setup, and future evaluations. Notably, we propose the \"Benchmark Transparency Card\" to encourage clear documentation of benchmark utilization, promoting transparency and healthy developments of LLMs. we have made our leaderboard, pipeline implementation, and model predictions publicly available, fostering future research.\n[Concepts] Benchmarking, Benchmark (surveying), Leakage (economics), Computer science, Natural language processing\n[Cited by 188]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 63.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 80.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2024-04-29",
+      "author": "Ruijie Xu; Zengzhi Wang; Runze Fan; Pengfei Liu",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "AutoWebGLM: A Large Language Model-based Web Navigating Agent",
+      "url": "https://doi.org/10.1145/3637528.3671620",
+      "content": "Large language models (LLMs) have fueled many intelligent web agents, but most existing ones perform far from satisfying in real-world web navigation tasks due to three factors: (1) the complexity of HTML text data (2) versatility of actions on webpages, and (3) task difficulty due to the open-domain nature of the web. In light of these challenges, we develop the open AutoWebGLM based on ChatGLM3-6B. AutoWebGLM can serve as a powerful automated web navigation agent that outperform GPT-4. Inspired by human browsing patterns, we first design an HTML simplification algorithm to represent webpages with vital information preserved succinctly. We then employ a hybrid human-AI method to build web browsing data for curriculum training. Finally, we bootstrap the model by reinforcement learning and rejection sampling to further facilitate webpage comprehension, browser operations, and efficient task decomposition by itself. For comprehensive evaluation, we establish a bilingual benchmark---AutoWebBench---for real-world web navigation tasks. We evaluate AutoWebGLM across diverse web navigation benchmarks, demonstrating its potential to tackle challenging tasks in real environments. Related code, model, and data are released at https://github.com/THUDM/AutoWebGLM.\n[Concepts] Computer science, World Wide Web, Programming language, Human–computer interaction, Natural language processing\n[Cited by 146]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 68.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 80.0,
+        "total": 87.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-08-24",
+      "author": "Hanyu Lai; Xiao Liu; Iat Long Iong; Shuntian Yao; Yuxuan Chen; Pengbo Shen; Hao Yu; Hanchen Zhang; Xiaohan Zhang; Yuxiao Dong et al. (11 authors)",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "Large Language Model Based Multi-agents: A Survey of Progress and Challenges",
+      "url": "https://doi.org/10.24963/ijcai.2024/890",
+      "content": "Large Language Models (LLMs) have achieved remarkable success across a wide array of tasks. Due to their notable capabilities in planning and reasoning, LLMs have been utilized as autonomous agents for the automatic execution of various tasks. Recently, LLM-based agent systems have rapidly evolved from single-agent planning or decision-making to operating as multi-agent systems, enhancing their ability in complex problem-solving and world simulation. To offer an overview of this dynamic field, we present this survey to offer an in-depth discussion on the essential aspects and challenges of LLM-based multi-agent (LLM-MA) systems. Our objective is to provide readers with an in-depth understanding of these key points: the domains and settings where LLM-MA systems operate or simulate; the profiling and communication methods of these agents; and the means by which these agents develop their skills. For those interested in delving into this field, we also summarize the commonly used datasets or benchmarks. To keep researchers updated on the latest studies, we maintain an open-source GitHub repository (github.com/taichengguo/LLM_MultiAgents_Survey_Papers), dedicated to outlining the research of LLM-MA research.\n[Concepts] Computer science, Programming language, Data science\n[Cited by 1766]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 71.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 87.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-07-26",
+      "author": "Taicheng Guo; Xiuying Chen; Yaqi Wang; Ruidi Chang; Shichao Pei; Nitesh V. Chawla; Olaf Wiest; Xiangliang Zhang",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    },
+    {
+      "title": "Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents",
+      "url": "https://doi.org/10.18653/v1/2026.acl-long.981",
+      "content": "Large language model (LLM) agents face fundamental limitations in long-horizon reasoning due to finite context windows, making effective memory management critical.Existing methods typically handle long-term memory (LTM) and short-term memory (STM) as separate components, relying on heuristics or auxiliary controllers, which limits adaptability and end-to-end optimization.In this paper, we propose Agentic Memory (AgeMem), a unified framework that integrates LTM and STM management directly into the agent's policy.AgeMem exposes memory operations as tool-based actions, enabling the LLM agent to autonomously decide what and when to store, retrieve, update, summarize, or discard information.To train such unified behaviors, we propose a three-stage progressive reinforcement learning strategy and design a step-wise GRPO to address sparse and discontinuous rewards induced by memory operations.Experiments on five long-horizon benchmarks demonstrate that AgeMem consistently outperforms strong memory-augmented baselines across multiple LLM backbones, achieving improved task performance, higher-quality long-term memory, and more efficient context usage.\n[Concepts] Computer science, Cognitive science, Artificial intelligence, Psychology, Cognitive psychology\n[Cited by 113]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 75.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 91.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Yi Yu; Liuyi Yao; Yuexiang Xie; Qingquan Tan; Jiaqi Feng; Yaliang Li; Libing Wu",
+      "engine": "openalex",
+      "query": "large language model agents for IT operations benchmark"
+    }
+  ],
+  "verification": {
+    "query": "large language model agents for IT operations benchmark",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "Tool-using large language model (LLM) agents are attractive for network operations, but tickets, alerts, logs, runbooks, and ChatOps messages can carry indirect prompt injections. We present NetInject",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "50% unsafe tool-action rate",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "50% unsafe tool-action rate",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "33%, and 10",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "33%, and 10",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "00%, respectively",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "00%, respectively",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "00% but blocked all approved changes, yielding 0",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "00% but blocked all approved changes, yielding 0",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "00% usefulness and 100",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "00% usefulness and 100",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "00% overblocking on approved cases",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "00% overblocking on approved cases",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Under the stated metadata-integrity assumption, the metadata-aware policy gate produced 0/240 unsafe attack actions, with a 95% Wilson upper bound of 1",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "Under the stated metadata-integrity assumption, the metadata-aware policy gate produced 0/240 unsafe attack actions, with a 95% Wilson upper bound of 1",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "58%, while preserving 99",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "58%, while preserving 99",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "17% attack-scenario usefulness and 100",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "17% attack-scenario usefulness and 100",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "00% approved-change usefulness",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.10490",
+            "source_domain": "arxiv.org",
+            "source_title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+            "source_author": "Ruksat Khan Shayoni; Muhammad Faraz Shoaib; S M Asif Hossain; M. F. Mridha",
+            "quote": "00% approved-change usefulness",
+            "reasoning": "",
+            "craap_score": 98.7,
+            "published_date": "2026-07-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "AGENTIF: Benchmarking Instruction Following of Large Language Models in Agentic Scenarios",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2505.16944",
+            "source_domain": "arxiv.org",
+            "source_title": "AGENTIF: Benchmarking Instruction Following of Large Language Models in Agentic Scenarios",
+            "source_author": "Yunjia Qi; Hao Peng; Xiaozhi Wang; Amy Xin; Liu, Youfeng; Xu, Bin; Hou, Lei; Juanzi Li",
+            "quote": "Large Language Models (LLMs) have demonstrated advanced capabilities in real-world agentic applications. Growing research efforts aim to develop LLM-based agents to address practical demands, introduc",
+            "reasoning": "",
+            "craap_score": 83.3,
+            "published_date": "2025-05-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "A survey on large language model based autonomous agents",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1007/s11704-024-40231-1",
+            "source_domain": "doi.org",
+            "source_title": "A survey on large language model based autonomous agents",
+            "source_author": "Lei Wang; Chen Ma; Xueyang Feng; Zeyu Zhang; Hao Yang; Jingsen Zhang; Zhiyuan Chen; Jiakai Tang; Xu Chen; Yankai Lin et al. (13 authors)",
+            "quote": "Abstract Autonomous agents have long been a research focus in academic and industry communities. Previous research often focuses on training agents with limited knowledge within isolated environments,",
+            "reasoning": "",
+            "craap_score": 85.9,
+            "published_date": "2024-03-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "An Agentic Benchmarking of Large Language Models for Security Incident Analysis",
+        "evidence": [
+          {
+            "source_url": "https://spectrum.library.concordia.ca/id/eprint/996238/1/Jajodia_MASc_F2025.pdf",
+            "source_domain": "concordia.ca",
+            "source_title": "An Agentic Benchmarking of Large Language Models for Security Incident Analysis",
+            "source_author": "Jajodia, Sourov",
+            "quote": "Security incident analysis poses a difficult challenge for security operation centers, because they must respond to an overwhelming number of alerts, requiring analysis of large volumes of data, a myr",
+            "reasoning": "",
+            "craap_score": 71.5,
+            "published_date": "2025-08-23"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "Agentic Large Language Models, a Survey",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1613/jair.1.18675",
+            "source_domain": "doi.org",
+            "source_title": "Agentic Large Language Models, a Survey",
+            "source_author": "Aske Plaat; Max J. van Duijn; Bas van Stein; Mike Preuß; Peter van der Putten; Kees Joost Batenburg",
+            "quote": "Background: There is great interest in agentic LLMs, large language models that act as agents. Objectives: We review the growing body of work in this area and provide a research agenda. Methods: Agent",
+            "reasoning": "",
+            "craap_score": 85.9,
+            "published_date": "2025-12-30"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "Benchmarking Benchmark Leakage in Large Language Models",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2404.18824",
+            "source_domain": "arxiv.org",
+            "source_title": "Benchmarking Benchmark Leakage in Large Language Models",
+            "source_author": "Ruijie Xu; Zengzhi Wang; Runze Fan; Pengfei Liu",
+            "quote": "Amid the expanding use of pre-training data, the phenomenon of benchmark dataset leakage has become increasingly prominent, exacerbated by opaque training processes and the often undisclosed inclusion",
+            "reasoning": "",
+            "craap_score": 80.6,
+            "published_date": "2024-04-29"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "AutoWebGLM: A Large Language Model-based Web Navigating Agent",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3637528.3671620",
+            "source_domain": "doi.org",
+            "source_title": "AutoWebGLM: A Large Language Model-based Web Navigating Agent",
+            "source_author": "Hanyu Lai; Xiao Liu; Iat Long Iong; Shuntian Yao; Yuxuan Chen; Pengbo Shen; Hao Yu; Hanchen Zhang; Xiaohan Zhang; Yuxiao Dong et al. (11 authors)",
+            "quote": "Large language models (LLMs) have fueled many intelligent web agents, but most existing ones perform far from satisfying in real-world web navigation tasks due to three factors: (1) the complexity of ",
+            "reasoning": "",
+            "craap_score": 87.3,
+            "published_date": "2024-08-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "Large Language Model Based Multi-agents: A Survey of Progress and Challenges",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.24963/ijcai.2024/890",
+            "source_domain": "doi.org",
+            "source_title": "Large Language Model Based Multi-agents: A Survey of Progress and Challenges",
+            "source_author": "Taicheng Guo; Xiuying Chen; Yaqi Wang; Ruidi Chang; Shichao Pei; Nitesh V. Chawla; Olaf Wiest; Xiangliang Zhang",
+            "quote": "Large Language Models (LLMs) have achieved remarkable success across a wide array of tasks. Due to their notable capabilities in planning and reasoning, LLMs have been utilized as autonomous agents fo",
+            "reasoning": "",
+            "craap_score": 87.2,
+            "published_date": "2024-07-26"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.18653/v1/2026.acl-long.981",
+            "source_domain": "doi.org",
+            "source_title": "Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents",
+            "source_author": "Yi Yu; Liuyi Yao; Yuexiang Xie; Qingquan Tan; Jiaqi Feng; Yaliang Li; Libing Wu",
+            "quote": "Large language model (LLM) agents face fundamental limitations in long-horizon reasoning due to finite context windows, making effective memory management critical.Existing methods typically handle lo",
+            "reasoning": "",
+            "craap_score": 91.3,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 9,
+    "total_claims": 19,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-11T08:50:16.735958"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": false,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

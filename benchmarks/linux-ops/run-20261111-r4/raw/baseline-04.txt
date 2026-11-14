@@ -1,0 +1,11 @@
+通道: research.py --sources baidu-serp (SERP content 原文, 未改写)
+检索时间: 2026-11-11T08:47 (主查询: "Linux 运维工程师 日常工作流 痛点", baidu 子查询: "Linux 运维工程师 日常工作 痛点 告警")
+SERP title: 别再当"救火队长"了,AIOps让运维从熬夜到睡好觉-阿里云开发者社区
+SERP url(百度跳转): http://www.baidu.com/link?url=jPv9yGkDNlWAlKM-dG-I_B9Ysgypksk0sc8O6i0TVTagElbeq24sM0Irup7RANRWMcD-iCcLm7X42Yl_fl--3K
+真实URL(302解析): https://developer.aliyun.com/article/1677720
+published_date: 2025-08-15
+craap tier: 4 (社区/低质)
+---- SERP content 原文 ----
+传统运维很多工作是重复机械的,比如每天看监控、关告警。AIOps接手这些体力活,运维人可以专注于架构优化、业务稳定性设计这些更有价值的工作。 2.从被动到主动 以前是出了事故才响应,现在可以提前预警,把停机时间降到最低。 3.从个人经验到集体智慧 AIOps的模型会不断学习,把不同运维工程师的经验沉淀成算法能力,让...
+---- 对应 claim ----
+c-baseline-04 (facet=主查询)

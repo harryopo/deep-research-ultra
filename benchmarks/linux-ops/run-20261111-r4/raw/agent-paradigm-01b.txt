@@ -1,0 +1,6 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer
+# 用于 c-agent-para-01（主查询）：市场四分类与部署意向（LogicMonitor 调研由本文转述，same_underlying_survey=LogicMonitor SRE Report 2026）
+
+The market has split into four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses.
+
+More than half of SRE professionals plan to deploy agentic AI systems in production within the next 12 months, according to the SRE Report 2026 from LogicMonitor, which surveyed 418 practitioners during July and August 2025. The report describes that figure as more than double the confidence reported a year earlier. What shifted is intent to deploy in production, not curiosity or pilot interest.
