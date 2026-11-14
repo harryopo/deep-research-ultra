@@ -5,7 +5,28 @@
 
 ---
 
-## v6.122.0（2026-11-14）— Token 优化：命令预生成 + --facet 参数 + 缓存 key 扩展
+## v6.123.0（2026-11-14）— X-D18 扇出自动裁剪：generate_query_facets 内置维度关键词判断
+
+**背景**：R4 实测发现某些 facet 类查询在特定维度下是无效检索（trends 的 counter 类
+命中极少增量、adoption 的 evaluation 类不需要）——白花 token。修法：**让
+generate_query_facets 内置维度关键词裁剪**（按 question 内容自动跳过不适用的 facet），
+调用方不需要每个调用点都写判断逻辑。
+
+### 实现
+
+`generate_query_facets` 函数内嵌三层裁剪规则（按 question 内容小写匹配）：
+- 含趋势/trend/预测/future/2027/2028 → 跳过 counter（趋势判断不需要反方）
+- 含 github/开源/论文/paper/benchmark/盘点/前沿 → 跳过 fresh（论文盘点不需要时效性）
+- 含落地/adoption/成本/cost/中小企业/sme/部署/deployment/选型 → 跳过 evaluation（落地路径不需要评测方法论）
+
+调用方也可通过 `skip_facets` 参数显式追加裁剪（纯函数容错不抛）。
+
+### 新增测试
+
+`tests/test_v6123_facet_trim.py` 6 项：趋势自动裁 counter / 论文盘点自动裁 fresh /
+落地自动裁 evaluation / 无关键词全量 5 条 / skip_facets 显式参数 / quick 档裁剪后仍 3 条。
+全量 **1540 项**（内核 1490＋壳 50）。
+（2026-11-14）— Token 优化：命令预生成 + --facet 参数 + 缓存 key 扩展
 
 **背景**：Token 优化调研（[docs/dev/token-optimization-调研报告.md](docs/dev/token-optimization-调研报告.md)）
 四组 WebSearch 发现：SMAS 论文降 36-39%、Anthropic 多 Agent 贵 15 倍、prompt caching 降 90%、

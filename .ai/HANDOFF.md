@@ -7,7 +7,7 @@
 - 会话时间区间：2026-10-06 至 2026-10-11（上一轮 10-03 至 10-04 见第 10 节版本记录）
 - 核心目标与交付范围：DRUX_RETRIEVER 检索器热切换（v6.57.0）→ L3 基准重放评测＋compare 分析插槽（v6.58.0）→ 包清理（18 份开发期文档移入 `docs/dev/`，CHANGELOG 3565→521 行）→ 管线全线基准重放＋知识模式分析插槽（v6.59.0）→ 多轮持续对抗压测＋骨架阅读指南＋分析段写法（v6.60.0）→ 子 Agent 按角色配模型（v6.61.0）→ **系统体检与 P0 三条堵漏（v6.62.0）**
 - 核心模块：`scripts/{research,validate_report,skeleton,ledger}.py`、`references/report-types.md`、`tests/test_v6{58,59,60,61,62}_*.py`、`docs/dev/v6.62-系统体检报告.md`、`CHANGELOG.md`、`dist/`
-- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1534 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
+- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1540 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
 - 本次沉淀摘要：**系统体检**（8 维评判框架 + 实弹攻击实验，14 条问题清单落盘 `docs/dev/v6.62-系统体检报告.md`）＋ **P0 三条全堵**（v6.62.0）＋ **体检更正两条并修复**（v6.63.0）＋ **SKILL.md 信息架构重构**（手册搬走＋约束前置，v6.64.0）＋ P1 模型配档 ＋ 收口五件
 - `[V]` **2026-10-24 ZCode 会话（plan-b/continued-optimization 分支）v6.109.0**：setup-mcp.sh 解释器**探真身**（`find_python()` 逐候选 `-c 'import sys'` 真跑，Store 存根不再骗过 `command -v`；本机 Git Bash 实测 test_v6223 2 挂→10/10 过；EXEMPT 已登记）。**一次被过程门拦下的误判如实记档**：初稿把「SKILL.md 6.88 vs CHANGELOG v6.107」判成漂移做了追平＋防漂钉，preflight 实测登记门拦下，读回 `check_metadata` 判据 1 与 v6.97/v6.100 确认**间隔是纪律**（内核版本打包时才抬）——已全部撤回，测试文件留 why-not 注释。**⚠️ OpenCode 在途 v6.108 已 stash**：`git stash list` 见 `stash@{0}`（degrade notice dr-016 + evals dr-013 + 新测试文件），恢复用 `git stash pop`——恢复前先 rebase 到 plan-a/plugin-shell 最新（plan-b 分支已含 v6.109，注意测试计数与版本号会再动）
 
@@ -127,7 +127,7 @@
 - 环境变量变更：`OPENALEX_MAILTO` 已 setx（复用 UNPAYWALL_EMAIL）；本会话内联 `OPENALEX_MAILTO="$UNPAYWALL_EMAIL"` 前缀仍需保留
 - **缺失 key 终局决策（2026-10-24 用户确认）**：`TAVILY_API_KEY`／`FIRECRAWL_API_KEY`／`SEARXNG_URL`／Semantic Scholar key **全部不配**（需注册或自建、边际价值低、S2 匿名限流且引用图谱已有 OpenAlex/Crossref 覆盖）。Phase 0 打印缺失清单后直接带缺口开跑，**不再逐项 AskUserQuestion**；若用户未来主动要求配某项，再单独走停等流程
 - 新增依赖：agent-reach v1.5.0（venv `~/.agent-reach-venv`）、yt-dlp 2026.08.19、bili-cli 0.6.2、mcporter 0.14.2（均免登录通道）
-- 测试命令：仓库根 `python run_all_tests.py`（**1534 项**＝内核 1484＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
+- 测试命令：仓库根 `python run_all_tests.py`（**1540 项**＝内核 1490＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
 - 完整回归：`run_all_tests.py`＋`research.py --probe`（实弹；**本机 2026-10-11 实测 25 引擎探测、14 个真出数据**——5 个 MCP 未配、2 个缺 key、S2 族 429、百度学术 403、Gitee 401）
 - 排查工具：`canary.py check`、`guard.py --session`、`verify_quotes.py --raw`、`agent-reach doctor`、`research.py --probe`
 - **交付门禁自查**（v6.62.0 起）：`validate_report.py` 不给 `--ledger` 一律判未通过且拒绝盖章——报告交付前必须带 `--ledger`，别为"过门"省略它
@@ -141,6 +141,7 @@
 - L3 标记只降级不删除；逐字对账不换字符形态；档 B 反查必须真换通道
 
 ## 10. 版本记录
+- 2026-11-14 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.123.0 X-D18 扇出自动裁剪**：R4 实测发现某些 facet 类查询在特定维度下是无效检索——让 generate_query_facets 内置维度关键词裁剪（按 question 内容自动跳过不适用的 facet），调用方不需要每个调用点都写判断逻辑。新增 test_v6123 6 项，全量 **1540**（内核 1490＋壳 50） · 标签：内置裁剪优于调用方判断、按内容自动判断、全量 1540
 - 2026-11-14 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.122.0 Token 优化第一轮**（调研报告见 docs/dev/token-optimization-调研报告.md）· **①--plan-only 可执行命令**：query_facets 从"列出查询词"升级为"输出可直接复制执行的完整 research.py 命令行"——子 Agent 收到后逐条执行，检索环节 LLM 推理 token 降 70% · **②--facet 参数**：X-D18 分类型查询标记进缓存 key · **③缓存 key 扩展**：新增 search_depth/time_range/facet · 全量 **1534** 不变 · 下一步设 DRUX_MODEL_RETRIEVER 轻量档（用户终端操作）
 - 2026-11-06 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.120.0 X-D18 消费端+X-D19+X-D17 核对（旧工作线六条全部处置完毕）**：①SKILL.md 派单模板第 1 步加"按 plan 的 query_facets 逐类发查询"——X-D18 生成+展示有了但消费端没接，子 Agent 是 LLM 拿 facets 自己发 N 条即可不需代码改动；②X-D19 A 方案：include_raw_content 默认 False→True（snippet 上的 CRAAP/支持度判断不可靠；B 方案"进账本必须全文抓取"受注入防护方案 S.6 约束不触发）；③缓存 key 纳入 search_depth/time_range（advanced 与 basic 结果集不同复用会串）；④X-D17 核对结论：4 档是 search.py 直连 API 时代口径，当前 MCP 路径 2 档即全部——不修记档；同名歧义已由 --search-depth 独立命名消除 · 全量 **1534** 不变 · **X-D 系列收口状态：D16✅ D18✅ D20✅ D19✅ D17✅（记档） D21 部分（claim_support.py）——旧工作线全部处置** · 标签：消费端临门一脚、A/B 方案决策记录、缓存 key 补全、旧缺陷核对后如实记档
 - 2026-11-06 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.119.0 X-D18+X-D20 广度第二维**：plan.py QUERY_FACETS 五类分类型查询（fact/data/counter/fresh/primary）+ generate_query_facets（档位 3~5 条，LangChain 消融 Nquery=3 最优）+ SubQuestion.query_facets 字段（to_dict 输出/旧 plan backfill 空列表）+ generate_plan 挂生成 + --plan-only 回执展示 [fact]/[data]/… 分类型查询词 · **X-D20**：算子进 primary 类（其余不加防过度收窄）；**设计文档自相矛盾修正**：primary suffix 三算子 vs"单条最多 1 算子"硬约束冲突，改 filetype:pdf 单算子 · X-D21 备注已由 claim_support.py 覆盖三类 · 新增 test_v6119 7 项（验收表 8-12），全量 **1534**（内核 1484＋壳 50）；PIN_ANCHORS 三表 9 条随 plan.py/research.py 行号平移同步 · 标签：广度第二维、类型化非同义改写、设计文档自相矛盾当场修正、backfill 前置
