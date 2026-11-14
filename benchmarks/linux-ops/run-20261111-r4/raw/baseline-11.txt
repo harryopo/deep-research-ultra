@@ -1,0 +1,9 @@
+通道: mcp web_reader (同 baseline-10, IT Brew 同一作品, 为 c-baseline-11 单独存档其引文段落)
+抓取时间: 2026-11-11
+页面标题: Can AI replace sysadmins? (IT Brew, 2026-03-18)
+---- web_reader 摘录原文 (英文逐字, c-baseline-11 对应段落) ----
+A survey of system administrators published last year found that majorities of respondents expected tasks like log analysis (80%), vulnerability prioritization (67%), and troubleshooting (55%) to be automated by 2027. But the report also showed that wider adoption of AI has exposed some limitations, including problems with accuracy, reliability, data privacy, and security.
+
+Previously, a sysadmin might focus on one particular type of compute or storage. But because AI models are better at understanding how systems interconnect, it could consolidate those roles from, say, three different admins to a single efficient one with an AI tool, Forrester's Ellis said.
+---- 对应 claim ----
+c-baseline-11 (facet=fresh)

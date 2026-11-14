@@ -1,0 +1,8 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://aws.amazon.com/blogs/industries/automating-incident-resolution-with-a-multi-agent-self-healing-sre-solution-on-aws/
+# 用于 c-agent-para-03（主查询）：AWS 官方博客 Daimler Truck 多智能体自愈 SRE 案例（publishedTime=2026-10-12T07:39:36-08:00）
+
+This post explains how Amazon Bedrock AgentCore, AWS DevOps Agent, and AWS Lambda power a fully automated solution that detects SRE-relevant errors, performs root cause analysis, and creates prepared pull requests with proposed fixes. The system includes a human-in-the-loop step for review and approval before deployment.
+
+By removing the time-consuming debugging and code-fix generation phase, this approach reduces incident resolution time by approximately 88%, cutting what previously took 2 to 3 hours down to just minutes.
+
+Prior to this solution, manual investigation and code-fix preparation took approximately 2-3 hours per incident on average to resolve. Using TASP!, the automated workflow and human review and approval time requires 15 minutes, reducing time-to-resolution by approximately 88%.

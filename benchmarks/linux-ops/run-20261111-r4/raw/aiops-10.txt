@@ -1,0 +1,9 @@
+# channel=webfetch # retrieved=2026-11-12 # url=https://www.pagerduty.com/resources/itops/analyst-report/gartner-predicts-report-2026-ai-agents-transform-it-infrastructure-operations
+page: PagerDuty-hosted Gartner analyst report landing page (gated content)
+report title shown: "Gartner® Report: Predicts 2026 — AI Agents Will Transform IT Infrastructure and Operations"
+citation shown: Gartner, Predicts 2026: AI Agents Will Transform IT Infrastructure and Operations, by Cameron Haight et al., dated 4 December 2025
+verbatim quotes extracted (vendor-hosted paraphrase/quote, Gartner original not directly verified):
+- "by 2029 70% of enterprises will deploy agentic AI agents to simultaneously operate their IT infrastructure, compared to less than 5% in 2025."
+- "proactive, AI-driven operational resilience and automation."
+- "shifting operators from manual responders to supervisors and orchestrators of AI-driven operations"
+- "The question for IT leaders is no longer whether AI agents will reshape operations, but how quickly organizations can safely operationalize them."

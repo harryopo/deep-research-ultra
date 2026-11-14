@@ -1,0 +1,123 @@
+{
+  "claims": [
+    {
+      "id": "c-aiops-01",
+      "text": "AIOps 任务范畴在主流综述中边界高度一致：微软云平台综述（arXiv 2304.04661，2023-04-10 提交）原文『We categorize the key AIOps tasks as - incident detection, failure prediction, root cause analysis and automated actions.』【原文】；ACM Computing Surveys 2022 综述（10.1145/3501297，OpenAlex 显示被引 338【摘要】）直接把范围锚定在微服务云应用的异常检测与根因分析，标题即『Anomaly Detection and Failure Root Cause Analysis in (Micro) Service-Based Cloud Applications: A Survey』【原文】。domain_expert 提示：〔异常检测+根因分析〕是 AIOps 类目的公认内核，故障预测与自动化处置是外延。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2篇综述;数据源=arXiv Export API+OpenAlex API;年份=2022-2023; dual_source=true; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-aiops-02",
+      "text": "厂商侧 AIOps 已产品化为〔异常检测作业+ML 关联式 RCA+生成式 AI 助手〕的功能组合：Elastic 官方页自述『Elastic has over 100 out-of-the-box anomaly detection jobs, which automatically learn trends, periodicity, and baseline behavior』【原文】与『Elastic APM uses machine learning to automatically correlate symptoms to possible causes by surfacing the outliers』【原文】；IBM think 知识页定义『在 AIOps，ML 有助于实现异常检测、根本原因分析 (RCA)、事件关联和预测分析。』【原文】。domain_expert 提示：厂商口径把 AIOps 等同于观测平台的 ML 功能层，与学术界〔自治运维〕叙事存在明显落差。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2个厂商官方页;数据源=WebFetch 官方页面;年份=2025-2026(检索日); dual_source=true; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-aiops-03",
+      "text": "AIOps 评测长期受制于私有数据集：基准论文（arXiv 2208.03938，2022-08-08 提交）原文『However, most existing works are evaluated on private datasets, so their generality and real performance cannot be guaranteed.』【原文】『The lack of public large-scale real-world datasets has prevented researchers and engineers from enhancing the development of AIOps.』【原文】；该工作发布 KPI 异常检测、多维根因定位、故障发现与诊断三类公开大规模真实数据集，并『we held three competitions in 2018/2019/2020 based on these datasets, attracting thousands of teams to participate.』【原文】。domain_expert 提示：跨论文准确率不可比的根源即在于此。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1篇论文(3类数据集/3场竞赛);数据源=arXiv Export API;年份=2018-2022; dual_source=false; facet=data"
+    },
+    {
+      "id": "c-aiops-04",
+      "text": "2026 年微服务故障诊断基准已从〔只看结果〕转向〔推理过程评测〕：arXiv 2606.29193（2026-06-28 提交）指既有基准『they score only the final answer and fail to assess the systematic reasoning process in failure diagnosis』【原文】，提出 AIOps2025 与 RCA100 双数据集，沿 Localization/Identification/Reason 三维度评测 agent 诊断能力，『Together, the two datasets comprise over 500 expert-labeled failure cases across two representative microservice systems (HipsterShop and the OpenTelemetry Demo Store).』【原文】，且数据集『validated through large-scale competitions, supporting more than 6,000 participating teams』【原文】。domain_expert 提示：6,000 队参赛为作者自述，数据集托管于 aiops.cn。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2个数据集/500+专家标注案例;数据源=arXiv Export API;年份=2026; dual_source=false; facet=data"
+    },
+    {
+      "id": "c-aiops-05",
+      "text": "开源 LLM 在日志异常检测上的实测数字（TriCalRAG，arXiv 2609.14762，2026-09-13 提交，覆盖 BGL/HDFS/Thunderbird/OpenStack 四日志数据集，报告 F1、bootstrap 置信区间并以 DeepLog 作 held-out 经典基线）：『Mistral-Small attains a higher macro-averaged F1 than Qwen2.5-14B (0.644 versus 0.560), whereas Qwen provides approximately twice the throughput』【原文】；其方法论警告『aggregate detection scores can conceal severe prediction bias』【原文】。domain_expert 提示：0.64 级 macro-F1 说明日志异常检测离可自治闭环的准确率尚远。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=2个模型×4日志集×3种提示策略×3采样种子;数据源=arXiv Export API;年份=2026; dual_source=false; facet=data"
+    },
+    {
+      "id": "c-aiops-06",
+      "text": "传统 AIOps 方法的结构性局限被两篇独立综述点名：arXiv 2406.11213（LLM 时代故障管理综述，2024-06-17 提交）『However, these methods still face several challenges, such as lack of cross-platform generality and cross-task flexibility.』【原文】；arXiv 2501.12461（ITOM 视角，2025-01-21 提交）『However, implementing AI within IT operations is not without its challenges, including issues related to data quality, the complexity of IT environments, and skill gaps within teams.』【原文】。domain_expert 提示：〔跨平台通用性、跨任务灵活性、数据质量、环境复杂度、技能缺口〕构成既有 AIOps 落地的痛点清单。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=2篇综述;数据源=arXiv Export API;年份=2024-2025; dual_source=true; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-aiops-07",
+      "text": "两份权威综述都判定 LLM/agentic AIOps 的证据基础尚不成熟：ACM Computing Surveys 2025（10.1145/3746635，系统分析 2020-01 至 2024-12 的 183 篇文献【原文】，OpenAlex 显示被引 103【摘要】）称『a comprehensive understanding of the impact, potential, and limitations of LLMs in AIOps remains in its infancy』【原文】；Computer Science Review 2026（10.1016/j.cosrev.2026.101075）经证据分层评审后总结『The synthesis indicates a capability–assurance gap: evidence is comparatively strong for read-oriented assistance and tool-grounded diagnosis, but becomes substantially less complete as systems approach configuration change, bounded execution, and closed-loop operation.』【原文】。domain_expert 提示：〔读侧辅助证据强、写侧与闭环证据弱〕是当前 agentic AIOps 的核心缺口。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2篇综述(183篇文献计量+1篇证据分层综述);数据源=OpenAlex API;年份=2025-2026; dual_source=true; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-aiops-08",
+      "text": "行业侧对 AIOps 落地痛点的批评集中于告警噪声与数据前提：ManageEngine 知识页原文『In a noisy environment it can run well into the double digits, with a single real problem sometimes generating dozens of alerts』【原文】（语境：噪声环境告警率可达双位数百分比、单一真实问题触发数十条告警）；eG Innovations 博客（2025-07-16）原文『AIOps is as good as the data it can ingest.』【原文】『Without high-quality, integrated data, even the best AI models may fail to do the job.』【原文】。domain_expert 提示：两处均为厂商内容营销（tier 3），方向一致但非中立测量，数字未附独立审计。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=2个厂商页;数据源=WebFetch 官方页面;年份=2025(检索日); dual_source=true; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-aiops-09",
+      "text": "Gartner 官方把 2026 年节点押在任务专用 AI agent 的规模化渗透：官方新闻稿（2025-08-26，STAMFORD）标题『Gartner Predicts 40% of Enterprise Apps Will Feature Task-Specific AI Agents by 2026, Up from Less Than 5% in 2025』【原文】，正文『Forty percent of enterprise applications will be integrated with task-specific AI agents by the end of 2026』【原文】，并称『agentic AI could drive approximately 30% of enterprise application software revenue by 2035』【摘要】。domain_expert 提示：该新闻稿未直接谈 IT 运维场景，运维侧预测落在 Predicts 2026 系列（见 c-aiops-10）；单一 Gartner 官方发布，转载算同源。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=1份官方新闻稿;数据源=WebFetch gartner.com;年份=2025; dual_source=false; facet=fresh"
+    },
+    {
+      "id": "c-aiops-10",
+      "text": "Gartner 2026 年针对 IT 运维连续产出 agentic 专题报告（两份不同报告，均经厂商托管页披露）：PagerDuty 托管页给出报告名『Gartner® Report: Predicts 2026 — AI Agents Will Transform IT Infrastructure and Operations』（署名 Cameron Haight et al.，2025-12-04【摘要】）与预测『by 2029 70% of enterprises will deploy agentic AI agents to simultaneously operate their IT infrastructure, compared to less than 5% in 2025』【摘要，厂商转述未复核原文】；Selector.ai 托管页披露『Market Guide for Agentic NetOps Software, Mike Leibovitz, Andrew Lerner, Jonathan Forest, Tim Zimmerman, 19 May 2026』并转述定义『Agentic NetOps software uses AI agents to plan, validate, and execute network operations tasks under defined governance』【摘要】。domain_expert 提示：两页均为厂商 gated-content 落地页，Gartner 原文未直接核验，数字按转述对待。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=2份Gartner报告×2个厂商托管页;数据源=WebFetch;年份=2025-2026; dual_source=true; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-aiops-11",
+      "text": "2026 年学术前沿把 AIOps 从〔检测/定位〕推向〔受限自治+保障合同〕：Computer Science Review 2026 综述把任务谱系定为『from telemetry retrieval and incident diagnosis to configuration planning and bounded remediation』【原文】，并提出『an operational assurance contract that links each autonomy level to permitted tools, required evidence, independent gates, execution budgets, rollout and rollback duties, and audit requirements』【原文】；同期 ICEMCSI 2026 会议论文 DreamOps 自述『DreamOps is an AI-powered platform for managing incidents and infrastructure automatically.』『It uses Anthropic Claude, a large language model integrated via the Model Context Protocol, to handle cloud-native issues.』【原文】，并自报『Tests showed that incidents got fixed 80% faster, and there was a 90% drop in late-night calls for engineers.』【原文，作者自报无独立验证，OpenAlex 显示被引 0】。domain_expert 提示：〔按置信度分级的人类审批〕与〔保障合同〕正在取代〔全自动闭环〕叙事。",
+      "topic": "AIOps 既有格局",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1篇综述+1篇会议论文;数据源=OpenAlex API;年份=2026; dual_source=true; same_underlying_survey=false; facet=fresh"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-aiops-01", "url": "https://arxiv.org/abs/2304.04661", "title": "AI for IT Operations (AIOps) on Cloud Platforms: Reviews, Opportunities and Challenges", "tier": 2},
+    {"claim_id": "c-aiops-01", "url": "https://doi.org/10.1145/3501297", "title": "Anomaly Detection and Failure Root Cause Analysis in (Micro) Service-Based Cloud Applications: A Survey (ACM Computing Surveys 2022, cited_by 338)", "tier": 1},
+    {"claim_id": "c-aiops-02", "url": "https://www.elastic.co/observability/aiops", "title": "AIOps with the Elastic Observability platform (Elastic 官方页)", "tier": 3},
+    {"claim_id": "c-aiops-02", "url": "https://www.ibm.com/cn-zh/think/topics/aiops", "title": "什么是智能运维 AIOps (IBM think 知识页, zh-CN)", "tier": 3},
+    {"claim_id": "c-aiops-03", "url": "https://arxiv.org/abs/2208.03938", "title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps", "tier": 2},
+    {"claim_id": "c-aiops-04", "url": "https://arxiv.org/abs/2606.29193", "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis", "tier": 2},
+    {"claim_id": "c-aiops-05", "url": "https://arxiv.org/abs/2609.14762", "title": "TriCalRAG: A Three-Strategy, Retrieval-Augmented Benchmark for On-Premise LLM-Based Root Cause Analysis in AIOps", "tier": 2},
+    {"claim_id": "c-aiops-06", "url": "https://arxiv.org/abs/2406.11213", "title": "A Survey of AIOps for Failure Management in the Era of Large Language Models", "tier": 2},
+    {"claim_id": "c-aiops-06", "url": "https://arxiv.org/abs/2501.12461", "title": "Empowering AIOps: Leveraging Large Language Models for IT Operations Management", "tier": 2},
+    {"claim_id": "c-aiops-07", "url": "https://doi.org/10.1145/3746635", "title": "A Survey of AIOps in the Era of Large Language Models (ACM Computing Surveys 2025, cited_by 103)", "tier": 1},
+    {"claim_id": "c-aiops-07", "url": "https://doi.org/10.1016/j.cosrev.2026.101075", "title": "Large language models for agentic NetOps and AIOps: Architectures, evaluation, and safety (Computer Science Review 2026)", "tier": 1},
+    {"claim_id": "c-aiops-08", "url": "https://www.manageengine.com/it-operations-management/aiops/alert-fatigue-it-operations.html", "title": "How to Fix Alert Fatigue in IT Operations (ManageEngine)", "tier": 3},
+    {"claim_id": "c-aiops-08", "url": "https://www.eginnovations.com/blog/challenges-in-aiops-and-how-to-sail-through-them/", "title": "Challenges in AIOps and how to sail through them (eG Innovations, 2025-07-16)", "tier": 3},
+    {"claim_id": "c-aiops-09", "url": "https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025", "title": "Gartner Predicts 40% of Enterprise Apps Will Feature Task-Specific AI Agents by 2026, Up from Less Than 5% in 2025 (Gartner 官方新闻稿, 2025-08-26)", "tier": 1},
+    {"claim_id": "c-aiops-10", "url": "https://www.pagerduty.com/resources/itops/analyst-report/gartner-predicts-report-2026-ai-agents-transform-it-infrastructure-operations", "title": "Gartner® Report: Predicts 2026 — AI Agents Will Transform IT Infrastructure and Operations (PagerDuty 托管页)", "tier": 2},
+    {"claim_id": "c-aiops-10", "url": "https://www.selector.ai/landing-pages/2026-gartner-market-guide-for-agentic-netops-software", "title": "2026 Gartner® Market Guide for Agentic NetOps Software (Selector.ai 托管页)", "tier": 2},
+    {"claim_id": "c-aiops-11", "url": "https://doi.org/10.1016/j.cosrev.2026.101075", "title": "Large language models for agentic NetOps and AIOps: Architectures, evaluation, and safety (Computer Science Review 2026)", "tier": 1},
+    {"claim_id": "c-aiops-11", "url": "https://doi.org/10.1109/icemcsi67638.2026.11603148", "title": "LLM Based Cognitive AIOps Autonomous Cloud Incident Management (DreamOps, ICEMCSI 2026)", "tier": 2}
+  ]
+}

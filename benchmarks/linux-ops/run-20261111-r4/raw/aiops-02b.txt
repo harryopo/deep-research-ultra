@@ -1,0 +1,6 @@
+# channel=webfetch # retrieved=2026-11-12 # url=https://www.ibm.com/cn-zh/think/topics/aiops
+page: IBM Think - 什么是智能运维 AIOps (vendor official knowledge page, zh-CN)
+verbatim quotes extracted:
+- 定义句：IT 运营人工智能 (AIOps) 是指应用人工智能 (AI) 功能（如自然语言处理和机器学习模型）来自动化、简化和优化 IT 服务管理
+- 在 AIOps，ML 有助于实现异常检测、根本原因分析 (RCA)、事件关联和预测分析。
+- 它还可以“诊断根本原因，并将其报告给 IT 和 DevOps，以便实现快速事件响应和补救”

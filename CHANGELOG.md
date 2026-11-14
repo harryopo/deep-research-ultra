@@ -5,7 +5,76 @@
 
 ---
 
-## v6.118.0（2026-11-06）— 接手旧工作线：X-D16 编排层断链收口（search_depth/time_range 透传到引擎层）
+## v6.120.0（2026-11-06）— X-D18 消费端 + X-D19 A 方案 + 缓存 key 补全
+
+**背景**：v6.119 生成了 query_facets 但派单消费端没接——"生成+展示有了，子 Agent
+不知道要按 facets 逐类发查询"。本轮补消费端并收口 X-D19/X-D17 两条。
+
+### ①X-D18 消费端（SKILL.md 派单模板）
+
+派单模板【任务：四步】第 1 步检索加指引：**按 plan 的 query_facets 逐类发查询**
+（[counter]/[data]/[fresh]/[primary] 各发一次，类型化非同义改写，证据按类型互补；
+--plan-only 回执可查各子问题的 facets）。子 Agent 是 LLM——拿到 facets 后自己
+发 N 条 research.py 查询即可，不需要代码改动（B9 通道纪律各自存档照旧）。
+
+### ②X-D19 A 方案（mcp_engines.py）
+
+`include_raw_content` 默认 False→True：证据建立在 snippet 上会漏限定条件、把
+"有研究显示"变"定论"（CRAAP/支持度判断全在摘要上做）。选 A 方案（不新增全文抓取
+链路不放大注入面；B 方案"进账本必须过一次全文抓取"受 S.6 约束——X-D19 不得早于
+L1+L2 上线，留待单独评估）。**缓存 key 纳入 search_depth/time_range**——advanced
+与 basic 结果集不同，复用会串（v6.15 设计 4.1 注意项）。
+
+### ③X-D17 核对结论
+
+`--search-depth` 已由 v6.118 收口（choices basic/advanced）。缺陷清单的"4 档
+（ultra-fast/fast/basic/advanced）"针对 Tavily API 原生——本 skill 经 MCP 走
+search_depth 只有 basic/advanced 两档，"4 档"是 search.py 直连 API 时代（v6.14 前）
+的口径，当前 MCP 路径下 2 档即全部可用档位——**不再适用，如实记档不修**。
+同名歧义（--depth 子问题数 vs Tavily 深度）已由 v6.118 的 --search-depth 独立命名消除。
+
+### 新增测试
+
+无新增——X-D18 消费端由 SKILL.md 守卫（v6111 套）与 R4 基准实跑覆盖；缓存 key 与
+include_raw_content 由真跑验证。全量 **1534 项**不变。
+
+### X-D 系列收口状态
+
+X-D16 ✅（v6.118）｜X-D18 ✅（v6.119+本轮消费端）｜X-D20 ✅（v6.119）｜X-D19 ✅（本轮 A）｜
+X-D17 ✅核对结论不修｜X-D21 部分（claim_support.py）——**旧工作线六条全部处置完毕**。
+（2026-11-06）— X-D18+X-D20：按信息需求类型扇出查询词（广度第二维）
+
+**背景**：旧工作线 X-D18（广度只有一维——子问题数；「换个问法再搜一次」完全不存在）。
+单一表述只能命中一种信息需求：「X 框架 对比」搜不出「X 的失败案例」。本轮按 v6.15
+设计 3.1/3.2 实现。
+
+### plan.py：QUERY_FACETS + generate_query_facets
+
+五类分类型查询（类型化而非同义改写——同义改写等于白搜）：
+`fact`（原理是什么）/`data`（占比排名基准测试）/`counter`（失败缺陷批评反例）/
+`fresh`（发布更新最新）/`primary`（filetype:pdf 原文 报告——**X-D20**：算子由此进入
+生成层，其余类不加防过度收窄）。条数按档位 quick=3/standard=4/deep=5/extreme=5
+（LangChain 开源 DR 消融 Nquery=3 附近最优）。
+
+- `SubQuestion` 加 `query_facets` 字段 + to_dict 输出；generate_plan 骨架分支挂生成
+- **backfill**：旧 plan.json 无 query_facets 反序列化为空列表不崩（v6.107 教训前置）
+- `--plan-only` 回执每个子问题下展示 [fact]/[data]/… 分类型查询词——**设计验收 8
+  （计划里能看到 3~5 条分类型查询词）达成**
+- **设计文档自相矛盾一处修正**：primary suffix 原设计含 site:gov site:edu filetype:pdf
+  三个算子，与 X-D20"单条查询最多 1 个算子"硬约束冲突——改为 filetype:pdf 单算子
+  （site:edu 收窄过头，filetype:pdf 才是治"二手转述污染"的本意）
+
+### X-D21 备注
+
+claim_support.py（v6.67）已覆盖数字/极性反转/范围扩大三类支持度回查——与 v6.15 计划的
+"高风险 claim 规则筛查"重叠，是否扩展待评估。
+
+### 新增测试
+
+`tests/test_v6119_query_facets.py` 7 项（对齐 v6.15 设计验收表 8-12）：档位定数 3~5、
+类型化不重复、旧 plan 反序列化 backfill、primary 含算子其余不含、单条最多 1 算子、
+未知档位回退、--plan-only 回执可见（真跑）。全量 **1534 项**（内核 1484＋壳 50）。
+（2026-11-06）— 接手旧工作线：X-D16 编排层断链收口（search_depth/time_range 透传到引擎层）
 
 **背景**：仓库出现 2026-09-20 Side 会话遗留的未跟踪工作线（`docs/dev/搜索准确度与广度
 缺陷清单.md` X-D16~D21 六条 + `docs/plans/v6.15-实施计划.md`，对照 v6.14.0/基线 315 测试

@@ -1,0 +1,132 @@
+{
+  "claims": [
+    {
+      "id": "c-agent-para-01",
+      "text": "2026 年第三方媒体与厂商综述对〔Agentic SRE〕的范式描述高度趋同：unite.ai（2026-02-11，作者 Dr. Assad Abbas）『Agentic SRE operates through coordinated multi-agent structures. In this model, responsibility is distributed across agents with distinct roles. One agent detects anomalies. Another evaluates probable root causes. A third executes remediation actions. A fourth verifies recovery against defined reliability objectives.』【原文】；Mezmo 2026 AI SRE 市场综述『The market has split into four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses.』【原文】，并转述 LogicMonitor SRE Report 2026 调研『More than half of SRE professionals plan to deploy agentic AI systems in production within the next 12 months, according to the SRE Report 2026 from LogicMonitor, which surveyed 418 practitioners during July and August 2025.』【原文】（该调研经 Mezmo 转述，same_underlying_survey）。domain_expert 提示：〔人退位为 policy/guardrail 定义者、Agent 负责可靠性结果〕的范式叙事已从厂商话术扩散为第三方默认框架，但『超半数 12 个月内投产』是意向调研而非落地事实。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=2篇第三方作品+1项调研转述;数据源=web-reader-mcp;年份=2025-2026; dual_source=true; same_underlying_survey=true(LogicMonitor SRE Report 2026 经 Mezmo 转述); facet=主查询"
+    },
+    {
+      "id": "c-agent-para-02",
+      "text": "微软 Azure SRE Agent 已于 2026-03-11 GA 并产品化〔治理式缓解〕能力：官方文档定义『Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs governed mitigations across your Azure environment.』【原文】（ms.date=2026-06-18）；GA 公告（官方 Azure Updates AZ558321，2026-03-11，经第三方存档站 mc.merill.net 逐字转载）『Azure SRE Agent is now generally available. This AI-powered operations agent helps teams improve uptime, reduce incident impact, and cut operational toil by accelerating diagnosis and automating response workflows.』【原文】；独立第三方 Mezmo 综述亦点名 Azure 已出货自家 agent【原文，见 c-agent-para-05 引文】。domain_expert 提示：〔automates triage + governed mitigations〕是微软对“运维 teammate”的官方能力边界——自主执行被限定在治理框架内。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=1官方文档+1官方公告(经第三方逐字转载)+1独立第三方综述;数据源=web-reader-mcp;年份=2026; dual_source=true; same_underlying_survey=false(mc.merill.net 为官方公告 AZ558321 的逐字转载,与 Microsoft Learn 属不同作品); facet=主查询"
+    },
+    {
+      "id": "c-agent-para-03",
+      "text": "AWS 官方博客（2026-10-12）披露 Daimler Truck 与 AWS Partner CGI 基于 AWS DevOps Agent 的多智能体自愈 SRE 生产案例：『This post explains how Amazon Bedrock AgentCore, AWS DevOps Agent, and AWS Lambda power a fully automated solution that detects SRE-relevant errors, performs root cause analysis, and creates prepared pull requests with proposed fixes. The system includes a human-in-the-loop step for review and approval before deployment.』【原文】；成效数字『By removing the time-consuming debugging and code-fix generation phase, this approach reduces incident resolution time by approximately 88%, cutting what previously took 2 to 3 hours down to just minutes.』【原文】。domain_expert 提示：该自愈闭环止步于〔prepared pull request + 人工审批合并〕，且官方明言方案只作用于经过严格验证的已知错误类型——〔自愈〕边界目前是已知故障域，不是任意故障。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1官方博客单案例(Daimler Truck TASP! 平台,36+应用/7 EKS集群/13万+用户);数据源=web-reader-mcp;年份=2026; dual_source=false(案例数字为 AWS 官方一手单源); same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-agent-para-04",
+      "text": "Google 用两个官方作品确认 SRE 正整体转向 Agent 化并自带自治分级：官方博客（2026-05-28）『Google SRE is on the path to fully adopt AI and agentic technologies, leveraging AI as a force multiplier while also maintaining control. We call this SRE AI.』【原文】，且告警处置已进入『These alerts in turn are run through autonomous AI alert handlers, which can address or mitigate a multitude of issues.』【原文】；sre.google 官方论文页 Abstract『By developing autonomous mitigation agents (AI Operator), strict execution guardrails (Actus), and continuous evaluation pipelines grounded in human operational memory (IRM Analyzer), Google is engineering the autonomous control planes required to safely govern high-velocity, agentic software development.』【原文】。domain_expert 提示：Google 是当前唯一同时公开〔L0-L4 自治分级模型〕与自家 Agent 失败案例的厂商，其命名〔SRE AI〕正在成为该范式的参照系。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=2个Google官方作品(官方博客+sre.google论文页,同一厂商不同作品);数据源=web-reader-mcp;年份=2026; dual_source=true; same_underlying_survey=false; 注=两源均官方且同厂商,互证力限于口径一致性; facet=主查询"
+    },
+    {
+      "id": "c-agent-para-05",
+      "text": "2025-12 至 2026-04 出现〔AI SRE Agent〕集中 GA 波：Mezmo 第三方综述（2026）『All three observability incumbents put AI SRE agents into the market in the last six months. Datadog moved Bits AI to general availability, Dynatrace released its determinism-first Intelligence layer, and New Relic announced its SRE Agent. Both major hyperscalers followed, with AWS taking its DevOps Agent to general availability in April 2026 and Azure shipping its own.』【原文】；其中 Datadog 项已被官方新闻稿证实（2025-12-02）『Bits AI SRE is the first of three AI agents unveiled at DASH that is Generally Available to all Datadog users.』【原文】，并披露『It has already been tested against more than 2,000 customer environments』【摘要】。domain_expert 提示：五家最大基础设施/观测厂商在约两个季度内做同一产品动作，标志〔Agent 化运维〕从试点叙事进入商品化阶段。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1第三方综述+1官方新闻稿;数据源=web-reader-mcp+host-webfetch;年份=2025-12至2026-04; dual_source=true; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-agent-para-06",
+      "text": "华为在 MWC 2026（2026-03-03）发布 AUTINOps 智能运维解决方案，官方新闻稿称『将网络运维将从传统“工具辅助人”模式推进到“专家+数字员工协同”的智能预测预防式运维，重新定义智能运维新范式』【原文】，并披露『华为已推出超过20个AI Agent，包括用于自主故障闭环的“MBB故障Agent”和主动风险识别的“风险处理Agent”等』【原文】；其运维大模型自报数字『实现了80%+的风险识别准确率和90+%的诊断准确率』【原文】【未复核——厂商自报口径，无第三方评测可回源】。domain_expert 提示：华为以运营商网络运维为落点、以〔数字员工〕命名 Agent 层，是同一 Agent 化运维范式的电信变体；90+% 诊断准确率与独立基准天花板（见 c-agent-para-08 的 56.2%）口径不可比，直接对读会误导。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1官方新闻稿(MWC 2026);数据源=web-reader-mcp;年份=2026; dual_source=false; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-agent-para-07",
+      "text": "阿里云 2026-05 发布 AI 原生全域智能运维平台 STAROps：开发者社区文章标题即『阿里云 STAROps 全域智能运维平台发布！从“被动救火”到“主动自治”』【原文】（2026-05-26；正文为 JS 渲染未能回源，仅标题与简介句可逐字复核），简介句『阿里云以 STAROps 为起点，将 Agentic Ops 从概念推向生产级落地。』【原文】；检索侧佐证显示 STAROps 后续将〔数字员工（SRE Agent）〕作为智能执行主体并于 2026-06 国际站商业化【摘要】【未复核】。domain_expert 提示：国内两大厂商（华为 AUTINOps、阿里 STAROps）2026 年均以〔数字员工/智能体〕框架进入 Agent 化运维，但公开可复核的量化证据在五家头部厂商中最薄。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=1官方社区文章(标题+简介句,正文未回源);数据源=host-webfetch;年份=2026; dual_source=false; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-agent-para-08",
+      "text": "独立基准与厂商宣称之间存在〔准确率鸿沟〕：Arvo 汇总（2026-07-28）『AI SRE accuracy is the rate at which an agent identifies the actual cause of an incident, and as of July 2026 the best independently measured result on a public incident benchmark is 56.2%.』【原文】（ITBench-AA：Artificial Analysis 运行 harness，任务集来自 IBM ITBench 团队）；OpenRCA 2.0（2026-06，500 实例，11 个前沿 LLM）测得『\"identify at least one correct root-cause service in 76.0% of cases, but ground that service in a verified causal propagation path to the observed symptom in only 61.5%.\" Exact root-cause recovery: 20.7%.』【原文】；同时『We checked five live vendor pages. Not one publishes the denominator behind its headline figure, a definition of correctness, or a footnote.』【原文】。domain_expert 提示：56.2% 的口径是〔precision at full recall〕——漏报任一真因即计零分，数字偏低主要反映口径严格而非能力崩坏；但 20.7% 的〔exact root-cause recovery〕说明精确根因集恢复仍是未解难题。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1篇第三方综述(内引 ITBench-AA/OpenRCA 2.0/ITBench/Meta/微软 RCACopilot/Rootly 共六项结果);数据源=web-reader-mcp;年份=2026; dual_source=false(单一综述作品,所引数字原生于各基准); same_underlying_survey=false; 注=作者方 Aurora 自身亦为 AI SRE 厂商,文中自曝利益相关; facet=data"
+    },
+    {
+      "id": "c-agent-para-09",
+      "text": "Google 官方一手 A/B 口径的量化成效（sre.google 论文页）：L1 辅助级系统『Our analysis confirms that this informational assistance alone delivered a 10% reduction in Mean Time to Mitigate (MTTM) the incident, underscoring the value of even partial automation (L1) for oncallers.』【原文】；调查仪表盘级系统『By replacing manual data gathering with ML-based anomaly detection - which alone increased overall findings by 195% - Investigation Dashboards have delivered a roughly 44% reduction in Mean Time to Mitigate (MTTM) for supported incidents.』【原文】。domain_expert 提示：一线厂商可信口径下 Agent 化的 MTTR 收益量级是〔10%~44%〕，显著低于第三方厂商博客常宣称的 40-70% 或 5x——来源越可信的数字越保守，引用任何 MTTR 数字前先问口径与分母。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1官方论文页(2项系统级量化数据);数据源=web-reader-mcp;年份=2026; dual_source=false; same_underlying_survey=false; facet=data"
+    },
+    {
+      "id": "c-agent-para-10",
+      "text": "学术侧正在补 SRE Agent 的基准欠账：SREGym（arXiv 2605.07161，2026-05-08 提交，经 arXiv Export API 回源）摘要直指现状『Current SRE benchmarks are limited to oversimplistic SRE tasks and are unfortunately hard to extend due to bespoke designs. We present SREGym, a high-fidelity benchmark for SRE agents.』【原文】，并在真实云原生栈上以故障注入构建活体基准环境，『SREGym currently includes 90 realistic, challenging SRE problems. We use SREGym to evaluate frontier agents and show that their capabilities varies significantly in addressing different kinds of failures, with up to 40% differences in end-to-end results.』【原文】。domain_expert 提示：〔前沿 agent 端到端结果跨失败类型差异可达 40%〕意味着任何跨基准、跨故障类型的单数字比较当前均不成立。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1篇arXiv论文摘要(官方Export API回源);数据源=arxiv-export-api;年份=2026; dual_source=false; same_underlying_survey=false; facet=data"
+    },
+    {
+      "id": "c-agent-para-11",
+      "text": "一线运营方 Google 官方承认 Agent 化运维的失败面并公开失败案例：sre.google 论文页明示『an AI agent making an incorrect decision or taking a faulty action in production can lead to immediate and widespread service disruptions. The speed and scale at which AI can operate mean that the blast radius of a failure can be far larger and propagate far more quickly than with human operators.』【原文】；并自曝 AI Operator 失败案例『On the right, the agent incorrectly diagnosed the root cause and failed to mitigate it. In response to the failure, the LLM-as-a-Judge automatically generated a critique of the agent's logic and filed a bug containing a concrete implementation plan to improve the AI Operator's future performance.』【原文】；现行自治边界为『Currently, the system operates at L2 Autonomy (Partial Automation), requiring a human SRE to review and accept the mitigation suggestion for critical operations and in L3 Autonomy (High Automation), where AI Operator will safely execute mitigations autonomously for minor incidents.』【原文】，且配紧急熔断『This includes emergency \"Red Button\" endpoints that allow SREs to instantly pause all in-flight agentic actions, block new actions, or globally revoke L3 permissions across the fleet during catastrophic, complex outages.』【原文】。domain_expert 提示：〔blast radius 大于人类操作员〕+〔失败靠 LLM-as-a-Judge 才被发现〕+〔Red Button 全局熔断〕三点合读说明：2026 年的〔自主运维〕仍以人控围栏为前提，L4 全自治是设计目标而非运行现状。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1官方论文页(厂商自曝失败案例与治理机制);数据源=web-reader-mcp;年份=2026; dual_source=false; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-agent-para-12",
+      "text": "【来源矛盾】厂商自报准确率与独立测量口径直接冲突：Mezmo 综述转述 AWS 官方 preview 期数字『Preview-period figures cited by AWS point to up to 75% lower MTTR, 94% root cause accuracy, and 80% faster investigations.』【原文】（AWS DevOps Agent，2026-04 GA）；而 Arvo 汇总的独立基准天花板为『The published evidence says AI agents are useful at incident investigation and much weaker than the marketing implies. Independent ceiling 56.2%. Exact root-cause recovery 20.7%. Grounded diagnosis 61.5%.』【原文】及『Against that: 92%, up to 95%, 5x, all undefined.』【原文】。domain_expert 提示：94%（AWS 自报任务集）与 56.2%（独立第三方 harness、precision at full recall）不是同一分母——冲突本质是〔口径不可比〕而非谁在说谎，但买家引用任一单一数字都会误导决策；这也是本维度把所有厂商自报准确率标【未复核】的原因。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=2个不同作品(Mezmo转述AWS官方数字 vs Arvo汇总独立基准);数据源=web-reader-mcp;年份=2026; dual_source=true; same_underlying_survey=false; conflict=AWS自报94% RCA accuracy与独立基准天花板56.2%并存,任务集与评分口径不同,不可直接比较; facet=counter"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-agent-para-01", "url": "https://www.unite.ai/agentic-sre-how-self-healing-infrastructure-is-redefining-enterprise-aiops-in-2026/", "title": "Agentic SRE: How Self-Healing Infrastructure Is Redefining Enterprise AIOps in 2026 (Unite.AI, 2026-02-11)", "tier": 3},
+    {"claim_id": "c-agent-para-01", "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer", "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons (Mezmo)", "tier": 3},
+    {"claim_id": "c-agent-para-02", "url": "https://learn.microsoft.com/en-us/azure/sre-agent/", "title": "Azure SRE Agent documentation (Microsoft Learn, ms.date 2026-06-18)", "tier": 1},
+    {"claim_id": "c-agent-para-02", "url": "https://mc.merill.net/message/AZ558321", "title": "AZ558321 - Generally Available: Azure SRE Agent with new capabilities (Microsoft 365 Message Center Archive 对官方公告的逐字转载, 2026-03-11)", "tier": 2},
+    {"claim_id": "c-agent-para-02", "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer", "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons (Mezmo, 独立第三方点名 Azure 出货)", "tier": 3},
+    {"claim_id": "c-agent-para-03", "url": "https://aws.amazon.com/blogs/industries/automating-incident-resolution-with-a-multi-agent-self-healing-sre-solution-on-aws/", "title": "Automating incident resolution with a multi-agent self-healing SRE solution on AWS (AWS 官方博客, 2026-10-12)", "tier": 1},
+    {"claim_id": "c-agent-para-04", "url": "https://cloud.google.com/blog/products/devops-sre/how-google-sre-is-using-agentic-ai-to-improve-operations", "title": "How Google SRE is using agentic AI to improve operations (Google Cloud 官方博客, 2026-05-28)", "tier": 1},
+    {"claim_id": "c-agent-para-04", "url": "https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/", "title": "AI in SRE: How Google is Engineering the Future of Reliable Operations (Google SRE 官方论文页)", "tier": 1},
+    {"claim_id": "c-agent-para-05", "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer", "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons (Mezmo, GA 时间线)", "tier": 3},
+    {"claim_id": "c-agent-para-05", "url": "https://www.datadoghq.com/about/latest-news/press-releases/datadog-launches-bits-ai-sre-agent-to-resolve-incidents-faster", "title": "Datadog Launches Bits AI SRE Agent to Resolve Incidents Faster (Datadog 官方新闻稿, 2025-12-02)", "tier": 1},
+    {"claim_id": "c-agent-para-06", "url": "https://www.huawei.com/cn/news/2026/3/mwc-ai-solution", "title": "华为发布AUTINOps解决方案，重新定义智能运维新范式 (华为官方新闻稿, 2026-03-03)", "tier": 1},
+    {"claim_id": "c-agent-para-07", "url": "https://developer.aliyun.com/article/1736821", "title": "阿里云 STAROps 全域智能运维平台发布！从“被动救火”到“主动自治” (阿里云开发者社区, 2026-05-26)", "tier": 1},
+    {"claim_id": "c-agent-para-08", "url": "https://www.aurorasre.ai/blog/ai-sre-accuracy-benchmarks", "title": "AI SRE Accuracy: What the Benchmarks Show (2026) (Arvo, 2026-07-28)", "tier": 3},
+    {"claim_id": "c-agent-para-09", "url": "https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/", "title": "AI in SRE: How Google is Engineering the Future of Reliable Operations (Google SRE 官方论文页, MTTM 量化数据)", "tier": 1},
+    {"claim_id": "c-agent-para-10", "url": "https://arxiv.org/abs/2605.07161", "title": "SREGym: A Live Benchmark for AI SRE Agents (arXiv 2605.07161, 2026-05-08, 经 Export API 回源)", "tier": 1},
+    {"claim_id": "c-agent-para-11", "url": "https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/", "title": "AI in SRE: How Google is Engineering the Future of Reliable Operations (Google SRE 官方论文页, 风险与失败案例)", "tier": 1},
+    {"claim_id": "c-agent-para-12", "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer", "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons (Mezmo, 转述 AWS preview 数字)", "tier": 3},
+    {"claim_id": "c-agent-para-12", "url": "https://www.aurorasre.ai/blog/ai-sre-accuracy-benchmarks", "title": "AI SRE Accuracy: What the Benchmarks Show (2026) (Arvo, 独立基准天花板)", "tier": 3}
+  ]
+}

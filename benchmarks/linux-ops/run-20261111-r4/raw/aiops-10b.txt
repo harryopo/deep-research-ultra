@@ -1,0 +1,8 @@
+# channel=webfetch # retrieved=2026-11-12 # url=https://www.selector.ai/landing-pages/2026-gartner-market-guide-for-agentic-netops-software
+page: Selector.ai landing page (gated content)
+report title shown: "2026 Gartner® Market Guide for Agentic NetOps Software"
+citation shown: "Market Guide for Agentic NetOps Software, Mike Leibovitz, Andrew Lerner, Jonathan Forest, Tim Zimmerman, 19 May 2026"
+verbatim quotes extracted:
+- "Agentic NetOps software uses AI agents to plan, validate, and execute network operations tasks under defined governance"
+- Selector's own framing: "shifting network teams from manual, dashboard-driven workflows toward software-led planning, validation, and governed execution"
+note: page contains no direct Gartner prediction quotes.

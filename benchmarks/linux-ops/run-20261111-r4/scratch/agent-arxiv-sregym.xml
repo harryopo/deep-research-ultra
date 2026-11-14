@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3A1lL1vtth7RxrwVblkKPwP5FT4</id>
+  <title>arXiv Query: search_query=&amp;id_list=2605.07161&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-12T15:36:32Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2605.07161" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2605.07161v3</id>
+    <title>SREGym: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios</title>
+    <updated>2026-07-30T18:34:51Z</updated>
+    <link href="https://arxiv.org/abs/2605.07161v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.07161v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AI agents are increasingly used to diagnose and mitigate failures in production systems, known as agentic Site Reliability Engineering (SRE). Current SRE benchmarks are limited to oversimplistic SRE tasks and are unfortunately hard to extend due to bespoke designs. We present SREGym, a high-fidelity benchmark for SRE agents. SREGym exposes a live system environment built atop real-world cloud-native system stacks, where high-fidelity failure scenarios are simulated through fault injectors. SREGym models the complexity of production environments by simulating (1) a wide range of faults at different layers, (2) various ambient noises, and (3) diverse failure modes such as metastable failures and correlated failures. SREGym is architected as a modular, extensible framework that orchestrates fault and noise injectors across stacks. SREGym currently includes 90 realistic, challenging SRE problems. We use SREGym to evaluate frontier agents and show that their capabilities varies significantly in addressing different kinds of failures, with up to 40% differences in end-to-end results. SREGym is actively maintained as an open-source project and has been used by researchers and practitioners.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-08T02:47:07Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Jackson Clark</name>
+    </author>
+    <author>
+      <name>Yiming Su</name>
+    </author>
+    <author>
+      <name>Saad Mohammad Rafid Pial</name>
+    </author>
+    <author>
+      <name>Yifang Tian</name>
+    </author>
+    <author>
+      <name>Lily Gniedziejko</name>
+    </author>
+    <author>
+      <name>Hans-Arno Jacobsen</name>
+    </author>
+    <author>
+      <name>Yinfang Chen</name>
+    </author>
+    <author>
+      <name>Tianyin Xu</name>
+    </author>
+  </entry>
+</feed>

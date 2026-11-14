@@ -1,0 +1,18 @@
+通道: mcp web_reader (https://www.itbrew.com/stories/2026/03/18/can-ai-replace-sysadmins 全文, 未改写摘录)
+抓取时间: 2026-11-11
+页面标题: Can AI replace sysadmins?
+发布时间: 2026-03-18T18:15:12.569Z
+---- web_reader 摘录原文 (英文逐字) ----
+A survey of system administrators published last year found that majorities of respondents expected tasks like log analysis (80%), vulnerability prioritization (67%), and troubleshooting (55%) to be automated by 2027. But the report also showed that wider adoption of AI has exposed some limitations, including problems with accuracy, reliability, data privacy, and security.
+
+"From the sysadmin perspective, you're spending a lot of your time just watching dashboards—eyes-on-glass type of stuff," Philippe Deblois, Dynatrace's global VP of solutions engineering, told us.
+
+"It's not like you can do 100% of your tasks through these automated agents—it's 10%, 20%. Valuable, but it's not like you're going to totally delegate your work to some AI agent that's gonna do everything for you."—Pat Casey, co-founder and CTO of ServiceNow
+
+"AI will shrink certain entry-level operation roles, but it'll expand the extreme high-skill system leadership roles," Sandeep Kumbhat, head of global field CTO at Okta, said. "Those will be more in number as compared to sysadmin."
+
+Nobody we talked to for this article thought that companies will necessarily still be hiring for a job called "system administrator" a few years from now. Possible new titles they predicted ranged from simple tweaks like "system owner" or "system governor" to a merging with the role of reliability engineer or platform engineer, and entirely new titles like "AI supervisor" or "AI operator."
+
+"The job is changing, but I have just seen zero evidence that it is going away," Casey said.
+---- 对应 claim ----
+c-baseline-10 (facet=fresh) 与 c-baseline-11 (facet=fresh)

@@ -1,0 +1,119 @@
+{
+  "claims": [
+    {
+      "id": "c-trends-01",
+      "text": "厂商视角的 2027 年 Agentic AIOps 路线预测：IT 服务商 Calsoft（2026-08-20 发布）提出塑造 2027 年 IT 基础设施的五大 Agentic AIOps 趋势——AIOps 从仪表盘变为操作者（'AIOps stops being a dashboard. It starts being an operator.'）、可观测性成为智能体行动面、推理效率成为 AI 基础设施管理议题、混合与边缘环境各配专域智能体、治理从政策文档变为运行时要求（'Governance stops being a policy document. It becomes a runtime requirement.'）。其范式定性为『Agentic AIOps closes that last gap, moving AI for IT operations from advisor to operator.』【原文】。该文同时转述 Gartner 口径：『According to Gartner (August 2025), 40% of enterprise applications will carry task-specific AI agents by the end of 2026, up from less than 5% today.』【原文，Calsoft 页面转述，Gartner 原稿未直接复核】。预测者=Calsoft（厂商博客）；时间=2026-08-20。注意：厂商博客含自身服务营销导向（文中推销其 agentic AI 开发服务）。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1 篇厂商技术博客（2027 五趋势清单）；数据源=webReader 全文通道（raw/trends-01.txt）；年份=2026-2027; dual_source=false（立场预测类论断，非关键事实）; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-trends-02",
+      "text": "AgenticOps 被头部网络厂商 Cisco 于 2026 年正式确立为运维范式术语并给出官方定义：新闻稿（2026-09-23）称『organizations have moved from AI in an advisory role to AgenticOps for agent-powered network operations in which operators set direction and guardrails while AI agents sense, reason, and act across domains』【原文】；Cisco 官方中文概念页（页面 date 元数据 2026-05-06）定义『AgenticOps 是一种智能体优先的 IT 运维模式，可以让系统在监督下自主执行操作，融合专家经验与机器学习能力。』【原文】并明示与 AIOps 的分野：『传统的基于 AI 的 IT 运维 (AIOps) 方法仅止步于提供告警和建议，而 AgenticOps 则与之不同，这种新方法会更进一步，利用 AI 智能体来分析问题并秒速采取行动。』【原文】。第三方旁证：Calsoft 博文亦提到 'Some vendors have started calling this AgenticOps instead'【原文，raw/trends-01.txt】。双源=同一厂商官方两个不同作品页面（新闻稿+概念页），非同一篇转载。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "样本=2 个 Cisco 官方页面（新闻稿+中文概念页）+1 个第三方旁证；数据源=webReader 全文通道（raw/trends-02a.txt、raw/trends-02b.txt）；年份=2026; dual_source=true（同厂商官方两作品互证，另有第三方术语旁证）; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-trends-03",
+      "text": "Cisco 委托 Omdia 于 2026-09-23 发布的 NetOps 调研（样本=1000 名 500+ 员工组织的 IT 与网络运维负责人）显示运维智能化已越过试点期：『51% run agentic AI that acts in production today.』『84% expect an AI-led operating model within twelve months.』『80% are comfortable granting AI a high or fully autonomous role in NetOps, including 24% who are comfortable with AI acting with no human oversight.』【原文】；现有工具被判定失效：『a vast majority (95%) say their existing, non-agentic AIOps tools fall short in one or more significant areas.』【原文】。背景数字：平均组织每日产生约 4,100 条监控告警事件，人工清完网络告警积压约需 100 名 IT 专家【摘要】。注意：调研由 Cisco 发布、Omdia 独立执行，Cisco 为 agentic 网络产品卖方，数据存在利益相关偏置可能。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1000 名 IT/网络运维负责人（Omdia 独立执行）；数据源=webReader 全文通道（raw/trends-03.txt，Cisco 官方新闻室）；年份=2026; dual_source=false（官方一手新闻稿，第三方转述未在预算内抓取）; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-trends-04",
+      "text": "超大规模云厂商官方信号：AWS 于 2026-10-26（re:Invent 2026 召开前一周）发布 AIOps 议程导览，将『agentic era 的运维』作为 2026 年度大会议题主线：『Telemetry volume and incident counts keep growing while operations headcount stays flat, and coding tools now produce changes faster than most release processes can review them.』【原文】议题覆盖『investigating incidents, recommending fixes, reviews code changes to catch issues before the reach productions, handles on-demand SRE tasks, and drive proactive improvements, and leaving the audit trail production environments require.』【原文，照抄含原文语病】。客户实证案例：巴西银行 BMG 每日约 350 起运维事件，『AWS DevOps Agent began investigating those events autonomously and cut root cause identification from hours to minutes.』【原文】；Best Buy 分享智能体自主行动与人工管控的边界决策。预测者/信号源=AWS 官方博客；时间=2026-10-26。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1 篇 AWS 官方博客（re:Invent 2026 COP track AIOps 议程全景）；数据源=webReader 全文通道（raw/trends-04.txt）；年份=2026-2027; dual_source=false（官方一手，aws-news.com 转述版未在预算内抓取）; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-trends-05",
+      "text": "中国 AI 智能体市场规模预测（预测者=iiMedia Research 艾媒咨询；发布=2026-03-26 官网数据页，作者姜筠）：『iiMedia Research（艾媒咨询）发布的《全球AI智能体行业市场运行大数据研究》显示，2025年至2030年中国AI智能体市场规模预计将从804亿元增长至6968亿元，年均复合增长率达到54.0%。』【原文】逐年口径：『2025年市场规模为804亿元，2026年跃升至1558亿元，规模接近翻倍；2027年进一步增长至2810亿元』【原文】，阶段定性『2025年至2026年为爆发启动期，技术突破与资本热潮形成共振，市场规模从百亿级跃升至千亿级。』【原文】。CONFLICT：宿主 WebSearch 摘要转述（【未复核】）显示统计口径差异巨大——IDC 口径 2025 年中国企业级 Agent 市场约 190-212 亿元、2026 年预计 449 亿元，艾媒 804 亿元口径包含更广智能体应用场景；另 baidu 快照显示该文另一聚合版本日期为 2026-08-03，与官网原页面 2026-03-26 不一致（以官网为准）。预测数字不当事实引用。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=1 个艾媒官网数据页（单机构预测模型，非调查样本）；数据源=webReader 全文通道（raw/trends-05.txt）+WebSearch 摘要（仅用于 conflict 标注，未复核）；年份=2025-2030; dual_source=false（新浪转载版未抓取，IDC 对照口径仅 WebSearch 摘要未复核）; same_underlying_survey=false; facet=data; conflict=艾媒804亿元 vs IDC约190-212亿元（口径差异，未复核）"
+    },
+    {
+      "id": "c-trends-06",
+      "text": "企业 agentic AI 采用率新口径（数据收集截至 2026-10-27、更新于 2026-11-02，晚于 R1-R3 核实时点）：聚合研究机构 First Page Sage（汇总 McKinsey/Gartner/IDC 及自有分析，样本=15600+ 企业）显示 2025→2026 企业级采用率 16%→29%（YoY +81%）、中型企业 9%→20%、小企业 7%→14%【摘要，表格数据】；『Enterprise organizations dominate current agentic AI adoption at 29%, largely due to greater technical resources and dedicated AI budgets.』【原文】。其中转述 McKinsey 2026-08 调查：『This is consistent with McKinsey's August 2026 survey, in which 40% of respondents from organizations with more than $1 billion in annual revenue reported scaling AI agents, up from 27% a year earlier.』【原文，First Page Sage 转述】。与运维直接相关的用例：IT Monitoring & Threat Detection 采用率 57%、业务影响为关键事件减少 31%【摘要，表格数据】。口径提示：McKinsey 同期另一口径为全组织 23% 已规模化（见 c-trends-07），两处 'scaling' 定义不同，不构成矛盾。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=15600+ 企业（聚合调查，美国及全球）；数据源=webReader 全文通道（raw/trends-06.txt）；年份=2025-2026; dual_source=false（McKinsey 原始调查未在预算内回源）; same_underlying_survey=false（含多家来源聚合，仅 McKinsey 40% 句为转述）; facet=data"
+    },
+    {
+      "id": "c-trends-07",
+      "text": "agentic AI 市场规模预测存在 25 倍量级分歧，分歧本身是测量口径问题（汇总者=Louis Columbus，softwarestrategiesblog，2026-02-26）：四家独立机构口径【摘要，WebFetch 通道转述】——Fortune Business Insights 2025 年 $7.29B→2034 年 $139.19B（CAGR 40.5%）；Precedence Research 2025 年 $7.55B→2034 年 $199.05B（43.84%）；MarketsandMarkets 2025 年 $7.06B→2032 年 $93.20B（44.6%）；Deloitte（TMT Predictions 2025）2026 年 $8.5B→2030 年 $35-45B；Gartner 口径 2026 年 $201.9B（把嵌入企业软件的 agentic 能力计入，故量级跳升）。文中 verbatim 结论：'That 25x gap is not a contradiction. It is a measurement problem, and the takeaways below reflect both realities.'【原文，WebFetch 标注 verbatim】。同文转述 McKinsey 采用率：23% 已规模化、62% 至少在试验、仅 6% 为高绩效组织【摘要，转述】。含义：引用任何'市场规模'数字必须先问口径（独立工具 vs 嵌入式能力）。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=4+1 家机构预测的汇总文（每家机构口径为该文转述，未逐一回源原报告）；数据源=WebFetch 提取通道（raw/trends-07.txt）；年份=2025-2034; dual_source=false（各机构原报告未回源）; same_underlying_survey=false; facet=data; conflict=四机构及 Gartner 口径差异 7.06B-201.9B（测量口径问题，文中已自证）"
+    },
+    {
+      "id": "c-trends-08",
+      "text": "Gartner 2026-09-29 新增预测（R1-R3 已核实的 40% 项目取消之外的关键增量新口径）：到 2028 年，70% 的企业将放弃由厂商 forward-deployed engineering（FDE，厂商驻场工程师定制）构建的 agentic AI，原因是维护成本攀升与对外部工程师的依赖。第二源转述（First Page Sage，2026-11-02 更新）：『In September 2026, Gartner added a related forecast: 70% of enterprises will abandon agentic AI built by vendor forward-deployed engineering by 2028, citing rising maintenance costs and dependence on outside engineers.』【原文】；第三源转述（ProcurementMag，2026-10-02）：Gartner 研究称 '70% of enterprises will abandon agentic AI built by vendor-forward-deployed engineering (FDE)'，原因为 'trapped by soaring costs' 与 'unable to evolve it on their own'，Gartner 高级总监分析师 Mukul Saha 称 'engagements often fail structurally before they fail technically.'【原文，WebFetch 通道标注 verbatim】。同文附加预测：到 2028 年不足 20% 的 FDE 项目会把客户经常性需求转化为厂商核心产品能力【摘要，转述】。细节出入：ProcurementMag 页面未复述 'by 2028' 年份字样（Gartner 官方新闻稿标题与 First Page Sage 均含 by 2028），以官方标题为准。预测者=Gartner；发布时间=2026-09-29。Gartner 官方站反爬未能机器抓取全文，引文均取自第三方转述通道。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1 条 Gartner 官方预测（2026-09-29 新闻稿）+2 家独立第三方转述；数据源=webReader（raw/trends-08a.txt）+WebFetch（raw/trends-08b.txt）；Gartner 官方 URL 已登记但反爬未抓全文；年份=2026-2028; dual_source=true（First Page Sage 与 ProcurementMag 两个不同作品互证同一预测）; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-trends-09",
+      "text": "供给侧概念通胀（agent washing）与生产落地鸿沟是反方核心论据：Forbes 署名分析（Robert J. Szczerba，2026-07-07）转述 Gartner 估算——『Gartner estimated that of the thousands of companies claiming agentic capabilities, only about 130 were building anything that deserved the label. Much of the rest looked more like chatbots, robotic process automation, and assistants in new packaging. The industry even has a name for it now: agent washing.』【原文，Forbes 转述 Gartner，约 130 家数字未在 Gartner 原稿复核】。失败归因三要素：『When Gartner published that 40% figure in June 2025, it named three causes: escalating costs, unclear business value, and inadequate risk controls.』【原文】。Forrester 2026 年度评估（题名 'Companies Are Chasing, Few Are Catching'）：约四分之三企业在采用 agentic AI 但仅极少数真正跑进生产【原文，转述】；同公司 2026 安全调查中 49% 安全决策者将 agentic AI 列为隐忧【原文，转述】。作者论点：取消潮本质是治理与部署纪律问题（'The coming cancellation wave is a management problem wearing a technology costume.'【原文】），而非模型能力问题。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=1 篇 Forbes 署名评论（转述 Gartner/Forrester 多项研究）；数据源=webReader 全文通道（raw/trends-09.txt）；年份=2025-2026; dual_source=false（约130家/agent washing 数字仅 Forbes 一家转述，Gartner 原稿反爬未复核）; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-trends-10",
+      "text": "实测弃置率数据为泡沫论提供量化锚但方向偏乐观（数据收集截至 2026-10-27）：First Page Sage 聚合（样本=15600+ 企业）显示 2025→2026 弃置率不升反降——『Overall, agentic AI abandonment rates are declining year over year, likely as falling costs make implementation more feasible. Enterprise abandonment fell from 46% to 32%, and SMB abandonment fell from 48% to 43%.』【原文】，例外是中型市场弃置率 41%→45% 且比企业级高出 13 个百分点【原文】。2026 年失败项目归因 top3【摘要，表格】：商业价值/ROI 不清 43%、数据质量或可得性不足 38%、成本攀升 37%（项目通常归因多因，占比可超 100%）。与 Gartner『2027 年底前 40%+ 项目取消』预测方向一致（弃置率绝对值仍处 32-45% 高位）。要点：『Projects require clearly set expectations. Organizations that fail to define clear success metrics before deployment struggle to demonstrate the value of agentic AI, leading to budget cuts when results appear ambiguous.』【原文】。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=15600+ 企业（聚合调查）；数据源=webReader 全文通道（raw/trends-10.txt）；年份=2025-2026; dual_source=false（单机构聚合数据）; same_underlying_survey=true（与 c-trends-06 同一 First Page Sage 报告，同一底层调查）; facet=counter"
+    },
+    {
+      "id": "c-trends-11",
+      "text": "中文社区口径：2026 年 AIOps 被划入 3.0 阶段（意图驱动运维 IDO + 多智能体协同），量化路径为人力依赖三段降档【摘要，WebFetch 提取通道，逐字性弱于 webReader 全文通道】——1.0（2018-2022）数据聚合+异常检测、人力依赖 70% 以上；2.0（2022-2025）根因分析+有限自愈、人力依赖 40%-50%；3.0（2025-2028）意图驱动+自主运维、人力依赖 <20%、人工仅定义目标和边界；IDO 核心是『将运维人员的自然语言需求转化为可执行的运维动作，全程无需人工干预中间过程』【摘要】；架构判断『单一大模型或单一智能体无法应对复杂的运维场景，2026年AIOps的核心架构是多智能体协同系统』【摘要】。注意：CSDN 个人作者博文（发布约 2026-11-08，累计阅读 2.8k），文中声称引用信通院《意图驱动运维技术白皮书（2025年）》但【未复核】——白皮书原文未在预算内回源，此线索仅作下轮跟进；作者未对 2026 趋势数字给出可核验来源，整条证据仅代表中文技术社区叙事而非权威口径。",
+      "topic": "趋势判断",
+      "perspective": "domain_expert",
+      "confidence": 0.4,
+      "status": "pending",
+      "scope": "样本=1 篇 CSDN 个人博文（同步分发至微信公众号等 9 平台）；数据源=WebFetch 提取通道（raw/trends-11.txt）；年份=2025-2028; dual_source=false（信通院白皮书原文未回源）; same_underlying_survey=false; facet=主查询; note=信通院《意图驱动运维技术白皮书（2025年）》为待跟进线索，本轮仅博主转述【未复核】"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-trends-01", "url": "https://www.calsoftinc.com/blog/agentic-aiops-it-infrastructure-trends-2027", "title": "Agentic AIOps: 5 IT Infrastructure Trends for 2027（Calsoft 博客）", "tier": 3},
+    {"claim_id": "c-trends-02", "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html", "title": "Cisco AI Research: AgenticOps Scaling Quickly in the Enterprise（Cisco 新闻室新闻稿）", "tier": 1},
+    {"claim_id": "c-trends-02", "url": "https://www.cisco.com/site/cn/zh/learn/topics/artificial-intelligence/what-is-agentic-operations-agenticops.html", "title": "智能体运维 (AgenticOps) 是什么？（Cisco 官方中文概念页）", "tier": 1},
+    {"claim_id": "c-trends-03", "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html", "title": "Cisco AI Research: AgenticOps Scaling Quickly in the Enterprise（Omdia 调研发布新闻稿）", "tier": 1},
+    {"claim_id": "c-trends-04", "url": "https://aws.amazon.com/blogs/mt/operating-in-the-agentic-era-aiops-sessions-at-reinvent-2026/", "title": "Operating in the agentic era: AIOps sessions at re:Invent 2026（AWS 官方博客）", "tier": 1},
+    {"claim_id": "c-trends-05", "url": "https://www.iimedia.cn/c1094/110313.html", "title": "2025年-2030年中国AI智能体市场规模及预测数据分析：2030年预计达到6968亿元（艾媒网官方数据页）", "tier": 1},
+    {"claim_id": "c-trends-06", "url": "https://firstpagesage.com/reports/agentic-ai-adoption-statistics/", "title": "Agentic AI Adoption Statistics for 2026（First Page Sage，2026-11-02 更新）", "tier": 2},
+    {"claim_id": "c-trends-07", "url": "https://softwarestrategiesblog.com/2026/02/26/roundup-of-agentic-ai-forecasts-and-market-estimates-2026/", "title": "Agentic AI Market Size 2026: Every Major Forecast Compared（Louis Columbus 汇总文）", "tier": 3},
+    {"claim_id": "c-trends-08", "url": "https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028", "title": "Gartner Predicts 70% of Enterprises Will Abandon Agentic AI Built by Vendor Forward-Deployed Engineering by 2028（Gartner 官方新闻稿；反爬未抓全文，仅登记 URL）", "tier": 1},
+    {"claim_id": "c-trends-08", "url": "https://firstpagesage.com/reports/agentic-ai-adoption-statistics/", "title": "Agentic AI Adoption Statistics for 2026（First Page Sage 转述 Gartner 2026-09 预测）", "tier": 2},
+    {"claim_id": "c-trends-08", "url": "https://procurementmag.com/news/gartner-will-procurement-abandon-agentic-ai-built-by-fdes", "title": "Gartner: Will procurement abandon agentic AI built by FDEs?（ProcurementMag，2026-10-02）", "tier": 2},
+    {"claim_id": "c-trends-09", "url": "https://www.forbes.com/sites/robertszczerba/2026/07/07/why-40-of-agentic-ai-projects-may-be-canceled-by-2027/", "title": "Why 40% Of Agentic AI Projects May Be Canceled By 2027（Forbes，Robert J. Szczerba）", "tier": 2},
+    {"claim_id": "c-trends-10", "url": "https://firstpagesage.com/reports/agentic-ai-adoption-statistics/", "title": "Agentic AI Adoption Statistics for 2026（First Page Sage 弃置率与失败归因）", "tier": 2},
+    {"claim_id": "c-trends-11", "url": "https://blog.csdn.net/ececec12/article/details/159962996", "title": "2026 AIOps 趋势前瞻：意图驱动运维与智能体协同（CSDN 个人博文）", "tier": 3}
+  ]
+}

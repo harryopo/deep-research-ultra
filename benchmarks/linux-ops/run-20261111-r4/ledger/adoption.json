@@ -1,0 +1,100 @@
+{
+  "claims": [
+    {
+      "id": "c-adoption-01",
+      "text": "中小企业可用轻量渐进路径落地 AIOps，门槛在数据质量而非算法（必答①，双源互证）：知乎 2026-09-21 选型指南 FAQ 自问『中小企业适合做 AIOps 吗？』并答『可以先从 Lv.1—Lv.2 的低门槛场景切入，例如统一告警、日志智能解析、智能知识问答、巡检报告自动生成。这类场景见效快、风险低，也不需要完整的智能体编排能力。真正的门槛在于运维数据质量，因此建议优先选择能把数据采集与治理一起解决的平台，而不是单点算法工具。』【原文】；独立从业者复盘（腾讯云开发者社区 2026-07-20）同向主张『智能化运维落地不需要追求大而全，而是要做到小而精：优先做好数据清洗、场景微调、风险兜底』【原文】并点名『绝大多数中小团队落地AIOps都存在这个问题，盲目堆砌高端模型和硬件，不结合自身业务场景做轻量化适配』【原文】。practitioner 提示：两文均为厂商内容营销与个人经验（tier 3），一致指向〔轻量渐进+数据质量门槛〕但无中立测量；sogou-weixin 另检索到公众号《低成本落地AIOps:中小企业运维团队的三个锚点》snippet『对中小企业而言,全面改造监控体系不现实,但最大化利用现有数』『对于资源有限的中小团队,理想的AIOps落地路径应是渐进式的』【摘要，全文被验证码拦截未取】，第三处独立同向。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "样本=2篇全文+1条snippet;数据源=mcp webReader抓取全文+research.py sogou-weixin snippet;年份=2026; dual_source=true; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-adoption-02",
+      "text": "一线从业者复盘自报 AIOps 首轮落地失败率超 60%（counter）：腾讯云开发者社区匿名作者（自称八年运维，2026-07-20）『在我参与和走访的十余家家企业AIOps落地项目中，超过60%的团队第一轮智能化改造都以失败告终』【原文，作者自报，样本=十余家项目】；失败表现『一是AI故障分析准确率不足40%，经常出现错误根因判断，误导运维排查』【原文】；归因于初代架构『无数据预处理、无业务场景微调、无结果校验机制、无灰度测试流程』【原文】，四坑为：裸跑通用大模型、全量数据灌入、自动化无风控、盲目追大参数模型。practitioner 提示：单一作者自述无独立审计，60% 不可外推为行业失败率；与 c-adoption-03 的卖方诊断相互独立但同向。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1篇从业者复盘(自述十余家项目);数据源=mcp webReader抓取全文;年份=2026-07; dual_source=false; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-adoption-03",
+      "text": "厂商侧诊断：落地质量与市场热度存在落差，多数企业 AIOps 停留在〔告警降噪+根因提示〕且分析-执行断链（counter）：知乎选型指南（2026-09-21）『但落地质量与市场规模之间存在明显落差：多数企业的 AIOps 仍停留在”告警降噪 + 根因提示”阶段。』【原文】；断点一『很多 AIOps 项目止步于”建议”环节。系统分析出根因、给出处置方案，但最后一步仍需工程师登录服务器手工执行。』【原文】；断点二通用大模型直连运维『结果是回答”看起来很对，实际不可用”』【原文】；断点三自治安全顾虑『故障自动修复会不会引发更大的事故？』【原文】。practitioner 提示：本文为嘉为蓝鲸内容营销稿（tier 3），属卖方对痛点的定义，与 c-adoption-02 的买方复盘相互印证但均非中立测量。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1篇厂商内容营销稿;数据源=mcp webReader抓取全文;年份=2026-09; dual_source=false; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-adoption-04",
+      "text": "美国中端市场 AI 采用面广但规模化率低（必答①对照，R3 的 18% mid-market 口径之外的第二来源）：宿主 WebSearch 补位返回 Netrio 2026-06 发布的 Censuswide 调查摘要，样本 401 名美国中端市场企业 IT 决策者，82% 已在生产中使用 AI、仅 26% 称已 fully scaled，凸显就绪度与治理缺口【摘要，宿主WebSearch转述，未复核原始页面】；同批返回 National Center for the Middle Market 口径称 AI 占中端市场增量投资的 28%【摘要，未复核】。practitioner 提示：该口径为〔广义 AI 采用〕而非 AIOps 专用工具渗透，与 R3 TeamComputers『18% mid-market vs 67% enterprise』的 AIOps 渗透口径不可直接混比；仅作〔采用广但深不够〕的旁证。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=401名美国中端市场IT决策者(转述);数据源=宿主WebSearch(原文页未抓取);年份=2026-06; dual_source=false; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-adoption-05",
+      "text": "全球 AIOps 市场规模各口径相差近十倍且增长预期分歧大（conflict，必答②③背景）：IBM think 页（2021-05-17）转述 Gartner Market Guide for AIOps『The estimated market size for AIOps is USD1.5 billion, with a compound annual growth rate (CAGR) of around 15% between 2020 and 2025.』【原文】；云智慧刘洪涛访谈（微信公众号）snippet『2020年全球AIOps市场规模在9亿美元至15亿美元之间,2020年至2025年的年复合年增长率约为15%.』【摘要，与 Gartner 同源口径】；华映资本洞察 snippet『全球AIOps市场规模预计将从2018年的25.5亿美元增长到2023年的 110.2亿美元,预测2018年到2023年的复合年增长率为34.0%.』【摘要，MarketsandMarkets 2018 口径】；知乎选型指南（2026-09）『Mordor Intelligence 数据显示，2025 年全球 AIOps 市场规模约 164.2 亿美元。』【原文，Mordor 口径】；宿主 WebSearch 聚合另见 Fortune Business Insights 2025 年 $2.23B、Research and Markets 2025 年 $11.08B→2026 年 $14.44B(30.2% CAGR)、Grand View Research 2025 年 $17.8B 等【摘要，未复核】，并明确指出『Estimates vary widely (from ~$2B to ~$18B for 2025–2026) depending on how \"AIOps\" is defined』【摘要】。practitioner 提示：差异源于〔AIOps 纯平台 vs AI for ITOM/含可观测〕口径与基准年不同，引用任何单一数字前必须先声明口径；IBM 与刘洪涛两条同源于 Gartner 2020 Market Guide，构成同源互证而非独立双证。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=4+个口径来源;数据源=mcp webReader+research.py sogou-weixin snippet+宿主WebSearch;年份=2018-2026; dual_source=true; same_underlying_survey=false(其中IBM与刘洪涛两条same_underlying=Gartner 2020 Market Guide); facet=data; conflict=市场规模绝对值口径相差近10倍且CAGR区间15%-34%"
+    },
+    {
+      "id": "c-adoption-06",
+      "text": "企业级可观测/AIOps 平台按主机单价样本（必答②增量；R3 已有 ServiceNow ITOM $8k-25k/年与 ignio 按事件计价，此处补按主机计价口径）：知乎对比文载 Dynatrace『定价按主机与时数计费，全栈监控起价约 0.08 美元/主机/小时』【原文(第三方转述，未复核官方价目)】、Datadog『定价分层，Pro 版约 15 美元/主机/月起、Enterprise 版约 23 美元/主机/月起』【原文(第三方转述)】、Splunk ITSI『ITSI 需要同时持有 Splunk Enterprise 许可与 ITSI 专属许可』【原文】双许可结构；同文并提醒三家『不提供国产信创环境适配』【原文】与 Dynatrace『按主机与时数计费在规模化后成本较高』【原文】。practitioner 提示：0.08 美元/主机/小时≈每月每主机约 58 美元(全栈)，与 Datadog 单价同量级，对中小团队规模化部署是真实成本项；数字为第三方转述，采购决策须以厂商报价单为准。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=3个厂商定价口径(第三方转述);数据源=mcp webReader抓取全文;年份=2026-09; dual_source=false; same_underlying_survey=false; facet=data"
+    },
+    {
+      "id": "c-adoption-07",
+      "text": "中国国标把〔运维数据治理〕列为智能运维落地前置条件并于 2026-07 生效，配套四级能力阶梯成为落地路线图（必答③，fresh）：知乎选型指南载『国家标准 GB/T 43208.2-2025《信息技术服务 智能运维 第 2 部分：数据治理》已于 2025 年 12 月发布、2026 年 7 月 1 日实施，明确把”运维数据治理”列为智能运维落地的前置条件』【原文】及『AIOps 的第一道门槛不是算法，是数据。』【原文】；同文四级阶梯按 AI 接管工作比例划为〔Lv.1 辅助建议 0–10%〕〔Lv.2 AI 增强 10–40%〕〔Lv.3 人机协同 40–70%〕〔Lv.4 智能自治 70–95%〕【原文(表格)】，并断言『安全护栏的成熟度才是决定能否进入 Lv.4 的真正门槛，而不是模型能力』【原文】。practitioner 提示：国标编号与实施日期未回标准全文核验（一手应为全国信标委/国标委公告），阶梯为厂商整理口径；与 R3 软件学报 AIOps-OSA 四步闭环框架互补，构成〔国标+场景阶梯〕的中国落地方法论线。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1篇(国标转述+四级阶梯);数据源=mcp webReader抓取全文;年份=2025-2026; dual_source=false; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-adoption-08",
+      "text": "Gartner 设有专门的《AIOps 中国市场指南》且本土厂商入选代表厂商，中国市场在全球格局中独立成册（必答③）：听云微信公众号稿标题『听云入选Gartner《AIOps中国市场指南》,获评代表厂商』【摘要，sogou-weixin snippet 标题级】；snippet 引 Gartner 口径『全球AIOps平台每年的市场规模大约在3亿美元至5亿美元之间.』【摘要，未复核】；snippet 另提及国内企业关注点为 AIOps 平台解决监控孤岛问题【摘要，snippet 截断处未引】。practitioner 提示：Gartner 原报告未取得（gated），厂商转述 tier 3；〔AIOps 平台 3-5 亿美元/年〕与 c-adoption-05 的宽口径市场数字相差一个数量级，再次印证口径必须前置声明。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "样本=1篇厂商稿(标题+snippet);数据源=research.py sogou-weixin snippet(微信全文被验证码拦截);年份=未标注(稿件日期不明); dual_source=false; same_underlying_survey=false; facet=data"
+    },
+    {
+      "id": "c-adoption-09",
+      "text": "同篇从业者复盘给出重构前后量化对照，整改路径为〔数据前置+规则校验+分级风控〕（counter）：腾讯云复盘『重构后故障分析准确率提升至93%，无效告警过滤率超90%，夜间人工运维工作量下降80%』【原文，作者自报】；细项『每日无效告警数量从平均87条降至不足9条，过滤率超90%；故障根因分析准确率从38%提升至93%；夜间无人值守故障处置率提升85%，运维人员夜间抢修次数下降80%』【原文】；路径『优化后的核心逻辑：先数据治理、后模型推理；先规则校验、后自动执行』【原文】，技术选型〔轻量化7B量化开源模型+近3年故障数据整理2万条私有数据集+LoRA微调〕，风控为〔低风险可逆操作自动执行+高风险操作仅推送建议人工确认〕【原文】。practitioner 提示：效果数字均为作者自报无独立验证；但〔先数据治理后推理〕与 c-adoption-01 知乎指南、c-adoption-07 国标口径三方独立同向，构成落地路径共识的三角。",
+      "topic": "智能化落地路径",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "样本=1篇从业者复盘;数据源=mcp webReader抓取全文;年份=2026-07; dual_source=false; same_underlying_survey=false; facet=counter"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-adoption-01", "url": "https://zhuanlan.zhihu.com/p/2085422619222984280", "title": "2026 AIOps 智能运维平台选型指南：从\"告警降噪\"到\"智能体自治\"的落地路径（知乎专栏，2026-09-21，嘉为蓝鲸内容营销）", "tier": 3},
+    {"claim_id": "c-adoption-01", "url": "https://cloud.tencent.com/developer/article/2712762", "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑（腾讯云开发者社区，2026-07-20，匿名从业者）", "tier": 3},
+    {"claim_id": "c-adoption-02", "url": "https://cloud.tencent.com/developer/article/2712762", "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑（腾讯云开发者社区，2026-07-20）", "tier": 3},
+    {"claim_id": "c-adoption-03", "url": "https://zhuanlan.zhihu.com/p/2085422619222984280", "title": "2026 AIOps 智能运维平台选型指南（知乎专栏，2026-09-21）", "tier": 3},
+    {"claim_id": "c-adoption-04", "url": "https://www.netrio.com/netrio-survey-finds-mid-market-ai-adoption-is-widespread-but-readiness-and-governance-gaps-remain", "title": "Netrio Survey Finds Mid-Market AI Adoption Is Widespread, But Readiness and Governance Gaps Remain（Netrio，2026-06，Censuswide 调查发布方）", "tier": 2},
+    {"claim_id": "c-adoption-05", "url": "https://www.ibm.com/think/insights/gartner-market-guide-for-aiops-essential-reading-for-itops-and-sre", "title": "Gartner Market Guide for AIOps: Essential reading for ITOps and SRE（IBM think，2021-05-17，转述 Gartner gated 报告）", "tier": 2},
+    {"claim_id": "c-adoption-05", "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498684&ver=7084&signature=TJyMWcZKMrKQnE-ptjQYrIFkmylQ7mHyiB00dPikzLgmXcnGHklF0VsvX4JnU4Ij*imWocFT-UduOXrpq5G4VMZTvZh2zlZZyRrneofI0T0bhjWWDD0Nw7zs3Lgi6SuS&new=1", "title": "云智慧刘洪涛:中国AIOps正走向深水区（微信公众号，经 research.py sogou-weixin snippet）", "tier": 3},
+    {"claim_id": "c-adoption-05", "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498684&ver=7084&signature=Tl83Yfpq471cmnAtrV0TD7YG9phGgJFkGuHgYSLgnRLbAKCDdECTJToM8s4khDGjKqzz4b*fa-YLLobO9ij1IWAgb7GRGcr9qNQmfJara9xppOZLEGLWjpSyDOVL2xG*&new=1", "title": "掘金千亿智能运维市场,谁将成为国内下一家AIOps独角兽?| 华映洞察（微信公众号，经 research.py sogou-weixin snippet）", "tier": 3},
+    {"claim_id": "c-adoption-05", "url": "https://zhuanlan.zhihu.com/p/2085422619222984280", "title": "2026 AIOps 智能运维平台选型指南（知乎专栏，2026-09-21，引 Mordor Intelligence 口径）", "tier": 3},
+    {"claim_id": "c-adoption-06", "url": "https://zhuanlan.zhihu.com/p/2085422619222984280", "title": "2026 AIOps 智能运维平台选型指南（知乎专栏，2026-09-21，Dynatrace/Datadog/Splunk 定价对比）", "tier": 3},
+    {"claim_id": "c-adoption-07", "url": "https://zhuanlan.zhihu.com/p/2085422619222984280", "title": "2026 AIOps 智能运维平台选型指南（知乎专栏，2026-09-21，引 GB/T 43208.2-2025 与四级阶梯）", "tier": 3},
+    {"claim_id": "c-adoption-08", "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498684&ver=7084&signature=xNH2v6l978SHw0dwcLV7JIhJjX3H-Ele9yc*nYnwuAlfQsaM75uQz2FsftEO-R1IsvoGAj6RcziRbVs50u2Roa2xBCyvs4QRGMZe5eE138-3IagKBVAaezhwg5zqugLu&new=1", "title": "听云入选Gartner《AIOps中国市场指南》,获评代表厂商（微信公众号，经 research.py sogou-weixin snippet）", "tier": 3},
+    {"claim_id": "c-adoption-09", "url": "https://cloud.tencent.com/developer/article/2712762", "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑（腾讯云开发者社区，2026-07-20）", "tier": 3}
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "query": "AIOps 落地 企业 成本 中小企业 中国",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "基于全链路可观测的企业级AIOps智能运维落地实践技术白皮书-腾讯云开发者社区-腾讯云",
+      "url": "http://www.baidu.com/link?url=TWuqn9RlOXbNlORV3X0mS4A7l1mGLX6cO3aufhFYEKydW2ilGguZbjEzUPdFEIV__0UH9ui_Wq8xYhc0iSwHzq",
+      "content": "2026年7月16日3. 自愈场景拓展:基于代码框架,扩展服务重启、流量熔断、节点扩容、告警分级推送等生产级自愈场景。 六、落地价值 本AIOps方案解决了传统运维“告警多、定位慢、响应迟”的痛点,实现故障提前预警、根因自动定位、问题智能修复,有效降低运维人力成本,提升微服务架构下业务系统的稳定性,适配中小及大型企业生产环境落地使用。 海量精选技术文档和实战案例持续更新,敬请关注...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 58.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 49.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-16",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 成本 中小企业"
+    },
+    {
+      "title": "企业级AIOps智能运维平台建设与落地实践技术白皮书-腾讯云开发者社区-腾讯云",
+      "url": "http://www.baidu.com/link?url=TWuqn9RlOXbNlORV3X0mS4A7l1mGLX6cO3aufhFYEKydW2ilGguZbjEzUPdFEIV_Hj6KmFSSWBDGxTELxF_UGK",
+      "content": "2026年7月13日七、总结 AIOps通过AI算法替代传统人工运维模式,从被动响应故障转向主动预测、自动处置。本文提供的时序异常检测代码可快速接入企业现有监控体系,搭配告警收敛、故障自愈模块完整搭建轻量化AIOps平台,适配中小微企业至大型集团云原生运维场景,有效提升运维自动化水平与业务稳定性。 海量精选技术文档和实战案例持续更新,敬请关注...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 52.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 47.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-07-13",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 成本 中小企业"
+    },
+    {
+      "title": "AI能赋能企业,但要如何落地? - 知乎",
+      "url": "http://www.baidu.com/link?url=jTRwx8BOzJcthPEKihXsNJpSf8c07_VSptv__1y7PjiRZY9qZkXOgCochfSLMqzZG4s0QoBFdq9OdheCFwgsia",
+      "content": "2025年7月29日见效周期长：中小企业迫切需要“低成本、短周期、可验证”的AI落地路径，但普遍缺乏轻量化的入门方案和...",
+      "source": "baidu-serp",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 53.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-07-29",
+      "author": "",
+      "engine": "baidu-serp",
+      "query": "AIOps 落地 企业 成本 中小企业"
+    },
+    {
+      "title": "低成本落地AIOps:中小企业运维团队的三个锚点",
+      "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=wt*IpLjrq1Tzj0WWBbjYOAqIAFjl0ynAM*qC0aPuhJ9ysoSskE8*D3bEPA19oHgVph6iCOye9Yo9yohd6*aDBoZYVf-NKazNAo9qLYv968u*Q0oDOvZxZgqO5ViS0BZC&new=1",
+      "content": "对中小企业而言,全面改造监控体系不现实,但最大化利用现有数... 对于资源有限的中小团队,理想的AIOps落地路径应是渐进式的“...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 86.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 64.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 落地 中小企业"
+    },
+    {
+      "title": "AIOps 风向标!GOPS2018深圳站实录(附白皮书及PPT)",
+      "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=fdm0cRtKxS1vN4Ep4uLikGsJkW39B1F1ghjc4zYvnhNdhztabKw56NdkdiPiH46yC59bVPOHb0ORkXbZMBpZLBVxxUYQZfTbQhfL70lTLo9Cwf0rOnf86WAhFRVYz-VL&new=1",
+      "content": "三十六计案例线上阅读传统企业如何落地 AIOps? 清华大学副教授... 致力于为众多互联网中小企业特别是传统企业提供 AIOps 应用提供...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 53.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 落地 中小企业"
+    },
+    {
+      "title": "AIOps,又一个独角兽乐园",
+      "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=4ebZMStcMAw4CPvfKfpwJRihZOOSXHxKllpdKSKjIv9zQ1cahYbOj99HtxGJdlgs75viFIVlpM*jQ8fS5oR5KINEqJuemnxO*sN-aya0rfM6QJGyPh3leEgfU8BsQ0w0&new=1",
+      "content": "AIOps的落地大幅缓解了上述问题,在多方面直击传统运维的痛点... 功能较为简单和基础,服务对象为中小企业.自2016年起,云智慧...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 落地 中小企业"
+    },
+    {
+      "title": "OpenClaw AIOPS 实战:3 分钟让小龙虾远程救活自我升级后失联的另一只小龙虾!",
+      "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=6kV2mIKMqMqITYWBpWfxeYN9hRKAmESPhZZ4TJPIL-4YdJ4nU3z*wi9NUpduWlgN5PPIfOBGQa3MiFwd8nVCgcNJx8G5pHsg1jtMv*5*0RXfCCaWTHzR-Kj4balCZIah&new=1",
+      "content": "对于中小企业和个人开发者来说,这可能是 AIOPS 落地的新路径:不需要采购昂贵的平台,不需要专业的 AI 团队,只需要一个懂运维...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 52.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 落地 中小企业"
+    },
+    {
+      "title": "从角色与场景出发,构建企业数据应用版图, 智维数据让AIOps实现落地新路径",
+      "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=nfyPspTBQ447AdqkKMGb5YxP8ZLsVFIbXcai8SED1cK2cPM8PXipQDL-FvwtI6xwv8bC3G4YakkMq*Eqj1Ha-q1TGTFelXpWq039qH59qIcoaVCLdGSbpSgUv0Cbk1xm&new=1",
+      "content": "企业需要在庞大而繁杂的业务中,快速地发现问题并定位原因,... 谈到AIOps,“AIOps的壁垒绝对不在算法上,而在于场景的落地以...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 落地 中小企业"
+    },
+    {
+      "title": "带你认识AIOps智能运维",
+      "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=Tcou6WGGyqRJ1YVFde*hkropM5fmFr4Tk7kjqLGqmSAPCM79Dh-kNamNAWfi7j58KjZwC2dJNGpVmAmh*5AY2hg1qU09SDXWU0fQ99takqSmU3jvlqOlVA30BKX0R5TJ&new=1",
+      "content": "落地建议,不同角色怎么选开发者、项目经理:优先把DevOps体... 6:普惠轻量化,低代码 AIOps,降低中小企业门槛早期 AIOps 重...",
+      "source": "sogou-weixin",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 52.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-weixin",
+      "query": "AIOps 落地 中小企业"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 落地 企业 成本 中小企业 中国",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "基于全链路可观测的企业级AIOps智能运维落地实践技术白皮书-腾讯云开发者社区-腾讯云",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=TWuqn9RlOXbNlORV3X0mS4A7l1mGLX6cO3aufhFYEKydW2ilGguZbjEzUPdFEIV__0UH9ui_Wq8xYhc0iSwHzq",
+            "source_domain": "baidu.com",
+            "source_title": "基于全链路可观测的企业级AIOps智能运维落地实践技术白皮书-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月16日3. 自愈场景拓展:基于代码框架,扩展服务重启、流量熔断、节点扩容、告警分级推送等生产级自愈场景。 六、落地价值 本AIOps方案解决了传统运维“告警多、定位慢、响应迟”的痛点,实现故障提前预警、根因自动定位、问题智能修复,有效降低运维人力成本,提升微服务架构下业务系统的稳定性,适配中小及大型企业生产环境落地使用。 海量精选技术文档和实战案例持续更新,敬请关注...",
+            "reasoning": "",
+            "craap_score": 49.8,
+            "published_date": "2026-07-16"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=TWuqn9RlOXbNlORV3X0mS4A7l1mGLX6cO3aufhFYEKydW2ilGguZbjEzUPdFEIV_Hj6KmFSSWBDGxTELxF_UGK",
+            "source_domain": "baidu.com",
+            "source_title": "企业级AIOps智能运维平台建设与落地实践技术白皮书-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月13日七、总结 AIOps通过AI算法替代传统人工运维模式,从被动响应故障转向主动预测、自动处置。本文提供的时序异常检测代码可快速接入企业现有监控体系,搭配告警收敛、故障自愈模块完整搭建轻量化AIOps平台,适配中小微企业至大型集团云原生运维场景,有效提升运维自动化水平与业务稳定性。 海量精选技术文档和实战案例持续更新,敬请关注...",
+            "reasoning": "",
+            "craap_score": 47.7,
+            "published_date": "2026-07-13"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=TWuqn9RlOXbNlORV3X0mS4A7l1mGLX6cO3aufhFYEKydW2ilGguZbjEzUPdFEIV_Hj6KmFSSWBDGxTELxF_UGK",
+            "source_domain": "baidu.com",
+            "source_title": "企业级AIOps智能运维平台建设与落地实践技术白皮书-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月13日七、总结 AIOps通过AI算法替代传统人工运维模式,从被动响应故障转向主动预测、自动处置",
+            "reasoning": "",
+            "craap_score": 47.7,
+            "published_date": "2026-07-13"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=jTRwx8BOzJcthPEKihXsNJpSf8c07_VSptv__1y7PjiRZY9qZkXOgCochfSLMqzZG4s0QoBFdq9OdheCFwgsia",
+            "source_domain": "baidu.com",
+            "source_title": "AI能赋能企业,但要如何落地? - 知乎",
+            "source_author": "",
+            "quote": "2025年7月29日见效周期长：中小企业迫切需要“低成本、短周期、可验证”的AI落地路径，但普遍缺乏轻量化的入门方案和...",
+            "reasoning": "",
+            "craap_score": 46.0,
+            "published_date": "2025-07-29"
+          },
+          {
+            "source_url": "http://www.baidu.com/link?url=jTRwx8BOzJcthPEKihXsNJpSf8c07_VSptv__1y7PjiRZY9qZkXOgCochfSLMqzZG4s0QoBFdq9OdheCFwgsia",
+            "source_domain": "baidu.com",
+            "source_title": "AI能赋能企业,但要如何落地? - 知乎",
+            "source_author": "",
+            "quote": "2025年7月29日见效周期长：中小企业迫切需要“低成本、短周期、可验证”的AI落地路径，但普遍缺乏轻量化的入门方案和",
+            "reasoning": "",
+            "craap_score": 46.0,
+            "published_date": "2025-07-29"
+          },
+          {
+            "source_url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=wt*IpLjrq1Tzj0WWBbjYOAqIAFjl0ynAM*qC0aPuhJ9ysoSskE8*D3bEPA19oHgVph6iCOye9Yo9yohd6*aDBoZYVf-NKazNAo9qLYv968u*Q0oDOvZxZgqO5ViS0BZC&new=1",
+            "source_domain": "qq.com",
+            "source_title": "低成本落地AIOps:中小企业运维团队的三个锚点",
+            "source_author": "",
+            "quote": "对中小企业而言,全面改造监控体系不现实,但最大化利用现有数... 对于资源有限的中小团队,理想的AIOps落地路径应是渐进式的“...",
+            "reasoning": "",
+            "craap_score": 64.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=fdm0cRtKxS1vN4Ep4uLikGsJkW39B1F1ghjc4zYvnhNdhztabKw56NdkdiPiH46yC59bVPOHb0ORkXbZMBpZLBVxxUYQZfTbQhfL70lTLo9Cwf0rOnf86WAhFRVYz-VL&new=1",
+            "source_domain": "qq.com",
+            "source_title": "AIOps 风向标!GOPS2018深圳站实录(附白皮书及PPT)",
+            "source_author": "",
+            "quote": "三十六计案例线上阅读传统企业如何落地 AIOps? 清华大学副教授... 致力于为众多互联网中小企业特别是传统企业提供 AIOps 应用提供...",
+            "reasoning": "",
+            "craap_score": 53.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=nfyPspTBQ447AdqkKMGb5YxP8ZLsVFIbXcai8SED1cK2cPM8PXipQDL-FvwtI6xwv8bC3G4YakkMq*Eqj1Ha-q1TGTFelXpWq039qH59qIcoaVCLdGSbpSgUv0Cbk1xm&new=1",
+            "source_domain": "qq.com",
+            "source_title": "从角色与场景出发,构建企业数据应用版图, 智维数据让AIOps实现落地新路径",
+            "source_author": "",
+            "quote": "企业需要在庞大而繁杂的业务中,快速地发现问题并定位原因,... 谈到AIOps,“AIOps的壁垒绝对不在算法上,而在于场景的落地以...",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=Tcou6WGGyqRJ1YVFde*hkropM5fmFr4Tk7kjqLGqmSAPCM79Dh-kNamNAWfi7j58KjZwC2dJNGpVmAmh*5AY2hg1qU09SDXWU0fQ99takqSmU3jvlqOlVA30BKX0R5TJ&new=1",
+            "source_domain": "qq.com",
+            "source_title": "带你认识AIOps智能运维",
+            "source_author": "",
+            "quote": "落地建议,不同角色怎么选开发者、项目经理:优先把DevOps体... 6:普惠轻量化,低代码 AIOps,降低中小企业门槛早期 AIOps 重...",
+            "reasoning": "",
+            "craap_score": 52.7,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 7,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_2",
+        "statement": "2026年7月16日3",
+        "evidence": [
+          {
+            "source_url": "http://www.baidu.com/link?url=TWuqn9RlOXbNlORV3X0mS4A7l1mGLX6cO3aufhFYEKydW2ilGguZbjEzUPdFEIV__0UH9ui_Wq8xYhc0iSwHzq",
+            "source_domain": "baidu.com",
+            "source_title": "基于全链路可观测的企业级AIOps智能运维落地实践技术白皮书-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2026年7月16日3",
+            "reasoning": "",
+            "craap_score": 49.8,
+            "published_date": "2026-07-16"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "AIOps,又一个独角兽乐园",
+        "evidence": [
+          {
+            "source_url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=4ebZMStcMAw4CPvfKfpwJRihZOOSXHxKllpdKSKjIv9zQ1cahYbOj99HtxGJdlgs75viFIVlpM*jQ8fS5oR5KINEqJuemnxO*sN-aya0rfM6QJGyPh3leEgfU8BsQ0w0&new=1",
+            "source_domain": "qq.com",
+            "source_title": "AIOps,又一个独角兽乐园",
+            "source_author": "",
+            "quote": "AIOps的落地大幅缓解了上述问题,在多方面直击传统运维的痛点... 功能较为简单和基础,服务对象为中小企业.自2016年起,云智慧...",
+            "reasoning": "",
+            "craap_score": 53.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "自2016年起,云智慧",
+        "evidence": [
+          {
+            "source_url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=4ebZMStcMAw4CPvfKfpwJRihZOOSXHxKllpdKSKjIv9zQ1cahYbOj99HtxGJdlgs75viFIVlpM*jQ8fS5oR5KINEqJuemnxO*sN-aya0rfM6QJGyPh3leEgfU8BsQ0w0&new=1",
+            "source_domain": "qq.com",
+            "source_title": "AIOps,又一个独角兽乐园",
+            "source_author": "",
+            "quote": "自2016年起,云智慧",
+            "reasoning": "",
+            "craap_score": 53.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "OpenClaw AIOPS 实战:3 分钟让小龙虾远程救活自我升级后失联的另一只小龙虾!",
+        "evidence": [
+          {
+            "source_url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794498670&ver=7084&signature=6kV2mIKMqMqITYWBpWfxeYN9hRKAmESPhZZ4TJPIL-4YdJ4nU3z*wi9NUpduWlgN5PPIfOBGQa3MiFwd8nVCgcNJx8G5pHsg1jtMv*5*0RXfCCaWTHzR-Kj4balCZIah&new=1",
+            "source_domain": "qq.com",
+            "source_title": "OpenClaw AIOPS 实战:3 分钟让小龙虾远程救活自我升级后失联的另一只小龙虾!",
+            "source_author": "",
+            "quote": "对于中小企业和个人开发者来说,这可能是 AIOPS 落地的新路径:不需要采购昂贵的平台,不需要专业的 AI 团队,只需要一个懂运维...",
+            "reasoning": "",
+            "craap_score": 52.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 9,
+    "total_claims": 5,
+    "verification_rate": 0.2,
+    "created_at": "2026-11-12T23:51:21.990298"
+  },
+  "reflections": [],
+  "used_engines": [
+    "baidu-serp",
+    "sogou-weixin",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

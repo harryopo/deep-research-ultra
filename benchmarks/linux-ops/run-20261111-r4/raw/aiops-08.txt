@@ -1,0 +1,8 @@
+# channel=webfetch # retrieved=2026-11-12 # url=https://www.manageengine.com/it-operations-management/aiops/alert-fatigue-it-operations.html
+page: ManageEngine OpManager Nexus - How to Fix Alert Fatigue in IT Operations (vendor page)
+verbatim quotes extracted:
+- "The engineer who acknowledges 200 alerts before 9am isn't being reckless."
+- "In a noisy environment it can run well into the double digits, with a single real problem sometimes generating dozens of alerts"
+- "Adding an AIOps layer such as OpManager Nexus introduces adaptive baselines and topology-aware correlation"
+- "The durable fix works at the monitoring source rather than the ticketing layer"
+note: page contains no independent percentages on ignored alerts.

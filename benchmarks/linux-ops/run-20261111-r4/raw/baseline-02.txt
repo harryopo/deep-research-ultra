@@ -1,0 +1,11 @@
+通道: research.py --sources baidu-serp (SERP content 原文, 未改写)
+检索时间: 2026-11-11T08:47 (主查询: "Linux 运维工程师 日常工作流 痛点", baidu 子查询: "Linux 运维工程师 日常工作 痛点 告警")
+SERP title: Coze-Loop自动化运维实战:Linux服务器监控告警系统-CSDN博客
+SERP url(百度跳转): http://www.baidu.com/link?url=8z1OMdB5vbaZP8QrJHDWIMKkTIHdEOg4bRk7jWZf9VpsoGnFf-YoTE4JyUcD6ZIbG4T78lchw3psslqADITq8W-Z_tmGsmrNhsbI6q8IIeO
+真实URL(302解析): https://blog.csdn.net/weixin_42612405/article/details/158529225
+published_date: 2026-03-01
+craap tier: 4 (社区/低质)
+---- SERP content 原文 ----
+每天凌晨三点,你被手机告警声惊醒——服务器CPU突然飙到98%,但日志里找不到明显异常;又或者,某次部署后数据库连接数缓慢爬升,直到服务不可用才被发现。这些场景对DevOps工程师来说再熟悉不过。 传统Linux运维工具链存在几个固有瓶颈:Zabbix和Prometheus擅长采集指标,却难以理解日志语义;Shell脚本能完成基础巡检,但面对...
+---- 对应 claim ----
+c-baseline-02 (facet=主查询)

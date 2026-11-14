@@ -1,0 +1,60 @@
+==================== agent-data-retry ====================
+used_engines: ['duckduckgo', 'bing-html']
+---
+ENG: duckduckgo | TITLE: How AI Cuts MTTR: Benchmarks + a 10-Step Runbook | IrisAgent
+URL: https://irisagent.com/blog/ai-for-mttr-reduction-how-to-cut-resolution-times-with-intelligent/
+SNIP: Jan 15, 2026 · See how AI reduces MTTR across the incident lifecycle, with an industry benchmark table and a 10-step runbook to cut mean time to resolution this quarter.
+---
+ENG: duckduckgo | TITLE: AI SRE Accuracy: What the Benchmarks Show (2026) | Arvo
+URL: https://www.aurorasre.ai/blog/ai-sre-accuracy-benchmarks
+SNIP: Jul 28, 2026 · AI SRE accuracy is the rate at which an agent identifies the actual cause of an incident, and as of July 2026 the best independently measured result on a public incident benchmark is 56.2%.
+---
+ENG: duckduckgo | TITLE: SRE Agent Benchmark Report - 2026 | PagerDuty
+URL: https://www.pagerduty.com/resources/ai/learn/sre-agent-benchmark-report/
+SNIP: Initial comparative results demonstrate that PagerDuty’s SRE Agent consistently led the benchmark across 17 scenarios on issue localization, diagnosis, evidence grounding, mitigation recommendations, and explanation quality.
+---
+ENG: duckduckgo | TITLE: [2605.07161] SREGym: A Live Benchmark for AI SRE Agents with ...AI SRE & AIOps Incident Response: Cut MTTR | SquareOpsTh
+URL: https://arxiv.org/abs/2605.07161
+SNIP: May 8, 2026 · Current SRE benchmarks are limited to oversimplistic SRE tasks and are unfortunately hard to extend due to bespoke designs. We present SREGym, a high-fidelity benchmark for SRE agents. May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%. AWS DevOps Agent, Azure SRE Agent, Rootly, and Datadog Bits AI lead the tooling space. The 2026 playbook: automate L1/L2 triage, layer RAG over your runbooks, and keep humans in the loop for novel failures. The AI SRE Benchmark. How AI systems perform on causal root cause analysis, evaluated on RCAEval, a 
+---
+ENG: duckduckgo | TITLE: AI SRE & AIOps Incident Response: Cut MTTR | SquareOps
+URL: https://squareops.com/blog/ai-powered-incident-response-reduce-mttr-sre/
+SNIP: May 9, 2026 · Teams using LLMs for triage and root cause analysis are cutting MTTR by 40-70%. AWS DevOps Agent, Azure SRE Agent, Rootly, and Datadog Bits AI lead the tooling space. The 2026 playbook: automate L1/L2 triage, layer RAG over your runbooks, and keep humans in the loop for novel failures.
+---
+ENG: duckduckgo | TITLE: The AI SRE Benchmark | NOFire
+URL: https://www.nofire.ai/resources/ai-sre-benchmark
+SNIP: The AI SRE Benchmark. How AI systems perform on causal root cause analysis, evaluated on RCAEval, a public fault-injection benchmark from ACM Web Conference 2025. Methodology, dataset, results.
+==================== agent-counter-retry ====================
+used_engines: ['bing-html']
+---
+ENG: bing-html | TITLE: AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全
+URL: https://ai-bot.cn/
+SNIP: 15 小时之前 · AI工具集官网收录了国内外数百个AI工具，该导航网站包括AI写作工具、AI图像生成和背景移除、AI视频制作、AI音频转 …
+---
+ENG: bing-html | TITLE: Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级
+URL: https://www.kimi.com/
+SNIP: 全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …
+---
+ENG: bing-html | TITLE: 即梦AI - 一站式AI创作平台
+URL: https://jimeng.jianying.com/ai-tool/home/
+SNIP: 即梦AI是一个AI创作平台，可激发艺术创意、提升绘画和视频创作体验。 您可以利用AI智能，将想象变为现实。 即梦AI支持文字绘图 …
+---
+ENG: bing-html | TITLE: 百度AI开放平台-全球领先的人工智能服务平台
+URL: https://ai.baidu.com/
+SNIP: 百度AI开放平台提供全球领先的语音、图像、NLP等多项人工智能技术，开放对话式人工智能系统、智能驾驶系统两大行业生态，共 …
+---
+ENG: bing-html | TITLE: 目前有哪些主流的AI？ - 知乎
+URL: https://www.zhihu.com/question/591009674
+SNIP: 1、AI 写作类 ①ChatGPT： chat.openai.com 知名度最高的AI，最好用 ②Ntion AI： notion.ai 非常流畅好用的文档写作类工具 …
+---
+ENG: bing-html | TITLE: 人工智能（智能科学与技术专业术语）_百度百科
+URL: https://baike.baidu.com/item/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/9180
+SNIP: 人工智能的传说可以追溯到古 埃及，但随着1941年以来电子计算机的发展，技术已最终可以创造出机器智能，“人工智 …
+---
+ENG: bing-html | TITLE: Sign in or create an account | Claude.ai
+URL: https://claude.ai/
+SNIP: Log in to Claude or create an account to start using the web app online. Hand off tasks, write, analyze, and code with Anthropic’s AI …
+---
+ENG: bing-html | TITLE: Google AI Studio | Gemini API | Google AI for Developers
+URL: https://ai.google.dev/aistudio?hl=zh-cn
+SNIP: 2026年6月10日 · Google AI Studio 是使用 Gemini（新一代多模态生成式 AI 模型系列）进行构建的最快捷方式。

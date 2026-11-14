@@ -1,0 +1,18 @@
+[trends-raw-03] 通道: mcp webReader(webReader) 全文抓取 | URL: https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html | 标题: Cisco AI Research: AgenticOps Scaling Quickly in the Enterprise | 发布: 2026-09-23T13:00:00Z | 抓取日期: 2026-11-13 | 性质: Cisco 官方新闻室新闻稿（一手发布方），tier 1；本档与 trends-02a.txt 为同一通道同一 URL 的存档副本，供 c-trends-03（Omdia 调研数字）引文回溯
+以下为本次『』引文所依据的 webReader 返回 content 段落摘抄（原文照抄）：
+
+--- 告警量背景段 ---
+The findings show that agent-driven AI has taken on operational responsibility in NetOps. This shift is occurring as the average organization generates about 4,100 monitoring alerts and events each day; more than half of them are network related. At this volume, manually clearing the daily network-alert backlog would require roughly 100 IT specialists. Organizations also report that nearly half of network alerts are closed without investigation, and an almost identical number of respondents report investigation time is spent pursuing false positives.
+
+--- 工具不足段 ---
+Against this backdrop, a vast majority (95%) say their existing, non-agentic AIOps tools fall short in one or more significant areas.
+
+--- Key Takeaways 数字段（原文照抄） ---
+75% have already deployed AI for NetOps.
+51% run agentic AI that acts in production today.
+80% are comfortable granting AI a high or fully autonomous role in NetOps, including 24% who are comfortable with AI acting with no human oversight.
+82% are comfortable allowing AI to make at least some production network changes without prior human approval.
+84% expect an AI-led operating model within twelve months.
+
+--- 调研方法段 ---
+Conducted independently by Omdia, the study surveyed 1,000 IT and network operations leaders at organizations with 500 or more employees.

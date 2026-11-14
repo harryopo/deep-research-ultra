@@ -1,0 +1,12 @@
+# channel=arxiv-export-api # retrieved=2026-11-12 # url=http://export.arxiv.org/api/query?id_list=2605.07161
+# 用于 c-agent-para-10（data）：SREGym 论文元数据与摘要（arXiv Export API 原始返回，published=2026-05-08T02:47:07Z）
+# API 完整返回体见 scratch/agent-arxiv-sregym.xml（本文件为同通道输出的摘录头部）
+
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3A1lL1vtth7RxrwVblkKPwP5FT4</id>
+  <title>arXiv Query: search_query=&amp;id_list=2605.07161&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-12T15:36:32Z</updated>
+
+ABSTRACT（逐字）:
+AI agents are increasingly used to diagnose and mitigate failures in production systems, known as agentic Site Reliability Engineering (SRE). Current SRE benchmarks are limited to oversimplistic SRE tasks and are unfortunately hard to extend due to bespoke designs. We present SREGym, a high-fidelity benchmark for SRE agents. SREGym exposes a live system environment built atop real-world cloud-native system stacks, where high-fidelity failure scenarios are simulated through fault injectors. SREGym models the complexity of production environments by simulating (1) a wide range of faults at different layers, (2) various ambient noises, and (3) diverse failure modes such as metastable failures and correlated failures. SREGym is architected as a modular, extensible framework that orchestrates fault and noise injectors across stacks. SREGym currently includes 90 realistic, challenging SRE problems. We use SREGym to evaluate frontier agents and show that their capabilities varies significantly in addressing different kinds of failures, with up to 40% differences in end-to-end results. SREGym is actively maintained as an open-source project and has been used by researchers and practitioners.

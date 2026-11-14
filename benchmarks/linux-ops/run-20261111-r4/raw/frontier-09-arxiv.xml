@@ -1,0 +1,33 @@
+<entry>
+    <id>http://arxiv.org/abs/2609.33023v1</id>
+    <title>SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents</title>
+    <updated>2026-09-26T23:43:04Z</updated>
+    <link href="https://arxiv.org/abs/2609.33023v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.33023v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Benchmarks for site reliability engineering (SRE) agents are typically episodic: one fault is injected, the agent receives an incident task, and its response is scored. Production operation is not. Incidents surface through noisy alerts, overlap in time, and often originate from code or configuration changes. We present SRE-Marathon, a benchmark for long-horizon, continuous SRE operation. An agent is invoked at a fixed cadence with cumulative alert history and a persistent workspace while operating a live two-zone Kubernetes deployment as a fault orchestrator injects overlapping faults according to a seeded, production-calibrated schedule. Curated code and configuration changes deployed through the same build pipeline available for repair. Each run is recorded into a sealed bundle and scored offline: Marathon-Score credits each injected fault for ordered progress through correlation, localization, and repair, with all metrics computed deterministically from recorded system evidence. Across three applications and about sixty faults per run, the best of 10 methods reaches only 41.3 out of 100. Agents often correlate and localize faults, but almost never complete repairs while the faults remain active.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-26T23:43:04Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yifang Tian</name>
+    </author>
+    <author>
+      <name>Yingjian Bai</name>
+    </author>
+    <author>
+      <name>Yifeng He</name>
+    </author>
+    <author>
+      <name>Zichun Chong</name>
+    </author>
+    <author>
+      <name>Yuanchen Gao</name>
+    </author>
+    <author>
+      <name>Yiran Li</name>
+    </author>
+    <author>
+      <name>Hans-Arno Jacobsen</name>
+    </author>
+  </entry>

@@ -1,0 +1,300 @@
+{
+  "query": "SRE Agent 2026 GA 发布 最新",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Azure Updates - [Launched] Generally Available: Azure SRE ...",
+      "url": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss/558321",
+      "content": "Azure SRE Agent is now generally available. This AI-powered operations agent helps teams improve uptime, reduce incident impact, and cut operational toil by accelerating diagnosis and automating response workflows. The GA release introduces deep context gWed, 11 Mar 2026 17:45:49 Z2026-03-11T17:45:49Z.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 78.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 77.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE AI agent 2026 GA generally available release"
+    },
+    {
+      "title": "AZ558321 - Generally Available: Azure SRE Agent with new ...",
+      "url": "https://mc.merill.net/message/AZ558321",
+      "content": "Mar 11, 2026 · Azure SRE Agent is now generally available. This AI-powered operations agent helps teams improve uptime, reduce incident impact, and cut operational toil by accelerating diagnosis and automating response workflows.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 77.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 63.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE AI agent 2026 GA generally available release"
+    },
+    {
+      "title": "Azure SRE Agent documentation | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/",
+      "content": "Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs governed mitigations across your Azure environment.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 66.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE AI agent 2026 GA generally available release"
+    },
+    {
+      "title": "Azure SRE Agent at Microsoft Build 2026: Bringing agentic ...",
+      "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/azure-sre-agent-at-microsoft-build-2026-bringing-agentic-operations-to-the-enter/4524669",
+      "content": "Jun 2, 2026 · Build 2026 Update When we launched Azure SRE Agent, the promise was simple: reduce operational toil, improve up time, and evolve teams from manual incident response towards AI-powered operations. Since GA in March 2026, that promise has held up in production.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 59.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE AI agent 2026 GA generally available release"
+    },
+    {
+      "title": "Salesforce Hosted MCP Servers Are Now Generally Available",
+      "url": "https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available",
+      "content": "Salesforce Hosted MCP Servers are now generally available (GA), enabling AI agents to securely access your Salesforce data across every Enterprise Edition org and above.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE AI agent 2026 GA generally available release"
+    },
+    {
+      "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "content": "Datadog moved Bits AI to general availability, Dynatrace released its determinism-first Intelligence layer, and New Relic announced its SRE Agent. Both major hyperscalers followed, with AWS taking its DevOps Agent to general availability in April 2026 and Azure shipping its own.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 53.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE AI agent 2026 GA generally available release"
+    }
+  ],
+  "verification": {
+    "query": "SRE Agent 2026 GA 发布 最新",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Azure Updates - [Launched] Generally Available: Azure SRE ...",
+        "evidence": [
+          {
+            "source_url": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss/558321",
+            "source_domain": "microsoft.com",
+            "source_title": "Azure Updates - [Launched] Generally Available: Azure SRE ...",
+            "source_author": "",
+            "quote": "Azure SRE Agent is now generally available. This AI-powered operations agent helps teams improve uptime, reduce incident impact, and cut operational toil by accelerating diagnosis and automating respo",
+            "reasoning": "",
+            "craap_score": 77.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "AZ558321 - Generally Available: Azure SRE Agent with new ...",
+        "evidence": [
+          {
+            "source_url": "https://mc.merill.net/message/AZ558321",
+            "source_domain": "merill.net",
+            "source_title": "AZ558321 - Generally Available: Azure SRE Agent with new ...",
+            "source_author": "",
+            "quote": "Mar 11, 2026 · Azure SRE Agent is now generally available. This AI-powered operations agent helps teams improve uptime, reduce incident impact, and cut operational toil by accelerating diagnosis and a",
+            "reasoning": "",
+            "craap_score": 63.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Azure SRE Agent documentation | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/en-us/azure/sre-agent/",
+            "source_domain": "microsoft.com",
+            "source_title": "Azure SRE Agent documentation | Microsoft Learn",
+            "source_author": "",
+            "quote": "Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs gov",
+            "reasoning": "",
+            "craap_score": 66.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Azure SRE Agent at Microsoft Build 2026: Bringing agentic ...",
+        "evidence": [
+          {
+            "source_url": "https://techcommunity.microsoft.com/blog/appsonazureblog/azure-sre-agent-at-microsoft-build-2026-bringing-agentic-operations-to-the-enter/4524669",
+            "source_domain": "microsoft.com",
+            "source_title": "Azure SRE Agent at Microsoft Build 2026: Bringing agentic ...",
+            "source_author": "",
+            "quote": "Jun 2, 2026 · Build 2026 Update When we launched Azure SRE Agent, the promise was simple: reduce operational toil, improve up time, and evolve teams from manual incident response towards AI-powered op",
+            "reasoning": "",
+            "craap_score": 59.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Salesforce Hosted MCP Servers Are Now Generally Available",
+        "evidence": [
+          {
+            "source_url": "https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available",
+            "source_domain": "salesforce.com",
+            "source_title": "Salesforce Hosted MCP Servers Are Now Generally Available",
+            "source_author": "",
+            "quote": "Salesforce Hosted MCP Servers are now generally available (GA), enabling AI agents to securely access your Salesforce data across every Enterprise Edition org and above.",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+        "evidence": [
+          {
+            "source_url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+            "source_domain": "mezmo.com",
+            "source_title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+            "source_author": "",
+            "quote": "Datadog moved Bits AI to general availability, Dynatrace released its determinism-first Intelligence layer, and New Relic announced its SRE Agent. Both major hyperscalers followed, with AWS taking its",
+            "reasoning": "",
+            "craap_score": 53.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 6,
+    "total_claims": 6,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:29:41.491653"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

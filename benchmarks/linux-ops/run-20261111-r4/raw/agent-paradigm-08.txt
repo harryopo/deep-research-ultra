@@ -1,0 +1,8 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://www.aurorasre.ai/blog/ai-sre-accuracy-benchmarks
+# 用于 c-agent-para-08（data）：Arvo《AI SRE Accuracy: What the Benchmarks Show (2026)》（published_time=2026-07-28，作者 Noah Casarotto-Dinning；文内数字转引自 ITBench-AA / OpenRCA 2.0 / Rootly SRE-skills-bench 等公开基准，文末声明 Figures verified July 28, 2026）
+
+AI SRE accuracy is the rate at which an agent identifies the actual cause of an incident, and as of July 2026 the best independently measured result on a public incident benchmark is 56.2%.
+
+The most useful number in this field is the gap between naming and proving. OpenRCA 2.0 (June 2026, 500 instances, 11 frontier LLMs) found agents "identify at least one correct root-cause service in 76.0% of cases, but ground that service in a verified causal propagation path to the observed symptom in only 61.5%." Exact root-cause recovery: 20.7%.
+
+We checked five live vendor pages. Not one publishes the denominator behind its headline figure, a definition of correctness, or a footnote.

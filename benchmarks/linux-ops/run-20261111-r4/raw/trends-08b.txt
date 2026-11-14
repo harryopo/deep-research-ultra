@@ -1,0 +1,14 @@
+[trends-raw-08b] 通道: 宿主 WebFetch（模型对页面的结构化提取，非页面全文；『』引文为该通道标注 verbatim 的句子） | URL: https://procurementmag.com/news/gartner-will-procurement-abandon-agentic-ai-built-by-fdes | 标题: Gartner: Will procurement abandon agentic AI built by FDEs?（ProcurementMag） | 发布: October 02, 2026 | 抓取日期: 2026-11-13 | 性质: 行业媒体对 Gartner 2026-09-29 新闻稿的转述报道，tier 2；Gartner 官方新闻稿原文页（https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028）存在但反爬未能机器抓取全文，仅登记 URL
+以下为本次 WebFetch 返回的提取内容存档（照抄）：
+
+**1. Publication date:** October 02, 2026
+
+**2. Gartner prediction (with reasons):** The article reports Gartner research stating "70% of enterprises will abandon agentic AI built by vendor-forward-deployed engineering (FDE)." Stated reasons: enterprises are "trapped by soaring costs" and "unable to evolve it on their own" — i.e., cost escalation and vendor dependency. (Note: the page itself doesn't state a "by 2028" deadline for this prediction; it does give 2028 for a separate FDE figure below.)
+
+**3. Analyst quoted:** Mukul Saha, Sr. Director Analyst at Gartner. Key quote: "engagements often fail structurally before they fail technically." Another quote: "Success is measured not by implementation completion, but by the enterprise's ability to manage, optimise, and scale the technology" (trimmed to fit limit).
+
+**4. Additional numbers/predictions:**
+- Through 2028, fewer than 20% of FDE engagements will convert recurring customer needs into vendor core-product capabilities.
+- Over 40% of agentic AI projects will be cancelled by end of 2027 due to escalating costs, unclear business value, or inadequate risk controls.
+- Bain & Co.: effective AI deployment can lift procurement productivity by 60%+ and deliver incremental savings of 3–7%.
+- Vendors cited: Zycus (source-to-pay agentic AI), Zip (50 purpose-built AI agents), Coupa (multiagent AI portfolio), Pactum (agentic AI for supplier deals).

@@ -1,0 +1,14 @@
+{
+ "title": "Fully Autonomous AI Agents Should Not be Developed",
+ "url": "http://arxiv.org/abs/2502.02649",
+ "source_channel": "research.py/openalex",
+ "published_date": "2025-02-04",
+ "author": "Margaret Mitchell; Avijit Ghosh; Alexandra Sasha Luccioni; Giada Pistilli",
+ "archived_at": "2026-11-13",
+ "session": "run-20261111-r4",
+ "dimension": "safety"
+}
+--- content ---
+This paper argues that fully autonomous AI agents should not be developed. In support of this position, we build from prior scientific literature and current product marketing to delineate different AI agent levels and detail the ethical values at play in each, documenting trade-offs in potential benefits and risks. Our analysis reveals that risks to people increase with the autonomy of a system: The more control a user cedes to an AI agent, the more risks to people arise. Particularly concerning are safety risks, which affect human life and impact further values.
+[Concepts] Computer science, Artificial intelligence
+[Cited by 98]

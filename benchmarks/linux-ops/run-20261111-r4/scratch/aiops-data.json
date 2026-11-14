@@ -1,0 +1,470 @@
+{
+  "query": "AIOps 准确率 基准测试 数据",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "A Unified AIOps Pipeline for Joint Log–KPI Anomaly Detection, Graph-Based Root Cause Localization, and LLM-Generated Runbooks",
+      "url": "https://doi.org/10.69987/jacs.2024.40305",
+      "content": "Modern cloud services emit heterogeneous operational signals—structured logs, KPIs, and traces—yet many anomaly detectors and diagnosis tools remain siloed by modality. This paper presents UniAIOps, an end-to-end pipeline that (i) scores anomalies jointly from logs and metrics, (ii) localizes probable root causes on a dependency graph with Top-k ranking, and (iii) produces operator-ready runbooks using an LLM-style agent constrained by safety and executability guardrails. We target three widely used public AIOps data sources: LogHub/LogPAI log corpora, the AIOps 2018 KPI anomaly detection challenge, and the AIOps 2020 multi-modal challenge data release. In environments where those archives cannot be fetched (e.g., broken mirrors, authentication gates, or bandwidth limits), full experimental evaluation becomes difficult to reproduce. To address this, we provide a proxy benchmark generator that follows the public schemas and typical anomaly patterns described for these datasets, and we report end-to-end results with fixed seeds. Across the proxy benchmarks, UniAIOps improves incident-level detection F1 by up to 0.25 over single-modality baselines, reaches 0.74 Top-1 and 1.00 Top-3 root cause hit rates on graph-injected faults, and yields runbooks with 1.00 average actionability under an eight-criterion rubric. We further analyze detection delay, runtime cost, and deployment constraints (data privacy, prompt injection, and permissioned actions) relevant to LLM-assisted AIOps.\n[Concepts] Computer science, Root cause analysis, Anomaly detection, Data mining, Root cause\n[Cited by 3]",
+      "source": "openalex",
+      "score": 0.03,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 72.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 87.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-03-17",
+      "author": "Hanqi Zhang",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    },
+    {
+      "title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+      "url": "http://arxiv.org/abs/2208.03938",
+      "content": "Recently, AIOps (Artificial Intelligence for IT Operations) has been well studied in academia and industry to enable automated and effective software service management. Plenty of efforts have been dedicated to AIOps, including anomaly detection, root cause localization, incident management, etc. However, most existing works are evaluated on private datasets, so their generality and real performance cannot be guaranteed. The lack of public large-scale real-world datasets has prevented researchers and engineers from enhancing the development of AIOps. To tackle this dilemma, in this work, we introduce three public real-world, large-scale datasets about AIOps, mainly aiming at KPI anomaly detection, root cause localization on multi-dimensional data, and failure discovery and diagnosis. More importantly, we held three competitions in 2018/2019/2020 based on these datasets, attracting thousands of teams to participate. In the future, we will continue to publish more datasets and hold competitions to promote the development of AIOps further.\n[Concepts] Generality, Benchmark (surveying), Anomaly detection, Computer science, Publication\n[Cited by 49]",
+      "source": "openalex",
+      "score": 0.49,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 61.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 85.0,
+        "purpose": 60.0,
+        "total": 75.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2022-08-08",
+      "author": "Zeyan Li; Nengwen Zhao; Shenglin Zhang; Yongqian Sun; Pengfei Chen; Xidao Wen; Minghua Ma; Dan Pei",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    },
+    {
+      "title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+      "url": "https://doi.org/10.5281/zenodo.23513238",
+      "content": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchronous message brokers. When a localized infrastructure degradation or bad canary rollout occurs, retry amplification and synchronous remote procedure call (RPC) blocking propagate latency spikes upstream within milliseconds, triggering alert storms that overwhelm Site Reliability Engineering (SRE) on-call teams. Conventional threshold alerting and pairwise Pearson correlation engines fail to distinguish upstream symptomatic victims from the true originating root cause, resulting in prolonged Mean Time to Detect (MTTD) and Mean Time to Resolve (MTTR). This paper presents an end-to-end Artificial Intelligence for IT Operations (AIOps) architecture for autonomous incident detection and causal Root-Cause Analysis (RCA) in Kubernetes clusters. Our system ingests zero-instrumentation Linux kernel eBPF socket and syscall telemetry alongside OpenTelemetry metrics, logs, and distributed traces into a unified spatio-temporal representation. A Variational Graph Autoencoder (VGAE) coupled with Drain3 log template extraction detects multi-dimensional anomalies within 15 seconds of onset. To isolate the true culprit pod or node resource, we combine the Peter-Clark (PC) conditional independence algorithm with interventional Do-calculus and Personalized PageRank over the live Kubernetes deployment topology. We examine production case studies from the Netflix Titus container orchestration platform and Uber's uMonitor and CauseInfer microservice RCA engines. Empirical evaluations across a 120-service Kubernetes chaos testbed (3,600 pods) under 420 injected fault scenarios demonstrate a Top-1 root-cause localization accuracy (AC@1) of 86.4% and Top-3 accuracy (AC@3) of 95.8%, reducing alert volume by 93.8%, cutting MTTD from 8.40 minutes to 0.42 minutes, and lowering MTTR from 47.50 minutes to 4.15 minutes. Research Domain & Specialization Track Master of Science in Information Technology (MSIT) — Site Reliability Engineering and Cloud Observability. Core Technical Highlights Empirical Production Case Studies: Rigorous architectural blueprints and telemetry evaluation across enterprise cloud deployments. Four-Tier Reference Architecture: Formal specification from edge ingress to distributed hardware execution pools. Mathematical Formulation: Formally derived algorithmic and optimization models with closed-loop verification. Multi-Modal Benchmarking: Comparative empirical baselines under fault-injection and synthetic workload scaling. Author Information Author: Sonu Kumar SinghRole: Senior Consultant Affiliation: Independent Researcher Publication Status: Preprint / Working Paper (MSIT AI & Cloud Systems Research Series) Reproducibility & Open Science All included architecture diagrams, telemetry schemas, and benchmark curves are open-access under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.\n[Concepts] Computer science, Testbed, Real-time computing, Reliability (semiconductor), Anomaly detection",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 69.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 90.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-20",
+      "author": "Sonu Kumar Singh",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    },
+    {
+      "title": "TriCalRAG: A Three-Strategy, Retrieval-Augmented Benchmark for On-Premise LLM-Based Root Cause Analysis in AIOps",
+      "url": "https://arxiv.org/abs/2609.14762",
+      "content": "Operational logs create a need for private, resource-efficient incident analysis, but aggregate detection scores can conceal severe prediction bias. We present TriCalRAG, a reproducible benchmark for log-anomaly detection with generated root-cause and remediation outputs across BGL, HDFS, Thunderbird, and OpenStack. The primary evaluation compares Qwen2.5-14B and Mistral-Small-22B, served through vLLM on one NVIDIA RTX PRO 6000 GPU (96 GB), under zero-shot, few-shot, and retrieval-augmented generation (RAG) prompting across three data-sampling seeds. We report F1, bootstrap confidence intervals, predicted-positive rates, throughput, and memory use, with DeepLog as a held-out classical baseline. Mistral-Small attains a higher macro-averaged F1 than Qwen2.5-14B (0.644 versus 0.560), whereas Qwen provides approximately twice the throughput. A separate log-probability evaluation compares raw decisions with Contextual Calibration (CC) and Batch Calibration (BC): neither correction consistently improves prediction-balance diagnostics across prompting strategies. Supplementary single-run comparisons extend evaluation to 4-bit Llama-3.1-70B via local Ollama and Claude Haiku 4.5 via Anthropic's cloud API; RAG improves F1 on all four datasets for both models. Claude's reported aggregate F1 increases from 0.566 to 0.695, while the estimated API cost rises from \\$0.94 to \\$2.15 per 1,000 incidents. Local deployment ablations show approximately 41-fold throughput scaling with batching and 20% lower latency with 4-bit quantization on the tested workload. These findings support retrieval as useful context for anomaly decisions, while the supplementary protocols, unvalidated explanation quality, and prediction-balance diagnostics limit broader claims about RCA accuracy and probabilistic calibration.\n[Concepts] Benchmark (surveying), Computer science, Throughput, Quantization (signal processing), Latency (audio)\n[Cited by 1]",
+      "source": "openalex",
+      "score": 0.01,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 67.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 92.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-13",
+      "author": "Rohit Patel; Susil Kumar Mohanty; Jeenal Chaudhary",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    },
+    {
+      "title": "Mining Root Cause Knowledge from Cloud Service Incident Investigations for AIOps",
+      "url": "https://doi.org/10.1145/3510457.3513030",
+      "content": "Root Cause Analysis (RCA) of any service-disrupting incident is one of the most critical as well as complex tasks in IT processes, especially for cloud industry leaders like Salesforce. Typically RCA investigation leverages data-sources like application error logs or service call traces. However a rich goldmine of root cause information is also hidden in the natural language documentation of the past incidents investigations by domain experts. This is generally termed as Problem Review Board (PRB) Data which constitute a core component of IT Incident Management. However, owing to the raw unstructured nature of PRBs, such root cause knowledge is not directly reusable by manual or automated pipelines for RCA of new incidents. This motivates us to leverage this widely-available data-source to build an Incident Causation Analysis (ICA) engine, using SoTA neural NLP techniques to extract targeted information and construct a structured Causal Knowledge Graph from PRB documents. ICA forms the backbone of a simple-yet-effective Retrieval based RCA for new incidents, through an Information Retrieval system to search and rank past incidents and detect likely root causes from them, given the incident symptom. In this work, we present ICA and the downstream Incident Search and Retrieval based RCA pipeline, built at Salesforce, over 2K documented cloud service incident investigations collected over a few years. We also establish the effectiveness of ICA and the downstream tasks through various quantitative benchmarks, qualitative analysis as well as domain expert's validation and real incident case studies after deployment.\n[Concepts] Computer science, Root cause analysis, Cloud computing, Incident report, Domain knowledge\n[Cited by 51]",
+      "source": "openalex",
+      "score": 0.51,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 77.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2022-05-01",
+      "author": "Amrita Saha; Steven C. H. Hoi",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    },
+    {
+      "title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+      "url": "https://doi.org/10.5281/zenodo.23620932",
+      "content": "Hybrid-cloud platforms generate interdependent metrics, logs, traces, deployment events, and service-level objectives, challenging isolated threshold-based operations. This article specifies and tests an integrated artificial-intelligence-for-IT-operations (AIOps) workflow for incident prediction, root-cause ranking, and risk-aware response. A completely synthetic telemetry benchmark containing 5,400 service-window records was generated with a disclosed seed; chronological separation retained 1,400 records for held-out evaluation. Logistic regression, random forest, and histogram gradient boosting were compared using receiver-operating-characteristic area (ROC-AUC), average precision (PR-AUC), and Brier score. Three diagnostic rankings and four remediation policies were evaluated on the same synthetic incident outcomes. Logistic regression achieved ROC-AUC 0.709 and PR-AUC 0.611, exceeding the nonlinear baselines in this simulation. Raw symptom ranking achieved Top-1 localization of 0.777, exceeding the context-adjusted alternatives; all approaches had Top-3 scores close to 0.991. A risk-calibrated response reduced constructed scenario costs from 298,546 to 261,239 units but increased false interventions. The study therefore emphasizes calibrated decision costs, auditable root-cause hypotheses, rollback gates, and the distinction between simulation consistency and verified service reliability. No real hybrid-cloud incident, remediation success, or recovery-time reduction is claimed.\n[Concepts] Computer science, Data mining, Benchmark (surveying), Real-time computing, Consistency (knowledge bases)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 69.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 87.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-24",
+      "author": "Answer Mushedhe",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    },
+    {
+      "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+      "url": "https://doi.org/10.32604/cmc.2026.077908",
+      "content": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reliability of complex micros... | Find, read and cite all the research you need on Tech Science Press\n[Concepts] Computer science, Observability, Adversarial system, Root cause analysis, Graph\n[Cited by 3]",
+      "source": "openalex",
+      "score": 0.03,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 55.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 82.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    },
+    {
+      "title": "A Cascaded Graph Neural Network for Joint Root Cause Localization and Analysis in Edge Computing Environments",
+      "url": "http://arxiv.org/abs/2603.01447",
+      "content": "Edge computing environments host increasingly complex microservice-based IoT applications that are prone to performance anomalies propagating across dependent services. Identifying the faulty component (root cause localization) and the underlying fault type (root cause analysis) is essential for timely mitigation. Supervised graph neural networks (GNNs) currently represent the state of the art for joint root cause localization and analysis. However, existing approaches rely on centralized processing over full-system graphs, leading to high inference latency and limited scalability in large, distributed edge environments. In this paper, we propose a cascaded GNN framework for joint RCL and fault type identification that explicitly addresses these scalability challenges. Our approach employs communication-driven clustering to partition large service graphs into highly interacting communities and a cascaded network with two subnetworks that perform hierarchical RCL/RCA. By restricting message passing to reduced and structured subgraphs, the proposed framework significantly lowers computational complexity while preserving critical dependency information. We evaluate the proposed method on the MicroCERCL benchmark and large-scale datasets generated using the iAnomaly simulation framework. Experimental results show that the cascaded architecture achieves diagnostic accuracy comparable to centralized GNN baselines while maintaining near-constant inference latency as graph size increases, enabling scalable and actionable AIOps in edge computing environments.\n[Concepts] Computer science, Scalability, Inference, Distributed computing, Message passing",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 64.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 83.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-03-02",
+      "author": "Duneesha Fernando; María Verónica Rivadeneira Rodríguez; Rajkumar Buyya",
+      "engine": "openalex",
+      "query": "AIOps benchmark root cause localization evaluation"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 准确率 基准测试 数据",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "A Unified AIOps Pipeline for Joint Log–KPI Anomaly Detection, Graph-Based Root Cause Localization, and LLM-Generated Runbooks",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.69987/jacs.2024.40305",
+            "source_domain": "doi.org",
+            "source_title": "A Unified AIOps Pipeline for Joint Log–KPI Anomaly Detection, Graph-Based Root Cause Localization, and LLM-Generated Runbooks",
+            "source_author": "Hanqi Zhang",
+            "quote": "Modern cloud services emit heterogeneous operational signals—structured logs, KPIs, and traces—yet many anomaly detectors and diagnosis tools remain siloed by modality. This paper presents UniAIOps, a",
+            "reasoning": "",
+            "craap_score": 87.6,
+            "published_date": "2024-03-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2208.03938",
+            "source_domain": "arxiv.org",
+            "source_title": "Constructing Large-Scale Real-World Benchmark Datasets for AIOps",
+            "source_author": "Zeyan Li; Nengwen Zhao; Shenglin Zhang; Yongqian Sun; Pengfei Chen; Xidao Wen; Minghua Ma; Dan Pei",
+            "quote": "Recently, AIOps (Artificial Intelligence for IT Operations) has been well studied in academia and industry to enable automated and effective software service management. Plenty of efforts have been de",
+            "reasoning": "",
+            "craap_score": 75.3,
+            "published_date": "2022-08-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "Abstract: Hyper-scale cloud-native applications deployed on Kubernetes comprise thousands of ephemeral microservice pods interconnected through dynamic service meshes, distributed caches, and asynchro",
+            "reasoning": "",
+            "craap_score": 90.2,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "4% and Top-3 accuracy (AC@3) of 95",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "4% and Top-3 accuracy (AC@3) of 95",
+            "reasoning": "",
+            "craap_score": 90.2,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "8%, reducing alert volume by 93",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "8%, reducing alert volume by 93",
+            "reasoning": "",
+            "craap_score": 90.2,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "8%, cutting MTTD from 8",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23513238",
+            "source_domain": "doi.org",
+            "source_title": "AIOps for Autonomous Incident Detection and Causal Root-Cause Analysis in Kubernetes Clusters",
+            "source_author": "Sonu Kumar Singh",
+            "quote": "8%, cutting MTTD from 8",
+            "reasoning": "",
+            "craap_score": 90.2,
+            "published_date": "2026-10-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "TriCalRAG: A Three-Strategy, Retrieval-Augmented Benchmark for On-Premise LLM-Based Root Cause Analysis in AIOps",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.14762",
+            "source_domain": "arxiv.org",
+            "source_title": "TriCalRAG: A Three-Strategy, Retrieval-Augmented Benchmark for On-Premise LLM-Based Root Cause Analysis in AIOps",
+            "source_author": "Rohit Patel; Susil Kumar Mohanty; Jeenal Chaudhary",
+            "quote": "Operational logs create a need for private, resource-efficient incident analysis, but aggregate detection scores can conceal severe prediction bias. We present TriCalRAG, a reproducible benchmark for ",
+            "reasoning": "",
+            "craap_score": 92.6,
+            "published_date": "2026-09-13"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Local deployment ablations show approximately 41-fold throughput scaling with batching and 20% lower latency with 4-bit quantization on the tested workload",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.14762",
+            "source_domain": "arxiv.org",
+            "source_title": "TriCalRAG: A Three-Strategy, Retrieval-Augmented Benchmark for On-Premise LLM-Based Root Cause Analysis in AIOps",
+            "source_author": "Rohit Patel; Susil Kumar Mohanty; Jeenal Chaudhary",
+            "quote": "Local deployment ablations show approximately 41-fold throughput scaling with batching and 20% lower latency with 4-bit quantization on the tested workload",
+            "reasoning": "",
+            "craap_score": 92.6,
+            "published_date": "2026-09-13"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Mining Root Cause Knowledge from Cloud Service Incident Investigations for AIOps",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3510457.3513030",
+            "source_domain": "doi.org",
+            "source_title": "Mining Root Cause Knowledge from Cloud Service Incident Investigations for AIOps",
+            "source_author": "Amrita Saha; Steven C. H. Hoi",
+            "quote": "Root Cause Analysis (RCA) of any service-disrupting incident is one of the most critical as well as complex tasks in IT processes, especially for cloud industry leaders like Salesforce. Typically RCA ",
+            "reasoning": "",
+            "craap_score": 77.8,
+            "published_date": "2022-05-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.5281/zenodo.23620932",
+            "source_domain": "doi.org",
+            "source_title": "AIOps: Predictive Monitoring, Root-Cause Analysis, and Automated Response Across Hybrid Cloud Infrastructure",
+            "source_author": "Answer Mushedhe",
+            "quote": "Hybrid-cloud platforms generate interdependent metrics, logs, traces, deployment events, and service-level objectives, challenging isolated threshold-based operations. This article specifies and tests",
+            "reasoning": "",
+            "craap_score": 87.2,
+            "published_date": "2026-10-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.32604/cmc.2026.077908",
+            "source_domain": "doi.org",
+            "source_title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+            "source_author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+            "quote": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reli",
+            "reasoning": "",
+            "craap_score": 82.2,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "A Cascaded Graph Neural Network for Joint Root Cause Localization and Analysis in Edge Computing Environments",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2603.01447",
+            "source_domain": "arxiv.org",
+            "source_title": "A Cascaded Graph Neural Network for Joint Root Cause Localization and Analysis in Edge Computing Environments",
+            "source_author": "Duneesha Fernando; María Verónica Rivadeneira Rodríguez; Rajkumar Buyya",
+            "quote": "Edge computing environments host increasingly complex microservice-based IoT applications that are prone to performance anomalies propagating across dependent services. Identifying the faulty componen",
+            "reasoning": "",
+            "craap_score": 83.4,
+            "published_date": "2026-03-02"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 8,
+    "total_claims": 12,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:08:07.144064"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

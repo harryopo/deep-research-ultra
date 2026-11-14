@@ -1,0 +1,20 @@
+[trends-raw-07] 通道: 宿主 WebFetch（模型对页面的结构化提取，非页面全文；『』引文为该通道标注 verbatim 的句子，数字为该通道转述） | URL: https://softwarestrategiesblog.com/2026/02/26/roundup-of-agentic-ai-forecasts-and-market-estimates-2026/ | 标题: Agentic AI Market Size 2026: Every Major Forecast Compared | 发布: February 26, 2026，作者 Louis Columbus | 抓取日期: 2026-11-13 | 性质: 行业分析博客汇总文（聚合 Fortune Business Insights/Precedence Research/MarketsandMarkets/Deloitte/Gartner/McKinsey 各家预测），tier 3
+以下为本次 WebFetch 返回的提取内容存档（照抄）：
+
+**Publication date:** February 26, 2026 (by Louis Columbus).
+
+**The four standalone agentic AI market estimates:**
+- Fortune Business Insights: "projects $7.29 billion in 2025, reaching $139.19 billion by 2034 at 40.5% CAGR"
+- Precedence Research: "$7.55 billion in 2025, growing to $199.05 billion by 2034 at 43.84% CAGR"
+- MarketsandMarkets: "puts the figure at $7.06 billion in 2025, reaching $93.20 billion by 2032 at 44.6% CAGR"
+- Deloitte (TMT Predictions 2025): "estimates $8.5 billion in 2026, growing to $35 to $45 billion by 2030"
+
+(Gartner's broader figure of $201.9 billion in 2026 is also cited, but counts agentic capabilities embedded across enterprise software.)
+
+**Adoption rates cited:**
+- McKinsey: only 23% of organizations have scaled agent deployments; 62% are at least experimenting with agents; no function has more than 10% scaling them; only 6% are high performers (AI contributing >5% of EBIT).
+- Gartner: 40% of agentic AI projects face cancellation by 2027.
+- Deloitte/IDC: no adoption percentages from these firms appear in the article.
+
+**Why forecasts differ (verbatim sentence):**
+"That 25x gap is not a contradiction. It is a measurement problem, and the takeaways below reflect both realities."

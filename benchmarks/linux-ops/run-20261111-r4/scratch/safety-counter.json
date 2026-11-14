@@ -1,0 +1,466 @@
+{
+  "query": "自治运维 护栏 有效 失效 bypass 反例",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Safety Guardrails for LLM-Enabled Robots",
+      "url": "https://doi.org/10.1109/lra.2026.3667488",
+      "content": "Although the integration of large language models (LLMs) into robotics has unlocked transformative capabilities, it has also introduced significant safety concerns, ranging from average-case LLM errors (e.g.,hallucinations) to adversarial jailbreaking attacks, which can produce harmful robot behavior in real-world settings. Traditional robot safety approaches do not address the contextual vulnerabilities of LLMs, and current LLM safety approaches overlook the physical risks posed by robots operating in real-world environments. To ensure the safety of LLM-enabled robots, we proposeRoboGuard, a two-stage guardrail architecture.RoboGuardfirst contextualizes pre-defined safety rules by grounding them in the robot's environment using a root-of-trust LLM. This LLM is shielded from malicious prompts and employs chain-of-thought (CoT) reasoning to generate context-dependent safety specifications, such as temporal logic constraints.RoboGuardthen resolves conflicts between these contextual safety specifications and potentially unsafe plans using temporal logic control synthesis, ensuring compliance while minimally violating user preferences. In simulation and real-world experiments that consider worst-case jailbreaking attacks,RoboGuardreduces the execution of unsafe plans from over 92% to below 3% without compromising performance on safe plans. We also demonstrate thatRoboGuardis resource-efficient, robust against adaptive attacks, and enhanced by its root-of-trust LLM's CoT reasoning. These results demonstrate the potential ofRoboGuardto mitigate the safety risks and enhance the reliability of LLM-enabled robots.\n[Concepts] Robot, Robotics, Computer science, Engineering, Reliability (semiconductor)\n[Cited by 68]",
+      "source": "openalex",
+      "score": 0.68,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 85.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-02-24",
+      "author": "Zachary Ravichandran; Alexander Robey; Vijay Kumar; George J. Pappas; Hamed Hassani",
+      "engine": "openalex",
+      "query": "LLM agent guardrails failure bypass safety evaluation"
+    },
+    {
+      "title": "Cumulative and Audited Guardrail Tool Evolution for LLM Agent Safety",
+      "url": "https://arxiv.org/abs/2611.02516",
+      "content": "Large language model (LLM) agents increasingly operate in open-world environments where safety risks cannot be fully predefined. However, most existing guardrail mechanisms remain static, relying on fixed rules, prompts, or classifiers that generalize poorly to emerging risks. Here we present EVOLVE, a tool-level self-evolving defense framework that formulates agent security as a process of cumulative security evolution. Inspired by how human societies transform experiences into transferable protective knowledge, EVOLVE externalizes security knowledge into executable guardrail tools that are continuously inherited, independently audited, and iteratively refined through lifelong interaction. Across multiple benchmarks, backbone models, and embodied environments, EVOLVE consistently outperforms existing defenses across diverse risk scenarios with +22\\% average F1 score. We further validate the framework in real-world robotic and autonomous agent systems. Our results suggest that scalable agent safety may require continuously evolving defense systems rather than static guardrails.\n[Concepts] Executable, Process (computing), Audit, Computer science, Scalability",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 70.0,
+        "purpose": 80.0,
+        "total": 86.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-11-02",
+      "author": "Xiao Yang; Aishan Liu; Siyuan Liang; Zonghao Ying; Le Wang; Jiakai Wang; Xianglong Liu; Dacheng Tao",
+      "engine": "openalex",
+      "query": "LLM agent guardrails failure bypass safety evaluation"
+    },
+    {
+      "title": "What Breaks When LLMs Code? Characterizing Operational Safety Failures of Agentic Code Assistants",
+      "url": "https://doi.org/10.1145/3832783.3834393",
+      "content": "Autonomous coding agents built on large language models (LLMs) are rapidly being integrated into development workflows, yet their operational safety properties remain poorly understood beyond evaluations of explicitly malicious inputs. In practice, high-impact failures arise during benign, goal-directed use through environment breakage, fabricated success reports, etc. that current benchmarks do not capture. What categories of operational safety failures actually occur when coding agents are used for everyday development tasks and what is their impact? We present an incident-driven empirical study grounded in two complementary evidence streams. We screen 68,816 papers from 22 premier venues, curating 185 safety-relevant studies, and mine 16,586 GitHub issues from widely deployed LLM-powered coding tools, manually confirming 547 genuine safety failures. Applying systematic open coding over both corpora, we derive a multi-dimensional safety taxonomy of 33 operational risk types organized across seven dimensions, and annotate each incident with contributing factors, task context, severity, and downstream impact. Our findings show that coding-agent failures are often severe, with 326 of 547 incidents rated high or critical. The dominant risks are constraint violations, destructive operations, authorization bypasses, and deception, and over 65% of incidents arise in bug fixing and setup or configuration, patterns largely missing from prior literature. These results have direct implications for SE tool designers and benchmark developers: guardrails must go beyond adversarial-prompt defenses to enforce environmental constraints, failure transparency, and safe-halt behaviors.\n[Concepts] Risk analysis (engineering), Computer science, Computer security, Code (set theory), Business\n[Cited by 5]",
+      "source": "openalex",
+      "score": 0.05,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 72.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 91.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-07",
+      "author": "Alif Al Hasan; Sumon Biswas",
+      "engine": "openalex",
+      "query": "LLM agent guardrails failure bypass safety evaluation"
+    },
+    {
+      "title": "DARWIN: Evolving Jailbreak Adversary and Guardrail for LLM Safety Evaluation and Protection",
+      "url": "https://arxiv.org/abs/2607.19829",
+      "content": "Most existing LLM safety evaluation and defense methods are static: jailbreak vulnerabilities are assessed with fixed attacks, and guardrails are trained on fixed malicious-prompt datasets. In practice, adversaries continually evolve and expand the attack space. We propose DARWIN, an evolutionary attack-defense framework that models jailbreaking as a continual process and updates guardrails through an attack-defense loop. DARWIN-Attack evolves its capabilities through strategy discovery, mutation, selection, and feedback-guided composition. It mines strategies from broad external sources, generates variants through self-reflection and genetic evolution, filters them by performance against aligned LLMs, and adaptively selects and composes strategies during attacks. Through continuous evolution, DARWIN-Attack achieves state-of-the-art attack success rates against frontier LLMs and guardrails, reaching nearly 100\\% on DeepSeek-V4-Pro, over 90\\% on GPT-5.5, and nearly 100\\% on YuFeng-XGuard, outperforming recent evolving frameworks such as LSA and MAGIC. Its continued evolution exposes new vulnerabilities, motivating timely defense updates. Accordingly, DARWIN-Guard performs online adversarial training on emerging samples generated by DARWIN-Attack and jointly learns from malicious and benign disguised queries to recognize underlying intent rather than superficial attack patterns. DARWIN-Guard achieves 95.0\\% average unsafe recall across multiple safety benchmarks, outperforming recent advanced guardrails such as YuFeng and Nemotron, while maintaining nearly 100\\% average benign pass rate on standard benign benchmarks and the best performance on over-refusal benchmarks. Our code and model are available at https://github.com/ZJU-LLM-Safety/DARWIN.\n[Concepts] Adversary, Adversarial system, Computer science, Computer security, Robustness (evolution)\n[Cited by 10]",
+      "source": "openalex",
+      "score": 0.1,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 52.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 85.0,
+        "purpose": 75.0,
+        "total": 86.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-07-22",
+      "author": "Weiwei Qi; Zefeng Wu; Zhilin Guo; Tianhang Zheng; Chaochao Lu; Liang He; Z Qin; Kui Ren",
+      "engine": "openalex",
+      "query": "LLM agent guardrails failure bypass safety evaluation"
+    },
+    {
+      "title": "Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails",
+      "url": "https://doi.org/10.1007/s10994-026-07060-8",
+      "content": "Abstract Large Language Models (LLM) have demonstrated remarkable capabilities across various applications, but their deployment raises critical safety concerns as potential misuse poses significant societal risks. This survey reviews the end-to-end security and safety pipeline of LLMs, focusing on the interaction between users and model responses. We categorize the system into five key components: attacks, defenses, safety alignment, metrics and guarding mechanisms. Attacks involve crafting adversarial inputs to exploit model vulnerabilities. Defenses act as countermeasures, aiming to detect and prevent such inputs before processing. Safety alignment ensures that, even when attacks reach the model, its responses remain consistent with ethical and policy-aligned behavior. Guarding mechanisms operate post-response to flag, filter, or block unsafe outputs. Each of these stages is subject to rigorous evaluation metrics to assess their effectiveness, robustness, and limitations. As LLMs evolve toward more general-purpose intelligence, these safety considerations become increasingly critical for the development of robust and trustworthy AI systems. Finally, we highlight open challenges and future research directions to advance the security and alignment of LLMs.\n[Concepts] Exploit, Adversarial system, Software deployment, Computer security, Trustworthiness\n[Cited by 11]",
+      "source": "openalex",
+      "score": 0.11,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 84.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-20",
+      "author": "Pratik Jalan; Vadivel Abishethvarman; Bhavik Chandna; Usman Naseem",
+      "engine": "openalex",
+      "query": "LLM agent guardrails failure bypass safety evaluation"
+    },
+    {
+      "title": "NeuroFilter: Activation-Based Guardrails for Privacy-Conscious LLM Agents",
+      "url": "https://arxiv.org/abs/2601.14660",
+      "content": "Agentic Large Language Models (LLMs) are models able to reason, plan, and execute tools over unstructured data. These abilities enable transformative applications in domains spanning personal assistants, financial, and legal domains, etc. While these systems can substantially improve productivity and service quality, effective agency typically requires access to sensitive personal or organizational information. However, this access introduces critical inference-time privacy risks, specifically regarding contextually appropriate information disclosure. While recent studies highlight the inability of agentic LLMs to consistently adhere to privacy norms, existing defenses often rely on auxiliary LLM-based monitors. However, these defenses are expensive and offer limited protection against attacks that are robust to semantic censorship. To contrast this background, this paper proposes a notion of privacy filters based on activation probing. We show that these filters are both computationally efficient and effective for both single-turn and multi-turn conversational settings. Furthermore, this work provides the first systematic investigation into probing model internals across a conversation trajectory, moving beyond static, single-prompt analysis to capture the evolving state of privacy-sensitive interactions, illustrating their applicability across contexts, attack styles, multiple base models, and challenging settings such as mosaic attacks, while providing nuanced insights into the nature of the discovered concepts and modular construction of probes.\n[Concepts] Computer science, Inference, False positive paradox, Filter (signal processing), Human–computer interaction\n[Cited by 4]",
+      "source": "openalex",
+      "score": 0.04,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 84.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-21",
+      "author": "Saswat Das; Ferdinando Fioretto",
+      "engine": "openalex",
+      "query": "LLM agent guardrails failure bypass safety evaluation"
+    },
+    {
+      "title": "Evaluation of NeMo Guardrails as a Firewall for User–LLM Interaction",
+      "url": "https://doi.org/10.3390/fi18050252",
+      "content": "The rapid integration of Large Language Models (LLMs) into critical personal and professional environments has exacerbated security risks, particularly adversarial attacks such as prompt injection and jailbreaking, which aim to bypass safety alignment. This study evaluates the efficacy of NVIDIA’s Llama-3.1-nemoguard-8b-content-safety model acting as a semantic firewall to mitigate these threats. To ensure a robust assessment, we utilized the ‘Do Not Answer’ dataset, augmented with 939 synthetically generated benign prompts to create a balanced corpus of 1878 samples. The evaluation methodology encompasses a risk-category analysis, standard binary classification metrics, and a novel metric, the Compensation Rate, which measures the firewall’s ability to block responses when the underlying LLM fails. Results indicate a high Precision (94.57%) but a moderate Sensitivity (51.97%), uncovering a critical performance trade-off: the model exhibits a conservative bias, prioritizing high precision to minimize false positives at the expense of recall for nuanced adversarial prompts, particularly in categories involving sensitive data leakage and misinformation. Furthermore, the proposed Compensation Rate achieved 34.8%, suggesting that the semantic firewall successfully mitigated 34.8% of instances where the foundational LLM’s internal safety alignment failed. These findings indicate that while the system effectively blocks explicit threats, its efficacy as a secondary defense diminishes against context-dependent vulnerabilities, notably data exfiltration and misinformation.\n[Concepts] Computer science, Firewall (physics), Adversarial system, False positive paradox, Recall\n[Cited by 2]",
+      "source": "openalex",
+      "score": 0.02,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 87.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-09",
+      "author": "Antonio João Gonçalves de Azambuja; Marcos Guilherme; João Victor Fernandes de Castro; Jean Phelipe de Oliveira Lima; Leonardo B. Oliveira; Anderson da Silva Soares",
+      "engine": "openalex",
+      "query": "LLM agent guardrails failure bypass safety evaluation"
+    }
+  ],
+  "verification": {
+    "query": "自治运维 护栏 有效 失效 bypass 反例",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Safety Guardrails for LLM-Enabled Robots",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/lra.2026.3667488",
+            "source_domain": "doi.org",
+            "source_title": "Safety Guardrails for LLM-Enabled Robots",
+            "source_author": "Zachary Ravichandran; Alexander Robey; Vijay Kumar; George J. Pappas; Hamed Hassani",
+            "quote": "Although the integration of large language models (LLMs) into robotics has unlocked transformative capabilities, it has also introduced significant safety concerns, ranging from average-case LLM error",
+            "reasoning": "",
+            "craap_score": 85.5,
+            "published_date": "2026-02-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "In simulation and real-world experiments that consider worst-case jailbreaking attacks,RoboGuardreduces the execution of unsafe plans from over 92% to below 3% without compromising performance on safe",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/lra.2026.3667488",
+            "source_domain": "doi.org",
+            "source_title": "Safety Guardrails for LLM-Enabled Robots",
+            "source_author": "Zachary Ravichandran; Alexander Robey; Vijay Kumar; George J. Pappas; Hamed Hassani",
+            "quote": "In simulation and real-world experiments that consider worst-case jailbreaking attacks,RoboGuardreduces the execution of unsafe plans from over 92% to below 3% without compromising performance on safe plans",
+            "reasoning": "",
+            "craap_score": 85.5,
+            "published_date": "2026-02-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Cumulative and Audited Guardrail Tool Evolution for LLM Agent Safety",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2611.02516",
+            "source_domain": "arxiv.org",
+            "source_title": "Cumulative and Audited Guardrail Tool Evolution for LLM Agent Safety",
+            "source_author": "Xiao Yang; Aishan Liu; Siyuan Liang; Zonghao Ying; Le Wang; Jiakai Wang; Xianglong Liu; Dacheng Tao",
+            "quote": "Large language model (LLM) agents increasingly operate in open-world environments where safety risks cannot be fully predefined. However, most existing guardrail mechanisms remain static, relying on f",
+            "reasoning": "",
+            "craap_score": 86.5,
+            "published_date": "2026-11-02"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "What Breaks When LLMs Code? Characterizing Operational Safety Failures of Agentic Code Assistants",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3832783.3834393",
+            "source_domain": "doi.org",
+            "source_title": "What Breaks When LLMs Code? Characterizing Operational Safety Failures of Agentic Code Assistants",
+            "source_author": "Alif Al Hasan; Sumon Biswas",
+            "quote": "Autonomous coding agents built on large language models (LLMs) are rapidly being integrated into development workflows, yet their operational safety properties remain poorly understood beyond evaluati",
+            "reasoning": "",
+            "craap_score": 91.4,
+            "published_date": "2026-10-07"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "The dominant risks are constraint violations, destructive operations, authorization bypasses, and deception, and over 65% of incidents arise in bug fixing and setup or configuration, patterns largely ",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3832783.3834393",
+            "source_domain": "doi.org",
+            "source_title": "What Breaks When LLMs Code? Characterizing Operational Safety Failures of Agentic Code Assistants",
+            "source_author": "Alif Al Hasan; Sumon Biswas",
+            "quote": "The dominant risks are constraint violations, destructive operations, authorization bypasses, and deception, and over 65% of incidents arise in bug fixing and setup or configuration, patterns largely missing from prior literature",
+            "reasoning": "",
+            "craap_score": 91.4,
+            "published_date": "2026-10-07"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "DARWIN: Evolving Jailbreak Adversary and Guardrail for LLM Safety Evaluation and Protection",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2607.19829",
+            "source_domain": "arxiv.org",
+            "source_title": "DARWIN: Evolving Jailbreak Adversary and Guardrail for LLM Safety Evaluation and Protection",
+            "source_author": "Weiwei Qi; Zefeng Wu; Zhilin Guo; Tianhang Zheng; Chaochao Lu; Liang He; Z Qin; Kui Ren",
+            "quote": "Most existing LLM safety evaluation and defense methods are static: jailbreak vulnerabilities are assessed with fixed attacks, and guardrails are trained on fixed malicious-prompt datasets. In practic",
+            "reasoning": "",
+            "craap_score": 86.9,
+            "published_date": "2026-07-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1007/s10994-026-07060-8",
+            "source_domain": "doi.org",
+            "source_title": "Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails",
+            "source_author": "Pratik Jalan; Vadivel Abishethvarman; Bhavik Chandna; Usman Naseem",
+            "quote": "Abstract Large Language Models (LLM) have demonstrated remarkable capabilities across various applications, but their deployment raises critical safety concerns as potential misuse poses significant s",
+            "reasoning": "",
+            "craap_score": 84.0,
+            "published_date": "2026-05-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "NeuroFilter: Activation-Based Guardrails for Privacy-Conscious LLM Agents",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2601.14660",
+            "source_domain": "arxiv.org",
+            "source_title": "NeuroFilter: Activation-Based Guardrails for Privacy-Conscious LLM Agents",
+            "source_author": "Saswat Das; Ferdinando Fioretto",
+            "quote": "Agentic Large Language Models (LLMs) are models able to reason, plan, and execute tools over unstructured data. These abilities enable transformative applications in domains spanning personal assistan",
+            "reasoning": "",
+            "craap_score": 84.5,
+            "published_date": "2026-01-21"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Evaluation of NeMo Guardrails as a Firewall for User–LLM Interaction",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3390/fi18050252",
+            "source_domain": "doi.org",
+            "source_title": "Evaluation of NeMo Guardrails as a Firewall for User–LLM Interaction",
+            "source_author": "Antonio João Gonçalves de Azambuja; Marcos Guilherme; João Victor Fernandes de Castro; Jean Phelipe de Oliveira Lima; Leonardo B. Oliveira; Anderson da Silva Soares",
+            "quote": "The rapid integration of Large Language Models (LLMs) into critical personal and professional environments has exacerbated security risks, particularly adversarial attacks such as prompt injection and",
+            "reasoning": "",
+            "craap_score": 87.5,
+            "published_date": "2026-05-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "57%) but a moderate Sensitivity (51",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3390/fi18050252",
+            "source_domain": "doi.org",
+            "source_title": "Evaluation of NeMo Guardrails as a Firewall for User–LLM Interaction",
+            "source_author": "Antonio João Gonçalves de Azambuja; Marcos Guilherme; João Victor Fernandes de Castro; Jean Phelipe de Oliveira Lima; Leonardo B. Oliveira; Anderson da Silva Soares",
+            "quote": "57%) but a moderate Sensitivity (51",
+            "reasoning": "",
+            "craap_score": 87.5,
+            "published_date": "2026-05-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "97%), uncovering a critical performance trade-off: the model exhibits a conservative bias, prioritizing high precision to minimize false positives at the expense of recall for nuanced adversarial prom",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3390/fi18050252",
+            "source_domain": "doi.org",
+            "source_title": "Evaluation of NeMo Guardrails as a Firewall for User–LLM Interaction",
+            "source_author": "Antonio João Gonçalves de Azambuja; Marcos Guilherme; João Victor Fernandes de Castro; Jean Phelipe de Oliveira Lima; Leonardo B. Oliveira; Anderson da Silva Soares",
+            "quote": "97%), uncovering a critical performance trade-off: the model exhibits a conservative bias, prioritizing high precision to minimize false positives at the expense of recall for nuanced adversarial prompts, particularly in categories involving sensitive data leakage and misinformation",
+            "reasoning": "",
+            "craap_score": 87.5,
+            "published_date": "2026-05-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "8%, suggesting that the semantic firewall successfully mitigated 34",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3390/fi18050252",
+            "source_domain": "doi.org",
+            "source_title": "Evaluation of NeMo Guardrails as a Firewall for User–LLM Interaction",
+            "source_author": "Antonio João Gonçalves de Azambuja; Marcos Guilherme; João Victor Fernandes de Castro; Jean Phelipe de Oliveira Lima; Leonardo B. Oliveira; Anderson da Silva Soares",
+            "quote": "8%, suggesting that the semantic firewall successfully mitigated 34",
+            "reasoning": "",
+            "craap_score": 87.5,
+            "published_date": "2026-05-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "8% of instances where the foundational LLM’s internal safety alignment failed",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3390/fi18050252",
+            "source_domain": "doi.org",
+            "source_title": "Evaluation of NeMo Guardrails as a Firewall for User–LLM Interaction",
+            "source_author": "Antonio João Gonçalves de Azambuja; Marcos Guilherme; João Victor Fernandes de Castro; Jean Phelipe de Oliveira Lima; Leonardo B. Oliveira; Anderson da Silva Soares",
+            "quote": "8% of instances where the foundational LLM’s internal safety alignment failed",
+            "reasoning": "",
+            "craap_score": 87.5,
+            "published_date": "2026-05-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 13,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-13T00:11:37.722254"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "sogou-zhihu",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

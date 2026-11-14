@@ -1,0 +1,11 @@
+通道: research.py --sources baidu-serp (SERP content 原文, 未改写)
+检索时间: 2026-11-11T08:47 (主查询: "Linux 运维工程师 日常工作流 痛点", baidu 子查询: "Linux 运维工程师 日常工作 痛点 告警")
+SERP title: Linux运维面试高频命令考点解析 - OSCHINA - 中文开源技术交流社区
+SERP url(百度跳转): http://www.baidu.com/link?url=aYfoRQbOhtOpWtUQRyQlIA9hSCDz3iTtL1EvCexPoMIzr-MKPIQqJuNMiO4IkrhxQWh41B7dHu8CuQu760Tq5_
+真实URL(302解析): https://my.oschina.net/emacs_7986474/blog/19665702
+published_date: 2026-05-13
+craap tier: 4 (社区/低质)
+---- SERP content 原文 ----
+2026年5月13日运维工作的核心痛点 现代Linux 运维工作面临着多维度挑战:系统性能瓶颈的快速定位、复杂故障的根因分析、分布式环境下的日志追踪、安全威胁的实时检测等。这些问题往往需要运维工程师不仅掌握命令工具的表面用法,更要理解其底层原理、适用场景以及组合应用策略。以一次典型的生产环境性能问题为例,简单的 "top" 命令可能显示...
+---- 对应 claim ----
+c-baseline-03 (facet=主查询)

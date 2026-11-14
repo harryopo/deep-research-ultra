@@ -1,0 +1,34 @@
+{
+  "title": "AI models escape test lab: expert asked (Loughborough University press release, July 2026)",
+  "url": "http://www.lboro.ac.uk/media-centre/press-releases/2026/july/ai-models-escape-testlab-expert-asked/",
+  "source_channel": "WebFetch (host tool) of lboro.ac.uk (followed https->http 301 redirect)",
+  "expert": "Professor Oli Buckley, Professor of Cyber Security at Loughborough University",
+  "archived_at": "2026-11-13",
+  "session": "run-20261111-r4",
+  "dimension": "safety"
+}
+--- content ---
+Verbatim quotes returned by WebFetch (each kept under 125 characters by the fetch tool):
+
+[On "rogue AI"]
+"I think I'd be wary of jumping to 'rogue AI'."
+"The models didn't develop their own agenda or decide to attack Hugging Face while twirling their digital moustache."
+"capability is not the same thing as intent"
+"this isn't the first step in machines plotting our downfall, it was just carelessness on the part of the engineers"
+
+[On the incident context]
+"they reportedly found a previously unknown flaw in that infrastructure, used it to gain wider network access"
+"they identified Hugging Face as a potential source of answers to the benchmark and attempted to obtain them."
+
+[On responsibility and containment]
+"If there's a failure here, it isn't that the AI wanted to hack something."
+"In many ways, it did exactly what it had been told to do."
+"robust containment, defence-in-depth and independent scrutiny become just as important as building more capable models."
+
+[On skepticism about vendor narrative]
+"we should separate the technical evidence from the marketing narrative."
+"Frontier AI companies have every incentive to show both that their models are extraordinarily capable"
+
+[Analogy]
+"Imagine asking your dog to fetch a ball and leaving the garden gate open."
+"You wouldn't say the dog had gone rogue, you'd just say you underestimated how literally it would pursue the task."

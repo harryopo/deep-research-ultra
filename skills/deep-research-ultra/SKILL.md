@@ -480,7 +480,7 @@ raw 存档: {session_dir}/raw/ ｜ 临时目录: {session_dir}/scratch/
 
 【任务：四步】
 1) 检索：python "{SKILL_DIR}/scripts/research.py" "{subtopic}" --no-cache --format json --no-plan --sources {engines} --source-query "引擎=检索词"...
-   引擎 0 结果 → 用备选词重试一次 → 仍 0 用宿主 WebSearch 补位并注明；不许写"无资料"
+   **按 plan 的 query_facets 逐类发查询**（X-D18 广度第二维）：[counter]/[data]/[fresh]/[primary] 各发一次（类型化非同义改写，证据互补——只搜主查询会漏反方/量化/一手文档面；--plan-only 回执可查）。引擎 0 结果 → 用备选词重试一次 → 仍 0 用宿主 WebSearch 补位并注明；不许写"无资料"
 2) 筛选：挑 6~12 条最硬的证据（挑不动就少写——30 条/维度时 Lead 无法逐字回验，
    覆盖率分母虚高）。每条：绝对 URL 可点回；直接引用用『』（内禁省略号，术语
    强调用〔〕）；数字标【原文】/【摘要】/【未复核】（未复核只进待办不进结论）；
@@ -836,7 +836,7 @@ python "${SKILL_DIR}/scripts/validate_report.py" --report report.md --ledger .re
 - **methodology.md** — 方法论详述（六状态机/六信号表/CER/PICO 等）＋与其他 skill 的路由分工
 - **data-sources.md** — 四层架构明细＋九类查询路由矩阵＋断路器
 - **cli-reference.md** — 全部命令速查（首启五步/路由使用/账本/专家团/校验门）
-- **mcp-config.md** — MCP 配置指南与场景组合
+- **mcp-config.md** — MCP 配置指南；**research-paradigms-2026.md** — 2026 研究范式与方法架构（AI 运维方向）
 
 ### 开发期归档
 

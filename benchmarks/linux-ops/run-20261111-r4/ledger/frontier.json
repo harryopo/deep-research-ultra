@@ -1,0 +1,127 @@
+{
+  "claims": [
+    {
+      "id": "c-frontier-01",
+      "text": "GitHub 上 Linux 运维方向头部活跃项目仍是传统管理面板而非自治 agent:1Panel-dev/1Panel 自述『🔥 1Panel is a modern, open-source Linux server management panel and a lightweight AI management platform. 1Panel 是专门为 AI 服务器打造的管理面板。』,gh api 元数据【原文】stars=37427、forks=3409、pushed_at=2026-11-10T13:20:20Z、GPL-3.0、Go、archived=false、created_at=2022-07-19。skeptic 提示:其 AI 定位是『AI 管理平台』附加层,活跃度高不等于自主运维 agent 能力成熟。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1仓库;数据源=gh api JSON+仓库页HTML;年份=2022-2026(建仓至检索日); dual_source=true; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-frontier-02",
+      "text": "Apache 基金会观测系统项目自述『An AI-powered next-generation open source real-time observability system.』,gh api 元数据【原文】apache/hertzbeat stars=7463、forks=1367、pushed_at=2026-11-11T00:39:06Z(检索当天仍在推送)、Apache-2.0、Java、archived=false。skeptic 提示:『AI-powered 观测』与『自主运维 agent』是两类产品,该仓库是本维度检索到的最活跃监控基础设施之一,但不能直接当作 agent 能力证据。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1仓库;数据源=gh api JSON+仓库页HTML;年份=2022-2026; dual_source=true; same_underlying_survey=false; facet=主查询"
+    },
+    {
+      "id": "c-frontier-03",
+      "text": "对 12 篇知名 LLM agent 基准论文的披露审计(2605.21404,2026-05-20 提交):8 篇 agent 基准论文平均审计得分仅『The mean audit score across the eight agent-benchmark papers is 0.38 (out of 1.0)』【原文】,且『(none of the eight agent benchmark papers disclose inference cost in any form)』【原文】、无一完全披露评估环境的 content-addressed 容器镜像。skeptic 加注:论文自述『The scoring was performed by a single auditor in one pass』【原文】,单审计员单轮评分,该审计结论自身也不应被过度放大。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=12篇基准论文(8 agent+4 静态);数据源=arXiv Export API+DOI/DataCite;年份=2026; dual_source=true; same_underlying_survey=false; facet=data"
+    },
+    {
+      "id": "c-frontier-04",
+      "text": "EcoAgent-Bench(2608.05519,2026-08-06 提交)把预算约束下的经济决策作为被测对象:304 个真实衍生任务、7 个 LLM agent 加 4 个 oracle 控制组,『Tool-API agents attain only 3.9-24.0% micro strict success (at most 7.3% economic consistency)』【原文】;且 micro 准确率指标本身有偏——『Micro-averaged accuracy rewards one-sided policies: always-escalate controls achieve high micro success while failing save-oriented tasks.』【原文】。skeptic 提示:运维 agent 报告的任务完成率可能是系统性偏乐观的单一指标。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=304任务/7个agent;数据源=arXiv Export API+DOI/DataCite;年份=2026; dual_source=true; same_underlying_survey=false; facet=data"
+    },
+    {
+      "id": "c-frontier-05",
+      "text": "基准数据泄漏检测论文(2404.18824,2024-04-29 提交):『By analyzing 31 LLMs under the context of mathematical reasoning, we reveal substantial instances of training even test set misuse, resulting in potentially unfair comparisons.』【原文】。skeptic 提示:研究载体是数学推理而非运维任务,对 Linux 运维基准属方法学警示而非直接测量——任何『SRE agent 准确率 X%』的跨论文对比都可能受训练/测试集污染影响,提出 Benchmark Transparency Card 作为缓解。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=31个LLM(数学推理场景);数据源=arXiv Export API+DOI/DataCite;年份=2024; dual_source=true; same_underlying_survey=false; facet=data"
+    },
+    {
+      "id": "c-frontier-06",
+      "text": "对三个开放 agent 基准(TheAgentCompany、$τ^2$-bench、AppWorld)的 Generalizability-Theory 方差分解(2608.11323,2026-08-11 提交):『the agent main effect accounts for less than 3% of total variance in every dataset and check type, while the agent-by-task interaction accounts for 7-23%』【原文】,直接结论『Leaderboards rank specialization, not capability.』【原文】;最难任务四分位『Eρ^2 on $τ^2$ action_checks falls from 0.752 to 0.000』【原文】,训练信度与 held-out 信度负相关『(r = -0.90 on $τ^2$)』【原文】。skeptic:企业读者把 agent 排行榜当能力排名的默认直觉被该论文直接否定。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=3个开放agent-trace基准;数据源=arXiv Export API+DOI/DataCite;年份=2026; dual_source=true; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-frontier-07",
+      "text": "饱和基准下的可靠性测量研究(2605.11209,2026-05-11 提交):『models with indistinguishable accuracy on standard benchmarks can differ substantially in estimated failure rates, underscoring that reliability is a distinct and measurable axis of model quality』【原文】;五九(99.999%)与三个九(99.9%)之差『results in an order-of-magnitude increase in failures, which is catastrophic in reliability-critical applications』【原文】;用 CEM 聚焦易失败输入可『achieve up to 156.22x reduction in required inferences』【原文】。skeptic 提示:实验载体是 GSM8K 参数化数学模板而非运维任务,外推需谨慎;但『准确率饱和≠可靠性』对运维 agent 选型是直接警示。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "样本=3个LLM/GSM8K参数化模板;数据源=arXiv Export API+DOI/DataCite;年份=2026; dual_source=true; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-frontier-08",
+      "text": "多 agent 对话中的 echoing 身份失败(2511.09710,2025-11-12 提交 v3):『echoing occurs across major LLM providers, with echoing rates as high as 70%』【原文】,且『even in advanced reasoning models with substantial rates (32.8%) that are not reduced by reasoning efforts』【原文】;实验规模『$66$ AxA configurations, $4$ domains (3 transactional, 1 advisory), and $2500+$ conversations (over $250000$ LLM inferences)』【原文】;对话 7+ agent turns 后 echo 概率上升;协议级缓解(结构化响应)可降至 9%。skeptic:单 agent 基准分无法预测 agent-agent 组合行为,运维中多 agent 协作不能只按单 agent 分数选型。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=66 AxA配置/2500+会话;数据源=arXiv Export API+DOI/DataCite;年份=2025-2026; dual_source=true; same_underlying_survey=false; facet=counter"
+    },
+    {
+      "id": "c-frontier-09",
+      "text": "SRE-Marathon(2609.33023,2026-09-26 提交)把 SRE agent 基准从『注入一个故障、打一次分』改为连续变化驱动:agent 以固定节奏带着累积告警与持久工作区运行活体两区 Kubernetes 部署,故障按生产校准的种子计划重叠注入;成绩『the best of 10 methods reaches only 41.3 out of 100』【原文】,且『Agents often correlate and localize faults, but almost never complete repairs while the faults remain active.』【原文】。skeptic:2026 年最新 SRE 专用基准的头部成绩不及格,与自主运维的 vendor 叙事直接张力;该项目正是本维度 [data] 类『评测基础设施才是真活跃区』判断的最新佐证。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=3个应用/每run约60个故障/10个方法;数据源=arXiv Export API+DOI/DataCite;年份=2026; dual_source=true; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-frontier-10",
+      "text": "AWS 官方组织于 2026-05-26 建仓 aws/tools-for-devops-agent,gh api 元数据【原文】stars=137、forks=124、pushed_at=2026-11-10T07:54:15Z、Apache-2.0、Python、archived=false;仓库页标题『Open-source tools for AWS DevOps Agent - extend DevOps Agent with ready-to-use skills, custom agents, and other tools, for incident response, root cause analysis, and operational troubleshooting』【原文】。skeptic:大厂入场证据,但发布的是技能/工具扩展包而非独立自主 agent,能力上限取决于闭源 AWS DevOps Agent 本体,无法从该仓库审计。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "样本=1仓库;数据源=gh api JSON+仓库页HTML;年份=2026; dual_source=true; same_underlying_survey=false; facet=fresh"
+    },
+    {
+      "id": "c-frontier-11",
+      "text": "Vercel 实验室于 2026-08-25 建仓 vercel-labs/eve-sre-agent-template,gh api 元数据【原文】stars=13、forks=4、pushed_at=2026-11-02T16:25:25Z、MIT、TypeScript、archived=false;仓库页自述『Meet sre, an eve incident response agent.』【原文】。skeptic:2026 年大厂实验室仍在持续发布 SRE/事件响应 agent 模板,但 13 stars 说明新发布≠采用度≠生产可用;与 aws 官方仓的采用差距(13 vs 137)本身就是该生态尚处早期的信号。",
+      "topic": "前沿项目与论文盘点",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "样本=1仓库;数据源=gh api JSON+仓库页HTML;年份=2026; dual_source=true; same_underlying_survey=false; facet=fresh"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-frontier-01", "url": "https://api.github.com/repos/1Panel-dev/1Panel", "title": "GitHub API(repo 元数据 JSON,存档 raw/frontier-01-ghapi.json)", "tier": 1},
+    {"claim_id": "c-frontier-01", "url": "https://github.com/1Panel-dev/1Panel", "title": "仓库页(title/og:description 引文,存档 raw/frontier-repopage-1panel.html)", "tier": 1},
+    {"claim_id": "c-frontier-02", "url": "https://api.github.com/repos/apache/hertzbeat", "title": "GitHub API(repo 元数据 JSON,存档 raw/frontier-02-ghapi.json)", "tier": 1},
+    {"claim_id": "c-frontier-02", "url": "https://github.com/apache/hertzbeat", "title": "仓库页(title/og:description 引文,存档 raw/frontier-repopage-hertzbeat.html)", "tier": 1},
+    {"claim_id": "c-frontier-03", "url": "https://export.arxiv.org/api/query?id_list=2605.21404", "title": "arXiv Export API(摘要 XML,存档 raw/frontier-03-arxiv.xml)", "tier": 1},
+    {"claim_id": "c-frontier-03", "url": "https://doi.org/10.48550/arXiv.2605.21404", "title": "DOI CSL JSON(DataCite 注册元数据,存档 raw/frontier-03-doi.json)", "tier": 1},
+    {"claim_id": "c-frontier-04", "url": "https://export.arxiv.org/api/query?id_list=2608.05519", "title": "arXiv Export API(摘要 XML,存档 raw/frontier-04-arxiv.xml)", "tier": 1},
+    {"claim_id": "c-frontier-04", "url": "https://doi.org/10.48550/arXiv.2608.05519", "title": "DOI CSL JSON(存档 raw/frontier-04-doi.json)", "tier": 1},
+    {"claim_id": "c-frontier-05", "url": "https://export.arxiv.org/api/query?id_list=2404.18824", "title": "arXiv Export API(摘要 XML,存档 raw/frontier-05-arxiv.xml)", "tier": 1},
+    {"claim_id": "c-frontier-05", "url": "https://doi.org/10.48550/arXiv.2404.18824", "title": "DOI CSL JSON(存档 raw/frontier-05-doi.json)", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://export.arxiv.org/api/query?id_list=2608.11323", "title": "arXiv Export API(摘要 XML,存档 raw/frontier-06-arxiv.xml)", "tier": 1},
+    {"claim_id": "c-frontier-06", "url": "https://doi.org/10.48550/arXiv.2608.11323", "title": "DOI CSL JSON(存档 raw/frontier-06-doi.json)", "tier": 1},
+    {"claim_id": "c-frontier-07", "url": "https://export.arxiv.org/api/query?id_list=2605.11209", "title": "arXiv Export API(摘要 XML,存档 raw/frontier-07-arxiv.xml)", "tier": 1},
+    {"claim_id": "c-frontier-07", "url": "https://doi.org/10.48550/arXiv.2605.11209", "title": "DOI CSL JSON(存档 raw/frontier-07-doi.json)", "tier": 1},
+    {"claim_id": "c-frontier-08", "url": "https://export.arxiv.org/api/query?id_list=2511.09710", "title": "arXiv Export API(摘要 XML,存档 raw/frontier-08-arxiv.xml)", "tier": 1},
+    {"claim_id": "c-frontier-08", "url": "https://doi.org/10.48550/arXiv.2511.09710", "title": "DOI CSL JSON(存档 raw/frontier-08-doi.json)", "tier": 1},
+    {"claim_id": "c-frontier-09", "url": "https://export.arxiv.org/api/query?id_list=2609.33023", "title": "arXiv Export API(摘要 XML,存档 raw/frontier-09-arxiv.xml)", "tier": 1},
+    {"claim_id": "c-frontier-09", "url": "https://doi.org/10.48550/arXiv.2609.33023", "title": "DOI CSL JSON(存档 raw/frontier-09-doi.json)", "tier": 1},
+    {"claim_id": "c-frontier-10", "url": "https://api.github.com/repos/aws/tools-for-devops-agent", "title": "GitHub API(repo 元数据 JSON,存档 raw/frontier-10-ghapi.json)", "tier": 1},
+    {"claim_id": "c-frontier-10", "url": "https://github.com/aws/tools-for-devops-agent", "title": "仓库页(title 引文,存档 raw/frontier-repopage-aws-devops.html)", "tier": 1},
+    {"claim_id": "c-frontier-11", "url": "https://api.github.com/repos/vercel-labs/eve-sre-agent-template", "title": "GitHub API(repo 元数据 JSON,存档 raw/frontier-11-ghapi.json)", "tier": 1},
+    {"claim_id": "c-frontier-11", "url": "https://github.com/vercel-labs/eve-sre-agent-template", "title": "仓库页(title 引文,存档 raw/frontier-repopage-eve-sre.html)", "tier": 1}
+  ]
+}

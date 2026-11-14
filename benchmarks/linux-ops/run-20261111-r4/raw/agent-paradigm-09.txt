@@ -1,0 +1,6 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/
+# 用于 c-agent-para-09（data）：Google SRE 官方论文页中的量化成效段（L1 Incident Hypothesis 与 Investigation Dashboards）
+
+Our analysis confirms that this informational assistance alone delivered a 10% reduction in Mean Time to Mitigate (MTTM) the incident, underscoring the value of even partial automation (L1) for oncallers.
+
+By replacing manual data gathering with ML-based anomaly detection - which alone increased overall findings by 195% - Investigation Dashboards have delivered a roughly 44% reduction in Mean Time to Mitigate (MTTM) for supported incidents. This empowers SREs to move from initial detection to service restoration with unprecedented speed and confidence.

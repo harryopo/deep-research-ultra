@@ -1,0 +1,9 @@
+# channel=host-webfetch # retrieved=2026-11-12 # url=https://developer.aliyun.com/article/1736821
+# 用于 c-agent-para-07（fresh）：阿里云开发者社区 STAROps 发布文章（页面正文 JS 渲染仅拿到标题与简介句，通道=host-webfetch，发布日期 2026-05-26 由页面信息给出）
+# 注：本文件为宿主 WebFetch 工具返回内容中可逐字引用的部分
+
+**文章标题：** “阿里云 STAROps 全域智能运维平台发布！从“被动救火”到“主动自治””
+
+**发布日期：** 2026-05-26
+
+阿里云以 STAROps 为起点，将 Agentic Ops 从概念推向生产级落地。

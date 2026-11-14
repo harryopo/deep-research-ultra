@@ -1,0 +1,12 @@
+[trends-raw-10] 通道: mcp webReader(webReader) 全文抓取 | URL: https://firstpagesage.com/reports/agentic-ai-adoption-statistics/ | 标题: Agentic AI Adoption Statistics for 2026 – First Page Sage | 发布: Last updated November 2, 2026（数据收集截至 2026-10-27，样本 15600+ 企业） | 抓取日期: 2026-11-13 | 性质: 聚合研究机构实测弃置率与失败归因数据，tier 2-3；本档与 trends-06.txt 为同一通道同一 URL 存档，本段专供 c-trends-10（弃置率）引文回溯
+以下为本次『』引文所依据的 webReader 返回 content 段落摘抄（原文照抄）：
+
+--- 弃置率趋势段（原文照抄；表格数据【摘要】：Abandonment Rates 2025→2026，Enterprise 46%→32%（-14 points）、Mid-Market 41%→45%（+4 points）、SMB 48%→43%（-5 points）） ---
+Overall, agentic AI abandonment rates are declining year over year, likely as falling costs make implementation more feasible. Enterprise abandonment fell from 46% to 32%, and SMB abandonment fell from 48% to 43%. The main exception is mid-market companies, where abandonment rates rose from 41% to 45% and remain comparatively high. This is likely because they face a broader range of failure drivers than SMBs while still lacking the resources available to large enterprises. Mid-market abandonment now sits 13 percentage points above the enterprise rate.
+
+--- 失败归因表（表格数据【摘要】：Unclear business value/ROI 43% of failed projects（Mid-Market 受影响最大，失败时长 6-9 个月）；Inadequate data quality or availability 38%（All sizes，3-6 个月）；Escalating costs 37%（SMB，3-5 个月）；Cybersecurity and risk management concerns 31%（Enterprise，8-12 个月）；Lack of internal AI expertise 28%；Integration challenges with legacy systems 26%（Enterprise）；Organizational resistance and change management failure 23%；Vendor lock-in concerns 21%。注：Projects typically cite multiple causes; therefore, percentages may exceed 100%） ---
+
+--- 要点段（原文照抄） ---
+- Data hygiene is critical. An agent working with incomplete, incorrect, or siloed data will be constrained by the limitations of that data.
+- Projects require clearly set expectations. Organizations that fail to define clear success metrics before deployment struggle to demonstrate the value of agentic AI, leading to budget cuts when results appear ambiguous.
+- Cost concerns are especially salient for SMBs and may overshadow other contributing factors in how they report abandonment.

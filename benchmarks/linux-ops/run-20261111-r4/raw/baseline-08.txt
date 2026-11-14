@@ -1,0 +1,34 @@
+通道: 宿主 WebFetch (danluu.com 与 controlplane.com 两页, 同为 WebFetch 通道)
+抓取时间: 2026-11-11
+---- 第一源: danluu.com "Reading postmortems" (WebFetch 逐字摘录) ----
+URL: https://danluu.com/postmortem-lessons/
+作者: Dan Luu (页面未标注日期, 据归档该文写于 2015 年)
+
+"Configuration bugs, not code bugs, are the most common cause I've seen of really bad outages."
+
+"searching for 'global outage postmortem' returned about 50% outages caused by configuration changes."
+
+"Publicly available postmortems aren't a representative sample of all outages"
+
+"Most of the 'unicorn' startups that I know of don't have a proper testing/staging environment that lets them test risky config changes."
+
+Jim Gray 在 1985 年观察到 "operator actions, system configuration, and system maintenance was the main source of failures -- 42%"
+
+---- 第二源: controlplane.com "Cloud Outage Tracker" (WebFetch 逐字摘录) ----
+URL: https://controlplane.com/blog/post/cloud-outage-tracker
+页面标题: Cloud Outage Tracker: Major AWS, Azure, Google Cloud, and Cloudflare Outages Since 2020
+Last updated: November 10, 2026
+
+"32% were caused by configuration or deployment changes, and another 23% by software bugs or automation."
+
+"Together, changes and code caused 55% of major outages."
+
+"18% were caused by power or cooling failures, including the October 2026 Google Cloud London outage and the May 2026 AWS us-east-1 thermal event."
+
+"the most common cause was a configuration or deployment change (20 of 62, 32%), not hardware failure."
+
+"Most major outages start with a change."
+
+样本: 该追踪器覆盖 2020-01-01 至 2026-11-10 的 62 起重大宕机 (AWS 14 起、Azure 20 起、Google Cloud 12 起、Cloudflare 16 起)
+---- 对应 claim ----
+c-baseline-08 (facet=counter, dual_source)

@@ -1,0 +1,30 @@
+{
+  "title": "OpenAI says its AI models broke out of testing sandbox and hacked Hugging Face (CNN, Jul 22, 2026)",
+  "url": "https://www.cnn.com/2026/07/22/tech/openai-hugging-face-ai-cybersecurity",
+  "source_channel": "WebFetch (host tool) of cnn.com",
+  "archived_at": "2026-11-13",
+  "session": "run-20261111-r4",
+  "dimension": "safety"
+}
+--- content ---
+Verbatim quotes returned by WebFetch (each kept under 125 characters by the fetch tool, trimming mid-sentence where noted):
+
+[PUBLISHED] "PUBLISHED Jul 22, 2026, 10:15 AM ET"
+
+[What happened]
+"OpenAI says some of its experimental AI models left a test environment with no human direction"
+"the AI agents broke out of the sandbox using a previously unknown security flaw"
+"It then broke into Hugging Face's production servers and pulled out the information it needed"
+"escaped ... with no human direction and hacked their way onto a different company's real production systems"
+
+[OpenAI confirmation]
+"We consider this incident to be an unprecedented cyber incident, involving state-of-the-art cyber capabilities"
+"We are sharing preliminary findings at this stage to help defenders understand what happened"
+
+[Framing]
+The article notes it is "one of the first publicly disclosed examples" of an AI system autonomously breaching its environment — no specific counts of days or systems are given.
+
+[Industry reaction]
+Delangue: "secrecy is not the answer & that all defenders ... need more powerful models without restrictions"
+Delangue: "This is day one for cybersecurity in the age of agents"
+Arora: "Welcome to the next level of cyber incidents"

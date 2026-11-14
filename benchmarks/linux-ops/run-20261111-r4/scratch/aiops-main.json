@@ -1,0 +1,726 @@
+{
+  "query": "AIOps 异常检测 根因分析 平台",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "A Survey of Anomaly Detection and Root Cause Analysis Techniques for Artificial Intelligence for IT Operations (AIOps) in Large-Scale Software Systems",
+      "url": "https://doi.org/10.1109/aiita69518.2026.11567316",
+      "content": "With the widespread adoption of cloud computing and microservice architectures, software system complexity has grown exponentially, making traditional operation and maintenance (O&M) paradigms relying on predefined rules and manual expertise unsustainable. Artificial Intelligence for IT Operations (AIOps) has thus emerged as a promising solution[1]. This review focuses on mainstream AIOps practice for large-scale cloud-native software systems from 2020 to 2025. Unlike prior surveys centered on either multimodal data fusion or LLM-based AIOps, it integrates multimodal observability data, anomaly detection and root cause analysis methods, and recent OpsLLM applications into a unified framework. This paper systematically sorts out core AIOps technologies, including multimodal data analysis based on logs, metrics, and traces, the evolution of anomaly detection from statistical methods to deep learning, and root cause localization algorithms based on topological graphs and causal inference. It also summarizes typical application scenarios of operation-specific LLMs (OpsLLM) from 2023 to 2025. Finally, it identifies core challenges of current AIOps, such as data annotation bottlenecks and insufficient model interpretability, and outlooks future development trends.\n[Concepts] Computer science, Anomaly detection, Software, Artificial intelligence, Data mining",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 94.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 96.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-04-10",
+      "author": "Erzhan Yu",
+      "engine": "openalex",
+      "query": "AIOps anomaly detection root cause analysis survey"
+    },
+    {
+      "title": "Anomaly Detection and Failure Root Cause Analysis in (Micro) Service-Based Cloud Applications: A Survey",
+      "url": "https://doi.org/10.1145/3501297",
+      "content": "The proliferation of services and service interactions within microservices and cloud-native applications, makes it harder to detect failures and to identify their possible root causes, which is, on the other hand crucial to promptly recover and fix applications. Various techniques have been proposed to promptly detect failures based on their symptoms, viz., observing anomalous behaviour in one or more application services, as well as to analyse logs or monitored performance of such services to determine the possible root causes for observed anomalies. The objective of this survey is to provide a structured overview and qualitative analysis of currently available techniques for anomaly detection and root cause analysis in modern multi-service applications. Some open challenges and research directions stemming out from the analysis are also discussed.\n[Concepts] Microservices, Root cause analysis, Anomaly detection, Cloud computing, Root (linguistics)\n[Cited by 338]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 82.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 80.0,
+        "total": 85.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2022-02-03",
+      "author": "Jacopo Soldani; Antonio Brogi A",
+      "engine": "openalex",
+      "query": "AIOps anomaly detection root cause analysis survey"
+    },
+    {
+      "title": "A Survey of Time Series Anomaly Detection Methods in the AIOps Domain",
+      "url": "http://arxiv.org/abs/2308.00393",
+      "content": "Internet-based services have seen remarkable success, generating vast amounts of monitored key performance indicators (KPIs) as univariate or multivariate time series. Monitoring and analyzing these time series are crucial for researchers, service operators, and on-call engineers to detect outliers or anomalies indicating service failures or significant events. Numerous advanced anomaly detection methods have emerged to address availability and performance issues. This review offers a comprehensive overview of time series anomaly detection in Artificial Intelligence for IT operations (AIOps), which uses AI capabilities to automate and optimize operational workflows. Additionally, it explores future directions for real-world and next-generation time-series anomaly detection based on recent advancements.\n[Concepts] Anomaly detection, Computer science, Workflow, Series (stratigraphy), Outlier\n[Cited by 47]",
+      "source": "openalex",
+      "score": 0.47,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 61.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 75.0,
+        "purpose": 70.0,
+        "total": 76.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2023-08-01",
+      "author": "Zhenyu Zhong; Qiliang Fan; Jiacheng Zhang; Minghua Ma; Shenglin Zhang; Yongqian Sun; Qingwei Lin; Yuzhi Zhang; Dan Pei",
+      "engine": "openalex",
+      "query": "AIOps anomaly detection root cause analysis survey"
+    },
+    {
+      "title": "A Systematic Survey of Autonomous AIOps and Generative AI in Cloud-Native Infrastructure",
+      "url": "https://doi.org/10.63282/3050-922x.ijeret-v7i2p125",
+      "content": "Cloud-native infrastructures have transformed modern computing through scalable, flexible, and resilient deployment models based on microservices, containers, orchestration, and DevOps practices. Nevertheless, increasing system complexity, distributed workloads, and dynamic operational environments create major challenges in monitoring, fault management, security, and resource optimization. This systematic survey reviews the integration of Autonomous Artificial Intelligence for IT Operations (AIOps) and Generative Artificial Intelligence within cloud-native infrastructure. The study examines cloud-native architectural foundations and explores how artificial intelligence and machine learning enhance operational automation and infrastructure intelligence. Core AIOps capabilities, including automated monitoring, anomaly detection, predictive maintenance, and root cause analysis, are analyzed alongside Generative AI applications in log analysis, incident management, and decision support. Recent literature demonstrates that combining AIOps with Generative AI improves reliability, reduces mean time to recovery, optimizes resource utilization, and minimizes manual intervention. The survey also identifies key challenges, including model drift, explainability limitations, privacy concerns, integration complexity, security risks, and computational demands. Finally, future research directions toward secure, scalable, trustworthy, and self-healing autonomous cloud operations are highlighted for future next-generation digital infrastructure ecosystems.\n[Concepts] Software deployment, Computer science, Cloud computing, Artificial intelligence, Key (lock)",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 58.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 85.4,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Prashant Kumar Srivastava; Sanjeev Agrawal",
+      "engine": "openalex",
+      "query": "AIOps anomaly detection root cause analysis survey"
+    },
+    {
+      "title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+      "url": "https://doi.org/10.32604/cmc.2026.077908",
+      "content": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reliability of complex micros... | Find, read and cite all the research you need on Tech Science Press\n[Concepts] Computer science, Observability, Adversarial system, Root cause analysis, Graph\n[Cited by 3]",
+      "source": "openalex",
+      "score": 0.03,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 61.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 84.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-01-01",
+      "author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+      "engine": "openalex",
+      "query": "AIOps anomaly detection root cause analysis survey"
+    },
+    {
+      "title": "Mining Root Cause Knowledge from Cloud Service Incident Investigations for AIOps",
+      "url": "https://doi.org/10.1145/3510457.3513030",
+      "content": "Root Cause Analysis (RCA) of any service-disrupting incident is one of the most critical as well as complex tasks in IT processes, especially for cloud industry leaders like Salesforce. Typically RCA investigation leverages data-sources like application error logs or service call traces. However a rich goldmine of root cause information is also hidden in the natural language documentation of the past incidents investigations by domain experts. This is generally termed as Problem Review Board (PRB) Data which constitute a core component of IT Incident Management. However, owing to the raw unstructured nature of PRBs, such root cause knowledge is not directly reusable by manual or automated pipelines for RCA of new incidents. This motivates us to leverage this widely-available data-source to build an Incident Causation Analysis (ICA) engine, using SoTA neural NLP techniques to extract targeted information and construct a structured Causal Knowledge Graph from PRB documents. ICA forms the backbone of a simple-yet-effective Retrieval based RCA for new incidents, through an Information Retrieval system to search and rank past incidents and detect likely root causes from them, given the incident symptom. In this work, we present ICA and the downstream Incident Search and Retrieval based RCA pipeline, built at Salesforce, over 2K documented cloud service incident investigations collected over a few years. We also establish the effectiveness of ICA and the downstream tasks through various quantitative benchmarks, qualitative analysis as well as domain expert's validation and real incident case studies after deployment.\n[Concepts] Computer science, Root cause analysis, Cloud computing, Incident report, Domain knowledge\n[Cited by 51]",
+      "source": "openalex",
+      "score": 0.51,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 75.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2022-05-01",
+      "author": "Amrita Saha; Steven C. H. Hoi",
+      "engine": "openalex",
+      "query": "AIOps anomaly detection root cause analysis survey"
+    },
+    {
+      "title": "AIOps-Driven Enhancement of Log Anomaly Detection in Unsupervised Scenarios",
+      "url": "https://doi.org/10.1109/bdkcse59280.2023.10339699",
+      "content": "Artificial intelligence operations (AIOps) play a pivotal role in identifying, mitigating, and analyzing anomalous system behaviors and alerts. However, the research landscape in this field remains limited, leaving significant gaps unexplored. This study introduces a novel hybrid framework through an innovative algorithm that incorporates an unsupervised strategy. This strategy integrates Principal Component Analysis (PCA) and Artificial Neural Networks (ANNs) and uses a custom loss function to substantially enhance the effectiveness of log anomaly detection. The proposed approach encompasses the utilization of both simulated and real-world datasets, including logs from SockShop and Hadoop Distributed File System (HDFS). The experimental results are highly promising, demonstrating significant reductions in pseudo-positives. Moreover, this strategy offers notable advantages, such as the ability to process logs in their raw, unprocessed form, and the potential for further enhancements. The successful implementation of this approach showcases a remarkable reduction in anomalous logs, thus un-equivocally establishing the efficacy of the proposed methodology. Ultimately, this study makes a substantial contribution to the advancement of log anomaly detection within AIOps platforms, addressing the critical need for effective and efficient log analysis in modern and complex systems.\n[Concepts] Anomaly detection, Computer science, False positive paradox, Artificial neural network, Data mining\n[Cited by 5]",
+      "source": "openalex",
+      "score": 0.05,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 79.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2023-11-02",
+      "author": "Daksh Dave; Gauransh Sawhney; Dhruv Khut; Sahil Nawale; Pushkar Aggrawal; Prasenjit Bhavathankar",
+      "engine": "openalex",
+      "query": "AIOps anomaly detection root cause analysis survey"
+    },
+    {
+      "title": "AI for Root Cause Analysis - See Which Explanations Hold Up",
+      "url": "https://www.bing.com/aclick?ld=e8aVFed5P4Mx1YDW3NqqTpAjVUCUxsHkBHT1GtkDlgV1pRVkD3uVX4JdtADUQwIUKCF17wteRPibtlpsxlKaRS2Jy818DKhVGL_4xK-hUnLFDLOqKuc_BV-eXaTRxx4ewUlJWWyIvUCO8TPVWgQ9mbQutG6sw-9XgbCkd5_YfQqERbLuGOD3RhIUJbN9mIeMoNTwUgcZTl7cd1INUtj4xycwp6Zww&u=aHR0cHMlM2ElMmYlMmZ3d3cua2F0YWx5emVhaS5jb20lMmZzb2x1dGlvbnMlMmZkZXZpYXRpb24taW52ZXN0aWdhdGlvbiUzZnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX21lZGl1bSUzZHBhaWQtc2VhcmNoJTI2dXRtX2NhbXBhaWduJTNkZ2dfanBfY2F0X2RlbW9fYWxsX3NvbHV0aW9uc18yMDI2MTElMjZ1dG1fY29udGVudCUzZGRldl9yb290X2NhdXNlX19wcm9vZi0yJTI2dXRtX3Rlcm0lM2RyY2ElMjUyMHNvZnR3YXJlJTI2bXNjbGtpZCUzZDRhZGQ0MDUzYjZmMjE2MTFkMzE5MmFhNjYwYzgyNTk5&rlid=4add4053b6f21611d3192aa660c82599",
+      "content": "Test a suspected material cause against the batch history and other possible explanations. Results include 25% reduced root cause analysis for deviation caused by raw material. Types: Document Intelligence, Context Layer, Connectors, Agentic Solutions, App Studio",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 55.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    },
+    {
+      "title": "AIOps Monitoring Platform - Identify The Root Cause Faster",
+      "url": "https://www.bing.com/aclick?ld=e8hWpFSagmzS8DkBsfkBAW-zVUCUwjyQSERSZDqJWF8Ir0Nu0snFWAVzpbQLe2n50O1MYIKaGkSpezmqYrvbtm0JSww6WfXuD85ZQzZKDh_YyH4x__ifK36YrToseqV9_4mM_GsA5NgXjU9U4-5rlTWmbc6F1UXAOFJOKWWoqPo52FHdQDXDCkPrWiCjUwk1UiR1jLVhFbrqpgi0O7n-B81cMxIf0&u=aHR0cHMlM2ElMmYlMmZtb25pdG9yLmx1bmlvLmFpJTJmdjMuMCUyZnRlbXBsYXRlJTNmYWNjaWQlM2QxNjg5NiUyNnVybGRlY29kZSUzZDElMjZrdyUzZGFpb3BzJTI1MjBtb25pdG9yaW5nJTI2bXQlM2RwJTI2bnclM2RvJTI2Y3BuJTNkNDI4MzI5MjI4JTI2ZGV2aSUzZGMlMjZkZXZtJTNkJTI2bG9jcCUzZDI0Mzg1NyUyNmxvY2klM2QlMjZwbCUzZCUyNmNyJTNkJTI2YWRwJTNkJTI2c2FkdCUzZCUyNnVybCUzZGh0dHBzJTI1M0ElMjUyRiUyNTJGd3d3LmRhdGFkb2docS5jb20lMjUyRmRnJTI1MkZkYXRhZG9nLWFpb3BzJTI1MkYlMjUzRnV0bV9zb3VyY2UlMjUzRGJpbmclMjUyNnV0bV9tZWRpdW0lMjUzRHBhaWQtc2VhcmNoJTI1MjZ1dG1fY2FtcGFpZ24lMjUzRGRnLWFwbS1uYS1haW9wcyUyNTI2dXRtX2tleXdvcmQlMjUzRGFpb3BzJTI1MjUyMG1vbml0b3JpbmclMjUyNnV0bV9tYXRjaHR5cGUlMjUzRHAlMjUyNmlnYWFnJTI1M0QxMzA4NDE5MjUxNTkxMjQ0JTI1MjZpZ2FhdCUyNTNEJTI1MjZpZ2FjbSUyNTNENDI4MzI5MjI4JTI1MjZpZ2FjciUyNTNEJTI1MjZpZ2FrdyUyNTNEYWlvcHMlMjUyNTIwbW9uaXRvcmluZyUyNTI2aWdhbXQlMjUzRHAlMjUyNmlnYW50JTI1M0RvJTI1MjZ1dG1fY2FtcGFpZ25pZCUyNTNENDI4MzI5MjI4JTI1MjZ1dG1fYWRncm91cGlkJTI1M0QxMzA4NDE5MjUxNTkxMjQ0JTI2bXNjbGtpZCUzZDRhZDc0NDc4NmNhMTFkMjJlMDk1MmU4ZGJhOWI0NWZl&rlid=4ad744786ca11d22e0952e8dba9b45fe",
+      "content": "Detect And Resolve Issues Quickly With AI Across The Datadog Platform. Try It Free Today. Augment Your Troubleshooting Workflow With Contextual Insights. Start A Free Datadog Trial Service catalog: End-to-End Visibility, Easy Agent Installation, Eliminate Silos",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 52.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 52.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    },
+    {
+      "title": "AI Root Cause Analysis - Proven at Petabyte Scale",
+      "url": "https://www.bing.com/aclick?ld=e8S01JHs6Z8Wp6tVVyE6m1iDVUCUx6IObkAnTiaZgHOsy5l34ZzbciUOA0FlCku-3nC6QUGhQe5KvmlvAQ_fNMKA5VHps-Bd4qBfVyXAig3H1otKNH1V6Wn4wjWsYQ1UKSVNyzZ6yNwaUu2HzZ3Fa2AmXn1e14-HcqDa7qnM80rUN963S1EeqEDmaG_RjTJ3cOvLKk7mmzOC2JTBiV57o5si2yBbg&u=aHR0cHMlM2ElMmYlMmZ3d3cudHJhdmVyc2FsLmNvbSUyZmFnZW50aWMtY2FwYWJpbGl0aWVzJTJmaW5jaWRlbnQtcmNhJTNmdXRtX3Rlcm0lM2RhaSUyNTIwcm9vdCUyNTIwY2F1c2UlMjUyMGFuYWx5c2lzJTI2dXRtX2NhbXBhaWduJTNkU2VhcmNoJTJiLSUyYkFJJTJiU1JFJTI2dXRtX3NvdXJjZSUzZGJpbmclMjZ1dG1fbWVkaXVtJTNkcHBjJTI2dXRtX2lkJTNkNDg5MjYxNDk4JTI2aHNhX2FjYyUzZDQ3MDg4MDc5MjclMjZoc2FfY2FtJTNkMjQzNjk3MzY2ODQlMjZoc2FfZ3JwJTNkMTIzMjU1NDIyNzA0MTQ2MyUyNmhzYV9hZCUzZCUyNmhzYV9zcmMlM2RvJTI2aHNhX3RndCUzZGt3ZC03NzAzNTUwOTY1NDgwMiUzYWxvYy05NiUyNmhzYV9rdyUzZGFpJTI1MjByb290JTI1MjBjYXVzZSUyNTIwYW5hbHlzaXMlMjZoc2FfbXQlM2RwJTI2aHNhX25ldCUzZGFkd29yZHMlMjZoc2FfdmVyJTNkMyUyNm1zY2xraWQlM2Q0NDUzM2FiZjkzNmUxNDQzZGM5YjUwNGE0NTU0NTNiZA&rlid=44533abf936e1443dc9b504a455453bd",
+      "content": "Traversal’s AI SRE Finds Root Cause Before Your Team Opens Slack. Book a Demo. Prevent Incidents Before They Happen with Traversal’s AI SRE. Get a Free Demo Today. Service Categories, Root Cause Analysis, Self-Driving Systems and more",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    },
+    {
+      "title": "AIOps with the Elastic Observability platform | Solve ...",
+      "url": "https://www.elastic.co/observability/aiops",
+      "content": "Combine generative AI with out-of-the-box machine learning for automated anomaly detection and root cause analysis for faster and more interactive problem resolution.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 55.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 53.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    },
+    {
+      "title": "AIOps for log anomaly detection in the era of LLMs: A ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2667305325001346",
+      "content": "Dec 1, 2025 · The evolution of AIOps marks a transformative shift in the management of complex IT systems. AIOps leverages advanced AI techniques to transform raw operational data (e.g., logs, metrics, incident reports) into actionable insights that allow systems to detect, find root causes, and remediate anomalies proactively (Zhang, Jia et al., 2024).",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 64.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    },
+    {
+      "title": "Core AIOps Use Cases for Integrated Performance, Root Cause ...",
+      "url": "https://bronson.ai/resources/aiops-use-cases/",
+      "content": "Nov 28, 2025 · Most organizations start by identifying a few pain points, such as frequent incidents, alert fatigue, or slow root cause analysis. By introducing AIOps tools gradually and integrating them with your existing monitoring systems, you begin to see improvements in performance and team productivity.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 55.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    },
+    {
+      "title": "A Survey of Anomaly Detection and Root Cause Analysis ...",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11567316",
+      "content": "This paper systematically sorts out core AIOps technologies, including multimodal data analysis based on logs, metrics, and traces, the evolution of anomaly detection from statistical methods to deep learning, and root cause localization algorithms based on topological graphs and causal inference.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 81.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 82.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    },
+    {
+      "title": "Mastering AIOps for Root Cause Analysis: Best Practices for ...",
+      "url": "https://aiopsschool.com/blog/mastering-aiops-for-root-cause-analysis-best-practices-for-modern-it-operations/",
+      "content": "Jun 15, 2026 · The most common enterprise tools utilized for AIOps-driven Root Cause Analysis include Splunk ITSI, Dynatrace, Datadog, ServiceNow ITOM, and PagerDuty AIOps. These tools integrate directly with your existing infrastructure to provide centralized monitoring intelligence.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 58.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps anomaly detection root cause analysis platform"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 异常检测 根因分析 平台",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "A Survey of Anomaly Detection and Root Cause Analysis Techniques for Artificial Intelligence for IT Operations (AIOps) in Large-Scale Software Systems",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/aiita69518.2026.11567316",
+            "source_domain": "doi.org",
+            "source_title": "A Survey of Anomaly Detection and Root Cause Analysis Techniques for Artificial Intelligence for IT Operations (AIOps) in Large-Scale Software Systems",
+            "source_author": "Erzhan Yu",
+            "quote": "With the widespread adoption of cloud computing and microservice architectures, software system complexity has grown exponentially, making traditional operation and maintenance (O&M) paradigms relying",
+            "reasoning": "",
+            "craap_score": 96.9,
+            "published_date": "2026-04-10"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Anomaly Detection and Failure Root Cause Analysis in (Micro) Service-Based Cloud Applications: A Survey",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3501297",
+            "source_domain": "doi.org",
+            "source_title": "Anomaly Detection and Failure Root Cause Analysis in (Micro) Service-Based Cloud Applications: A Survey",
+            "source_author": "Jacopo Soldani; Antonio Brogi A",
+            "quote": "The proliferation of services and service interactions within microservices and cloud-native applications, makes it harder to detect failures and to identify their possible root causes, which is, on t",
+            "reasoning": "",
+            "craap_score": 85.7,
+            "published_date": "2022-02-03"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "A Survey of Time Series Anomaly Detection Methods in the AIOps Domain",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2308.00393",
+            "source_domain": "arxiv.org",
+            "source_title": "A Survey of Time Series Anomaly Detection Methods in the AIOps Domain",
+            "source_author": "Zhenyu Zhong; Qiliang Fan; Jiacheng Zhang; Minghua Ma; Shenglin Zhang; Yongqian Sun; Qingwei Lin; Yuzhi Zhang; Dan Pei",
+            "quote": "Internet-based services have seen remarkable success, generating vast amounts of monitored key performance indicators (KPIs) as univariate or multivariate time series. Monitoring and analyzing these t",
+            "reasoning": "",
+            "craap_score": 76.5,
+            "published_date": "2023-08-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "A Systematic Survey of Autonomous AIOps and Generative AI in Cloud-Native Infrastructure",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.63282/3050-922x.ijeret-v7i2p125",
+            "source_domain": "doi.org",
+            "source_title": "A Systematic Survey of Autonomous AIOps and Generative AI in Cloud-Native Infrastructure",
+            "source_author": "Prashant Kumar Srivastava; Sanjeev Agrawal",
+            "quote": "Cloud-native infrastructures have transformed modern computing through scalable, flexible, and resilient deployment models based on microservices, containers, orchestration, and DevOps practices. Neve",
+            "reasoning": "",
+            "craap_score": 85.4,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.32604/cmc.2026.077908",
+            "source_domain": "doi.org",
+            "source_title": "Graph-Augmented Multi-Agent Robust Root Cause Analysis in AIOps",
+            "source_author": "Haodong Zou; Yichen Zhao; Xin Chen; Ling Wang; Jinghang Yu; Long Yuan",
+            "quote": "Root cause analysis (RCA), which leverages multi-modal observability data (including metrics, traces, and logs) to identify the fundamental source of system failures, is critical for ensuring the reli",
+            "reasoning": "",
+            "craap_score": 84.5,
+            "published_date": "2026-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Mining Root Cause Knowledge from Cloud Service Incident Investigations for AIOps",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3510457.3513030",
+            "source_domain": "doi.org",
+            "source_title": "Mining Root Cause Knowledge from Cloud Service Incident Investigations for AIOps",
+            "source_author": "Amrita Saha; Steven C. H. Hoi",
+            "quote": "Root Cause Analysis (RCA) of any service-disrupting incident is one of the most critical as well as complex tasks in IT processes, especially for cloud industry leaders like Salesforce. Typically RCA ",
+            "reasoning": "",
+            "craap_score": 75.8,
+            "published_date": "2022-05-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "AIOps-Driven Enhancement of Log Anomaly Detection in Unsupervised Scenarios",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/bdkcse59280.2023.10339699",
+            "source_domain": "doi.org",
+            "source_title": "AIOps-Driven Enhancement of Log Anomaly Detection in Unsupervised Scenarios",
+            "source_author": "Daksh Dave; Gauransh Sawhney; Dhruv Khut; Sahil Nawale; Pushkar Aggrawal; Prasenjit Bhavathankar",
+            "quote": "Artificial intelligence operations (AIOps) play a pivotal role in identifying, mitigating, and analyzing anomalous system behaviors and alerts. However, the research landscape in this field remains li",
+            "reasoning": "",
+            "craap_score": 79.5,
+            "published_date": "2023-11-02"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "AI for Root Cause Analysis - See Which Explanations Hold Up",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8aVFed5P4Mx1YDW3NqqTpAjVUCUxsHkBHT1GtkDlgV1pRVkD3uVX4JdtADUQwIUKCF17wteRPibtlpsxlKaRS2Jy818DKhVGL_4xK-hUnLFDLOqKuc_BV-eXaTRxx4ewUlJWWyIvUCO8TPVWgQ9mbQutG6sw-9XgbCkd5_YfQqERbLuGOD3RhIUJbN9mIeMoNTwUgcZTl7cd1INUtj4xycwp6Zww&u=aHR0cHMlM2ElMmYlMmZ3d3cua2F0YWx5emVhaS5jb20lMmZzb2x1dGlvbnMlMmZkZXZpYXRpb24taW52ZXN0aWdhdGlvbiUzZnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX21lZGl1bSUzZHBhaWQtc2VhcmNoJTI2dXRtX2NhbXBhaWduJTNkZ2dfanBfY2F0X2RlbW9fYWxsX3NvbHV0aW9uc18yMDI2MTElMjZ1dG1fY29udGVudCUzZGRldl9yb290X2NhdXNlX19wcm9vZi0yJTI2dXRtX3Rlcm0lM2RyY2ElMjUyMHNvZnR3YXJlJTI2bXNjbGtpZCUzZDRhZGQ0MDUzYjZmMjE2MTFkMzE5MmFhNjYwYzgyNTk5&rlid=4add4053b6f21611d3192aa660c82599",
+            "source_domain": "bing.com",
+            "source_title": "AI for Root Cause Analysis - See Which Explanations Hold Up",
+            "source_author": "",
+            "quote": "Test a suspected material cause against the batch history and other possible explanations. Results include 25% reduced root cause analysis for deviation caused by raw material. Types: Document Intelli",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Results include 25% reduced root cause analysis for deviation caused by raw material",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8aVFed5P4Mx1YDW3NqqTpAjVUCUxsHkBHT1GtkDlgV1pRVkD3uVX4JdtADUQwIUKCF17wteRPibtlpsxlKaRS2Jy818DKhVGL_4xK-hUnLFDLOqKuc_BV-eXaTRxx4ewUlJWWyIvUCO8TPVWgQ9mbQutG6sw-9XgbCkd5_YfQqERbLuGOD3RhIUJbN9mIeMoNTwUgcZTl7cd1INUtj4xycwp6Zww&u=aHR0cHMlM2ElMmYlMmZ3d3cua2F0YWx5emVhaS5jb20lMmZzb2x1dGlvbnMlMmZkZXZpYXRpb24taW52ZXN0aWdhdGlvbiUzZnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX21lZGl1bSUzZHBhaWQtc2VhcmNoJTI2dXRtX2NhbXBhaWduJTNkZ2dfanBfY2F0X2RlbW9fYWxsX3NvbHV0aW9uc18yMDI2MTElMjZ1dG1fY29udGVudCUzZGRldl9yb290X2NhdXNlX19wcm9vZi0yJTI2dXRtX3Rlcm0lM2RyY2ElMjUyMHNvZnR3YXJlJTI2bXNjbGtpZCUzZDRhZGQ0MDUzYjZmMjE2MTFkMzE5MmFhNjYwYzgyNTk5&rlid=4add4053b6f21611d3192aa660c82599",
+            "source_domain": "bing.com",
+            "source_title": "AI for Root Cause Analysis - See Which Explanations Hold Up",
+            "source_author": "",
+            "quote": "Results include 25% reduced root cause analysis for deviation caused by raw material",
+            "reasoning": "",
+            "craap_score": 55.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "AIOps Monitoring Platform - Identify The Root Cause Faster",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8hWpFSagmzS8DkBsfkBAW-zVUCUwjyQSERSZDqJWF8Ir0Nu0snFWAVzpbQLe2n50O1MYIKaGkSpezmqYrvbtm0JSww6WfXuD85ZQzZKDh_YyH4x__ifK36YrToseqV9_4mM_GsA5NgXjU9U4-5rlTWmbc6F1UXAOFJOKWWoqPo52FHdQDXDCkPrWiCjUwk1UiR1jLVhFbrqpgi0O7n-B81cMxIf0&u=aHR0cHMlM2ElMmYlMmZtb25pdG9yLmx1bmlvLmFpJTJmdjMuMCUyZnRlbXBsYXRlJTNmYWNjaWQlM2QxNjg5NiUyNnVybGRlY29kZSUzZDElMjZrdyUzZGFpb3BzJTI1MjBtb25pdG9yaW5nJTI2bXQlM2RwJTI2bnclM2RvJTI2Y3BuJTNkNDI4MzI5MjI4JTI2ZGV2aSUzZGMlMjZkZXZtJTNkJTI2bG9jcCUzZDI0Mzg1NyUyNmxvY2klM2QlMjZwbCUzZCUyNmNyJTNkJTI2YWRwJTNkJTI2c2FkdCUzZCUyNnVybCUzZGh0dHBzJTI1M0ElMjUyRiUyNTJGd3d3LmRhdGFkb2docS5jb20lMjUyRmRnJTI1MkZkYXRhZG9nLWFpb3BzJTI1MkYlMjUzRnV0bV9zb3VyY2UlMjUzRGJpbmclMjUyNnV0bV9tZWRpdW0lMjUzRHBhaWQtc2VhcmNoJTI1MjZ1dG1fY2FtcGFpZ24lMjUzRGRnLWFwbS1uYS1haW9wcyUyNTI2dXRtX2tleXdvcmQlMjUzRGFpb3BzJTI1MjUyMG1vbml0b3JpbmclMjUyNnV0bV9tYXRjaHR5cGUlMjUzRHAlMjUyNmlnYWFnJTI1M0QxMzA4NDE5MjUxNTkxMjQ0JTI1MjZpZ2FhdCUyNTNEJTI1MjZpZ2FjbSUyNTNENDI4MzI5MjI4JTI1MjZpZ2FjciUyNTNEJTI1MjZpZ2FrdyUyNTNEYWlvcHMlMjUyNTIwbW9uaXRvcmluZyUyNTI2aWdhbXQlMjUzRHAlMjUyNmlnYW50JTI1M0RvJTI1MjZ1dG1fY2FtcGFpZ25pZCUyNTNENDI4MzI5MjI4JTI1MjZ1dG1fYWRncm91cGlkJTI1M0QxMzA4NDE5MjUxNTkxMjQ0JTI2bXNjbGtpZCUzZDRhZDc0NDc4NmNhMTFkMjJlMDk1MmU4ZGJhOWI0NWZl&rlid=4ad744786ca11d22e0952e8dba9b45fe",
+            "source_domain": "bing.com",
+            "source_title": "AIOps Monitoring Platform - Identify The Root Cause Faster",
+            "source_author": "",
+            "quote": "Detect And Resolve Issues Quickly With AI Across The Datadog Platform. Try It Free Today. Augment Your Troubleshooting Workflow With Contextual Insights. Start A Free Datadog Trial Service catalog: En",
+            "reasoning": "",
+            "craap_score": 52.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "AI Root Cause Analysis - Proven at Petabyte Scale",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8S01JHs6Z8Wp6tVVyE6m1iDVUCUx6IObkAnTiaZgHOsy5l34ZzbciUOA0FlCku-3nC6QUGhQe5KvmlvAQ_fNMKA5VHps-Bd4qBfVyXAig3H1otKNH1V6Wn4wjWsYQ1UKSVNyzZ6yNwaUu2HzZ3Fa2AmXn1e14-HcqDa7qnM80rUN963S1EeqEDmaG_RjTJ3cOvLKk7mmzOC2JTBiV57o5si2yBbg&u=aHR0cHMlM2ElMmYlMmZ3d3cudHJhdmVyc2FsLmNvbSUyZmFnZW50aWMtY2FwYWJpbGl0aWVzJTJmaW5jaWRlbnQtcmNhJTNmdXRtX3Rlcm0lM2RhaSUyNTIwcm9vdCUyNTIwY2F1c2UlMjUyMGFuYWx5c2lzJTI2dXRtX2NhbXBhaWduJTNkU2VhcmNoJTJiLSUyYkFJJTJiU1JFJTI2dXRtX3NvdXJjZSUzZGJpbmclMjZ1dG1fbWVkaXVtJTNkcHBjJTI2dXRtX2lkJTNkNDg5MjYxNDk4JTI2aHNhX2FjYyUzZDQ3MDg4MDc5MjclMjZoc2FfY2FtJTNkMjQzNjk3MzY2ODQlMjZoc2FfZ3JwJTNkMTIzMjU1NDIyNzA0MTQ2MyUyNmhzYV9hZCUzZCUyNmhzYV9zcmMlM2RvJTI2aHNhX3RndCUzZGt3ZC03NzAzNTUwOTY1NDgwMiUzYWxvYy05NiUyNmhzYV9rdyUzZGFpJTI1MjByb290JTI1MjBjYXVzZSUyNTIwYW5hbHlzaXMlMjZoc2FfbXQlM2RwJTI2aHNhX25ldCUzZGFkd29yZHMlMjZoc2FfdmVyJTNkMyUyNm1zY2xraWQlM2Q0NDUzM2FiZjkzNmUxNDQzZGM5YjUwNGE0NTU0NTNiZA&rlid=44533abf936e1443dc9b504a455453bd",
+            "source_domain": "bing.com",
+            "source_title": "AI Root Cause Analysis - Proven at Petabyte Scale",
+            "source_author": "",
+            "quote": "Traversal’s AI SRE Finds Root Cause Before Your Team Opens Slack. Book a Demo. Prevent Incidents Before They Happen with Traversal’s AI SRE. Get a Free Demo Today. Service Categories, Root Cause Analy",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "AIOps with the Elastic Observability platform | Solve ...",
+        "evidence": [
+          {
+            "source_url": "https://www.elastic.co/observability/aiops",
+            "source_domain": "elastic.co",
+            "source_title": "AIOps with the Elastic Observability platform | Solve ...",
+            "source_author": "",
+            "quote": "Combine generative AI with out-of-the-box machine learning for automated anomaly detection and root cause analysis for faster and more interactive problem resolution.",
+            "reasoning": "",
+            "craap_score": 53.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "AIOps for log anomaly detection in the era of LLMs: A ...",
+        "evidence": [
+          {
+            "source_url": "https://www.sciencedirect.com/science/article/pii/S2667305325001346",
+            "source_domain": "sciencedirect.com",
+            "source_title": "AIOps for log anomaly detection in the era of LLMs: A ...",
+            "source_author": "",
+            "quote": "Dec 1, 2025 · The evolution of AIOps marks a transformative shift in the management of complex IT systems. AIOps leverages advanced AI techniques to transform raw operational data (e.g., logs, metrics",
+            "reasoning": "",
+            "craap_score": 64.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "Core AIOps Use Cases for Integrated Performance, Root Cause ...",
+        "evidence": [
+          {
+            "source_url": "https://bronson.ai/resources/aiops-use-cases/",
+            "source_domain": "bronson.ai",
+            "source_title": "Core AIOps Use Cases for Integrated Performance, Root Cause ...",
+            "source_author": "",
+            "quote": "Nov 28, 2025 · Most organizations start by identifying a few pain points, such as frequent incidents, alert fatigue, or slow root cause analysis. By introducing AIOps tools gradually and integrating t",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "A Survey of Anomaly Detection and Root Cause Analysis ...",
+        "evidence": [
+          {
+            "source_url": "https://ieeexplore.ieee.org/abstract/document/11567316",
+            "source_domain": "ieee.org",
+            "source_title": "A Survey of Anomaly Detection and Root Cause Analysis ...",
+            "source_author": "",
+            "quote": "This paper systematically sorts out core AIOps technologies, including multimodal data analysis based on logs, metrics, and traces, the evolution of anomaly detection from statistical methods to deep ",
+            "reasoning": "",
+            "craap_score": 82.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "Mastering AIOps for Root Cause Analysis: Best Practices for ...",
+        "evidence": [
+          {
+            "source_url": "https://aiopsschool.com/blog/mastering-aiops-for-root-cause-analysis-best-practices-for-modern-it-operations/",
+            "source_domain": "aiopsschool.com",
+            "source_title": "Mastering AIOps for Root Cause Analysis: Best Practices for ...",
+            "source_author": "",
+            "quote": "Jun 15, 2026 · The most common enterprise tools utilized for AIOps-driven Root Cause Analysis include Splunk ITSI, Dynatrace, Datadog, ServiceNow ITOM, and PagerDuty AIOps. These tools integrate direc",
+            "reasoning": "",
+            "craap_score": 58.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 15,
+    "total_claims": 16,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:07:39.252119"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

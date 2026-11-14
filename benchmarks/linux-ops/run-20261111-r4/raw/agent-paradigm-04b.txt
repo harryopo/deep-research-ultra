@@ -1,0 +1,6 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/
+# 用于 c-agent-para-04（主查询）：Google SRE 官方论文页（标题 AI in SRE: How Google is Engineering the Future of Reliable Operations，作者 Ioannis Papapanagiotou, Stevan Malesevic, Chris Heiser & Ruslan Meshenberg）Abstract 段
+
+Site Reliability Engineering (SRE) is facing a paradigm shift driven by the rapid adoption of AI throughout the software development lifecycle (SDLC). As AI coding assistants dramatically accelerate code generation and deployment velocity—with organizations targeting up to a 4x increase in productivity—traditional, manual practices are becoming unsustainable.
+
+By developing autonomous mitigation agents (AI Operator), strict execution guardrails (Actus), and continuous evaluation pipelines grounded in human operational memory (IRM Analyzer), Google is engineering the autonomous control planes required to safely govern high-velocity, agentic software development.

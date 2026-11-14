@@ -1,0 +1,345 @@
+{
+  "query": "AI Agent SRE 运维 自愈 自主",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Traversal SRE AIOps - Self-Healing AI SRE",
+      "url": "https://www.bing.com/aclick?ld=e8IQtbi333HdQ6sYFY00hsHDVUCUxv6AlK6CKjVI_Qn1Rv_t-BDFBgUbc5Tqp6nZ9MWUrHYoAldx0dO4PaQvnh9n39wcqb9odQkSbh94ekPHzGmM6yWHC6wTeAJXu2hMoXUaWHa9tpSsRBxzb3mGcJrpHygo2N_btXTNUz81-fQU9ZNx3L-z1RJrmexXey9RBaHgkvhA&u=aHR0cHMlM2ElMmYlMmZ0cmF2ZXJzYWwuY29tJTJmYm9vay1hLWRlbW8lM2Z1dG1fdGVybSUzZFNSRSUyNTIwQUlPcHMlMjZ1dG1fY2FtcGFpZ24lM2RTZWFyY2glMmItJTJiQUklMmJTUkUlMjZ1dG1fc291cmNlJTNkYmluZyUyNnV0bV9tZWRpdW0lM2RwcGMlMjZoc2FfYWNjJTNkNDcwODgwNzkyNyUyNmhzYV9jYW0lM2QyMzU2OTUwODExMSUyNmhzYV9ncnAlM2QxMjM5MTUwOTg1ODQ4MzY1JTI2aHNhX2FkJTNkJTI2aHNhX3NyYyUzZG8lMjZoc2FfdGd0JTNka3dkLTc3NDQ3NDEzNzUwNTk4JTNhbG9jLTk2JTI2aHNhX2t3JTNkU1JFJTI1MjBBSU9wcyUyNmhzYV9tdCUzZHAlMjZoc2FfbmV0JTNkYWR3b3JkcyUyNmhzYV92ZXIlM2QzJTI2bXNjbGtpZCUzZGI0ZDExMTVjYmU1NzE3Y2IzYmNhN2JhOTY1MTEyZDg2&rlid=b4d1115cbe5717cb3bca7ba965112d86",
+      "content": "Traversal’s AI SRE Finds Root Cause Before Your Team Opens Slack. Book a Demo. Prevent Incidents Before They Happen with Traversal’s AI SRE. Get a Free Demo Today. Service Categories, AI Observability, Root Cause Analysis, Self-Driving Systems and more",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent SRE operations self-healing autonomous"
+    },
+    {
+      "title": "Agentic SRE: How Self-Healing Infrastructure Is Redefining ...",
+      "url": "https://www.unite.ai/agentic-sre-how-self-healing-infrastructure-is-redefining-enterprise-aiops-in-2026/",
+      "content": "Feb 11, 2026 · Agentic SRE replaces human-runbooks with reasoning agents that autonomously detect, diagnose, and remediate incidents. Self-healing infrastructure uses policy-governed Large Action Models to execute safe fixes and rollbacks automatically.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 60.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent SRE operations self-healing autonomous"
+    },
+    {
+      "title": "Automating incident resolution with a multi-agent self ...",
+      "url": "https://aws.amazon.com/blogs/industries/automating-incident-resolution-with-a-multi-agent-self-healing-sre-solution-on-aws/",
+      "content": "Oct 12, 2026 · The team used AWS DevOps Agent to build an end-to-end, automated multi-agent, self-healing SRE solution that detects, analyzes, and prepares fixes for application errors and bugs.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 50.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent SRE operations self-healing autonomous"
+    },
+    {
+      "title": "Agentic AI SRE: The Autonomous Response Engine in 2026",
+      "url": "https://devops.gheware.com/blog/posts/agentic-ai-incident-response-sre-2026.html",
+      "content": "Jul 21, 2026 · Explore how agentic AI transforms SRE workflows in 2026. From automated root cause analysis to self-healing Kubernetes clusters, learn the practical engineering behind.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 59.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent SRE operations self-healing autonomous"
+    },
+    {
+      "title": "GitHub - jalpatel11/Self-Healing-SRE-Agent: Production-grade ...",
+      "url": "https://github.com/jalpatel11/Self-Healing-SRE-Agent",
+      "content": "Feb 24, 2026 · This project demonstrates autonomous SRE automation: when production issues occur, the system orchestrates multiple AI agents to detect the problem, understand the root cause, propose and validate a fix, and submit it for human review—reducing mean time to repair (MTTR) from hours to minutes.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 70.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent SRE operations self-healing autonomous"
+    },
+    {
+      "title": "AI SRE Agents: Autonomous Incident Response Design",
+      "url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+      "content": "Jul 14, 2026 · Microsoft's Azure SRE Agent reported handling tens of thousands of production incidents with meaningful autonomy, cutting time-to-mitigation on some services from tens of hours to minutes.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 57.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent SRE operations self-healing autonomous"
+    },
+    {
+      "title": "How Google SRE is using agentic AI to improve operations ...",
+      "url": "https://cloud.google.com/blog/products/devops-sre/how-google-sre-is-using-agentic-ai-to-improve-operations",
+      "content": "May 28, 2026 · Read on for a summary of considerations when thinking about this topic, or you can dive straight into our comprehensive whitepaper, AI in SRE Practice: Moving Beyond Automation at Google, for...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 57.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 60.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI agent SRE operations self-healing autonomous"
+    }
+  ],
+  "verification": {
+    "query": "AI Agent SRE 运维 自愈 自主",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Traversal SRE AIOps - Self-Healing AI SRE",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8IQtbi333HdQ6sYFY00hsHDVUCUxv6AlK6CKjVI_Qn1Rv_t-BDFBgUbc5Tqp6nZ9MWUrHYoAldx0dO4PaQvnh9n39wcqb9odQkSbh94ekPHzGmM6yWHC6wTeAJXu2hMoXUaWHa9tpSsRBxzb3mGcJrpHygo2N_btXTNUz81-fQU9ZNx3L-z1RJrmexXey9RBaHgkvhA&u=aHR0cHMlM2ElMmYlMmZ0cmF2ZXJzYWwuY29tJTJmYm9vay1hLWRlbW8lM2Z1dG1fdGVybSUzZFNSRSUyNTIwQUlPcHMlMjZ1dG1fY2FtcGFpZ24lM2RTZWFyY2glMmItJTJiQUklMmJTUkUlMjZ1dG1fc291cmNlJTNkYmluZyUyNnV0bV9tZWRpdW0lM2RwcGMlMjZoc2FfYWNjJTNkNDcwODgwNzkyNyUyNmhzYV9jYW0lM2QyMzU2OTUwODExMSUyNmhzYV9ncnAlM2QxMjM5MTUwOTg1ODQ4MzY1JTI2aHNhX2FkJTNkJTI2aHNhX3NyYyUzZG8lMjZoc2FfdGd0JTNka3dkLTc3NDQ3NDEzNzUwNTk4JTNhbG9jLTk2JTI2aHNhX2t3JTNkU1JFJTI1MjBBSU9wcyUyNmhzYV9tdCUzZHAlMjZoc2FfbmV0JTNkYWR3b3JkcyUyNmhzYV92ZXIlM2QzJTI2bXNjbGtpZCUzZGI0ZDExMTVjYmU1NzE3Y2IzYmNhN2JhOTY1MTEyZDg2&rlid=b4d1115cbe5717cb3bca7ba965112d86",
+            "source_domain": "bing.com",
+            "source_title": "Traversal SRE AIOps - Self-Healing AI SRE",
+            "source_author": "",
+            "quote": "Traversal’s AI SRE Finds Root Cause Before Your Team Opens Slack. Book a Demo. Prevent Incidents Before They Happen with Traversal’s AI SRE. Get a Free Demo Today. Service Categories, AI Observability",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Agentic SRE: How Self-Healing Infrastructure Is Redefining ...",
+        "evidence": [
+          {
+            "source_url": "https://www.unite.ai/agentic-sre-how-self-healing-infrastructure-is-redefining-enterprise-aiops-in-2026/",
+            "source_domain": "unite.ai",
+            "source_title": "Agentic SRE: How Self-Healing Infrastructure Is Redefining ...",
+            "source_author": "",
+            "quote": "Feb 11, 2026 · Agentic SRE replaces human-runbooks with reasoning agents that autonomously detect, diagnose, and remediate incidents. Self-healing infrastructure uses policy-governed Large Action Mode",
+            "reasoning": "",
+            "craap_score": 60.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Automating incident resolution with a multi-agent self ...",
+        "evidence": [
+          {
+            "source_url": "https://aws.amazon.com/blogs/industries/automating-incident-resolution-with-a-multi-agent-self-healing-sre-solution-on-aws/",
+            "source_domain": "amazon.com",
+            "source_title": "Automating incident resolution with a multi-agent self ...",
+            "source_author": "",
+            "quote": "Oct 12, 2026 · The team used AWS DevOps Agent to build an end-to-end, automated multi-agent, self-healing SRE solution that detects, analyzes, and prepares fixes for application errors and bugs.",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Agentic AI SRE: The Autonomous Response Engine in 2026",
+        "evidence": [
+          {
+            "source_url": "https://devops.gheware.com/blog/posts/agentic-ai-incident-response-sre-2026.html",
+            "source_domain": "gheware.com",
+            "source_title": "Agentic AI SRE: The Autonomous Response Engine in 2026",
+            "source_author": "",
+            "quote": "Jul 21, 2026 · Explore how agentic AI transforms SRE workflows in 2026. From automated root cause analysis to self-healing Kubernetes clusters, learn the practical engineering behind.",
+            "reasoning": "",
+            "craap_score": 59.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "GitHub - jalpatel11/Self-Healing-SRE-Agent: Production-grade ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/jalpatel11/Self-Healing-SRE-Agent",
+            "source_domain": "github.com",
+            "source_title": "GitHub - jalpatel11/Self-Healing-SRE-Agent: Production-grade ...",
+            "source_author": "",
+            "quote": "Feb 24, 2026 · This project demonstrates autonomous SRE automation: when production issues occur, the system orchestrates multiple AI agents to detect the problem, understand the root cause, propose a",
+            "reasoning": "",
+            "craap_score": 70.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "AI SRE Agents: Autonomous Incident Response Design",
+        "evidence": [
+          {
+            "source_url": "https://appscale.blog/en/blog/ai-sre-agent-autonomous-incident-response-self-healing-2026",
+            "source_domain": "appscale.blog",
+            "source_title": "AI SRE Agents: Autonomous Incident Response Design",
+            "source_author": "",
+            "quote": "Jul 14, 2026 · Microsoft's Azure SRE Agent reported handling tens of thousands of production incidents with meaningful autonomy, cutting time-to-mitigation on some services from tens of hours to minut",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "How Google SRE is using agentic AI to improve operations ...",
+        "evidence": [
+          {
+            "source_url": "https://cloud.google.com/blog/products/devops-sre/how-google-sre-is-using-agentic-ai-to-improve-operations",
+            "source_domain": "google.com",
+            "source_title": "How Google SRE is using agentic AI to improve operations ...",
+            "source_author": "",
+            "quote": "May 28, 2026 · Read on for a summary of considerations when thinking about this topic, or you can dive straight into our comprehensive whitepaper, AI in SRE Practice: Moving Beyond Automation at Googl",
+            "reasoning": "",
+            "craap_score": 60.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 7,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:29:16.765779"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

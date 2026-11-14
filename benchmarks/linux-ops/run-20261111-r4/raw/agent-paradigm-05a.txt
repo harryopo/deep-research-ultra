@@ -1,0 +1,6 @@
+# channel=web-reader-mcp # retrieved=2026-11-12 # url=https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer
+# 用于 c-agent-para-05（fresh）：Mezmo 2026 AI SRE 市场综述中的厂商 GA 时间线段
+
+The established vendors have already shipped, which is the clearest signal that this is no longer a futures story. All three observability incumbents put AI SRE agents into the market in the last six months. Datadog moved Bits AI to general availability, Dynatrace released its determinism-first Intelligence layer, and New Relic announced its SRE Agent. Both major hyperscalers followed, with AWS taking its DevOps Agent to general availability in April 2026 and Azure shipping its own.
+
+When five of the largest infrastructure and monitoring companies all commit to the same capability within two quarters, the open question stops being whether agentic SRE works in production.

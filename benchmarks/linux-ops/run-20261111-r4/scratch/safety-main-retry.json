@@ -1,0 +1,816 @@
+{
+  "query": "智能体 自主运行 出事 谁负责 人工审批",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "多智能体框架 - CrewAI - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBkiJjIIil8Za2Gml3pqf28A..",
+      "content": "多智能体框架 - CrewAI 原文请参考： https:// levelup.gitconnected.com /for-a-multi-agent-framework-crewai-has-its-advantages-compared-to-autogen-a1df3ff...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 49.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-02-01",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "深度解读大模型最火的智能体(Agent)_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBDGDM_vLcd8HDXEa65GvjVQ..",
+      "content": "前言:Copilot 和 Agent 有没有区别?上周写了一篇文章,讲大模型两种模式,一种是 copilot,一种是 agent.(还特别火,6000+的阅读,激烈的讨论,没有...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 40.2,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-06-05",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "阿里百炼、腾讯元器、字节扣子这两款产品各自的优势和劣势是什么？",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P91nAMx5j2issFi0NWGdQDaK3mlRzfPLR2",
+      "content": "AI 时代产品人研究的宝藏故事 最近，字节的「扣子」完成了一次大版本更新... 扣子将复杂的云基础设施（如运维、计费、发布）改造成 Agent 易于调用的...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 28.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 49.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-09-23",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "细说复旦大学,斯坦福大学智能代理AI-Agent（二更） - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBGsoxt4JOYQ24RAc_UgiO2A..",
+      "content": "Agent就是智能体的意思。 前言最近AI圈很火的一个话题就是AI Agent了！AI创投圈也在密切关注着相关创业公司的进展。很多人说大模型都没搞明白，又...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 51.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-04-24",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "什么是Agent?Agent的常见应用场景？如何学习AI Agent？ - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB190SmlAAqSZyK65b-fmc6q3mlRzfPLR2",
+      "content": "一、什么是Agent? AI Agent（智能体） 是一种能利用大模型进行自主的任务规划、决策与执行的系统。 它的核心思路是让人工智能不仅能回答问题，还能...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 53.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-01-15",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "Agent+Copilot：大模型在智能运维领域的应用 - 知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBdOHZNihFeSk18WsPTWhZLQ..",
+      "content": "设计、落地、持续优化过程中各种场景下的 Agent 或Copilot 机器人如何工作... 本次分享将聚焦于运维安全，介绍如何结合算法落地 AI security OPS，主要...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 37.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 52.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-08-12",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "“智能体”与AI agent 两个不同的概念_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5NUAoelZQcacsYByP0A2-g..",
+      "content": "随着国内大模型的“”(stores) (基于基础衍生出来的AI助理),陆续上线,可能我们需要明晰一下两者的差异..智能体是一个更广泛的概念,指的是可以在环...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 31.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 50.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-02-04",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "大模型 AI Agent 是怎么进行 Action 的？",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P91nAMx5j2iss4ASBv42hGjq3mlRzfPLR2",
+      "content": "有没有大佬知道 AI Agent 是怎么执行一个 Action 的？比如大模型要去调 api 查资料，他是怎么去走到调 ap…",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 51.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-04-28",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "AI领域的agent是什么意思?_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9Bul2MezUYXAU5yQdR8YQHuWcKPJqvH80dysbgsBZWlThMuWJMChyFg..",
+      "content": "主要是中文里面没有对应的简单词,前期人们翻译成“代理”,但是明显不好... 这个封装就是agent,对于我们的系统而言,这个agent就像是人身上的一个器...更多",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 45.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "什么是Agent ?_知乎",
+      "url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBKeazjkKi6DsDk4gNKUwqGA..",
+      "content": "人工智能(AI)Agent是一种可以执行任务、做出决策、解决问题的软件实体.是设计和优化提示(文本输入)以增强 (LLM) 行为的实践.目标是通过精心...",
+      "source": "sogou-zhihu",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 49.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-10-08",
+      "author": "",
+      "engine": "sogou-zhihu",
+      "query": "AI Agent 自治 运维 事故 责任 审批"
+    },
+    {
+      "title": "AUTONOMOUS中文 (简体)翻译：剑桥词典",
+      "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/autonomous",
+      "content": "While one could make an argument for such an autonomous discipline as an intellectual field, the problems of the built environment …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 44.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "autonomous_百度百科",
+      "url": "https://baike.baidu.com/item/autonomous/19659961",
+      "content": "10She had a miraculous quality of touch, a seemingly autonomous left hand; no artist in her generation could clarify with such …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 43.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "autonomous - 搜索 词典",
+      "url": "https://global.bing.com/dict/search?q=autonomous&amp;FORM=BDVSP6&amp;cc=cn",
+      "content": "2. An autonomous person is an individual capable of deliberation about personal goals and of acting under the direction of such …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 43.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "autonomous是什么意思_autonomous的翻译_音标_读音_用法 ...",
+      "url": "https://www.iciba.com/word?w=autonomous",
+      "content": "爱词霸权威在线词典,为您提供autonomous的中文意思,autonomous的用法讲解,autonomous的读音,autonomous的同义词,autonomous …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 43.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "都是“自动的”：automatic，automated 和 autonomous，有啥 ...",
+      "url": "https://www.toutiao.com/w/1832789683142664/",
+      "content": "2025年5月22日 · 都是“自动的”：automatic，automated 和 autonomous，有啥区别？ “automatic”、“automated”和“autonomous”这三 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 35,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-05-22",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "AUTONOMOUS 释义 | 柯林斯英语词典",
+      "url": "https://www.collinsdictionary.com/zh/dictionary/english/autonomous",
+      "content": "1. 形容词 [usually ADJECTIVE noun] An autonomous country, organization, or group governs or controls itself rather than being …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 42.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "Autonomous — AI hardware workshop",
+      "url": "https://www.autonomous.ai/",
+      "content": "Instead of depending on your self-control, Autonomous Key turns the mindless impulse to open Instagram or TikTok into a deliberate …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 36.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 44.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "Electric Standing Desks with Lifetime Warranty | Autonomous",
+      "url": "https://www.autonomous.ai/standing-desks",
+      "content": "What is anti-collision and which desks have it? Anti-collision stops the lift when the desktop meets something on the way up or down, …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 26.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 42.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "AUTONOMOUS在剑桥英语词典中的解释及翻译",
+      "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD/autonomous",
+      "content": "AUTONOMOUS的意思、解释及翻译：1. independent and having the power to make your own decisions 2. an autonomous …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 44.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    },
+    {
+      "title": "autonomous是什么意思_autonomous怎么读_autonomous ...",
+      "url": "https://www.koolearn.com/dict/wd_11551.html",
+      "content": "autonomous是什么意思？ autonomous怎么读？ 新东方在线字典为用户提供单词autonomous的释义、autonomous的音标和发音 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 43.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "autonomous AI agent outage accountability human approval incident"
+    }
+  ],
+  "verification": {
+    "query": "智能体 自主运行 出事 谁负责 人工审批",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "多智能体框架 - CrewAI - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBkiJjIIil8Za2Gml3pqf28A..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "多智能体框架 - CrewAI - 知乎",
+            "source_author": "",
+            "quote": "多智能体框架 - CrewAI 原文请参考： https:// levelup.gitconnected.com /for-a-multi-agent-framework-crewai-has-its-advantages-compared-to-autogen-a1df3ff...",
+            "reasoning": "",
+            "craap_score": 49.8,
+            "published_date": "2024-02-01"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBDGDM_vLcd8HDXEa65GvjVQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "深度解读大模型最火的智能体(Agent)_知乎",
+            "source_author": "",
+            "quote": "前言:Copilot 和 Agent 有没有区别?上周写了一篇文章,讲大模型两种模式,一种是 copilot,一种是 agent.(还特别火,6000+的阅读,激烈的讨论,没有...",
+            "reasoning": "",
+            "craap_score": 40.2,
+            "published_date": "2024-06-05"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBGsoxt4JOYQ24RAc_UgiO2A..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "细说复旦大学,斯坦福大学智能代理AI-Agent（二更） - 知乎",
+            "source_author": "",
+            "quote": "Agent就是智能体的意思。 前言最近AI圈很火的一个话题就是AI Agent了！AI创投圈也在密切关注着相关创业公司的进展。很多人说大模型都没搞明白，又...",
+            "reasoning": "",
+            "craap_score": 51.3,
+            "published_date": "2024-04-24"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB190SmlAAqSZyK65b-fmc6q3mlRzfPLR2",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "什么是Agent?Agent的常见应用场景？如何学习AI Agent？ - 知乎",
+            "source_author": "",
+            "quote": "一、什么是Agent? AI Agent（智能体） 是一种能利用大模型进行自主的任务规划、决策与执行的系统。 它的核心思路是让人工智能不仅能回答问题，还能...",
+            "reasoning": "",
+            "craap_score": 53.6,
+            "published_date": "2025-01-15"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBdOHZNihFeSk18WsPTWhZLQ..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "Agent+Copilot：大模型在智能运维领域的应用 - 知乎",
+            "source_author": "",
+            "quote": "设计、落地、持续优化过程中各种场景下的 Agent 或Copilot 机器人如何工作... 本次分享将聚焦于运维安全，介绍如何结合算法落地 AI security OPS，主要...",
+            "reasoning": "",
+            "craap_score": 52.8,
+            "published_date": "2024-08-12"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NB5NUAoelZQcacsYByP0A2-g..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "“智能体”与AI agent 两个不同的概念_知乎",
+            "source_author": "",
+            "quote": "随着国内大模型的“”(stores) (基于基础衍生出来的AI助理),陆续上线,可能我们需要明晰一下两者的差异..智能体是一个更广泛的概念,指的是可以在环...",
+            "reasoning": "",
+            "craap_score": 50.4,
+            "published_date": "2024-02-04"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P91nAMx5j2iss4ASBv42hGjq3mlRzfPLR2",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "大模型 AI Agent 是怎么进行 Action 的？",
+            "source_author": "",
+            "quote": "有没有大佬知道 AI Agent 是怎么执行一个 Action 的？比如大模型要去调 api 查资料，他是怎么去走到调 ap…",
+            "reasoning": "",
+            "craap_score": 51.3,
+            "published_date": "2024-04-28"
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P9Bul2MezUYXAU5yQdR8YQHuWcKPJqvH80dysbgsBZWlThMuWJMChyFg..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "AI领域的agent是什么意思?_知乎",
+            "source_author": "",
+            "quote": "主要是中文里面没有对应的简单词,前期人们翻译成“代理”,但是明显不好... 这个封装就是agent,对于我们的系统而言,这个agent就像是人身上的一个器...更多",
+            "reasoning": "",
+            "craap_score": 45.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291OfPyaFZYFLI4KQWvqt63NBKeazjkKi6DsDk4gNKUwqGA..",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "什么是Agent ?_知乎",
+            "source_author": "",
+            "quote": "人工智能(AI)Agent是一种可以执行任务、做出决策、解决问题的软件实体.是设计和优化提示(文本输入)以增强 (LLM) 行为的实践.目标是通过精心...",
+            "reasoning": "",
+            "craap_score": 49.8,
+            "published_date": "2024-10-08"
+          },
+          {
+            "source_url": "https://www.iciba.com/word?w=autonomous",
+            "source_domain": "iciba.com",
+            "source_title": "autonomous是什么意思_autonomous的翻译_音标_读音_用法 ...",
+            "source_author": "",
+            "quote": "爱词霸权威在线词典,为您提供autonomous的中文意思,autonomous的用法讲解,autonomous的读音,autonomous的同义词,autonomous …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD/autonomous",
+            "source_domain": "cambridge.org",
+            "source_title": "AUTONOMOUS在剑桥英语词典中的解释及翻译",
+            "source_author": "",
+            "quote": "AUTONOMOUS的意思、解释及翻译：1. independent and having the power to make your own decisions 2. an autonomous …",
+            "reasoning": "",
+            "craap_score": 44.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.koolearn.com/dict/wd_11551.html",
+            "source_domain": "koolearn.com",
+            "source_title": "autonomous是什么意思_autonomous怎么读_autonomous ...",
+            "source_author": "",
+            "quote": "autonomous是什么意思？ autonomous怎么读？ 新东方在线字典为用户提供单词autonomous的释义、autonomous的音标和发音 …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 12,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "AUTONOMOUS中文 (简体)翻译：剑桥词典",
+        "evidence": [
+          {
+            "source_url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/autonomous",
+            "source_domain": "cambridge.org",
+            "source_title": "AUTONOMOUS中文 (简体)翻译：剑桥词典",
+            "source_author": "",
+            "quote": "While one could make an argument for such an autonomous discipline as an intellectual field, the problems of the built environment …",
+            "reasoning": "",
+            "craap_score": 44.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://global.bing.com/dict/search?q=autonomous&amp;FORM=BDVSP6&amp;cc=cn",
+            "source_domain": "bing.com",
+            "source_title": "autonomous - 搜索 词典",
+            "source_author": "",
+            "quote": "2. An autonomous person is an individual capable of deliberation about personal goals and of acting under the direction of such …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.collinsdictionary.com/zh/dictionary/english/autonomous",
+            "source_domain": "collinsdictionary.com",
+            "source_title": "AUTONOMOUS 释义 | 柯林斯英语词典",
+            "source_author": "",
+            "quote": "1. 形容词 [usually ADJECTIVE noun] An autonomous country, organization, or group governs or controls itself rather than being …",
+            "reasoning": "",
+            "craap_score": 42.5,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.95,
+        "independent_sources": 3,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_3",
+        "statement": "阿里百炼、腾讯元器、字节扣子这两款产品各自的优势和劣势是什么？",
+        "evidence": [
+          {
+            "source_url": "https://zhihu.sogou.com/link?url=hedJjaC291MBtMZVirtXo7CqjI0tE6P91nAMx5j2issFi0NWGdQDaK3mlRzfPLR2",
+            "source_domain": "link-shell:zhihu",
+            "source_title": "阿里百炼、腾讯元器、字节扣子这两款产品各自的优势和劣势是什么？",
+            "source_author": "",
+            "quote": "AI 时代产品人研究的宝藏故事 最近，字节的「扣子」完成了一次大版本更新... 扣子将复杂的云基础设施（如运维、计费、发布）改造成 Agent 易于调用的...",
+            "reasoning": "",
+            "craap_score": 49.1,
+            "published_date": "2024-09-23"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "autonomous_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/autonomous/19659961",
+            "source_domain": "baidu.com",
+            "source_title": "autonomous_百度百科",
+            "source_author": "",
+            "quote": "10She had a miraculous quality of touch, a seemingly autonomous left hand; no artist in her generation could clarify with such …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "都是“自动的”：automatic，automated 和 autonomous，有啥 ...",
+        "evidence": [
+          {
+            "source_url": "https://www.toutiao.com/w/1832789683142664/",
+            "source_domain": "toutiao.com",
+            "source_title": "都是“自动的”：automatic，automated 和 autonomous，有啥 ...",
+            "source_author": "",
+            "quote": "2025年5月22日 · 都是“自动的”：automatic，automated 和 autonomous，有啥区别？ “automatic”、“automated”和“autonomous”这三 …",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": "2025-05-22"
+          },
+          {
+            "source_url": "https://www.toutiao.com/w/1832789683142664/",
+            "source_domain": "toutiao.com",
+            "source_title": "都是“自动的”：automatic，automated 和 autonomous，有啥 ...",
+            "source_author": "",
+            "quote": "2025年5月22日 · 都是“自动的”：automatic，automated 和 autonomous，有啥区别",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": "2025-05-22"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "Autonomous — AI hardware workshop",
+        "evidence": [
+          {
+            "source_url": "https://www.autonomous.ai/",
+            "source_domain": "autonomous.ai",
+            "source_title": "Autonomous — AI hardware workshop",
+            "source_author": "",
+            "quote": "Instead of depending on your self-control, Autonomous Key turns the mindless impulse to open Instagram or TikTok into a deliberate …",
+            "reasoning": "",
+            "craap_score": 44.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "Electric Standing Desks with Lifetime Warranty | Autonomous",
+        "evidence": [
+          {
+            "source_url": "https://www.autonomous.ai/standing-desks",
+            "source_domain": "autonomous.ai",
+            "source_title": "Electric Standing Desks with Lifetime Warranty | Autonomous",
+            "source_author": "",
+            "quote": "What is anti-collision and which desks have it? Anti-collision stops the lift when the desktop meets something on the way up or down, …",
+            "reasoning": "",
+            "craap_score": 42.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 20,
+    "total_claims": 7,
+    "verification_rate": 0.29,
+    "created_at": "2026-11-13T00:12:43.582237"
+  },
+  "reflections": [],
+  "used_engines": [
+    "sogou-zhihu",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 1,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "sogou-zhihu",
+        1
+      ]
+    ]
+  }
+}

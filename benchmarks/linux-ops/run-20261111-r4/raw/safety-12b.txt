@@ -1,0 +1,23 @@
+{
+  "title": "EU lawmakers reach provisional agreement to delay key EU AI Act obligations (Sidley Data Matters, 2026-06-22)",
+  "url": "http://datamatters.sidley.com/2026/06/22/eu-lawmakers-reach-provisional-agreement-to-delay-key-eu-ai-act-obligations/",
+  "source_channel": "WebFetch (host tool) of datamatters.sidley.com (followed https->http 301 redirect)",
+  "archived_at": "2026-11-13",
+  "session": "run-20261111-r4",
+  "dimension": "safety"
+}
+--- content ---
+Verbatim quotes returned by WebFetch (each kept under 125 characters by the fetch tool):
+
+[Provisional agreement]
+"On 7 May 2026, following extensive negotiations, the European Council and European Parliament reached a provisional agreement"
+"On 16 June 2026, the European Parliament voted to adopt the provisional agreement — although, formal adoption remains subject"
+
+[Delayed dates for high-risk AI systems]
+"2 December 2027: rules for stand-alone \"high-risk\" AI systems (contained in Annex III of the AI Act)"
+"2 August 2028: rules for \"high-risk\" AI systems embedded in products regulated under sector-specific legislation"
+The original timetable: "with most obligations due to take effect on 2 August 2026"
+
+[Deferred, not removed]
+The article frames the changes as delays — "Central to the proposal was a delay to the implementation timetable for \"high-risk\" AI systems."
+The obligations themselves remain in force; the amendments only push back "The application dates for obligations relating to \"high-risk\" AI systems."

@@ -1,0 +1,12 @@
+{
+ "title": "Designing meaningful human oversight in AI - AI and Ethics",
+ "url": "https://link.springer.com/article/10.1007/s43681-026-01147-7",
+ "source_channel": "research.py/duckduckgo",
+ "published_date": "",
+ "author": "",
+ "archived_at": "2026-11-13",
+ "session": "run-20261111-r4",
+ "dimension": "safety"
+}
+--- content ---
+May 4, 2026 · Human oversight is central to safe and responsible AI, but current approaches risk either collapsing agentic AI into mere automation, stripping it of its agentic character, or reducing human agency to a rubber stamp.

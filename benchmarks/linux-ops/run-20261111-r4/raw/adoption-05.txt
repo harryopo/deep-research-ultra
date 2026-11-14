@@ -1,0 +1,21 @@
+[adoption-raw-05] 通道: 宿主 WebSearch(Anthropic web_search) 返回摘要 | 检索词1: "AIOps adoption survey mid-market enterprise percentage cost" | 检索词2: "AIOps market size forecast 2025 2026 growth" | 检索日期: 2026-11-12 | 说明: duckduckgo 引擎在 main/data 两类查询经备选词重试仍 0 结果，按规则用宿主 WebSearch 补位；以下为 WebSearch 返回文本节选(摘要层，未复核原始页面)
+--- 检索词1 返回节选(Netrio 调查) ---
+**1. Netrio Survey (June 2026)** — Most directly relevant mid-market survey:
+- A Censuswide survey of **401 U.S. mid-market enterprise IT leaders** found **82% already using AI in production**
+- However, only **26%** say AI is fully scaled, highlighting readiness and governance gaps
+- Source: [Netrio](https://www.netrio.com/netrio-survey-finds-mid-market-ai-adoption-is-widespread-but-readiness-and-governance-gaps-remain)
+**2. Cost/Investment figures:**
+- The **National Center for the Middle Market** reports AI now takes **28% of incremental mid-market investment dollars** ([QueryNow 2026 playbook](https://www.querynow.com/resources/whitepapers/mid-market-ai-advantage))
+- Mid-market companies allocate **3–5% of annual revenue** to integration/ERP systems, vs. 2–3% for large enterprises ([Integrate.io](https://www.integrate.io/blog/data-integration-adoption-rates-enterprises))
+
+--- 检索词2 返回节选(市场规模口径冲突) ---
+| Source | 2025 | 2026 | Long-term Outlook |
+| **Research and Markets** | $11.08B | $14.44B (30.2% CAGR) | — |
+| **Grand View Research** | $17.8B | $21.2B | $45.3B by 2033 |
+| **Mordor Intelligence** | — | $18.95B | $37.79B by 2031 (14.8% CAGR) |
+| **Persistence Market Research** | — | $15.1B | $43.5B by 2033 |
+| **Fortune Business Insights** | $2.23B | $2.67B | $11.8B by 2034 |
+| **The Insight Partners** | $8.59B | — | $107.17B by 2034 |
+- **Estimates vary widely** (from ~$2B to ~$18B for 2025–2026) depending on how "AIOps" is defined — narrow platform-only vs. broader AI-for-IT-operations including observability tools.
+- **Growth rates are consistently strong**, ranging from ~15% to ~30% CAGR.
+注: WebSearch 返回 "Links: No links found"，上表各机构数字按摘要对待，全部标注【摘要,未复核】。

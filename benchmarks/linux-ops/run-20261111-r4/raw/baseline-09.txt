@@ -1,0 +1,11 @@
+通道: research.py --sources duckduckgo (SERP content 原文, 未改写)
+检索时间: 2026-11-11T08:51 ([counter] 查询: "运维 误操作 生产事故 复盘 案例", duckduckgo 子查询: "production outage caused by configuration change postmortem operator error")
+SERP title: GitHub - danluu/post-mortems: A collection of postmortems ...
+SERP url: https://github.com/danluu/post-mortems
+craap tier: 2 (权威/官方文档)
+---- SERP content 原文 ----
+On 18 Nov. 2025, a change in permissions in a database in Cloudflare's bot-detection systems caused a file to be output that exceeded the limits of the software that runs that system.
+---- 备注 ----
+该句为 danluu/post-mortems 仓库 README 对 Cloudflare 官方 postmortem 的转述; 一手原文见 Cloudflare 官方博客 2025-11-19 事故报告(本次未单独抓取, 引文以 duckduckgo SERP content 所示 README 文本为准)。
+---- 对应 claim ----
+c-baseline-09 (facet=counter)

@@ -1,0 +1,196 @@
+===== main | used_engines: ['arxiv-fulltext', 'github-deep-search'] =====
+- [arxiv-fulltext] Focus Agent: LLM-Powered Virtual Focus Group
+  https://arxiv.org/abs/2409.01907v1
+  score=0.5
+  In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory
+- [arxiv-fulltext] On Benchmarking Embedded Linux Flash File Systems
+  https://arxiv.org/abs/1208.6391v1
+  score=0.5
+  Due to its attractive characteristics in terms of performance, weight and power consumption, NAND flash memory became the main non volatile memory (NVM) in embedded systems. Those NVMs also present so
+- [arxiv-fulltext] A Plan Reuse Mechanism for LLM-Driven Agent
+  https://arxiv.org/abs/2512.21309v2
+  score=0.5
+  Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT device
+- [arxiv-fulltext] Linux-Tomcat Application Performance on Amazon AWS
+  https://arxiv.org/abs/1811.12341v1
+  score=0.5
+  The need for Linux system administrators to do performance management has returned with a vengeance. Why? The cloud. Resource consumption in the cloud is all about pay-as-you-go. This article shows yo
+- [arxiv-fulltext] Efficient Benchmarking in Production: A Study of an Evolving LLM Agent
+  https://arxiv.org/abs/2609.21267v1
+  score=0.5
+  Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of t
+- [arxiv-fulltext] A reinforcement learning agent for maintenance of deteriorating systems with increasingly imperfect 
+  https://arxiv.org/abs/2505.20725v1
+  score=0.5
+  Efficient maintenance has always been essential for the successful application of engineering systems. However, the challenges to be overcome in the implementation of Industry 4.0 necessitate new para
+- [arxiv-fulltext] MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration
+  https://arxiv.org/abs/2410.12532v3
+  score=0.5
+  In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model 
+- [arxiv-fulltext] YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition
+  https://arxiv.org/abs/2606.05868v1
+  score=0.5
+  Large language models (LLMs) drive significant financial innovations, yet their high-concurrency deployment is severely bottlenecked by KV cache memory overhead, which inflates infrastructure costs an
+- [arxiv-fulltext] Small LLMs Are Weak Tool Learners: A Multi-LLM Agent
+  https://arxiv.org/abs/2401.07324v3
+  score=0.5
+  Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self
+- [arxiv-fulltext] Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claud
+  https://arxiv.org/abs/2508.08322v1
+  score=0.5
+  Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and k
+- [github-deep-search] ApodexAI/FrontierAgent (⭐5437)
+  https://github.com/ApodexAI/FrontierAgent
+  score=5437.0
+  🧩 FrontierAgent, our agent framework, open-sourced alongside it — native command-line TUI, ReAct and Agent Team modes, one command on macOS and Linux, no preinstall, no hard Docker dependency. [Stars]
+- [github-deep-search] browseros-ai/BrowserOS (⭐14302)
+  https://github.com/browseros-ai/BrowserOS
+  score=14302.0
+  🌐 The open-source Agentic browser; alternative to ChatGPT Atlas, Perplexity Comet, Dia. [Stars] 14302 [Forks] 1538 [Language] TypeScript [License] AGPL-3.0 [Topics] agent, ai-agents, automation, brows
+- [github-deep-search] 1Panel-dev/1Panel (⭐37427)
+  https://github.com/1Panel-dev/1Panel
+  score=37427.0
+  🔥 1Panel is a modern, open-source Linux server management panel and a lightweight AI management platform. 1Panel 是专门为 AI 服务器打造的管理面板。 [Stars] 37427 [Forks] 3409 [Language] Go [License] GPL-3.0 [Topics]
+- [github-deep-search] apache/hertzbeat (⭐7463)
+  https://github.com/apache/hertzbeat
+  score=7463.0
+  An AI-powered next-generation open source real-time observability system. [Stars] 7463 [Forks] 1367 [Language] Java [License] Apache-2.0 [Topics] agent, ai, alerting, database, grafana [Pushed] 2026-1
+- [github-deep-search] ai4s-research/open-science (⭐2087)
+  https://github.com/ai4s-research/open-science
+  score=2087.0
+  Open Science Desktop — local-first, model-agnostic AI research workbench for macOS, Windows & Linux. Open-source Claude Science desktop alternative built on Tauri + MCP + agent skills. [Stars] 2087 [F
+- [github-deep-search] vircadia/vircadia-native-core (⭐543)
+  https://github.com/vircadia/vircadia-native-core
+  score=543.0
+  Vircadia open source agent-based metaverse ecosystem. [Stars] 543 [Forks] 173 [Language] C++ [License] NOASSERTION [Topics] 3d, agent, ai, ar, immersion [Pushed] 2025-07-01
+- [github-deep-search] greenfield-inc/Pane (⭐615)
+  https://github.com/greenfield-inc/Pane
+  score=615.0
+  Terminal-first, open-source AI agent manager for any CLI agent (agent agnostic), any OS (mac, windows, linux). The Open-Source Agentic Development Environment for running multiple coding agents in par
+- [github-deep-search] decionis/agent-safe-pipeline (⭐671)
+  https://github.com/decionis/agent-safe-pipeline
+  score=671.0
+  Open-source gateway that puts authorization in front of every action your AI agents, workflows and pipelines take, before it commits: payments, trades, price changes, deployments and API calls run onc
+- [github-deep-search] JiangNanGenius/floe-agent (⭐452)
+  https://github.com/JiangNanGenius/floe-agent
+  score=452.0
+  iPad-first, open-source iOS AI Agent with native on-device 3D/CAD editing, iPhone support and Android alpha. On-device Linux, terminal, Python/Node.js, Git and web previews; BYOK AI, Notes, Office, Ca
+- [github-deep-search] ForestHubAI/edge-agents (⭐109)
+  https://github.com/ForestHubAI/edge-agents
+  score=109.0
+  The 30 MB open-source edge AI agent runtime. Run AI agents offline on Linux (Raspberry Pi, Jetson). GPIO, UART, MQTT as first-class nodes. Industrial protocols (OPC-UA, Modbus) on the roadmap. [Stars]
+===== data | used_engines: ['arxiv-fulltext', 'github-deep-search'] =====
+- [arxiv-fulltext] Efficient Benchmarking in Production: A Study of an Evolving LLM Agent
+  https://arxiv.org/abs/2609.21267v1
+  score=0.5
+  Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of t
+- [arxiv-fulltext] What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring 
+  https://arxiv.org/abs/2605.21404v1
+  score=0.5
+  We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustrati
+- [arxiv-fulltext] RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility
+  https://arxiv.org/abs/2605.18805v2
+  score=0.5
+  LLM recommender agents increasingly produce structured reports: sets of items accompanied by natural-language justifications. Yet existing benchmarks often focus on reranking small candidate sets or j
+- [arxiv-fulltext] EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents
+  https://arxiv.org/abs/2608.05519v1
+  score=0.5
+  Agent benchmarks usually measure task completion and treat resource use as an auxiliary statistic. In deployment, however, the choice among a local lookup, broad search, composite research tool, stron
+- [github-deep-search] ibm-client-engineering/output-drift-financial-llms (⭐20)
+  https://github.com/ibm-client-engineering/output-drift-financial-llms
+  score=20.0
+  Reproducible benchmarks for LLM output drift and agent replay in financial operations: DFAH-Bench, the installable dfah package, and a hands-on workshop. [Stars] 20 [Forks] 4 [Language] Python [Licens
+===== counter | used_engines: ['arxiv-fulltext', 'github-deep-search'] =====
+- [arxiv-fulltext] DeFA: Dependency-Guided Failure Attribution for LLM Agents
+  https://arxiv.org/abs/2610.01256v1
+  score=0.5
+  Errors in LLM agent executions and their visible consequences can be separated by many steps, making decisive-error localization a matter of understanding both step content and step dependencies. We i
+- [arxiv-fulltext] Adaptive Sequential Test Planning for Multi-Mechanism Reliability Qualification via Bayesian Monte C
+  https://arxiv.org/abs/2608.09622v1
+  score=0.5
+  Reliability qualification of advanced semiconductor devices requires sequential stress decisions that balance characterization objectives against multiple competing failure mechanisms. Current practic
+- [arxiv-fulltext] Focus Agent: LLM-Powered Virtual Focus Group
+  https://arxiv.org/abs/2409.01907v1
+  score=0.5
+  In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory
+- [arxiv-fulltext] Taming Silent Failures: A Framework for Verifiable AI Reliability
+  https://arxiv.org/abs/2510.22224v1
+  score=0.5
+  The integration of Artificial Intelligence (AI) into safety-critical systems introduces a new reliability paradigm: silent failures, where AI produces confident but incorrect outputs that can be dange
+- [arxiv-fulltext] Measuring Five-Nines Reliability: Sample-Efficient LLM Evaluation in Saturated Benchmarks
+  https://arxiv.org/abs/2605.11209v1
+  score=0.5
+  While existing benchmarks demonstrate the near-perfect performance of large language models (LLMs) on various tasks, this apparent saturation often obscures the need for rigorous evaluation of their r
+- [arxiv-fulltext] Triggers and Diagnostics for LLM-Based Interpretability Failures in Active Inference Agents
+  https://arxiv.org/abs/2609.23215v1
+  score=0.5
+  LLM explainers are increasingly attached to autonomous agents as runtime oversight, with operators reading a generated account of the agent's beliefs and actions rather than its internal state. We aud
+- [arxiv-fulltext] When the Chain of Thought Knows Better: Failure Modes in Multi-Turn Reasoning Models
+  https://arxiv.org/abs/2606.10740v2
+  score=0.5
+  Failures in multi-turn reasoning models are largely invisible to terminal-score evaluation. A model can lock onto an unsafe stance early in a long dialogue, yet its final-turn refusal rate may appear 
+- [arxiv-fulltext] Environment Design for Reliable Shared Autonomy with Probabilistic Guarantees
+  https://arxiv.org/abs/2607.15487v1
+  score=0.5
+  Shared autonomy enables humans and robots to collaboratively perform tasks by combining human input with autonomous assistance. Most prior work focuses on improving intent inference under a fixed envi
+- [arxiv-fulltext] Deployment Decision Reliability: A Generalizability-Theory Framework for Sizing Long-Horizon Agent E
+  https://arxiv.org/abs/2608.11323v1
+  score=0.5
+  Enterprise practitioners read agent leaderboards as if they ranked agent capability. We show, across three open agent-trace benchmarks (TheAgentCompany, $τ^2$-bench, and AppWorld), that the agent main
+- [arxiv-fulltext] Echoing: Identity Failures when LLM Agents Talk to Each Other
+  https://arxiv.org/abs/2511.09710v3
+  score=0.5
+  As large language model (LLM) based agents interact autonomously with one another, a new class of failures emerges that cannot be predicted from single agent performance: behavioral drifts in agent-ag
+- [github-deep-search] chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (⭐325)
+  https://github.com/chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020
+  score=325.0
+  NOTICE This repository contains the public FTC SDK for the SKYSTONE (2019-2020) competition season. If you are looking for the current season's FTC SDK software, please visit the new and permanent hom
+===== fresh | used_engines: ['arxiv-fulltext', 'github-deep-search'] =====
+- [arxiv-fulltext] Site Reliability Engineering (SRE) and Observations on SRE Process to Make Tasks Easier
+  https://arxiv.org/abs/2505.01926v1
+  score=0.5
+  This paper explores Site Reliability Engineering (SRE), a modern approach to maintaining scalable and reliable software systems. It presents observations on how structured SRE processes improve operat
+- [arxiv-fulltext] Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claud
+  https://arxiv.org/abs/2508.08322v1
+  score=0.5
+  Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and k
+- [arxiv-fulltext] SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents
+  https://arxiv.org/abs/2609.33023v1
+  score=0.5
+  Benchmarks for site reliability engineering (SRE) agents are typically episodic: one fault is injected, the agent receives an incident task, and its response is scored. Production operation is not. In
+- [arxiv-fulltext] SRE-Llama -- Fine-Tuned Meta's Llama LLM, Federated Learning, Blockchain and NFT Enabled Site Reliab
+  https://arxiv.org/abs/2511.08282v1
+  score=0.5
+  Software services are crucial for reliable communication and networking; therefore, Site Reliability Engineering (SRE) is important to ensure these systems stay reliable and perform well in cloud-nati
+- [arxiv-fulltext] The First 50 Years of Software Reliability Engineering: A History of SRE with First Person Accounts
+  https://arxiv.org/abs/1902.06140v2
+  score=0.5
+  Software Reliability has just passed the 50-year milestone as a technical discipline along with Software Engineering. This paper traces the roots of Software Reliability Engineering (SRE) from its pre
+- [github-deep-search] BagelHole/DevOps-Security-Agent-Skills (⭐1198)
+  https://github.com/BagelHole/DevOps-Security-Agent-Skills
+  score=1198.0
+  Agent-ready DevOps, security, infrastructure, and compliance knowledge base with 80+ skills across Kubernetes, Terraform, AWS/Azure/GCP, AI platform operations, container hardening, SOC2/ISO27001, and
+- [github-deep-search] aws/tools-for-devops-agent (⭐137)
+  https://github.com/aws/tools-for-devops-agent
+  score=137.0
+  Open-source tools for AWS DevOps Agent - extend DevOps Agent with ready-to-use skills, custom agents, and other tools, for incident response, root cause analysis, and operational troubleshooting [Star
+- [github-deep-search] sunny-crypto444/ai-incident-response-agent (⭐25)
+  https://github.com/sunny-crypto444/ai-incident-response-agent
+  score=25.0
+  [Stars] 25 [Forks] 7 [Language] Python [Pushed] 2026-09-29
+- [github-deep-search] Karthik39028/AI-Incident-Response-Agent (⭐13)
+  https://github.com/Karthik39028/AI-Incident-Response-Agent
+  score=13.0
+  [Stars] 13 [Forks] 3 [Language] Python [Pushed] 2026-09-29
+- [github-deep-search] M507/AI-SOC-Agent (⭐54)
+  https://github.com/M507/AI-SOC-Agent
+  score=54.0
+  Blackhat 2025 presentation and codebase: AI SOC agent & MCP server for automated security investigation, alert triage, and incident response. Integrates with ELK, IRIS, and other platforms. [Stars] 54
+- [github-deep-search] vercel-labs/eve-sre-agent-template (⭐13)
+  https://github.com/vercel-labs/eve-sre-agent-template
+  score=13.0
+  Meet sre, an eve incident response agent. [Stars] 13 [Forks] 4 [Language] TypeScript [License] MIT [Topics] agent, ai, vercel [Pushed] 2026-11-02
+- [github-deep-search] sd031/ai_powered_incident_response_agent (⭐8)
+  https://github.com/sd031/ai_powered_incident_response_agent
+  score=8.0
+  An Autonomous SRE agent which receives a PagerDuty or OpsGenie alert, investigates our infrastructure using live monitoring data, and produces a structured root-cause report with no human intervention

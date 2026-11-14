@@ -1,0 +1,5 @@
+[trends-raw-08a] 通道: mcp webReader(webReader) 全文抓取 | URL: https://firstpagesage.com/reports/agentic-ai-adoption-statistics/ | 标题: Agentic AI Adoption Statistics for 2026 – First Page Sage | 发布: Last updated November 2, 2026 | 抓取日期: 2026-11-13 | 性质: 聚合研究机构对 Gartner 2026-09 新预测的转述，tier 2-3；本档与 trends-06.txt 为同一通道同一 URL 存档，本段专供 c-trends-08（Gartner 70% FDE 预测）引文回溯
+以下为本次『』引文所依据的 webReader 返回 content 段落摘抄（原文照抄）：
+
+--- Abandonment Rates 一节引言段（原文照抄） ---
+Not all agentic AI initiatives succeed. Gartner's prediction that over 40% of agentic AI projects will be canceled by the end of 2027 aligns closely with abandonment patterns observed in this analysis. This suggests that failure rates will remain elevated as organizations work through implementation learning curves and encounter subpar results compared to human-led legacy systems. In September 2026, Gartner added a related forecast: 70% of enterprises will abandon agentic AI built by vendor forward-deployed engineering by 2028, citing rising maintenance costs and dependence on outside engineers.

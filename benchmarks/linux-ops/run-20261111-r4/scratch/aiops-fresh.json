@@ -1,0 +1,520 @@
+{
+  "query": "AIOps 2026 最新 Gartner",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Empowering AIOps: Leveraging Large Language Models for IT Operations Management",
+      "url": "http://arxiv.org/abs/2501.12461",
+      "content": "The integration of Artificial Intelligence (AI) into IT Operations Management (ITOM), commonly referred to as AIOps, offers substantial potential for automating workflows, enhancing efficiency, and supporting informed decision-making. However, implementing AI within IT operations is not without its challenges, including issues related to data quality, the complexity of IT environments, and skill gaps within teams. The advent of Large Language Models (LLMs) presents an opportunity to address some of these challenges, particularly through their advanced natural language understanding capabilities. These features enable organizations to process and analyze vast amounts of unstructured data, such as system logs, incident reports, and technical documentation. This ability aligns with the motivation behind our research, where we aim to integrate traditional predictive machine learning models with generative AI technologies like LLMs. By combining these approaches, we propose innovative methods to tackle persistent challenges in AIOps and enhance the capabilities of IT operations management.\n[Concepts] Computer science, Process management, Knowledge management, Business\n[Cited by 17]",
+      "source": "openalex",
+      "score": 0.17,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 91.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 92.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-01-21",
+      "author": "Arthur Vitui; Tse-Hsun Peter Chen",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "A Survey of AIOps in the Era of Large Language Models",
+      "url": "https://doi.org/10.1145/3746635",
+      "content": "As large language models (LLMs) grow increasingly sophisticated and pervasive, their application to various Artificial Intelligence for IT Operations (AIOps) tasks has garnered significant attention. However, a comprehensive understanding of the impact, potential, and limitations of LLMs in AIOps remains in its infancy. To address this gap, we conducted a detailed survey of LLM4AIOps, focusing on how LLMs can optimize processes and improve outcomes in this domain. We analyzed 183 research articles published between January 2020 and December 2024 to answer four key research questions (RQs). In RQ1, we examine the diverse failure data sources utilized, including advanced LLM-based processing techniques for legacy data and the incorporation of new data sources enabled by LLMs. RQ2 explores the evolution of AIOps tasks, highlighting the emergence of novel tasks and the publication trends across these tasks. RQ3 investigates the various LLM-based methods applied to address AIOps challenges. Finally, RQ4 reviews evaluation methodologies tailored to assess LLM-integrated AIOps approaches. Based on our findings, we discuss the state-of-the-art advancements and trends, identify gaps in existing research, and propose promising directions for future exploration.\n[Concepts] Computer science, Data science, Programming language\n[Cited by 103]",
+      "source": "openalex",
+      "score": 1.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 73.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 90.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-06-27",
+      "author": "Lingzhe Zhang; Tong Jia; Mengxi Jia; Yifan Wu; Aiwei Liu; Yong Yang; Zhonghai Wu; Xuming Hu; Philip S. Yu; Ying Li",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "A Survey of AIOps for Failure Management in the Era of Large Language Models",
+      "url": "http://arxiv.org/abs/2406.11213",
+      "content": "As software systems grow increasingly intricate, Artificial Intelligence for IT Operations (AIOps) methods have been widely used in software system failure management to ensure the high availability and reliability of large-scale distributed software systems. However, these methods still face several challenges, such as lack of cross-platform generality and cross-task flexibility. Fortunately, recent advancements in large language models (LLMs) can significantly address these challenges, and many approaches have already been proposed to explore this field. However, there is currently no comprehensive survey that discusses the differences between LLM-based AIOps and traditional AIOps methods. Therefore, this paper presents a comprehensive survey of AIOps technology for failure management in the LLM era. It includes a detailed definition of AIOps tasks for failure management, the data sources for AIOps, and the LLM-based approaches adopted for AIOps. Additionally, this survey explores the AIOps subtasks, the specific LLM-based approaches suitable for different AIOps subtasks, and the challenges and future directions of the domain, aiming to further its development and application.\n[Concepts] Business, Computer science\n[Cited by 57]",
+      "source": "openalex",
+      "score": 0.57,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 86.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 88.6,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2024-06-17",
+      "author": "Lingzhe Zhang; Tong Jia; Mengxi Jia; Wu, Yifan; Liu, Aiwei; Yang, Yong; Zhonghai Wu; Xuming Hu; Yu, Philip S.; Li, Ying",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "AIOps in Action: Automating AI Deployment and Management of Large Language Models for Scalable and Ethical Operations",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i05.28795",
+      "content": "This comprehensive article explores the transformative role of Artificial Intelligence for IT Operations (AIOps) in the deployment and management of Large Language Models (LLMs). It delves into the automation strategies that streamline LLM deployment, including data preparation, model training optimization, and continuous integration and deployment practices. The article addresses the unique challenges in LLM management, such as resource allocation complexities and latency issues, presenting AIOps-driven solutions that leverage predictive analytics and dynamic scaling techniques. A significant focus is placed on the synergies between AIOps and MLOps, highlighting how their integration enhances model versioning, governance, and performance monitoring. The article also examines the critical aspects of real-time monitoring and incident management, showcasing how AIOps enables sophisticated anomaly detection and automated incident response. Ethical considerations in AIOps-driven LLM deployment are thoroughly discussed, emphasizing the importance of bias mitigation, transparency, and accountability. Looking ahead, the article explores future trends in AIOps for LLM management, including advancements in automation technologies and their implications for operational scalability and efficiency. Through a combination of theoretical analysis and practical case studies, this article provides a comprehensive overview of how AIOps is revolutionizing the landscape of AI operations, offering insights into both the current state and future potential of automated, scalable, and ethically responsible LLM management.\n[Concepts] Software deployment, Action (physics), Scalability, Computer science, Knowledge management\n[Cited by 2]",
+      "source": "openalex",
+      "score": 0.02,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 85.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 91.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-10-18",
+      "author": "Sekhar Chittala",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "AIOps Solutions for Incident Management: Technical Guidelines and A Comprehensive Literature Review",
+      "url": "http://arxiv.org/abs/2404.01363",
+      "content": "The management of modern IT systems poses unique challenges, necessitating scalability, reliability, and efficiency in handling extensive data streams. Traditional methods, reliant on manual tasks and rule-based approaches, prove inefficient for the substantial data volumes and alerts generated by IT systems. Artificial Intelligence for Operating Systems (AIOps) has emerged as a solution, leveraging advanced analytics like machine learning and big data to enhance incident management. AIOps detects and predicts incidents, identifies root causes, and automates healing actions, improving quality and reducing operational costs. However, despite its potential, the AIOps domain is still in its early stages, decentralized across multiple sectors, and lacking standardized conventions. Research and industrial contributions are distributed without consistent frameworks for data management, target problems, implementation details, requirements, and capabilities. This study proposes an AIOps terminology and taxonomy, establishing a structured incident management procedure and providing guidelines for constructing an AIOps framework. The research also categorizes contributions based on criteria such as incident management tasks, application areas, data sources, and technical approaches. The goal is to provide a comprehensive review of technical and research aspects in AIOps for incident management, aiming to structure knowledge, identify gaps, and establish a foundation for future developments in the field.\n[Concepts] Management science, Computer science, Engineering\n[Cited by 40]",
+      "source": "openalex",
+      "score": 0.4,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 54.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 75.0,
+        "total": 77.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2024-04-01",
+      "author": "Youcef Remil; Anes Bendimerad; Romain Mathonat; Mehdi Kaytoue",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "Large language models for agentic NetOps and AIOps: Architectures, evaluation, and safety",
+      "url": "https://doi.org/10.1016/j.cosrev.2026.101075",
+      "content": "Large language models (LLMs) are increasingly being used in network operations (NetOps) and artificial intelligence for IT operations (AIOps) for tasks ranging from telemetry retrieval and incident diagnosis to configuration planning and bounded remediation. As these systems acquire greater access to operational tools, a central question is whether operational assurance develops commensurately with the authority granted to them. This survey examines that question through a structured, evidence-stratified review of agentic NetOps and AIOps, spanning directly evaluated LLM systems, operational mechanisms, transferred evidence, and normative guidance. We organise the field around autonomy, tool scope, evidence traces, assurance controls, evaluation, security, and governance, and introduce an operational assurance contract that links each autonomy level to permitted tools, required evidence, independent gates, execution budgets, rollout and rollback duties, and audit requirements. The synthesis indicates a capability–assurance gap: evidence is comparatively strong for read-oriented assistance and tool-grounded diagnosis, but becomes substantially less complete as systems approach configuration change, bounded execution, and closed-loop operation. We therefore develop a workflow-level evaluation framework covering evidence quality, tool use, policy and invariant compliance, staged execution, recovery, calibration, cost, and human intervention, together with a threat model for prompt-borne attacks, compromised operational evidence, excessive agency, privilege boundaries, and auditability. The resulting view treats agentic NetOps and AIOps as constrained operational control, in which increasing autonomy requires correspondingly stronger evidence, independently enforced safeguards, and recovery mechanisms.\n[Concepts] Computer science, Argument (complex analysis), Action (physics), TRACE (psycholinguistics), Hierarchy\n[Cited by 11]",
+      "source": "openalex",
+      "score": 0.11,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 72.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 90.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-01",
+      "author": "Muhammad Bilal; Jon Crowcroft; Ruizhi Wang; Xiaolong Xu; Schahram Dustdar",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "Log anomaly detection in AIOps: A real-world implementation using Large Language Models",
+      "url": "https://doi.org/10.1016/j.sasc.2026.200475",
+      "content": "This study investigates the application of Large Language Models (LLMs) for log anomaly detection within the emerging field of AIOps, where large-scale operational logs are increasingly used to support reliability engineering and automated incident response. However, deploying LLM-based anomaly detection in military environments raises practical constraints, including strict data confidentiality, limited data sharing, and frequent shifts in operational conditions and log formats. To address these challenges, we design and implement a self-supervised anomaly detection framework based on LogBERT, trained only on normal Linux syslog sequences, and deploy it locally to avoid external dependencies. We explore critical parameters, including the minimum number of tokens per log sequence, sliding window intervals, and mask ratios while attempting to detect log anomaly. In controlled experiments, a 15-second sliding window with a 10-second overlap provided the best trade-off between detection effectiveness and inference latency, supporting real-time monitoring requirements. Quantitative evaluation demonstrates that shorter sliding windows, despite capturing less context, resulted in slightly higher detection performance of anomalous logs. The model achieved high accuracy in distinguishing normal from abnormal log sequences, where sequences were classified as anomalous if more than 10% of masked tokens were incorrectly predicted. A qualitative assessment with domain experts further validated the operational usefulness of the approach, indicating reduced manual monitoring effort and suitability for integration into AIOps pipelines under confidentiality constraints.\n[Concepts] Computer science, Anomaly detection, Artificial intelligence, Data mining, Measure (data warehouse)\n[Cited by 7]",
+      "source": "openalex",
+      "score": 0.07,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 72.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 85.0,
+        "purpose": 70.0,
+        "total": 91.3,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-03-05",
+      "author": "Miguel De la Cruz Cabello; Tiago Prince Sales; Marcos Machado",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "Resolving Incidents and Alerts in AIOps with Predictive Analytics",
+      "url": "https://doi.org/10.32628/cseit23902182",
+      "content": "Incident and alert management in IT operations has traditionally been reactive, but with the integration of AI, systems can now resolve issues before they escalate. This article explores IBM Cloud Pak for AIOps 4.4.0’s capabilities in predicting, managing, and automating incident resolution. Using predictive analytics, this paper discusses how incidents are identified based on historical patterns and triggered by anomaly detections such as changes in system metrics or event logs. The core focus of the article is on utilizing AI-powered incident management, which anticipates incidents before they occur, based on trend analysis and metrics. A novel aspect discussed is how incidents can be auto-resolved using predefined policies and actions through runbooks, thereby reducing manual intervention and improving response times. The article suggests incorporating AI-based feedback loops for incident resolution, where each resolved incident feeds data back into the system to refine predictions for future incidents, enhancing the overall robustness of AIOps solutions.\n[Concepts] Analytics, Predictive analytics, Computer science, Data science\n[Cited by 2]",
+      "source": "openalex",
+      "score": 0.02,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 51.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 74.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2022-09-10",
+      "author": "Satyanarayana Murthy Polisetty",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "LLM Based Cognitive AIOps Autonomous Cloud Incident Management",
+      "url": "https://doi.org/10.1109/icemcsi67638.2026.11603148",
+      "content": "DreamOps is an AI-powered platform for managing incidents and infrastructure automatically. It uses Anthropic Claude, a large language model integrated via the Model Context Protocol, to handle cloud-native issues. The system works with Kubernetes, PagerDuty, Grafana, GitHub, Slack, and Notion, among others. This lets DreamOps understand different infrastructure data much better. The platform handles problems in three steps: it tries to fix them on its own first, then moves to planning with human help if needed, and finally, for risky decisions, it gets final approval from humans too. It makes choices based on how confident it is about each action, keeping things safe and reliable. What sets DreamOps apart is its use of LLM- driven thinking for handling new incidents. This dynamic approach improves results dramatically. Tests showed that incidents got fixed 80% faster, and there was a 90% drop in late-night calls for engineers. Plus, the fixes became more consistent. So, DreamOps could really change DevOps by making processes smarter and partly automatic, shifting focus from reacting to being proactive and efficient.\n[Concepts] Computer science, Cloud computing, Cognition, Incident management, Human–computer interaction",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 75.0,
+        "purpose": 80.0,
+        "total": 89.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-06-17",
+      "author": "Kavitha K S; Nagraj M Lutimath; Akash Singh; Ayush Gupta; Adi Hema Ajay Charan; Ananya Gupta",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    },
+    {
+      "title": "AIOps: Transforming Management of Large-Scale Distributed Systems",
+      "url": "https://doi.org/10.37745/ejcsit.2013/vol13n5117",
+      "content": "AIOps (Artificial Intelligence for IT Operations) is transforming how organizations manage increasingly complex distributed systems. As enterprises adopt cloud-native architectures and microservices at scale, traditional monitoring approaches have reached their limits, unable to handle the volume, velocity, and variety of operational data. AIOps addresses these challenges by integrating machine learning and advanced analytics into IT operations, enabling anomaly detection, predictive analytics, automated incident resolution, enhanced root cause analysis, and optimized capacity planning. The evolution from manual operations to AI-augmented approaches demonstrates significant improvements in system reliability, operational efficiency, and cost reduction. Despite compelling benefits, successful implementation requires overcoming challenges in data quality, model training, cultural adaptation, and drift management. Looking forward, AIOps will continue evolving towards deeper development-operations integration, sophisticated self-healing capabilities, and enhanced natural language interfaces - ultimately transforming how organizations deliver reliable digital services in increasingly complex environments.\n[Concepts] Scale (ratio), Computer science, Distributed computing, Geography, Cartography\n[Cited by 3]",
+      "source": "openalex",
+      "score": 0.03,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 70.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 88.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-03-15",
+      "author": "Aravind Sekar",
+      "engine": "openalex",
+      "query": "AIOps large language model incident management"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 2026 最新 Gartner",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Empowering AIOps: Leveraging Large Language Models for IT Operations Management",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2501.12461",
+            "source_domain": "arxiv.org",
+            "source_title": "Empowering AIOps: Leveraging Large Language Models for IT Operations Management",
+            "source_author": "Arthur Vitui; Tse-Hsun Peter Chen",
+            "quote": "The integration of Artificial Intelligence (AI) into IT Operations Management (ITOM), commonly referred to as AIOps, offers substantial potential for automating workflows, enhancing efficiency, and su",
+            "reasoning": "",
+            "craap_score": 92.6,
+            "published_date": "2025-01-21"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "A Survey of AIOps in the Era of Large Language Models",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3746635",
+            "source_domain": "doi.org",
+            "source_title": "A Survey of AIOps in the Era of Large Language Models",
+            "source_author": "Lingzhe Zhang; Tong Jia; Mengxi Jia; Yifan Wu; Aiwei Liu; Yong Yang; Zhonghai Wu; Xuming Hu; Philip S. Yu; Ying Li",
+            "quote": "As large language models (LLMs) grow increasingly sophisticated and pervasive, their application to various Artificial Intelligence for IT Operations (AIOps) tasks has garnered significant attention. ",
+            "reasoning": "",
+            "craap_score": 90.2,
+            "published_date": "2025-06-27"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "A Survey of AIOps for Failure Management in the Era of Large Language Models",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2406.11213",
+            "source_domain": "arxiv.org",
+            "source_title": "A Survey of AIOps for Failure Management in the Era of Large Language Models",
+            "source_author": "Lingzhe Zhang; Tong Jia; Mengxi Jia; Wu, Yifan; Liu, Aiwei; Yang, Yong; Zhonghai Wu; Xuming Hu; Yu, Philip S.; Li, Ying",
+            "quote": "As software systems grow increasingly intricate, Artificial Intelligence for IT Operations (AIOps) methods have been widely used in software system failure management to ensure the high availability a",
+            "reasoning": "",
+            "craap_score": 88.6,
+            "published_date": "2024-06-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "AIOps in Action: Automating AI Deployment and Management of Large Language Models for Scalable and Ethical Operations",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.36948/ijfmr.2024.v06i05.28795",
+            "source_domain": "doi.org",
+            "source_title": "AIOps in Action: Automating AI Deployment and Management of Large Language Models for Scalable and Ethical Operations",
+            "source_author": "Sekhar Chittala",
+            "quote": "This comprehensive article explores the transformative role of Artificial Intelligence for IT Operations (AIOps) in the deployment and management of Large Language Models (LLMs). It delves into the au",
+            "reasoning": "",
+            "craap_score": 91.2,
+            "published_date": "2024-10-18"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "AIOps Solutions for Incident Management: Technical Guidelines and A Comprehensive Literature Review",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2404.01363",
+            "source_domain": "arxiv.org",
+            "source_title": "AIOps Solutions for Incident Management: Technical Guidelines and A Comprehensive Literature Review",
+            "source_author": "Youcef Remil; Anes Bendimerad; Romain Mathonat; Mehdi Kaytoue",
+            "quote": "The management of modern IT systems poses unique challenges, necessitating scalability, reliability, and efficiency in handling extensive data streams. Traditional methods, reliant on manual tasks and",
+            "reasoning": "",
+            "craap_score": 77.7,
+            "published_date": "2024-04-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Large language models for agentic NetOps and AIOps: Architectures, evaluation, and safety",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1016/j.cosrev.2026.101075",
+            "source_domain": "doi.org",
+            "source_title": "Large language models for agentic NetOps and AIOps: Architectures, evaluation, and safety",
+            "source_author": "Muhammad Bilal; Jon Crowcroft; Ruizhi Wang; Xiaolong Xu; Schahram Dustdar",
+            "quote": "Large language models (LLMs) are increasingly being used in network operations (NetOps) and artificial intelligence for IT operations (AIOps) for tasks ranging from telemetry retrieval and incident di",
+            "reasoning": "",
+            "craap_score": 90.3,
+            "published_date": "2026-10-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Log anomaly detection in AIOps: A real-world implementation using Large Language Models",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1016/j.sasc.2026.200475",
+            "source_domain": "doi.org",
+            "source_title": "Log anomaly detection in AIOps: A real-world implementation using Large Language Models",
+            "source_author": "Miguel De la Cruz Cabello; Tiago Prince Sales; Marcos Machado",
+            "quote": "This study investigates the application of Large Language Models (LLMs) for log anomaly detection within the emerging field of AIOps, where large-scale operational logs are increasingly used to suppor",
+            "reasoning": "",
+            "craap_score": 91.3,
+            "published_date": "2026-03-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "The model achieved high accuracy in distinguishing normal from abnormal log sequences, where sequences were classified as anomalous if more than 10% of masked tokens were incorrectly predicted",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1016/j.sasc.2026.200475",
+            "source_domain": "doi.org",
+            "source_title": "Log anomaly detection in AIOps: A real-world implementation using Large Language Models",
+            "source_author": "Miguel De la Cruz Cabello; Tiago Prince Sales; Marcos Machado",
+            "quote": "The model achieved high accuracy in distinguishing normal from abnormal log sequences, where sequences were classified as anomalous if more than 10% of masked tokens were incorrectly predicted",
+            "reasoning": "",
+            "craap_score": 91.3,
+            "published_date": "2026-03-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Resolving Incidents and Alerts in AIOps with Predictive Analytics",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.32628/cseit23902182",
+            "source_domain": "doi.org",
+            "source_title": "Resolving Incidents and Alerts in AIOps with Predictive Analytics",
+            "source_author": "Satyanarayana Murthy Polisetty",
+            "quote": "Incident and alert management in IT operations has traditionally been reactive, but with the integration of AI, systems can now resolve issues before they escalate. This article explores IBM Cloud Pak",
+            "reasoning": "",
+            "craap_score": 74.8,
+            "published_date": "2022-09-10"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "LLM Based Cognitive AIOps Autonomous Cloud Incident Management",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/icemcsi67638.2026.11603148",
+            "source_domain": "doi.org",
+            "source_title": "LLM Based Cognitive AIOps Autonomous Cloud Incident Management",
+            "source_author": "Kavitha K S; Nagraj M Lutimath; Akash Singh; Ayush Gupta; Adi Hema Ajay Charan; Ananya Gupta",
+            "quote": "DreamOps is an AI-powered platform for managing incidents and infrastructure automatically. It uses Anthropic Claude, a large language model integrated via the Model Context Protocol, to handle cloud-",
+            "reasoning": "",
+            "craap_score": 89.5,
+            "published_date": "2026-06-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "Tests showed that incidents got fixed 80% faster, and there was a 90% drop in late-night calls for engineers",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1109/icemcsi67638.2026.11603148",
+            "source_domain": "doi.org",
+            "source_title": "LLM Based Cognitive AIOps Autonomous Cloud Incident Management",
+            "source_author": "Kavitha K S; Nagraj M Lutimath; Akash Singh; Ayush Gupta; Adi Hema Ajay Charan; Ananya Gupta",
+            "quote": "Tests showed that incidents got fixed 80% faster, and there was a 90% drop in late-night calls for engineers",
+            "reasoning": "",
+            "craap_score": 89.5,
+            "published_date": "2026-06-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "AIOps: Transforming Management of Large-Scale Distributed Systems",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.37745/ejcsit.2013/vol13n5117",
+            "source_domain": "doi.org",
+            "source_title": "AIOps: Transforming Management of Large-Scale Distributed Systems",
+            "source_author": "Aravind Sekar",
+            "quote": "AIOps (Artificial Intelligence for IT Operations) is transforming how organizations manage increasingly complex distributed systems. As enterprises adopt cloud-native architectures and microservices a",
+            "reasoning": "",
+            "craap_score": 88.0,
+            "published_date": "2025-03-15"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 12,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-12T23:08:32.514807"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "query": "AI 事故 数量 统计 数据库 记录",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AI Ethics Issues in Real World: Evidence from AI Incident Database",
+      "url": "https://doi.org/10.24251/hicss.2023.602",
+      "content": "With the powerful performance of Artificial Intelligence (AI) also comes prevalent ethical issues. Though governments and corporations have curated multiple AI ethics guidelines to curb unethical behavior of AI, the effect has been limited, probably due to the vagueness of the guidelines. In this paper, we take a closer look at how AI ethics issues take place in real world, in order to have a more in-depth and nuanced understanding of different ethical issues as well as their social impact. With a content analysis of AI Incident Database, which is an effort to prevent repeated real world AI failures by cataloging incidents, we identified 13 application areas which often see unethical use of AI, with intelligent service robots, language/vision models and autonomous driving taking the lead. Ethical issues appear in 8 different forms, from inappropriate use and racial discrimination, to physical safety and unfair algorithm. With this taxonomy of AI ethics issues, we aim to provide a perspective for guideline makers to formulate more operable guidelines when trying to deploy AI applications ethically.\n[Concepts] Affordance, Vagueness, Computer science, Engineering ethics, Artificial intelligence\n[Cited by 84]",
+      "source": "openalex",
+      "score": 0.84,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 62.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 75.0,
+        "total": 81.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2023-01-01",
+      "author": "Mengyi Wei; Zhixuan Zhou",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "A taxonomic system for failure cause analysis of open source AI incidents",
+      "url": "http://arxiv.org/abs/2211.07280",
+      "content": "While certain industrial sectors (e.g., aviation) have a long history of mandatory incident reporting complete with analytical findings, the practice of artificial intelligence (AI) safety benefits from no such mandate and thus analyses must be performed on publicly known ``open source'' AI incidents. Although the exact causes of AI incidents are seldom known by outsiders, this work demonstrates how to apply expert knowledge on the population of incidents in the AI Incident Database (AIID) to infer the potential and likely technical causative factors that contribute to reported failures and harms. We present early work on a taxonomic system that covers a cascade of interrelated incident factors, from system goals (nearly always known) to methods / technologies (knowable in many cases) and technical failure causes (subject to expert analysis) of the implicated systems. We pair this ontology structure with a comprehensive classification workflow that leverages expert knowledge and community feedback, resulting in taxonomic annotations grounded by incident data and human expertise.\n[Concepts] Workflow, Mandate, Computer science, Incident report, Data science\n[Cited by 23]",
+      "source": "openalex",
+      "score": 0.23,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 62.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 75.0,
+        "total": 76.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2022-11-14",
+      "author": "Nikiforos Pittaras; Sean McGregor",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "AI Incidents: Key Components for a Mandatory Reporting Regime",
+      "url": "https://doi.org/10.51593/20240023",
+      "content": "This follow-up report builds on the foundational framework presented in the March 2024 CSET issue brief, “An Argument for Hybrid AI Incident Reporting,” by identifying key components of AI incidents that should be documented within a mandatory reporting regime. Designed to complement and operationalize our original framework, this report promotes the implementation of such a regime. By providing guidance on these critical elements, the report fosters consistent and comprehensive incident reporting, advancing efforts to document and address AI-related harms.\n[Concepts] Operationalization, Key (lock), Complement (music), Argument (complex analysis), Computer science\n[Cited by 2]",
+      "source": "openalex",
+      "score": 0.02,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 82.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-01-01",
+      "author": "Ren Bin Lee Dixon; Heather Frase",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "The AI incident disclosure shadow: tracking AI incidents into U.S. securities filings",
+      "url": "https://doi.org/10.3389/frai.2026.1969275",
+      "content": "Introduction: Artificial intelligence (AI) systems developed or deployed by public companies are increasingly linked to documented real-world harms, yet whether these AI incidents ever reach investors through securities filings has not been measured. Research on corporate AI transparency has focused on AI risk-factor language rather than on realized events. We provide incident-level evidence on the gap between the external record of AI incidents and U.S. securities disclosure. Methods: Using a pre-registered design, we matched 1,389 AI Incident Database (AIID) incidents dated 2019-2026 to U.S.-listed domestic filers, yielding 307 incidents involving 21 issuers. For each incident, we examined Forms 8-K, 10-K and 10-Q filed in the following 12 months and coded the strongest disclosure into four tiers: T1: incident-specific disclosure, T2: disclosure of a directly related legal consequence, T3: generic risk language on the same technology or harm family, T4: no related disclosure. Validation included a blind second-coder audit of issuer matching, a search-independent full-filing audit, and robustness checks across filing windows, issuer concentration and attribution. Results: Only 4 incidents (1.3%; 95% CI 0.4-3.3) received incident-specific disclosure, and 7 (2.3%; 0.9-4.6) received any substantive disclosure. The remaining 300 incidents (97.7%; 95.4-99.1) form an AI incident disclosure shadow. Generic AI-risk language accompanied 278 incidents, but only 84 matched both the incident's technology and its harm. As a result, 70.4% (64.9-75.4) of incidents had at most weakly related filing language. Substantive disclosures clustered around financial-statement effects or formal legal and regulatory consequences, including reported impacts of approximately $304 million (Zillow) and $478 million (General Motors' Cruise). In exploratory analyses, no severity gradient was detectable. The shadow rate ranged from 92.5% to 99.0% across all robustness specifications. Discussion: Securities filings routinely discuss AI risk in general terms but rarely identify realized AI incidents, so investors relying on SEC filings cannot reconstruct the external incident record. The estimates are conditional on AIID recording and issuer matching and do not imply legal materiality or noncompliance. They provide a pre-regime baseline for evaluating mandatory AI incident reporting under the EU AI Act and any future U.S. AI disclosure guidance.\n[Concepts] Issuer, Transparency (behavior), Audit, Business, Harm",
+      "source": "openalex",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 56.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 84.9,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-10-21",
+      "author": "Samir Chincholikar; Robin Chawla",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "Designing Incident Reporting Systems for Harms from General-Purpose AI",
+      "url": "https://doi.org/10.1609/aaai.v40i44.41139",
+      "content": "We introduce a conceptual framework and provide considerations for the institutional design of AI incident reporting (IR) systems, i.e., processes for collecting information about safety- and rights-related events caused by general-purpose AI. As general-purpose AI systems are increasingly adopted, they are causing more real-world harms and displaying the potential to cause significantly more dangerous incidents—events that did or could have caused harm to individuals, property, or the environment. Through a literature review, we develop a framework for understanding the institutional design of AI incident reporting systems, which includes seven dimensions: policy goal, actors submitting and receiving reports, type of incidents reported, level of risk materialization, enforcement of reporting, anonymity of reporters, and post-reporting actions. We then examine nine case studies of incident reporting in safety-critical industries to extract design considerations for AI incident reporting in the United States. We discuss, among other factors, differences in systems operated by regulatory vs. non-regulatory government agencies, near miss reporting, the roles of mandatory reporting thresholds and voluntary reporting channels, how to enable safety learning after reporting, sharing incident information, and clarifying legal frameworks for reporting. Our aim is to inform researchers and policymakers about when particular design choices might be more or less appropriate for AI incident reporting.\n[Concepts] Incident report, Harm, Anonymity, Enforcement, Government (linguistics)\n[Cited by 9]",
+      "source": "openalex",
+      "score": 0.09,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 75.0,
+        "total": 83.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-03-14",
+      "author": "Kevin Wei; Lennart Heim",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "A pragmatic classification framework for AI incident monitoring",
+      "url": "https://arxiv.org/abs/2604.21412",
+      "content": "Incident monitoring can drive safety improvements in high-reliability industries and population-scale technologies, but remains underdeveloped in AI governance. Public databases catalog thousands of AI incidents, but simple incident counts conflate media reporting propensity, system deployment (\"exposure\"), and harm frequency per unit exposure. We propose a methodological framework that accounts for these factors and calibrates confidence to available evidence in analyzing how AI incidents change over time. The framework comprises three components: a structured monitoring question that defines the scope of the analysis; a tiered estimation process that separately derives harm and exposure trends, including through LLM-assisted filtering of public incident databases; and a classification scheme that maps the resulting trend estimates onto actionable governance categories (Escalating, Mitigating, Concentrating, Receding or Unclassifiable). Through case studies, we examine the framework's clarifying power and limitations, demonstrate governance insight despite real-world data constraints, and provide a proof of concept for AI incident monitoring as a practical governance tool.\n[Concepts] Conflation, Computer science, Software deployment, Corporate governance, Trajectory\n[Cited by 3]",
+      "source": "openalex",
+      "score": 0.03,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 51.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 80.0,
+        "purpose": 80.0,
+        "total": 86.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-04-23",
+      "author": "Isaak Mengesha; Branwen Owen; Charlie Collins; Tina Wong; Simon Mylius; Peter Slattery; Sean McGregor",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "When Your AI Becomes a Target: AI Security Incidents and Best Practices",
+      "url": "https://doi.org/10.1609/aaai.v38i21.30347",
+      "content": "In contrast to vast academic efforts to study AI security, few real-world reports of AI security incidents exist. Released incidents prevent a thorough investigation of the attackers' motives, as crucial information about the company and AI application is missing. As a consequence, it often remains unknown how to avoid incidents. We tackle this gap and combine previous reports with freshly collected incidents to a small database of 32 AI security incidents. We analyze the attackers' target and goal, influencing factors, causes, and mitigations. Many incidents stem from non-compliance with best practices in security and privacy-enhancing technologies. In the case of direct AI attacks, access control may provide some mitigation, but there is little scientific work on best practices. Our paper is thus a call for action to address these gaps.\n[Concepts] Computer security, Computer science, Artificial intelligence\n[Cited by 11]",
+      "source": "openalex",
+      "score": 0.11,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 95,
+        "accuracy": 75.0,
+        "purpose": 75.0,
+        "total": 83.2,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2024-03-24",
+      "author": "Kathrin Grosse; Lukas Bieringer; Tarek R. Besold; Battista Biggio; Alexandre Alahi",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "From Incidents to Insights: Patterns of Responsibility following AI Harms",
+      "url": "https://doi.org/10.1145/3757887.3763018",
+      "content": "The AI Incident Database was inspired by aviation safety databases, which enable collective learning from failures to prevent future incidents. The database documents hundreds of AI failures, collected from the news and media. However, criticism highlights that the AIID's reliance on media reporting limits its utility for learning about implementation failures. In this paper, we accept that the AIID falls short in its original mission, but argue that by looking beyond technically-focused learning, the dataset can provide new, highly valuable insights: specifically, opportunities to learn about patterns between developers, deployers, victims, wider society, and law-makers that emerge after AI failures. Through a three-tier mixed-methods analysis of 962 incidents and 4,743 related reports from the AIID, we examine patterns across incidents, focusing on cases with public responses tagged in the database. We identify 'typical' incidents found in the AIID, from Tesla crashes to deepfake scams. Focusing on this interplay between relevant parties, we uncover patterns in accountability and social expectations of responsibility. We find that the presence of identifiable responsible parties does not necessarily lead to increased accountability. The likelihood of a response and what it amounts to depends highly on context, including who built the technology, who was harmed, and to what extent. Controversy-rich incidents provide valuable data about societal reactions, including insights into social expectations. Equally informative are cases where controversy is notably absent. This work shows that the AIID's value lies not just in preventing technical failures, but in documenting patterns of harms and of institutional response and social learning around AI incidents. These patterns offer crucial insights for understanding how society adapts to and governs emerging AI technologies.\n[Concepts] Psychology, Business, Social psychology, Public relations, Computer science\n[Cited by 16]",
+      "source": "openalex",
+      "score": 0.16,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 85,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 84.0,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-10-29",
+      "author": "Isabel Richards; Claire Benn; Miri Zilka",
+      "engine": "openalex",
+      "query": "AI incident database taxonomy reported incidents statistics"
+    },
+    {
+      "title": "AI Incident Database Statistics 2026 - Presenc AI",
+      "url": "https://presenc.ai/research/ai-incident-database-statistics-2026",
+      "content": "Comprehensive 2026 statistics from public AI incident databases: total reported incidents, categories, severity, geographic distribution, and trends across the AIID, OECD AI Incidents Monitor, and MIT AI Risk Repository.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 71.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 60.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI Incident Database statistics number of reported AI incidents"
+    },
+    {
+      "title": "MIT AI Incident Tracker",
+      "url": "https://airisk.mit.edu/ai-incident-tracker",
+      "content": "View numbers of reported incidents each year split or filtered by risk domain, entity, timing, harm severity or primary AI purpose. View how incidents in the AI Incident Database are classified using the MIT AI Risk Repository’s causal and domain taxonomies, along with risk levels defined by the EU AI Act.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 63.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 68.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI Incident Database statistics number of reported AI incidents"
+    },
+    {
+      "title": "AI Incident Statistics 2025-2026 - whatsthebigdata.com",
+      "url": "https://whatsthebigdata.com/ai-incident-statistics/",
+      "content": "Oct 7, 2026 · AI Incident Growth and Reporting Trends The number of reported AI-related incidents has grown rapidly in recent years. The AI Incident Database (AIID), one of the most widely used trackers of real-world AI failures and harms, recorded 233 documented incidents in 2024.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 68.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 60.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI Incident Database statistics number of reported AI incidents"
+    },
+    {
+      "title": "AI Incident Tracker — sourced, verified database of reported ...",
+      "url": "https://aiincidenttracker.com/",
+      "content": "3 days ago · A sourced, cross-referenced editorial database of reported AI incidents. Every record verified, hedge-language reviewed, linked to applicable laws, active lawsuits, and compliance vendors.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 76.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 63.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI Incident Database statistics number of reported AI incidents"
+    },
+    {
+      "title": "AI incidents: latest records, yearly trend, risk domains…",
+      "url": "https://aipolicytracker.org/ai-risk/incidents",
+      "content": "Oct 4, 2026 · The latest AI incidents synced from the AI Incident Database, with incidents per year, by MIT risk domain, sector of deployment and country, and a…",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 57.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI Incident Database statistics number of reported AI incidents"
+    },
+    {
+      "title": "AI Safety Statistics 2026: Incidents, Investment Gaps, and ...",
+      "url": "https://axis-intelligence.com/ai-safety-statistics/",
+      "content": "Jul 18, 2026 · The AI Incident Database recorded 362 documented AI failures in 2025, up 55.4% from 233 in 2024, according to the Stanford HAI 2026 AI Index. In the same period, U.S. private AI investment reached $285.9 billion — while dedicated AI safety research spending remained under $100 million annually.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 80.0,
+        "purpose": 70.0,
+        "total": 60.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI Incident Database statistics number of reported AI incidents"
+    }
+  ],
+  "verification": {
+    "query": "AI 事故 数量 统计 数据库 记录",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AI Ethics Issues in Real World: Evidence from AI Incident Database",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.24251/hicss.2023.602",
+            "source_domain": "doi.org",
+            "source_title": "AI Ethics Issues in Real World: Evidence from AI Incident Database",
+            "source_author": "Mengyi Wei; Zhixuan Zhou",
+            "quote": "With the powerful performance of Artificial Intelligence (AI) also comes prevalent ethical issues. Though governments and corporations have curated multiple AI ethics guidelines to curb unethical beha",
+            "reasoning": "",
+            "craap_score": 81.5,
+            "published_date": "2023-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "A taxonomic system for failure cause analysis of open source AI incidents",
+        "evidence": [
+          {
+            "source_url": "http://arxiv.org/abs/2211.07280",
+            "source_domain": "arxiv.org",
+            "source_title": "A taxonomic system for failure cause analysis of open source AI incidents",
+            "source_author": "Nikiforos Pittaras; Sean McGregor",
+            "quote": "While certain industrial sectors (e.g., aviation) have a long history of mandatory incident reporting complete with analytical findings, the practice of artificial intelligence (AI) safety benefits fr",
+            "reasoning": "",
+            "craap_score": 76.2,
+            "published_date": "2022-11-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "AI Incidents: Key Components for a Mandatory Reporting Regime",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.51593/20240023",
+            "source_domain": "doi.org",
+            "source_title": "AI Incidents: Key Components for a Mandatory Reporting Regime",
+            "source_author": "Ren Bin Lee Dixon; Heather Frase",
+            "quote": "This follow-up report builds on the foundational framework presented in the March 2024 CSET issue brief, “An Argument for Hybrid AI Incident Reporting,” by identifying key components of AI incidents t",
+            "reasoning": "",
+            "craap_score": 82.5,
+            "published_date": "2025-01-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "The AI incident disclosure shadow: tracking AI incidents into U.S. securities filings",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3389/frai.2026.1969275",
+            "source_domain": "doi.org",
+            "source_title": "The AI incident disclosure shadow: tracking AI incidents into U.S. securities filings",
+            "source_author": "Samir Chincholikar; Robin Chawla",
+            "quote": "Introduction: Artificial intelligence (AI) systems developed or deployed by public companies are increasingly linked to documented real-world harms, yet whether these AI incidents ever reach investors",
+            "reasoning": "",
+            "craap_score": 84.9,
+            "published_date": "2026-10-21"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "3%; 95% CI 0",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3389/frai.2026.1969275",
+            "source_domain": "doi.org",
+            "source_title": "The AI incident disclosure shadow: tracking AI incidents into U.S. securities filings",
+            "source_author": "Samir Chincholikar; Robin Chawla",
+            "quote": "3%; 95% CI 0",
+            "reasoning": "",
+            "craap_score": 84.9,
+            "published_date": "2026-10-21"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "0% across all robustness specifications",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.3389/frai.2026.1969275",
+            "source_domain": "doi.org",
+            "source_title": "The AI incident disclosure shadow: tracking AI incidents into U.S. securities filings",
+            "source_author": "Samir Chincholikar; Robin Chawla",
+            "quote": "0% across all robustness specifications",
+            "reasoning": "",
+            "craap_score": 84.9,
+            "published_date": "2026-10-21"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Designing Incident Reporting Systems for Harms from General-Purpose AI",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1609/aaai.v40i44.41139",
+            "source_domain": "doi.org",
+            "source_title": "Designing Incident Reporting Systems for Harms from General-Purpose AI",
+            "source_author": "Kevin Wei; Lennart Heim",
+            "quote": "We introduce a conceptual framework and provide considerations for the institutional design of AI incident reporting (IR) systems, i.e., processes for collecting information about safety- and rights-r",
+            "reasoning": "",
+            "craap_score": 83.5,
+            "published_date": "2026-03-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "A pragmatic classification framework for AI incident monitoring",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2604.21412",
+            "source_domain": "arxiv.org",
+            "source_title": "A pragmatic classification framework for AI incident monitoring",
+            "source_author": "Isaak Mengesha; Branwen Owen; Charlie Collins; Tina Wong; Simon Mylius; Peter Slattery; Sean McGregor",
+            "quote": "Incident monitoring can drive safety improvements in high-reliability industries and population-scale technologies, but remains underdeveloped in AI governance. Public databases catalog thousands of A",
+            "reasoning": "",
+            "craap_score": 86.0,
+            "published_date": "2026-04-23"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "When Your AI Becomes a Target: AI Security Incidents and Best Practices",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1609/aaai.v38i21.30347",
+            "source_domain": "doi.org",
+            "source_title": "When Your AI Becomes a Target: AI Security Incidents and Best Practices",
+            "source_author": "Kathrin Grosse; Lukas Bieringer; Tarek R. Besold; Battista Biggio; Alexandre Alahi",
+            "quote": "In contrast to vast academic efforts to study AI security, few real-world reports of AI security incidents exist. Released incidents prevent a thorough investigation of the attackers' motives, as cruc",
+            "reasoning": "",
+            "craap_score": 83.2,
+            "published_date": "2024-03-24"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "From Incidents to Insights: Patterns of Responsibility following AI Harms",
+        "evidence": [
+          {
+            "source_url": "https://doi.org/10.1145/3757887.3763018",
+            "source_domain": "doi.org",
+            "source_title": "From Incidents to Insights: Patterns of Responsibility following AI Harms",
+            "source_author": "Isabel Richards; Claire Benn; Miri Zilka",
+            "quote": "The AI Incident Database was inspired by aviation safety databases, which enable collective learning from failures to prevent future incidents. The database documents hundreds of AI failures, collecte",
+            "reasoning": "",
+            "craap_score": 84.0,
+            "published_date": "2025-10-29"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "AI Incident Database Statistics 2026 - Presenc AI",
+        "evidence": [
+          {
+            "source_url": "https://presenc.ai/research/ai-incident-database-statistics-2026",
+            "source_domain": "presenc.ai",
+            "source_title": "AI Incident Database Statistics 2026 - Presenc AI",
+            "source_author": "",
+            "quote": "Comprehensive 2026 statistics from public AI incident databases: total reported incidents, categories, severity, geographic distribution, and trends across the AIID, OECD AI Incidents Monitor, and MIT",
+            "reasoning": "",
+            "craap_score": 60.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "MIT AI Incident Tracker",
+        "evidence": [
+          {
+            "source_url": "https://airisk.mit.edu/ai-incident-tracker",
+            "source_domain": "mit.edu",
+            "source_title": "MIT AI Incident Tracker",
+            "source_author": "",
+            "quote": "View numbers of reported incidents each year split or filtered by risk domain, entity, timing, harm severity or primary AI purpose. View how incidents in the AI Incident Database are classified using ",
+            "reasoning": "",
+            "craap_score": 68.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "AI Incident Statistics 2025-2026 - whatsthebigdata.com",
+        "evidence": [
+          {
+            "source_url": "https://whatsthebigdata.com/ai-incident-statistics/",
+            "source_domain": "whatsthebigdata.com",
+            "source_title": "AI Incident Statistics 2025-2026 - whatsthebigdata.com",
+            "source_author": "",
+            "quote": "Oct 7, 2026 · AI Incident Growth and Reporting Trends The number of reported AI-related incidents has grown rapidly in recent years. The AI Incident Database (AIID), one of the most widely used tracke",
+            "reasoning": "",
+            "craap_score": 60.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "AI Incident Tracker — sourced, verified database of reported ...",
+        "evidence": [
+          {
+            "source_url": "https://aiincidenttracker.com/",
+            "source_domain": "aiincidenttracker.com",
+            "source_title": "AI Incident Tracker — sourced, verified database of reported ...",
+            "source_author": "",
+            "quote": "3 days ago · A sourced, cross-referenced editorial database of reported AI incidents. Every record verified, hedge-language reviewed, linked to applicable laws, active lawsuits, and compliance vendors",
+            "reasoning": "",
+            "craap_score": 63.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "AI incidents: latest records, yearly trend, risk domains…",
+        "evidence": [
+          {
+            "source_url": "https://aipolicytracker.org/ai-risk/incidents",
+            "source_domain": "aipolicytracker.org",
+            "source_title": "AI incidents: latest records, yearly trend, risk domains…",
+            "source_author": "",
+            "quote": "Oct 4, 2026 · The latest AI incidents synced from the AI Incident Database, with incidents per year, by MIT risk domain, sector of deployment and country, and a…",
+            "reasoning": "",
+            "craap_score": 57.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "AI Safety Statistics 2026: Incidents, Investment Gaps, and ...",
+        "evidence": [
+          {
+            "source_url": "https://axis-intelligence.com/ai-safety-statistics/",
+            "source_domain": "axis-intelligence.com",
+            "source_title": "AI Safety Statistics 2026: Incidents, Investment Gaps, and ...",
+            "source_author": "",
+            "quote": "Jul 18, 2026 · The AI Incident Database recorded 362 documented AI failures in 2025, up 55.4% from 233 in 2024, according to the Stanford HAI 2026 AI Index. In the same period, U.S. private AI investm",
+            "reasoning": "",
+            "craap_score": 60.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "4% from 233 in 2024, according to the Stanford HAI 2026 AI Index",
+        "evidence": [
+          {
+            "source_url": "https://axis-intelligence.com/ai-safety-statistics/",
+            "source_domain": "axis-intelligence.com",
+            "source_title": "AI Safety Statistics 2026: Incidents, Investment Gaps, and ...",
+            "source_author": "",
+            "quote": "4% from 233 in 2024, according to the Stanford HAI 2026 AI Index",
+            "reasoning": "",
+            "craap_score": 60.4,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 14,
+    "total_claims": 17,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-13T00:11:19.513106"
+  },
+  "reflections": [],
+  "used_engines": [
+    "openalex",
+    "sogou-zhihu",
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

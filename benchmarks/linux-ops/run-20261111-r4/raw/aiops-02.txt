@@ -1,0 +1,6 @@
+# channel=webfetch # retrieved=2026-11-12 # url=https://www.elastic.co/observability/aiops
+page: Elastic Observability - AIOps (vendor official page)
+verbatim quotes extracted:
+- "Automatically detect issues, take recommended actions, and resolve problems faster with machine learning (ML) and generative AI."
+- "Elastic has over 100 out-of-the-box anomaly detection jobs, which automatically learn trends, periodicity, and baseline behavior"
+- "Elastic APM uses machine learning to automatically correlate symptoms to possible causes by surfacing the outliers"

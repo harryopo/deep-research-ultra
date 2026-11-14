@@ -1,0 +1,335 @@
+{
+  "query": "agent 基准测试 准确率 评测 数据",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+      "url": "https://arxiv.org/abs/2609.21267v1",
+      "content": "Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of thousands of monthly active users and report first-hand deployment experience. Using 574 historical runs of the production benchmark, split chronologically into calibration and held-out periods, we compare random sampling, historical caching, fixed representative subsets, and IRT-based adaptive testing. The results show that multidimensional 2PL adaptive testing achieves the best overall score fidelity: executing 200 questions, 38.5% of a full run, yields 1.03 pp of MAE. We nevertheless deployed difficulty-stratified fixed subsets because of their operational simplicity, and show they transfer without recalibration to five other agent families and remain stable across calibration windows as short as one day. Drawing on this deployment experience, we report practical recommendations for recurring production-agent evaluation.\n[Comment] A study of efficient recurring evaluation of a production LLM agent based on real-world historical data\n[Categories] cs.AI\n[PDF] https://arxiv.org/pdf/2609.21267v1\n[HTML] https://arxiv.org/abs/2609.21267v1\n[LaTeX] https://arxiv.org/e-print/2609.21267",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 95.0,
+        "purpose": 70.0,
+        "total": 93.8,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-09-18",
+      "author": "Yining She; Lei Lin",
+      "engine": "arxiv-fulltext",
+      "query": "benchmark evaluation LLM agent DevOps accuracy"
+    },
+    {
+      "title": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema",
+      "url": "https://arxiv.org/abs/2605.21404v1",
+      "content": "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt. We designed a small audit schema (five fields: benchmark identity, harness specification, inference settings, cost reporting, failure breakdown), wrote a scoring codebook with the boundary cases we hit during pilot scoring, applied it to twelve canonical papers (eight agent, four classical static), and recorded what we saw. We score the disclosure of an agent run, not its correctness, and make no claim that disclosure implies a trustworthy result. The mean audit score across the eight agent-benchmark papers is 0.38 (out of 1.0), and across the four classical static benchmarks 0.66; the largest gap is on cost (none of the eight agent benchmark papers disclose inference cost in any form) and on harness specification (none fully disclose a content-addressed container image of the evaluation environment). We release the schema as a JSON Schema file, the codebook as a Markdown document, and the raw scoring sheet as a CSV. The scoring was performed by a single auditor in one pass; a multi-rater audit is the natural next step, and we discuss what we think it would change.\n[Comment] Pilot audit of 12 LLM agent benchmark papers; schema, codebook, and per-paper scoring sheet released. Submission to IEEE Big Data 2026\n[Categories] cs.LG\n[PDF] https://arxiv.org/pdf/2605.21404v1\n[HTML] https://arxiv.org/abs/2605.21404v1\n[LaTeX] https://arxiv.org/e-print/2605.21404",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 59.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 90.0,
+        "purpose": 70.0,
+        "total": 90.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-20",
+      "author": "Mahdi Naser Moghadasi; Faezeh Ghaderi",
+      "engine": "arxiv-fulltext",
+      "query": "benchmark evaluation LLM agent DevOps accuracy"
+    },
+    {
+      "title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+      "url": "https://arxiv.org/abs/2605.18805v2",
+      "content": "LLM recommender agents increasingly produce structured reports: sets of items accompanied by natural-language justifications. Yet existing benchmarks often focus on reranking small candidate sets or judging reports primarily by semantic plausibility, providing limited support for evaluating and training agents based on set-level utility. We introduce Recommender Atlas (Agentic Tasks for Learning and Assessment in Shopping), or RecoAtlas, a benchmark and reinforcement learning environment grounded in user behavior. RecoAtlas provides a shopping toolkit for product retrieval, complementarity, and diversity. Given a shopping query, an agent uses these tools to generate a structured recommendation report. Behavioral reference sets support exact-recovery evaluation and the training of a learned bundle-level reward that supplies feedback for policy optimization with RL. Its controlled tool environment exposes agents to semantic and behavior-aligned tools, enabling systematic analysis of how LLM reasoning, tool signals, and tool-use policies contribute to performance. Across controlled experiments, performance scales with model capacity and test-time compute, and improves with stronger tools, while semantic plausibility does not necessarily translate into behavior-grounded utility. RecoAtlas provides a foundation for training and evaluating shopping assistants to move beyond semantic plausibility toward coherent, behaviorally grounded recommendation sets.\n[Comment] Benchmark on Tool-Augmented LLM Recommendation Agents\n[Categories] cs.IR\n[PDF] https://arxiv.org/pdf/2605.18805v2\n[HTML] https://arxiv.org/abs/2605.18805v2\n[LaTeX] https://arxiv.org/e-print/2605.18805",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 59.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 90.0,
+        "purpose": 80.0,
+        "total": 91.7,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-05-11",
+      "author": "Imad Aouali; Flavian Vasile; Clijo Jose; Otmane Sakhi; Alexandre Gilotte; Benjamin Heymann",
+      "engine": "arxiv-fulltext",
+      "query": "benchmark evaluation LLM agent DevOps accuracy"
+    },
+    {
+      "title": "EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents",
+      "url": "https://arxiv.org/abs/2608.05519v1",
+      "content": "Agent benchmarks usually measure task completion and treat resource use as an auxiliary statistic. In deployment, however, the choice among a local lookup, broad search, composite research tool, stronger model, or human escalation is part of the task itself. We introduce EcoAgent-Bench, in which every task specifies priced actions and an explicit budget. Its 304 real-derived tasks span five families adapted from GAIA, HotpotQA, and MuSiQue, and test four decisions: avoiding unnecessary escalation, escalating when local evidence is insufficient, selecting a model tier, and stopping on unsupported premises. We evaluate seven LLM agents in tool-API and workspace-CLI settings, together with four oracle scripted controls. Micro-averaged accuracy rewards one-sided policies: always-escalate controls achieve high micro success while failing save-oriented tasks. We therefore also report an economic-consistency score (the worse of accuracy on upgrade-oriented and save-oriented family groups) which exposes this failure. Tool-API agents attain only 3.9-24.0% micro strict success (at most 7.3% economic consistency), often either stopping before warranted escalation or overspending on cheap tasks. A threshold-crossing budget sweep changes GPT-5.4's escalation rate from 0% to only 3%. These results show that completion under a budget and economical action selection are distinct properties. We release the task bundle, transformation pipeline, frozen evaluation environments, and integrity-bound result artifacts needed to study both.\n[Comment] 8 pages, 3 figures, 4 tables. Benchmark, dataset (304 budget-conditioned agent tasks), and evaluation harness; artifacts to be released\n[Categories] cs.AI\n[PDF] https://arxiv.org/pdf/2608.05519v1\n[HTML] https://arxiv.org/abs/2608.05519v1\n[LaTeX] https://arxiv.org/e-print/2608.05519",
+      "source": "arxiv",
+      "score": 0.5,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 55.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 100,
+        "accuracy": 100,
+        "purpose": 70.0,
+        "total": 91.5,
+        "grade": "high",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2026-08-06",
+      "author": "Jie Wu; Ming Gong; Feixiang Cheng; Qinqin Zhao",
+      "engine": "arxiv-fulltext",
+      "query": "benchmark evaluation LLM agent DevOps accuracy"
+    },
+    {
+      "title": "ibm-client-engineering/output-drift-financial-llms (⭐20)",
+      "url": "https://github.com/ibm-client-engineering/output-drift-financial-llms",
+      "content": "Reproducible benchmarks for LLM output drift and agent replay in financial operations: DFAH-Bench, the installable dfah package, and a hands-on workshop.\n[Stars] 20\n[Forks] 4\n[Language] Python\n[License] MIT\n[Topics] agent-evaluation, ai-agents, benchmark, evaluation, financial-ai\n[Pushed] 2026-10-30",
+      "source": "github-deep-search",
+      "score": 20.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 73.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2025-11-02",
+      "author": "ibm-client-engineering",
+      "engine": "github-deep-search",
+      "query": "benchmark operations evaluation"
+    }
+  ],
+  "verification": {
+    "query": "agent 基准测试 准确率 评测 数据",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.21267v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+            "source_author": "Yining She; Lei Lin",
+            "quote": "Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of t",
+            "reasoning": "",
+            "craap_score": 93.8,
+            "published_date": "2026-09-18"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "5% of a full run, yields 1",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2609.21267v1",
+            "source_domain": "arxiv.org",
+            "source_title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+            "source_author": "Yining She; Lei Lin",
+            "quote": "5% of a full run, yields 1",
+            "reasoning": "",
+            "craap_score": 93.8,
+            "published_date": "2026-09-18"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2605.21404v1",
+            "source_domain": "arxiv.org",
+            "source_title": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema",
+            "source_author": "Mahdi Naser Moghadasi; Faezeh Ghaderi",
+            "quote": "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustrati",
+            "reasoning": "",
+            "craap_score": 90.7,
+            "published_date": "2026-05-20"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2605.18805v2",
+            "source_domain": "arxiv.org",
+            "source_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+            "source_author": "Imad Aouali; Flavian Vasile; Clijo Jose; Otmane Sakhi; Alexandre Gilotte; Benjamin Heymann",
+            "quote": "LLM recommender agents increasingly produce structured reports: sets of items accompanied by natural-language justifications. Yet existing benchmarks often focus on reranking small candidate sets or j",
+            "reasoning": "",
+            "craap_score": 91.7,
+            "published_date": "2026-05-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2608.05519v1",
+            "source_domain": "arxiv.org",
+            "source_title": "EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents",
+            "source_author": "Jie Wu; Ming Gong; Feixiang Cheng; Qinqin Zhao",
+            "quote": "Agent benchmarks usually measure task completion and treat resource use as an auxiliary statistic. In deployment, however, the choice among a local lookup, broad search, composite research tool, stron",
+            "reasoning": "",
+            "craap_score": 91.5,
+            "published_date": "2026-08-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "0% micro strict success (at most 7",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2608.05519v1",
+            "source_domain": "arxiv.org",
+            "source_title": "EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents",
+            "source_author": "Jie Wu; Ming Gong; Feixiang Cheng; Qinqin Zhao",
+            "quote": "0% micro strict success (at most 7",
+            "reasoning": "",
+            "craap_score": 91.5,
+            "published_date": "2026-08-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "3% economic consistency), often either stopping before warranted escalation or overspending on cheap tasks",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2608.05519v1",
+            "source_domain": "arxiv.org",
+            "source_title": "EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents",
+            "source_author": "Jie Wu; Ming Gong; Feixiang Cheng; Qinqin Zhao",
+            "quote": "3% economic consistency), often either stopping before warranted escalation or overspending on cheap tasks",
+            "reasoning": "",
+            "craap_score": 91.5,
+            "published_date": "2026-08-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "4's escalation rate from 0% to only 3%",
+        "evidence": [
+          {
+            "source_url": "https://arxiv.org/abs/2608.05519v1",
+            "source_domain": "arxiv.org",
+            "source_title": "EcoAgent-Bench: Evaluating Economic Decision-Making in Budget-Constrained LLM Agents",
+            "source_author": "Jie Wu; Ming Gong; Feixiang Cheng; Qinqin Zhao",
+            "quote": "4's escalation rate from 0% to only 3%",
+            "reasoning": "",
+            "craap_score": 91.5,
+            "published_date": "2026-08-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "ibm-client-engineering/output-drift-financial-llms (⭐20)",
+        "evidence": [
+          {
+            "source_url": "https://github.com/ibm-client-engineering/output-drift-financial-llms",
+            "source_domain": "github.com",
+            "source_title": "ibm-client-engineering/output-drift-financial-llms (⭐20)",
+            "source_author": "ibm-client-engineering",
+            "quote": "Reproducible benchmarks for LLM output drift and agent replay in financial operations: DFAH-Bench, the installable dfah package, and a hands-on workshop.\n[Stars] 20\n[Forks] 4\n[Language] Python\n[Licens",
+            "reasoning": "",
+            "craap_score": 73.2,
+            "published_date": "2025-11-02"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 5,
+    "total_claims": 9,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-11T08:47:43.876923"
+  },
+  "reflections": [],
+  "used_engines": [
+    "arxiv-fulltext",
+    "github-deep-search"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}
