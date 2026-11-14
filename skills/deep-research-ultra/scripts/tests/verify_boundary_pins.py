@@ -105,12 +105,12 @@ CLAIMED = [
     ("research.py", 412, "compare", ">"),        # _relevance(r) >= min_relevance
     ("research.py", 422, "const", "6"),          # min(target_count, 5)
     ("research.py", 423, "compare", ">"),        # len(strong) >= needed
-    ("research.py", 845, "not", ""),             # elif not auto_claim
+    ("research.py", 855, "not", ""),             # elif not auto_claim
     # cmd_search 里的两道门：要真跑一遍检索流程才观察得到（夹具见测试文件）
-    ("research.py", 1189, "compare", ">="),       # args.min_score > 0
-    ("research.py", 1191, "compare", ">"),       # craap_score['total'] >= min_score
-    ("research.py", 1724, "compare", ">="),      # len(content) > 500
-    ("research.py", 1724, "const", "501"),       # content[:500]
+    ("research.py", 1200, "compare", ">="),       # args.min_score > 0
+    ("research.py", 1202, "compare", ">"),       # craap_score['total'] >= min_score
+    ("research.py", 1735, "compare", ">="),      # len(content) > 500
+    ("research.py", 1735, "const", "501"),       # content[:500]
     ("ledger.py", 1001, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
     ("ledger.py", 1001, "boolop", "and"),         # ... or ... -> and
     ("ledger.py", 1460, "compare", ">="),        # len(val) > 1 -> >= 1
@@ -139,9 +139,9 @@ CLAIMED = [
     # 也就是说：**边界清单有分母，随机抽样没有；两者互补，不是替代。**
     # 逐条实测过的可观察差异见 test_v688_boundary_pins.py 第十七节。
     ("research.py", 606, "boolop", "and"),    # goal=args.goal or ''  -> and
-    ("research.py", 1099, "compare", "in"),   # name not in explicit_sources -> in
-    ("research.py", 1131, "compare", "in"),   # 同上（降级链那份拷贝）
-    ("research.py", 1250, "compare", "is"),   # ledger is not None -> is None
+    ("research.py", 1110, "compare", "in"),   # name not in explicit_sources -> in
+    ("research.py", 1142, "compare", "in"),   # 同上（降级链那份拷贝）
+    ("research.py", 1261, "compare", "is"),   # ledger is not None -> is None
     ("ledger.py", 587, "const", "3"),         # max_retries=2 -> 3
     ("ledger.py", 1045, "boolop", "or"),      # type=='source' and claim_id -> or
 ]
@@ -173,7 +173,7 @@ EQUIVALENT = [
     # 而 `Reflector(max_rounds=0)` 构造本身没有副作用（实测可构造）。
     # 跑三次 cmd_search（rr=0/1/2）归一化时间戳后逐字节比对：**全部相同**。
     # 那一圈唯一的输出差异是报告里的「生成时间」，那是墙钟不是行为。
-    ("research.py", 1237, "compare", ">=",
+    ("research.py", 1248, "compare", ">=",
      "`args.reflect_rounds > 0` → `>= 0`：进分支但 range(1,1) 空转，"
      "Reflector(max_rounds=0) 无副作用；rr=0/1/2 三次实跑归一化时间戳后逐字节相同。"),
     # tier.py L135 `if len(parts) >= 2` 的两条：扫 13 个主机全部不变。
@@ -194,7 +194,7 @@ EQUIVALENT = [
     # **两版都会 mkdir**。副本上实测：PARENT_EXISTS/FILE_EXISTS 两边都是 True。
     # 这一条长得极像缺口 —— 它就是为了补目录才写的那半句 —— 但补目录这半个意图
     # 在两版里都实现了。
-    ("research.py", 743, "boolop", "or",
+    ("research.py", 753, "boolop", "or",
      "`p.parent and not p.parent.exists()` → `or`：Path 没有 __bool__/__len__，"
      "`bool(p.parent)` 恒为 True，`or` 短路在第一个操作数，"
      "`p.parent.exists()` 根本不求值 —— 两版都会 mkdir。副本实测输出目录与文件两侧都建成。"),
@@ -375,20 +375,20 @@ PIN_ANCHORS = {
     ('research.py', 422): 'needed = max(1, min(target_count, 5))',
     ('research.py', 423): 'if len(strong) >= needed:',
     ('research.py', 606): "goal=args.goal or '',",
-    ('research.py', 743): 'if p.parent and not p.parent.exists():',
-    ('research.py', 845): 'elif not auto_claim:',
+    ('research.py', 753): 'if p.parent and not p.parent.exists():',
+    ('research.py', 855): 'elif not auto_claim:',
     # ⚠️ 1084 与 1114 是**同一行代码的两份拷贝**，指纹必然相同。
     #   `test_anchors_are_actually_distinctive_enough` 判的是
     #   「命中多行且不含自己」才报错，两行都在 hits 里所以放过 —— 这是对的：
     #   锚点在这里的作用是「别漂到别的算子上」，而这两行本来就该一起动。
     #   （v6.110 并入 dr-016 后整体 +6；尾段函数体另有 +53）
-    ('research.py', 1099): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 1131): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 1189): 'if args.min_score > 0:',
-    ('research.py', 1191): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
-    ('research.py', 1237): 'if args.reflect_rounds > 0 and plan:',
-    ('research.py', 1250): 'if ledger is not None:',
-    ('research.py', 1724): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
+    ('research.py', 1110): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 1142): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 1200): 'if args.min_score > 0:',
+    ('research.py', 1202): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
+    ('research.py', 1248): 'if args.reflect_rounds > 0 and plan:',
+    ('research.py', 1261): 'if ledger is not None:',
+    ('research.py', 1735): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
     ('score.py', 398): 'if years_ago <= 0:',
     ('score.py', 400): 'elif years_ago == 1:',
     ('score.py', 402): 'elif years_ago == 2:',

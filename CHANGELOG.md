@@ -5,6 +5,38 @@
 
 ---
 
+## v6.122.0（2026-11-14）— Token 优化：命令预生成 + --facet 参数 + 缓存 key 扩展
+
+**背景**：Token 优化调研（[docs/dev/token-optimization-调研报告.md](docs/dev/token-optimization-调研报告.md)）
+四组 WebSearch 发现：SMAS 论文降 36-39%、Anthropic 多 Agent 贵 15 倍、prompt caching 降 90%、
+多模型路由降 60-80%。本轮实施层级 2 的第一项（命令预生成）+ --facet 参数 + 缓存 key 扩展。
+
+### ①--plan-only 回执升级为可执行命令
+
+此前回执只列出分类型查询词——子 Agent 收到后仍需 LLM 推理"怎么拼 research.py 命令"。
+本轮升级为：每个 facet 追加**可直接复制执行的完整命令行**（含 --facet 标记），子 Agent
+逐条 subprocess.run() 即可——检索环节的 LLM 推理 token 从"思考怎么搜"降为"执行已生成的命令"。
+
+### ②--facet 参数（research.py 新增）
+
+X-D18 分类型查询标记——进缓存 key 使不同 facet 不串缓存。子 Agent 分片 scope 标注用。
+
+### ③缓存 key 扩展
+
+cache_key 新增 search_depth/time_range/facet 三个维度——不同深度/时间窗/查询类型的结果集不同。
+
+### 全量 1534 项不变。
+
+---
+
+## v6.121.0（2026-11-06）— R3 收口 + 研究范式入库 + QUERY_FACETS 加 evaluation 类
+
+R3 基准（run-20261111-r3，75 claim 盖章 81be90266f993dc9）收口。三方向 WebSearch 搜索
+最新研究范式→新建 references/research-paradigms-2026.md。QUERY_FACETS 加 evaluation 类。
+session_id resolve 回归修复（R3 init 当场抓到）。
+
+---
+
 ## v6.120.0（2026-11-06）— X-D18 消费端 + X-D19 A 方案 + 缓存 key 补全
 
 **背景**：v6.119 生成了 query_facets 但派单消费端没接——"生成+展示有了，子 Agent
