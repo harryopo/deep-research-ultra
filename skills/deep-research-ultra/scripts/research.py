@@ -725,12 +725,22 @@ def cmd_plan_only(args, registry):
         print(f"    {i}. {q}")
         # v6.119（X-D18）：分类型查询扇出展示——验收标准"计划里能看到每个子问题的
         # 3~5 条分类型查询词"。子 Agent 派单时按 facets 逐类发查询（B9 通道各自存档）。
+        # v6.122：升级为**可执行命令**——子 Agent 收到后逐条 subprocess.run() 即可，
+        # 不需要 LLM 推理"怎么搜"（token 优化：命令预生成替代推理）。
         leaf = next((n for n in plan.get_all_questions()
                      if n.question == q and n.query_facets), None)
         if leaf:
             for f in leaf.query_facets:
                 print(f"       [{f['facet']}] {f['query']}"
                       f"  （治：{f['cures']}）")
+            print(f"       📋 可执行命令（Lead 复制到派单任务书，子 Agent 逐条执行）：")
+            for f in leaf.query_facets:
+                engs = 'duckduckgo,baidu-serp'  # 默认推荐引擎；Lead 按维度替换
+                print(f'       python "${{SKILL_DIR}}/scripts/research.py" "{f["query"]}"'
+                      f' --no-cache --format json --no-plan'
+                      f' --sources {engs} --facet {f["facet"]}'
+                      f' --source-query "duckduckgo={f["query"]}"'
+                      f' --source-query "baidu-serp={f["query"]}"')
     if plan.dropped_dimensions:
         # 丢弃告警原先只在 stderr：Lead 只看 stdout（或 `| tail`）就会以为维度齐了
         print(f"  ⚠️ 被档位上限丢弃的维度（{len(plan.dropped_dimensions)} 个）："
@@ -936,6 +946,7 @@ def cmd_search(args, registry):
         # 不同，复用会串；include_raw_content 默认 True 后同理
         search_depth=getattr(args, 'search_depth', 'basic'),
         time_range=getattr(args, 'time_range', '') or None,
+        facet=getattr(args, 'facet', '') or None,
         # 专用查询词变了就是另一次检索，不得复用上一跑的缓存
         source_queries=';'.join(f'{k}={v}' for k, v in sorted(source_queries.items())),
     )
@@ -1807,6 +1818,9 @@ v3 兼容（自动降级到 Layer 4）:
                              '英文学术库（arxiv/openalex/semantic-scholar）给英文词，'
                              '国内平台（baidu-xueshu/sogou-weixin）给中文词——'
                              '相关性打分按字面词覆盖算，跨语言必然判成噪声')
+    parser.add_argument('--facet', default='',
+                        help='X-D18 分类型查询标记（fact/data/counter/evaluation/fresh/primary）'
+                             '——进缓存 key 使不同 facet 不串缓存，子 Agent 分片 scope 标注用')
     parser.add_argument('--all', '-a', action='store_true',
                         help='搜索所有可用引擎（聚合模式）')
     parser.add_argument('--no-plan', action='store_true',
