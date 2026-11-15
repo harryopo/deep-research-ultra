@@ -39,7 +39,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import List, Optional
 
@@ -933,7 +933,7 @@ def cmd_search(args, registry):
 
     # 1. 缓存检查（v6.3：key 含 ledger/effort/breadth/perspectives/reflect 参数，
     #    防止带账本的二跑命中旧缓存导致账本为空）
-    cache = LRUCache()
+    cache = LRUCache(ttl=timedelta(hours=getattr(args, 'cache_ttl', 1)))
     source_queries = _parse_source_queries(getattr(args, 'source_query', None))
     cache_key = LRUCache.make_key(
         args.query, sources=args.sources,
@@ -1862,6 +1862,11 @@ v3 兼容（自动降级到 Layer 4）:
     # 缓存
     parser.add_argument('--no-cache', action='store_true',
                         help='禁用缓存')
+    # v6.124（跨轮缓存）：同主题跨轮调研可延长缓存 TTL 省钱——
+    # 搜索结果 7 天内通常不会变（除非跟踪实时事件）
+    parser.add_argument('--cache-ttl', type=int, default=1, metavar='HOURS',
+                        help='缓存生存时间（小时），默认 1；同主题跨轮调研可设 168（7 天）省钱——'
+                             '搜索结果一周内通常不变（X-D18 同主题跨轮复用）')
 
     # 工具命令
     parser.add_argument('--mcp-check', action='store_true',

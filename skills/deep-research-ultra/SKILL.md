@@ -480,7 +480,7 @@ raw 存档: {session_dir}/raw/ ｜ 临时目录: {session_dir}/scratch/
 
 【任务：四步】
 1) 检索：python "{SKILL_DIR}/scripts/research.py" "{subtopic}" --no-cache --format json --no-plan --sources {engines} --source-query "引擎=检索词"...
-   **按 plan 的 query_facets 逐类发查询**（X-D18 广度第二维）：[counter]/[data]/[fresh]/[primary] 各发一次（类型化非同义改写，证据互补——只搜主查询会漏反方/量化/一手文档面；--plan-only 回执可查）。引擎 0 结果 → 用备选词重试一次 → 仍 0 用宿主 WebSearch 补位并注明；不许写"无资料"
+   **按 plan 的 query_facets 逐类发查询**（X-D18 广度第二维）：[counter]/[data]/[fresh]/[primary] 各发一次（类型化非同义改写，证据互补——只搜主查询会漏反方/量化/一手文档面；--plan-only 回执可查）。引擎 0 结果 → 用备选词重试一次 → 仍 0 用宿主 WebSearch 补位并注明；不许写"无资料"。**同主题跨轮省钱**：同主题调研搜索结果一周内通常不变，去掉 --no-cache 并加 --cache-ttl 168（7 天）——缓存命中时跳过网络请求，token 省 40-60%
 2) 筛选：挑 6~12 条最硬的证据（挑不动就少写——30 条/维度时 Lead 无法逐字回验，
    覆盖率分母虚高）。每条：绝对 URL 可点回；直接引用用『』（内禁省略号，术语
    强调用〔〕）；数字标【原文】/【摘要】/【未复核】（未复核只进待办不进结论）；
