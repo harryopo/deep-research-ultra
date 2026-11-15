@@ -5,7 +5,23 @@
 
 ---
 
-## v6.123.0（2026-11-14）— X-D18 扇出自动裁剪：generate_query_facets 内置维度关键词判断
+## v6.124.0（2026-11-14）— --cache-ttl 参数（跨轮缓存省钱）+ SKILL.md 缓存省钱说明
+
+**背景**：Token 优化调研发现"同主题跨轮调研如果接受缓存复用，token 可省 40-60%"
+——但派单模板显式 --no-cache 且 DEFAULT_TTL 仅 1 小时，跨轮缓存天然失效。
+
+### ①--cache-ttl 参数（research.py 新增）
+
+搜索结果一周内通常不会变（除非跟踪实时事件）——同主题跨轮调研可设
+`--cache-ttl 168`（7 天）省钱。LRUCache 实例化时用 `timedelta(hours=args.cache_ttl)`。
+
+### ②SKILL.md 派单模板加缓存省钱说明
+
+子 Agent 指令第 1 步检索后追加"同主题跨轮省钱"说明——同主题调研去掉 --no-cache
+并加 --cache-ttl 168，缓存命中时跳过网络请求。
+
+### 全量 1540 项不变（改动由既有测试族覆盖）。
+（2026-11-14）— X-D18 扇出自动裁剪：generate_query_facets 内置维度关键词判断
 
 **背景**：R4 实测发现某些 facet 类查询在特定维度下是无效检索（trends 的 counter 类
 命中极少增量、adoption 的 evaluation 类不需要）——白花 token。修法：**让
