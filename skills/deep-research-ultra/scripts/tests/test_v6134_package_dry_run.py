@@ -21,6 +21,8 @@ import sys
 import tokenize
 from pathlib import Path
 
+import pytest
+
 S = Path(__file__).resolve().parents[1]
 if str(S) not in sys.path:
     sys.path.insert(0, str(S))
@@ -30,8 +32,20 @@ import package_release as PR  # noqa: E402
 PROBE = "v0.0.0-dryrun-probe"
 
 
+def _require_git():
+    """这个话题本身依赖 git：`--dry-run` 也要跑 `git archive HEAD`。
+
+    包里（`git archive` 产物）没有 `.git`，这两条必然失败 —— 那不是缺陷，
+    是环境不成立。用项目已有的守卫措辞，别新增理由（否则 skip 对账会判
+    「无法解释的 skip」）。
+    """
+    if not (PR.REPO / ".git").exists():
+        pytest.skip("需要 git 检出（dry-run 靠 git archive HEAD 造包）；包里没有 .git")
+
+
 def test_dry_run_exits_clean_and_writes_no_zip():
     """不崩、不落盘 —— 崩掉的分支会在这里以非零退出码或 Traceback 暴露。"""
+    _require_git()
     probe = PR.DIST / ("deep-research-ultra-%s.candidate.zip" % PROBE)
     assert not probe.exists(), "探针包名撞上了真实产物，换个版本号"
 
@@ -49,6 +63,7 @@ def test_dry_run_exits_clean_and_writes_no_zip():
 
 def test_dry_run_reaches_the_content_checks():
     """「不崩」还不够 —— 它必须真的走到结构与内容核对那一屏。"""
+    _require_git()
     r = subprocess.run(
         [sys.executable, "-X", "utf8", str(Path(PR.__file__)), "--version", PROBE,
          "--dry-run"],
