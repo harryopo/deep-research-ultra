@@ -247,6 +247,11 @@ PROVENANCE = {
     # coverage 旧 1.00 → 新 0.00、读回后能遍历 3 个节点），复算入口是
     # analysis/mece.py —— 秒级、全离线。
     "v6.107.0": [SCRIPTS / "analysis" / "mece.py"],
+    # v6.136 的数字是**打包线的实测**：包内 1571 过 / 0 挂 / 9 跳、仓库侧 1581 项、
+    # 5 处计数位点对齐。仓库侧计数由 sync_test_counts.py 自量（--write 落盘），
+    # 包内那份由 package_release.py 的「包内验证 + 安装布局验证」跑出来。
+    # 两个入口都要跑几分钟到十几分钟，所以这道门只核对脚本在库，不每跑一次门就跑一次包。
+    "v6.136.0": [SCRIPTS / "sync_test_counts.py", SCRIPTS / "package_release.py"],
 }
 
 # 豁免：同样是实测数字，但**不需要**分析脚本 —— 必须在代码里写清理由，
