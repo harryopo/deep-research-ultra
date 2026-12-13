@@ -120,6 +120,8 @@ ZHIHU_PAGE = '''
 
 def test_zhihu_日期从结果块进字段(monkeypatch):
     monkeypatch.setattr(cn, '_http_get', lambda *a, **k: _page(ZHIHU_PAGE))
+    # v6.132：转链展开用 curl_cffi 直连（绕过 _http_get patch）——解析测试不测网络，展开环节一并 patch
+    monkeypatch.setattr(cn, '_sogou_expand_links', lambda results, *a, **k: results)
     r = (cn.SogouZhihuEngine().search('大模型 部署', max_results=3) or [])[0]
     assert r.published_date == '2024-12-10', r.published_date
     assert '卡价与并发' in r.content, r.content

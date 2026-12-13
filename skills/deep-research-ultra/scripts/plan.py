@@ -112,13 +112,28 @@ def resolve_preset_key(effort: Optional[str] = None,
 # X-D20：算子（site:/filetype:）只在 primary 类使用——一条查询最多 1 个算子，
 # 其余类加了会过度收窄导致 0 结果。
 # ---------------------------------------------------------------------------
+_STOPWORDS = ('与', '的', '及', '和')
+
+
+def _refine_query(text: str) -> str:
+    """v6.132：查询词虚词压缩——连接词（与/的/及/和）替换为空格、连续空格合一。
+
+    R6/R7 实证：查询词 >28 字会被搜索引擎关键词稀释跑题；虚词是唯一可确定性
+    压缩的部分（实词删除会破坏语义与主题锚）。后缀另在 QUERY_FACETS 内精简。
+    """
+    out = text
+    for w in _STOPWORDS:
+        out = out.replace(w, ' ')
+    return ' '.join(out.split())
+
+
 QUERY_FACETS = {
-    'fact':    {'suffix': '原理 是什么 机制',                     'cures': '基础面'},
-    'data':    {'suffix': '占比 排名 基准测试 数据',              'cures': '缺量化'},
+    'fact':    {'suffix': '原理 机制',                           'cures': '基础面'},   # v6.132："是什么"是口语填充（精炼实证）
+    'data':    {'suffix': '占比 排名 数据',                     'cures': '缺量化'},   # v6.132："基准测试"与 evaluation 的"基准"重叠
     'counter': {'suffix': '失败 缺陷 批评 反例',                  'cures': '只搜到吹的'},
     # v6.121（研究范式更新）：评测方法论类——2026 最佳实践（task-specific rubrics/
     # trace-based eval），让调研不漏"怎么评"这个维度
-    'evaluation': {'suffix': '评测 基准 方法论 最佳实践',       'cures': '缺评测方法论'},
+    'evaluation': {'suffix': '评测 方法论 对比',               'cures': '缺评测方法论'},   # v6.132："最佳实践"是 v6.81 泛词禁令批评的形态
     'fresh':   {'suffix': '发布 更新 最新',                       'cures': '引用过期'},
     'primary': {'suffix': 'filetype:pdf 原文 报告',            'cures': '二手转述污染'},
 }
@@ -137,7 +152,7 @@ def generate_query_facets(question: str, preset_key: str = 'standard',
     （趋势判断不需要 counter、论文盘点不需要 fresh、落地不需要 evaluation），
     调用方也可通过 skip_facets 显式追加。
     """
-    q = (question or '').strip()
+    q = _refine_query((question or '').strip())
     count = FACET_COUNT_BY_PRESET.get(preset_key, 4)
     skip = set(skip_facets or set())
     # v6.123 内置裁剪：按 question 内容自动判断不适用的 facet
@@ -903,7 +918,10 @@ class PlanGenerator:
                     depth=0,
                     keywords=[dim.lower()],
                     # v6.119（X-D18）：按信息需求类型扇出 3~5 条分类型查询
-                    query_facets=generate_query_facets(dim, preset_key),
+                    # v6.129（R5 基准缺陷修复）：查询词必须带主题锚——此前只传 dim
+                    # （纯维度名），检索词丢主题词全跑题（"现状与主要玩家 原理"搜出
+                    # 游戏 ELO/生态环境）；--export-commands 照抄执行即失焦。
+                    query_facets=generate_query_facets(f'{topic} {dim}', preset_key),
                 )
                 issue_tree.append(q)
 

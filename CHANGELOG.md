@@ -5,6 +5,158 @@
 
 ---
 
+## v6.132（2026-11-18）— 查询词机械精炼层（R7 对比轮痛点收尾）
+
+**背景**：R7 对比轮（run-20261118-r7）实证 --export-commands 20/20 条查询词超长
+（38-45 字），Lead 手工精炼是派单准备的时间大头。查询词卫生三连收尾：
+v6.129 主题锚 → v6.131 告警 → **v6.132 机械精炼**。
+
+### ①后缀精简（plan.py QUERY_FACETS）
+
+fact「原理 是什么 机制」→「原理 机制」（"是什么"是口语填充）、data 去"基准测试"
+（与 evaluation 的"基准"重叠）、evaluation「最佳实践」→「对比」（"最佳实践"是
+v6.81 泛词禁令自己批评的形态）。counter 四词不动（R5 实证都是命中来源）。
+
+### ②虚词压缩 _refine_query（plan.py）
+
+连接词（与/的/及/和）替换为空格、连续空格合一——实词全保（主题锚不破坏，
+v6.129 防回归）。generate_query_facets 拼接时应用。
+
+### ③导出附 refined 字段（research.py --export-commands）
+
+超长条目（>28 字）附机械精炼替代供 Lead 直接选用。**38 字实测仍劣化**
+（1 条弱相关 vs 精炼 14 字 5 条强相关——阈值 28 有实证支撑）：语义精炼仍归 Lead，
+机械层是"起点压缩"不是终点——诚实边界写入测试与告警文案。
+
+### 同轮修复：搜狗测试隐藏网络调用（测试卫生）
+
+test_v6244/test_v6280 的 monkeypatch 只盖 `_http_get`，而 v6.118 的
+`_sogou_expand_links` 用 curl_cffi 直连（绕过 patch）——zhihu.sogou.com 子域
+DNS 消失（搜狗下线端点，外部契约变更）后暴露为 DNS 失败。两测试补 expand 环节
+patch（22/22 过）。**引擎级待修**：sogou-zhihu 引擎 SEARCH_URL 指向下线端点，
+需换通道。
+
+### 新增测试
+
+`tests/test_v6132_refine.py` 4 项（后缀精简/虚词删实词留/主题锚不回退/诚实上限）。
+同轮 B1 relocate 实战首秀：v6.132 改 research.py 后一条命令同步三表（17 edits、
+双锚不合并）。全量 **1561 项**（内核 1511＋壳 50）。
+
+---
+
+## v6.131（2026-11-15）— 查询词卫生两防线（R6 基准实跑缺陷修复）
+
+**背景**：R6 基准（run-20261115-r6）三版查询词实验留证——手工改主查询忘改
+--source-query 时旧值静默覆盖（发引擎的是 source-query，跑题看不出原因）；
+完整主题+维度名+facet 后缀 40+ 字被搜索引擎关键词稀释全跑题（.bad/.bad2.json），
+精炼 ≤25 字核心词命中正常。
+
+### ①--source-query 同值忽略（research.py）
+
+`_parse_source_queries` 对与主查询相同（折叠空白后）的条目忽略并打提示——
+同值无差异化意义，忽略即防"只改主查询被旧值静默覆盖"。
+
+### ②超长查询词告警（research.py --export-commands）
+
+导出时查询词 >28 字打 stderr 告警（R6 实证阈值），Lead 精炼后再派单。
+SKILL.md 泛词禁令条目追加同款教训（0 行增量过 849 守卫）。
+
+### ③relocate 全表同步（B1 重构，根治三表手改）
+
+relocate_anchors.py 重写：ast 解析三表（不再正则抓文本）、以锚点为单位一次重写
+CLAIMED/EQUIVALENT/PIN_ANCHORS——元组表不再需要 dead 反推法手改。**同指纹多锚点
+分配修复**：按旧行号升序依次取最近未占用命中行（R5/R6 实证最近距离策略把
+1132/1164 双锚都吸到 1154，破坏"两行各自钉位"的有意设计）。已知边界：指纹
+命中 0 行打 MISS 不动（锚点行内容变了需人工核对）。
+
+### 新增测试
+
+`tests/test_v6131_query_hygiene.py` 4 项 + `tests/test_v6131_relocate_fulltable.py`
+2 项（三表一次修回/双锚不合并）。全量 **1557 项**（内核 1507＋壳 50）。
+
+---
+
+## v6.130（2026-11-15）— --demote 引号形态同口径 + 降级语义分层入档
+
+**背景**：R5 基准实证（run-20261115-r5/）——子 Agent 引号形态随机（「」/“”混用），
+--demote 的段落定位只认『』，12 段 MISS 被迫 Lead 手动走 set-status --text。
+
+### ①--demote 三形态（verify_quotes.py）
+
+`_demote_in` 与主对账 QUOTE_PATTERNS 同口径认『』/「」/“”——三形态 MISS 统一降级，
+命中段不误伤，游标不吞文本。
+
+### ②降级语义分层入档（SKILL.md 校验门表格行 + --demote help）
+
+`〔X——存档通道错配，待补档〕`（--demote 产物，补档后可移除标记升 verified）≠
+`〔X〕`（Lead 转述口径，终态）——此前两种形态混用，概括转述段会永远挡住 verified。
+
+### ③派单模板引文形态统一（SKILL.md 分片 schema 行）
+
+逐字引文标记一律『』（勿用「」“”）——对账与 --demote 按形态定位，形态随机=定位缺口。
+
+### 新增测试
+
+`tests/test_v6130_demote_forms.py` 3 项（三形态统一降级 + 「」/“”端到端复核归零）。
+全量 **1551 项**（内核 1501＋壳 50）。
+
+---
+
+## v6.129（2026-11-15）— facet 查询词主题锚（R5 基准实跑缺陷修复）
+
+**背景**：R5 基准（benchmarks/linux-ops/run-20261115-r5/）首次实战 --plan-only
+--export-commands：自动树的 facet 查询词只拼维度名丢主题词——"现状与主要玩家 原理
+是什么 机制"搜出游戏 ELO、生态环境、词典定义，32 条首轮全跑题（run-20261115-r5/
+scratch/*.bad.json 留证）。--export-commands 照抄执行即失焦。
+
+### 修复
+
+plan.py:906 骨架分支 `generate_query_facets(dim, ...)` → `generate_query_facets
+(f'{topic} {dim}', ...)`——每条 facet 查询词必带主题锚。直接调用函数的行为不变。
+
+### 新增测试
+
+`tests/test_v6129_facet_topic_anchor.py` 3 项（骨架查询词含主题锚/维度词在场/
+直接调用不受影响）。全量 **1548 项**（内核 1498＋壳 50）。
+
+---
+
+## v6.125–v6.128（2026-11-15）— B9 写侧规范化 + 广度量化 + relocate 正式化 + 派单命令导出
+
+按 [docs/plans/v6.125-v6.128-优化方案书.md](docs/plans/v6.125-v6.128-优化方案书.md) 执行，四项独立可验证。
+
+### v6.125 B9 写侧规范化（ledger.py）
+
+四轮实证：子 Agent 引文来自渲染文本、raw 存 curl HTML 壳——跨形态比对假 MISS。
+v6.117 修了读侧（verify_quotes 内存规范化），本轮补写侧：`_normalize_raw_after_merge()`
+在 merge 完成后自动扫描 raw/*.txt，HTML 形态去标签写回（原始存 .bak）。存档与引文
+形态天然一致 → --demote 降级量降至接近 0。
+
+### v6.126 广度量化指标进报告（skeleton.py）
+
+facts 行尾部追加**来源域名互斥度**（N 域名/M 源，XX%，复用 ledger._registered_domain
+门禁口径）；human 骨架同步。X-D18 扇出的验收指标（互斥度上升）从此在报告正文可见。
+
+### v6.127 relocate_anchors.py 正式进仓库
+
+四轮踩坑（v6.112/115/116/117）根治：PIN_ANCHORS 行号平移此前靠手动同步。
+`python relocate_anchors.py [--dry-run]` 读字典指纹在现行源码定位、最近距离重写。
+本次同步 8 条 CLAIMED + 1 条 EQUIVALENT（855→877 等）+ 补 1164 键、消 1132 重复键。
+
+### v6.128 --plan-only --export-commands（research.py）
+
+派单命令清单一键导出 JSON（与 plan.json 同目录 plan_commands.json）：每个子问题的
+facets 检索命令含完整命令行（--facet 标记/--no-cache），子 Agent 照抄执行。R4 实跑
+产物见 benchmarks/linux-ops/run-20261111-r4/plan_commands.json。
+
+### 新增测试
+
+`tests/test_v6128_export_commands.py` 2 项（端到端 subprocess 实测导出结构）＋
+`tests/test_v6125_raw_normalize.py` 3 项（HTML 壳写回/纯文本不动/幂等）。
+全量 **1545 项**（内核 1495＋壳 50）。
+
+---
+
 ## v6.124.0（2026-11-14）— --cache-ttl 参数（跨轮缓存省钱）+ SKILL.md 缓存省钱说明
 
 **背景**：Token 优化调研发现"同主题跨轮调研如果接受缓存复用，token 可省 40-60%"
@@ -21,7 +173,8 @@
 并加 --cache-ttl 168，缓存命中时跳过网络请求。
 
 ### 全量 1540 项不变（改动由既有测试族覆盖）。
-（2026-11-14）— X-D18 扇出自动裁剪：generate_query_facets 内置维度关键词判断
+
+## v6.123.0（2026-11-14）— X-D18 扇出自动裁剪：generate_query_facets 内置维度关键词判断
 
 **背景**：R4 实测发现某些 facet 类查询在特定维度下是无效检索（trends 的 counter 类
 命中极少增量、adoption 的 evaluation 类不需要）——白花 token。修法：**让
@@ -42,7 +195,7 @@ generate_query_facets 内置维度关键词裁剪**（按 question 内容自动�
 `tests/test_v6123_facet_trim.py` 6 项：趋势自动裁 counter / 论文盘点自动裁 fresh /
 落地自动裁 evaluation / 无关键词全量 5 条 / skip_facets 显式参数 / quick 档裁剪后仍 3 条。
 全量 **1540 项**（内核 1490＋壳 50）。
-（2026-11-14）— Token 优化：命令预生成 + --facet 参数 + 缓存 key 扩展
+## v6.122.0（2026-11-14）— Token 优化：命令预生成 + --facet 参数 + 缓存 key 扩展
 
 **背景**：Token 优化调研（[docs/dev/token-optimization-调研报告.md](docs/dev/token-optimization-调研报告.md)）
 四组 WebSearch 发现：SMAS 论文降 36-39%、Anthropic 多 Agent 贵 15 倍、prompt caching 降 90%、

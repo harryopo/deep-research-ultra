@@ -1434,6 +1434,61 @@ def existing_sources(root: Path) -> set:
 # CLI
 # ---------------------------------------------------------------------------
 
+def _normalize_raw_after_merge(ledger):
+    """v6.125（B9 写侧规范化）：merge 后自动对 raw/*.txt 去标签写回。
+
+    子 Agent 引文来自渲染文本，raw 存 curl HTML 壳——跨形态比对假 MISS
+    （R1-R4 四轮实证）。规范化后存档与引文形态天然一致，--demote 降级量
+    降至接近 0。原始存 .bak 不丢。
+    """
+    import re as _re
+    from html.parser import HTMLParser as _HP
+    import html as _h
+
+    root_resolved = Path(ledger.root).resolve()
+    sess = root_resolved.parent if root_resolved.name == 'ledger' else root_resolved
+    raw_dir = sess / 'raw'
+    if not raw_dir.is_dir():
+        return
+    n_normalized = 0
+
+    class _TE(_HP):
+        def __init__(self):
+            super().__init__()
+            self.parts = []
+            self.skip = 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ('script', 'style'):
+                self.skip += 1
+
+        def handle_endtag(self, tag):
+            if tag in ('script', 'style') and self.skip:
+                self.skip -= 1
+
+        def handle_data(self, d):
+            if not self.skip:
+                self.parts.append(d)
+
+    for f in sorted(raw_dir.glob('*.txt')):
+        body = f.read_text(encoding='utf-8', errors='replace')
+        if not _re.search(r'<(html|div|body|table|p)[\s>]', body[:4000], _re.I):
+            continue
+        p = _TE()
+        p.feed(body)
+        text = _h.unescape('\n'.join(p.parts))
+        text = _re.sub(r'\n{3,}', '\n\n', text)
+        text = _re.sub(r' {2,}', ' ', text)
+        backup = f.with_suffix('.html.bak')
+        if not backup.exists():
+            f.rename(backup)
+            f.write_text(text, encoding='utf-8')
+            n_normalized += 1
+    if n_normalized:
+        print(f'📄 raw 规范化：{n_normalized} 个文件去标签写回（原始存 .bak）',
+              file=sys.stderr)
+
+
 def _main(argv: Optional[List[str]] = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
 
@@ -1718,6 +1773,11 @@ def _main(argv: Optional[List[str]] = None) -> int:
               + f'，新增 claim {c} 条，source {s} 条，'
               f'去重 {st["deduped"]} 条，拒收 {st["rejected"]} 条'
               '（拒收＝点不回原文、缺类型或编码不对的记录，不会进账本；逐条原因已按文件名打在 stderr）')
+        # v6.125（B9 写侧规范化）：merge 后自动对 raw/*.txt 去标签写回
+        # 子 Agent 引文来自渲染文本，raw 存 curl HTML 壳——跨形态比对假 MISS
+        # （R1-R4 四轮实证）。规范化后存档与引文形态天然一致，--demote 降级量
+        # 降至接近 0。原始存 .bak 不丢。
+        _normalize_raw_after_merge(ledger)
         return 0
 
     if cmd == 'export':
