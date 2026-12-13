@@ -5,6 +5,51 @@
 
 ---
 
+## v6.136.0（2026-12-13）— 打包第一次跑到底：包里必挂的三条测试，和一个少数一条的对账器
+
+**背景**：v6.135.0 收口后要出一个 v7.17.0 候选包。`package_release.py` 的规矩是
+「包内跑不过就不许发布」，于是第一次跑出 `1521 passed / 3 failed / 6 skipped`，
+判「★ 不可用」。查下去是两件事，一件是我自己上两版留下的，一件是脚本里潜伏的。
+
+### 一、三条测试只在有 `.git` 的地方成立
+
+`test_v6134_package_dry_run.py` 的两条要跑 `git archive HEAD`，
+`test_v6135_corpus_secrets.py::test_repo_is_clean_now` 读的是 `git ls-files` 清单。
+而包就是 `git archive` 的产物 —— **里面没有 `.git`**。所以这三条在包里必然失败：
+不是代码坏了，是环境不成立。
+
+修法照项目既有做法：跳过，理由写「需要 git 检出（…）；包里没有 .git」。
+理由刻意落在 `ALLOWED_SKIP` 已有的三串之内，**没有新增白名单条目** ——
+一旦给 skip 开新口子，对账就会退化成「只要说得出理由就算过」。
+
+### 二、对账器按行数计数，而 `pytest -rs` 会聚合
+
+改完再打，包内已经 `1521 passed / 0 failed / 9 skipped` 全绿，却卡在
+「逐条抓到 8 条 ≠ 汇总的 9 条」。原因是 `-rs` 把「同文件、同行、同理由」的多次跳过
+印成 `SKIPPED [2] …` 一行，而 `reconcile_skips()` 数的是**行数**，`[n]` 只被剥掉、没被展开。
+
+按行数计是「少数」，比多数更安静：多一条会立刻红，少一条只在恰有聚合时才红。
+修法：按 `[n]` 展开后再计。原三条硬规则之外补第 4 条，
+`test_aggregated_count_marker_is_expanded_not_counted_as_one_line` 钉住这点。
+
+### 三、一个差点骗过我的坑：包里是 HEAD，不是工作区
+
+第一次修完我直接重打，仍然「不可用」—— 因为 `git archive HEAD` 打的是**提交内容**，
+未提交的修改根本没进包。也就是说：**改了没提交，验证的是旧代码，而结果看起来
+跟没改一样**。打包脚本会为此打一条警告（「工作区有未提交的已跟踪改动」），
+这条警告不是客套话：出现它，那次验证对「你刚改的东西」无效。
+
+### 验证
+
+包内全量实测 **1571 passed / 0 failed / 9 skipped**（内核 1521＋壳 50，9 条跳过逐条对上三个
+环境守卫）；`preflight.py`、`evals/run_evals.py`、`boundaries.py --check`、
+`holdout.py --check`、`relevance.py --check` 全 exit=0；安装布局验证
+（拷进空技能池再跑）exit=0。仓库侧全量实测 **1581 项**（内核 1531＋壳 50，测试文件 162），
+五处计数位点已由 `sync_test_counts.py --write` 一次性对齐。复算入口已登记进
+`PROVENANCE["v6.136.0"]`（`sync_test_counts.py` ＋ `package_release.py`）。
+
+---
+
 ## v6.135.0（2026-12-13）— 入库前的凭据扫描：一封被 push protection 拦下的公开令牌
 
 **背景**：v6.134.0 收口后推送被 GitHub 拒绝，报 `Mapbox Secret Access Token`，

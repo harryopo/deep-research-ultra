@@ -1,13 +1,13 @@
 # HANDOFF · deep-research-ultra（任何 agent 先读这份）
 
-> 最后更新：2026-12-13（plan-b/continued-optimization 分支；**v6.125–v6.132 八版已于 2026-12-13 提交入库**——此前只有 CHANGELOG 有账、代码一直悬在工作区；同日 v6.133–v6.135 依次落地，v6.135 因语料里一枚第三方 Mapbox 公开令牌重写了未推送的 16 个提交，**旧哈希全部作废**，HEAD 为 `789a236` 之后；§1 未逐版追，以 CHANGELOG 为准；§10 已到 v6.132）
+> 最后更新：2026-12-13（plan-b/continued-optimization 分支；**v6.125–v6.132 八版已于 2026-12-13 提交入库**——此前只有 CHANGELOG 有账、代码一直悬在工作区；同日 v6.133–v6.136 依次落地：v6.135 因语料里一枚第三方 Mapbox 公开令牌重写了未推送的 16 个提交（**旧哈希全部作废**），v6.136 把打包线第一次跑到底（包内 1571 过 / 0 挂 / 9 跳）；当前 HEAD 以 `git log -1` 为准，§1 未逐版追，以 CHANGELOG 为准；§10 已到 v6.132）
 > 读法：本文件 → `.ai/knowledge/` → 架构文档 → **以代码为最终准**。描述与代码不符时以代码为准并回来更新本文件。
 
 ## ★1. 会话概览
 - 会话时间区间：2026-10-06 至 2026-10-11（上一轮 10-03 至 10-04 见第 10 节版本记录）
 - 核心目标与交付范围：DRUX_RETRIEVER 检索器热切换（v6.57.0）→ L3 基准重放评测＋compare 分析插槽（v6.58.0）→ 包清理（18 份开发期文档移入 `docs/dev/`，CHANGELOG 3565→521 行）→ 管线全线基准重放＋知识模式分析插槽（v6.59.0）→ 多轮持续对抗压测＋骨架阅读指南＋分析段写法（v6.60.0）→ 子 Agent 按角色配模型（v6.61.0）→ **系统体检与 P0 三条堵漏（v6.62.0）**
 - 核心模块：`scripts/{research,validate_report,skeleton,ledger}.py`、`references/report-types.md`、`tests/test_v6{58,59,60,61,62}_*.py`、`docs/dev/v6.62-系统体检报告.md`、`CHANGELOG.md`、`dist/`
-- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1580 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
+- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1581 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
 - 本次沉淀摘要：**系统体检**（8 维评判框架 + 实弹攻击实验，14 条问题清单落盘 `docs/dev/v6.62-系统体检报告.md`）＋ **P0 三条全堵**（v6.62.0）＋ **体检更正两条并修复**（v6.63.0）＋ **SKILL.md 信息架构重构**（手册搬走＋约束前置，v6.64.0）＋ P1 模型配档 ＋ 收口五件
 - `[V]` **2026-10-24 ZCode 会话（plan-b/continued-optimization 分支）v6.109.0**：setup-mcp.sh 解释器**探真身**（`find_python()` 逐候选 `-c 'import sys'` 真跑，Store 存根不再骗过 `command -v`；本机 Git Bash 实测 test_v6223 2 挂→10/10 过；EXEMPT 已登记）。**一次被过程门拦下的误判如实记档**：初稿把「SKILL.md 6.88 vs CHANGELOG v6.107」判成漂移做了追平＋防漂钉，preflight 实测登记门拦下，读回 `check_metadata` 判据 1 与 v6.97/v6.100 确认**间隔是纪律**（内核版本打包时才抬）——已全部撤回，测试文件留 why-not 注释。**⚠️ OpenCode 在途 v6.108 已 stash**：`git stash list` 见 `stash@{0}`（degrade notice dr-016 + evals dr-013 + 新测试文件），恢复用 `git stash pop`——恢复前先 rebase 到 plan-a/plugin-shell 最新（plan-b 分支已含 v6.109，注意测试计数与版本号会再动）
 
@@ -85,6 +85,9 @@
 - `[P1]` **搜狗/知乎引擎指向已下线端点**（v6.132 段登记，2026-11-18）——`engines/` 里 sogou-zhihu 的 `SEARCH_URL` 仍指 `zhihu.sogou.com` 子域，该子域 DNS 已消失；v6.132 只补了测试侧 patch（test_v6244 / test_v6253 / test_v6280 把 v6.118 起 curl_cffi 直连造成的隐藏网络调用屏蔽），**引擎本体未动**。真修法要换通道（自建 SearXNG / 换子域 / 新端点），探活后再改 SEARCH_URL，并用那族用例做端到端复核。判据：探活有实测回执，且不留"装了包但请求一律 DNS 失败"的假可用
 - **入库前先扫凭据**（v6.135.0，2026-12-13）：`benchmarks/` 是**抓取来的外部网页**，里面可能嵌着别人家的 token。2026-12-13 就因一个网页样本里的 Mapbox **公开**令牌（`pk.` 前缀，载荷 `{"u":…,"a":…}`）被 GitHub push protection 拦下，最终重写未推送的 16 个提交（哈希全变）。提交前跑 `python skills/deep-research-ultra/scripts/scan_corpus_secrets.py`，命中即退 1；语料里的 `tvly-xxxx` 等填充占位不拦。**别指望 push protection 当第一道防线**——它拦在哈希已经生成之后
 - **重写历史的「半成功」**（同上）：第一版 index-filter 用 `sh`+`cut`，`cut` 不在 filter 的 PATH 里，结果 16 个提交哈希全变、令牌却还在。改历史后必须**逐提交复查**（`git rev-list <range> | xargs git grep`），只看"命令退出码 0"会把半成功当成成功
+- **包里是 HEAD，不是工作区**（v6.136.0）：`package_release.py` 用 `git archive HEAD` 打包含，未提交的修改**不进包**。修完 bug 直接重打、仍报同一个错时，先看脚本有没有打「工作区有未提交的已跟踪改动」——那条警告出现时，这次验证对你刚改的东西无效。正确顺序是提交后重打
+- **对账器按行数计会「少数」**（v6.136.0）：`pytest -rs` 把「同文件、同行、同理由」的多次跳过聚合成 `SKIPPED [2] …` 一行。`reconcile_skips()` 原先剥掉 `[n]` 却按行数计，包内 9 条跳过被数成 8 条，判「不可用」。少数比多数安静：多一条立刻红，少一条只在恰有聚合时才红
+- **新写的测试别默认仓库态**（v6.136.0）：v6.134/v6.135 新加的三条要跑 `git archive` / 读 `git ls-files`，在 `git archive` 产物（无 `.git`）里必挂。凡依赖 `.git`/bash/历史运行产物的测试，一律加环境守卫跳过，理由落在 `ALLOWED_SKIP` 已有三串之内——**不给 skip 开新口子**
 
 ## 5. 本次经验沉淀
 
@@ -115,7 +118,7 @@
 - `P0` ~~对比类报告实跑验收~~ ✅ 已完成（compare-os-agents-20261004，过门盖戳 body=b5f033a5）
 - `P0` ~~检索器热切换~~ ✅ DRUX_RETRIEVER 已落（v6.57.0）；custom search engine 端点待下一批
 - `P0` ~~对抗红蓝压测升级~~ ✅ 多轮持续对抗压测已落（v6.60.0，四轮升级攻击语料）
-- `P1` ~~GitHub push~~ ✅ 已推；~~dist 重打包~~ ✅ 已按 HEAD 重打（v6.60.0）；~~上传 Release~~ ✅ v7.0.0 资产已替换（2026-10-10，SHA256 对撞一致）
+- `P1` ~~GitHub push~~ ✅ 已推；~~dist 重打包~~ ✅ 已按 HEAD 重打（v6.60.0）；~~上传 Release~~ ✅ v7.0.0 资产已替换（2026-10-10，SHA256 对撞一致）；~~v7.17.0 候选包~~ ✅ 2026-12-13 包内全绿（1571 过 / 0 挂 / 9 跳），`dist/deep-research-ultra-v7.17.0.candidate.zip`——**尚未上传 Release**（候选包，命名带 `.candidate`，发布前需人工确认）
 - `P1` 报告正文/证据分层呈现
 - `P1` ~~基准重放评测（L3 分类器误报率实测）~~ ✅ 已落（v6.58.0，precision/recall 量化 + KNOWN_FP 档案）
 - `P1` ~~子 Agent 按角色配模型~~ ✅ 已落（v6.61.0，配档表＋回执行＋5 项测试）
@@ -130,7 +133,7 @@
 - 环境变量变更：`OPENALEX_MAILTO` 已 setx（复用 UNPAYWALL_EMAIL）；本会话内联 `OPENALEX_MAILTO="$UNPAYWALL_EMAIL"` 前缀仍需保留
 - **缺失 key 终局决策（2026-10-24 用户确认）**：`TAVILY_API_KEY`／`FIRECRAWL_API_KEY`／`SEARXNG_URL`／Semantic Scholar key **全部不配**（需注册或自建、边际价值低、S2 匿名限流且引用图谱已有 OpenAlex/Crossref 覆盖）。Phase 0 打印缺失清单后直接带缺口开跑，**不再逐项 AskUserQuestion**；若用户未来主动要求配某项，再单独走停等流程
 - 新增依赖：agent-reach v1.5.0（venv `~/.agent-reach-venv`）、yt-dlp 2026.08.19、bili-cli 0.6.2、mcporter 0.14.2（均免登录通道）
-- 测试命令：仓库根 `python run_all_tests.py`（**1580 项**＝内核 1530＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
+- 测试命令：仓库根 `python run_all_tests.py`（**1581 项**＝内核 1531＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
 - 完整回归：`run_all_tests.py`＋`research.py --probe`（实弹；**本机 2026-10-11 实测 25 引擎探测、14 个真出数据**——5 个 MCP 未配、2 个缺 key、S2 族 429、百度学术 403、Gitee 401）
 - 排查工具：`canary.py check`、`guard.py --session`、`verify_quotes.py --raw`、`agent-reach doctor`、`research.py --probe`
 - **交付门禁自查**（v6.62.0 起）：`validate_report.py` 不给 `--ledger` 一律判未通过且拒绝盖章——报告交付前必须带 `--ledger`，别为"过门"省略它
