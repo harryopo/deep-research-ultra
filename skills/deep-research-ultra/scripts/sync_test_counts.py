@@ -68,8 +68,11 @@ EDITS = {
          "当前 **{total} 项**（内核 {kernel} + 壳 {shell}）"),
     ],
     ".ai/HANDOFF.md": [
-        (r"全量 \d+ 项（本机 Windows \d+ 过 / 2 跳",
-         "全量 {total} 项（本机 Windows {win} 过 / 2 跳"),
+        # v6.133 修正锚点：HANDOFF 第 10 行早被改写成「（无 bash 环境 2 跳；…」，
+        # 而这里仍认旧的「（本机 Windows N 过 / 2 跳」，于是每次命中 0 次、
+        # 整条同步以退出码 2 中止 —— 五处同数的机制其实一直断在这一处。
+        (r"全量 \d+ 项（无 bash 环境 2 跳",
+         "全量 {total} 项（无 bash 环境 2 跳"),
         (r"（\*\*\d+ 项\*\*＝内核 \d+＋壳 \d+",
          "（**{total} 项**＝内核 {kernel}＋壳 {shell}"),
     ],
@@ -82,7 +85,6 @@ def main() -> int:
     args = ap.parse_args()
 
     m = measure()
-    m["win"] = m["total"] - 2          # Windows 上 2 项因缺 bash 跳过
     print("实测：内核 %d + 壳 %d = 全量 %d（测试文件 %d 个）"
           % (m["kernel"], m["shell"], m["total"], m["files"]))
 

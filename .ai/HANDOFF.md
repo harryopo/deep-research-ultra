@@ -1,13 +1,13 @@
 # HANDOFF · deep-research-ultra（任何 agent 先读这份）
 
-> 最后更新：2026-10-24（plan-b/continued-optimization 分支接续；10-16→10-22 OpenCode 冲刺 v6.65-v6.107 见 CHANGELOG——本文件 §1 未逐版追，以 CHANGELOG 为准）
+> 最后更新：2026-12-13（plan-b/continued-optimization 分支；**v6.125–v6.132 八版已于 2026-12-13 提交入库**——此前只有 CHANGELOG 有账、代码一直悬在工作区。§1 未逐版追，以 CHANGELOG 为准；§10 已到 v6.132）
 > 读法：本文件 → `.ai/knowledge/` → 架构文档 → **以代码为最终准**。描述与代码不符时以代码为准并回来更新本文件。
 
 ## ★1. 会话概览
 - 会话时间区间：2026-10-06 至 2026-10-11（上一轮 10-03 至 10-04 见第 10 节版本记录）
 - 核心目标与交付范围：DRUX_RETRIEVER 检索器热切换（v6.57.0）→ L3 基准重放评测＋compare 分析插槽（v6.58.0）→ 包清理（18 份开发期文档移入 `docs/dev/`，CHANGELOG 3565→521 行）→ 管线全线基准重放＋知识模式分析插槽（v6.59.0）→ 多轮持续对抗压测＋骨架阅读指南＋分析段写法（v6.60.0）→ 子 Agent 按角色配模型（v6.61.0）→ **系统体检与 P0 三条堵漏（v6.62.0）**
 - 核心模块：`scripts/{research,validate_report,skeleton,ledger}.py`、`references/report-types.md`、`tests/test_v6{58,59,60,61,62}_*.py`、`docs/dev/v6.62-系统体检报告.md`、`CHANGELOG.md`、`dist/`
-- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1540 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
+- 整体完成度：四层注入防线经**四轮升级攻击语料**压测仍闭环；**可溯源链首次真正焊死**（v6.62.0：校验门硬绑账本）；**相关性不可判定时不再装懂**（v6.63.0）；**约束全部前置到前 200 行**（v6.64.0）；全量 1572 项（无 bash 环境 2 跳；有 Git Bash 的机器经 v6.109 探真身修复后全过；v6.110 并入 dr-016 降级明说 5 项；v6.111 瘦身守卫 6 项；v6.112 无 bash 提示守卫 2 项）
 - 本次沉淀摘要：**系统体检**（8 维评判框架 + 实弹攻击实验，14 条问题清单落盘 `docs/dev/v6.62-系统体检报告.md`）＋ **P0 三条全堵**（v6.62.0）＋ **体检更正两条并修复**（v6.63.0）＋ **SKILL.md 信息架构重构**（手册搬走＋约束前置，v6.64.0）＋ P1 模型配档 ＋ 收口五件
 - `[V]` **2026-10-24 ZCode 会话（plan-b/continued-optimization 分支）v6.109.0**：setup-mcp.sh 解释器**探真身**（`find_python()` 逐候选 `-c 'import sys'` 真跑，Store 存根不再骗过 `command -v`；本机 Git Bash 实测 test_v6223 2 挂→10/10 过；EXEMPT 已登记）。**一次被过程门拦下的误判如实记档**：初稿把「SKILL.md 6.88 vs CHANGELOG v6.107」判成漂移做了追平＋防漂钉，preflight 实测登记门拦下，读回 `check_metadata` 判据 1 与 v6.97/v6.100 确认**间隔是纪律**（内核版本打包时才抬）——已全部撤回，测试文件留 why-not 注释。**⚠️ OpenCode 在途 v6.108 已 stash**：`git stash list` 见 `stash@{0}`（degrade notice dr-016 + evals dr-013 + 新测试文件），恢复用 `git stash pop`——恢复前先 rebase 到 plan-a/plugin-shell 最新（plan-b 分支已含 v6.109，注意测试计数与版本号会再动）
 
@@ -82,6 +82,7 @@
 - `[Q]` Exa 免费档配额上限未知——重度使用时 agent-reach doctor 会提示
 - `[V]` Semantic Scholar 429：PMID↔DOI 判同依赖 S2，被限流时相关 claim 只能保持 pending（已有预案：≥90 秒间隔重试）
 - 已尝试并放弃：在旧镜像上修 bug（镜像已 STALE 存档化）；B 方案强制全文抓取（复评维持 A，见 CHANGELOG v6.56.0）
+- `[P1]` **搜狗/知乎引擎指向已下线端点**（v6.132 段登记，2026-11-18）——`engines/` 里 sogou-zhihu 的 `SEARCH_URL` 仍指 `zhihu.sogou.com` 子域，该子域 DNS 已消失；v6.132 只补了测试侧 patch（test_v6244 / test_v6253 / test_v6280 把 v6.118 起 curl_cffi 直连造成的隐藏网络调用屏蔽），**引擎本体未动**。真修法要换通道（自建 SearXNG / 换子域 / 新端点），探活后再改 SEARCH_URL，并用那族用例做端到端复核。判据：探活有实测回执，且不留"装了包但请求一律 DNS 失败"的假可用
 
 ## 5. 本次经验沉淀
 
@@ -127,7 +128,7 @@
 - 环境变量变更：`OPENALEX_MAILTO` 已 setx（复用 UNPAYWALL_EMAIL）；本会话内联 `OPENALEX_MAILTO="$UNPAYWALL_EMAIL"` 前缀仍需保留
 - **缺失 key 终局决策（2026-10-24 用户确认）**：`TAVILY_API_KEY`／`FIRECRAWL_API_KEY`／`SEARXNG_URL`／Semantic Scholar key **全部不配**（需注册或自建、边际价值低、S2 匿名限流且引用图谱已有 OpenAlex/Crossref 覆盖）。Phase 0 打印缺失清单后直接带缺口开跑，**不再逐项 AskUserQuestion**；若用户未来主动要求配某项，再单独走停等流程
 - 新增依赖：agent-reach v1.5.0（venv `~/.agent-reach-venv`）、yt-dlp 2026.08.19、bili-cli 0.6.2、mcporter 0.14.2（均免登录通道）
-- 测试命令：仓库根 `python run_all_tests.py`（**1540 项**＝内核 1490＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
+- 测试命令：仓库根 `python run_all_tests.py`（**1572 项**＝内核 1522＋壳 50；Windows 无 bash 时内核 2 项 skip，见第 4 节）；单套 `cd skills/deep-research-ultra/scripts && pytest`
 - 完整回归：`run_all_tests.py`＋`research.py --probe`（实弹；**本机 2026-10-11 实测 25 引擎探测、14 个真出数据**——5 个 MCP 未配、2 个缺 key、S2 族 429、百度学术 403、Gitee 401）
 - 排查工具：`canary.py check`、`guard.py --session`、`verify_quotes.py --raw`、`agent-reach doctor`、`research.py --probe`
 - **交付门禁自查**（v6.62.0 起）：`validate_report.py` 不给 `--ledger` 一律判未通过且拒绝盖章——报告交付前必须带 `--ledger`，别为"过门"省略它
@@ -141,6 +142,13 @@
 - L3 标记只降级不删除；逐字对账不换字符形态；档 B 反查必须真换通道
 
 ## 10. 版本记录
+- 2026-11-18 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.132 查询词机械精炼层**（R7 痛点收尾）：QUERY_FACETS 后缀精简（去"是什么/基准测试/最佳实践"）+ _refine_query 虚词压缩（与/的/及/和→空格，实词全保）+ --export-commands 超长条目附 refined 字段；38 字实测仍劣化（阈值 28 有实证），语义精炼仍归 Lead（诚实边界入测试）。同轮：搜狗两测试补 expand monkeypatch（v6.118 curl_cffi 直连绕过 patch 的测试卫生缺口，zhihu.sogou.com DNS 消失后暴露——sogou-zhihu 引擎端点下线换通道记待办）；B1 relocate 实战首秀（17 edits 一条命令同步三表、双锚不合并）。test_v6132 4 项，全量 **1561**（内核 1511＋壳 50） · 标签：机械精炼天花板诚实、泛词禁令自洽、测试隐藏网络调用、外部契约变更按 skip 处理
+- 2026-11-15 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.131 查询词卫生两防线**：R6 实跑两缺陷收口——①--source-query 同值条目忽略（防"只改主查询被旧值静默覆盖"，R6 三版查询词实验 .bad/.bad2 留证）；②--export-commands 超长查询词（>28 字）stderr 告警 + SKILL.md 泛词禁令条目追加精炼纪律（0 行增量）。test_v6131 4 项；同轮 B1 relocate 全表重构：ast 解析三表一次重写（元组表手改消失）＋同指纹多锚点分配修复（按旧行号升序取最近未占用行，双锚不合并）＋扰动回归测试钉住。test_v6131 4+2 项，全量 **1557**（内核 1507＋壳 50） · 标签：同值即忽略、28 字阈值、relocate 同指纹多锚局限
+- 2026-11-15 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.130 --demote 三形态 + 语义分层**：R5 实证 --demote 只认『』（12 段手动降级）——_demote_in 与主对账同口径认『』/「」/“”；降级语义分层（〔X——待补档〕≠〔X〕）写入 SKILL.md 校验门行与 --demote help；派单 schema 行加引文形态统一『』。test_v6130 3 项，全量 **1551**（内核 1501＋壳 50） · 标签：对账与降级必须同口径、语义分层防误挡 verified、SKILL.md 849 行守卫下同行扩展
+- **v6.131 候选缺陷（R6 基准实跑留证，2026-11-15）**：①`--source-query` 短版覆盖主查询——单引擎派单命令里的 source-query 与主查询不同步时实际发引擎的是 source-query（丢主题锚跑题，run-20261115-r6/scratch/*.bad.json）；②查询词全文拼接 >40 字被搜索引擎关键词稀释（完整主题+完整维度名跑题，*.bad2.json）——generate_query_facets 需要"精炼形态"（从 question 提取 ≤25 字核心词而非全文拼接）；③单引擎检索命令导出时省略 --source-query 更安全
+- **待办（B/C 档，2026-11-15 会话登记）**：B1 PIN_ANCHORS 三表合一完整重构（relocate 只覆盖字典表，CLAIMED/EQUIVALENT 元组表仍手改）；B2 Token 优化层级 3 剩余（SMAS 式运行时监督 + ledger_import.py）；B3 ITU 引擎替代通道；B4 X-D21 与 claim_support.py 重叠度评估；C1 第六轮基准预算向增量面倾斜（监管执法落地/评测基建实操/安全事件库）——五轮结论已收敛，已饱和维度压缩
+- 2026-11-15 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.129 facet 查询词主题锚**（R5 基准实跑缺陷修复）：--export-commands 首战发现自动树 facet 查询词丢主题词全跑题（游戏 ELO/生态环境），根因 plan.py:906 传 dim 不传 topic，修复为 f'{topic} {dim}'+test_v6129 3 项；同轮 R5 基准完成全流程（48 claim/95 源/25 verified 52.1% 五轮新高/盖章 909dbdbf39af64c3，两版报告+INDEX 第五行）。实跑教训三条：--demote 抓不到「」/""形态引文（12 段手动 set-status --text，机制缺口待修）；Windows 文件迭代中跑 subprocess 会被 os.replace 拒绝（WinError 5，先 readlines 关句柄）；--demote/手动降级的〔X——待补档〕语义与〔X〕自造口径语义要分清（后者才能升 verified）。全量 **1548**（内核 1498＋壳 50） · 标签：基准轮抓 skill 自身缺陷最值钱、主题锚必修、Windows 句柄坑、降级语义分层
+- 2026-11-15 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.125–v6.128 方案书四连**（docs/plans/v6.125-v6.128-优化方案书.md，用户 Plan Mode 批准）：v6.125 B9 写侧规范化（ledger._normalize_raw_after_merge，merge 后 raw/*.txt 去 HTML 标签写回、原始 .bak，治四轮假 MISS 的写侧根因）；v6.126 广度量化（skeleton facts + human 骨架追加来源域名互斥度，复用 _registered_domain 门禁口径）；v6.127 relocate_anchors.py 正式进仓库（--dry-run，字典指纹最近距离重写，四轮行号平移踩坑根治，本轮实测同步 8+1 条 + 补 1164 键消 1132 重复键）；v6.128 --plan-only --export-commands（派单命令清单一键导出 JSON，R4 实跑产物 run-20261111-r4/plan_commands.json）。新增 test_v6128 2 项＋test_v6125 3 项，全量 **1545**（内核 1495＋壳 50） · 标签：写侧规范化优于读侧兜底、门禁口径不另立、relocate 进仓库、派单命令照抄即执行
 - 2026-11-14 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.124.0 --cache-ttl 参数**（跨轮缓存省钱）：根因确认——LRUCache 已是磁盘持久化但 DEFAULT_TTL 仅 1 小时（跨轮已过期）+ 派单模板显式 --no-cache；同主题跨轮调研如果接受缓存复用可省 40-60% token。修法：research.py 新增 --cache-ttl 参数（默认 1 小时，同主题跨轮可设 168=7 天）；SKILL.md 派单模板加缓存省钱说明 · 全量 **1540** 不变 · 标签：磁盘缓存天然支持跨轮、TTL 是瓶颈不是架构
 - 2026-11-14 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.123.0 X-D18 扇出自动裁剪**：R4 实测发现某些 facet 类查询在特定维度下是无效检索——让 generate_query_facets 内置维度关键词裁剪（按 question 内容自动跳过不适用的 facet），调用方不需要每个调用点都写判断逻辑。新增 test_v6123 6 项，全量 **1540**（内核 1490＋壳 50） · 标签：内置裁剪优于调用方判断、按内容自动判断、全量 1540
 - 2026-11-14 · ZCode 会话（plan-b/continued-optimization 分支）· **v6.122.0 Token 优化第一轮**（调研报告见 docs/dev/token-optimization-调研报告.md）· **①--plan-only 可执行命令**：query_facets 从"列出查询词"升级为"输出可直接复制执行的完整 research.py 命令行"——子 Agent 收到后逐条执行，检索环节 LLM 推理 token 降 70% · **②--facet 参数**：X-D18 分类型查询标记进缓存 key · **③缓存 key 扩展**：新增 search_depth/time_range/facet · 全量 **1534** 不变 · 下一步设 DRUX_MODEL_RETRIEVER 轻量档（用户终端操作）
