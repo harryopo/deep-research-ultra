@@ -18,6 +18,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import pytest
+
 S = Path(__file__).resolve().parents[1]
 SCRIPT = S / "scan_corpus_secrets.py"
 if str(S) not in sys.path:
@@ -29,6 +31,10 @@ REPO = Path(__file__).resolve().parents[4]
 
 
 def test_repo_is_clean_now():
+    # 这条测的是「跟踪文件里没有凭据形态」，前提是有 .git —— 包里没有，
+    # 那样脚本会如实退 2（没检查），这里就该跳过而不是判失败。
+    if not (REPO / ".git").exists():
+        pytest.skip("需要 git 检出（扫的是跟踪文件清单）；包里没有 .git")
     r = subprocess.run([sys.executable, "-X", "utf8", str(SCRIPT)],
                        cwd=str(REPO), capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=600)
