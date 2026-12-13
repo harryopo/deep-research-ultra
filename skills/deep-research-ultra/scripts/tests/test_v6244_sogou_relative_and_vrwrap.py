@@ -87,6 +87,8 @@ def test_javascript_anchor_is_still_not_a_result(monkeypatch):
 
 def test_zhihu_parses_vrwrap_items(monkeypatch):
     monkeypatch.setattr(cn, '_http_get', lambda *a, **k: _page(ZHIHU_PAGE))
+    # v6.132：转链展开用 curl_cffi 直连（绕过 _http_get patch）——解析测试不测网络，展开环节一并 patch
+    monkeypatch.setattr(cn, '_sogou_expand_links', lambda results, *a, **k: results)
     got = cn.SogouZhihuEngine().search('retrieval augmented generation', max_results=5) or []
     assert len(got) == 2, f'vrwrap 条目一条都没解析出来：{[r.title for r in got]}'
     assert got[0].title.startswith('知乎上的回答标题')

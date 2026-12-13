@@ -265,12 +265,19 @@ def check_quotes(ledger_dir, raw, claim_ids=None, min_len=15, report=None,
 
 
 def _demote_in(text: str, miss_folds, note: str):
-    """统一游标推进：命中降级名单的『』段原位改〔〕，其余原样——不吞任何文本。"""
+    """统一游标推进：命中降级名单的引文段原位改〔〕，其余原样——不吞任何文本。
+
+    v6.130：与主对账 QUOTE_PATTERNS 同口径认三种引号形态（『』/「」/“”）——
+    此前只认『』，子 Agent 用「」/“”提取时 MISS 段降级不到（R5 基准实证：
+    12 段被迫 Lead 手动走 set-status --text）。
+    """
+    pat = re.compile(r'『([^』]*)』|「([^」]*)」|“([^”]*)”', re.S)
     out, n, i = [], 0, 0
-    for m in re.finditer(r'『([^』]*)』', text):
+    for m in pat.finditer(text):
+        body = next(g for g in m.groups() if g is not None)
         out.append(text[i:m.start()])
-        if _fold(m.group(1)) in miss_folds:
-            out.append('〔' + m.group(1) + '——' + note + '〕')
+        if _fold(body) in miss_folds:
+            out.append('〔' + body + '——' + note + '〕')
             n += 1
         else:
             out.append(m.group(0))
@@ -344,7 +351,9 @@ def main(argv=None):
                     help='单段引文长度上限（L2 建议 ≤1200 字，超出告警不阻断）')
     ap.add_argument('--json', action='store_true', help='机器可读输出')
     ap.add_argument('--demote', action='store_true',
-                    help='把 MISS 段在账本与报告里原位降级为〔〕并留痕（--demote 后自动复核；防手写降级脚本再犯游标错）')
+                    help='把 MISS 段（『』/「」/“”三种形态）在账本与报告里原位降级为〔〕并留痕'
+                         '（--demote 后自动复核；防手写降级脚本再犯游标错）。降级产物〔X——存档通道错配，'
+                         '待补档〕与 Lead 转述口径〔X〕语义不同：前者补档后可移除标记升 verified，后者是终态')
     args = ap.parse_args(argv)
 
     if not args.ledger and not args.report:

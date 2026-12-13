@@ -755,6 +755,49 @@ def cmd_plan_only(args, registry):
         plan.save(args.output)
         print(f"💾 计划已保存到: {args.output}")
 
+    # v6.128（X-D18 派单命令自动化）：导出每个子问题的 facets 命令清单为 JSON
+    if getattr(args, 'export_commands', False):
+        export_cmds = []
+        long_warned = 0
+        for q in plan.get_all_questions():
+            if q.query_facets:
+                cmds = []
+                for f in q.query_facets:
+                    # v6.131：查询词超长告警——R6 实证 >40 字会被搜索引擎关键词稀释
+                    # 跑题（完整主题+完整维度名+后缀），精炼形态 ≤25 字命中正常
+                    if len(f['query']) > 28:
+                        long_warned += 1
+                        print(f"⚠️ 查询词过长（{len(f['query'])} 字 > 28）："
+                              f"{f['query'][:40]}…——搜索引擎可能关键词稀释跑题"
+                              f"（R6 实证），建议 Lead 精炼为 ≤25 字核心词后再派单",
+                              file=sys.stderr)
+                    engs = 'duckduckgo,baidu-serp'
+                    cmd = (f'python "${{SKILL_DIR}}/scripts/research.py" "{f["query"]}"'
+                           f' --no-cache --format json --no-plan'
+                           f' --sources {engs} --facet {f["facet"]}'
+                           f' --source-query "duckduckgo={f["query"]}"'
+                           f' --source-query "baidu-serp={f["query"]}"')
+                    entry_item = {'facet': f['facet'], 'query': f['query'],
+                                  'cures': f.get('cures', ''), 'command': cmd}
+                    # v6.132：超长查询词附 refined 精炼替代（虚词压缩形态）——
+                    # 机械层只能压到 30-38 字（38 字实测仍劣化），剩余靠 Lead 语义精炼
+                    if len(f['query']) > 28:
+                        from plan import _refine_query
+                        refined = _refine_query(f['query'])
+                        if len(refined) < len(f['query']) and refined != f['query']:
+                            entry_item['refined'] = refined
+                    cmds.append(entry_item)
+                export_cmds.append({'subtopic': q.question, 'commands': cmds})
+        out_path = Path(getattr(args, 'output', '') or 'plan_commands.json')
+        cmds_path = out_path.parent / 'plan_commands.json'
+        _write_out(json.dumps(export_cmds, ensure_ascii=False, indent=2),
+                   str(cmds_path))
+        print(f"📦 派单命令清单已导出: {cmds_path}")
+        if long_warned:
+            print(f"⚠️ 共 {long_warned} 条查询词超长（已附 refined 机械精炼形态）——"
+                  f"语义精炼仍需 Lead 完成（R6/R7 基准实证教训）",
+                  file=sys.stderr)
+
 
 # ============================================================
 # 命令：默认搜索（v4 模式）
@@ -883,14 +926,18 @@ def _write_ledger(ledger, results, verification, query, auto_claim: bool = False
     return written
 
 
-def _parse_source_queries(items):
+def _parse_source_queries(items, lead_query=''):
     """解析 --source-query 引擎名=查询词，返回 {引擎名: 查询词}。
 
     相关性打分是字面词覆盖，中文提问打到英文库必然判成噪声（实测同一批切题论文
     中文 23.6/34.5/28.6、英文 29.2/58.3/47.5）。词典翻译兜不住专业词，
     所以由 Lead 按语料语言给词：学术库给英文，国内平台给中文。
+    v6.131：查询词与主查询相同（折叠空白后）的条目忽略——R6 基准实证：手工改
+    主查询忘改 --source-query 时，旧值静默覆盖主查询（发引擎的是 source-query），
+    跑题了都看不出原因。同值无差异化意义，忽略即防坑。
     """
     out = {}
+    lead_fold = ' '.join((lead_query or '').split())
     for it in items or []:
         if '=' not in it:
             print(f"⚠️ --source-query 写法应为 引擎名=查询词，已忽略：{it!r}",
@@ -900,6 +947,11 @@ def _parse_source_queries(items):
         name, q = name.strip(), q.strip()
         if not name or not q:
             print(f"⚠️ --source-query 引擎名或查询词为空，已忽略：{it!r}", file=sys.stderr)
+            continue
+        if lead_fold and ' '.join(q.split()) == lead_fold:
+            print(f"ℹ️ --source-query {name} 的查询词与主查询相同，已忽略"
+                  f"（该引擎直接用主查询；同值条目会让\"只改主查询\"的调整静默失效）",
+                  file=sys.stderr)
             continue
         out[name] = q
     return out
@@ -934,7 +986,8 @@ def cmd_search(args, registry):
     # 1. 缓存检查（v6.3：key 含 ledger/effort/breadth/perspectives/reflect 参数，
     #    防止带账本的二跑命中旧缓存导致账本为空）
     cache = LRUCache(ttl=timedelta(hours=getattr(args, 'cache_ttl', 1)))
-    source_queries = _parse_source_queries(getattr(args, 'source_query', None))
+    source_queries = _parse_source_queries(getattr(args, 'source_query', None),
+                                           getattr(args, 'query', ''))
     cache_key = LRUCache.make_key(
         args.query, sources=args.sources,
         language=args.language, region=args.region,
@@ -1895,6 +1948,9 @@ v3 兼容（自动降级到 Layer 4）:
                         help='列出所有引擎（四层架构）')
     parser.add_argument('--plan-only', action='store_true',
                         help='仅生成 MECE 计划，不执行搜索')
+    # v6.128（X-D18 派单命令自动化）：导出每个子问题的 facets 命令清单为 JSON
+    parser.add_argument('--export-commands', action='store_true',
+                        help='导出每个子问题的分类型查询命令清单为 JSON 文件（与 --plan-only 联用）')
     parser.add_argument('--proxy', help='HTTP 代理地址')
 
     args = parser.parse_args()

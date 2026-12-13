@@ -53,6 +53,8 @@ def results(monkeypatch):
     # 真 SERP 页面是百万级，小 fixture 会被 _stub_page 判成通道失败，所以要垫到阈值以上
     page = (ZHIHU_FIXTURE + '<!--' + 'x' * (fb.SERP_MIN_BYTES + 1024) + '-->').encode('utf-8')
     monkeypatch.setattr(cn, '_http_get', lambda *a, **k: page)
+    # v6.132：转链展开 curl_cffi 直连绕过 _http_get patch——zhihu.sogou.com DNS 下线后暴露为 error
+    monkeypatch.setattr(cn, '_sogou_expand_links', lambda results, *a, **k: results)
     return SogouZhihuEngine().search('大模型 智能体 检索增强', max_results=10) or []
 
 

@@ -113,10 +113,12 @@ def _build_human_skeleton(data: dict, title: str) -> str:
     for c in claims:
         by_topic.setdefault(c.get('topic') or '其他', []).append(c)
     verified_n = sum(1 for c in claims if c['status'] == 'verified')
+    from urllib.parse import urlparse as _up
+    n_domains = len({_up(s.get('url', '')).hostname or '' for s in sources})
     lines = [f'# {title or "调研结论"}（人读版草稿）', '',
              '> 由 `skeleton.py --audience human` 直出，供 Lead 润色为 report-human.md。',
              '> 全部事实出自同一账本的审计版（report.md）；润色时**不得引入账本没有的数字**。',
-             f'> 账本规模：{len(claims)} 条证据（{verified_n} 条已验证），润色后在本节写清可信度结构。',
+             f'> 账本规模：{len(claims)} 条证据（{verified_n} 条已验证），来源域名互斥度 {round(n_domains / len(sources) * 100) if sources else 0}%（{n_domains} 域名/{len(sources)} 源），润色后在本节写清可信度结构。',
              '', '## 30 秒结论', '【待写：不超过 3 条最重要判断，每条一句人话】', '']
     for topic, cs in by_topic.items():
         lines.append(f'## {topic}')
@@ -197,9 +199,12 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
                 if cid and cid not in verdicts:
                     verdicts[cid] = ln.strip()
 
+    n_domains = len({_host(s.get("url", "")) for s in sources})
+    breadth_pct = round(n_domains / len(sources) * 100) if sources else 0
     facts = (f'账本事实：claims {len(claims)} 条（verified {verified} / 仅作线索 {hedged}'
              f' / 来源冲突 {conflicts}），'
-             f'来源 {len(sources)} 条，独立域名 {len({_host(s.get("url", "")) for s in sources})} 个。')
+             f'来源 {len(sources)} 条，独立域名 {n_domains} 个，'
+             f'来源域名互斥度 {breadth_pct}%（{n_domains} 域名/{len(sources)} 源）。')
 
     if _reusable(kept.get('header', '')):
         lines: List[str] = kept['header'].split('\n')
