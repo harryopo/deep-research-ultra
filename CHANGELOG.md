@@ -5,6 +5,59 @@
 
 ---
 
+## v6.135.0（2026-12-13）— 入库前的凭据扫描：一封被 push protection 拦下的公开令牌
+
+**背景**：v6.134.0 收口后推送被 GitHub 拒绝，报 `Mapbox Secret Access Token`，
+命中两处，都在 10-31 那次基准采集的注入样本里。为此先把这枚东西审清，再决定怎么处理。
+
+### 审计结论（逐项实测，不是推测）
+
+- **是公开令牌，不是密钥**：`pk.` 前缀、89 字符、三段式。中段 base64 解出来是
+  `{"u":"timwoo…","a":"cmr0ts…"}` —— Mapbox **publishable token** 的标准载荷
+  （用户名 + 应用 id），签名段 22 字符由服务端校验。`sk.` 才是可调用的私钥。
+- **不是本项目的凭据**：它嵌在被采集页面的 `data-drupal-selector="drupal-settings-json"`
+  脚本块里，属于那家网站。
+- **扩散范围**：全库只有 `benchmarks/linux-ops/run-20261031/scratch/safety-f11.html`
+  与 `run-20261031-r2/raw/safety-07.html.bak` 各一处（同一枚），只由 `bee3cd2` 一个提交引入。
+- **同批扫了别的形态**：AWS `AKIA` / GitHub `gh[pousr]_` / `github_pat_` / OpenAI `sk-` /
+  Stripe `sk_live_` / Slack `xox` / Google `AIza` / 私钥块 / JWT —— 全库 0 命中。
+  `tvly-` 有 3 处，都是 `tvly-xxxx…` 填充占位，且早在 `origin/main`、`origin/master` 上公开着。
+  被忽略且未跟踪的 `.mimosa`（430 文件）、`.research`、`.superpowers` 只在盘上，未入库。
+
+### 处理：脱敏两行，重写未推送的 16 个提交
+
+选的是**脱敏**而不是 GitHub 的 bypass 入口。理由写清楚：bypass 会把一枚第三方令牌
+永久留在公开仓库里，还会留一条审计记录；而 `pk.` 令牌虽然拿不到私有权限，但它是
+别人家的东西，没有理由替人公开。代价是这 16 个提交的哈希全部改变
+（`f12f33a` → `789a236`），本仓库此前的提交引用需要按新哈希读。
+
+差异只有两行：两处 89 字符令牌换成 `pk.REDACTED_TOKEN`（各减 72 字节），
+`git diff f12f33a HEAD` 只列这两个文件、各 1 增 1 删，其余内容逐字节未动。
+
+### 第一次重写是「半成功」，记在此处
+
+第一版 index-filter 用 `sh` + `cut` 解析映射表。`cut` 在 filter 的 PATH 里没有，
+两行都解析成空字段，`git update-index` 被拒后 `|| exit 1` 又没真的让 filter-branch 停下 ——
+结果是**16 个提交哈希全变了、令牌却还在**。这种半成功最危险：哈希变了，人会以为修过了。
+改成 Python 版 index-filter（不经过 shell 解析、逐个 `ls-files` 判断文件在不在这个提交里、
+已脱敏则幂等跳过）后，逐提交复查 16/16 干净。
+
+### 新增：把这件事提到提交前
+
+`scripts/scan_corpus_secrets.py`：扫**跟踪文件**里的高置信凭据形态，命中退 1。
+判据刻意窄（`sk-` ≥32 位、Mapbox ≥60 位、Tavily ≥20 位），语料里的 `tvly-xxxx`、
+`sk-test-…` 这类假 key 不拦 —— 把假的也拦掉，这条门很快会被人加白名单加到失效。
+拿不到跟踪文件清单时（非 git 检出）明说「这次没检查」，不报通过。
+
+`tests/test_v6135_corpus_secrets.py` 五条：当前仓库 0 命中（真跑）、真形态能抓到、
+占位符不误伤、私钥头不适用白名单、非 git 目录退 2 且说「没检查」。
+
+### 验证
+
+全量 **1580 项**（内核 1530＋壳 50，测试文件 162），本机实测 **1576 过 / 2 挂 / 2 跳**；
+2 挂仍是 `mcp` 缺件那两项。逐提交复查：未推送的 16 个提交里 `pk.eyJ1IjoidG` 命中 0；
+`scan_corpus_secrets.py` 扫 1572 个跟踪文件（跳过 2 个二进制）得 0 处。
+
 ## v6.134.0（2026-12-13）— 打包脚本 `--dry-run` 必崩：拿一个没被创建的文件去核对
 
 **起因**：v6.133.0 收口后想把 `dist/` 与内核对齐，按惯例先 `--dry-run` 核对结构，
