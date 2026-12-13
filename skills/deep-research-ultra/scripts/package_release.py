@@ -113,6 +113,7 @@ def reconcile_skips(stdout: str, claimed: int) -> tuple[list[str], list[str]]:
       1. 匹配 `SKIPPED`（不带尾空格），并剥掉 `[n] path:line: ` 前缀
       2. **空集合直接判有问题** —— 它与 claimed 不一致就是矛盾
       3. 逐条抓到的条数必须等于 claimed（两处独立来源），否则有问题
+      4. `[n]` 是聚合计数，要按 n 展开 —— 按行数计会少数（见下方 v6.136.0 注）
     """
     problems: list[str] = []
     reasons: list[str] = []
@@ -120,9 +121,14 @@ def reconcile_skips(stdout: str, claimed: int) -> tuple[list[str], list[str]]:
         s = line.strip()
         if not s.startswith("SKIPPED"):
             continue
-        body = re.sub(r"^\[\d+\]\s*", "", s[len("SKIPPED"):].strip())
+        rest = s[len("SKIPPED"):].strip()
+        # `-rs` 会把「同文件、同行、同理由」的多次跳过聚合成 `SKIPPED [2] …` 一行。
+        # 按行数计就会少数：v6.136.0 的包里 9 条跳过只数出 8 条，被判「不可用」。
+        m_n = re.match(r"\[(\d+)\]", rest)
+        n = int(m_n.group(1)) if m_n else 1
+        body = re.sub(r"^\[\d+\]\s*", "", rest)
         parts = body.split(": ", 1)
-        reasons.append(parts[1].strip() if len(parts) > 1 else "")
+        reasons.extend([parts[1].strip() if len(parts) > 1 else ""] * n)
 
     summary = [l for l in stdout.splitlines() if "passed" in l and "skipped" in l]
     m = re.search(r"(\d+) skipped", summary[-1]) if summary else None
