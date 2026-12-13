@@ -26,6 +26,7 @@ import urllib.parse
 from typing import Dict, List, Optional
 
 from .base import SearchEngine, SearchResult, EngineMetadata
+from . import fallback as _fb
 from .fallback import (_http_get, _decode_html, DEFAULT_USER_AGENT,
                       _is_http_url, _stub_page, _abs_url,
                       _text_of, _cn_date_of, BaiduHtmlEngine)
@@ -370,17 +371,21 @@ class SogouZhihuEngine(SearchEngine):
     国内可用：✅
     功能：搜索知乎问答（搜狗是知乎搜索代理）
 
-    注意：搜狗知乎搜索可能需要验证码，遇到验证码时降级到百度搜索 site:zhihu.com
+    注意：**搜狗这条路 2026-12-13 起已经不通了** —— `zhihu.sogou.com` 无 DNS 记录，
+    搜狗主站对本客户端回验证码页。现在实际取数走百度 `site:zhihu.com`（与遇验证码
+    同一条出口），回退结果由百度引擎标 `source=baidu-serp`，不冒充搜狗。
+    引擎名与 SEARCH_URL 保留：名字是外部契约（文档/评测/基准都在用），
+    端点留在代码里是留痕 —— 哪天搜狗恢复，把那条 if 去掉即可。
     """
 
-    SEARCH_URL = "https://zhihu.sogou.com/zhihu"
+    SEARCH_URL = "https://zhihu.sogou.com/zhihu"   # 2026-12-13 实测已无 DNS，保留只为留痕
 
     @property
     def metadata(self) -> EngineMetadata:
         return EngineMetadata(
             name="sogou-zhihu",
             layer=2,
-            description="搜狗知乎搜索（知乎问答）",
+            description="知乎问答（搜狗主端点已下线 → 百度 site:zhihu.com 回退）",
             requires_config=False,
             config_keys=[],
             is_async_supported=False,
@@ -411,7 +416,21 @@ class SogouZhihuEngine(SearchEngine):
 
         raw = _http_get(url, timeout=15, proxy=proxy, impersonate="chrome124")
         if not raw or _stub_page(raw):
-            return None
+            # 2026-12-13 实测：`zhihu.sogou.com` 已无 DNS 记录（getaddrinfo 失败），
+            # 搜狗主站 `www.sogou.com/web` 对本客户端直接回验证码页（4.7KB，antispider）——
+            # **搜狗这条通道整体不在了**，这不是"这个查询没结果"。
+            # 所以走与验证码同一条出口：百度 `site:zhihu.com`。回退结果由百度引擎
+            # 自己标 source/engine=baidu-serp，来源如实，不冒充搜狗。
+            got = self._fallback_baidu(query, max_results, proxy)
+            if not got:
+                # 回退也空（实测百度会隔一阵子回 3KB 风控壳）：两条通道都要说出来，
+                # 否则操作者只看到"百度空壳页"，会以为搜狗这条路还是通的。
+                prev = (_fb.LAST_HTTP_ERROR or '')
+                _fb._note_http_error(
+                    (prev + '；' if prev else '')
+                    + '主端点 zhihu.sogou.com 已无 DNS（2026-12-13 实测），'
+                      '这一发已改走百度 site:zhihu.com 回退，回退也没拿到可解析页面')
+            return got
 
         html = _decode_html(raw)
 
