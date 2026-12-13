@@ -1,0 +1,14 @@
+{
+  "slot": "02-01-data",
+  "query": "AI safety incidents statistics number reported 2026 increase",
+  "key_points": [
+    "AIID：2025 年 362 起 vs 2024 年 233 起（+55%，Stanford HAI 2026 AI Index）",
+    "AIID 至 2026-Q1 约 800-900 起；仅 2026-05~07 三个月新增 148 起（Incidents 1471-1618）",
+    "OECD AIM：单年 +56.4%、至 2026-01 超 1300 起（低报实际更高）；月度 23~441 起（Statista 2026-06）",
+    "International AI Safety Report 2026（2026-02 发布）：AI 能力与安全措施差距扩大"
+  ],
+  "sources": [
+    "https://incidentdatabase.ai",
+    "https://oecd.ai"
+  ]
+}

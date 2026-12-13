@@ -1,0 +1,851 @@
+{
+  "query": "SRE Agent 产品发布 Azure Google AWS 2026",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AI Agent × DevOps/SRE：2026 年十大前沿动向 - 腾讯云",
+      "url": "https://cloud.tencent.com/developer/article/2745181",
+      "content": "Sep 16, 2026 · AI Agent与DevOps/SRE融合正成为2026年运维核心趋势，涵盖动态自治故障处置、多智能体协作、分级自治治理及MCP协议标准化。 同时，Agentic DevOps贯穿软件全生命周期，SRE for AI Agent反向命题兴起，OpenTelemetry GenAI追踪与Agent混沌工程进入实践，云厂商商...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 49.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "Announcing AWS with Azure SRE Agent: Cross-Cloud ...",
+      "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/announcing-aws-with-azure-sre-agent-cross-cloud-investigation-using-the-brand-ne/4507413",
+      "content": "Apr 1, 2026 · Overview Connect Azure SRE Agent to AWS services using the official AWS MCP server. Query AWS documentation, execute any of the 15,000+ AWS APIs, run operational workflows, and kick off incident investigations through AWS DevOps Agent, which is now generally available.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 62.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "Agent SRE for Agentic AI Observability | AWS Marketplace",
+      "url": "https://aws.amazon.com/marketplace/pp/prodview-pombfjg4tzkne",
+      "content": "Agent SRE provides real-time observability across AWS, Azure, and on-premise environments, supports SLA enforcement via policy-based automation, and integrates with ticketing, messaging, and CI/CD systems for streamlined workflows.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 50.0,
+        "total": 56.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "AWS DevOps Agent expands with custom SRE agents and MCP/A2A ...",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-devops-agent-custom-agents/",
+      "content": "Jun 15, 2026 · AWS DevOps Agent now supports custom SRE agents, bring-your-own sub-agents, and headless access via MCP and A2A protocols. These capabilities enable teams to automate recurring SRE workflows, extend DevOps Agent by connecting it to other agents, and access its capabilities from the tools they already use, including Kiro, Claude, and other ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 40.0,
+        "total": 55.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "AI Agent与DevOps/SRE融合：2026年十大前沿动向与落地实践",
+      "url": "https://blog.csdn.net/weixin_33624741/article/details/170109953",
+      "content": "Nov 4, 2026 · 本文系统梳理2026年AI Agent与DevOps/SRE融合的十大前沿动向，涵盖告警风暴收敛、故障自动诊断、可观测性自然语言化、Agent Pipeline编排、智能发布门禁、容量预测、MaaS多模型调度、Skill/Memory/MCP生态、多智能体协作及Agent安全治理。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 43.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "What is SRE Agent? | Azure SRE Agent - sre.azure.com",
+      "url": "https://sre.azure.com/docs/overview",
+      "content": "4 days ago · Infrastructure as Code: Everything — the agent, its network configuration, its identity, its tool policies — is deployable via Bicep templates and Azure CLI through the same CI/CD pipelines you use for every other Azure resource.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 46.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 70.0,
+        "purpose": 70.0,
+        "total": 53.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "Azure SRE Agent documentation | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/",
+      "content": "Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs governed mitigations across your Azure environment.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 65.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+      "url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+      "content": "2022年8月5日 · 本文详细介绍了研发、SRE（Site Reliability Engineer）和运维的角色定义及其演变。 研发负责编写代码实现功能， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 34.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-08-05",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+      "url": "https://cloud.tencent.com/developer/article/2584922",
+      "content": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性。 Google …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 33.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-11-06",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "SRE_百度百科",
+      "url": "https://baike.baidu.com/item/SRE/1141123",
+      "content": "网站可靠性工程师（外文名：SRE，全称：Site Reliability Engineer）是软件工程师和系统管理员的结合，核心原则为“Don't Repeat …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "SRE - 基础内容 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+      "content": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 28.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-09-16",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+      "url": "https://zhuanlan.zhihu.com/p/631553722",
+      "content": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师。 SRE 团队使用软件作为工 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 24.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2023-05-23",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "什么是 SRE？",
+      "url": "https://www.redhat.com/zh-cn/topics/devops/what-is-sre",
+      "content": "SRE 可视为 DevOps 的实施。 和 DevOps 一样，SRE 也与团队文化和关系密切相连。 SRE 和 DevOps 都致力于搭建开发团队和运维 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+      "url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+      "content": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了。 In general, an …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2021-05-11",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+      "url": "https://aws.amazon.com/cn/what-is/sre/",
+      "content": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算。 如果错误数量较少，开发团队可以发布 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 50.0,
+        "total": 60.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-05-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "SRE本质就是一个懂运维的资深开发-腾讯云开发者社区-腾讯云",
+      "url": "https://cloud.tencent.com/developer/article/1956544",
+      "content": "2022年3月14日 · 文章介绍SRE概念，源于谷歌，旨在解决开发与运维矛盾。 不同公司SRE岗位差异大，工作分基础设施、平台、业 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 34.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-03-14",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    },
+    {
+      "title": "SRE面试完整指南 - iXiAo9 - 博客园",
+      "url": "https://www.cnblogs.com/iXiAo9/p/19301215",
+      "content": "2025年12月3日 · SRE面试完整指南 本指南整理自 sre-interview-prep-guide 项目，旨在帮助准备SRE（Site Reliability Engineer）面试 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 43.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-12-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品发布 Azure Google AWS 2026"
+    }
+  ],
+  "verification": {
+    "query": "SRE Agent 产品发布 Azure Google AWS 2026",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AI Agent × DevOps/SRE：2026 年十大前沿动向 - 腾讯云",
+        "evidence": [
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2745181",
+            "source_domain": "tencent.com",
+            "source_title": "AI Agent × DevOps/SRE：2026 年十大前沿动向 - 腾讯云",
+            "source_author": "",
+            "quote": "Sep 16, 2026 · AI Agent与DevOps/SRE融合正成为2026年运维核心趋势，涵盖动态自治故障处置、多智能体协作、分级自治治理及MCP协议标准化。 同时，Agentic DevOps贯穿软件全生命周期，SRE for AI Agent反向命题兴起，OpenTelemetry GenAI追踪与Agent混沌工程进入实践，云厂商商...",
+            "reasoning": "",
+            "craap_score": 49.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_33624741/article/details/170109953",
+            "source_domain": "csdn.net",
+            "source_title": "AI Agent与DevOps/SRE融合：2026年十大前沿动向与落地实践",
+            "source_author": "",
+            "quote": "Nov 4, 2026 · 本文系统梳理2026年AI Agent与DevOps/SRE融合的十大前沿动向，涵盖告警风暴收敛、故障自动诊断、可观测性自然语言化、Agent Pipeline编排、智能发布门禁、容量预测、MaaS多模型调度、Skill/Memory/MCP生态、多智能体协作及Agent安全治理。",
+            "reasoning": "",
+            "craap_score": 50.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_33624741/article/details/170109953",
+            "source_domain": "csdn.net",
+            "source_title": "AI Agent与DevOps/SRE融合：2026年十大前沿动向与落地实践",
+            "source_author": "",
+            "quote": "Nov 4, 2026 · 本文系统梳理2026年AI Agent与DevOps/SRE融合的十大前沿动向，涵盖告警风暴收敛、故障自动诊断、可观测性自然语言化、Agent Pipeline编排、智能发布门禁、容量预测、MaaS多模型调度、Skill/Memory/MCP生态、多智能体协作及Agent安全治理",
+            "reasoning": "",
+            "craap_score": 50.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2584922",
+            "source_domain": "tencent.com",
+            "source_title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性。 Google …",
+            "reasoning": "",
+            "craap_score": 53.3,
+            "published_date": "2025-11-06"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2584922",
+            "source_domain": "tencent.com",
+            "source_title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性",
+            "reasoning": "",
+            "craap_score": 53.3,
+            "published_date": "2025-11-06"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE - 基础内容 - 知乎",
+            "source_author": "",
+            "quote": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+            "reasoning": "",
+            "craap_score": 28.5,
+            "published_date": "2025-09-16"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/631553722",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+            "source_author": "",
+            "quote": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师。 SRE 团队使用软件作为工 …",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-05-23"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/631553722",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+            "source_author": "",
+            "quote": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-05-23"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+            "source_domain": "cnblogs.com",
+            "source_title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+            "source_author": "",
+            "quote": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了",
+            "reasoning": "",
+            "craap_score": 35.8,
+            "published_date": "2021-05-11"
+          },
+          {
+            "source_url": "https://aws.amazon.com/cn/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+            "source_author": "",
+            "quote": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算。 如果错误数量较少，开发团队可以发布 …",
+            "reasoning": "",
+            "craap_score": 60.0,
+            "published_date": "2026-05-26"
+          },
+          {
+            "source_url": "https://aws.amazon.com/cn/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+            "source_author": "",
+            "quote": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算",
+            "reasoning": "",
+            "craap_score": 60.0,
+            "published_date": "2026-05-26"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/1956544",
+            "source_domain": "tencent.com",
+            "source_title": "SRE本质就是一个懂运维的资深开发-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2022年3月14日 · 文章介绍SRE概念，源于谷歌，旨在解决开发与运维矛盾。 不同公司SRE岗位差异大，工作分基础设施、平台、业 …",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-03-14"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/1956544",
+            "source_domain": "tencent.com",
+            "source_title": "SRE本质就是一个懂运维的资深开发-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2022年3月14日 · 文章介绍SRE概念，源于谷歌，旨在解决开发与运维矛盾",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-03-14"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/iXiAo9/p/19301215",
+            "source_domain": "cnblogs.com",
+            "source_title": "SRE面试完整指南 - iXiAo9 - 博客园",
+            "source_author": "",
+            "quote": "2025年12月3日 · SRE面试完整指南 本指南整理自 sre-interview-prep-guide 项目，旨在帮助准备SRE（Site Reliability Engineer）面试 …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": "2025-12-03"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/iXiAo9/p/19301215",
+            "source_domain": "cnblogs.com",
+            "source_title": "SRE面试完整指南 - iXiAo9 - 博客园",
+            "source_author": "",
+            "quote": "2025年12月3日 · SRE面试完整指南 本指南整理自 sre-interview-prep-guide 项目，旨在帮助准备SRE（Site Reliability Engineer）面试 …",
+            "reasoning": "",
+            "craap_score": 43.5,
+            "published_date": "2025-12-03"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 9,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_2",
+        "statement": "Sep 16, 2026 · AI Agent与DevOps/SRE融合正成为2026年运维核心趋势，涵盖动态自治故障处置、多智能体协作、分级自治治理及MCP协议标准化",
+        "evidence": [
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2745181",
+            "source_domain": "tencent.com",
+            "source_title": "AI Agent × DevOps/SRE：2026 年十大前沿动向 - 腾讯云",
+            "source_author": "",
+            "quote": "Sep 16, 2026 · AI Agent与DevOps/SRE融合正成为2026年运维核心趋势，涵盖动态自治故障处置、多智能体协作、分级自治治理及MCP协议标准化",
+            "reasoning": "",
+            "craap_score": 49.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Announcing AWS with Azure SRE Agent: Cross-Cloud ...",
+        "evidence": [
+          {
+            "source_url": "https://techcommunity.microsoft.com/blog/appsonazureblog/announcing-aws-with-azure-sre-agent-cross-cloud-investigation-using-the-brand-ne/4507413",
+            "source_domain": "microsoft.com",
+            "source_title": "Announcing AWS with Azure SRE Agent: Cross-Cloud ...",
+            "source_author": "",
+            "quote": "Apr 1, 2026 · Overview Connect Azure SRE Agent to AWS services using the official AWS MCP server. Query AWS documentation, execute any of the 15,000+ AWS APIs, run operational workflows, and kick off ",
+            "reasoning": "",
+            "craap_score": 62.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "Agent SRE for Agentic AI Observability | AWS Marketplace",
+        "evidence": [
+          {
+            "source_url": "https://aws.amazon.com/marketplace/pp/prodview-pombfjg4tzkne",
+            "source_domain": "amazon.com",
+            "source_title": "Agent SRE for Agentic AI Observability | AWS Marketplace",
+            "source_author": "",
+            "quote": "Agent SRE provides real-time observability across AWS, Azure, and on-premise environments, supports SLA enforcement via policy-based automation, and integrates with ticketing, messaging, and CI/CD sys",
+            "reasoning": "",
+            "craap_score": 56.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "AWS DevOps Agent expands with custom SRE agents and MCP/A2A ...",
+        "evidence": [
+          {
+            "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-devops-agent-custom-agents/",
+            "source_domain": "amazon.com",
+            "source_title": "AWS DevOps Agent expands with custom SRE agents and MCP/A2A ...",
+            "source_author": "",
+            "quote": "Jun 15, 2026 · AWS DevOps Agent now supports custom SRE agents, bring-your-own sub-agents, and headless access via MCP and A2A protocols. These capabilities enable teams to automate recurring SRE work",
+            "reasoning": "",
+            "craap_score": 55.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "What is SRE Agent? | Azure SRE Agent - sre.azure.com",
+        "evidence": [
+          {
+            "source_url": "https://sre.azure.com/docs/overview",
+            "source_domain": "azure.com",
+            "source_title": "What is SRE Agent? | Azure SRE Agent - sre.azure.com",
+            "source_author": "",
+            "quote": "4 days ago · Infrastructure as Code: Everything — the agent, its network configuration, its identity, its tool policies — is deployable via Bicep templates and Azure CLI through the same CI/CD pipelin",
+            "reasoning": "",
+            "craap_score": 53.2,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "Azure SRE Agent documentation | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/en-us/azure/sre-agent/",
+            "source_domain": "microsoft.com",
+            "source_title": "Azure SRE Agent documentation | Microsoft Learn",
+            "source_author": "",
+            "quote": "Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs gov",
+            "reasoning": "",
+            "craap_score": 65.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+            "source_domain": "csdn.net",
+            "source_title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+            "source_author": "",
+            "quote": "2022年8月5日 · 本文详细介绍了研发、SRE（Site Reliability Engineer）和运维的角色定义及其演变。 研发负责编写代码实现功能， …",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-08-05"
+          },
+          {
+            "source_url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+            "source_domain": "csdn.net",
+            "source_title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+            "source_author": "",
+            "quote": "2022年8月5日 · 本文详细介绍了研发、SRE（Site Reliability Engineer）和运维的角色定义及其演变",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-08-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.4,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "SRE_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/SRE/1141123",
+            "source_domain": "baidu.com",
+            "source_title": "SRE_百度百科",
+            "source_author": "",
+            "quote": "网站可靠性工程师（外文名：SRE，全称：Site Reliability Engineer）是软件工程师和系统管理员的结合，核心原则为“Don't Repeat …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "SRE - 基础内容 - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE - 基础内容 - 知乎",
+            "source_author": "",
+            "quote": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+            "reasoning": "",
+            "craap_score": 28.5,
+            "published_date": "2025-09-16"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "什么是 SRE？",
+        "evidence": [
+          {
+            "source_url": "https://www.redhat.com/zh-cn/topics/devops/what-is-sre",
+            "source_domain": "redhat.com",
+            "source_title": "什么是 SRE？",
+            "source_author": "",
+            "quote": "SRE 可视为 DevOps 的实施。 和 DevOps 一样，SRE 也与团队文化和关系密切相连。 SRE 和 DevOps 都致力于搭建开发团队和运维 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_20",
+        "statement": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+        "evidence": [
+          {
+            "source_url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+            "source_domain": "cnblogs.com",
+            "source_title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+            "source_author": "",
+            "quote": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了。 In general, an …",
+            "reasoning": "",
+            "craap_score": 35.8,
+            "published_date": "2021-05-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 12,
+    "verification_rate": 0.08,
+    "created_at": "2026-11-15T12:49:54.282105"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 8,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        8
+      ]
+    ]
+  }
+}

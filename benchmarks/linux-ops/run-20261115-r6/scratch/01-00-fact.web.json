@@ -1,0 +1,14 @@
+{
+  "slot": "01-00-fact",
+  "query": "AIOpsLab RCAEval benchmark framework how to use reproducible evaluation",
+  "key_points": [
+    "RCAEval：开源 RCA 基准（2025-02，Zenodo 记录）——735 条记录故障案例 + 15 个可复现基线（metric/trace/多源）",
+    "三套件 RE1/RE2/RE3；SETUP.md 可复现评估步骤；受控故障注入（非真实生产事故）",
+    "AIOpsLab（微软）：chaos engineering 故障注入 + 遥测采集 + agent 接口的端到端编排框架",
+    "定位区分：RCAEval=离线数据集+可复现基线；AIOpsLab=活体 agent-in-the-loop"
+  ],
+  "sources": [
+    "https://github.com/microsoft/AIOpsLab",
+    "https://zenodo.org/records/14590730"
+  ]
+}

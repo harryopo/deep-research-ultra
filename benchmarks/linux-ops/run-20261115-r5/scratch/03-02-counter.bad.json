@@ -1,0 +1,320 @@
+{
+  "query": "风险与局限 失败 缺陷 批评 反例",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "8大经典风险管理案例告诉你，什么是“致命”的内控缺陷！",
+      "url": "https://www.sohu.com/a/946503838_121106832",
+      "content": "Oct 22, 2025 · 今天我们就通过安然公司、八百伴公司、世通公司、百富勤公司、巴林银行和中国的3家国有控股上市公司的8个经典风险管理失败案例，了解什么才是致命的内控缺陷，并总结汲取经验教训。 首先，公司董事会以至管理层和前线员…",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 35.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 40,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 45.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "风险与局限 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "软件缺陷案例及缺陷报告：10个真实案例揭示开发中的致命陷阱",
+      "url": "https://ones.cn/blog/knowledge/software-defect-cases-and-bug-reports-10-real-examples",
+      "content": "3 days ago · 本文探讨了10个典型的软件缺陷案例，包括火星气候轨道器失败、东京证券交易所系统故障等，揭示了软件开发中的潜在陷阱。文章分析了这些案例背后的原因，并提供了有效的缺陷报告方法，强调了系统设计、集成测试和数据验证的重要性，旨在帮助开发团队提高软件质量，降低风险。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 45.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "风险与局限 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "震惊！10个软件缺陷失败案例教你如何避免灾难性后果",
+      "url": "https://ones.cn/blog/knowledge/software-defect-failure-cases-lessons-and-prevention",
+      "content": "3 days ago · 软件缺陷失败案例：历史教训与未来防范 软件缺陷失败案例不仅是技术领域的警示，更是整个行业的宝贵经验。 这些案例揭示了软件开发过程中潜在的风险和挑战，同时也为我们提供了改进和优化的方向。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 35.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 46.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "风险与局限 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "SRC 提交踩坑复盘：漏洞被驳回、降级、重复、无效的各类原因，规避方...",
+      "url": "https://blog.csdn.net/Karka_/article/details/168448100",
+      "content": "Oct 19, 2026 · 文章浏览阅读155次，点赞5次，收藏5次。本文系统梳理SRC漏洞提交中被驳回、降级、重复和无效的十大核心原因，涵盖误报、复现失败、签名校验拦截、测试违规、资产越界、影响范围有限、利用条件苛刻、证据不全、类型描述错误及厂商已缓解等场景，并给出对应规避方案、自检清单与报告优化 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "风险与局限 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "八大经典案例告诉你，什么是“致命”的内控缺陷 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/3070165647",
+      "content": "今天我们就通过 安然公司、 八佰伴 公司、 世通公司 、百富勤公司、 巴林银行 和中国的3家 国有控股 上市公司的八个经典风险管理失败案例，了解什么是“致命”的 内控缺陷，并总结汲取经验教训。 01 美国安然公司 （Enron）为什么会出事儿",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.7,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 32.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "风险与局限 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "失败案例复盘：模型为什么“突然不行了“：安全视角下的根因分析与修复...",
+      "url": "https://cloud.tencent.com/developer/article/2618862",
+      "content": "Jan 9, 2026 · 文章重点讨论了安全领域中模型失败的特点、基于根因分析的失败复盘框架、自动化复盘工具的实现、多维度风险评估以及与安全告警系统的集成，为读者提供了一套完整的安全机器学习失败复盘实践指南。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 29.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 45.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "风险与局限 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "软件测试有多重要？史上十大软件缺陷灾难级事故_国内软件缺陷事例-CSD...",
+      "url": "https://blog.csdn.net/weixin_54253375/article/details/115252745",
+      "content": "Mar 29, 2021 · 本文列举了十个历史上因软件错误导致的重大事故，包括英特尔奔腾芯片缺陷、千年虫问题、火星气候轨道探测器失败、阿丽亚娜5型火箭发射失败等。 这些事件突显了软件测试的重要性，防止潜在的灾难性后果，保护生命财产安全。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 29.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 45.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "风险与局限 失败 缺陷 批评 反例"
+    }
+  ],
+  "verification": {
+    "query": "风险与局限 失败 缺陷 批评 反例",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "8大经典风险管理案例告诉你，什么是“致命”的内控缺陷！",
+        "evidence": [
+          {
+            "source_url": "https://www.sohu.com/a/946503838_121106832",
+            "source_domain": "sohu.com",
+            "source_title": "8大经典风险管理案例告诉你，什么是“致命”的内控缺陷！",
+            "source_author": "",
+            "quote": "Oct 22, 2025 · 今天我们就通过安然公司、八百伴公司、世通公司、百富勤公司、巴林银行和中国的3家国有控股上市公司的8个经典风险管理失败案例，了解什么才是致命的内控缺陷，并总结汲取经验教训。 首先，公司董事会以至管理层和前线员…",
+            "reasoning": "",
+            "craap_score": 45.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.cn/blog/knowledge/software-defect-cases-and-bug-reports-10-real-examples",
+            "source_domain": "ones.cn",
+            "source_title": "软件缺陷案例及缺陷报告：10个真实案例揭示开发中的致命陷阱",
+            "source_author": "",
+            "quote": "3 days ago · 本文探讨了10个典型的软件缺陷案例，包括火星气候轨道器失败、东京证券交易所系统故障等，揭示了软件开发中的潜在陷阱。文章分析了这些案例背后的原因，并提供了有效的缺陷报告方法，强调了系统设计、集成测试和数据验证的重要性，旨在帮助开发团队提高软件质量，降低风险。",
+            "reasoning": "",
+            "craap_score": 45.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.cn/blog/knowledge/software-defect-failure-cases-lessons-and-prevention",
+            "source_domain": "ones.cn",
+            "source_title": "震惊！10个软件缺陷失败案例教你如何避免灾难性后果",
+            "source_author": "",
+            "quote": "3 days ago · 软件缺陷失败案例：历史教训与未来防范 软件缺陷失败案例不仅是技术领域的警示，更是整个行业的宝贵经验。 这些案例揭示了软件开发过程中潜在的风险和挑战，同时也为我们提供了改进和优化的方向。",
+            "reasoning": "",
+            "craap_score": 46.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/3070165647",
+            "source_domain": "zhihu.com",
+            "source_title": "八大经典案例告诉你，什么是“致命”的内控缺陷 - 知乎",
+            "source_author": "",
+            "quote": "今天我们就通过 安然公司、 八佰伴 公司、 世通公司 、百富勤公司、 巴林银行 和中国的3家 国有控股 上市公司的八个经典风险管理失败案例，了解什么是“致命”的 内控缺陷，并总结汲取经验教训。 01 美国安然公司 （Enron）为什么会出事儿",
+            "reasoning": "",
+            "craap_score": 32.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2618862",
+            "source_domain": "tencent.com",
+            "source_title": "失败案例复盘：模型为什么“突然不行了“：安全视角下的根因分析与修复...",
+            "source_author": "",
+            "quote": "Jan 9, 2026 · 文章重点讨论了安全领域中模型失败的特点、基于根因分析的失败复盘框架、自动化复盘工具的实现、多维度风险评估以及与安全告警系统的集成，为读者提供了一套完整的安全机器学习失败复盘实践指南。",
+            "reasoning": "",
+            "craap_score": 45.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_54253375/article/details/115252745",
+            "source_domain": "csdn.net",
+            "source_title": "软件测试有多重要？史上十大软件缺陷灾难级事故_国内软件缺陷事例-CSD...",
+            "source_author": "",
+            "quote": "Mar 29, 2021 · 本文列举了十个历史上因软件错误导致的重大事故，包括英特尔奔腾芯片缺陷、千年虫问题、火星气候轨道探测器失败、阿丽亚娜5型火箭发射失败等。 这些事件突显了软件测试的重要性，防止潜在的灾难性后果，保护生命财产安全。",
+            "reasoning": "",
+            "craap_score": 45.2,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 6,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_4",
+        "statement": "SRC 提交踩坑复盘：漏洞被驳回、降级、重复、无效的各类原因，规避方...",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/Karka_/article/details/168448100",
+            "source_domain": "csdn.net",
+            "source_title": "SRC 提交踩坑复盘：漏洞被驳回、降级、重复、无效的各类原因，规避方...",
+            "source_author": "",
+            "quote": "Oct 19, 2026 · 文章浏览阅读155次，点赞5次，收藏5次。本文系统梳理SRC漏洞提交中被驳回、降级、重复和无效的十大核心原因，涵盖误报、复现失败、签名校验拦截、测试违规、资产越界、影响范围有限、利用条件苛刻、证据不全、类型描述错误及厂商已缓解等场景，并给出对应规避方案、自检清单与报告优化 ...",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Oct 19, 2026 · 文章浏览阅读155次，点赞5次，收藏5次",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/Karka_/article/details/168448100",
+            "source_domain": "csdn.net",
+            "source_title": "SRC 提交踩坑复盘：漏洞被驳回、降级、重复、无效的各类原因，规避方...",
+            "source_author": "",
+            "quote": "Oct 19, 2026 · 文章浏览阅读155次，点赞5次，收藏5次",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 3,
+    "verification_rate": 0.33,
+    "created_at": "2026-11-15T12:37:35.447985"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 1,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "duckduckgo",
+        1
+      ]
+    ]
+  }
+}

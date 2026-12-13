@@ -1,0 +1,479 @@
+{
+  "query": "GitHub 运维 agent 项目 stars 增长",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub",
+      "url": "https://github.com/",
+      "content": "GitHub has been critical to evolving our software development lifecycle. We now average about 4,000 commits daily, a speed that …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 75,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 44.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "Sign in to GitHub · GitHub",
+      "url": "https://github.com/login",
+      "content": "GitHub is where people build software. More than 225 million people use GitHub to discover, fork, and contribute to over 800 million …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 75,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 44.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "GitHub中文社区",
+      "url": "https://github.tw.cn/",
+      "content": "GitHub是世界上最大的代码托管平台，超1亿开发者正在使用。 GitHub中文社区，是国内领先的开源社区，是一个帮您发现GitHub上优 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "【2026最新方法】github国内镜像站，高速访问",
+      "url": "https://cloud.tencent.com/developer/article/2722035",
+      "content": "2026年8月6日 · GitHub中文镜像站，界面简洁访问快，完整收录开源项目，支持中英文搜索及历史版本下载，下载速度极速流畅，告 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 33.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-08-06",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "GitHub 开源软件商店 · 开源软件聚合平台",
+      "url": "https://git.hiwiki.org/zh-CN",
+      "content": "2026年10月26日 · GitHub Store（GitHub 开源软件商店）是开源软件聚合平台，收录 GitHub 热门开源软件并自动整理为 Windows …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 44.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "还不会使用 GitHub ？ GitHub 教程来了！万字图文详解",
+      "url": "https://zhuanlan.zhihu.com/p/369486197",
+      "content": "2021年10月13日 · GitHub 是一个面向开源及私有软件项目的托管平台，因为只支持 Git 作为唯一的版本库格式进行托管，故名 GitHub …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 33.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 33.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2021-10-13",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "Github_百度百科",
+      "url": "https://baike.baidu.com/item/github/10145341",
+      "content": "2025年7月28日 · GitHub拥有超过1.5亿开发者，400万个组织机构，4.2亿个存储库。 平台开发始于2007年10月，第一行代码在2007 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 42.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-07-28",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "github打不开的解决方案（超简单）-CSDN博客",
+      "url": "https://blog.csdn.net/weixin_43804496/article/details/131475204/",
+      "content": "2026年4月3日 · 本文针对GitHub官网打不开或加载缓慢问题，深入分析根本原因为DNS解析不稳定，并提供两种高效可行的技术方 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-04-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    },
+    {
+      "title": "GitHub 排行榜 Top 200，热门开源项目推荐 | GitHub 中文社区",
+      "url": "https://gitcn.org/top",
+      "content": "面向AI编码代理的技能框架与开发方法论。 提供14个可组合技能，在完整开发周期中自动触发——从头脑风暴、计划编写、TDD测试 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 32.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 45.4,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "GitHub 运维 agent 项目 stars 增长"
+    }
+  ],
+  "verification": {
+    "query": "GitHub 运维 agent 项目 stars 增长",
+    "verified_claims": [
+      {
+        "id": "claim_3",
+        "statement": "GitHub中文社区",
+        "evidence": [
+          {
+            "source_url": "https://github.tw.cn/",
+            "source_domain": "tw.cn",
+            "source_title": "GitHub中文社区",
+            "source_author": "",
+            "quote": "GitHub是世界上最大的代码托管平台，超1亿开发者正在使用。 GitHub中文社区，是国内领先的开源社区，是一个帮您发现GitHub上优 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://git.hiwiki.org/zh-CN",
+            "source_domain": "hiwiki.org",
+            "source_title": "GitHub 开源软件商店 · 开源软件聚合平台",
+            "source_author": "",
+            "quote": "2026年10月26日 · GitHub Store（GitHub 开源软件商店）是开源软件聚合平台，收录 GitHub 热门开源软件并自动整理为 Windows …",
+            "reasoning": "",
+            "craap_score": 44.0,
+            "published_date": "2026-10-26"
+          },
+          {
+            "source_url": "https://git.hiwiki.org/zh-CN",
+            "source_domain": "hiwiki.org",
+            "source_title": "GitHub 开源软件商店 · 开源软件聚合平台",
+            "source_author": "",
+            "quote": "2026年10月26日 · GitHub Store（GitHub 开源软件商店）是开源软件聚合平台，收录 GitHub 热门开源软件并自动整理为 Windows …",
+            "reasoning": "",
+            "craap_score": 44.0,
+            "published_date": "2026-10-26"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/369486197",
+            "source_domain": "zhihu.com",
+            "source_title": "还不会使用 GitHub ？ GitHub 教程来了！万字图文详解",
+            "source_author": "",
+            "quote": "2021年10月13日 · GitHub 是一个面向开源及私有软件项目的托管平台，因为只支持 Git 作为唯一的版本库格式进行托管，故名 GitHub …",
+            "reasoning": "",
+            "craap_score": 33.6,
+            "published_date": "2021-10-13"
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/github/10145341",
+            "source_domain": "baidu.com",
+            "source_title": "Github_百度百科",
+            "source_author": "",
+            "quote": "2025年7月28日 · GitHub拥有超过1",
+            "reasoning": "",
+            "craap_score": 42.5,
+            "published_date": "2025-07-28"
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/github/10145341",
+            "source_domain": "baidu.com",
+            "source_title": "Github_百度百科",
+            "source_author": "",
+            "quote": "平台开发始于2007年10月，第一行代码在2007 …",
+            "reasoning": "",
+            "craap_score": 42.5,
+            "published_date": "2025-07-28"
+          },
+          {
+            "source_url": "https://gitcn.org/top",
+            "source_domain": "gitcn.org",
+            "source_title": "GitHub 排行榜 Top 200，热门开源项目推荐 | GitHub 中文社区",
+            "source_author": "",
+            "quote": "面向AI编码代理的技能框架与开发方法论。 提供14个可组合技能，在完整开发周期中自动触发——从头脑风暴、计划编写、TDD测试 …",
+            "reasoning": "",
+            "craap_score": 45.4,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 5,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub",
+        "evidence": [
+          {
+            "source_url": "https://github.com/",
+            "source_domain": "github.com",
+            "source_title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub",
+            "source_author": "",
+            "quote": "GitHub has been critical to evolving our software development lifecycle. We now average about 4,000 commits daily, a speed that …",
+            "reasoning": "",
+            "craap_score": 44.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Sign in to GitHub · GitHub",
+        "evidence": [
+          {
+            "source_url": "https://github.com/login",
+            "source_domain": "github.com",
+            "source_title": "Sign in to GitHub · GitHub",
+            "source_author": "",
+            "quote": "GitHub is where people build software. More than 225 million people use GitHub to discover, fork, and contribute to over 800 million …",
+            "reasoning": "",
+            "craap_score": 44.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "【2026最新方法】github国内镜像站，高速访问",
+        "evidence": [
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2722035",
+            "source_domain": "tencent.com",
+            "source_title": "【2026最新方法】github国内镜像站，高速访问",
+            "source_author": "",
+            "quote": "2026年8月6日 · GitHub中文镜像站，界面简洁访问快，完整收录开源项目，支持中英文搜索及历史版本下载，下载速度极速流畅，告 …",
+            "reasoning": "",
+            "craap_score": 54.8,
+            "published_date": "2026-08-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "还不会使用 GitHub ？ GitHub 教程来了！万字图文详解",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/369486197",
+            "source_domain": "zhihu.com",
+            "source_title": "还不会使用 GitHub ？ GitHub 教程来了！万字图文详解",
+            "source_author": "",
+            "quote": "2021年10月13日 · GitHub 是一个面向开源及私有软件项目的托管平台，因为只支持 Git 作为唯一的版本库格式进行托管，故名 GitHub …",
+            "reasoning": "",
+            "craap_score": 33.6,
+            "published_date": "2021-10-13"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Github_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/github/10145341",
+            "source_domain": "baidu.com",
+            "source_title": "Github_百度百科",
+            "source_author": "",
+            "quote": "2025年7月28日 · GitHub拥有超过1.5亿开发者，400万个组织机构，4.2亿个存储库。 平台开发始于2007年10月，第一行代码在2007 …",
+            "reasoning": "",
+            "craap_score": 42.5,
+            "published_date": "2025-07-28"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "github打不开的解决方案（超简单）-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/weixin_43804496/article/details/131475204/",
+            "source_domain": "csdn.net",
+            "source_title": "github打不开的解决方案（超简单）-CSDN博客",
+            "source_author": "",
+            "quote": "2026年4月3日 · 本文针对GitHub官网打不开或加载缓慢问题，深入分析根本原因为DNS解析不稳定，并提供两种高效可行的技术方 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-04-03"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [
+      {
+        "claim_a_id": "claim_5",
+        "claim_b_id": "claim_14",
+        "claim_a": "2026年8月6日 · GitHub中文镜像站，界面简洁访问快，完整收录开源项目，支持中英文搜索及历史版本下载，下载速度极速流畅，告 …",
+        "claim_b": "2026年4月3日 · 本文针对GitHub官网打不开或加载缓慢问题，深入分析根本原因为DNS解析不稳定，并提供两种高效可行的技术方 …",
+        "possible_reason": "可能因\"快\"与\"慢\"的立场差异",
+        "sources_a": [
+          "tencent.com"
+        ],
+        "sources_b": [
+          "csdn.net"
+        ]
+      }
+    ],
+    "total_results": 9,
+    "total_claims": 9,
+    "verification_rate": 0.11,
+    "created_at": "2026-11-15T12:48:55.100399"
+  },
+  "reflections": [],
+  "used_engines": [
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 6,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        2
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        4
+      ]
+    ]
+  }
+}

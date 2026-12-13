@@ -1,0 +1,147 @@
+[
+  {
+    "subtopic": "50 人运维团队 Agent 化运维选型与落地路径 — 性能",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 性能 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 性能 原理 是什么 机制\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 性能 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 性能 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 性能 占比 排名 基准测试 数据\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 性能 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 性能 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 性能 失败 缺陷 批评 反例\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 性能 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "fresh",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 发布 更新 最新",
+        "cures": "引用过期",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 性能 发布 更新 最新\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fresh --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 性能 发布 更新 最新\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 性能 发布 更新 最新\""
+      }
+    ]
+  },
+  {
+    "subtopic": "50 人运维团队 Agent 化运维选型与落地路径 — 生态",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生态 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生态 原理 是什么 机制\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生态 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生态 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生态 占比 排名 基准测试 数据\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生态 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生态 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生态 失败 缺陷 批评 反例\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生态 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "fresh",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 发布 更新 最新",
+        "cures": "引用过期",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生态 发布 更新 最新\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fresh --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生态 发布 更新 最新\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生态 发布 更新 最新\""
+      }
+    ]
+  },
+  {
+    "subtopic": "50 人运维团队 Agent 化运维选型与落地路径 — 学习曲线",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 学习曲线 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 原理 是什么 机制\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 学习曲线 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 占比 排名 基准测试 数据\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 学习曲线 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 失败 缺陷 批评 反例\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "fresh",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 发布 更新 最新",
+        "cures": "引用过期",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 学习曲线 发布 更新 最新\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fresh --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 发布 更新 最新\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 学习曲线 发布 更新 最新\""
+      }
+    ]
+  },
+  {
+    "subtopic": "50 人运维团队 Agent 化运维选型与落地路径 — 生产案例",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生产案例 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生产案例 原理 是什么 机制\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生产案例 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生产案例 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生产案例 占比 排名 基准测试 数据\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生产案例 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生产案例 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生产案例 失败 缺陷 批评 反例\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生产案例 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "fresh",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 发布 更新 最新",
+        "cures": "引用过期",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 生产案例 发布 更新 最新\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fresh --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 生产案例 发布 更新 最新\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 生产案例 发布 更新 最新\""
+      }
+    ]
+  },
+  {
+    "subtopic": "50 人运维团队 Agent 化运维选型与落地路径 — 社区活跃度",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 原理 是什么 机制\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 占比 排名 基准测试 数据\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 失败 缺陷 批评 反例\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "fresh",
+        "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 发布 更新 最新",
+        "cures": "引用过期",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 发布 更新 最新\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fresh --source-query \"duckduckgo=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 发布 更新 最新\" --source-query \"baidu-serp=50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 发布 更新 最新\""
+      }
+    ]
+  }
+]

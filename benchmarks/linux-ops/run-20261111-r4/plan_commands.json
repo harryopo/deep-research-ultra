@@ -1,0 +1,71 @@
+[
+  {
+    "subtopic": "RAG 最佳实践 — 核心原则",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "核心原则 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"核心原则 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=核心原则 原理 是什么 机制\" --source-query \"baidu-serp=核心原则 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "核心原则 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"核心原则 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=核心原则 占比 排名 基准测试 数据\" --source-query \"baidu-serp=核心原则 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "核心原则 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"核心原则 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=核心原则 失败 缺陷 批评 反例\" --source-query \"baidu-serp=核心原则 失败 缺陷 批评 反例\""
+      }
+    ]
+  },
+  {
+    "subtopic": "RAG 最佳实践 — 常见模式",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "常见模式 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"常见模式 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=常见模式 原理 是什么 机制\" --source-query \"baidu-serp=常见模式 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "常见模式 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"常见模式 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=常见模式 占比 排名 基准测试 数据\" --source-query \"baidu-serp=常见模式 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "常见模式 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"常见模式 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=常见模式 失败 缺陷 批评 反例\" --source-query \"baidu-serp=常见模式 失败 缺陷 批评 反例\""
+      }
+    ]
+  },
+  {
+    "subtopic": "RAG 最佳实践 — 反模式",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "反模式 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"反模式 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=反模式 原理 是什么 机制\" --source-query \"baidu-serp=反模式 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "反模式 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"反模式 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=反模式 占比 排名 基准测试 数据\" --source-query \"baidu-serp=反模式 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "反模式 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"反模式 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=反模式 失败 缺陷 批评 反例\" --source-query \"baidu-serp=反模式 失败 缺陷 批评 反例\""
+      }
+    ]
+  }
+]

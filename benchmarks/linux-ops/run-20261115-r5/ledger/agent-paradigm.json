@@ -1,0 +1,132 @@
+{
+  "claims": [
+    {
+      "id": "c-agent-para-01",
+      "text": "Agent 化运维（Agentic SRE）在 2026 年已确立为独立市场品类并进入生产部署意向拐点：华为云社区《SRE Agent 选型指南》『2026 年，Site Reliability Engineering（SRE）正经历从 “人工值守” 到 “Agent 自治” 的深刻变革。Gartner 于 2026 年 1 月首次发布《AI SRE 市场指南》，正式将 Agent 驱动的站点可靠性工程确立为独立市场品类。』【原文】；Mezmo《AI SRE Tools 2026: Market Map & Vendor Comparisons》『More than half of SRE professionals plan to deploy agentic AI systems in production within the next 12 months, according to the SRE Report 2026 from LogicMonitor, which surveyed 418 practitioners during July and August 2025.』【原文】。domain_expert 提示：前者为嘉为蓝鲸厂商软文（文末自带“数据仅供参考、建议 POC 验证”声明），Gartner《AI SRE 市场指南》与 Google《AI in SRE》白皮书均未获一手原文佐证；后者为 Mezmo 转述 LogicMonitor 调研，亦属二手引述，且“计划 12 个月内生产部署”是意向而非已落地，勿混用两口径。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.72,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 个不同注册域源（bbs.huaweicloud.com 厂商社区博客、www.mezmo.com 厂商市场图，后者引用 LogicMonitor 2025 年 7-8 月 418 名从业者调研）; 数据源=webReader全文通道; 年份=2026（所引调研为 2025 年 7-8 月）; dual_source=true; same_underlying_survey=false; facet=data）"
+    },
+    {
+      "id": "c-agent-para-02",
+      "text": "三大可观测厂商与两大云厂商已在最近两个季度内集体发布/GA AI SRE Agent，市场沿“谁控制遥测数据、谁控制推理逻辑”两轴分裂为四类架构阵营：Mezmo 市场图『All three observability incumbents put AI SRE agents into the market in the last six months. Datadog moved Bits AI to general availability, Dynatrace released its determinism-first Intelligence layer, and New Relic announced its SRE Agent. Both major hyperscalers followed, with AWS taking its DevOps Agent to general availability in April 2026 and Azure shipping its own.』【原文】『The market has split into four categories: closed agents, incumbents, telemetry substrates, and open-source harnesses.』【原文】；博客园云智慧《2026 企业级 AI SRE Agent 工具盘点》『如今，AI SRE Agent——一种能自主调查故障、定位根因、甚至自动修复的智能体，正在成为破局的关键。』【原文】。domain_expert 提示：两源均为厂商内容（Mezmo 自身在图中推广其 AURA/PRISM 产品），“四类”是 Mezmo 提出的分析框架而非行业公认分类标准；另需注意多数量产产品能力集中在“调查/建议”层，端到端自动执行闭环仍属少数。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 个不同注册域源（www.mezmo.com、www.cnblogs.com，均为厂商博客）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=data）"
+    },
+    {
+      "id": "c-agent-para-03",
+      "text": "当前 Agent 化运维的典型实现方式是全链路流水线编排 + Orchestrator 调度多专业子 Agent 并行调查、证据交叉验证后收敛根因，并叠加安全护栏：华为云社区《SRE Agent 选型指南》『通过 “感知→诊断→决策→执行→验证” 全链路智能体编排，助力企业运维从单点 AI 辅助工具逐步演进至端到端自治闭环』【原文】『主 Agent（Orchestrator）：接收故障对象，判断场景类型，制定调查计划，调度各专业 Agent』【原文】；博客园云智慧盘点（Datadog Bits AI 节）『通过采用「形成假设→采集证据→验证修正」的迭代式推理范式，模仿人类SRE的思考过程，在 Slack 或 Datadog UI 中交付可解释的根因报告与修复建议。』【原文】。domain_expert 提示：两源均为国内厂商营销内容，流水线命名是各厂私有话术（感知/诊断/决策/执行/验证 vs 假设/证据/验证修正），业界并无统一参考架构；Mezmo 侧可独立印证“多智能体并行假设”取向（Resolve AI 节：『A coordinated team of specialized agents pursues multiple hypotheses in parallel』【原文】）。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 个不同注册域源（bbs.huaweicloud.com、www.cnblogs.com）+ www.mezmo.com 交叉印证; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=data）"
+    },
+    {
+      "id": "c-agent-para-04",
+      "text": "Agent 化运维存在两道硬约束——多步推理准确率复合衰减与幻觉/误操作风险，使“完全无人值守自治”在 2026 年尚不可达：Mezmo 市场图引 Dynatrace CTO（Perform 2026）『An LLM that is 95% accurate on a single call drops to roughly 60% end-to-end success across 10 sequential agentic calls, because errors accumulate at each step. \"This is not acceptable,\" he said. His second point matters just as much. You cannot load a petabyte of logs into an agent without bursting the context window, and more data raises the hallucination risk rather than lowering it.』【原文】；华为云社区《SRE Agent 选型指南》『2026 年真实情况是：自主调查已成熟可用，但高风险生产环境变更的自主修复仍需要人工监督。』【原文】『Agent 自主执行运维操作面临高风险 —— 生产环境误操作可能导致严重的服务中断。』【原文】。domain_expert 提示：60% 是 95%^10 的算术化论证，假设每步独立同错误率，真实链路含重试与校验，实际衰减未必如此线性，且 Dynatrace 以此推销其确定性 AI 方案（12x 等数字为厂商口径）；但该论证代表头部厂商公开承认准确率复合衰减与幻觉是核心工程障碍。本轮 counter 检索整体质量差（多数结果与 Agent 运维失败案例无关），此为可得的最可靠反方证据组合。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 个不同注册域源（www.mezmo.com、bbs.huaweicloud.com）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-agent-para-05",
+      "text": "Agent 化运维的验证机制正在制度化：厂商侧用持续评测管线验证 Agent 就绪度（如 Google SRE Agent 的 Nightly Evals），工具侧 Agent 评测正从人工一次性转向 CI 自动化并依赖私有评测集维护：华为云社区《SRE Agent 选型指南》（Google SRE Agent 节）『AI Operator 自主推理引擎 + Actus 执行控制平面 + IRM Analyzer 持续评估管线；Nightly Evals 严格验证 Agent 就绪状态』【原文】；博客园 itech《2026 年最流行的 14 个 Agent Eval 框架调研》『Agent 评测正在从“上线前人工跑一次”变成“每次 push 自动跑”，和单元测试二十年前走过的路一样。』【原文】『先定“评测集维护流程”，再选工具。工具都差不多，真正的分水岭是有没有人持续维护 goldens 数据集——没有的团队用什么框架都是摆设。』【原文】。domain_expert 提示：Google SRE Agent 细节出自嘉为蓝鲸软文转述，未经 Google 原始发布核对；itech 文为公众号转载的 GitHub stars 横向盘点（作者自认“stars 是流行度的代理指标（不是质量指标）”），其对象是通用 Agent 评测框架生态，外推到运维 Agent 评测时注意边界。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 个不同注册域源（bbs.huaweicloud.com、www.cnblogs.com/itech）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=evaluation）"
+    },
+    {
+      "id": "c-agent-para-06",
+      "text": "Agent 化运维建立在“大模型 + 记忆 + 工具 + 反馈循环”的通用智能体技术栈之上，且 2026 年竞争焦点已从模型能力转向多步任务闭环完成度：GitHub Datawhale《Hello-Agents》教程『如今 Agent 构建主要分为两派，一派是 Dify，Coze，n8n 这类软件工程类 Agent，其本质是流程驱动的软件开发，LLM 作为数据处理的后端；另一派则是 AI 原生的 Agent，即真正以 AI 驱动的 Agent。』【原文】（其第四章覆盖『手把手实现 ReAct、Plan-and-Solve、Reflection』【原文】）；CSDN《2026国内外Agent技术路线深度对比》『到了 2026 年，风向彻底变了，大家比的是谁能把一个多步骤任务从头到尾干完，干错还能自己纠正过来。挂在嘴边的词不再是大参数和上下文窗口，而是工具调用成功率、长程任务完成率、可观测性、成本曲线。』【原文】。domain_expert 提示：“两派”划分是教程立场的教学简化（该教程明确站位 AI Native 一派，卖点是自家框架）；CSDN 文为付费墙文章，本次仅获取正文开头，且系个人博客经验观点而非行业统计，单独使用时置信度有限。",
+      "topic": "Agent 化运维新范式",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 个不同注册域源（github.com 开源教程 README、blog.csdn.net 社区博客）; 数据源=webReader全文通道; 年份=2025-2026; dual_source=true; same_underlying_survey=false; facet=fact）"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-agent-para-01",
+      "url": "https://bbs.huaweicloud.com/blogs/484298",
+      "title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-01",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-02",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-02",
+      "url": "https://www.cnblogs.com/Cloudwise2026/articles/19995506",
+      "title": "行业洞察｜2026 企业级 AI SRE Agent 工具盘点，重构运维生产方式",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-03",
+      "url": "https://bbs.huaweicloud.com/blogs/484298",
+      "title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-03",
+      "url": "https://www.cnblogs.com/Cloudwise2026/articles/19995506",
+      "title": "行业洞察｜2026 企业级 AI SRE Agent 工具盘点，重构运维生产方式",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-04",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-04",
+      "url": "https://bbs.huaweicloud.com/blogs/484298",
+      "title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-05",
+      "url": "https://bbs.huaweicloud.com/blogs/484298",
+      "title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-05",
+      "url": "https://www.cnblogs.com/itech/p/23135681",
+      "title": "2026 年最流行的 14 个 Agent Eval 框架调研：排名、出处与优缺点",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-agent-para-06",
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "title": "Hello-Agents: 《从零开始构建智能体》——从零开始的智能体原理与实践教程",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-agent-para-06",
+      "url": "https://blog.csdn.net/weixin_29056101/article/details/168078405",
+      "title": "2026国内外Agent技术路线深度对比：从评测逻辑到落地避坑实战",
+      "tier": 3
+    }
+  ]
+}

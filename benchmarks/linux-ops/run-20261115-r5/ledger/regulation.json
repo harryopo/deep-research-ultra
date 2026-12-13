@@ -1,0 +1,78 @@
+{
+  "claims": [
+    {
+      "id": "c-reg-01",
+      "text": "EU AI Act 自 2024-08-01 生效后按分阶段时间表适用，2026-08-02 起法案「一般适用」（含 Article 50 透明度义务），此前 2025-02-02 已适用禁止性实践与 AI 素养义务、2025-08-02 已适用 GPAI 模型义务与处罚条款：隐私智库 FPF 博客『The first provisions of the AI Act became applicable on 2 February 2025. These referred to the scope and definitions, the rules on prohibited AI practices, and the AI literacy obligations.』【原文】（同文另载『The next milestone came on 2 August 2025, when the rules on general-purpose AI (GPAI) models, the governance framework, confidentiality obligations, and the provisions on penalties became applicable.』【原文】及『2 August 2026: the AI Act becomes generally applicable.』【原文】）；合规文档站 Governance Docs 时间线『2 February 2025 — prohibitions on unacceptable-risk AI apply, along with AI-literacy obligations.』【原文】（同文另载『2 August 2026 — general application of the Act, including the Article 50 transparency duties for chatbots, synthetic content and deep fakes.』【原文】）。domain_expert 提示：「一般适用」不等于「全部义务适用」，高风险义务与 AI Office 执法节点另行推迟（见 c-reg-03）；chatbot 透明度与合成内容标识自 2026-08-02 起即对已生效，运维侧对外暴露的 AI 接口、IVR/IM 渠道当场落入义务范围",
+      "topic": "监管时间线：AI Act 与 Omnibus 修订",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个独立源（FPF智库博客/GovernanceDocs合规指南），节点口径完全一致; 数据源=webReader全文通道; 年份=2024-2026（内容截至2026-07/09）; dual_source=true; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-reg-02",
+      "text": "AI Omnibus（Regulation (EU) 2026/1744，2026-07-08 通过）于 2026-07-24 刊登《欧盟官方公报》、按『刊登后第三日』自定生效规则于 2026-07-27 生效，其立法进程为 2025-11 委员会提案→2026-06-16 欧洲议会通过→2026-06-29 理事会通过：FPF 博客『The European Parliament adopted the agreed text of the AI Omnibus on 16 June 2026, and the Council adopted it on 29 June 2026. The AI Omnibus was published in the Official Journal of the EU on 24 July 2026.』【原文】；FPF 官方时间线 PDF『Publication of the AI Omnibus in the Official Journal of the European Union on 24 July 2026. The Regulation enters into force three days after its publication, on 27 July 2026.』【原文】；Governance Docs『Regulation (EU) 2026/1744, the \"Digital Omnibus on AI\", was published in the Official Journal on 24 July 2026 and entered into force on 27 July 2026 — six days before the original high-risk deadline.』【原文】。domain_expert 提示：三源交叉验证 2026-07-24/27 两个日期；法律信息站 intlaws 补充核对官方原文『This Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union』【原文】并注明『2026 年 7 月 8 日通过，2026 年 7 月 24 日刊登于《欧盟官方公报》L 系列， OJ L 202601744』【原文】——注意 7 月 8 日是条例署名/通过日，勿与 7 月 24 日刊登日、7 月 27 日生效日混用；PDF 提取文本存在断词空格伪影，引文空格已规范化",
+      "topic": "监管时间线：AI Act 与 Omnibus 修订",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "（成立范围：样本=4个独立源（FPF博客/FPF时间线PDF/GovernanceDocs/intlaws法律站），同一法规编号2026/1744与两个日期三源一致; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-reg-03",
+      "text": "AI Omnibus 对 AI Act Article 113 的核心修订：附件三（Annex III，独立式高风险系统，涵盖就业/教育/执法/关键基础设施等）义务自原定 2026-08-02 推迟至 2027-12-02，附件一（Annex I，嵌入受监管产品的安全组件类高风险）自原定 2027-08-02 推迟至 2028-08-02：FPF 博客『For the high-risk AI systems referred to in Article 6(2) and Annex III, the Chapter III requirements will apply from 2 December 2027 rather than 2 August 2026. For high-risk AI systems referred to in Article 6(1) and Annex I, the same provisions will apply from 2 August 2028 rather than 2 August 2027.』【原文】；FPF 时间线 PDF『Application postponed from 2 August 2026 to 2 December 2027.』【原文】（同图 Annex I 段载『Application postponed from 2 August 2027 to 2 August 2028.』【原文】）；Governance Docs『It postpones the obligations for high-risk AI systems designated under Article 6(2) and Annex III from 2 August 2026 to 2 December 2027, and those for high-risk AI embedded in products regulated under Annex I to 2 August 2028.』【原文】。domain_expert 提示：四个律所/智库级源（另含 intlaws『附件三高风险系统的义务后移至 2027 年 12 月 2 日、附件一所嵌产品的义务后移至 2028 年 8 月 2 日』【原文】与 CSDN 表格）全部一致；反例警示——Wikiprompt 中文 wiki 页与官方条文相反，称『自2026年8月2日起，法案附件一中列出的高风险系统（例如，用于机械、玩具或医疗器械等产品安全组件的系统）必须遵守相关要求。自2027年8月2日起，附件三中列出的高风险系统（例如，用于教育、就业、关键基础设施、执法和移民领域的系统）必须遵守。』【原文】，把 Annex I/III 与两个日期全部对调且未纳入 Omnibus 修订，印证聚合转述会错一层，引用必须回到 Art. 6(1)/(2)+Art. 113 条文序号核对；另注意 2026-12-02 还有新增禁令与已上市系统 Art. 50(2) 过渡期届满这一中间节点",
+      "topic": "监管时间线：AI Act 与 Omnibus 修订",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "（成立范围：样本=5个一致源（FPF博客/FPF PDF/GovernanceDocs/intlaws/CSDN）+1个矛盾源（Wikiprompt，作为错层反例）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-reg-04",
+      "text": "AI Act Article 99 罚款分三档且均按「固定金额或全球年营收百分比取高者」：违反 Article 5 禁止性实践最高 EUR 35,000,000 或 7%，违反运营商义务（含 Article 50 透明度）最高 EUR 15,000,000 或 3%，向监管机构提供虚假信息最高 EUR 7,500,000 或 1%，SME/SMC 按两数取低：EU AI Act Explorer 条文页（FLI 项目）第 3 段『administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.』【原文】（第 4 段载『administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher』【原文】，第 5 段载『administrative fines of up to EUR 7 500 000 or, if the offender is an undertaking, up to 1 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.』【原文】，第 6 段载『In the case of SMEs, including start-ups, each fine referred to in this Article shall be up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever thereof is lower.』【原文】）；CSDN 合规地图文『Article 50 透明度违规落入第二档——对一家有欧盟业务的中型企业，3% 全球营收的代价足以让 CFO 失眠。』【原文】（其 FAQ 称『是的，三档都是「固定金额或全球年营收百分比，取高者」。对跨国企业，3% 或 7% 的营收远超固定金额，这是法案威慑力的来源。』【原文】）。domain_expert 提示：三档金额为条文级信息（FLI 页为条文镜像且含 Omnibus 新增 6a 段 SMC 取低规则），CSDN 转述口径一致可作旁证，但其参考资料第 4 条出现『罚款 6% 营收』的错误第三方口径，不可采；另注意处罚条款本身自 2025-08-02 适用、成员国须按 Art. 99(2) 制定并通报罚则（FPF PDF 载『Member States have to notify the European Commission of the rules adopted on penalties and other enforcement measures. (Art. 99(2))』【原文】），各成员国罚则落地进度不一是后续观察点",
+      "topic": "监管时间线：AI Act 与 Omnibus 修订",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个独立源（FLI条文镜像页/CSDN社区转述），金额与取高规则双源一致; 数据源=webReader全文通道; 年份=2024-2026（条文适用起 2025-08-02）; dual_source=true; same_underlying_survey=false; facet=data）"
+    },
+    {
+      "id": "c-reg-05",
+      "text": "对 AI Omnibus 存在明确的民权阵营批评与智库中肯评价的分歧：ECNL 等公民社会组织将其定性为「以简化为名的去监管」，指高风险保护被推迟 15 个月、AI 素养与「human-in-the-loop」保障被弱化、敏感数据用于偏见检测的许可扩及全部 AI 系统；而 FPF 评价其为未触动核心义务的定向干预：ECNL《AI Omnibus: deregulation at the expense of fundamental rights》『the Omnibus still rolls back fundamental rights protections in the AI context and creates a worrying precedent for other EU digital laws.』【原文】（同文另载『The Omnibus delays much-needed protection against harmful AI by 15 months, to December 2027.』【原文】与『In practice, this change deprioritises AI literacy and weakens \"human-in-the-loop\" safeguards.』【原文】）；FPF 博客『the amendments are a targeted intervention, given that the core obligations and legislative philosophy of the AI Act were not touched.』【原文】（同文对 AI 素养弱化的事实面与 ECNL 一致：『so that providers and deployers are no longer required to ensure a sufficient level of AI literacy, but rather have to support the development of AI literacy for staff and other individuals dealing with the operation and use of an AI system』【原文】）。domain_expert 提示：ECNL 为立场鲜明的民权组织（其文末联合署名 EDRi/ARTICLE19/Access Now/Amnesty 等），15 个月口径与官方 2026-08-02→2027-12-02 一致但属其对抗性框架；FPF 为行业倾向较温和的隐私智库；两者在「AI 素养义务由 ensure 放宽为 support」这一事实上互证，但价值判断相反，引用时应标注立场而非采其定性为中性结论",
+      "topic": "监管时间线：AI Act 与 Omnibus 修订",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个立场不同的独立源（ECNL民权组织/FPF隐私智库），事实面（推迟与AI素养弱化）双源一致、评价面相反; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-reg-06",
+      "text": "Omnibus 延期不等于豁免：已生效义务（2025-02 禁令与 AI 素养、2025-08 GPAI、2026-08 Article 50 透明度）不受影响，Annex III 高风险义务届时仍须完整交付风险管理、数据治理、技术文档、日志、人类监督与合格评定，且合格评定通常需 12 个月以上——Annex III 清单含关键基础设施场景，与运维/基础设施系统直接相关：Governance Docs『No. The postponement changed the date, not the requirements. A high-risk system still needs a risk management system, data governance, technical documentation, logging, human oversight and a conformity assessment, and those take many months to produce and evidence.』【原文】（同文另载『Prohibited-AI bans and AI-literacy duties have applied since February 2025, general-purpose AI model obligations since August 2025, and the Article 50 transparency duties since August 2026.』【原文】与『Conformity for a high-risk system routinely takes twelve months or more to build and evidence, and the postponement mostly buys back the runway organizations had already lost.』【原文】）；CSDN 合规地图文『高风险系统（Annex III 列举的八大领域：招聘、信用评分、教育、关键基础设施、医疗、执法、移民、司法等）的核心义务在 Annex IV』【原文】（同文经验法则『透明度义务看 2026，高风险义务看 2027/2028，但证据（测试日志、模型卡草稿）现在就该开始累积——延期是 runway，不是 exemption。』【原文】）。domain_expert 提示：「合格评定需 12 个月以上」为合规文档商经验值而非官方统计，方向可用、数值勿外推；CSDN『八大领域』为博主对 Annex III 的归纳表述，条目边界应以官方 Annex III 原文为准；运维侧可执行含义是：面向欧盟的 AI 功能（含供应商提供的）2026-08-02 起先满足告知与机器可读标识，同时按高风险判定表（按用途不按技术）提前攒测试日志与模型卡证据以对接 2027-12-02/2028-08-02 节点",
+      "topic": "监管时间线：AI Act 与 Omnibus 修订",
+      "perspective": "domain_expert",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个独立源（GovernanceDocs合规指南/CSDN工程师向合规文），义务清单与延期不豁免口径一致; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=evaluation）"
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-reg-01", "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus/", "title": "The AI Act implementation timeline: What changes under the AI Omnibus? (Future of Privacy Forum)", "tier": 2},
+    {"claim_id": "c-reg-01", "url": "https://governancedocs.com/eu-ai-act-deadlines/", "title": "EU AI Act Deadlines: The Clear 2026 Timeline Guide (Governance Docs)", "tier": 3},
+    {"claim_id": "c-reg-02", "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus/", "title": "The AI Act implementation timeline: What changes under the AI Omnibus? (Future of Privacy Forum)", "tier": 2},
+    {"claim_id": "c-reg-02", "url": "https://fpf.org/wp-content/uploads/2026/07/FPF-EU-AI-Act-Timeline-2026-R2.pdf", "title": "EU AI Act Implementation Timeline (updated following the AI Omnibus) R2 - FPF PDF", "tier": 2},
+    {"claim_id": "c-reg-02", "url": "https://governancedocs.com/eu-ai-act-deadlines/", "title": "EU AI Act Deadlines: The Clear 2026 Timeline Guide (Governance Docs)", "tier": 3},
+    {"claim_id": "c-reg-02", "url": "https://ai.intlaws.com/legislation/欧盟人工智能法实施进展-ai-omnibus修订后的义务生效节点与合规要点/", "title": "欧盟人工智能法实施进展：AI Omnibus 修订后的义务生效节点与合规要点（数据合规与人工智能法治网）", "tier": 3},
+    {"claim_id": "c-reg-03", "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus/", "title": "The AI Act implementation timeline: What changes under the AI Omnibus? (Future of Privacy Forum)", "tier": 2},
+    {"claim_id": "c-reg-03", "url": "https://fpf.org/wp-content/uploads/2026/07/FPF-EU-AI-Act-Timeline-2026-R2.pdf", "title": "EU AI Act Implementation Timeline (updated following the AI Omnibus) R2 - FPF PDF", "tier": 2},
+    {"claim_id": "c-reg-03", "url": "https://governancedocs.com/eu-ai-act-deadlines/", "title": "EU AI Act Deadlines: The Clear 2026 Timeline Guide (Governance Docs)", "tier": 3},
+    {"claim_id": "c-reg-03", "url": "https://ai.intlaws.com/legislation/欧盟人工智能法实施进展-ai-omnibus修订后的义务生效节点与合规要点/", "title": "欧盟人工智能法实施进展：AI Omnibus 修订后的义务生效节点与合规要点（数据合规与人工智能法治网）", "tier": 3},
+    {"claim_id": "c-reg-03", "url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline", "title": "欧盟人工智能法案执行时间表 | AI Wiki - Wikiprompt（Annex I/III 日期错层反例）", "tier": 3},
+    {"claim_id": "c-reg-03", "url": "https://blog.csdn.net/xyghehehehe/article/details/168097174", "title": "EU AI Act 2026 落地时间与合规义务地图（CSDN 博客）", "tier": 3},
+    {"claim_id": "c-reg-04", "url": "https://artificialintelligenceact.eu/article/99/", "title": "Article 99: Penalties | EU Artificial Intelligence Act (EU AI Act Explorer, Future of Life Institute)", "tier": 2},
+    {"claim_id": "c-reg-04", "url": "https://blog.csdn.net/xyghehehehe/article/details/168097174", "title": "EU AI Act 2026 落地时间与合规义务地图（CSDN 博客）", "tier": 3},
+    {"claim_id": "c-reg-05", "url": "https://ecnl.org/news/ai-omnibus-deregulation-expense-fundamental-rights", "title": "AI Omnibus: deregulation at the expense of fundamental rights (ECNL)", "tier": 2},
+    {"claim_id": "c-reg-05", "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus/", "title": "The AI Act implementation timeline: What changes under the AI Omnibus? (Future of Privacy Forum)", "tier": 2},
+    {"claim_id": "c-reg-06", "url": "https://governancedocs.com/eu-ai-act-deadlines/", "title": "EU AI Act Deadlines: The Clear 2026 Timeline Guide (Governance Docs)", "tier": 3},
+    {"claim_id": "c-reg-06", "url": "https://blog.csdn.net/xyghehehehe/article/details/168097174", "title": "EU AI Act 2026 落地时间与合规义务地图（CSDN 博客）", "tier": 3}
+  ]
+}

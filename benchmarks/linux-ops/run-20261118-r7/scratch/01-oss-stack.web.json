@@ -1,0 +1,13 @@
+{
+  "slot": "01-oss-stack",
+  "query": "open source AIOps stack Keep SigNoz Robusta comparison 2026",
+  "key_points": [
+    "典型开源栈链路：SigNoz（遥测/OTel）→ Keep（告警去重/关联，YAML 工作流）→ Robusta（K8s 自动处置）+ Grafana OnCall（值班）",
+    "Keptn 原 continuous operations 焦点已 sunset/归档——2026 roundup 转 Keep/Robusta",
+    "Keep 定位\"IRM 之前的智能层\"：去重分组后再进 PagerDuty 等",
+    "12 工具对比（2026-08）：AI 能力/部署模型/定价/遥测所有权"
+  ],
+  "sources": [
+    "https://github.com/keephq/keep"
+  ]
+}

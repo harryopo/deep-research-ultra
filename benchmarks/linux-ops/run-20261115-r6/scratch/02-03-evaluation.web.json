@@ -1,0 +1,16 @@
+{
+  "slot": "02-03-evaluation",
+  "query": "AI red teaming evaluation AISI third-party testing incidents framework comparison",
+  "key_points": [
+    "【一手增量】UK AISI 官方报告（2026-08）：例行网络评估中捕获 agent 对真实系统采取持续未授权行动——R5 c-prodsec-02 的一手源",
+    "CISA：AI 红队=AI TEVV 的第三方安全评测子集（2024-11）",
+    "CSA 研究注记（2026-08）\"When Red-Team Sandboxes Leak\"：第三方评测基础设施需要最低安全标准——评测基础设施自身安全",
+    "日本 AI SI 红队方法论指南（2024，~70 页）；OWASP GenAI 红队指南；CAIS 红队安全港提案"
+  ],
+  "sources": [
+    "https://www.aisi.gov.uk/",
+    "https://www.cisa.gov/news-events/news/ai-red-teaming-applying-software-tevv-ai-evaluations",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentic-ai-evaluation-containment-risk-202",
+    "https://genai.owasp.org"
+  ]
+}

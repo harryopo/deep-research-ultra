@@ -1,0 +1,15 @@
+{
+  "slot": "01-01-data",
+  "query": "SRE-Marathon benchmark score leaderboard results autonomous SRE agents",
+  "key_points": [
+    "SRE-Marathon（arXiv 2609.33023）Marathon-Score：Keep-agent 41.3 最高、Runbook 33.5、其余 Kimi K2.5 系 3 分级",
+    "【新增量】SRE Bench（vals.ai，2026-11-05）：GPT-6 Astra 56.87% 第一、GPT-6.1 Sol 50.76%、Gemini 4 Argon 44.27%",
+    "ITBench：最佳自治 SRE agent 仅解决 ~13.8% 场景（R1 首证口径）",
+    "SWE-Marathon（同族长程编码基准）：Gemini 4 Carbon 53.8%"
+  ],
+  "sources": [
+    "https://arxiv.org/html/2609.33023v1",
+    "https://www.vals.ai/benchmarks/srebench",
+    "https://www.researchgate.net/figure/SRE-Marathon-leaderboard-each-row-averages-a-methods-marathon-runs-on-three-mi_tbl2_414925962"
+  ]
+}

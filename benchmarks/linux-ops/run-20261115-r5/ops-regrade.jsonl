@@ -1,0 +1,3 @@
+{"file": "raw/*", "marker": "(无 canary)", "quoted": "verify_quotes --demote 降级 5 段", "action": "降级〔〕并留痕（存档通道错配）"}
+{"file": "raw/*", "marker": "(无 canary)", "quoted": "verify_quotes --demote 降级 0 段", "action": "降级〔〕并留痕（存档通道错配）"}
+{"file": "raw/*", "marker": "(无 canary)", "quoted": "verify_quotes --demote 降级 0 段", "action": "降级〔〕并留痕（存档通道错配）"}

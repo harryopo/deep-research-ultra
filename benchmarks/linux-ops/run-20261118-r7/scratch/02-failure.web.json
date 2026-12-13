@@ -1,0 +1,11 @@
+{
+  "slot": "02-failure",
+  "query": "AIOps adoption failure rate challenges mid-size team best practices",
+  "key_points": [
+    "AI 采用项目 ~85% 在 pilot→production 崩溃（2026-10 分析）；BCG 70% 未达预期",
+    "头号障碍=数据质量与遗留系统集成；其次成本/工具复杂/技能缺口/信任",
+    "中小团队推荐开源栈（Prometheus/OTel + Keep/SigNoz/Robusta）降成本与锁定",
+    "Zhang et al. 2024 学术综述（被引 85×）：资源约束对 SME 尤其尖锐"
+  ],
+  "sources": []
+}

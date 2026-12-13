@@ -1,0 +1,17 @@
+{
+  "slot": "02-02-counter",
+  "query": "AI incident reporting mandatory underreporting criticism surveillance gap criticism",
+  "key_points": [
+    "The Future Society：政府常在数月后才得知 AI 事故——监督缺口直接批评",
+    "CSET 两篇：强制报告标准化组件 + 混合上报论证",
+    "美国立法：AI Incident Reporting Act（H.R. 9477，119th Congress）——前沿 AI 开发者向商务部报告危险事故",
+    "Stanford HAI：类比 CIRCIA 关基强制上报——现行 AI 不良事件基本未上报",
+    "FAS：自愿上报有缺口，提议网络安全式自愿上报中心"
+  ],
+  "sources": [
+    "https://cset.georgetown.edu/publication/an-argument-for-hybrid-ai-incident-reporting",
+    "https://www.congress.gov/bill/119th-congress/house-bill/9477/text",
+    "https://hai.stanford.edu/assets/files/hai-reglab-issue-brief-adverse-event-reporting-for-ai.pdf",
+    "https://thefuturesociety.org/ai-incident-reporting-governments"
+  ]
+}

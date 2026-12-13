@@ -1,0 +1,315 @@
+{
+  "query": "运维 Agent 开源项目 GitHub 活跃度",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "GitHub - openspug/spug: Spug is a lightweight agent-free ...",
+      "url": "https://github.com/openspug/spug",
+      "content": "Spug is a lightweight agent-free automatic operation and maintenance platform designed for small and medium-sized enterprises.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 33.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 56.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "运维 Agent 开源项目 GitHub 活跃度"
+    },
+    {
+      "title": "GitHub - mubaist/-IT-Agent-: 国内首个企业级 IT 运维多 Agent 自动...",
+      "url": "https://github.com/mubaist/-IT-Agent-",
+      "content": "和同类开源项目有什么不同？ ... 一句话总结：现有开源工具各管一段 — OnCall 管告警、Portainer 管容器、Rundeck 管执行。 ITOps Agent 把这一切打通，加上 AI 多 Agent 协作大脑，实现真正的「告警进来，修复完成」。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 47.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 61.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "运维 Agent 开源项目 GitHub 活跃度"
+    },
+    {
+      "title": "GitHub 上 Star 数量前 18 的开源 AI Agent 项目 — NocoBase",
+      "url": "https://www.nocobase.com/cn/blog/github-open-source-ai-agent-projects",
+      "content": "下面这张流程图，是作者在经历无数次代理系统的调试与翻车后，总结出的“是否该用 Agent”的经验指南。 文章提炼出一个重要原则： Agent 最适合在“人类参与监督”的非稳定型流程中发挥作用 ——这种场景下，Agent 的探索能力和创造性往往优于工作流。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 43.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 49.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "运维 Agent 开源项目 GitHub 活跃度"
+    },
+    {
+      "title": "GitHub 热榜：轻量级无 Agent 的自动化运维平台！_开源自动化运维平台...",
+      "url": "https://blog.csdn.net/jake_tian/article/details/106664883",
+      "content": "Jun 10, 2020 · spug是一款面向中小型企业设计的轻量级无Agent自动化运维平台，具备主机管理、批量执行、在线终端、文件上传下载、应用发布、任务计划、配置中心、监控报警等功能。 基于Python、Redis和Nodejs构建，提供美观的UI界面，前后端代码完全开源。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 49.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "运维 Agent 开源项目 GitHub 活跃度"
+    },
+    {
+      "title": "AI Agent Harness Engineering 开源项目推荐：15 个值得关注的 GitHub...",
+      "url": "https://devpress.csdn.net/v1/article/detail/160535504",
+      "content": "Apr 27, 2026 · 本文的核心目的是帮助所有AI Agent开发者快速理解Harness Engineering的价值，从海量开源项目中筛选出适合自己业务的工具，避免重复造轮子，将Agent开发效率提升300%以上。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 57.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "运维 Agent 开源项目 GitHub 活跃度"
+    },
+    {
+      "title": "【GitHub】2026 年至今 GitHub 主流 AI Agent 开源项目全景解析",
+      "url": "https://blog.csdn.net/yanceyxin/article/details/161428909",
+      "content": "May 26, 2026 · 工具生态爆炸：MCP（Model Context Protocol）标准推进，让 Agent 接入浏览器、终端、数据库、外部 API 的成本骤降。 社区活跃度激增：仅本文统计的 14 个代表项目，GitHub 总 Star 已超过 130 万，且增速仍在加快。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 60.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "运维 Agent 开源项目 GitHub 活跃度"
+    },
+    {
+      "title": "2026年最值得关注的多Agent开源项目 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2019741295749411130",
+      "content": "Vibe Kanban 现在已经支持 Claude Code、Codex、Gemini CLI、GitHub Copilot、Amp、OpenCode 等多个 coding agent。 每个 Agent都会分配一个 git worktree 作为独立的工作区，用户可以在界面里直接看任务状态、审查改动、并给Agent编写的代码进行评论，支持应用预览。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 46.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 37.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "运维 Agent 开源项目 GitHub 活跃度"
+    }
+  ],
+  "verification": {
+    "query": "运维 Agent 开源项目 GitHub 活跃度",
+    "verified_claims": [
+      {
+        "id": "claim_2",
+        "statement": "GitHub - mubaist/-IT-Agent-: 国内首个企业级 IT 运维多 Agent 自动...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/mubaist/-IT-Agent-",
+            "source_domain": "github.com",
+            "source_title": "GitHub - mubaist/-IT-Agent-: 国内首个企业级 IT 运维多 Agent 自动...",
+            "source_author": "",
+            "quote": "和同类开源项目有什么不同？ ... 一句话总结：现有开源工具各管一段 — OnCall 管告警、Portainer 管容器、Rundeck 管执行。 ITOps Agent 把这一切打通，加上 AI 多 Agent 协作大脑，实现真正的「告警进来，修复完成」。",
+            "reasoning": "",
+            "craap_score": 61.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/jake_tian/article/details/106664883",
+            "source_domain": "csdn.net",
+            "source_title": "GitHub 热榜：轻量级无 Agent 的自动化运维平台！_开源自动化运维平台...",
+            "source_author": "",
+            "quote": "Jun 10, 2020 · spug是一款面向中小型企业设计的轻量级无Agent自动化运维平台，具备主机管理、批量执行、在线终端、文件上传下载、应用发布、任务计划、配置中心、监控报警等功能。 基于Python、Redis和Nodejs构建，提供美观的UI界面，前后端代码完全开源。",
+            "reasoning": "",
+            "craap_score": 52.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://devpress.csdn.net/v1/article/detail/160535504",
+            "source_domain": "csdn.net",
+            "source_title": "AI Agent Harness Engineering 开源项目推荐：15 个值得关注的 GitHub...",
+            "source_author": "",
+            "quote": "Apr 27, 2026 · 本文的核心目的是帮助所有AI Agent开发者快速理解Harness Engineering的价值，从海量开源项目中筛选出适合自己业务的工具，避免重复造轮子，将Agent开发效率提升300%以上。",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://devpress.csdn.net/v1/article/detail/160535504",
+            "source_domain": "csdn.net",
+            "source_title": "AI Agent Harness Engineering 开源项目推荐：15 个值得关注的 GitHub...",
+            "source_author": "",
+            "quote": "Apr 27, 2026 · 本文的核心目的是帮助所有AI Agent开发者快速理解Harness Engineering的价值，从海量开源项目中筛选出适合自己业务的工具，避免重复造轮子，将Agent开发效率提升300%以上",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/yanceyxin/article/details/161428909",
+            "source_domain": "csdn.net",
+            "source_title": "【GitHub】2026 年至今 GitHub 主流 AI Agent 开源项目全景解析",
+            "source_author": "",
+            "quote": "May 26, 2026 · 工具生态爆炸：MCP（Model Context Protocol）标准推进，让 Agent 接入浏览器、终端、数据库、外部 API 的成本骤降。 社区活跃度激增：仅本文统计的 14 个代表项目，GitHub 总 Star 已超过 130 万，且增速仍在加快。",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2019741295749411130",
+            "source_domain": "zhihu.com",
+            "source_title": "2026年最值得关注的多Agent开源项目 - 知乎",
+            "source_author": "",
+            "quote": "Vibe Kanban 现在已经支持 Claude Code、Codex、Gemini CLI、GitHub Copilot、Amp、OpenCode 等多个 coding agent。 每个 Agent都会分配一个 git worktree 作为独立的工作区，用户可以在界面里直接看任务状态、审查改动、并给Agent编写的代码进行评论，支持应用预览。",
+            "reasoning": "",
+            "craap_score": 37.1,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 5,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "GitHub - openspug/spug: Spug is a lightweight agent-free ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/openspug/spug",
+            "source_domain": "github.com",
+            "source_title": "GitHub - openspug/spug: Spug is a lightweight agent-free ...",
+            "source_author": "",
+            "quote": "Spug is a lightweight agent-free automatic operation and maintenance platform designed for small and medium-sized enterprises.",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "GitHub 上 Star 数量前 18 的开源 AI Agent 项目 — NocoBase",
+        "evidence": [
+          {
+            "source_url": "https://www.nocobase.com/cn/blog/github-open-source-ai-agent-projects",
+            "source_domain": "nocobase.com",
+            "source_title": "GitHub 上 Star 数量前 18 的开源 AI Agent 项目 — NocoBase",
+            "source_author": "",
+            "quote": "下面这张流程图，是作者在经历无数次代理系统的调试与翻车后，总结出的“是否该用 Agent”的经验指南。 文章提炼出一个重要原则： Agent 最适合在“人类参与监督”的非稳定型流程中发挥作用 ——这种场景下，Agent 的探索能力和创造性往往优于工作流。",
+            "reasoning": "",
+            "craap_score": 49.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 3,
+    "verification_rate": 0.33,
+    "created_at": "2026-11-18T23:57:38.364763"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

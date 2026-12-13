@@ -1,0 +1,89 @@
+[
+  {
+    "subtopic": "AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量）",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 原理 是什么 机制\" --no-cache --format json --no-plan --sources bing-html --facet fact"
+      },
+      {
+        "facet": "data",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources bing-html --facet data"
+      },
+      {
+        "facet": "counter",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources bing-html --facet counter"
+      },
+      {
+        "facet": "fresh",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 发布 更新 最新",
+        "cures": "引用过期",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 发布 更新 最新\" --no-cache --format json --no-plan --sources bing-html --facet fresh"
+      }
+    ]
+  },
+  {
+    "subtopic": "Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 原理 是什么 机制\" --no-cache --format json --no-plan --sources bing-html --facet fact"
+      },
+      {
+        "facet": "data",
+        "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources bing-html --facet data"
+      },
+      {
+        "facet": "counter",
+        "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources bing-html --facet counter"
+      },
+      {
+        "facet": "evaluation",
+        "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources bing-html --facet evaluation"
+      }
+    ]
+  },
+  {
+    "subtopic": "AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量）",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 原理 是什么 机制\" --no-cache --format json --no-plan --sources bing-html --facet fact"
+      },
+      {
+        "facet": "data",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources bing-html --facet data"
+      },
+      {
+        "facet": "counter",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources bing-html --facet counter"
+      },
+      {
+        "facet": "evaluation",
+        "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources bing-html --facet evaluation"
+      }
+    ]
+  }
+]

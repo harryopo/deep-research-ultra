@@ -1,0 +1,300 @@
+{
+  "query": "生态与成熟度 失败 缺陷 批评 反例",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "回归失败用例如何区分缺陷、环境、过期与预期变更",
+      "url": "https://ones.com.cn/knowledge/regression-failure-triage-4c9b4a1b853c94b1",
+      "content": "Nov 6, 2026 · 回归执行后失败用例如何归因？ 本文给出产品缺陷、环境异常、用例过期、预期变更四类原因的判定信号、证据要求、排除顺序与分类型处置步骤，并说明恢复验证与减少复发的方法。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 32.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 46.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "生态与成熟度 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "回归失败用例怎么判断是产品缺陷、环境问题还是用例过期",
+      "url": "https://ones.cn/blog/knowledge/regression-failure-triage-a0e4af1560da0d02",
+      "content": "团队想统计各类失败原因的占比，需要工具支持吗？ 回归测试出现失败用例时，先别急着提缺陷单。 更稳妥的做法是按三条线索分流：失败能否稳定复现、失败环境与基线环境是否一致、用例步骤与断言是否仍匹配当前需求。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 32.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 45.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "生态与成熟度 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "回归失败用例如何区分产品缺陷、环境异常、用例过期与预期变更",
+      "url": "https://ones.cn/blog/knowledge/regression-failure-triage-9ff37441b04bed19",
+      "content": "回归结果里出现一批失败用例时，最怕的是把所有失败都当成产品缺陷直接提单，或者反过来把真实缺陷当成环境波动忽略掉。 区分四类原因可以沿三条线索推进：失败能否稳定复现、失败点是否落在本次变更影响范围内、预期结果是否已经随需求改变。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 32.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 45.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "生态与成熟度 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "回归失败用例：判断产品缺陷、环境问题还是用例过期",
+      "url": "https://ones.com.cn/knowledge/regression-failure-triage-b7e80b4db895cbd2",
+      "content": "Nov 6, 2026 · 回归测试跑完，失败用例摆在面前，最耗时的往往不是修复，而是先判断它到底该归给谁：产品缺陷、环境异常、用例过期，还是需求本身已经合法变更。 判断顺序可以按“可复现性—影响范围—变更关联”三步推进，每一步都留下证据再下结论。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 32.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "生态与成熟度 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "四款经典失败产品案例：苹果这款因界面太丑被投诉-36氪",
+      "url": "https://www.36kr.com/p/716913566971908",
+      "content": "编者按：本文来自微信公众号 “iFeng科技”（ID:ifeng_tech），作者：凤凰网科技频道，36氪经授权发布。 综合整理 | 刚 原文来源 | inc 译者注： 即便是 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 36.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "生态与成熟度 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "什么是伪生态工程（Pseudo Ecological Project）？六个典型案例",
+      "url": "https://zhuanlan.zhihu.com/p/436705476",
+      "content": "伪生态工程（Pseudo Ecological Project），是指看似“生态”、实则破坏环境、反生态的工程。这样的工程常常打着“生态工程”的旗帜出现，实际上却破坏了原有的生态系统，换成人类视角认为整齐好看的景观；去掉草…",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 60,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 21.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "生态与成熟度 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "做品牌必看的7大“失败营销”案例！警惕翻车 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/714647700",
+      "content": "当然，蓝月亮的应对也不是一无是处，还是有做对了地方： 及时公开回应：蓝月亮在意识到问题后，通过官方渠道进行了回应，尽管回应的内容和方式受到了批评，但公开回应的做法本身是积极的。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 26.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 30.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "生态与成熟度 失败 缺陷 批评 反例"
+    }
+  ],
+  "verification": {
+    "query": "生态与成熟度 失败 缺陷 批评 反例",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "回归失败用例如何区分缺陷、环境、过期与预期变更",
+        "evidence": [
+          {
+            "source_url": "https://ones.com.cn/knowledge/regression-failure-triage-4c9b4a1b853c94b1",
+            "source_domain": "ones.com.cn",
+            "source_title": "回归失败用例如何区分缺陷、环境、过期与预期变更",
+            "source_author": "",
+            "quote": "Nov 6, 2026 · 回归执行后失败用例如何归因？ 本文给出产品缺陷、环境异常、用例过期、预期变更四类原因的判定信号、证据要求、排除顺序与分类型处置步骤，并说明恢复验证与减少复发的方法。",
+            "reasoning": "",
+            "craap_score": 46.8,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.cn/blog/knowledge/regression-failure-triage-a0e4af1560da0d02",
+            "source_domain": "ones.cn",
+            "source_title": "回归失败用例怎么判断是产品缺陷、环境问题还是用例过期",
+            "source_author": "",
+            "quote": "团队想统计各类失败原因的占比，需要工具支持吗？ 回归测试出现失败用例时，先别急着提缺陷单。 更稳妥的做法是按三条线索分流：失败能否稳定复现、失败环境与基线环境是否一致、用例步骤与断言是否仍匹配当前需求。",
+            "reasoning": "",
+            "craap_score": 45.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.cn/blog/knowledge/regression-failure-triage-9ff37441b04bed19",
+            "source_domain": "ones.cn",
+            "source_title": "回归失败用例如何区分产品缺陷、环境异常、用例过期与预期变更",
+            "source_author": "",
+            "quote": "回归结果里出现一批失败用例时，最怕的是把所有失败都当成产品缺陷直接提单，或者反过来把真实缺陷当成环境波动忽略掉。 区分四类原因可以沿三条线索推进：失败能否稳定复现、失败点是否落在本次变更影响范围内、预期结果是否已经随需求改变。",
+            "reasoning": "",
+            "craap_score": 45.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.com.cn/knowledge/regression-failure-triage-b7e80b4db895cbd2",
+            "source_domain": "ones.com.cn",
+            "source_title": "回归失败用例：判断产品缺陷、环境问题还是用例过期",
+            "source_author": "",
+            "quote": "Nov 6, 2026 · 回归测试跑完，失败用例摆在面前，最耗时的往往不是修复，而是先判断它到底该归给谁：产品缺陷、环境异常、用例过期，还是需求本身已经合法变更。 判断顺序可以按“可复现性—影响范围—变更关联”三步推进，每一步都留下证据再下结论。",
+            "reasoning": "",
+            "craap_score": 46.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.36kr.com/p/716913566971908",
+            "source_domain": "36kr.com",
+            "source_title": "四款经典失败产品案例：苹果这款因界面太丑被投诉-36氪",
+            "source_author": "",
+            "quote": "编者按：本文来自微信公众号 “iFeng科技”（ID:ifeng_tech），作者：凤凰网科技频道，36氪经授权发布。 综合整理 | 刚 原文来源 | inc 译者注： 即便是 ...",
+            "reasoning": "",
+            "craap_score": 36.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/714647700",
+            "source_domain": "zhihu.com",
+            "source_title": "做品牌必看的7大“失败营销”案例！警惕翻车 - 知乎",
+            "source_author": "",
+            "quote": "当然，蓝月亮的应对也不是一无是处，还是有做对了地方： 及时公开回应：蓝月亮在意识到问题后，通过官方渠道进行了回应，尽管回应的内容和方式受到了批评，但公开回应的做法本身是积极的。",
+            "reasoning": "",
+            "craap_score": 30.2,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 6,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_6",
+        "statement": "什么是伪生态工程（Pseudo Ecological Project）？六个典型案例",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/436705476",
+            "source_domain": "zhihu.com",
+            "source_title": "什么是伪生态工程（Pseudo Ecological Project）？六个典型案例",
+            "source_author": "",
+            "quote": "伪生态工程（Pseudo Ecological Project），是指看似“生态”、实则破坏环境、反生态的工程。这样的工程常常打着“生态工程”的旗帜出现，实际上却破坏了原有的生态系统，换成人类视角认为整齐好看的景观；去掉草…",
+            "reasoning": "",
+            "craap_score": 21.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 2,
+    "verification_rate": 0.5,
+    "created_at": "2026-11-15T12:37:13.438476"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 2,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "duckduckgo",
+        2
+      ]
+    ]
+  }
+}

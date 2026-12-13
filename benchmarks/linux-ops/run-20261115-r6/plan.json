@@ -1,0 +1,136 @@
+{
+  "topic": "Linux 运维与 Agent 时代运维智能化",
+  "goal": "",
+  "depth": "standard",
+  "dimensions": [
+    "现状与主要玩家",
+    "技术路线与实现方式",
+    "生态与成熟度",
+    "风险与局限",
+    "落地成本与路径"
+  ],
+  "time_range": "",
+  "language": "auto",
+  "region": "",
+  "issue_tree": [
+    {
+      "id": "q_88dd4bb4",
+      "question": "AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量）",
+      "hypothesis": "假设：AI 监管执法落地与处罚案例 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "AI 监管执法落地与处罚"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "fresh",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI 监管执法落地与处罚案例（AI Act 执法/成员国通报/2026 下半年增量） 发布 更新 最新",
+          "cures": "引用过期"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "q_e7ffede9",
+      "question": "Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现",
+      "hypothesis": "假设：Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "Agent 评测基础设施"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "Linux 运维与 Agent 时代运维智能化 Agent 评测基础设施实操：SRE-Marathon/AIOpsLab/RCAEval 使用与复现 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "q_3b9431f5",
+      "question": "AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量）",
+      "hypothesis": "假设：AI Agent 安全事件库与第三方测评通报 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "AI Agent 安全事"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending"
+    }
+  ],
+  "created_at": "2026-11-15T17:50:00.729210",
+  "estimated_duration": "3-5 分钟",
+  "estimated_sources": 15,
+  "unanswered_questions": [],
+  "dropped_dimensions": [
+    "现状与主要玩家",
+    "技术路线与实现方式",
+    "生态与成熟度",
+    "风险与局限",
+    "落地成本与路径"
+  ]
+}

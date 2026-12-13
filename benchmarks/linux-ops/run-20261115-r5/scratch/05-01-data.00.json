@@ -1,0 +1,525 @@
+{
+  "query": "agentic AI 采用率 渗透率 企业调查",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "综述：AI Agent 与 Agentic AI 有什么区别？ - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1908131472205930839",
+      "content": "2025年5月20日 · 来看一篇综述文章，了解 AI Agent 和 Agentic AI（注：在这篇论文的语境下接近于 Multi-Agent）这两个当前 AI 领域 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 40.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-05-20",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "Agent、Workflow、Agentic 到底有什么区别？一文讲清智能 ...",
+      "url": "https://zhuanlan.zhihu.com/p/2048764751078020398",
+      "content": "2026年6月12日 · Agentic：形容一个系统、流程或应用具有 Agent 的某些特征，比如自主规划、工具调用、反馈修正等。 所以， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-06-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "What Is Agentic AI? Definition, 6 Levels & Examples (2026)",
+      "url": "https://agentic.ai/what-is-agentic-ai",
+      "content": "1 天前 · Agentic AI is artificial intelligence that pursues goals on its own. Unlike a chatbot that only generates text, an agentic AI plans …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 54.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-11-14",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "Agentic AI_百度百科",
+      "url": "https://baike.baidu.com/item/Agentic%20AI/65109990",
+      "content": "2024年3月26日 · Agentic AI即代理式人工智能，指具备自主感知、推理、规划与执行能力，能够独立完成多步骤复杂任务的人工智能 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-03-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "一文看懂Agentic AI、AI Agents和Agents：别再傻傻分不清了 ...",
+      "url": "https://blog.csdn.net/m0_59235699/article/details/146011379",
+      "content": "2025年3月4日 · 本文介绍了Agentic AI、AI Agents和Agents的区别，Agents是能感知环境并行动的实体，AI Agents由AI驱动，能学习 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-03-04",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "Agentic RL 全景指南 · 从经典原理到前沿研究",
+      "url": "https://stein-wang0226.github.io/agentic-rl-guide.html",
+      "content": "2 天之前 · 为什么 Agentic RL 不受此限制？ 因为 Agentic 场景下模型与环境交互——调用工具、执行代码、多轮对话——这些动作改 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "还傻傻分不清AI Agent和Agentic AI？康奈尔大学最新综述来 ...",
+      "url": "https://hub.baai.ac.cn/view/46037",
+      "content": "2025年5月30日 · 当我们被这些预测震撼时，不免要问：AI Agent 和 Agentic AI 之间又有着怎样的本质差别？ 来自康奈尔大学的研究 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 63.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "2025-05-30",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "什么是Agentic Coding？零基础小白入门指南-CSDN博客",
+      "url": "https://blog.csdn.net/m0_69824302/article/details/153275094",
+      "content": "2025年10月14日 · Agentic Coding是一种人工智能辅助编程的新范式，通过人机协作实现高效开发。 人类负责需求与设计，AI完成代 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 30.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 52.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-10-14",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "AGENTIC在剑桥英语词典中的解释及翻译 - Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD/agentic",
+      "content": "They found two styles of leadership: one more oriented towards community development and another more oriented towards …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    },
+    {
+      "title": "Agentic AI时代_百度百科",
+      "url": "https://baike.baidu.com/item/Agentic%20AI%E6%97%B6%E4%BB%A3/67913275",
+      "content": "2026年6月1日 · Agentic AI时代，指人工智能从生成内容迈向自主完成工作的新阶段，其核心标志是智能体AI（Agentic AI）的全面爆 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-01",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agentic AI 采用率 渗透率 企业调查"
+    }
+  ],
+  "verification": {
+    "query": "agentic AI 采用率 渗透率 企业调查",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "综述：AI Agent 与 Agentic AI 有什么区别？ - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1908131472205930839",
+            "source_domain": "zhihu.com",
+            "source_title": "综述：AI Agent 与 Agentic AI 有什么区别？ - 知乎",
+            "source_author": "",
+            "quote": "2025年5月20日 · 来看一篇综述文章，了解 AI Agent 和 Agentic AI（注：在这篇论文的语境下接近于 Multi-Agent）这两个当前 AI 领域 …",
+            "reasoning": "",
+            "craap_score": 40.6,
+            "published_date": "2025-05-20"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1908131472205930839",
+            "source_domain": "zhihu.com",
+            "source_title": "综述：AI Agent 与 Agentic AI 有什么区别？ - 知乎",
+            "source_author": "",
+            "quote": "2025年5月20日 · 来看一篇综述文章，了解 AI Agent 和 Agentic AI（注：在这篇论文的语境下接近于 Multi-Agent）这两个当前 AI 领域 …",
+            "reasoning": "",
+            "craap_score": 40.6,
+            "published_date": "2025-05-20"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2048764751078020398",
+            "source_domain": "zhihu.com",
+            "source_title": "Agent、Workflow、Agentic 到底有什么区别？一文讲清智能 ...",
+            "source_author": "",
+            "quote": "2026年6月12日 · Agentic：形容一个系统、流程或应用具有 Agent 的某些特征，比如自主规划、工具调用、反馈修正等。 所以， …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-06-12"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2048764751078020398",
+            "source_domain": "zhihu.com",
+            "source_title": "Agent、Workflow、Agentic 到底有什么区别？一文讲清智能 ...",
+            "source_author": "",
+            "quote": "2026年6月12日 · Agentic：形容一个系统、流程或应用具有 Agent 的某些特征，比如自主规划、工具调用、反馈修正等",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-06-12"
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/Agentic%20AI/65109990",
+            "source_domain": "baidu.com",
+            "source_title": "Agentic AI_百度百科",
+            "source_author": "",
+            "quote": "2024年3月26日 · Agentic AI即代理式人工智能，指具备自主感知、推理、规划与执行能力，能够独立完成多步骤复杂任务的人工智能 …",
+            "reasoning": "",
+            "craap_score": 52.3,
+            "published_date": "2024-03-26"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_59235699/article/details/146011379",
+            "source_domain": "csdn.net",
+            "source_title": "一文看懂Agentic AI、AI Agents和Agents：别再傻傻分不清了 ...",
+            "source_author": "",
+            "quote": "2025年3月4日 · 本文介绍了Agentic AI、AI Agents和Agents的区别，Agents是能感知环境并行动的实体，AI Agents由AI驱动，能学习 …",
+            "reasoning": "",
+            "craap_score": 53.6,
+            "published_date": "2025-03-04"
+          },
+          {
+            "source_url": "https://hub.baai.ac.cn/view/46037",
+            "source_domain": "ac.cn",
+            "source_title": "还傻傻分不清AI Agent和Agentic AI？康奈尔大学最新综述来 ...",
+            "source_author": "",
+            "quote": "2025年5月30日 · 当我们被这些预测震撼时，不免要问：AI Agent 和 Agentic AI 之间又有着怎样的本质差别？ 来自康奈尔大学的研究 …",
+            "reasoning": "",
+            "craap_score": 63.6,
+            "published_date": "2025-05-30"
+          },
+          {
+            "source_url": "https://hub.baai.ac.cn/view/46037",
+            "source_domain": "ac.cn",
+            "source_title": "还傻傻分不清AI Agent和Agentic AI？康奈尔大学最新综述来 ...",
+            "source_author": "",
+            "quote": "2025年5月30日 · 当我们被这些预测震撼时，不免要问：AI Agent 和 Agentic AI 之间又有着怎样的本质差别",
+            "reasoning": "",
+            "craap_score": 63.6,
+            "published_date": "2025-05-30"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_69824302/article/details/153275094",
+            "source_domain": "csdn.net",
+            "source_title": "什么是Agentic Coding？零基础小白入门指南-CSDN博客",
+            "source_author": "",
+            "quote": "2025年10月14日 · Agentic Coding是一种人工智能辅助编程的新范式，通过人机协作实现高效开发",
+            "reasoning": "",
+            "craap_score": 52.0,
+            "published_date": "2025-10-14"
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/Agentic%20AI%E6%97%B6%E4%BB%A3/67913275",
+            "source_domain": "baidu.com",
+            "source_title": "Agentic AI时代_百度百科",
+            "source_author": "",
+            "quote": "2026年6月1日 · Agentic AI时代，指人工智能从生成内容迈向自主完成工作的新阶段，其核心标志是智能体AI（Agentic AI）的全面爆 …",
+            "reasoning": "",
+            "craap_score": 56.1,
+            "published_date": "2026-06-01"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 7,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Agentic AI_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/Agentic%20AI/65109990",
+            "source_domain": "baidu.com",
+            "source_title": "Agentic AI_百度百科",
+            "source_author": "",
+            "quote": "2024年3月26日 · Agentic AI即代理式人工智能，指具备自主感知、推理、规划与执行能力，能够独立完成多步骤复杂任务的人工智能 …",
+            "reasoning": "",
+            "craap_score": 52.3,
+            "published_date": "2024-03-26"
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/Agentic%20AI%E6%97%B6%E4%BB%A3/67913275",
+            "source_domain": "baidu.com",
+            "source_title": "Agentic AI时代_百度百科",
+            "source_author": "",
+            "quote": "2026年6月1日 · Agentic AI时代，指人工智能从生成内容迈向自主完成工作的新阶段，其核心标志是智能体AI（Agentic AI）的全面爆 …",
+            "reasoning": "",
+            "craap_score": 56.1,
+            "published_date": "2026-06-01"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_5",
+        "statement": "What Is Agentic AI? Definition, 6 Levels & Examples (2026)",
+        "evidence": [
+          {
+            "source_url": "https://agentic.ai/what-is-agentic-ai",
+            "source_domain": "agentic.ai",
+            "source_title": "What Is Agentic AI? Definition, 6 Levels & Examples (2026)",
+            "source_author": "",
+            "quote": "1 天前 · Agentic AI is artificial intelligence that pursues goals on its own. Unlike a chatbot that only generates text, an agentic AI plans …",
+            "reasoning": "",
+            "craap_score": 54.1,
+            "published_date": "2026-11-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "一文看懂Agentic AI、AI Agents和Agents：别再傻傻分不清了 ...",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/m0_59235699/article/details/146011379",
+            "source_domain": "csdn.net",
+            "source_title": "一文看懂Agentic AI、AI Agents和Agents：别再傻傻分不清了 ...",
+            "source_author": "",
+            "quote": "2025年3月4日 · 本文介绍了Agentic AI、AI Agents和Agents的区别，Agents是能感知环境并行动的实体，AI Agents由AI驱动，能学习 …",
+            "reasoning": "",
+            "craap_score": 53.6,
+            "published_date": "2025-03-04"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "Agentic RL 全景指南 · 从经典原理到前沿研究",
+        "evidence": [
+          {
+            "source_url": "https://stein-wang0226.github.io/agentic-rl-guide.html",
+            "source_domain": "github.io",
+            "source_title": "Agentic RL 全景指南 · 从经典原理到前沿研究",
+            "source_author": "",
+            "quote": "2 天之前 · 为什么 Agentic RL 不受此限制？ 因为 Agentic 场景下模型与环境交互——调用工具、执行代码、多轮对话——这些动作改 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "什么是Agentic Coding？零基础小白入门指南-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/m0_69824302/article/details/153275094",
+            "source_domain": "csdn.net",
+            "source_title": "什么是Agentic Coding？零基础小白入门指南-CSDN博客",
+            "source_author": "",
+            "quote": "2025年10月14日 · Agentic Coding是一种人工智能辅助编程的新范式，通过人机协作实现高效开发。 人类负责需求与设计，AI完成代 …",
+            "reasoning": "",
+            "craap_score": 52.0,
+            "published_date": "2025-10-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "AGENTIC在剑桥英语词典中的解释及翻译 - Cambridge Dictionary",
+        "evidence": [
+          {
+            "source_url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD/agentic",
+            "source_domain": "cambridge.org",
+            "source_title": "AGENTIC在剑桥英语词典中的解释及翻译 - Cambridge Dictionary",
+            "source_author": "",
+            "quote": "They found two styles of leadership: one more oriented towards community development and another more oriented towards …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 7,
+    "verification_rate": 0.29,
+    "created_at": "2026-11-15T12:49:59.670908"
+  },
+  "reflections": [],
+  "used_engines": [
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 3,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        3
+      ]
+    ]
+  }
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "subtopic": "Linux 运维与 Agent 时代运维智能化 — 现状与主要玩家",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "现状与主要玩家 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"现状与主要玩家 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=现状与主要玩家 原理 是什么 机制\" --source-query \"baidu-serp=现状与主要玩家 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "现状与主要玩家 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"现状与主要玩家 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=现状与主要玩家 占比 排名 基准测试 数据\" --source-query \"baidu-serp=现状与主要玩家 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "现状与主要玩家 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"现状与主要玩家 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=现状与主要玩家 失败 缺陷 批评 反例\" --source-query \"baidu-serp=现状与主要玩家 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "evaluation",
+        "query": "现状与主要玩家 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"现状与主要玩家 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet evaluation --source-query \"duckduckgo=现状与主要玩家 评测 基准 方法论 最佳实践\" --source-query \"baidu-serp=现状与主要玩家 评测 基准 方法论 最佳实践\""
+      }
+    ]
+  },
+  {
+    "subtopic": "Linux 运维与 Agent 时代运维智能化 — 技术路线与实现方式",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "技术路线与实现方式 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"技术路线与实现方式 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=技术路线与实现方式 原理 是什么 机制\" --source-query \"baidu-serp=技术路线与实现方式 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "技术路线与实现方式 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"技术路线与实现方式 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=技术路线与实现方式 占比 排名 基准测试 数据\" --source-query \"baidu-serp=技术路线与实现方式 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "技术路线与实现方式 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"技术路线与实现方式 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=技术路线与实现方式 失败 缺陷 批评 反例\" --source-query \"baidu-serp=技术路线与实现方式 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "evaluation",
+        "query": "技术路线与实现方式 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"技术路线与实现方式 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet evaluation --source-query \"duckduckgo=技术路线与实现方式 评测 基准 方法论 最佳实践\" --source-query \"baidu-serp=技术路线与实现方式 评测 基准 方法论 最佳实践\""
+      }
+    ]
+  },
+  {
+    "subtopic": "Linux 运维与 Agent 时代运维智能化 — 生态与成熟度",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "生态与成熟度 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"生态与成熟度 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=生态与成熟度 原理 是什么 机制\" --source-query \"baidu-serp=生态与成熟度 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "生态与成熟度 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"生态与成熟度 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=生态与成熟度 占比 排名 基准测试 数据\" --source-query \"baidu-serp=生态与成熟度 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "生态与成熟度 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"生态与成熟度 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=生态与成熟度 失败 缺陷 批评 反例\" --source-query \"baidu-serp=生态与成熟度 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "evaluation",
+        "query": "生态与成熟度 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"生态与成熟度 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet evaluation --source-query \"duckduckgo=生态与成熟度 评测 基准 方法论 最佳实践\" --source-query \"baidu-serp=生态与成熟度 评测 基准 方法论 最佳实践\""
+      }
+    ]
+  },
+  {
+    "subtopic": "Linux 运维与 Agent 时代运维智能化 — 风险与局限",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "风险与局限 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"风险与局限 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=风险与局限 原理 是什么 机制\" --source-query \"baidu-serp=风险与局限 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "风险与局限 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"风险与局限 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=风险与局限 占比 排名 基准测试 数据\" --source-query \"baidu-serp=风险与局限 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "风险与局限 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"风险与局限 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=风险与局限 失败 缺陷 批评 反例\" --source-query \"baidu-serp=风险与局限 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "evaluation",
+        "query": "风险与局限 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"风险与局限 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet evaluation --source-query \"duckduckgo=风险与局限 评测 基准 方法论 最佳实践\" --source-query \"baidu-serp=风险与局限 评测 基准 方法论 最佳实践\""
+      }
+    ]
+  },
+  {
+    "subtopic": "Linux 运维与 Agent 时代运维智能化 — 落地成本与路径",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "落地成本与路径 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"落地成本与路径 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=落地成本与路径 原理 是什么 机制\" --source-query \"baidu-serp=落地成本与路径 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "落地成本与路径 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"落地成本与路径 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=落地成本与路径 占比 排名 基准测试 数据\" --source-query \"baidu-serp=落地成本与路径 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "落地成本与路径 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"落地成本与路径 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=落地成本与路径 失败 缺陷 批评 反例\" --source-query \"baidu-serp=落地成本与路径 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "fresh",
+        "query": "落地成本与路径 发布 更新 最新",
+        "cures": "引用过期",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"落地成本与路径 发布 更新 最新\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fresh --source-query \"duckduckgo=落地成本与路径 发布 更新 最新\" --source-query \"baidu-serp=落地成本与路径 发布 更新 最新\""
+      }
+    ]
+  },
+  {
+    "subtopic": "Agent 化运维产品动作与安全事件（2026 下半年增量）",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 化运维产品动作与安全事件（2026 下半年增量） 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=Agent 化运维产品动作与安全事件（2026 下半年增量） 原理 是什么 机制\" --source-query \"baidu-serp=Agent 化运维产品动作与安全事件（2026 下半年增量） 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 化运维产品动作与安全事件（2026 下半年增量） 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=Agent 化运维产品动作与安全事件（2026 下半年增量） 占比 排名 基准测试 数据\" --source-query \"baidu-serp=Agent 化运维产品动作与安全事件（2026 下半年增量） 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例\" --source-query \"baidu-serp=Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "evaluation",
+        "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 化运维产品动作与安全事件（2026 下半年增量） 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet evaluation --source-query \"duckduckgo=Agent 化运维产品动作与安全事件（2026 下半年增量） 评测 基准 方法论 最佳实践\" --source-query \"baidu-serp=Agent 化运维产品动作与安全事件（2026 下半年增量） 评测 基准 方法论 最佳实践\""
+      }
+    ]
+  },
+  {
+    "subtopic": "Agent 运维能力天花板与基准测评（SRE-Marathon 类）",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 运维能力天花板与基准测评（SRE-Marathon 类） 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 原理 是什么 机制\" --source-query \"baidu-serp=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 运维能力天花板与基准测评（SRE-Marathon 类） 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 占比 排名 基准测试 数据\" --source-query \"baidu-serp=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 运维能力天花板与基准测评（SRE-Marathon 类） 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 失败 缺陷 批评 反例\" --source-query \"baidu-serp=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "evaluation",
+        "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"Agent 运维能力天花板与基准测评（SRE-Marathon 类） 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet evaluation --source-query \"duckduckgo=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 评测 基准 方法论 最佳实践\" --source-query \"baidu-serp=Agent 运维能力天花板与基准测评（SRE-Marathon 类） 评测 基准 方法论 最佳实践\""
+      }
+    ]
+  },
+  {
+    "subtopic": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点",
+    "commands": [
+      {
+        "facet": "fact",
+        "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 原理 是什么 机制",
+        "cures": "基础面",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 原理 是什么 机制\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet fact --source-query \"duckduckgo=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 原理 是什么 机制\" --source-query \"baidu-serp=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 原理 是什么 机制\""
+      },
+      {
+        "facet": "data",
+        "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 占比 排名 基准测试 数据",
+        "cures": "缺量化",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 占比 排名 基准测试 数据\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet data --source-query \"duckduckgo=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 占比 排名 基准测试 数据\" --source-query \"baidu-serp=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 占比 排名 基准测试 数据\""
+      },
+      {
+        "facet": "counter",
+        "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 失败 缺陷 批评 反例",
+        "cures": "只搜到吹的",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 失败 缺陷 批评 反例\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet counter --source-query \"duckduckgo=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 失败 缺陷 批评 反例\" --source-query \"baidu-serp=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 失败 缺陷 批评 反例\""
+      },
+      {
+        "facet": "evaluation",
+        "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 评测 基准 方法论 最佳实践",
+        "cures": "缺评测方法论",
+        "command": "python \"${SKILL_DIR}/scripts/research.py\" \"监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 评测 基准 方法论 最佳实践\" --no-cache --format json --no-plan --sources duckduckgo,baidu-serp --facet evaluation --source-query \"duckduckgo=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 评测 基准 方法论 最佳实践\" --source-query \"baidu-serp=监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 评测 基准 方法论 最佳实践\""
+      }
+    ]
+  }
+]

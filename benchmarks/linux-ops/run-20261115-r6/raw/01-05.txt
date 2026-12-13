@@ -1,0 +1,27 @@
+URL: https://danku.ai/ai-agent-benchmarks-are-broken/
+TITLE: AI Agent Benchmarks are Broken – by Daniel Kang (danku.ai)
+FETCH STATUS: 抓取失败。danku.ai/agent-benchmarks-broken/ 与 /ai-agent-benchmarks-are-broken/ 均返回 HTTP 503(直连 curl 返回 "no available server"),webReader 亦网络错误。本文件为宿主 WebSearch 摘要存档,全部内容标【摘要,宿主WebSearch转述】,未获逐字全文。
+
+【摘要,宿主WebSearch转述】WebSearch(2026-11-15)结果要点:
+
+1. 博客原文 "AI Agent Benchmarks are Broken – by Daniel Kang"(danku.ai),Kang 为 UIUC 教授,研究 AI 进展与 agent 危险能力。博文分解当前 AI agent 基准(如 WebArena)的失败模式("How do Current AI Agent Benchmarks Fail?"),并提出诊断 agent 基准问题的检查单(checklist)。
+
+2. 底层研究澄清:该博文对应的论文不是 arXiv 2507.15007,而是 arXiv 2507.02825 "Establishing Best Practices for Building Rigorous Agentic Benchmarks"(Zhu et al., 2025,约 159 次引用)。
+
+3. 转述的关键审计数字(宿主 WebSearch 转述,未经全文核对):
+   - 审计 10 个知名 agent 基准(含 WebArena、SWE-bench、OSWorld、GAIA)
+   - 7/10 含 shortcut 或不可能/不可满足任务
+   - 7/10 未通过 "outcome validity"(无法从结果可靠判定任务成功)
+   - 8/10 未披露已知问题
+   - WebArena 具体:基准有效性问题导致测得错误率相对上升约 70%(agent 能力被系统性高估)
+
+4. 论文提出 Agentic Benchmark Checklist (ABC) 系统框架以减少基准可操纵性(gamability);后续工作包括 "WebArena Verified"(重新审计、可复现的 WebArena 再评测)。
+
+5. 佐证旁述:"agent benchmark scores keep climbing while production agents keep failing"(技术媒体评论转述)。
+
+arXiv 2507.02825 摘要页(WebFetch,2026-11-15)补充转述:
+- "the Agentic Benchmark Checklist (ABC)"、"a set of guidelines that we synthesized from our benchmark-building experience"(短引)
+- "ABC reduces the performance overestimation by 33%"(在 CVE-Bench 上;短引)
+- "many agentic benchmarks have issues in task setup or reward design"、"can lead to under- or overestimation of agents' performance by up to 100% in relative terms"(短引)
+- "SWE-bench Verified uses insufficient test cases"(短引)
+- 注意:摘要页未含 10 基准审计比例与 WebArena 70% 数字(在正文/表格中,本轮未抓全文)。

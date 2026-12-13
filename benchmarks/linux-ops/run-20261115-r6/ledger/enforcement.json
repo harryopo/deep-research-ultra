@@ -1,0 +1,123 @@
+{
+  "claims": [
+    {
+      "id": "c-enforce-01",
+      "text": "AI Act 罚款为三档结构、处罚条款 2025-08-02 起适用：欧盟官方 AI Act Service Desk（Article 99(3) 现行文本）『Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.』【原文】；Orrick 律所（2024-09）『Penalties can be applied starting August 2, 2025, except the penalties for General-Purpose AI Model (GPAIM) obligations which take effect August 2, 2026.』【原文】；euaiact.com『The framework for fines exceeds even penalties provided for in the General Data Protection Act (GDPR), which are up to €20 million.』【原文】（即顶格 35M/7% 超 GDPR 20M/4% 口径）。domain_expert 提示：SME/SMC 罚款取『金额或百分比中较低者』（Art.99(6)(6a)）；euaiact 页面中 €40M/7% 四档表是 2023 年议会谈判立场（旧 Art.71），最终文本为 Art.99 的 35M/15M/7.5M，勿混用；多数义务档为 15M/3%、向当局提供虚假信息档为 7.5M/1%。",
+      "topic": "AI 监管执法落地与处罚案例",
+      "perspective": "domain_expert",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "（成立范围：样本=3 源（欧盟官方 Service Desk 条文页+Orrick 律所+euaiact.com 条文工具站）; 数据源=webReader全文通道; 年份=2024-2026; dual_source=true; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-enforce-02",
+      "text": "AI Act 执法为双轨制——成员国家当局承担大部分调查执法、欧委会 AI Office 仅对 GPAI 及其关联系统专属执法：欧委会数字战略页『The enforcement of the AI Act is shared between the European Commission's AI Office, the European Data Protection Supervisor, and national competent authorities designated by the Member States.』【原文】；Orrick 律所『National market surveillance authorities will undertake most compliance investigations and enforcement actions under the AI Act.』【原文】。domain_expert 提示：AI Office 对 AI systems（非 GPAI）的罚款上限仅 €7.5M/1%——官方页逐字『For AI systems, fines can reach up to €7.5 million or 1% of worldwide annual turnover, whichever is higher.』【原文】，与 GPAI 档（15M/3%）不同，引用'欧委会可开巨额罚单'时须区分对象；'执法在成员国而非布鲁塞尔'的说法仅在非 GPAI 场景成立。",
+      "topic": "AI 监管执法落地与处罚案例",
+      "perspective": "domain_expert",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（欧委会 digital-strategy 官方页+Orrick 律所）; 数据源=webReader全文通道; 年份=2024/2026; dual_source=true; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-enforce-03",
+      "text": "执法面时间线（R6 新核实）：欧委会官方页确认 AI Office 与成员国当局执法权自 2026-08-02 适用——『The enforcement powers of the AI Office and the national competent authorities of the Member States apply from 2 August 2026, when certain provisions of the AI Act become enforceable.』【原文】；非自愿亲密内容/CSAM 禁令 2026-12-02 适用——『The prohibitions related to the generation or manipulation of non-consensual intimate material and child sexual abuse material (CSAM) apply from 2 December 2026.』【原文】；Annex III 高风险系统 2027-12-02、嵌入式高风险 2028-08-02——『The rules for high-risk AI systems listed in Annex III to the AI Act apply from 2 December 2027, while the rules for high-risk AI systems embedded into regulated products apply from 2 August 2028.』【原文】；截至 2026-11-15 尚无任何成员当局或欧委会开出首张 AI Act 罚单（WebSearch 检索无权威证据）【摘要，宿主WebSearch转述，未复核原始页面】。domain_expert 提示：fresh 登记口径『2026-12-02 实际启动（3 个月宽限期后）』与官方页存在张力——官方口径为执法权 2026-08-02 已生效，2026-12-02 仅是新增禁令（NCII/CSAM）适用日，引用应以官方页为准；『尚无首罚』为负向事实、只能由检索缺证支持，置信度受限。",
+      "topic": "AI 监管执法落地与处罚案例",
+      "perspective": "domain_expert",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=1 官方全文源+1 摘要核验（欧委会 digital-strategy 执法框架页）; 数据源=webReader全文通道+宿主WebSearch摘要; 年份=2026; dual_source=true; same_underlying_survey=false; facet=fresh）"
+    },
+    {
+      "id": "c-enforce-04",
+      "text": "公民社会批评 Omnibus 推迟造成执法空转、高风险系统可能永久逃脱监督：Tech Policy Press（2026-04-02）『By pushing back rules for high-risk systems while keeping the law non-retroactive, the bloc could leave some of the most sensitive AI applications permanently outside its oversight.』【原文】；企业欧洲观察站研究员 Bram Vranken『a large part of high-risk AI systems that have been placed on the market before December 2027 will never have to comply with the rules.』【原文】；游说失衡数据（CEO/LobbyControl）『69% of Commission meetings in 2025 were with business groups and only 16% with NGOs.』【原文】；EDRi/ECNL/CDT 联合声明指 Omnibus『delays accountability, reduces transparency, fragments』【摘要，宿主WebSearch转述，未复核原始页面】。domain_expert 提示：ECNL 2026-06 分析 PDF 原文抓取失败（webReader 报 -400），该句经 WebSearch 归属 EDRi 2026-05-07 声明、ECNL 为联署方，降级引用；69%/16% 为倡导组织统计、带立场色彩；counter 视角结论（'永久逃脱'）依赖 Art.111 非溯及规则，属法律评论而非既成事实。",
+      "topic": "AI 监管执法落地与处罚案例",
+      "perspective": "domain_expert",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "（成立范围：样本=4 源（Tech Policy Press 全文+EDRi 摘要+ECNL PDF 未复核+CEO/LobbyControl 数据）; 数据源=webReader全文通道+宿主WebSearch摘要; 年份=2026; dual_source=true; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-enforce-05",
+      "text": "企业 AI 治理存在大面积缺口、构成执法风险敞口：IBM Cost of a Data Breach Report 2025——63% 被泄露组织缺乏 AI 治理政策、仅 37% 有 AI 使用审批流程；20% 组织遭遇 shadow AI 相关泄露、此类泄露均值成本 4.63M 美元（shadow AI 使均值增加约 67 万美元）；全球泄露成本均值 4.44M 美元（较 2024 年 4.88M 降 9%）【摘要，宿主WebSearch转述，未复核原始页面】；对照处罚强度：AI Act 顶格罚款超 GDPR——euaiact.com『The framework for fines exceeds even penalties provided for in the General Data Protection Act (GDPR), which are up to €20 million.』【原文】。domain_expert 提示：IBM 数字全部来自宿主 WebSearch 摘要（原落地页正文无统计数字，报告 PDF 未复核）；该页已更新为 2026 版报告（2026 版 shadow AI 占比升至 43%、成本 5.39M），引用时必须注明是 2025 版口径；63%/37% 为被泄露组织样本、非全行业普查。",
+      "topic": "AI 监管执法落地与处罚案例",
+      "perspective": "domain_expert",
+      "confidence": 0.5,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（IBM 报告页摘要+euaiact.com 全文）; 数据源=宿主WebSearch摘要+webReader全文通道; 年份=2025（IBM 报告口径）; dual_source=true; same_underlying_survey=false; facet=data）"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-enforce-01",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
+      "title": "AI Act Service Desk - Article 99: Penalties (European Commission)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-enforce-01",
+      "url": "https://www.orrick.com/en/Insights/2024/09/The-EU-AI-Act-Oversight-and-Enforcement",
+      "title": "The EU AI Act: Oversight and Enforcement (Orrick)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-enforce-01",
+      "url": "https://www.euaiact.com/key-issue/1",
+      "title": "Key Issue 1: Fines/Penalties (euaiact.com)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-enforce-02",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act",
+      "title": "The enforcement framework of the AI Act (European Commission)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-enforce-02",
+      "url": "https://www.orrick.com/en/Insights/2024/09/The-EU-AI-Act-Oversight-and-Enforcement",
+      "title": "The EU AI Act: Oversight and Enforcement (Orrick)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-enforce-03",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act",
+      "title": "The enforcement framework of the AI Act (European Commission)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-enforce-04",
+      "url": "https://techpolicy.press/eus-ai-act-delays-let-highrisk-systems-dodge-oversight",
+      "title": "EU's AI Act Delays Let High-Risk Systems Dodge Oversight (Tech Policy Press)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-enforce-04",
+      "url": "https://edri.org/our-work/ai-omnibus-deal-eu-lawmakers-should-reject-a-rollback-of-ai-safeguards",
+      "title": "AI Omnibus deal: EU lawmakers should reject a rollback of AI safeguards (EDRi, 2026-05-07)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-enforce-04",
+      "url": "https://ecnl.org/sites/default/files/2026-06/AI-Omnibus-analysis%20June%202026.pdf",
+      "title": "AI Omnibus analysis June 2026 (ECNL) — 抓取失败，经 EDRi 摘要转述",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-enforce-05",
+      "url": "https://www.ibm.com/reports/data-breach",
+      "title": "Cost of a Data Breach Report (IBM)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-enforce-05",
+      "url": "https://www.ibm.com/think/insights/data-matters/cost-of-a-data-breach",
+      "title": "Data matters: Cost of a Data Breach (IBM Think) — 摘要数字来源",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-enforce-05",
+      "url": "https://www.euaiact.com/key-issue/1",
+      "title": "Key Issue 1: Fines/Penalties (euaiact.com)",
+      "tier": 1
+    }
+  ]
+}

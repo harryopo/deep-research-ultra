@@ -1,0 +1,550 @@
+{
+  "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Download Linux | Linux.org",
+      "url": "https://www.linux.org/pages/download/",
+      "content": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs. Try …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 25.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 32.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2017-05-01",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "Linux_百度百科",
+      "url": "https://baike.baidu.com/item/Linux/27050",
+      "content": "1991年10月5日 · Linux是类Unix操作系统内核，由林纳斯·托瓦兹（Linus Torvalds）于1991年开始开发并首次发布，采用开放协作方式 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "Linux 教程 | 菜鸟教程",
+      "url": "https://www.runoob.com/linux/linux-tutorial.html",
+      "content": "Linux 是一种自由和开放源码的类 UNIX 操作系统。 Linux 英文解释为 Linux is not Unix。 Linux 是在 1991 由林纳斯·托瓦兹在赫尔辛基 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "Ubuntu系统下载 | Ubuntu",
+      "url": "https://cn.ubuntu.com/download",
+      "content": "2026年4月1日 · Ubuntu 下载 Ubuntu 是世界上最受欢迎的 Linux 操作系统。 您可以在桌面电脑、笔记本、工作站、服务器或物联网设 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-04-01",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "Linux.org",
+      "url": "https://www.linux.org/",
+      "content": "2026年11月8日 · We've covered Virtual Machines, and now we can get into Linux Containers (LXC). Since our Proxmox Server is …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 44.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-11-08",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "The Linux Kernel Archives",
+      "url": "https://www.kernel.org/",
+      "content": "6 天之前 · This site is operated by the Linux Kernel Organization, a 501 (c)3 nonprofit corporation, with support from the following …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "Linux入门教程（非常详细）从零基础入门到精通，看完这 ...",
+      "url": "https://blog.csdn.net/bigbangbangbang1/article/details/131575669",
+      "content": "2024年9月3日 · 什么是 Linux Linux 系统内核与 Linux 发行套件的区别 Linux 系统内核指的是由 Linus Torvalds 负责维护，提供硬件抽 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 39.2,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-09-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "Ubuntu中国官网 | Ubuntu",
+      "url": "https://cn.ubuntu.com/",
+      "content": "2026年11月5日 · 无论您是 Linux 新手、资深开发人员、学术研究人员还是企业管理员，Ubuntu 26.04 LTS Resolute Raccoon 都是您 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-11-05",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "常见Linux发行版汇总与对比（2026整理，超级详细）",
+      "url": "https://zhuanlan.zhihu.com/p/2099515478653788354",
+      "content": "2026年10月30日 · 3) SuSE Linux SuSE Linux 以 Slackware Linux 为基础，原来是 德国 的 SuSE Linux AG 公司发布的 Linux 版 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-10-30",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    },
+    {
+      "title": "【Linux】Linux常用命令60条（含完整命令语句）_linux必学 ...",
+      "url": "https://blog.csdn.net/wzk4869/article/details/132855372",
+      "content": "2023年9月13日 · 文章浏览阅读10w+次，点赞940次，收藏4.8k次。 本文详细介绍了Linux系统中常用的一系列命令，包括文件和目录 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 37.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2023-09-13",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践"
+    }
+  ],
+  "verification": {
+    "query": "Linux 运维与 Agent 时代运维智能化 AI Agent 安全事件库与第三方测评通报（AISI/事故入库/2026 增量） 评测 基准 方法论 最佳实践",
+    "verified_claims": [
+      {
+        "id": "claim_2",
+        "statement": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs",
+        "evidence": [
+          {
+            "source_url": "https://www.linux.org/pages/download/",
+            "source_domain": "linux.org",
+            "source_title": "Download Linux | Linux.org",
+            "source_author": "",
+            "quote": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs",
+            "reasoning": "",
+            "craap_score": 32.8,
+            "published_date": "2017-05-01"
+          },
+          {
+            "source_url": "https://baike.baidu.com/item/Linux/27050",
+            "source_domain": "baidu.com",
+            "source_title": "Linux_百度百科",
+            "source_author": "",
+            "quote": "1991年10月5日 · Linux是类Unix操作系统内核，由林纳斯·托瓦兹（Linus Torvalds）于1991年开始开发并首次发布，采用开放协作方式 …",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://cn.ubuntu.com/download",
+            "source_domain": "ubuntu.com",
+            "source_title": "Ubuntu系统下载 | Ubuntu",
+            "source_author": "",
+            "quote": "2026年4月1日 · Ubuntu 下载 Ubuntu 是世界上最受欢迎的 Linux 操作系统",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-04-01"
+          },
+          {
+            "source_url": "https://www.linux.org/",
+            "source_domain": "linux.org",
+            "source_title": "Linux.org",
+            "source_author": "",
+            "quote": "2026年11月8日 · We've covered Virtual Machines, and now we can get into Linux Containers (LXC)",
+            "reasoning": "",
+            "craap_score": 44.0,
+            "published_date": "2026-11-08"
+          },
+          {
+            "source_url": "https://blog.csdn.net/bigbangbangbang1/article/details/131575669",
+            "source_domain": "csdn.net",
+            "source_title": "Linux入门教程（非常详细）从零基础入门到精通，看完这 ...",
+            "source_author": "",
+            "quote": "2024年9月3日 · 什么是 Linux Linux 系统内核与 Linux 发行套件的区别 Linux 系统内核指的是由 Linus Torvalds 负责维护，提供硬件抽 …",
+            "reasoning": "",
+            "craap_score": 39.2,
+            "published_date": "2024-09-03"
+          },
+          {
+            "source_url": "https://cn.ubuntu.com/",
+            "source_domain": "ubuntu.com",
+            "source_title": "Ubuntu中国官网 | Ubuntu",
+            "source_author": "",
+            "quote": "2026年11月5日 · 无论您是 Linux 新手、资深开发人员、学术研究人员还是企业管理员，Ubuntu 26",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-11-05"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2099515478653788354",
+            "source_domain": "zhihu.com",
+            "source_title": "常见Linux发行版汇总与对比（2026整理，超级详细）",
+            "source_author": "",
+            "quote": "2026年10月30日 · 3) SuSE Linux SuSE Linux 以 Slackware Linux 为基础，原来是 德国 的 SuSE Linux AG 公司发布的 Linux 版 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-10-30"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2099515478653788354",
+            "source_domain": "zhihu.com",
+            "source_title": "常见Linux发行版汇总与对比（2026整理，超级详细）",
+            "source_author": "",
+            "quote": "2026年10月30日 · 3) SuSE Linux SuSE Linux 以 Slackware Linux 为基础，原来是 德国 的 SuSE Linux AG 公司发布的 Linux 版 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-10-30"
+          },
+          {
+            "source_url": "https://blog.csdn.net/wzk4869/article/details/132855372",
+            "source_domain": "csdn.net",
+            "source_title": "【Linux】Linux常用命令60条（含完整命令语句）_linux必学 ...",
+            "source_author": "",
+            "quote": "2023年9月13日 · 文章浏览阅读10w+次，点赞940次，收藏4.8k次。 本文详细介绍了Linux系统中常用的一系列命令，包括文件和目录 …",
+            "reasoning": "",
+            "craap_score": 37.0,
+            "published_date": "2023-09-13"
+          },
+          {
+            "source_url": "https://blog.csdn.net/wzk4869/article/details/132855372",
+            "source_domain": "csdn.net",
+            "source_title": "【Linux】Linux常用命令60条（含完整命令语句）_linux必学 ...",
+            "source_author": "",
+            "quote": "2023年9月13日 · 文章浏览阅读10w+次，点赞940次，收藏4",
+            "reasoning": "",
+            "craap_score": 37.0,
+            "published_date": "2023-09-13"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 8,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Linux 教程 | 菜鸟教程",
+        "evidence": [
+          {
+            "source_url": "https://www.runoob.com/linux/linux-tutorial.html",
+            "source_domain": "runoob.com",
+            "source_title": "Linux 教程 | 菜鸟教程",
+            "source_author": "",
+            "quote": "Linux 是一种自由和开放源码的类 UNIX 操作系统。 Linux 英文解释为 Linux is not Unix。 Linux 是在 1991 由林纳斯·托瓦兹在赫尔辛基 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/bigbangbangbang1/article/details/131575669",
+            "source_domain": "csdn.net",
+            "source_title": "Linux入门教程（非常详细）从零基础入门到精通，看完这 ...",
+            "source_author": "",
+            "quote": "2024年9月3日 · 什么是 Linux Linux 系统内核与 Linux 发行套件的区别 Linux 系统内核指的是由 Linus Torvalds 负责维护，提供硬件抽 …",
+            "reasoning": "",
+            "craap_score": 39.2,
+            "published_date": "2024-09-03"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Download Linux | Linux.org",
+        "evidence": [
+          {
+            "source_url": "https://www.linux.org/pages/download/",
+            "source_domain": "linux.org",
+            "source_title": "Download Linux | Linux.org",
+            "source_author": "",
+            "quote": "2017年5月1日 · 24 Popular Linux Distributions Explore different Linux distributions and find the one that fits your needs. Try …",
+            "reasoning": "",
+            "craap_score": 32.8,
+            "published_date": "2017-05-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "Linux_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/Linux/27050",
+            "source_domain": "baidu.com",
+            "source_title": "Linux_百度百科",
+            "source_author": "",
+            "quote": "1991年10月5日 · Linux是类Unix操作系统内核，由林纳斯·托瓦兹（Linus Torvalds）于1991年开始开发并首次发布，采用开放协作方式 …",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Ubuntu系统下载 | Ubuntu",
+        "evidence": [
+          {
+            "source_url": "https://cn.ubuntu.com/download",
+            "source_domain": "ubuntu.com",
+            "source_title": "Ubuntu系统下载 | Ubuntu",
+            "source_author": "",
+            "quote": "2026年4月1日 · Ubuntu 下载 Ubuntu 是世界上最受欢迎的 Linux 操作系统。 您可以在桌面电脑、笔记本、工作站、服务器或物联网设 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-04-01"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_8",
+        "statement": "Linux.org",
+        "evidence": [
+          {
+            "source_url": "https://www.linux.org/",
+            "source_domain": "linux.org",
+            "source_title": "Linux.org",
+            "source_author": "",
+            "quote": "2026年11月8日 · We've covered Virtual Machines, and now we can get into Linux Containers (LXC). Since our Proxmox Server is …",
+            "reasoning": "",
+            "craap_score": 44.0,
+            "published_date": "2026-11-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "The Linux Kernel Archives",
+        "evidence": [
+          {
+            "source_url": "https://www.kernel.org/",
+            "source_domain": "kernel.org",
+            "source_title": "The Linux Kernel Archives",
+            "source_author": "",
+            "quote": "6 天之前 · This site is operated by the Linux Kernel Organization, a 501 (c)3 nonprofit corporation, with support from the following …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Ubuntu中国官网 | Ubuntu",
+        "evidence": [
+          {
+            "source_url": "https://cn.ubuntu.com/",
+            "source_domain": "ubuntu.com",
+            "source_title": "Ubuntu中国官网 | Ubuntu",
+            "source_author": "",
+            "quote": "2026年11月5日 · 无论您是 Linux 新手、资深开发人员、学术研究人员还是企业管理员，Ubuntu 26.04 LTS Resolute Raccoon 都是您 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-11-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 10,
+    "total_claims": 8,
+    "verification_rate": 0.25,
+    "created_at": "2026-11-15T17:55:58.247037"
+  },
+  "reflections": [],
+  "used_engines": [
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        3
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        7
+      ]
+    ]
+  }
+}

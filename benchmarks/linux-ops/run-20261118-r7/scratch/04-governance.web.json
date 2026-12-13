@@ -1,0 +1,15 @@
+{
+  "slot": "04-governance",
+  "query": "AI agent autonomous operations risk governance human approval 2026",
+  "key_points": [
+    "分级自治框架：L1 Assisted（每步人审批）→ L2 Supervised（边界内自治）",
+    "人审批触发条件：高影响/难逆转/法律后果/超出正常阈值",
+    "Agentic SOC 概念：agent 在 guardrails 内执行多步告警/事件工作",
+    "RadarFirst：AI agent 事件作为独立风险类别"
+  ],
+  "sources": [
+    "https://www.radarfirst.com/blog/ai-agent-incidents-risk-responsibility",
+    "https://www.airlockdigital.com/learn/ai-agent-governance-core-principles-and-best-practices",
+    "https://www.menlosecurity.com/blog/why-autonomous-ai-agents-still-need-human-oversight"
+  ]
+}

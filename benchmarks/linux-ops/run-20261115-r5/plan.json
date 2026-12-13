@@ -1,0 +1,381 @@
+{
+  "topic": "Linux 运维与 Agent 时代运维智能化",
+  "goal": "",
+  "depth": "standard",
+  "dimensions": [
+    "现状与主要玩家",
+    "技术路线与实现方式",
+    "生态与成熟度",
+    "风险与局限",
+    "落地成本与路径"
+  ],
+  "time_range": "",
+  "language": "auto",
+  "region": "",
+  "issue_tree": [
+    {
+      "id": "q_2dcf99e9",
+      "question": "Linux 运维与 Agent 时代运维智能化 — 现状与主要玩家",
+      "hypothesis": "假设：现状与主要玩家 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "现状与主要玩家"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "现状与主要玩家 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "现状与主要玩家 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "现状与主要玩家 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "现状与主要玩家 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_53bc0af8",
+      "question": "Linux 运维与 Agent 时代运维智能化 — 技术路线与实现方式",
+      "hypothesis": "假设：技术路线与实现方式 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "技术路线与实现方式"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "技术路线与实现方式 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "技术路线与实现方式 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "技术路线与实现方式 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "技术路线与实现方式 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_621225f9",
+      "question": "Linux 运维与 Agent 时代运维智能化 — 生态与成熟度",
+      "hypothesis": "假设：生态与成熟度 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "生态与成熟度"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "生态与成熟度 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "生态与成熟度 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "生态与成熟度 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "生态与成熟度 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_550911b0",
+      "question": "Linux 运维与 Agent 时代运维智能化 — 风险与局限",
+      "hypothesis": "假设：风险与局限 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "风险与局限"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "风险与局限 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "风险与局限 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "风险与局限 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "风险与局限 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_0d283e73",
+      "question": "Linux 运维与 Agent 时代运维智能化 — 落地成本与路径",
+      "hypothesis": "假设：落地成本与路径 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "落地成本与路径"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "落地成本与路径 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "落地成本与路径 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "落地成本与路径 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "fresh",
+          "query": "落地成本与路径 发布 更新 最新",
+          "cures": "引用过期"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_ef4466b2",
+      "question": "Agent 化运维产品动作与安全事件（2026 下半年增量）",
+      "hypothesis": "假设：Agent 化运维产品动作与安全事件 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "Agent 化运维产品动"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "q_aca306e6",
+      "question": "Agent 运维能力天花板与基准测评（SRE-Marathon 类）",
+      "hypothesis": "假设：Agent 运维能力天花板与基准测评 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "Agent 运维能力天花"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "Agent 运维能力天花板与基准测评（SRE-Marathon 类） 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "q_1ea7642e",
+      "question": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点",
+      "hypothesis": "假设：监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "监管时间线：AI Act"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "evaluation",
+          "query": "监管时间线：AI Act 与 Omnibus 修订对运维 Agent 的义务节点 评测 基准 方法论 最佳实践",
+          "cures": "缺评测方法论"
+        }
+      ],
+      "status": "pending"
+    }
+  ],
+  "created_at": "2026-11-15T12:24:52.551586",
+  "estimated_duration": "3-5 分钟",
+  "estimated_sources": 15,
+  "unanswered_questions": [
+    "Linux 运维与 Agent 时代运维智能化 — 现状与主要玩家",
+    "Linux 运维与 Agent 时代运维智能化 — 技术路线与实现方式",
+    "Linux 运维与 Agent 时代运维智能化 — 生态与成熟度",
+    "Linux 运维与 Agent 时代运维智能化 — 风险与局限",
+    "Linux 运维与 Agent 时代运维智能化 — 落地成本与路径"
+  ],
+  "dropped_dimensions": []
+}

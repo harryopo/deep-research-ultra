@@ -1,0 +1,15 @@
+{
+  "slot": "03-production",
+  "query": "AIOps production case study MTTR reduction enterprise results",
+  "key_points": [
+    "~40% MTTR 下降是多企业部署最常见口径（ResearchSquare 学术：检出+35%/解题准确+25%/MTTR-40%）",
+    "厂商宣称（Ciroos 20x 更快根因、<15 分钟）需与 ~40% 学术基准区分——厂商口径谨慎",
+    "\"agentic AIOps\"新平台（Mezmo 等）强调自主 RCA 同时打 MTTD 与 MTTR",
+    "30-60 天 rollout 计划是常见实施模板"
+  ],
+  "sources": [
+    "https://www.researchsquare.com/article/rs-7383044/latest",
+    "https://ivi.int",
+    "https://www.aifalabs.com/blog/how-enterprises-cut-mttr-in-half"
+  ]
+}

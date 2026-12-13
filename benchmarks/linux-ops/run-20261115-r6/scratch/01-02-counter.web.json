@@ -1,0 +1,14 @@
+{
+  "slot": "01-02-counter",
+  "query": "agent benchmark reproduction failure environment setup problems flaky complaints",
+  "key_points": [
+    "arXiv 2610.16067（2026-10）：agent 基准 oracle 失败与配置问题实证——flaky tests 扭曲绝对分与相对排名；审计发现 reward-function 缺陷在评分前改环境状态",
+    "Daniel Kang \"AI Agent Benchmarks are Broken\"：失败模式分解 + 防 gamable 检查单",
+    "环境 flakiness（网络延迟/配置漂移/外部依赖）是不可复现主因；配置错配而非模型缺陷是部署失败首因"
+  ],
+  "sources": [
+    "https://arxiv.org/html/2610.16067v2",
+    "https://danku.ai/agent-benchmarks-broken/",
+    "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-benchmarks.html"
+  ]
+}

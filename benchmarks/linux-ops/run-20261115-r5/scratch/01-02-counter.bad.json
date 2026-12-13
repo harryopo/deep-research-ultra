@@ -1,0 +1,329 @@
+{
+  "query": "技术路线与实现方式 失败 缺陷 批评 反例",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "团队技术复盘：项目失败案例中的架构与流程反思-CSDN博客",
+      "url": "https://blog.csdn.net/2501_92430219/article/details/148663101",
+      "content": "Jun 15, 2025 · 文章浏览阅读1.5k次，点赞16次，收藏23次。 本文通过多个失败项目案例，分析了架构设计缺陷、流程管理失效、技术债务累积等问题。 指出架构问题、流程缺陷、技术债务在失败项目中占比较高，并给出相应优化路径与改进策略。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 46.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "技术路线与实现方式 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "系统设计失败案例：从10个真实场景提炼的架构教训-CSDN博客",
+      "url": "https://blog.csdn.net/gitblog_01184/article/details/151847080",
+      "content": "Sep 19, 2025 · 文章浏览阅读528次，点赞5次，收藏7次。 系统设计（System Design）领域充斥着各种\"最佳实践\"和\"成功架构\"，但真正推动工程师成长的往往是那些代价高昂的失败案例。 根据Google SRE团队2024年报告，73%的重大系统故障源于架构设计阶段的基础性错误，而非代码缺陷。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 36.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "技术路线与实现方式 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "42 反面案例：盘点那些失败的软件项目四款经典失败产品案例：苹果这款因界面太丑被投诉-36氪软件缺陷案例及缺陷报告：10个真实案例揭示开发中的致命陷阱10个软件项目开发失败的惨痛教训：如何避免踩坑？震惊！10个软件缺陷失败案例教你如何避免灾难性后果",
+      "url": "https://learn.lianglianglee.com/专栏/软件工程之美/42+反面案例：盘点那些失败的软件项目.md",
+      "content": "如果我们说一个项目是失败的项目，那么怎么算是一个失败的项目呢？ 项目管理协会（PMI）认为成功的项目必须满足六个条件： 1. 按时交付。 2. 成本在预算范围内。 3. 能按照当初的设计正常运行。 4. 有人使用。 5. 满足项目最初的目标。 6. 项目出资方对项目满意。 相应的，如果上面有一个或者多个条件没有满足，那么项目就有可能是失败的，比如说： 1. 没能按时交付。 2. 成本超出预算。 3. Bug 太多，无法按照当初的设计正常运行。 4. 产品没有得到市场认可，没有人使用。 5. 产品偏移了最初的目标。 6. 项目出资方不满意。 而那些特别失败的项目，往往是多个条件甚至所有条件都不能满足，并且时间、成本、交付结果跟最初目标都相差很大，无疑都造成了巨大的损失。 IEEE（电气和电子工... See full list on learn.lianglianglee.com 在航空业，如果一架飞机坠毁，会有专业的调查小组去对飞机失事原因进行详细调查，比如分析说当时的天气情况、飞机的维护记录、飞行员的性格特点，平时受到的培训是怎样的，航空公司的文化，对安全的重视程度等等，从而找到事故的根源，并且提出相应的改进方案，避免类似的灾难再次发生。 软件项目其实也是类似的，对于一个失败的软件项目案例，要去分析：外部环境、技术管理、项目管理和组织文化，这样才能帮助你找到项目失败的根源。 1. 外部环境 在调查员去调查飞机失事原因的时候，首先会看的是不是外部环境导致的，例如恶劣的天气环境。分析软件项目失败原因，也可以首先看看外部环境。 如果你去看看历史上那些有名的失败的项目案例，其中政府主导的项目占大多数，而且通常主要因素不是成本，而是各种政治因素导致的不切实际的项目进度，或者... See full list on learn.lianglianglee.com 接下来，我们来一起盘点几个著名的失败的软件项目，看看这些案例可以给我们的日常开发带来哪些启示。 在分析这些案例时，我会先分别从外部环境、技术管理、项目管理和组织文化这几个方面去分析问题和原因，最后一起总结从这些案例中收获的经验教训。 See full list on learn.lianglianglee.com 今天我带你一起学习了如何从软件工程的角度分析失败的软件项目。 通过借鉴航空业对飞机坠毁原因的调查，也可以从四个方面去分析软件项目失败的原因，那就是外部环境、技术管理、项目管理和组织文化。 如果细化一下，还可以总结出一些具体的常见的失败原因： 1. 不切实际或者不明确的项目目标； 2. 对项目所需要的资源估算不准确； 3. 需求不明确或者频繁变更； 4. 没有对风险进行有效管理； 5. 和客户之间沟通不畅； 6. 无法解决项目的复杂性； 7. 没有好的开发实践； 8. 糟糕的项目管理； 9. 上层的政治斗争； 10. 商业压力。 其实软件项目失败并不可怕，最重要的还是在失败后，总结原因，吸取教训。就像微软在 Vista 项目失败后，总结经验，改进了开发流程，加快了发布周期，在 Windows ... See full list on learn.lianglianglee.com 编者按：本文来自微信公众号 “iFeng科技”（ID:ifeng_tech），作者：凤凰网科技频道，36氪经授权发布。 综合整理 | 刚 原文来源 | inc 译者注： 即便是 ... 3 days ago · 本文探讨了10个典型的软件缺陷案例，包括火星气候轨道器失败、东京证券交易所系统故障等，揭示了软件开发中的潜在陷阱。文章分析了这些案例背后的原因，并提供了有效的缺陷报告方法，强调了系统设计、集成测试和数据验证的重要性，旨在帮助开发团队提高软件质量，降低风险。 Jun 17, 2025 · 软件项目开发失败案例剖析 在软件项目开发的过程中，失败案例屡见不鲜。 这些失败不仅给企业带来巨大的经济损失，还会严重影响团队士气和公司声誉。 通过深入分析这些失败案例，我们可以总结出宝贵的经验教训，为未来的软件项目开发提供重要参考。 3 days ago · 软件缺陷失败案例：历史教训与未来防范 软件缺陷失败案例不仅是技术领域的警示，更是整个行业的宝贵经验。 这些案例揭示了软件开发过程中潜在的风险和挑战，同时也为我们提供了改进和优化的方向。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 25.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 85.0,
+        "purpose": 75.0,
+        "total": 49.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "技术路线与实现方式 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "四款经典失败产品案例：苹果这款因界面太丑被投诉-36氪",
+      "url": "https://www.36kr.com/p/716913566971908",
+      "content": "编者按：本文来自微信公众号 “iFeng科技”（ID:ifeng_tech），作者：凤凰网科技频道，36氪经授权发布。 综合整理 | 刚 原文来源 | inc 译者注： 即便是 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 36.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "技术路线与实现方式 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "软件缺陷案例及缺陷报告：10个真实案例揭示开发中的致命陷阱",
+      "url": "https://ones.cn/blog/knowledge/software-defect-cases-and-bug-reports-10-real-examples",
+      "content": "3 days ago · 本文探讨了10个典型的软件缺陷案例，包括火星气候轨道器失败、东京证券交易所系统故障等，揭示了软件开发中的潜在陷阱。文章分析了这些案例背后的原因，并提供了有效的缺陷报告方法，强调了系统设计、集成测试和数据验证的重要性，旨在帮助开发团队提高软件质量，降低风险。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "技术路线与实现方式 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "10个软件项目开发失败的惨痛教训：如何避免踩坑？",
+      "url": "https://ones.com.cn/knowledge/10-software-project-development-failures-lessons",
+      "content": "Jun 17, 2025 · 软件项目开发失败案例剖析 在软件项目开发的过程中，失败案例屡见不鲜。 这些失败不仅给企业带来巨大的经济损失，还会严重影响团队士气和公司声誉。 通过深入分析这些失败案例，我们可以总结出宝贵的经验教训，为未来的软件项目开发提供重要参考。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "技术路线与实现方式 失败 缺陷 批评 反例"
+    },
+    {
+      "title": "震惊！10个软件缺陷失败案例教你如何避免灾难性后果",
+      "url": "https://ones.cn/blog/knowledge/software-defect-failure-cases-lessons-and-prevention",
+      "content": "3 days ago · 软件缺陷失败案例：历史教训与未来防范 软件缺陷失败案例不仅是技术领域的警示，更是整个行业的宝贵经验。 这些案例揭示了软件开发过程中潜在的风险和挑战，同时也为我们提供了改进和优化的方向。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 45.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "技术路线与实现方式 失败 缺陷 批评 反例"
+    }
+  ],
+  "verification": {
+    "query": "技术路线与实现方式 失败 缺陷 批评 反例",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "团队技术复盘：项目失败案例中的架构与流程反思-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/2501_92430219/article/details/148663101",
+            "source_domain": "csdn.net",
+            "source_title": "团队技术复盘：项目失败案例中的架构与流程反思-CSDN博客",
+            "source_author": "",
+            "quote": "Jun 15, 2025 · 文章浏览阅读1.5k次，点赞16次，收藏23次。 本文通过多个失败项目案例，分析了架构设计缺陷、流程管理失效、技术债务累积等问题。 指出架构问题、流程缺陷、技术债务在失败项目中占比较高，并给出相应优化路径与改进策略。",
+            "reasoning": "",
+            "craap_score": 46.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/gitblog_01184/article/details/151847080",
+            "source_domain": "csdn.net",
+            "source_title": "系统设计失败案例：从10个真实场景提炼的架构教训-CSDN博客",
+            "source_author": "",
+            "quote": "Sep 19, 2025 · 文章浏览阅读528次，点赞5次，收藏7次。 系统设计（System Design）领域充斥着各种\"最佳实践\"和\"成功架构\"，但真正推动工程师成长的往往是那些代价高昂的失败案例。 根据Google SRE团队2024年报告，73%的重大系统故障源于架构设计阶段的基础性错误，而非代码缺陷。",
+            "reasoning": "",
+            "craap_score": 36.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/gitblog_01184/article/details/151847080",
+            "source_domain": "csdn.net",
+            "source_title": "系统设计失败案例：从10个真实场景提炼的架构教训-CSDN博客",
+            "source_author": "",
+            "quote": "根据Google SRE团队2024年报告，73%的重大系统故障源于架构设计阶段的基础性错误，而非代码缺陷",
+            "reasoning": "",
+            "craap_score": 36.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://learn.lianglianglee.com/专栏/软件工程之美/42+反面案例：盘点那些失败的软件项目.md",
+            "source_domain": "lianglianglee.com",
+            "source_title": "42 反面案例：盘点那些失败的软件项目四款经典失败产品案例：苹果这款因界面太丑被投诉-36氪软件缺陷案例及缺陷报告：10个真实案例揭示开发中的致命陷阱10个软件项目开发失败的惨痛教训：如何避免踩坑？震惊！10个软件缺陷失败案例教你如何避免灾难性后果",
+            "source_author": "",
+            "quote": "如果我们说一个项目是失败的项目，那么怎么算是一个失败的项目呢？ 项目管理协会（PMI）认为成功的项目必须满足六个条件： 1. 按时交付。 2. 成本在预算范围内。 3. 能按照当初的设计正常运行。 4. 有人使用。 5. 满足项目最初的目标。 6. 项目出资方对项目满意。 相应的，如果上面有一个或者多个条件没有满足，那么项目就有可能是失败的，比如说： 1. 没能按时交付。 2. 成本超出预算。 3",
+            "reasoning": "",
+            "craap_score": 49.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.36kr.com/p/716913566971908",
+            "source_domain": "36kr.com",
+            "source_title": "四款经典失败产品案例：苹果这款因界面太丑被投诉-36氪",
+            "source_author": "",
+            "quote": "编者按：本文来自微信公众号 “iFeng科技”（ID:ifeng_tech），作者：凤凰网科技频道，36氪经授权发布。 综合整理 | 刚 原文来源 | inc 译者注： 即便是 ...",
+            "reasoning": "",
+            "craap_score": 36.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.cn/blog/knowledge/software-defect-cases-and-bug-reports-10-real-examples",
+            "source_domain": "ones.cn",
+            "source_title": "软件缺陷案例及缺陷报告：10个真实案例揭示开发中的致命陷阱",
+            "source_author": "",
+            "quote": "3 days ago · 本文探讨了10个典型的软件缺陷案例，包括火星气候轨道器失败、东京证券交易所系统故障等，揭示了软件开发中的潜在陷阱。文章分析了这些案例背后的原因，并提供了有效的缺陷报告方法，强调了系统设计、集成测试和数据验证的重要性，旨在帮助开发团队提高软件质量，降低风险。",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.com.cn/knowledge/10-software-project-development-failures-lessons",
+            "source_domain": "ones.com.cn",
+            "source_title": "10个软件项目开发失败的惨痛教训：如何避免踩坑？",
+            "source_author": "",
+            "quote": "Jun 17, 2025 · 软件项目开发失败案例剖析 在软件项目开发的过程中，失败案例屡见不鲜。 这些失败不仅给企业带来巨大的经济损失，还会严重影响团队士气和公司声誉。 通过深入分析这些失败案例，我们可以总结出宝贵的经验教训，为未来的软件项目开发提供重要参考。",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://ones.cn/blog/knowledge/software-defect-failure-cases-lessons-and-prevention",
+            "source_domain": "ones.cn",
+            "source_title": "震惊！10个软件缺陷失败案例教你如何避免灾难性后果",
+            "source_author": "",
+            "quote": "3 days ago · 软件缺陷失败案例：历史教训与未来防范 软件缺陷失败案例不仅是技术领域的警示，更是整个行业的宝贵经验。 这些案例揭示了软件开发过程中潜在的风险和挑战，同时也为我们提供了改进和优化的方向。",
+            "reasoning": "",
+            "craap_score": 45.2,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 7,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "5k次，点赞16次，收藏23次",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/2501_92430219/article/details/148663101",
+            "source_domain": "csdn.net",
+            "source_title": "团队技术复盘：项目失败案例中的架构与流程反思-CSDN博客",
+            "source_author": "",
+            "quote": "5k次，点赞16次，收藏23次",
+            "reasoning": "",
+            "craap_score": 46.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/gitblog_01184/article/details/151847080",
+            "source_domain": "csdn.net",
+            "source_title": "系统设计失败案例：从10个真实场景提炼的架构教训-CSDN博客",
+            "source_author": "",
+            "quote": "Sep 19, 2025 · 文章浏览阅读528次，点赞5次，收藏7次",
+            "reasoning": "",
+            "craap_score": 36.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 2,
+    "verification_rate": 1.0,
+    "created_at": "2026-11-15T12:36:49.101569"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 4,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "duckduckgo",
+        4
+      ]
+    ]
+  }
+}

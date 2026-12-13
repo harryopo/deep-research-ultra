@@ -1,0 +1,271 @@
+{
+  "topic": "50 人运维团队 Agent 化运维选型与落地路径",
+  "goal": "",
+  "depth": "standard",
+  "dimensions": [
+    "性能",
+    "生态",
+    "学习曲线",
+    "生产案例",
+    "社区活跃度"
+  ],
+  "time_range": "",
+  "language": "auto",
+  "region": "",
+  "issue_tree": [
+    {
+      "id": "q_9ae0843d",
+      "question": "50 人运维团队 Agent 化运维选型与落地路径 — 性能",
+      "hypothesis": "假设：性能 维度存在值得关注的发现",
+      "data_sources": [],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "性能"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "fresh",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 性能 发布 更新 最新",
+          "cures": "引用过期"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_e366dfcb",
+      "question": "50 人运维团队 Agent 化运维选型与落地路径 — 生态",
+      "hypothesis": "假设：生态 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "生态"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "fresh",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生态 发布 更新 最新",
+          "cures": "引用过期"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_efe202af",
+      "question": "50 人运维团队 Agent 化运维选型与落地路径 — 学习曲线",
+      "hypothesis": "假设：学习曲线 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "学习曲线"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "fresh",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 学习曲线 发布 更新 最新",
+          "cures": "引用过期"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_f243dfa9",
+      "question": "50 人运维团队 Agent 化运维选型与落地路径 — 生产案例",
+      "hypothesis": "假设：生产案例 维度存在值得关注的发现",
+      "data_sources": [
+        "open-websearch"
+      ],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "生产案例"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "fresh",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 生产案例 发布 更新 最新",
+          "cures": "引用过期"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    },
+    {
+      "id": "q_b187ad46",
+      "question": "50 人运维团队 Agent 化运维选型与落地路径 — 社区活跃度",
+      "hypothesis": "假设：社区活跃度 维度存在值得关注的发现",
+      "data_sources": [],
+      "depth": 0,
+      "parent_id": null,
+      "keywords": [
+        "社区活跃度"
+      ],
+      "query_facets": [
+        {
+          "facet": "fact",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 原理 是什么 机制",
+          "cures": "基础面"
+        },
+        {
+          "facet": "data",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 占比 排名 基准测试 数据",
+          "cures": "缺量化"
+        },
+        {
+          "facet": "counter",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 失败 缺陷 批评 反例",
+          "cures": "只搜到吹的"
+        },
+        {
+          "facet": "fresh",
+          "query": "50 人运维团队 Agent 化运维选型与落地路径 社区活跃度 发布 更新 最新",
+          "cures": "引用过期"
+        }
+      ],
+      "status": "pending",
+      "search_count": 0,
+      "findings_count": 0,
+      "evidence": [],
+      "confidence": 0.0,
+      "search_queries": [],
+      "reflection_notes": [],
+      "perspectives": [
+        "domain_expert",
+        "skeptic",
+        "practitioner"
+      ],
+      "evidence_count": 0,
+      "children": []
+    }
+  ],
+  "created_at": "2026-11-18T23:37:22.122578",
+  "estimated_duration": "3-5 分钟",
+  "estimated_sources": 15,
+  "unanswered_questions": [
+    "50 人运维团队 Agent 化运维选型与落地路径 — 性能",
+    "50 人运维团队 Agent 化运维选型与落地路径 — 生态",
+    "50 人运维团队 Agent 化运维选型与落地路径 — 学习曲线",
+    "50 人运维团队 Agent 化运维选型与落地路径 — 生产案例",
+    "50 人运维团队 Agent 化运维选型与落地路径 — 社区活跃度"
+  ],
+  "dropped_dimensions": [
+    "文档质量"
+  ]
+}

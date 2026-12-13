@@ -1,0 +1,18 @@
+URL: https://api.github.com/repos/keptn/keptn
+TITLE: GitHub API metadata for keptn/keptn
+FETCHED: 2026-11-18 via curl (api.github.com JSON, Accept: application/vnd.github+json)
+
+{
+  "full_name": "keptn/keptn",
+  "description": "Cloud-native application life-cycle orchestration. Keptn automates your SLO-driven multi-stage delivery and operations & remediation of your applications.",
+  "archived": true,
+  "pushed_at": "2023-12-21T11:52:10Z",
+  "created_at": "2019-01-21T14:51:48Z",
+  "stargazers_count": 1771,
+  "forks_count": 232,
+  "open_issues_count": 0,
+  "license": {"key": "apache-2.0", "name": "Apache License 2.0", "spdx_id": "Apache-2.0"},
+  "topics": ["cncf","continuous-delivery","control-plane","data-driven","event-based","hacktoberfest","keptn","kubernetes","operations","orchestration"],
+  "homepage": "https://keptn.sh"
+}
+NOTE: archived=true confirms the Keptn core repo is sunset/archived; last push 2023-12-21. This supports the "Keptn 已 sunset" dimension registered in scratch/01-oss-stack.web.json.

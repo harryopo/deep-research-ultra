@@ -1,0 +1,14 @@
+{
+  "slot": "02-00-fact",
+  "query": "AI incident database reporting mechanism AIID voluntary disclosure gaps",
+  "key_points": [
+    "AIID（incidentdatabase.ai）：8 年运营、1200+ 事故报告——已成央行等机构的官方数据集",
+    "自愿上报机制=覆盖缺口根源（MIT AI Incident Tracker：选择偏差不可避免）",
+    "\"AI incident disclosure shadow\"（Frontiers in AI 2026）：AIID 2019-2026 事故与美国上市公司披露比对，公司披露少于实际伤害",
+    "CSET 提议混合框架：强制+自愿+公民上报"
+  ],
+  "sources": [
+    "https://incidentdatabase.ai",
+    "https://cset.georgetown.edu/publication/ai-incidents-key-components-for-a-mandatory-reporting-regime"
+  ]
+}
