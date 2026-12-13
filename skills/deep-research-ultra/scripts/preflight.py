@@ -252,6 +252,34 @@ PROVENANCE = {
 # 豁免：同样是实测数字，但**不需要**分析脚本 —— 必须在代码里写清理由，
 # 否则「忘记登记」和「有理由地豁免」就分不开，那道门形同虚设。
 EXEMPT = {
+    # v6.133 是元数据与门禁自身的修正（版本标题两段式导致扫描静默跳过、
+    # evals.json 声明失实、判据文案与重复注释），无新实测数字：计数不变由
+    # run_all_tests.py 复算，扫描器行为由 tests/test_v6133_changelog_heading_scan.py 钉住。
+    "v6.133.0": "纯元数据与门禁修正，无新实测数字；计数由常规套件重跑，"
+                "扫描器行为由 test_v6133 钉住。",
+    # v6.132 的数字：查询词长度与相关度的对照（38 字 vs 精炼 14 字的强弱相关
+    # 条数）留证于 benchmarks/linux-ops/run-20261118-r7/，属一次性基准观测；
+    # 全量 1561 计数由 run_all_tests.py 复算。阈值 28 的实证来自 R6/R7 两轮，
+    # 不是离线可复算量 —— 挂成受管脚本只会造出假的精确度。
+    "v6.132.0": "可复算部分是 1561 计数（run_all_tests.py）；38 字劣化对照"
+                "留证于 run-20261118-r7/，属一次性基准观测。",
+    # v6.131 的数字：1557 计数由常规套件复算；R6 的两处缺陷现象（旧
+    # --source-query 静默覆盖、40+ 字查询词跑题）留证于 run-20261115-r6/
+    # 的 .bad/.bad2.json —— 即"当时确实跑错了"的现场，不是可重跑的判据。
+    "v6.131.0": "可复算部分是 1557 计数（run_all_tests.py）；R6 两处缺陷现象"
+                "留证于 run-20261115-r6/.bad*.json。",
+    # v6.130 的数字：1551 计数由常规套件复算；R5 的 12 段 MISS 属当轮基准现场，
+    # 明细在 run-20261115-r5/。
+    "v6.130.0": "可复算部分是 1551 计数（run_all_tests.py）；R5 的 12 段 MISS "
+                "明细在 run-20261115-r5/。",
+    # v6.129 的数字：1548 计数由常规套件复算；R5 首轮 32 条跑题是基准现场
+    # （scratch/*.bad.json），上游搜索结果不可复现，只能留证。
+    "v6.129.0": "可复算部分是 1548 计数（run_all_tests.py）；32 条跑题现场见 "
+                "run-20261115-r5/scratch/。",
+    # v6.128 的数字覆盖 v6.125–v6.127 四版（方案书四连一并落库）：1545 计数由
+    # 常规套件复算，方案与验收标准见 docs/plans/v6.125-v6.128-优化方案书.md。
+    "v6.128.0": "覆盖 v6.125–v6.127 四版；可复算部分是 1545 计数"
+                "（run_all_tests.py），方案见 docs/plans/v6.125-v6.128-优化方案书.md。",
     # v6.124 的数字：可复算部分（1540 计数不变）由常规套件重跑；--cache-ttl
     # 参数由真跑验证（--cache-ttl 168 参数链路直通引擎层），无新增测试文件。
     "v6.124.0": "1527 计数不变由常规套件重跑；--cache-ttl 参数链路由真跑验证。",
@@ -371,10 +399,12 @@ EXEMPT = {
                   "`evals/run_evals.py`（三个分母）与 `preflight.py --only meta`"
                   "（元数据三条判据 + 版本差距）。"
                   "仍登记 EXEMPT 而非 PROVENANCE 的理由："
-                  "其中「版本差距 94」这一条**故意不判红** —— 规格内容自 "
-                  "2026-09-18 起确实没变过，声明落后不等于声明说谎；"
+                  "其中「版本差距」这一条**故意不判红** —— 声明落后不等于"
+                  "声明说谎；但它不是「已核实没变」："
+                  "2026-10-16 与 10-21 两次提交都往 evals 数组里加过条目，"
+                  "而 version/last_updated 自 09-20 建文件起再没动过（v6.133 查实并改正）；"
                   "给它一个受管的复算脚本反而会让人以为那是个待修的缺陷，"
-                  "而它其实是一个需要人判断、并且已经被打印出来的事实。",
+                  "而它其实是「声明该跟却没跟」这类需要人盯的事。",
       "v6.99.0": "本版不含需要复算的分析结论，数字都是**结构性**的"
                  "（包内 248 条目、11 个关键文件、3 项关键修复、6 条 skip 三方一致、"
                  "10 项新测试）。这些的复算入口就是新工具本身："
@@ -489,6 +519,40 @@ def _sections_with_measured(text):
     return found
 
 
+def _sections_skipped_by_scanner(text):
+    """找出「标题不是三段式 vX.Y.Z，会被上面那个扫描静默跳过」的版本段。
+
+    ## 为什么要有它（v6.133 的起因）
+
+    `_VER` 要求三段式 `v6.132.0`。v6.125–v6.132 八版把标题写成了两段式
+    （`## v6.132（2026-11-18）`、`## v6.125–v6.128（…）`），于是
+    `_sections_with_measured` 一条也没扫到 —— 而「扫不到」和「没写实测」
+    在返回值里长得一模一样，正向检查照样全绿。
+
+    这正是 `_VER` 上面那段注释警告过的同一类失效：**静默跳过比报错更坏**。
+    所以这里把「跳过了什么」显式列出来，交给 check_provenance 打红，
+    而不是等人某天注意到 CHANGELOG 里有八段从来没人核对过。
+    """
+    skipped = []
+    for sec in re.split(r"^##\s+", text, flags=re.M)[1:]:
+        if _VER.match(sec):          # 三段式：扫描看得见，不归这里管
+            continue
+        head = sec.split("\n", 1)[0].strip()
+        m = re.match(r"v[\d.]+", head)
+        if not m:
+            continue
+        ver = m.group(0)
+        # 与正向检查同一门槛：v6.84.0 之前的历史标题不追（那时还没有这道门）。
+        # 注意不能直接用 _vtuple —— 它同样要求三段式，两段式会被算成 (0,0,0)
+        # 从而"低于门槛"被放过，等于用同一个 bug 再放过一次。
+        nums = [int(x) for x in re.findall(r"\d+", ver)[:3]]
+        while len(nums) < 3:
+            nums.append(0)
+        if tuple(nums) >= BASELINE:
+            skipped.append(ver)
+    return skipped
+
+
 def check_provenance() -> bool:
     print()
     print("provenance —— 标「实测」的结论能被别人重跑")
@@ -534,6 +598,16 @@ def check_provenance() -> bool:
                    f"要么在 EXEMPT 里写明为什么不需要（别默默跳过）"
                    if unregistered else
                    f"已登记 {len(PROVENANCE)} 项 + 豁免 {len(EXEMPT)} 项")
+
+        # --- 扫描盲区：标题不是三段式 → 上面那道正向检查根本看不见它 ---
+        # v6.133 的起因：八版标题写成 v6.132 / v6.125–v6.128，「未登记」为空的
+        # 原因不是登记齐了，而是压根没被扫到。跳过必须被看见。
+        skipped = _sections_skipped_by_scanner(text)
+        ok &= _out(not skipped,
+                   "CHANGELOG 的版本标题都是三段式 vX.Y.Z（扫描才看得见）",
+                   f"这些段标题不是三段式、被扫描跳过、等于没核对: {skipped} —— "
+                   f"改成 ## vX.Y.Z 再重新登记" if skipped else
+                   "无被跳过的版本段")
 
         for ver, scripts in PROVENANCE.items():
             has_section = f"## {ver}" in text
@@ -727,7 +801,6 @@ def check_metadata() -> bool:
                                "、".join(bad_shape + bad_ids) or "全部完整 ✓")))
 
     # --- 3) 版本差距：只打印，不判红 ---
-    # --- 3) 版本差距：只打印，不判红 ---
     heads = re.findall(r"^## (v[\d.]+)", cl_text, re.M) if changelog.exists() else []
     latest = heads[0] if heads else ""
     if declared and latest:
@@ -737,10 +810,11 @@ def check_metadata() -> bool:
         gap = mid(latest) - mid(declared)
         print("  [ -- ] evals.json 声明 version=%s（last_updated=%s），"
               "CHANGELOG 最新 %s" % (declared, declared_at, latest))
-        print("         差 %s 个中版本。**不判红**：规格内容确实没变过，"
-              "声明落后 ≠ 声明说谎。" % gap)
+        print("         差 %s 个中版本。**不判红**：声明落后不等于声明说谎，"
+              "但「这份规格到底变没变」是可查的，不该一直挂着当谜。" % gap)
         print("         判断该由人做：要么内容真的没变（那就留着），"
               "要么忘了更新（那就改声明）。这道门不替人决定。")
+        print("         查法：git log --oneline -- skills/deep-research-ultra/evals/evals.json")
     return ok
 
 

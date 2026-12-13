@@ -3,6 +3,7 @@
 
 ## 用法
     python relocate_anchors.py [--dry-run] [--file tests/verify_boundary_pins.py]
+    python relocate_anchors.py --help        # v6.133 起支持；此前 --help 会被当没看见并直接执行
 
 ## 算法（v6.131 重写，修 R6 实证的同指纹合并局限）
 
@@ -20,8 +21,8 @@
 - 指纹在源码中命中 0 行 → 打 MISS 不动（该锚点行内容变了，需人工核对）。
 - 无指纹的锚点（CLAIMED 有条目但 PIN_ANCHORS 无键，missing 测试会拦）跳过。
 """
+import argparse
 import ast
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -133,12 +134,18 @@ def relocate(pf=DEFAULT_PF, dry_run=False, src_root=None):
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    dry = '--dry-run' in argv
-    pf = DEFAULT_PF
-    if '--file' in argv:
-        pf = Path(argv[argv.index('--file') + 1])
-    relocate(pf=pf, dry_run=dry)
+    # v6.133：改用 argparse。此前是手工扫 argv，`--help` 与拼错的参数都被静默忽略、
+    # 然后**直接按写入模式执行**——一个会改写三张行号表的脚本，最不该有的行为
+    # 就是"看不懂的参数当没看见"。默认仍是写入（与文档用法一致），
+    # 但未知参数现在会以退出码 2 拒绝执行。
+    ap = argparse.ArgumentParser(
+        description='三表同步：行号平移后一键重写 CLAIMED/EQUIVALENT/PIN_ANCHORS')
+    ap.add_argument('--dry-run', action='store_true',
+                    help='只打印将要移动的锚点，不写文件')
+    ap.add_argument('--file', default=str(DEFAULT_PF),
+                    help='锚点表文件（默认 tests/verify_boundary_pins.py）')
+    a = ap.parse_args(argv)
+    relocate(pf=Path(a.file), dry_run=a.dry_run)
     return 0
 
 

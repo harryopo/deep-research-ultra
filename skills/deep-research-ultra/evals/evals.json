@@ -1,8 +1,8 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.5.0",
+  "version": "6.102.0",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
-  "last_updated": "2026-09-18",
+  "last_updated": "2026-10-21",
   "architecture": {
     "phase_1_plan": "MECE 问题树 + 假设生成 + 数据源匹配",
     "phase_2_execute": "并行子 Agent + 反思循环 + Drill-down",
