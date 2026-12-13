@@ -5,6 +5,57 @@
 
 ---
 
+## v6.134.0（2026-12-13）— 打包脚本 `--dry-run` 必崩：拿一个没被创建的文件去核对
+
+**起因**：v6.133.0 收口后想把 `dist/` 与内核对齐，按惯例先 `--dry-run` 核对结构，
+结果它在干净仓库上直接 `FileNotFoundError` 退出：
+
+```
+FileNotFoundError: ... dist\deep-research-ultra-v7.17.0.candidate.zip
+```
+
+### 缺陷
+
+`build()` 里 `--dry-run` 只跳过了**写入**：
+
+```python
+if dry_run:   print("--dry-run：不写文件…")          # ← 不写
+else:         …out.write_bytes(r.stdout)
+with zipfile.ZipFile(out) as z:                       # ← 却照样 open 这个路径
+```
+
+于是 dry-run 唯一能核对到的，是「那个文件不存在」。这不是打包脚本的小毛病，
+而是它自己写下的那条规矩的反面：**过滤器返回空集合必须判失败** —— 这里的
+等价形态是「核对的对象根本没生成」，它却直接崩在 IO 上，连判失败都做不到。
+
+### 修法
+
+`git archive` 只跑一次，两条路径共用同一份字节；dry-run 从 `io.BytesIO(data)`
+核对结构，真打包才落盘。dry-run 仍会如实报「工作区有未提交的已跟踪改动，
+而 `git archive HEAD` 不会把它们打进包」，但不再因为「没写文件」而崩。
+
+### 为什么它绿着进了仓库
+
+`test_v699_package_release.py` 只测了 `--help`、`reconcile_skips()` 与几个纯函数，
+**没测 dry-run**。新文件 `tests/test_v6134_package_dry_run.py` 三条把它钉住：
+
+1. 不崩、不落盘（拿探针版本号跑一遍，断言零退出且 `dist/` 没多出文件）
+2. 真走到内容核对那一屏（`【结构】`、关键文件清单、关键修复在包里）
+3. 源码形态（用 tokenize 剥掉注释后计数）：`git archive` 一处、`io.BytesIO(data)` 在场、
+   `zipfile.ZipFile(out)` 只留「包内验证」那一处 —— 这条防的是「又回头读文件」
+
+### 验证
+
+全量 **1575 项**（内核 1525＋壳 50，测试文件 161），本机实测 **1571 过 / 2 挂 / 2 跳**。
+2 挂仍是 `mcp` 缺件那两项，与本次改动无关；加测试后四处计数（README/index.html/
+HANDOFF 两处）已由 `sync_test_counts.py --write` 一次改齐，5 条计数一致性测试复跑全绿。
+
+### 仍未做
+
+`dist/` 未重打包。本机 `mcp 1.30.0` 不满足 `requirements.txt` 的 `mcp>=2.1,<3`，
+包内 `run_all_tests.py` 必挂 2 项，脚本会按规矩报「不可用」——先修环境再打包，
+不产一个自己都不认的包。
+
 ## v6.133.0（2026-12-13）— 八版落库 + 门禁盲区修正 + evals.json 声明追实
 
 **背景**：v6.125–v6.132 八版的代码与测试此前一直悬在工作区（CHANGELOG 已写到 v6.132，
