@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "id": "c-landscape-01",
+      "text": "AIOps 的行业主流定义是「用 AI/ML 技术自动化并优化 IT 运维流程」，概念源自 Gartner 2016：IBM 官方知识页『IT 运营人工智能 (AIOps) 是指应用人工智能 (AI) 功能（如自然语言处理和机器学习模型）来自动化、简化和优化 IT 服务管理与运营工作流程。』【原文】；华为官方百科『Gartner于2016年提出了AIOps（智能运维）的概念。AIOps平台通过大数据、机器学习（Machine Learning，ML）、人工智能等技术，自动地学习和分析海量运维数据（包括历史数据、日志数据、业务数据、系统数据等），给出运维决策建议，可增强和部分取代现有运维流程和操作。』【原文】。domain_expert 提示：IBM/华为均为厂商自述口径（IBM 强调「无需人工干预自动解决」属能力上限表述，华为称「增强和部分取代」更保守）；Gartner 2016 提出该概念系厂商转述，引用时应核对 Gartner 原始定义（AIOps = Algorithmic IT Operations 起源，后改为 Artificial Intelligence for IT Operations），且各厂商对范围外延（是否含安全、FinOps）口径不一。",
+      "topic": "AIOps 现状与主要玩家",
+      "perspective": "practitioner",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "（成立范围：样本=IBM Think 知识页 2025 更新版 + 华为官方百科 2024 首发/2026 修订两个不同注册域的官方知识页; 数据源=webReader全文通道; 年份=2024-2026; dual_source=true; same_underlying_survey=false; facet=fact）",
+      "sources": [
+        {"claim_id": "c-landscape-01", "url": "https://www.ibm.com/cn-zh/think/topics/aiops", "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM", "tier": 1},
+        {"claim_id": "c-landscape-01", "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html", "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为", "tier": 1}
+      ]
+    },
+    {
+      "id": "c-landscape-02",
+      "text": "AIOps 平台的核心工作流收敛为「采集聚合运维数据 → 信号/噪声分离 → 根因定位 → 自动化响应 → 持续学习」五环节：IBM 官方知识页『AIOps 可梳理 ITOps 数据并分离信号，以将异常事件与噪声（其他一切）区分开来，并识别数据模式。』【原文】；Red Hat 官方知识页『AIOps 平台或方法会收集大量运维数据，应用机器学习算法来识别模式和问题，自动进行修复，并从过往事件中学习。』【原文】。domain_expert 提示：这是厂商对外教学口径的最大公约数，实际产品能力参差——IBM 自己也注明自动解决仅「在某些情况下」「很多情况下」；告警降噪/关联等中间环节各家实现差异大，不可将此链条当作所有「AIOps 平台」的实测功能清单。",
+      "topic": "AIOps 现状与主要玩家",
+      "perspective": "practitioner",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "（成立范围：样本=IBM Think 定义页 2025 + Red Hat topics 知识页 2026-07 更新，两个不同注册域官方页; 数据源=webReader全文通道; 年份=2025-2026; dual_source=true; same_underlying_survey=false; facet=fact）",
+      "sources": [
+        {"claim_id": "c-landscape-02", "url": "https://www.ibm.com/cn-zh/think/topics/aiops", "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM", "tier": 1},
+        {"claim_id": "c-landscape-02", "url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops", "title": "AIOps 详解 - Red Hat", "tier": 1}
+      ]
+    },
+    {
+      "id": "c-landscape-03",
+      "text": "商业 AIOps 平台市场由可观测性大厂（Dynatrace/Datadog/Splunk 等）主导，Forrester 2025Q2 AIOps 平台 Wave 评出领导者阵营，Dynatrace 自述获评领导者且在 17 项标准中获最高分；开源/社区侧则由国内外大厂（阿里、蚂蚁、腾讯、滴滴、微软、IBM）与 CNCF 项目构成另一极玩家格局：Dynatrace 官方产品页『领先的独立研究机构 Forrester 已将 Dynatrace 评为 AIOps 领域的“领导者”』【原文】；GitHub awesome-sre-aiops 汇总清单（2026-07 整理，验证 42 个仓库地址）『本文档汇总了国内外各大互联网公司及开源社区在SRE智能体、AIOps、AI原生监控、自动化运维等领域的主流开源项目，涵盖项目地址、核心特点、优缺点及适用场景。』【原文】。domain_expert 提示：Dynatrace 页为厂商营销，仅选择性引用对自己有利的评估结果，Forrester Wave 完整领导者/挑战者象限需查原报告核实；GitHub 清单为个人维护的 awesome 汇总，其「主流开源项目」选取无权威背书，且清单自注「部分项目仓库可能已变更地址或私有化」。",
+      "topic": "AIOps 现状与主要玩家",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "（成立范围：样本=Dynatrace 官方产品页（2025 版权）+ GitHub fadewalk/awesome-sre-aiops（2026-07），两个不同注册域; 数据源=webReader全文通道; 年份=2025-2026; dual_source=true; same_underlying_survey=false; facet=data）",
+      "sources": [
+        {"claim_id": "c-landscape-03", "url": "https://www.dynatrace.com/cn/platform/aiops/", "title": "AIOps（用于 IT 运维的人工智能） - Dynatrace", "tier": 3},
+        {"claim_id": "c-landscape-03", "url": "https://github.com/fadewalk/awesome-sre-aiops", "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能运维开源项目完全汇总", "tier": 3}
+      ]
+    },
+    {
+      "id": "c-landscape-04",
+      "text": "AIOps 落地失败率高、ROI 见效慢是公认反方证据：流传的行业统计称仅约 15% 的企业落地效果好，数据质量差是首因；厂商官方页也罕见地承认投资回报存在延迟：CSDN 2026 实战观察文（社区从业者）『行业里有个统计，说只有15%的企业AIOps落地效果好，剩下的要么效果一般，要么干脆做不下去。其中很大一部分原因就是数据基础太差。』【原文】；Red Hat 官方知识页『AIOps 系统的设计、实施、部署与管理过程难度较大，因此可能需要一定时间才能看到投资回报率（ROI）。』【原文】。domain_expert 提示：「15% 落地效果好」为无出处的二手转述统计（样本/年份/口径均不明），仅可作定性佐证不可作定量引用；Red Hat 承认挑战后随即话锋一转（「这正是成熟 AIOps 平台的设计初衷所在」）推销自家方案，引用时注意其营销语境。",
+      "topic": "AIOps 现状与主要玩家",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "（成立范围：样本=CSDN 博客 162770322（2026-07）+ Red Hat topics 知识页（2026-07），两个不同注册域; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=counter）",
+      "sources": [
+        {"claim_id": "c-landscape-04", "url": "https://blog.csdn.net/2401_89482714/article/details/162770322", "title": "从概念到落地：2026年AIOps实战观察与思考", "tier": 3},
+        {"claim_id": "c-landscape-04", "url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops", "title": "AIOps 详解 - Red Hat", "tier": 1}
+      ]
+    },
+    {
+      "id": "c-landscape-05",
+      "text": "从业者视角下当前 AIOps 定位是「辅助而非替代」运维人员，自动化执行因信任问题普遍退化为「只看不做」模式，「机器人替代运维/全自动无人值守」被明确斥为夸大宣传：CSDN 2026 实战观察文（社区从业者）『很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值守……打住，那都是科幻片。』【原文】；同文另指『所以很多公司的AIOps，最后都做成了\"只看不碰\"——AI负责分析和建议，操作还是人来做。不是不想让AI自动执行，是不敢。』【原文】。domain_expert 提示：该文系基于培训视频与个人观察的经验文，非量化调研，其观点与 Red Hat/IBM「自动化响应」叙事存在张力——厂商宣传自动化能力上限，一线实践停在建议层；L1-L5 自治分级为自动驾驶类比、无行业标准；该判断仅代表国内互联网/网络运维从业者样本。",
+      "topic": "AIOps 现状与主要玩家",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=CSDN 博客 162770322 单源（csdn.net），两个引文出自同一篇文章; 数据源=webReader全文通道; 年份=2026; dual_source=false; same_underlying_survey=false; facet=counter）",
+      "sources": [
+        {"claim_id": "c-landscape-05", "url": "https://blog.csdn.net/2401_89482714/article/details/162770322", "title": "从概念到落地：2026年AIOps实战观察与思考", "tier": 3}
+      ]
+    },
+    {
+      "id": "c-landscape-06",
+      "text": "2025-2026 年技术路线出现代际切换叙事：社区称「大模型+知识图谱+多智能体」已成主流方向、传统纯算法被组件化边缘化；华为官方百科亦独立佐证知识图谱用于根因分析是公认新趋势：CSDN 2026 实战观察文『技术路线上，\"大模型+知识图谱+多智能体\"已经成为公认的主流方向。传统的纯算法路线正在被边缘化，不是说算法没用了，而是算法变成了大模型体系里的一个组件。』【原文】；华为官方百科『根因分析技术：传统采用关联规则和无监督算法，应用知识图谱算法进行根因分析是新趋势。』【原文】。domain_expert 提示：「公认主流」为社区文章的强判断，样本有限；华为词条首发于 2024（大模型浪潮前），其口径仍以传统 ML（异常检测/预测/RCA）为骨架、知识图谱为增量，两代技术在产线上是叠加并存而非替代——引用「AIOps 2.0/三代演进」叙事时注意它与 Gartner 五要素经典框架的口径冲突。",
+      "topic": "AIOps 现状与主要玩家",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "（成立范围：样本=CSDN 博客 162770322（2026-07）+ 华为官方百科（2024 首发/2026 修订），两个不同注册域; 数据源=webReader全文通道; 年份=2024-2026; dual_source=true; same_underlying_survey=false; facet=evaluation）",
+      "sources": [
+        {"claim_id": "c-landscape-06", "url": "https://blog.csdn.net/2401_89482714/article/details/162770322", "title": "从概念到落地：2026年AIOps实战观察与思考", "tier": 3},
+        {"claim_id": "c-landscape-06", "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html", "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为", "tier": 1}
+      ]
+    }
+  ],
+  "sources": [
+    {"claim_id": "c-landscape-01", "url": "https://www.ibm.com/cn-zh/think/topics/aiops", "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM", "tier": 1},
+    {"claim_id": "c-landscape-01", "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html", "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为", "tier": 1},
+    {"claim_id": "c-landscape-02", "url": "https://www.ibm.com/cn-zh/think/topics/aiops", "title": "什么是智能运维 AIOps (智能运维平台)？ | IBM", "tier": 1},
+    {"claim_id": "c-landscape-02", "url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops", "title": "AIOps 详解 - Red Hat", "tier": 1},
+    {"claim_id": "c-landscape-03", "url": "https://www.dynatrace.com/cn/platform/aiops/", "title": "AIOps（用于 IT 运维的人工智能） - Dynatrace", "tier": 3},
+    {"claim_id": "c-landscape-03", "url": "https://github.com/fadewalk/awesome-sre-aiops", "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能运维开源项目完全汇总", "tier": 3},
+    {"claim_id": "c-landscape-04", "url": "https://blog.csdn.net/2401_89482714/article/details/162770322", "title": "从概念到落地：2026年AIOps实战观察与思考", "tier": 3},
+    {"claim_id": "c-landscape-04", "url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops", "title": "AIOps 详解 - Red Hat", "tier": 1},
+    {"claim_id": "c-landscape-05", "url": "https://blog.csdn.net/2401_89482714/article/details/162770322", "title": "从概念到落地：2026年AIOps实战观察与思考", "tier": 3},
+    {"claim_id": "c-landscape-06", "url": "https://blog.csdn.net/2401_89482714/article/details/162770322", "title": "从概念到落地：2026年AIOps实战观察与思考", "tier": 3},
+    {"claim_id": "c-landscape-06", "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html", "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为", "tier": 1}
+  ]
+}

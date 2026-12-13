@@ -1,0 +1,39 @@
+URL: https://www.congress.gov/bill/119th-congress/house-bill/9477
+TITLE: H.R.9477 - AI Incident Reporting Act 119th Congress (2025-2026) | Congress.gov | Library of Congress
+FETCHED: 2026-11-15 via webReader (return_format=text)
+NOTE: 原 /text 页 webReader 报 -500 错误，改抓 bill 主页成功。以下为页面正文核心部分（站点导航、搜索面板与 500+ 国会议员选择器列表略去，引文均取自下方保留正文）。text 版 PDF 存在于 /119/bills/hr9477/BILLS-119hr9477ih.pdf，本轮未抓取。
+
+Home > Legislation > 119th Congress > H.R.9477
+
+# H.R.9477 - AI Incident Reporting Act 119th Congress (2025-2026) |
+
+## Bill
+
+| Sponsor: | Rep. Moran, Nathaniel [R-TX-1] (Introduced 06/25/2026) |
+| Committees: | House - Energy and Commerce |
+| Latest Action: | House - 06/25/2026 Referred to the House Committee on Energy and Commerce.  (All Actions) |
+| Tracker: Tip | This bill has the status Introduced  Here are the steps for Status of Legislation:   1. Introduced (actionDate 2026-06-25, displayText Introduced in House, chamberOfAction House) 2. Passed House 3. Passed Senate 4. To President 5. Became Law |
+
+### More on This Bill
+
+- Constitutional Authority Statements
+- CBO Cost Estimates [0]
+
+### Subject — Policy Area:
+
+- Science, Technology, Communications
+
+- ## Summary (0)
+- ## Text (1)
+- ## Actions (2)
+- ## Titles (2)
+- ## Amendments (0)
+- ## Cosponsors (3)
+- ## Committees (1)
+- ## Related Bills (0)
+
+## Summary: H.R.9477 — 119th Congress (2025-2026) All Information (Except Text)
+
+A summary is in progress.
+
+METADATA: dc.title="H.R.9477 - 119th Congress (2025-2026): AI Incident Reporting Act"; dc.creator="Rep. Moran, Nathaniel [R-TX-1]"; dc.congress="119th Cong."; dc.date="06/25/2026"; dc.identifier="https://www.congress.gov/bill/119th-congress/house-bill/9477"; dc.subject 含 "Science, Technology, Communications"

@@ -1,0 +1,108 @@
+URL: https://learn.microsoft.com/en-us/azure/sre-agent/
+TITLE: Azure SRE Agent documentation | Microsoft Learn
+UPDATED: 2026-08-25 (ms.date 2026-06-18)
+CHANNEL: webReader全文
+
+# Azure SRE Agent documentation
+
+Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs governed mitigations across your Azure environment.
+
+## About Azure SRE Agent
+
+### Overview
+
+- What is Azure SRE Agent?
+- Security and trust model
+- Data privacy
+- Pricing and billing
+- Supported regions
+
+## Get started
+
+### Get started
+
+- Create and set up your agent
+- Complete setup
+- Evaluate SRE Agent
+- Run your first investigation
+- Explore starter prompts
+- Configure team access
+
+### Tutorial
+
+- Tutorial: Respond to an incident
+- Tutorial: Run a deep investigation
+- Tutorial: Set up agent hooks
+
+## Respond to incidents
+
+### Concept
+
+- Incident response and escalation overview
+- Incident management platforms
+- Runbooks and response plans
+- Root cause analysis
+
+### How-To Guide
+
+- Run a deep investigation
+- Review and approve mitigations
+- Set up PagerDuty indexing
+- Set up ServiceNow indexing
+
+## Connect your environment
+
+### Concept
+
+- Connectors overview
+- Managed connectors
+- MCP connectors
+
+### How-To Guide
+
+- Connect GitHub
+- Connect Azure DevOps
+- Connect Kusto
+- Connect Log Analytics and Application Insights
+- Connect Microsoft Teams
+
+## Automate operations with custom agents
+
+### Concept
+
+- Custom agents overview
+- Skills overview
+- Event-driven hooks
+- Scheduled tasks
+
+### How-To Guide
+
+- Build a custom agent
+- Create a skill
+- Automate workflows
+- Automate incident response
+
+## Governance, context, and operations
+
+### Concept
+
+- Live reports
+- Workspace tools overview
+- Persistent memory
+- Source code integration
+- Knowledge integration
+
+### How-To Guide
+
+- Track incident value
+- Manage roles and permissions
+- Audit agent actions
+- Monitor agent usage
+
+### Reference
+
+- REST API reference
+- FAQ
+- Troubleshooting FAQ
+
+© Microsoft 2026

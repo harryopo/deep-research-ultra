@@ -1,0 +1,48 @@
+URL: https://mlflow.org/top-5-agent-evaluation-frameworks
+TITLE: Top 5 Agent Evaluation Tools in 2026 | MLflow (vendor comparison page, Docusaurus, canonical https://mlflow.org/top-5-agent-evaluation-frameworks/)
+
+## 开篇(逐字)
+
+"Shipping an AI agent without evaluation is like deploying code without tests. As agents grow more complex, with multi-step reasoning, tool use, and autonomous decision-making, you need evaluation frameworks that can score not just the final output but every step along the way. In this guide, we compare the top five agent evaluation frameworks and help you choose the right one for your team."
+
+TL;DR: "MLflow, the most widely adopted open source AI engineering platform with 30M+ monthly downloads, is our top pick. It has the broadest metric coverage, supports both rule-based and LLM judge custom metrics, and lets human reviewers label results so that automated judges improve automatically from that feedback."
+
+"Alternatives: DeepEval for pytest-style CI/CD testing, Ragas for RAG-focused metrics, Arize Phoenix for teams extending their existing ML observability to LLM evaluation. All three also integrate natively with MLflow so their metrics can be used as plugins."
+
+## What to Look For in an Agent Evaluation Tool(逐字)
+
+"Every framework on this list can score LLM outputs. The real question is how deeply they can evaluate agent behavior, and how well they integrate with the rest of your development workflow. Before comparing tools, here are the four capabilities that separate production-grade evaluation from basic output checking."
+
+1. "Comprehensive, high-quality built-in metrics" — "The framework must make it easy to define both rule-based checks (format validation, tool call verification) and LLM judges (for nuanced dimensions like helpfulness and safety)."
+2. "Seamless path from manual feedback to automated evaluation" — "Human feedback is the ground truth for agent quality. But manually reviewing every response does not scale. Look for frameworks that let you collect human labels on a sample of outputs and then automatically improve your automated judges to match those human assessments."
+3. "Multi-turn and conversation-level evaluation" — "A single-turn eval setup that tests one request and one response misses most of how agents actually behave in production: clarifying questions, follow-ups, context carried across turns, and recovering from earlier mistakes."
+4. "A feedback loop between production and development" — "Production traffic behaves differently from your test set, models drift, and user behavior shifts over time. Look for frameworks that close the gap: production traces should be convertible into evaluation datasets, quality regressions should surface as actionable signals, and the cycle from 'found a problem in production' to 'verified the fix in staging' should be short."
+
+## Quick Comparison 表(要点)
+
+| Capability | MLflow | DeepEval | Ragas | Arize Phoenix | LangSmith |
+| Open Source | yes | yes | yes | Partial (ELv2) | No |
+| PyPI Downloads | 30M+/mo | 1.9M+/mo | 1M+/mo | 1M+/mo | 65M+/mo (注1) |
+| Multi-Turn Evaluation | yes | yes | yes | Limited | yes |
+| Conversation Simulation | yes | yes | No | No | No |
+| LLM Judge Alignment | yes (automated tuning) | No | No | No | Manual tuning with UI |
+
+注1(逐字): "LangSmith's PyPI count is inflated because it is an automatic dependency of the `langchain` package."
+
+## 各框架一句话(逐字摘录)
+
+- MLflow: "MLflow's evaluation API, `mlflow.genai.evaluate()`, is designed to evaluate agents as they actually run. Scorers receive the complete execution trace, not just the final output..." "MLflow's judge alignment is built on research-backed algorithms including GEPA and MemAlign, which optimize judge prompts against your human labels..."
+- DeepEval: "DeepEval is an open source LLM evaluation framework built by Confident AI that brings a pytest-native testing experience to agent evaluation. With 50+ research-backed metrics..." "Not trace-aware; evaluation runs on provided data, not production traces" / 可视化需付费 Confident AI 平台($19.99+/user/month)。
+- Ragas: "Born from an EACL 2024 research paper, Ragas provides research-validated metrics for faithfulness, answer relevancy, context precision, agent goal accuracy, and tool call accuracy." "A Library, Not a Platform"。
+- Arize Phoenix: "Phoenix combines distributed tracing with 50+ built-in evaluation metrics..." "Phoenix uses the Elastic License 2.0 (ELv2)..." "No multi-turn or conversation-level evaluation support"(对比表中为 Limited)。免费自托管数据保留 7 天。
+- LangSmith: "LangSmith is the commercial evaluation platform built by LangChain." "Proprietary SaaS with no self-hosted option outside enterprise contracts." Free tier 5,000 traces/月、14 天保留;Plus $39/seat/month。
+
+## FAQ 关键段(逐字)
+
+"What is the difference between output evaluation and trace-aware evaluation? ... Trace-aware evaluation goes deeper, scoring every step the agent took, including tool calls, LLM invocations, and planning decisions. Trace-aware evaluation can identify the specific step where an agent went wrong, while output evaluation can only tell you that the final result was incorrect."
+
+"Should I use LLM judges or deterministic metrics for agent evaluation? Both have their place. Deterministic metrics (exact match, regex, code compilation) are fast, cheap, and reproducible, making them ideal for CI/CD gates. LLM judges handle nuanced quality dimensions like helpfulness, safety, and faithfulness that are hard to capture with rules. Most teams use deterministic metrics for basic correctness checks and LLM judges for higher-level quality assessment."
+
+## 立场提示
+
+该页面为 MLflow 官方网站内容营销文,自评 MLflow 为 top pick;对竞品的限制(DeepEval 付费可视化、Phoenix 无多轮、LangSmith 按席收费)陈述具体但选择性强调;选型结论应视为厂商视角。文中日期口径为 2026。

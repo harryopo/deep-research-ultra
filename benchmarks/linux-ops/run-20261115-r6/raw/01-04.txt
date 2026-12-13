@@ -1,0 +1,49 @@
+URL: https://arxiv.org/html/2610.16067v2
+TITLE: When Agent Evaluation Becomes Unreliable: An Empirical Study of Oracle Failures and Configuration-Dependent Measurement in an LLM Agent Benchmark
+AUTHOR: Junjie Chen (School of Computer Science and Engineering, Nanjing University of Science and Technology). v2 updated 2026-10-21; published 2026-10-12. Submitted to Empirical Software Engineering. Code: https://github.com/JunjieChen0/SimGlot (v1.0.0); artifacts Zenodo 10.5281/zenodo.23290600 / 23290703.
+
+## Abstract (verbatim, v2)
+
+Agent evaluation harnesses are software: they run a test suite, drive a test input generator, and decide outcomes with a test oracle. We audit them for defects a score table cannot show.
+
+First, a systematic oracle-integrity auditing approach — five state-integrity invariants and three known-answer controls — is measured by injecting seven oracle defect classes across two task domains and a synthetic domain. Every class is detected, and on the 57 separable variant–target combinations it detects 54; the repaired oracle yields no false positive. On a widely used agent benchmark, it exposes a reward function that resets the database to build a ground-truth hash and never restores it, so a harness scoring afterwards reads the reference solution's state: recorded labels report 4,194 database passes over 4,320 episodes, replay gives 2,883, and success falls from 94.3% to 65.5%. The correction is not a uniform offset; it removes 24 to 34 points from each agent and changes which agent this matrix measures as strongest.
+
+Second, more weakly, localising the apparatus is a property of the measurement: a 3,240-episode ablation associates the three documents with lower collapse in the tested configuration, without ordering them, and a second task domain reverses the language effect.
+
+Third, the method did not transfer to a second, independently implemented benchmark; we name the contract required. A replication package recomputes every analysis offline with no model calls.
+
+## Key verbatim passages (from full HTML text)
+
+[Introduction]
+"Evaluating an AI agent means running it against a benchmark and reporting the number that comes out. That number — a success rate — is what a paper states, what a leaderboard ranks, and, increasingly, what a deployment decision rests on. It is not produced by the agent alone. It is produced by an evaluation harness: a suite of test cases (the benchmark's tasks), a generator of test inputs (increasingly a language-model user simulator), and a test oracle — the benchmark's reward function — that decides whether each run passed."
+
+"Agent benchmarks have adopted the software without adopting the methods. In particular, a benchmark's reward function is treated as definitional: it defines what success means, so it is not itself tested. Two consequences follow. First, an error inside the oracle is invisible by construction, because the oracle is the instrument that would have detected it, and because the returned value can be correct — the defect can be in what reading the oracle leaves behind. Second, because the harness is also how a configuration is expressed (which language the simulator speaks, what the agent's policy and tool descriptions say), a change in the apparatus is read as a change in the agent."
+
+[Contribution 2, verbatim]
+"The benchmark's Env.calculate_reward() resets the environment database to build a ground-truth hash and never restores it. The value it returns is correct: it is computed from a hash taken before the reset, and the benchmark's own agent consumes that value without reading the environment again, so the benchmark's own runner is unaffected. It becomes a wrong label only because our harness scores the episode separately, after the session has ended, and therefore re-reads an environment left holding the reference solution. We report this as an integration failure and assign it as one — the unsafe side effect is upstream, the second reading is ours — and make no claim that the upstream runner inflates its own success rates. On 4,320 episodes the archived labels record 4,194 database passes; replaying the recorded tool calls against a clean database gives 2,883, and success falls from 94.3% to 65.5% (Section 4.1). The change is not a uniform offset: it differs across agents by enough to reorder the top of this matrix, so the defect distorts comparisons between systems and not only the absolute score (Section 4.1)."
+
+[Section 4.1 The correction, verbatim]
+"Under the corrected labels the archived 4,194 database passes become 2,883, and overall success falls from 94.3% to 65.5%. Every number reported below is computed under the correction."
+
+"Under the archived labels the highest point estimate is DeepSeek-V4.1-Flash at 98.0%, but its margin over Qwen3.7-Plus is 0.28 pp with an interval of [−0.82,+1.38] that contains zero: the archived comparison never resolved a leader. Under the corrected labels Qwen3.7-Plus has the highest point estimate at 73.1%, 8.80 pp above DeepSeek-V4.1-Flash [1.98,15.62]; ... The corrected top two are not separated either: Qwen3.7-Plus leads Qwen3.8-Max by 1.20 pp [−3.54,+5.95], an interval that contains zero. ... What it shows is that the defect changes the answer to the question a benchmark exists to answer — which system is better — and an inflated absolute score alone would not do that."
+
+"The spread across tasks carries the same point. 29 of the 30 tasks lose at least one archived pass; the median task loses 19.1 pp and nine tasks lose more than 40 pp."
+
+[Section 4.1 The suite and its validation, verbatim]
+"At the level of the seven defect classes, every class is detected on every target. ... On the primary denominator — the 57 combinations that a differential probe showed to be behaviourally distinct from the shipped implementation, the remaining 6 being left unresolved by the probes and never counted as equivalent — the full suite detects 54 of 57. On the conservative denominator, which also counts the 6 unresolved combinations, it detects 56 of 63."
+
+[Section 5 Discussion, verbatim]
+"The defect we report is not exotic. A function that mutates the state it is grading and returns without restoring it is the ordinary shape of a resource-handling bug; what makes it consequential here is that the function is the grader, and that its caller had no reason to suspect it."
+
+"Two checks in our suite would have caught the benchmark's defect immediately and cost nothing to run. The repeat-scoring check — score the same finished episode twice and require the same verdict — fails on the first call after the first, because the first call has already moved the environment. The terminal-state check — after a session-ending step, assert that the environment still holds the state the agent left — fails without any downstream code being involved. Neither requires a reference implementation, a model call, or a human. We suggest that both belong in the continuous integration of any harness that grades an agent episode, next to the regression test that pins the fix."
+
+"A score table that reports neither the instrument's failure rate nor the configuration it was taken under is reporting less than it appears to."
+
+[Scope statements, verbatim]
+"The audit was completed on one agent benchmark, τ-bench (Sierra Research, 2024), with a second task domain, a synthetic domain, and one further, independently implemented benchmark on which it did not transfer. We therefore claim a systematic auditing approach evaluated on the implementations studied, not a general-purpose framework."
+
+[RQ3 implementation boundary, verbatim]
+"We applied the same oracle-integrity suite to a second, independently implemented agent framework. The attempt did not yield a validation. The reference terminal state that the positive control needs cannot be reconstructed by an external harness from that framework's recorded API-call log, so no sensitivity or specificity could be estimated on its held-out task set and we report none."
+
+[Conclusion, verbatim]
+"We audited one such instrument and report two findings. Its test oracle mutated the state it was grading, which inflated the recorded success rate from 65.5% to 94.3% in our runs and would have done so silently; the mechanism is a missing restore, the detection is a repeat-scoring or terminal-state check, and the correction is a replay of the recorded actions rather than a re-run."

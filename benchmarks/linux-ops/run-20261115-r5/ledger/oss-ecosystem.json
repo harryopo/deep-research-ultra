@@ -1,0 +1,132 @@
+{
+  "claims": [
+    {
+      "id": "c-oss-eco-01",
+      "text": "SRE/AIOps 开源生态已形成多类分层格局（SRE 智能体、AIOps 平台、监控可观测性、自动化运维平台、多智能体框架、研究与基准测试）：GitHub 社区汇总仓库 fadewalk/awesome-sre-aiops（2026年7月整理，2026-07-09 完成 42 个 GitHub 地址验证）『本文档汇总了国内外各大互联网公司及开源社区在SRE智能体、AIOps、AI原生监控、自动化运维等领域的主流开源项目，涵盖项目地址、核心特点、优缺点及适用场景。』【原文】，其目录并列收录『## 一、SRE 智能体（SRE Agent）』『## 二、AIOps 平台』『## 三、监控与可观测性』『## 四、自动化运维与运维平台』『## 五、多智能体框架』『## 六、研究与基准测试』【原文】。domain_expert 提示：该仓库为个人整理的 awesome 清单而非官方审计口径，其中含未开源条目（字节 SRE-Copilot、华为 CloudScope 标注'❌ 未开源'），'清单收录数'不等于'可用开源项目数'；收录含 CNCF 沙箱（HolmesGPT/Kagent）、大厂（阿里 SREWorks、蚂蚁 OpenDerisk）与个人项目，成熟度差异极大，引用时勿混为一谈。",
+      "topic": "AIOps 开源生态与成熟度",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=1个GitHub社区汇总仓库README（含40余项目条目）; 数据源=webReader全文通道+GitHub API README原文双通道; 年份=2026; dual_source=false; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-oss-eco-02",
+      "text": "本轮检索锚定的两个头部开源运维项目截至 2026-11-15 均处于活跃维护状态：GitHub API 元数据显示 apache/hertzbeat 自述 \"An AI-powered next-generation open source real-time observability system.\"，\"stargazers_count\": 7469、\"forks_count\": 1368、\"pushed_at\": \"2026-11-14T12:47:38Z\"、\"spdx_id\": \"Apache-2.0\"【原文】；1Panel-dev/1Panel 自述 1Panel is a modern, open-source Linux server management panel and a lightweight AI management platform. 且 1Panel 是专门为 AI 服务器打造的管理面板。，\"stargazers_count\": 37448、\"forks_count\": 3410、\"pushed_at\": \"2026-11-14T16:41:33Z\"、\"spdx_id\": \"GPL-3.0\"【原文】；社区清单对 HertzBeat 的定性为『Apache顶级项目，无Agent设计，高性能集群』但同条目自评『AI能力尚在发展中，日志功能较新』【原文】。domain_expert 提示：stars 是热度而非成熟度指标；HertzBeat 定位是可观测性/监控平台，清单明言其 AI 能力尚在发展中，引用时勿将'可观测性系统'等同于'端到端 AIOps 智能决策闭环'；1Panel 为 GPL-3.0（非 Apache/MIT），商用合规口径不同。",
+      "topic": "AIOps 开源生态与成熟度",
+      "perspective": "practitioner",
+      "confidence": 0.85,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个官方仓库API元数据（apache/hertzbeat、1Panel-dev/1Panel）+1个清单README条目定性; 数据源=GitHub API; 年份=2026; dual_source=false（api.github.com与github.com同注册域，属同域双通道互证）; same_underlying_survey=false; facet=data）"
+    },
+    {
+      "id": "c-oss-eco-03",
+      "text": "AIOps 开源生态存在实质性淘汰与弃坑：GitHub 搜索关键词 aiops 且 archived:true 的仓库共 \"total_count\": 63 个【原文】，头部反例包括腾讯织云 Metis（\"full_name\": \"Tencent/Metis\"、\"stargazers_count\": 1754、\"archived\": true、\"pushed_at\": \"2023-04-07T11:26:43Z\"【原文】）与 Rancher Opni（\"description\": \"Multi Cluster Observability with AIOps\"、\"pushed_at\": \"2024-02-16T04:44:00Z\"【原文】）；而 2026-07 的 awesome-sre-aiops 清单仍将 Metis 列为『腾讯海量业务训练，首个开源AIOps学件』【原文】，清单自身亦附风险提示『部分项目仓库可能已变更地址或私有化，建议在使用前二次确认仓库可访问性』【原文】。domain_expert 提示：社区清单的更新滞后于仓库真实状态（2026-07 清单仍收录已归档约 3 年的 Metis 且未标注 archived），开源运维项目选型必须以仓库 archived/pushed_at 为准，不可只看 awesome 类清单；'首个开源AIOps学件'类宣传语与其维护状态需分开核验。",
+      "topic": "AIOps 开源生态与成熟度",
+      "perspective": "practitioner",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "（成立范围：样本=GitHub Search API 归档仓库全集63个，重点核验Tencent/Metis与rancher/opni两仓库元数据，另1个清单README互证; 数据源=GitHub API; 年份=2023-2026（归档时间跨度）; dual_source=false（api.github.com与github.com同注册域，属同域双通道）; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-oss-eco-04",
+      "text": "开源/企业 AIOps 的实际落地成功率远低于生态热度：CSDN 2026-07 实战观察帖转述行业统计『行业里有个统计，说只有15%的企业AIOps落地效果好，剩下的要么效果一般，要么干脆做不下去。其中很大一部分原因就是数据基础太差。』【原文】；社区清单同样提示依赖风险『大多数AI智能体项目依赖LLM API Key，需评估API调用成本和数据安全性。』【原文】。domain_expert 提示：'15%' 为帖子转述的未溯源统计数字（原帖未给出处、样本与年份），只能作定性方向性信号，不可作精确引用；CSDN 帖系基于 B 站视频内容的二手整理，带科普立场；LLM API 成本风险则与清单作者提示一致，可作选型 checklist 项。",
+      "topic": "AIOps 开源生态与成熟度",
+      "perspective": "practitioner",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "（成立范围：样本=1个CSDN实战观察帖（2026-07，未溯源转述统计）+1个社区清单README风险备注; 数据源=webReader全文通道; 年份=2026; dual_source=true（csdn.net与github.com不同注册域）; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-oss-eco-05",
+      "text": "AIOps 开源生态整体处于'大量新项目涌现、生产验证有限'的早期阶段，同时行业叙事已从概念验证转入规模落地：awesome 清单中多个项目备注为『项目较新，社区规模有限』（Versus Incident）【原文】，其中 Nightwatch 条目直接记录了项目迁移事故『项目较新（2026.6创建），原始ninoxAI组织已删除，现由alicezyuan维护』【原文】；CSDN 2026-07 观察与之互补：『现在的AIOps，已经过了\"概念验证\"的阶段，进入了\"规模落地\"的阶段。头部公司已经用起来了，而且效果确实不错——MTTR下降、告警减少、运维效率提升。但中小企业要落地，还有很多基础工作要补。』【原文】。domain_expert 提示：'项目较新'为清单作者主观标注、无统一阈值；ninoxAI 组织删除一例证明该赛道项目迁移/弃坑风险实际发生，成熟度评估需逐仓核查贡献者数、release 节奏与组织归属，而非依赖任何单一清单。",
+      "topic": "AIOps 开源生态与成熟度",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=1个GitHub清单README多个条目备注+1个CSDN实战观察帖结论段; 数据源=webReader全文通道; 年份=2026; dual_source=true（github.com与csdn.net不同注册域）; same_underlying_survey=false; facet=evaluation）"
+    },
+    {
+      "id": "c-oss-eco-06",
+      "text": "AIOps 的定义口径存在代际差：厂商/分析师口径仍是'大数据+ML'路线——华为百科页（2024-07 发布、2026-06 修订）称『Gartner于2016年提出了AIOps（智能运维）的概念。AIOps平台通过大数据、机器学习（Machine Learning，ML）、人工智能等技术，自动地学习和分析海量运维数据』【原文】，并称『当前AIOps算法主要集中在异常检测、预测和根因分析』【原文】；而 2026-07 的社区实战观察称『技术路线上，\"大模型+知识图谱+多智能体\"已经成为公认的主流方向。传统的纯算法路线正在被边缘化』【原文】。domain_expert 提示：评估'AIOps 成熟度'必须先声明口径基准——Gartner ML 五要素路线（华为页口径）还是 LLM Agent 路线（2026 社区口径），两者对'成熟'的判定标准不同；华为页兼有产品营销属性（iMaster NCE 部分），其能力描述（如'1分钟发现问题'）为厂商自述未经第三方验证。",
+      "topic": "AIOps 开源生态与成熟度",
+      "perspective": "practitioner",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "（成立范围：样本=1个华为官方百科页（2024-07/2026-06）+1个CSDN实战观察帖（2026-07）; 数据源=webReader全文通道; 年份=2024-2026; dual_source=true（huawei.com与csdn.net不同注册域）; same_underlying_survey=false; facet=fact）"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-oss-eco-01",
+      "url": "https://github.com/fadewalk/awesome-sre-aiops",
+      "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能运维开源项目完全汇总",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-oss-eco-02",
+      "url": "https://api.github.com/repos/apache/hertzbeat",
+      "title": "GitHub API repo metadata: apache/hertzbeat (An AI-powered next-generation open source real-time observability system)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-oss-eco-02",
+      "url": "https://api.github.com/repos/1Panel-dev/1Panel",
+      "title": "GitHub API repo metadata: 1Panel-dev/1Panel (Linux server management panel)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-oss-eco-02",
+      "url": "https://github.com/fadewalk/awesome-sre-aiops",
+      "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能运维开源项目完全汇总",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-oss-eco-03",
+      "url": "https://api.github.com/search/repositories?q=aiops+archived:true&sort=stars&order=desc&per_page=15",
+      "title": "GitHub Search API: aiops archived:true (total_count=63, 含 Tencent/Metis 与 rancher/opni)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-oss-eco-03",
+      "url": "https://github.com/fadewalk/awesome-sre-aiops",
+      "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能运维开源项目完全汇总",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-oss-eco-04",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "title": "从概念到落地：2026年AIOps实战观察与思考",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-oss-eco-04",
+      "url": "https://github.com/fadewalk/awesome-sre-aiops",
+      "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能运维开源项目完全汇总",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-oss-eco-05",
+      "url": "https://github.com/fadewalk/awesome-sre-aiops",
+      "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能运维开源项目完全汇总",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-oss-eco-05",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "title": "从概念到落地：2026年AIOps实战观察与思考",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-oss-eco-06",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+      "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-oss-eco-06",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "title": "从概念到落地：2026年AIOps实战观察与思考",
+      "tier": 3
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slot": "00-selection",
+  "query": "AIOps platform selection Azure SRE Agent Datadog Dynatrace pricing 2026",
+  "key_points": [
+    "Azure SRE Agent/AWS DevOps Agent 云内最强；多云/异构选 Datadog/New Relic/Dynatrace/Grafana",
+    "15 产品仅 7 个公开 AI SRE 定价；Datadog AI credits 约 6.5/次自治调查",
+    "Dynatrace Davis AI 因果 RCA 是差异化；Datadog 广度但 à la carte 计价",
+    "Gartner Peer Insights 有 Datadog vs Dynatrace 实测评价"
+  ],
+  "sources": [
+    "https://www.infrazen.io（AI SRE Agents Compared, 2026-09）"
+  ]
+}

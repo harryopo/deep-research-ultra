@@ -1,0 +1,846 @@
+{
+  "query": "SRE Agent 产品 GA 发布 厂商 数量",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Global Agent 100 x 100 ：全球企业级AI Agent优秀厂商图谱发布 | 202...",
+      "url": "https://zhuanlan.zhihu.com/p/2101329098383569218",
+      "content": "Nov 4, 2026 · 分析师/王涵 审核/小新 策划/Eason 伴随AI办公浪潮的全面席卷， 2026年三季度，AI Agent正迎来重塑生产力的巨大机遇，并悄然跨越一道关键分水岭：Agent正从单纯的“智力涌现”，进化为能够独立接管业务闭环的“自主执行主体”。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 38.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "收藏！2026年国内外5款最火的AI SRE Agent工具（运维人必看）",
+      "url": "https://zhuanlan.zhihu.com/p/2036019194874024897",
+      "content": "本文将从 “智能化水平、 产品竞争力 与场景适配性”等维度，全面梳理 2026 年国内外五款最具代表性的 AI SRE Agent 工具，为您选择合适的运维智能体提供参考。 一、 云智慧 Castrel AI （国产黑马，专为中国SRE团队打造）",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 39.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+      "url": "https://bbs.huaweicloud.com/blogs/484298",
+      "content": "Aug 12, 2026 · 【摘要】 一、行业现状2026 年，Site Reliability Engineering（SRE）正经历从 “人工值守” 到 “Agent 自治” 的深刻变革。 Gartner 于 2026 年 1 月首次发布《AI SRE 市场指南》，正式将 Agent 驱动的站点可靠性工程确立为独立市场品类。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 42.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 50.2,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+      "url": "https://juejin.cn/post/7672746776848793641",
+      "content": "Aug 12, 2026 · 嘉为蓝鲸智能体自治运维平台（Agentic Ops Platform）正是面向这一趋势打造的体系化方案，以智能体 PaaS 架构为核心，融合 Agent 开发、MCP 工具生态与丰富的一体化运维产品能力，通过 \"感知→诊断→决策→执行→验证\" 全链路智能体编排，助力企业运维从单点 AI ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 36.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 48.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+      "url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+      "content": "Compare 13 AI SRE agents across four categories. See how closed agents, incumbents, and open harnesses trade off data control and reasoning.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 60.0,
+        "total": 43.9,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "行业洞察｜2026 企业级 AI SRE Agent 工具盘点，重构运维生产方式 - ...",
+      "url": "https://www.cnblogs.com/Cloudwise2026/articles/19995506",
+      "content": "May 8, 2026 · 如今，AI SRE Agent——一种能自主调查故障、定位根因、甚至自动修复的智能体，正在成为破局的关键。 本文将从“智能化水平、产品竞争力与场景适配性”等维度，全面梳理 2026 年国内外五款最具代表性的 AI SRE Agent 工具，为您选择合适的运维智能体提供参考。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 39.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 49.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "SRE Agent 选型指南：2026年企业级智能运维平台深度对比 - OSCHINA - ...",
+      "url": "https://my.oschina.net/u/9370313/blog/19736859",
+      "content": "Aug 11, 2026 · «从单点 AI 工具到端到端 SRE Agent 自治闭环，如何选择真正能\"干活\"的智能运维平台？ » 一、引言：SRE Agent 为什么成为 2026 年运维的必选项？ 过去两年，企业运维团队经历了从\"尝试 AI\"到\"依赖 AI\"的快速转变。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 36.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 48.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+      "url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+      "content": "2022年8月5日 · 本文详细介绍了研发、SRE（Site Reliability Engineer）和运维的角色定义及其演变。 研发负责编写代码实现功能， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 34.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2022-08-05",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+      "url": "https://aws.amazon.com/cn/what-is/sre/",
+      "content": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算。 如果错误数量较少，开发团队可以发布 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 34.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 50.0,
+        "total": 57.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-05-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "SRE_百度百科",
+      "url": "https://baike.baidu.com/item/SRE/1141123",
+      "content": "网站可靠性工程师（外文名：SRE，全称：Site Reliability Engineer）是软件工程师和系统管理员的结合，核心原则为“Don't Repeat …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "SRE - 基础内容 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+      "content": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 28.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2025-09-16",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+      "url": "https://cloud.tencent.com/developer/article/2584922",
+      "content": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性。 Google …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 41.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-11-06",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+      "url": "https://zhuanlan.zhihu.com/p/631553722",
+      "content": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师。 SRE 团队使用软件作为工 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 60.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 24.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2023-05-23",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "什么是 SRE？",
+      "url": "https://www.redhat.com/zh-cn/topics/devops/what-is-sre",
+      "content": "SRE 可视为 DevOps 的实施。 和 DevOps 一样，SRE 也与团队文化和关系密切相连。 SRE 和 DevOps 都致力于搭建开发团队和运维 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "What is Site Reliability Engineering? - SRE Explained - AWS",
+      "url": "https://aws.amazon.com/what-is/sre/",
+      "content": "2026年3月28日 · What is site reliability engineering? Site reliability engineering (SRE) is the practice of using software tools to …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 50.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-03-28",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+      "url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+      "content": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了。 In general, an …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 45.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 35.8,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2021-05-11",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    },
+    {
+      "title": "Google SRE - Site Reliability engineering",
+      "url": "https://sre.google/",
+      "content": "2026年10月12日 · What is Site Reliability Engineering (SRE)? SRE is what you get when you treat operations as if it’s a software …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "SRE Agent 产品 GA 发布 厂商 数量"
+    }
+  ],
+  "verification": {
+    "query": "SRE Agent 产品 GA 发布 厂商 数量",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Global Agent 100 x 100 ：全球企业级AI Agent优秀厂商图谱发布 | 202...",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2101329098383569218",
+            "source_domain": "zhihu.com",
+            "source_title": "Global Agent 100 x 100 ：全球企业级AI Agent优秀厂商图谱发布 | 202...",
+            "source_author": "",
+            "quote": "Nov 4, 2026 · 分析师/王涵 审核/小新 策划/Eason 伴随AI办公浪潮的全面席卷， 2026年三季度，AI Agent正迎来重塑生产力的巨大机遇，并悄然跨越一道关键分水岭：Agent正从单纯的“智力涌现”，进化为能够独立接管业务闭环的“自主执行主体”。",
+            "reasoning": "",
+            "craap_score": 35.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.cnblogs.com/Cloudwise2026/articles/19995506",
+            "source_domain": "cnblogs.com",
+            "source_title": "行业洞察｜2026 企业级 AI SRE Agent 工具盘点，重构运维生产方式 - ...",
+            "source_author": "",
+            "quote": "May 8, 2026 · 如今，AI SRE Agent——一种能自主调查故障、定位根因、甚至自动修复的智能体，正在成为破局的关键。 本文将从“智能化水平、产品竞争力与场景适配性”等维度，全面梳理 2026 年国内外五款最具代表性的 AI SRE Agent 工具，为您选择合适的运维智能体提供参考。",
+            "reasoning": "",
+            "craap_score": 49.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://my.oschina.net/u/9370313/blog/19736859",
+            "source_domain": "oschina.net",
+            "source_title": "SRE Agent 选型指南：2026年企业级智能运维平台深度对比 - OSCHINA - ...",
+            "source_author": "",
+            "quote": "Aug 11, 2026 · «从单点 AI 工具到端到端 SRE Agent 自治闭环，如何选择真正能\"干活\"的智能运维平台？ » 一、引言：SRE Agent 为什么成为 2026 年运维的必选项？ 过去两年，企业运维团队经历了从\"尝试 AI\"到\"依赖 AI\"的快速转变。",
+            "reasoning": "",
+            "craap_score": 48.1,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.95,
+        "independent_sources": 3,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "Nov 4, 2026 · 分析师/王涵 审核/小新 策划/Eason 伴随AI办公浪潮的全面席卷， 2026年三季度，AI Agent正迎来重塑生产力的巨大机遇，并悄然跨越一道关键分水岭：Agent正从单纯的“智力涌现”，进化为能够独立接管业务闭环的“自主执行主体”",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2101329098383569218",
+            "source_domain": "zhihu.com",
+            "source_title": "Global Agent 100 x 100 ：全球企业级AI Agent优秀厂商图谱发布 | 202...",
+            "source_author": "",
+            "quote": "Nov 4, 2026 · 分析师/王涵 审核/小新 策划/Eason 伴随AI办公浪潮的全面席卷， 2026年三季度，AI Agent正迎来重塑生产力的巨大机遇，并悄然跨越一道关键分水岭：Agent正从单纯的“智力涌现”，进化为能够独立接管业务闭环的“自主执行主体”",
+            "reasoning": "",
+            "craap_score": 35.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://aws.amazon.com/cn/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+            "source_author": "",
+            "quote": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算",
+            "reasoning": "",
+            "craap_score": 57.9,
+            "published_date": "2026-05-26"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE - 基础内容 - 知乎",
+            "source_author": "",
+            "quote": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+            "reasoning": "",
+            "craap_score": 28.5,
+            "published_date": "2025-09-16"
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2584922",
+            "source_domain": "tencent.com",
+            "source_title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性",
+            "reasoning": "",
+            "craap_score": 41.5,
+            "published_date": "2025-11-06"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/631553722",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+            "source_author": "",
+            "quote": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师。 SRE 团队使用软件作为工 …",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-05-23"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/631553722",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE是运维薪资天花板？一文讲清 SRE在国内的落地实践情况",
+            "source_author": "",
+            "quote": "2023年5月23日 · 在国内，大家通常默认站点可靠性工程（SRE）是 IT 运维的软件工程方案与负责工程师",
+            "reasoning": "",
+            "craap_score": 24.0,
+            "published_date": "2023-05-23"
+          },
+          {
+            "source_url": "https://aws.amazon.com/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "What is Site Reliability Engineering? - SRE Explained - AWS",
+            "source_author": "",
+            "quote": "2026年3月28日 · What is site reliability engineering",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-03-28"
+          },
+          {
+            "source_url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+            "source_domain": "cnblogs.com",
+            "source_title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+            "source_author": "",
+            "quote": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了",
+            "reasoning": "",
+            "craap_score": 35.8,
+            "published_date": "2021-05-11"
+          },
+          {
+            "source_url": "https://sre.google/",
+            "source_domain": "sre.google",
+            "source_title": "Google SRE - Site Reliability engineering",
+            "source_author": "",
+            "quote": "2026年10月12日 · What is Site Reliability Engineering (SRE)",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-10-12"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 8,
+        "contradictions": []
+      },
+      {
+        "id": "claim_3",
+        "statement": "收藏！2026年国内外5款最火的AI SRE Agent工具（运维人必看）",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2036019194874024897",
+            "source_domain": "zhihu.com",
+            "source_title": "收藏！2026年国内外5款最火的AI SRE Agent工具（运维人必看）",
+            "source_author": "",
+            "quote": "本文将从 “智能化水平、 产品竞争力 与场景适配性”等维度，全面梳理 2026 年国内外五款最具代表性的 AI SRE Agent 工具，为您选择合适的运维智能体提供参考。 一、 云智慧 Castrel AI （国产黑马，专为中国SRE团队打造）",
+            "reasoning": "",
+            "craap_score": 35.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+            "source_domain": "csdn.net",
+            "source_title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+            "source_author": "",
+            "quote": "2022年8月5日 · 本文详细介绍了研发、SRE（Site Reliability Engineer）和运维的角色定义及其演变",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-08-05"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+        "evidence": [
+          {
+            "source_url": "https://bbs.huaweicloud.com/blogs/484298",
+            "source_domain": "huaweicloud.com",
+            "source_title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+            "source_author": "",
+            "quote": "Aug 12, 2026 · 【摘要】 一、行业现状2026 年，Site Reliability Engineering（SRE）正经历从 “人工值守” 到 “Agent 自治” 的深刻变革。 Gartner 于 2026 年 1 月首次发布《AI SRE 市场指南》，正式将 Agent 驱动的站点可靠性工程确立为独立市场品类。",
+            "reasoning": "",
+            "craap_score": 50.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://juejin.cn/post/7672746776848793641",
+            "source_domain": "juejin.cn",
+            "source_title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+            "source_author": "",
+            "quote": "Aug 12, 2026 · 嘉为蓝鲸智能体自治运维平台（Agentic Ops Platform）正是面向这一趋势打造的体系化方案，以智能体 PaaS 架构为核心，融合 Agent 开发、MCP 工具生态与丰富的一体化运维产品能力，通过 \"感知→诊断→决策→执行→验证\" 全链路智能体编排，助力企业运维从单点 AI ...",
+            "reasoning": "",
+            "craap_score": 48.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://aws.amazon.com/cn/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "什么是站点可靠性工程 - SRE 简介 - AWS",
+            "source_author": "",
+            "quote": "2026年5月26日 · SRE 团队为 SRE 设置关键指标，并根据系统风险容忍度水平创建错误预算。 如果错误数量较少，开发团队可以发布 …",
+            "reasoning": "",
+            "craap_score": 57.9,
+            "published_date": "2026-05-26"
+          },
+          {
+            "source_url": "https://www.redhat.com/zh-cn/topics/devops/what-is-sre",
+            "source_domain": "redhat.com",
+            "source_title": "什么是 SRE？",
+            "source_author": "",
+            "quote": "SRE 可视为 DevOps 的实施。 和 DevOps 一样，SRE 也与团队文化和关系密切相连。 SRE 和 DevOps 都致力于搭建开发团队和运维 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.95,
+        "independent_sources": 3,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_6",
+        "statement": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+        "evidence": [
+          {
+            "source_url": "https://www.mezmo.com/learn/the-2026-ai-sre-market-map-agents-harnesses-and-the-data-layer",
+            "source_domain": "mezmo.com",
+            "source_title": "AI SRE Tools 2026: Market Map & Vendor Comparisons",
+            "source_author": "",
+            "quote": "Compare 13 AI SRE agents across four categories. See how closed agents, incumbents, and open harnesses trade off data control and reasoning.",
+            "reasoning": "",
+            "craap_score": 43.9,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/Bytebase/article/details/126177796",
+            "source_domain": "csdn.net",
+            "source_title": "一文讲透研发，SRE，运维，DevOps 的区别-CSDN博客",
+            "source_author": "",
+            "quote": "2022年8月5日 · 本文详细介绍了研发、SRE（Site Reliability Engineer）和运维的角色定义及其演变。 研发负责编写代码实现功能， …",
+            "reasoning": "",
+            "craap_score": 34.8,
+            "published_date": "2022-08-05"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "SRE_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/SRE/1141123",
+            "source_domain": "baidu.com",
+            "source_title": "SRE_百度百科",
+            "source_author": "",
+            "quote": "网站可靠性工程师（外文名：SRE，全称：Site Reliability Engineer）是软件工程师和系统管理员的结合，核心原则为“Don't Repeat …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "SRE - 基础内容 - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1951309536330748241",
+            "source_domain": "zhihu.com",
+            "source_title": "SRE - 基础内容 - 知乎",
+            "source_author": "",
+            "quote": "2025年9月16日 · 简介 SRE （Site Reliability Engineering， 站点可靠性工程）是一个 结合软件工程和运维原则的角色 ，旨在通过一系 …",
+            "reasoning": "",
+            "craap_score": 28.5,
+            "published_date": "2025-09-16"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+        "evidence": [
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2584922",
+            "source_domain": "tencent.com",
+            "source_title": "SRE 学习指南 - 从入门到跑路(不是)-腾讯云开发者社区-腾讯云",
+            "source_author": "",
+            "quote": "2025年11月6日 · SRE（站点可靠性工程）是用代码解决运维问题的技术岗位，结合开发和运维技能，确保系统高可用性。 Google …",
+            "reasoning": "",
+            "craap_score": 41.5,
+            "published_date": "2025-11-06"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_21",
+        "statement": "What is Site Reliability Engineering? - SRE Explained - AWS",
+        "evidence": [
+          {
+            "source_url": "https://aws.amazon.com/what-is/sre/",
+            "source_domain": "amazon.com",
+            "source_title": "What is Site Reliability Engineering? - SRE Explained - AWS",
+            "source_author": "",
+            "quote": "2026年3月28日 · What is site reliability engineering? Site reliability engineering (SRE) is the practice of using software tools to …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-03-28"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_23",
+        "statement": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+        "evidence": [
+          {
+            "source_url": "https://www.cnblogs.com/zhangxinglong/p/14756366.html",
+            "source_domain": "cnblogs.com",
+            "source_title": "我所理解的SRE、DBA、SE、PE、SA、IDC、IT、NOC运维",
+            "source_author": "",
+            "quote": "2021年5月11日 · 对于SRE，书中没有直接的定义，而是给了一个职责描述，我觉也可以很好的来理解这个概念了。 In general, an …",
+            "reasoning": "",
+            "craap_score": 35.8,
+            "published_date": "2021-05-11"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_25",
+        "statement": "Google SRE - Site Reliability engineering",
+        "evidence": [
+          {
+            "source_url": "https://sre.google/",
+            "source_domain": "sre.google",
+            "source_title": "Google SRE - Site Reliability engineering",
+            "source_author": "",
+            "quote": "2026年10月12日 · What is Site Reliability Engineering (SRE)? SRE is what you get when you treat operations as if it’s a software …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-10-12"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 12,
+    "verification_rate": 0.33,
+    "created_at": "2026-11-15T12:48:34.523854"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 9,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        2
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        7
+      ]
+    ]
+  }
+}

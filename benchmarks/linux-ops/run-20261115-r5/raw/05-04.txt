@@ -1,0 +1,97 @@
+URL: https://techcommunity.microsoft.com/blog/appsonazureblog/announcing-aws-with-azure-sre-agent-cross-cloud-investigation-using-the-brand-ne/4507413
+TITLE: Announcing AWS with Azure SRE Agent: Cross-Cloud Investigation using the brand new AWS DevOps Agent
+PUBLISHED: 2026-04-01 (article:modified_time 2026-04-27)
+CHANNEL: webReader全文
+
+Connect Azure SRE Agent to AWS services using the official AWS MCP server. Query AWS documentation, execute any of the 15,000+ AWS APIs, run operational workflows, and kick off incident investigations through AWS DevOps Agent, which is now generally available.
+
+The AWS MCP server connects Azure SRE Agent to AWS documentation, APIs, regional availability data, pre-built operational workflows (Agent SOPs), and AWS DevOps Agent for incident investigation. When connected, the proxy exposes 23 MCP tools organized into four categories: documentation and knowledge, API execution, guided workflows, and DevOps Agent operations.
+
+The MCP Proxy for AWS runs as a local stdio process that SRE Agent spawns via `uvx`. The proxy handles AWS authentication using credentials you provide as environment variables. No separate infrastructure or container deployment is needed.
+
+| Area | Capabilities |
+| --- | --- |
+| Documentation | Search all AWS docs, API references, and best practices; retrieve pages as markdown |
+| API execution | Execute authenticated calls across 15,000+ AWS APIs with syntax validation and error handling |
+| Agent SOPs | Pre-built multi-step workflows following AWS Well-Architected principles |
+| Regional info | List all AWS regions, check service and feature availability by region |
+| Infrastructure | Provision VPCs, databases, compute instances, storage, and networking resources |
+| Troubleshooting | Analyze CloudWatch logs, CloudTrail events, permission issues, and application failures |
+| Cost management | Set up billing alerts, analyze resource usage, and review cost data |
+| DevOps Agent | Start AWS incident investigations, read root cause analyses, get remediation recommendations, and chat with AWS DevOps Agent |
+
+Note: The AWS MCP Server is free to use. You pay only for the AWS resources consumed by API calls made through the server. All actions respect your existing IAM policies.
+
+Prerequisites:
+- Azure SRE Agent resource deployed in Azure
+- AWS account with IAM credentials configured
+- uv package manager installed on the SRE Agent host (used to run the MCP proxy via `uvx`)
+- IAM permissions: `aws-mcp:InvokeMcp`, `aws-mcp:CallReadOnlyTool`, and optionally `aws-mcp:CallReadWriteTool`
+
+The AWS MCP server authenticates using AWS access keys (an Access Key ID and a Secret Access Key). These keys are tied to an IAM user in your AWS account.
+
+Create a dedicated user for SRE Agent rather than reusing a personal account. This makes it easy to scope permissions and rotate keys independently.
+
+| Permission | Description | Required? |
+| --- | --- | --- |
+| `aws-mcp:InvokeMcp` | Base access to the AWS MCP server | Yes |
+| `aws-mcp:CallReadOnlyTool` | Read operations (describe, list, get, search) | Yes |
+| `aws-mcp:CallReadWriteTool` | Write operations (create, update, delete resources) | Optional |
+
+Tip: For production use, also add service-specific IAM permissions for the AWS APIs you want SRE Agent to call. The MCP permissions above grant access to the MCP server itself, but individual API calls (e.g., `ec2:DescribeInstances`, `logs:GetQueryResults`) require their own IAM actions. Start broad for testing, then scope down using the principle of least privilege.
+
+Skills give agents domain knowledge and best practices for specific tool sets. Create an AWS skill so your agent knows how to troubleshoot AWS services, provision infrastructure, and follow operational workflows.
+
+Tip: Why skills over subagents? Skills inject domain knowledge into the main agent's context, so it can use AWS expertise without handing off to a separate agent. Conversation context stays intact and there's no handoff latency. Use a subagent when you need full isolation with its own system prompt and tool restrictions.
+
+The AWS MCP server now includes full integration with AWS DevOps Agent, which recently became generally available. This means Azure SRE Agent can start autonomous incident investigations on AWS infrastructure and get back root cause analyses and remediation recommendations — all within the same chat session.
+
+| Tool | Description |
+| --- | --- |
+| `aws___create_investigation` | Start an incident investigation (async, 5-8 min) |
+| `aws___get_task` | Poll investigation task status |
+| `aws___list_journal_records` | Read root cause analysis journal |
+| `aws___list_recommendations` | Get prioritized mitigation recommendations |
+| `aws___get_recommendation` | Get full remediation specification |
+
+With the AWS MCP server connected, SRE Agent can run parallel investigations across both clouds. Here's how the cross-agent workflow works:
+
+1. Start an AWS investigation: Ask SRE Agent to create an AWS DevOps Agent investigation for the AWS-side symptoms
+2. Investigate Azure in parallel: While the AWS investigation runs (5-8 minutes), SRE Agent uses its native tools to check Azure Monitor, Log Analytics, and resource health
+3. Read AWS results: When the investigation completes, SRE Agent reads the journal records and recommendations
+4. Correlate findings: SRE Agent combines both sets of findings into a single root cause analysis with remediation steps for both clouds
+
+Common cross-cloud scenarios:
+
+- Azure app calling AWS services: Investigate Azure Function errors that correlate with AWS API failures
+- Hybrid deployments: Check AWS EKS clusters alongside Azure AKS clusters during multi-cloud outages
+- Data pipeline issues: Trace data flow across Azure Event Hubs and AWS Kinesis or SQS
+- Agent-to-agent investigation: Start an AWS DevOps Agent investigation for the AWS side while Azure SRE Agent checks Azure resources in parallel
+
+The integration uses a stdio proxy architecture. SRE Agent spawns the proxy as a child process, and the proxy forwards requests to the AWS MCP endpoint:
+
+Azure SRE Agent
+      |
+      | stdio (local process)
+      v
+mcp-proxy-for-aws (spawned via uvx)
+      |
+      | Authenticated HTTPS requests
+      v
+AWS MCP Server (aws-mcp.<region>.api.aws)
+      |--- Authenticated AWS API calls --> AWS Services
+      |--- DevOps Agent API calls ------> AWS DevOps Agent
+                                           |-- AgentSpaces (workspaces)
+                                           |-- Investigations (async root cause analysis)
+                                           |-- Recommendations (remediation specs)
+                                           '-- Chat sessions (real-time interaction)
+
+Important: Store the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` securely. In the portal, environment variables for connectors are stored encrypted. For production deployments, consider using a dedicated IAM user with scoped-down permissions (see Step 1). Never commit credentials to source control.
+
+References:
+- AWS MCP Server documentation
+- MCP Proxy for AWS on GitHub
+- AWS MCP Server tools reference
+- AWS DevOps Agent documentation
+- AWS DevOps Agent GA announcement
+- AWS IAM documentation

@@ -1,0 +1,116 @@
+URL: https://www.cnblogs.com/itech/p/23135681
+
+2026 年最流行的 14 个 Agent Eval 框架调研：排名、出处与优缺点
+（发布时间：2026-09-27，作者 itech001，来源公众号：AI人工智能时代）
+
+评测工具比 Agent 框架还卷——这篇帮你省掉一周的调研时间。
+
+Agent 框架的卷是明面上的，评测（Eval）赛道的卷是暗地里的：过去一年，几乎所有观测平台都长出了 eval 能力，所有 eval 框架都长出了 tracing，AI 安全研究所下场做评测框架，连决策模型都有了专门的 judge。这篇文章基于 2026 年 9 月 27 日的 GitHub 实时数据，调研 14 个最主流的 Agent Eval 框架——给出来源、数据、分层排名和优缺点，帮你按自己的栈快速选型。
+
+## 排名方法论：数据从哪来、怎么排
+
+数据来源：所有 stars、语言、最近 push 时间均来自 GitHub API 在 2026-09-27 的实时查询，不是转述。排名方式：stars 是流行度的代理指标（不是质量指标），我按"流行度 + Agent 评测能力完整度"分成四个梯队，梯队内按 stars 排序。选型决策在第 7 节，那里的建议比排名重要。
+
+一个诚实的声明：stars 数每天在变，本文的价值在于分层逻辑和优缺点分析，数据请以查询时点为准。
+
+## 客观数据总表
+
+| # | 框架 | Stars | 语言 | 最近 push | 定位 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Langfuse | 35,102 | TypeScript | 2026-09-27 | 开源 Agent evals + observability |
+| 2 | promptfoo | 25,495 | TypeScript | 2026-09-27 | 测 prompt/agent/RAG + 红队 |
+| 3 | Opik | 22,257 | Python | 2026-09-27 | Debug、评估、监控 LLM/Agent/RAG |
+| 4 | MLflow | 28,149 | Python | 2026-09-27 | AI 工程平台（含 agent eval） |
+| 5 | OpenAI Evals | 19,512 | Python | 2026-04-14 | LLM/系统评测框架（OpenAI 官方） |
+| 6 | DeepEval | 18,464 | Python | 2026-09-25 | pytest 风格 LLM 评测框架 |
+| 7 | Ragas | 15,859 | Python | 2026-02-24 | RAG 评测专用 |
+| 8 | Arize Phoenix | 11,631 | Python | 2026-09-27 | AI observability + evaluation |
+| 9 | Promptflow | 11,240 | Python | 2026-08-26 | LLM 应用全流程（微软） |
+| 10 | OpenLLMetry | 7,454 | Python | 2026-09-27 | OpenTelemetry 观测 |
+| 11 | NeMo Guardrails | 7,204 | Python | 2026-09-26 | 护栏工具包（含 eval） |
+| 12 | Helicone | 6,180 | TypeScript | 2026-09-16 | LLM observability 平台 |
+| 13 | AgentOps | 5,845 | Python | 2026-06-25 | Agent 监控/benchmark/replay |
+| 14 | Inspect AI | 2,864 | Python | 2026-09-27 | LLM 评测框架（UK AI 安全研究所） |
+
+注：LangSmith（langchain-ai/langsmith-sdk，1,064 stars）和 W&B Weave（wandb/weave，1,131 stars）的 SDK 仓库 stars 低是因为主体是闭源 SaaS，单列在第四梯队讨论。
+
+## 第一梯队：全能观测平台
+
+特点：tracing + evals + 监控一条龙，平台化。适合认真做生产的团队。
+
+### Langfuse（35,102 stars）
+
+出处：langfuse/langfuse，MIT/核心开源 + 云托管。
+
+优点：
+- 生态集成最广：LangChain/LlamaIndex/OpenAI SDK/OpenTelemetry 等 40+ 集成，trace 采集零阻力。
+- eval 与 trace 咬合：评测直接跑在 trace 上（用户反馈、LLM judge、人工标注三类），配 annotation queue 给人审。
+- 开源可自托管：数据不出门。
+- prompt 管理内建：版本化 prompt + 实验对比。
+
+缺点：
+- 平台功能多而全，深度使用有学习成本；eval 的"断言式测试"体验不如 DeepEval 的 pytest 直感。
+- 自托管部署链路（数据库、队列、对象存储）对中小团队偏重。
+
+### Opik（22,257 stars）
+
+出处：comet-ml/opik，Apache-2.0，Comet 出品。
+
+优点：
+- LLM judge 库丰富：内置幻觉、相关性、答案正确性等开箱即用指标，也支持自定义。
+- Python 优先的 API 设计舒服，evaluate() 一行跑批量评测。
+- Agent 评测原生：对 LangGraph、CrewAI 等多步 agent 的 trace 评测支持好。
+
+缺点：
+- 云免费档有额度限制；自托管相对 Langfuse 较新。
+- UI/生态集成数量略逊 Langfuse。
+
+### Arize Phoenix（11,631 stars）
+
+优点：OpenTelemetry 标准派；评测的学术底子好：RAG triad（context relevance / groundedness / answer relevance）等指标定义清晰，LLM judge 提示词公开可审计；轻量自托管体验好。
+
+### MLflow（28,149 stars）
+
+优点：企业 ML 事实标准，mlflow.evaluate() 支持 LLM judge 指标；Tracing（v3 起）对 agent 工作流的记录很规范。
+缺点：LLM/Agent 部分的体验明显比原生框架"重"；Agent 评测的新特性迭代速度慢于 Langfuse/Opik 这类原生玩家。
+
+## 第二梯队：评测框架原生派
+
+### DeepEval（18,464 stars）
+
+优点：pytest 原生，评测写起来就是单元测试，deepeval test run 直进 CI。Agent 指标体系最完整：PlanQuality/PlanAdherence/ToolCorrectness/ArgumentCorrectness/TaskCompletion/StepEfficiency 六指标，每个指标盯一种失败模式。
+缺点：无自托管服务端；LLM judge 指标的提示词工程黑盒度偏高。
+
+### Inspect AI（2,864 stars）
+
+出处：UKGovernmentBEIS/inspect_ai，MIT，英国政府 AI 安全研究所（AI Safety Institute）出品。
+优点：权威血统：政府 AI 安全研究所维护，评测方法论严谨。Agent 框架（Scaffold）设计好：solver/plan/scorer 分层。
+缺点：偏"研究型评测"，社区规模小。
+
+### promptfoo（25,495 stars）
+
+优点：声明式测试：YAML 写测试用例和断言，model-agnostic。红队能力独特：越狱、注入、PII 泄露的红队测试内建。
+
+### OpenAI Evals（19,512 stars）
+
+缺点：事实上的停滞：最后 push 停在 2026-04，社区活跃度下降，OpenAI 的重心已转向 Agent SDK 生态。
+
+## 选型决策树
+
+你的团队数据不能出门？
+- 是 → Langfuse（要全功能）或 Phoenix（要 OTel 标准）；纯 RAG 场景 → + Ragas
+- 否（可用云 SaaS）：在 LangChain 栈 → LangSmith；已在用 W&B → Weave；评测要进 CI/pytest → DeepEval（+ Opik 做平台）；要红队/安全测试 → promptfoo；学术/监管 benchmark → Inspect AI
+
+三个务实建议：
+
+1. 别选"一个全家桶解决一切"。主流做法是组合：一个观测平台（Langfuse/Opik/Phoenix）+ 一个 CI 评测框架（DeepEval/promptfoo），trace 归前者、断言归后者。
+2. 先定“评测集维护流程”，再选工具。工具都差不多，真正的分水岭是有没有人持续维护 goldens 数据集——没有的团队用什么框架都是摆设。
+3. 盯紧 OpenTelemetry。GenAI 语义约定正在成为标准，选 OTel 原生的工具（Phoenix/OpenLLMetry/Langfuse）能降低未来换栈的成本。
+
+## 三个趋势观察
+
+趋势一：观测与评测正在合流。两前的格局是 tracing 工具（LangSmith）和 eval 框架（DeepEval）分开，现在所有观测平台都内建 eval，所有 eval 框架都内建 tracing——今天这个榜单上一半的条目是"平台"而不是"框架"。
+
+趋势二：judge 正在专业化。从 LLM-as-a-judge 到 GEval 式自定义 judge，再到 JevEval 用 System One 决策模型当 judge（低成本高一致性），judge 本身成了一个可插拔组件。
+
+趋势三：CI 化是下一个战场。微软 ai-agent-evals、DeepEval 的 pytest 模式、promptfoo 的 CI 集成都在指向同一件事：Agent 评测正在从“上线前人工跑一次”变成“每次 push 自动跑”，和单元测试二十年前走过的路一样。

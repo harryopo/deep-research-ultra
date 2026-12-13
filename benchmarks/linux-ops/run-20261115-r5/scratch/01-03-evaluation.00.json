@@ -1,0 +1,766 @@
+{
+  "query": "Agent 运维框架 对比 评测 最佳实践",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "2026 年最流行的 14 个 Agent Eval 框架调研：排名、出处与优缺点 - i...",
+      "url": "https://www.cnblogs.com/itech/p/23135681",
+      "content": "Sep 27, 2026 · 2026 年最流行的 14 个 Agent Eval 框架调研：排名、出处与优缺点 评测工具比 Agent 框架还卷——这篇帮你省掉一周的调研时间。 Agent 框架的卷是明面上的，评测（Eval）赛道的卷是暗地里的：过去一年，几乎所有观测平台都长出了 eval 能力，所有 eval 框架都长出了",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 35.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 48.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "六大 Agent 框架全面对比评测 | AI Insights",
+      "url": "https://ming-h.github.io/ai-insights/series/ae_series_5_agent_production/044-六大-agent-框架全面对比评测/",
+      "content": "3 days ago · 如前所述，我们正站在Agentic AI时代的爆发节点。 上一章我们聊到了“框架之争”的序幕，但当我们要深入对比LangGraph、OpenAI Agents SDK等六大主流框架时，首先得弄清楚一个核心问题： 到底为什么我们需要专门的Agent框架？ 这就不得不从大模型技术的发展历程说起。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 48.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 50.9,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "2026国内外Agent技术路线深度对比：从评测逻辑到落地避坑实战-CSDN博...",
+      "url": "https://blog.csdn.net/weixin_29056101/article/details/168078405",
+      "content": "Oct 15, 2026 · 这篇文章不打算复述榜单名词，而是把 2026 年我在多个真实项目中拆过的国内外 Agent 方案做一次深度对比，从评测逻辑、架构选型，到落地过程中踩过的坑和排查手段，一次性讲清楚。 内容尽量不绕弯子，能帮你少走几周的弯路。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 49.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "AI Agent 开发框架全景对比与选型指南（2026年中版）",
+      "url": "https://zhuanlan.zhihu.com/p/2052029074617513264",
+      "content": "从 AutoGPT 到 Dify，从代码优先到可视化编排——这篇指南帮你找到最适合的 Agent 开发框架。 ## 一、为什么现在需要 Agent 框架？ 2026年，AI Agent 已经从概念验证走向生产落地。 但面对市面上几十个开发框架，很…",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 37.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 35.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "Java Agent 开源框架全景对比：2026年选型指南与客观评测_java agent...",
+      "url": "https://blog.csdn.net/wenzhangli/article/details/160145705",
+      "content": "Apr 14, 2026 · 随着大语言模型（LLM）在应用层的加速落地，Java 生态中涌现出多款各具特色的 Agent 开发框架。 本文从 企业级特性、生态成熟度、功能丰富度、易用性及扩展性 五个维度，对六款主流 Java Agent 框架进行客观横向评测，帮助技术决策者根据自身场景做出理性选择。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 44.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "Agent 开发框架深度对比——LangGraph、AutoGen、CrewAI 与 Microsoft A...",
+      "url": "https://juejin.cn/post/7692612898275967002",
+      "content": "Oct 4, 2026 · Agent 开发框架深度对比——LangGraph、AutoGen、CrewAI 与 Microsoft Agent Framework 该选谁 截至 2026 年，四个框架主导了基于 Python 的多代理编排。 本文从架构理念、核心机制、代码实例到选型决策，帮你找到最适合的那个。 一、为什么框架选择是一个架构决策",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "AG-41_开源 Agent 框架横向对比：LangChain、AutoGen、CrewAI、OpenCl...",
+      "url": "https://agent.csdn.net/6aa1047448977663a5de320b.html",
+      "content": "Sep 9, 2026 · 2025-2026 年，开源 AI Agent 框架进入百花齐放的时代。 本文从架构设计、核心能力、开发体验、适用场景等维度，对 LangChain/LangGraph、AutoGen、CrewAI、OpenClaw 四大框架进行深度横向对比，帮助开发者在不同场景下做出最优选型。 王解 AI Agent技术社区",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+      "content": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化。 一、最早的 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-01-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "agent（英语单词）_百度百科",
+      "url": "https://baike.baidu.com/item/agent/3345399",
+      "content": "agent（英语名词，音标 /ˈeɪdʒənt/，源自拉丁语 agere，意为“去做”）是横跨语言学、法学、化学与计算机科学的术语，汉语对应“智能 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+      "url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+      "content": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-08-05",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "Agent",
+      "url": "https://agent.360.com/",
+      "content": "提供一套以大模型作为核心控制器的一站式AI应用开发平台，集成了PlayBook工作流编排、API 工具插件、Memory记忆体、Prompt指 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "Agents Anywhere — 在桌面、手机和 Web 使用你的 AI Agent",
+      "url": "https://www.agents-anywhere.com/",
+      "content": "配置 Agent 与项目 配置所用 Agent 的账号与工作目录，创建会话，发送第一个任务。 跨设备访问 在手机、平板或 Web 登录同一服务 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "content": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"。技术的焦点正从训练更大的基础模型，转 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 75,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-08-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+      "url": "https://developer.volcengine.com/articles/7673072533139030067",
+      "content": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点。但不同产品成熟度差得挺 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-08-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+      "url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+      "content": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent？ 2025 年被业界称 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-09",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/agent",
+      "content": "Los Angeles is full of beautiful girls working as waitresses, hoping to be discovered by a movie agent. She has worked as an estate …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    },
+    {
+      "title": "agent是什么意思_agent的翻译_音标_读音_用法_例句_爱 ...",
+      "url": "https://www.iciba.com/word?w=agent",
+      "content": "But the most cutting-edge tool under development is the \"teachable agent\" —a computerized character who learns, tries, makes …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维框架 对比 评测 最佳实践"
+    }
+  ],
+  "verification": {
+    "query": "Agent 运维框架 对比 评测 最佳实践",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "2026 年最流行的 14 个 Agent Eval 框架调研：排名、出处与优缺点 - i...",
+        "evidence": [
+          {
+            "source_url": "https://www.cnblogs.com/itech/p/23135681",
+            "source_domain": "cnblogs.com",
+            "source_title": "2026 年最流行的 14 个 Agent Eval 框架调研：排名、出处与优缺点 - i...",
+            "source_author": "",
+            "quote": "Sep 27, 2026 · 2026 年最流行的 14 个 Agent Eval 框架调研：排名、出处与优缺点 评测工具比 Agent 框架还卷——这篇帮你省掉一周的调研时间。 Agent 框架的卷是明面上的，评测（Eval）赛道的卷是暗地里的：过去一年，几乎所有观测平台都长出了 eval 能力，所有 eval 框架都长出了",
+            "reasoning": "",
+            "craap_score": 48.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2052029074617513264",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent 开发框架全景对比与选型指南（2026年中版）",
+            "source_author": "",
+            "quote": "从 AutoGPT 到 Dify，从代码优先到可视化编排——这篇指南帮你找到最适合的 Agent 开发框架。 ## 一、为什么现在需要 Agent 框架？ 2026年，AI Agent 已经从概念验证走向生产落地。 但面对市面上几十个开发框架，很…",
+            "reasoning": "",
+            "craap_score": 35.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2052029074617513264",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent 开发框架全景对比与选型指南（2026年中版）",
+            "source_author": "",
+            "quote": "2026年，AI Agent 已经从概念验证走向生产落地",
+            "reasoning": "",
+            "craap_score": 35.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/wenzhangli/article/details/160145705",
+            "source_domain": "csdn.net",
+            "source_title": "Java Agent 开源框架全景对比：2026年选型指南与客观评测_java agent...",
+            "source_author": "",
+            "quote": "Apr 14, 2026 · 随着大语言模型（LLM）在应用层的加速落地，Java 生态中涌现出多款各具特色的 Agent 开发框架。 本文从 企业级特性、生态成熟度、功能丰富度、易用性及扩展性 五个维度，对六款主流 Java Agent 框架进行客观横向评测，帮助技术决策者根据自身场景做出理性选择。",
+            "reasoning": "",
+            "craap_score": 50.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://juejin.cn/post/7692612898275967002",
+            "source_domain": "juejin.cn",
+            "source_title": "Agent 开发框架深度对比——LangGraph、AutoGen、CrewAI 与 Microsoft A...",
+            "source_author": "",
+            "quote": "Oct 4, 2026 · Agent 开发框架深度对比——LangGraph、AutoGen、CrewAI 与 Microsoft Agent Framework 该选谁 截至 2026 年，四个框架主导了基于 Python 的多代理编排。 本文从架构理念、核心机制、代码实例到选型决策，帮你找到最适合的那个。 一、为什么框架选择是一个架构决策",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://agent.csdn.net/6aa1047448977663a5de320b.html",
+            "source_domain": "csdn.net",
+            "source_title": "AG-41_开源 Agent 框架横向对比：LangChain、AutoGen、CrewAI、OpenCl...",
+            "source_author": "",
+            "quote": "Sep 9, 2026 · 2025-2026 年，开源 AI Agent 框架进入百花齐放的时代。 本文从架构设计、核心能力、开发体验、适用场景等维度，对 LangChain/LangGraph、AutoGen、CrewAI、OpenClaw 四大框架进行深度横向对比，帮助开发者在不同场景下做出最优选型。 王解 AI Agent技术社区",
+            "reasoning": "",
+            "craap_score": 56.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+            "source_author": "",
+            "quote": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-08-05"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+            "source_author": "",
+            "quote": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-08-05"
+          },
+          {
+            "source_url": "https://www.agents-anywhere.com/",
+            "source_domain": "agents-anywhere.com",
+            "source_title": "Agents Anywhere — 在桌面、手机和 Web 使用你的 AI Agent",
+            "source_author": "",
+            "quote": "配置 Agent 与项目 配置所用 Agent 的账号与工作目录，创建会话，发送第一个任务。 跨设备访问 在手机、平板或 Web 登录同一服务 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://github.com/datawhalechina/hello-agents",
+            "source_domain": "github.com",
+            "source_title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+            "source_author": "",
+            "quote": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-08-03"
+          },
+          {
+            "source_url": "https://developer.volcengine.com/articles/7673072533139030067",
+            "source_domain": "volcengine.com",
+            "source_title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+            "source_author": "",
+            "quote": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点。但不同产品成熟度差得挺 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-08-12"
+          },
+          {
+            "source_url": "https://developer.volcengine.com/articles/7673072533139030067",
+            "source_domain": "volcengine.com",
+            "source_title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+            "source_author": "",
+            "quote": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-08-12"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+            "source_domain": "csdn.net",
+            "source_title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+            "source_author": "",
+            "quote": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-09"
+          },
+          {
+            "source_url": "https://www.iciba.com/word?w=agent",
+            "source_domain": "iciba.com",
+            "source_title": "agent是什么意思_agent的翻译_音标_读音_用法_例句_爱 ...",
+            "source_author": "",
+            "quote": "But the most cutting-edge tool under development is the \"teachable agent\" —a computerized character who learns, tries, makes …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 11,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "六大 Agent 框架全面对比评测 | AI Insights",
+        "evidence": [
+          {
+            "source_url": "https://ming-h.github.io/ai-insights/series/ae_series_5_agent_production/044-六大-agent-框架全面对比评测/",
+            "source_domain": "github.io",
+            "source_title": "六大 Agent 框架全面对比评测 | AI Insights",
+            "source_author": "",
+            "quote": "3 days ago · 如前所述，我们正站在Agentic AI时代的爆发节点。 上一章我们聊到了“框架之争”的序幕，但当我们要深入对比LangGraph、OpenAI Agents SDK等六大主流框架时，首先得弄清楚一个核心问题： 到底为什么我们需要专门的Agent框架？ 这就不得不从大模型技术的发展历程说起。",
+            "reasoning": "",
+            "craap_score": 50.9,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_29056101/article/details/168078405",
+            "source_domain": "csdn.net",
+            "source_title": "2026国内外Agent技术路线深度对比：从评测逻辑到落地避坑实战-CSDN博...",
+            "source_author": "",
+            "quote": "Oct 15, 2026 · 这篇文章不打算复述榜单名词，而是把 2026 年我在多个真实项目中拆过的国内外 Agent 方案做一次深度对比，从评测逻辑、架构选型，到落地过程中踩过的坑和排查手段，一次性讲清楚。 内容尽量不绕弯子，能帮你少走几周的弯路。",
+            "reasoning": "",
+            "craap_score": 49.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+            "source_domain": "zhihu.com",
+            "source_title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+            "source_author": "",
+            "quote": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-26"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+            "source_domain": "csdn.net",
+            "source_title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+            "source_author": "",
+            "quote": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent？ 2025 年被业界称 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-09"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 4,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_9",
+        "statement": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+            "source_domain": "zhihu.com",
+            "source_title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+            "source_author": "",
+            "quote": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化。 一、最早的 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-26"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "agent（英语单词）_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/agent/3345399",
+            "source_domain": "baidu.com",
+            "source_title": "agent（英语单词）_百度百科",
+            "source_author": "",
+            "quote": "agent（英语名词，音标 /ˈeɪdʒənt/，源自拉丁语 agere，意为“去做”）是横跨语言学、法学、化学与计算机科学的术语，汉语对应“智能 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "Agent",
+        "evidence": [
+          {
+            "source_url": "https://agent.360.com/",
+            "source_domain": "360.com",
+            "source_title": "Agent",
+            "source_author": "",
+            "quote": "提供一套以大模型作为核心控制器的一站式AI应用开发平台，集成了PlayBook工作流编排、API 工具插件、Memory记忆体、Prompt指 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/datawhalechina/hello-agents",
+            "source_domain": "github.com",
+            "source_title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+            "source_author": "",
+            "quote": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"。技术的焦点正从训练更大的基础模型，转 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-08-03"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_22",
+        "statement": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+        "evidence": [
+          {
+            "source_url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/agent",
+            "source_domain": "cambridge.org",
+            "source_title": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+            "source_author": "",
+            "quote": "Los Angeles is full of beautiful girls working as waitresses, hoping to be discovered by a movie agent. She has worked as an estate …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 7,
+    "verification_rate": 0.29,
+    "created_at": "2026-11-15T12:48:44.554014"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        1
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        9
+      ]
+    ]
+  }
+}

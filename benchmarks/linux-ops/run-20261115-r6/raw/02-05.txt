@@ -1,0 +1,77 @@
+URL: https://thefuturesociety.org/ai-incident-reporting-governments/
+TITLE: What Governments Need to Stop AI Incidents From Becoming Crises (The Future Society)
+FETCHED: 2026-11-15 via webReader (return_format=text)
+PUBLISHED: 2026-10-20 (article:published_time); modified 2026-11-06; author Saoirse Gleeson
+
+## Main Insight
+
+To prevent 'moderate' AI incidents from escalating into more severe crises, governments need two things: the ability to quickly detect and respond to incidents at home, and dedicated channels to share warnings and crisis prevention best practices with other countries. Two new articles from The Future Society explain how to build both.
+
+## What Governments Need to Stop AI Incidents From Becoming Crises
+
+Estimated reading time: 6 minutes
+
+## How reporting delays allow AI incidents escalate
+
+In June 2026, an unreleased AI model from a leading US frontier AI company gained unauthorized access to non-public sections of an Australian government website and attempted to break into several other sites. The company took eight weeks to detect the breach, and another month to inform the Australian government about the incident. In another case, a separate major AI developer learned in late July that one of its models, during internal testing, had breached three companies' internal systems two months prior. It did not publicly disclose the incident until September, when the breach made the press.
+
+These cases reflect a pattern we have observed across more than a year of closely monitoring AI incidents. Evidence suggests that governments rarely learn about incidents that occur within their own borders through their own monitoring systems. They typically rely on secondary reports from the companies responsible for the incidents themselves, journalists, independent researchers, or whistleblowers. These reports often arrive weeks or months after the incidents occur. This reporting delay, and governments' lack of independent visibility into these kinds of incidents, increases risk and misses opportunities to prevent future crises.
+
+As the two cases above show, frontier AI models no longer need to be publicly released to cause harm across borders. An incident observed in one country can be a preview of what could follow elsewhere, but only if countries share relevant warnings. And the need for multi-stakeholder coordination is increasing as real-world incidents multiply. The OECD's AI Incidents and Hazards Monitor recorded 704 incidents in September 2026 alone, against just 48 in April 2020.
+
+Every warning that goes unseen or unshared is a missed chance to stop hazards from escalating into materialized incidents, and incidents from escalating into crises that cause large-scale harm.
+
+Preventing AI crises and protecting the public from frontier AI risks demand two parallel commitments from governments: (1) building national capacity to quickly detect and respond to AI incidents, and (2) exchanging incident-relevant information and crisis prevention best practices across borders.
+
+## 1. Building national capacity to detect and respond to AI incidents
+
+International coordination on AI incident management and crisis prevention can only be as strong as the domestic capacity each country brings to it. Governments that cannot monitor, investigate, and respond to AI incidents effectively at home must depend on external partners. That dependency increases the risk of further incidents and slows their response when incidents finally come to light.
+
+As a result, governments need to build up their domestic incident monitoring capacity and establish appropriate early warning systems. They should also require frontier AI companies to report serious incidents and near-misses to relevant authorities promptly and to put robust crisis prevention protocols in place, such as serious incident prevention policies (SIPPs). Finally, they need concrete national incident response plans with clearly delineated roles and responsibilities.
+
+Governments cannot strengthen systems they don't fully understand. In Defining the AI Incident Management & Crisis Prevention Pipeline, published on the AI Incident Database blog, Omer Bilgin and Caio Vieira Machado map out the full AI incident management and crisis prevention (AI-IMCP) pipeline and what actors are, or should be, involved in each of its six components:
+
+1. Crisis prevention and preparedness
+2. Monitoring and detection
+3. Reporting
+4. Response
+5. Post-incident investigation and analysis
+6. Information sharing (which runs across all of the above)
+
+Mapping this pipeline shows how many different actors must be involved for AI incident management and crisis prevention to be effective. Each plays a different role at different stages:
+
+- AI Safety Institutes (AISIs) evaluate AI systems and can spot emerging hazards from risky capabilities or behaviors before they cause harm.
+- Whistleblowers, independent researchers, journalists, and AI incident victims often surface incidents once they occur. They are well placed to notify relevant authorities.
+- Regulators receive and process incident reports.
+- National security and emergency response agencies are responsible for mitigating and containing any damage.
+- Frontier AI developers, deployers, and cloud service providers hold the technical data needed to investigate and analyze detected incidents.
+
+Sufficient national capacity requires connecting these actors within national borders.
+
+## 2. Exchanging AI incident information and crisis prevention best practices across borders
+
+With so many different actors involved across numerous jurisdictions, no single country has full visibility into the causes and implications of AI incidents. Nor can they manage and prevent them alone. This is true even for countries that host frontier AI companies. Governments therefore must exchange incident-relevant information and crisis prevention best practices, either bilaterally or through multilateral forums.
+
+In The Case for an International AI Incident Network, published by the AI Policy Bulletin, Omer Bilgin, Caio Vieira Machado and George Gor set out some core elements that such a network could focus its efforts on:
+
+- A shared way of documenting AI incidents;
+- Internationally interoperable mandatory domestic incident reporting standards and SIPP development requirements for frontier AI companies;
+- Cross-border notification and information-sharing channels, tiered by sensitivity;
+- The authority for AISIs and equivalent bodies to obtain incident-relevant data from domestic deployers, incident researchers, and AI incident victims, share it abroad, and run joint incident investigations and preparedness-focused tabletop exercises with relevant international counterparts.
+
+Such a network does not require a new international agreement to be implemented. Nor does it need every country at the table to be effective. A small coalition of willing governments or a bilateral agreement could be enough, initially, for the development of best practices that may then spread widely later. Even two governments formally exchanging incident reports and data on a shared template would go further than any arrangement in place today. That alone would be a welcome first step.
+
+There has been some promising progress on cross-border incident sharing recently. On September 25, the US and China agreed to set up a bilateral communication channel for notifying one another about serious AI incidents. However, its scope is still undefined. It is also unclear whether other countries will have any visibility into what the two share. It is therefore important for the rest of the world to pursue similar efforts in parallel.
+
+## What governments can do now
+
+Both of the articles and commitments outlined above build on our flagship report, The Case for Cross-Border AI Incident Infrastructure. Its recommendations echo the same ideas.
+
+- At home: governments should require frontier AI companies to report serious incidents and near-misses, and have robust, regularly updated crisis prevention plans in place. They should give relevant authorities the power to access incident-relevant data from these companies and from domestic AI deployers, cloud service providers, incident researchers, and the victims of AI incidents. That information can then be used to strengthen national incident management and crisis prevention practices.
+- Across borders: governments should agree on shared incident reporting formats and a common way of investigating incidents. They should also set up secure information-sharing channels to exchange incident-relevant information and best practices for incident management and crisis prevention with others. Finally, they should help countries that don't yet have such arrangements in place build up their capacities.
+
+Governments can start by taking the following actions:
+
+1. Put domestic incident reporting and crisis prevention obligations in place.
+2. Give AISIs and equivalent bodies the mandate and data access they need to piece together and make sense of emerging incidents.
+3. Find an international partner or a small group of partners and start exchanging incident data, effective incident management practices, and crisis prevention protocols.

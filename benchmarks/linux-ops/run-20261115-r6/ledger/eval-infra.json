@@ -1,0 +1,124 @@
+{
+  "dimension": "01",
+  "topic": "Agent 评测基础设施实操",
+  "round": "R6",
+  "generated": "2026-11-15",
+  "claims": [
+    {
+      "id": "c-eval-01",
+      "text": "AIOpsLab（agent-in-the-loop 编排框架）与 RCAEval（离线 RCA 数据集+基线）是互补的两类开源评测基础设施，接入与复现各有明确机制：microsoft/AIOpsLab 官方 README『AIOpsLab is a holistic framework to enable the design, development, and evaluation of autonomous AIOps agents that, additionally, serve the purpose of building reproducible, standardized, interoperable and scalable benchmarks. AIOpsLab can deploy microservice cloud environments, inject faults, generate workloads, and export telemetry data, while orchestrating these components and providing interfaces for interacting with and evaluating agents.』『You can onboard your agent to AIOpsLab in 3 simple steps』『Each problem in AIOpsLab has 5 components』【原文】；RCAEval Zenodo 官方记录『Together, our three datasets feature 735 failure cases collected from three microservice systems (Online Boutique, Sock Shop, and Train Ticket) and including 11 fault types.』『Each failure case also includes annotated root cause service and root cause indicator (e.g., specific metric or log indicating the root cause).』『The benchmark evaluation framework supports these datasets are in this GitHub repository: https://github.com/phamquiluan/RCAEval』【原文】。skeptic 提示：AIOpsLab 的 reproducible 是框架自述承诺，实际复现要求 Python>=3.11、Helm、Poetry 加自建 K8s（kind/Ansible/Terraform）并手工配置 config.yml 指向控制平面——环境本身就是复现成本主源，README 无第三方复现结果背书；RCAEval 故障全部为受控注入（资源/网络/代码级），非真实生产事故，对 agent 真实排障能力的外推有限；另 Zenodo 页显示 Published January 3, 2024 Version v2，与登记口径“2025-02 发布”存在时间标注漂移。",
+      "topic": "Agent 评测基础设施实操",
+      "perspective": "skeptic",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（GitHub 官方 README 全文+Zenodo 官方记录全文）; 数据源=webReader全文通道; 年份=2024-2025（README 引 MLSys 2025 论文，Zenodo v2 页标 2024-01-03）; dual_source=true; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-eval-02",
+      "text": "vals.ai 的 “SRE Bench” 是软件逆向工程（Software Reverse Engineering）基准而非站点可靠性工程基准，与 SRE-Marathon 属完全不同任务域，引用其 56.87% 榜单数字时必须避免撞名误导，且该模型分数存在官方口径分裂：vals.ai 基准页正文『Can AI agents figure out what a real-world binary does without its source code?』『SRE Bench pairs 19 in-house programs (averaging over 16,915.8 lines of code, spanning network protocols, firmware, games, file-format recovery, and malware) with in-house protection settings from a 27K-LoC anti-analysis suite』『Fully Solved credits a model with an instance only when it completes all six of that instance's tasks, while Capability Score is the share of the 1,572 individual tasks it completes.』【原文】；宿主 WebSearch 榜单转述：GPT-6 Astra 56.87% 居第一（2026-11-05 口径），GPT-6.1 Sol 50.76%、Gemini 4 Argon 44.27%，并记录 OpenAI 自建 harness 报 99.2% pass@4 与公开榜 56.87% 的口径分裂【摘要，宿主WebSearch转述】。skeptic 提示：56.87%/50.76%/44.27% 三个数字均未出现在 webReader 抓到的静态正文（榜单为图表预载 JSON，正文文本不可见），当前仅摘要级证据；页面标注日期 Oct 14, 2026 与登记口径 Nov 5, 2026 存在漂移，分数另有 2026-09-29 记录口径；把该基准写作“SRE agent 最佳成绩 56.87%”是把逆向工程误当运维工程，属于撞名错误。",
+      "topic": "Agent 评测基础设施实操",
+      "perspective": "skeptic",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（vals.ai 基准页全文+宿主 WebSearch 榜单转述）; 数据源=webReader全文通道+宿主WebSearch摘要; 年份=2026; dual_source=true; same_underlying_survey=false; facet=data）"
+    },
+    {
+      "id": "c-eval-03",
+      "text": "评测 harness 的 reward/oracle 缺陷可静默虚高成功率 28.8 个百分点并颠覆模型排序，且这类缺陷是“普通软件 bug 形态”，可由两条零成本检查（重复评分+终态稳定）在 CI 中拦截：arXiv 2610.16067v2（oracle failure 实证）摘要『recorded labels report 4,194 database passes over 4,320 episodes, replay gives 2,883, and success falls from 94.3% to 65.5%.』『The correction is not a uniform offset; it removes 24 to 34 points from each agent and changes which agent this matrix measures as strongest.』【原文】；同文正文『The defect we report is not exotic. A function that mutates the state it is grading and returns without restoring it is the ordinary shape of a resource-handling bug』【原文】。skeptic 提示：作者自限审计对象仅 τ-bench（retail 30 任务+airline 50 任务+合成域），且方法『did not transfer to a second, independently implemented benchmark』（第三条摘要原文）；论文明确定性为 integration failure——“We report this as an integration failure and assign it as one ... and make no claim that the upstream runner inflates its own success rates”，94.3%→65.5% 是作者自建评分 harness 的口径，不能读作 τ-bench 官方 runner 数字造假；结论外推到 SRE-Marathon/AIOpsLab 类运维基准需另行验证。",
+      "topic": "Agent 评测基础设施实操",
+      "perspective": "skeptic",
+      "confidence": 0.8,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（arXiv 2610.16067v2 HTML 全文+export.arxiv.org 摘要 XML 存档 raw/01-04-arxiv-api.xml）; 数据源=webReader全文通道; 年份=2026（v2 2026-10-21）; dual_source=true; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-eval-04",
+      "text": "系统性审计显示主流 agent 基准普遍含可操纵（gameable）缺陷——7/10 存在 shortcut 或不可满足任务，Agentic Benchmark Checklist（ABC）是当前可操作的缓解方案，但本轮证据全部为摘要级：Daniel Kang 博客 AI Agent Benchmarks are Broken（danku.ai，本轮 503 抓取失败，宿主转述）『7/10 contain shortcuts or impossible/unsatisfiable tasks』『7/10 fail \"outcome validity\"』『8/10 fail to disclose known issues』，WebArena 基准有效性问题使测得错误率相对上升约 70%【摘要，宿主WebSearch转述】；底层论文 arXiv 2507.02825 摘要页（WebFetch 一手页面短引）『can lead to under- or overestimation of agents' performance by up to 100% in relative terms』『ABC reduces the performance overestimation by 33%』【原文】。skeptic 提示：danku.ai 原站本轮两个 URL 均返回 HTTP 503，10 基准审计比例（7/10、8/10）与 WebArena ~70% 相对错误率膨胀全部来自宿主 WebSearch 转述、未经全文逐字核对；2507.02825 摘要页本身不含 7/10 与 70% 数字（在正文表格中，本轮未抓全文）；升级为原文口径前必须回论文 Table 核对。另注：登记文件所写 danku.ai/agent-benchmarks-broken/ 路径不存在，实际文章路径为 /ai-agent-benchmarks-are-broken/。",
+      "topic": "Agent 评测基础设施实操",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（danku.ai 博客摘要转述+arXiv 2507.02825 摘要页短引）; 数据源=宿主WebSearch摘要; 年份=2025-2026; dual_source=true; same_underlying_survey=true（danku 博客与 2507.02825 为同一团队同一工作的博客版与论文版）; facet=counter）"
+    },
+    {
+      "id": "c-eval-05",
+      "text": "工程侧评测框架选型的共识口径是 trace 级（trajectory）与 outcome 双轨评估、确定性指标做 CI 门禁、LLM judge 做质量维度并以人工标签校准——但主流“五强对比”内容是厂商立场而非中立基准：MLflow 官方对比页『Shipping an AI agent without evaluation is like deploying code without tests.』『Trace-aware evaluation can identify the specific step where an agent went wrong, while output evaluation can only tell you that the final result was incorrect』『Most teams use deterministic metrics for basic correctness checks and LLM judges for higher-level quality assessment.』【原文】。skeptic 提示：该页为 MLflow 官方营销对比文并自评 top pick，对竞品限制（DeepEval 可视化需付费 Confident AI、Phoenix 无多轮、LangSmith 按席收费）陈述具体但选择性强调，连 LangSmith 65M+/mo 下载量都被其注脚主动贬损（“inflated because it is an automatic dependency of the langchain package”）——五框架对比无中立第三方验证，选型结论只能当厂商视角参考；与 c-eval-03/04 的“评分器本身会坏”合读：框架选型解决的是度量覆盖，不解决 oracle 正确性。",
+      "topic": "Agent 评测基础设施实操",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "（成立范围：样本=1 源（mlflow.org 对比页全文）; 数据源=webReader全文通道; 年份=2026; dual_source=false; same_underlying_survey=false; facet=evaluation）"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-eval-01",
+      "url": "https://github.com/microsoft/AIOpsLab",
+      "title": "microsoft/AIOpsLab — official repo README (framework usage, onboarding, problem structure; MLSys 2025 citation)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-eval-01",
+      "url": "https://zenodo.org/records/14590730",
+      "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems (Zenodo record, DOI 10.5281/zenodo.14590730, RE1/RE2/RE3)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-eval-02",
+      "url": "https://www.vals.ai/benchmarks/srebench",
+      "title": "SRE Bench Leaderboard and Methodology | Vals AI (software reverse engineering benchmark; Oct 14, 2026 page)",
+      "tier": 2
+    },
+    {
+      "claim_id": "c-eval-03",
+      "url": "https://arxiv.org/html/2610.16067v2",
+      "title": "When Agent Evaluation Becomes Unreliable: An Empirical Study of Oracle Failures and Configuration-Dependent Measurement in an LLM Agent Benchmark (v2, 2026-10-21)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-eval-03",
+      "url": "https://export.arxiv.org/api/query?id_list=2610.16067",
+      "title": "arXiv API abstract XML for 2610.16067 (archived at raw/01-04-arxiv-api.xml)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-eval-04",
+      "url": "https://danku.ai/ai-agent-benchmarks-are-broken/",
+      "title": "AI Agent Benchmarks are Broken – Daniel Kang blog (HTTP 503 this round; content via host WebSearch digest; registered path /agent-benchmarks-broken/ does not exist)",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-eval-04",
+      "url": "https://arxiv.org/abs/2507.02825",
+      "title": "Establishing Best Practices for Building Rigorous Agentic Benchmarks (ABC checklist; abstract page short quotes via WebFetch)",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-eval-05",
+      "url": "https://mlflow.org/top-5-agent-evaluation-frameworks",
+      "title": "Top 5 Agent Evaluation Tools in 2026 | MLflow (vendor comparison page, full text)",
+      "tier": 2
+    }
+  ],
+  "fetch_log": {
+    "fulltext_success_webReader": [
+      "raw/01-01.txt https://zenodo.org/records/14590730",
+      "raw/01-02.txt https://www.vals.ai/benchmarks/srebench",
+      "raw/01-03.txt https://github.com/microsoft/AIOpsLab",
+      "raw/01-04.txt https://arxiv.org/html/2610.16067v2",
+      "raw/01-06.txt https://mlflow.org/top-5-agent-evaluation-frameworks"
+    ],
+    "fulltext_success_other": [
+      "raw/01-04-arxiv-api.xml https://export.arxiv.org/api/query?id_list=2610.16067 (curl, abstract XML)"
+    ],
+    "failed_downgraded_to_websearch_digest": [
+      "raw/01-05.txt https://danku.ai/ai-agent-benchmarks-are-broken/ (HTTP 503; registered variant /agent-benchmarks-broken/ also 503/nonexistent; webReader network error)"
+    ]
+  },
+  "new_calibration_notes": [
+    "重点①核实结果：vals.ai “SRE Bench” = Software Reverse Engineering 基准（页面正文逐字确认），非站点可靠性工程；与 SRE-Marathon 撞名但不同任务域。GPT-6 Astra 56.87% 及口径分裂（OpenAI 自建 harness 99.2% pass@4 vs 公开榜 56.87%）仅宿主 WebSearch 摘要级，榜单数字未见于静态正文。",
+    "重点②核实结果：AIOpsLab 3 步 onboard 契约 + 问题 5 组件结构 + kind/Ansible/Terraform 三种部署路径（README 全文逐字）；RCAEval RE1/RE2/RE3 = 375/270/90 共 735 案例、11 故障类型、标注根因服务与指标，评测框架在 github.com/phamquiluan/RCAEval（Zenodo 全文逐字）。",
+    "重点③核实结果：oracle failure 实证坐实（4,194→2,883 passes，94.3%→65.5%，每 agent -24~-34pp 并翻转排序，arXiv 全文+API XML 双通道）；但作者自限单基准 τ-bench 且定性为 integration failure，不可引申为官方 runner 造假。danku.ai/ABC 的 7/10、8/10、WebArena 70% 全部摘要级，未过全文核对。",
+    "R5 口径保持：SRE-Marathon 41.3/100（arXiv 一手）本轮未重复抓取，维持 R5 结论。"
+  ]
+}

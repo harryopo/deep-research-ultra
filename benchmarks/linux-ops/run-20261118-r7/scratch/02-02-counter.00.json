@@ -1,0 +1,249 @@
+{
+  "query": "AIOps 落地失败 复盘 教训 反例",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+      "url": "https://cloud.tencent.com/developer/article/2712762",
+      "content": "Jul 20, 2026 · 很多运维团队陷入一个误区：认为AIOps就是接入大模型、搭一套监控系统，就能实现运维提效、解放人力。 实际上，AIOps落地从来不是简单的技术堆砌，而是运维流程、数据体系、模型适配、权限规范的全方位改造。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 56.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 落地失败 复盘 教训 反例"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+      "url": "https://bbs.huaweicloud.com/blogs/482441",
+      "content": "Jul 20, 2026 · 三、深度复盘：多数团队通用的AIOps落地深坑 结合本次失败项目和行业多个案例，我整理出四个运维团队最容易踩、危害最大的共性问题，也是AIOps落地成功率极低的核心原因，每一个坑都具备极强的普遍性，几乎所有新手团队都会中招。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 落地失败 复盘 教训 反例"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_智能化运维 (ai...",
+      "url": "https://zhuafan.blog.csdn.net/article/details/163054883",
+      "content": "Jul 20, 2026 · 本文结合我团队首次AIOps落地翻车的真实项目经历，复盘绝大多数团队都会踩的共性深坑，同时给出可直接落地的整改方案、实操代码和完整业务场景，帮大家避开智能化运维改造的无效试错。 一、首次AIOps落地完整业务场景（失败版）",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 落地失败 复盘 教训 反例"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_mb62bc1a7a0a5e...",
+      "url": "https://blog.51cto.com/u_15702012/14784623",
+      "content": "Jul 20, 2026 · 本文结合我团队首次AIOps落地翻车的真实项目经历，复盘绝大多数团队都会踩的共性深坑，同时给出可直接落地的整改方案、实操代码和完整业务场景，帮大家避开智能化运维改造的无效试错。 一、首次AIOps落地完整业务场景（失败版）",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 62.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.7,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 落地失败 复盘 教训 反例"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+      "url": "https://www.alixixi.com/wz/486516.html",
+      "content": "Jul 21, 2026 · 本文结合我团队首次AIOps落地失败的切身经历，复盘多数团队都会遇到的共性深坑，同时提供可执行的整改方案、实操代码和完整业务场景，帮助大家避开智能化运维改造中的无效试错。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 落地失败 复盘 教训 反例"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的同样坑",
+      "url": "https://www.111cn.net/new/639404.htm",
+      "content": "Jul 21, 2026 · 本文复盘AIOps落地失败共性原因，指出多数团队盲目堆砌技术、忽视数据治理和风控是主要坑点。 结合真实案例给出数据清洗、模型微调、双层风控等整改方案，帮助运维团队避开智能化改造误区，实现高效运维转型。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 65.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.8,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 落地失败 复盘 教训 反例"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 落地失败 复盘 教训 反例",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+        "evidence": [
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2712762",
+            "source_domain": "tencent.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 很多运维团队陷入一个误区：认为AIOps就是接入大模型、搭一套监控系统，就能实现运维提效、解放人力。 实际上，AIOps落地从来不是简单的技术堆砌，而是运维流程、数据体系、模型适配、权限规范的全方位改造。",
+            "reasoning": "",
+            "craap_score": 54.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://bbs.huaweicloud.com/blogs/482441",
+            "source_domain": "huaweicloud.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 三、深度复盘：多数团队通用的AIOps落地深坑 结合本次失败项目和行业多个案例，我整理出四个运维团队最容易踩、危害最大的共性问题，也是AIOps落地成功率极低的核心原因，每一个坑都具备极强的普遍性，几乎所有新手团队都会中招。",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuafan.blog.csdn.net/article/details/163054883",
+            "source_domain": "csdn.net",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_智能化运维 (ai...",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 本文结合我团队首次AIOps落地翻车的真实项目经历，复盘绝大多数团队都会踩的共性深坑，同时给出可直接落地的整改方案、实操代码和完整业务场景，帮大家避开智能化运维改造的无效试错。 一、首次AIOps落地完整业务场景（失败版）",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.51cto.com/u_15702012/14784623",
+            "source_domain": "51cto.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_mb62bc1a7a0a5e...",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 本文结合我团队首次AIOps落地翻车的真实项目经历，复盘绝大多数团队都会踩的共性深坑，同时给出可直接落地的整改方案、实操代码和完整业务场景，帮大家避开智能化运维改造的无效试错。 一、首次AIOps落地完整业务场景（失败版）",
+            "reasoning": "",
+            "craap_score": 56.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.alixixi.com/wz/486516.html",
+            "source_domain": "alixixi.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+            "source_author": "",
+            "quote": "Jul 21, 2026 · 本文结合我团队首次AIOps落地失败的切身经历，复盘多数团队都会遇到的共性深坑，同时提供可执行的整改方案、实操代码和完整业务场景，帮助大家避开智能化运维改造中的无效试错。",
+            "reasoning": "",
+            "craap_score": 57.8,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.111cn.net/new/639404.htm",
+            "source_domain": "111cn.net",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的同样坑",
+            "source_author": "",
+            "quote": "Jul 21, 2026 · 本文复盘AIOps落地失败共性原因，指出多数团队盲目堆砌技术、忽视数据治理和风控是主要坑点。 结合真实案例给出数据清洗、模型微调、双层风控等整改方案，帮助运维团队避开智能化改造误区，实现高效运维转型。",
+            "reasoning": "",
+            "craap_score": 57.8,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 4,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [],
+    "contradictions": [],
+    "total_results": 6,
+    "total_claims": 1,
+    "verification_rate": 1.0,
+    "created_at": "2026-11-18T23:57:09.271509"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

@@ -1,0 +1,7 @@
+baseline-report.md
+competitor-matrix.md
+plan.json
+plan_commands.json
+report_skeleton.md
+report-human-draft.md
+session.json

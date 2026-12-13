@@ -1,0 +1,816 @@
+{
+  "query": "agent 基准 泡沫 刷榜 质疑",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "2026年Agent基准测试全景解析：从能力画像到自建评测系统-CSDN博客",
+      "url": "https://blog.csdn.net/weixin_29062613/article/details/168411185",
+      "content": "Oct 18, 2026 · 本文系统解析2026年Agent基准测试演进趋势，涵盖任务导向、工具调用、长程规划及安全对齐四类主流基准；提出六维能力画像指标体系，强调过程指标与失败归因分析；详述自建评测系统的实操路径，包括任务集构建、运行器设计与自动评分（规则+LLM裁判）双 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 49.0,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "AI Agent评测基准的真相：为何刷榜容易、实战难 - 编程码农 | 编程技...",
+      "url": "https://www.onlythinking.com/post/2026-04-12-ai-ai-agent评测基准的真相为何刷榜容易实战难/",
+      "content": "Apr 12, 2026 · 当前AI Agent评测基准（如SWE-Bench、AgentBoard）存在数据污染、任务设计缺陷等问题，导致项目刷榜成绩与实际表现严重脱节。 本文深入分析评测基准的四大困境，探讨如何建立更可靠的AI编程Agent评估体系。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 50.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 53.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "2026年，AI Agent到底是风口还是泡沫？我测了20+款产品，说说我的判断",
+      "url": "https://zhuanlan.zhihu.com/p/2021666052174540934",
+      "content": "2026年Q1，AI Agent赛道融资额已经超过50亿美元。 这个数字，是2025年全年的3倍，是2024年的10倍。 红杉、a16z、高瓴都在押注。 创业公司如雨后春笋，今天上一个Agent框架，明天融资千万，后天就有人来问你要不要加…",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 36.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 34.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "终结\"原型陷阱\"：Agent评测工程化、持续回归与自动化基准实战-腾讯云...",
+      "url": "https://cloud.tencent.com/developer/article/2723117",
+      "content": "Aug 9, 2026 · Anthropic发布的《State of AI Agents in Production》报告显示，83%的企业Agent项目停留在POC（概念验证）阶段无法上线，其中61%的直接原因是\"无法建立可靠的评测体系\"——团队不知道Agent在什么条件下会犯错，不知道Prompt改动是变好了还是变差了，更不知道新版本上线后 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 36.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 48.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "Agent 能力评测——2026 年基准测试全景与模型真实能力画像Agent 能力评...",
+      "url": "https://juejin.cn/post/7692641228115410971",
+      "content": "Oct 4, 2026 · 3.2 从基准到部署的鸿沟 一篇 2026 年的综述批判性地分析了 15 个主要 Agent 基准，指出当前评测体系在成本效率、安全合规性、可维护性和工作流集成等部署关键维度上覆盖不足。 生产环境应该额外关注的五个指标： 真实输入分布上的任务完成率，而非测试集分布",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "AI Agent泡沫正在破裂？40%项目将取消的真相与三大幻象",
+      "url": "https://zhuanlan.zhihu.com/p/1969167255947436271",
+      "content": "市场对通用Agent的期待，是它能像一个人类超级员工一样，理解并执行任何复杂指令。 然而，现实是残酷的。 当前的AIAgent本质是“高级决策与执行函数”，它在明确边界和规则内表现出色，但无法胜任需要模糊判断和深层理解的开放式任务。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 36.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "Agent评测基准失效？2026年模型真实能力画像与选型指南-CSDN博客",
+      "url": "https://blog.csdn.net/weixin_29085151/article/details/168407547",
+      "content": "Oct 18, 2026 · 我见过最极端的案例是，某个模型在某个基准上的得分比第二名高出15分，但实际使用中，它在那个基准所声称擅长的任务类型上，表现还不如一个中等水平的开源模型。 后来有人扒出来，那个模型的训练数据里，包含了该基准的完整题目和标准答案的改写版本。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 36.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 47.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+      "content": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化。 一、最早的 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-01-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "agent（英语单词）_百度百科",
+      "url": "https://baike.baidu.com/item/agent/3345399",
+      "content": "agent（英语名词，音标 /ˈeɪdʒənt/，源自拉丁语 agere，意为“去做”）是横跨语言学、法学、化学与计算机科学的术语，汉语对应“智能 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+      "url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+      "content": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-08-05",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "Agent",
+      "url": "https://agent.360.com/",
+      "content": "提供一套以大模型作为核心控制器的一站式AI应用开发平台，集成了PlayBook工作流编排、API 工具插件、Memory记忆体、Prompt指 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "Agents Anywhere — 在桌面、手机和 Web 使用你的 AI Agent",
+      "url": "https://www.agents-anywhere.com/",
+      "content": "配置 Agent 与项目 配置所用 Agent 的账号与工作目录，创建会话，发送第一个任务。 跨设备访问 在手机、平板或 Web 登录同一服务 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "content": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"。技术的焦点正从训练更大的基础模型，转 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 75,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-08-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+      "url": "https://developer.volcengine.com/articles/7673072533139030067",
+      "content": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点。但不同产品成熟度差得挺 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-08-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+      "url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+      "content": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent？ 2025 年被业界称 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-09",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/agent",
+      "content": "Los Angeles is full of beautiful girls working as waitresses, hoping to be discovered by a movie agent. She has worked as an estate …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    },
+    {
+      "title": "agent是什么意思_agent的翻译_音标_读音_用法_例句_爱 ...",
+      "url": "https://www.iciba.com/word?w=agent",
+      "content": "But the most cutting-edge tool under development is the \"teachable agent\" —a computerized character who learns, tries, makes …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "agent 基准 泡沫 刷榜 质疑"
+    }
+  ],
+  "verification": {
+    "query": "agent 基准 泡沫 刷榜 质疑",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "2026年Agent基准测试全景解析：从能力画像到自建评测系统-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/weixin_29062613/article/details/168411185",
+            "source_domain": "csdn.net",
+            "source_title": "2026年Agent基准测试全景解析：从能力画像到自建评测系统-CSDN博客",
+            "source_author": "",
+            "quote": "Oct 18, 2026 · 本文系统解析2026年Agent基准测试演进趋势，涵盖任务导向、工具调用、长程规划及安全对齐四类主流基准；提出六维能力画像指标体系，强调过程指标与失败归因分析；详述自建评测系统的实操路径，包括任务集构建、运行器设计与自动评分（规则+LLM裁判）双 ...",
+            "reasoning": "",
+            "craap_score": 49.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_29062613/article/details/168411185",
+            "source_domain": "csdn.net",
+            "source_title": "2026年Agent基准测试全景解析：从能力画像到自建评测系统-CSDN博客",
+            "source_author": "",
+            "quote": "Oct 18, 2026 · 本文系统解析2026年Agent基准测试演进趋势，涵盖任务导向、工具调用、长程规划及安全对齐四类主流基准；提出六维能力画像指标体系，强调过程指标与失败归因分析；详述自建评测系统的实操路径，包括任务集构建、运行器设计与自动评分（规则+LLM裁判）双",
+            "reasoning": "",
+            "craap_score": 49.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.onlythinking.com/post/2026-04-12-ai-ai-agent评测基准的真相为何刷榜容易实战难/",
+            "source_domain": "onlythinking.com",
+            "source_title": "AI Agent评测基准的真相：为何刷榜容易、实战难 - 编程码农 | 编程技...",
+            "source_author": "",
+            "quote": "Apr 12, 2026 · 当前AI Agent评测基准（如SWE-Bench、AgentBoard）存在数据污染、任务设计缺陷等问题，导致项目刷榜成绩与实际表现严重脱节。 本文深入分析评测基准的四大困境，探讨如何建立更可靠的AI编程Agent评估体系。",
+            "reasoning": "",
+            "craap_score": 53.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2723117",
+            "source_domain": "tencent.com",
+            "source_title": "终结\"原型陷阱\"：Agent评测工程化、持续回归与自动化基准实战-腾讯云...",
+            "source_author": "",
+            "quote": "Aug 9, 2026 · Anthropic发布的《State of AI Agents in Production》报告显示，83%的企业Agent项目停留在POC（概念验证）阶段无法上线，其中61%的直接原因是\"无法建立可靠的评测体系\"——团队不知道Agent在什么条件下会犯错，不知道Prompt改动是变好了还是变差了，更不知道新版本上线后 ...",
+            "reasoning": "",
+            "craap_score": 48.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://cloud.tencent.com/developer/article/2723117",
+            "source_domain": "tencent.com",
+            "source_title": "终结\"原型陷阱\"：Agent评测工程化、持续回归与自动化基准实战-腾讯云...",
+            "source_author": "",
+            "quote": "Aug 9, 2026 · Anthropic发布的《State of AI Agents in Production》报告显示，83%的企业Agent项目停留在POC（概念验证）阶段无法上线，其中61%的直接原因是\"无法建立可靠的评测体系\"——团队不知道Agent在什么条件下会犯错，不知道Prompt改动是变好了还是变差了，更不知道新版本上线后",
+            "reasoning": "",
+            "craap_score": 48.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://juejin.cn/post/7692641228115410971",
+            "source_domain": "juejin.cn",
+            "source_title": "Agent 能力评测——2026 年基准测试全景与模型真实能力画像Agent 能力评...",
+            "source_author": "",
+            "quote": "Oct 4, 2026 · 3.2 从基准到部署的鸿沟 一篇 2026 年的综述批判性地分析了 15 个主要 Agent 基准，指出当前评测体系在成本效率、安全合规性、可维护性和工作流集成等部署关键维度上覆盖不足。 生产环境应该额外关注的五个指标： 真实输入分布上的任务完成率，而非测试集分布",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1969167255947436271",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent泡沫正在破裂？40%项目将取消的真相与三大幻象",
+            "source_author": "",
+            "quote": "市场对通用Agent的期待，是它能像一个人类超级员工一样，理解并执行任何复杂指令。 然而，现实是残酷的。 当前的AIAgent本质是“高级决策与执行函数”，它在明确边界和规则内表现出色，但无法胜任需要模糊判断和深层理解的开放式任务。",
+            "reasoning": "",
+            "craap_score": 33.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_29085151/article/details/168407547",
+            "source_domain": "csdn.net",
+            "source_title": "Agent评测基准失效？2026年模型真实能力画像与选型指南-CSDN博客",
+            "source_author": "",
+            "quote": "Oct 18, 2026 · 我见过最极端的案例是，某个模型在某个基准上的得分比第二名高出15分，但实际使用中，它在那个基准所声称擅长的任务类型上，表现还不如一个中等水平的开源模型。 后来有人扒出来，那个模型的训练数据里，包含了该基准的完整题目和标准答案的改写版本。",
+            "reasoning": "",
+            "craap_score": 47.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+            "source_domain": "zhihu.com",
+            "source_title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+            "source_author": "",
+            "quote": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化。 一、最早的 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-26"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+            "source_domain": "zhihu.com",
+            "source_title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+            "source_author": "",
+            "quote": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-26"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+            "source_author": "",
+            "quote": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-08-05"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+            "source_author": "",
+            "quote": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-08-05"
+          },
+          {
+            "source_url": "https://www.agents-anywhere.com/",
+            "source_domain": "agents-anywhere.com",
+            "source_title": "Agents Anywhere — 在桌面、手机和 Web 使用你的 AI Agent",
+            "source_author": "",
+            "quote": "配置 Agent 与项目 配置所用 Agent 的账号与工作目录，创建会话，发送第一个任务。 跨设备访问 在手机、平板或 Web 登录同一服务 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://github.com/datawhalechina/hello-agents",
+            "source_domain": "github.com",
+            "source_title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+            "source_author": "",
+            "quote": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-08-03"
+          },
+          {
+            "source_url": "https://developer.volcengine.com/articles/7673072533139030067",
+            "source_domain": "volcengine.com",
+            "source_title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+            "source_author": "",
+            "quote": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点。但不同产品成熟度差得挺 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-08-12"
+          },
+          {
+            "source_url": "https://developer.volcengine.com/articles/7673072533139030067",
+            "source_domain": "volcengine.com",
+            "source_title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+            "source_author": "",
+            "quote": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-08-12"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+            "source_domain": "csdn.net",
+            "source_title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+            "source_author": "",
+            "quote": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-09"
+          },
+          {
+            "source_url": "https://www.iciba.com/word?w=agent",
+            "source_domain": "iciba.com",
+            "source_title": "agent是什么意思_agent的翻译_音标_读音_用法_例句_爱 ...",
+            "source_author": "",
+            "quote": "But the most cutting-edge tool under development is the \"teachable agent\" —a computerized character who learns, tries, makes …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 13,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_4",
+        "statement": "2026年，AI Agent到底是风口还是泡沫？我测了20+款产品，说说我的判断",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2021666052174540934",
+            "source_domain": "zhihu.com",
+            "source_title": "2026年，AI Agent到底是风口还是泡沫？我测了20+款产品，说说我的判断",
+            "source_author": "",
+            "quote": "2026年Q1，AI Agent赛道融资额已经超过50亿美元。 这个数字，是2025年全年的3倍，是2024年的10倍。 红杉、a16z、高瓴都在押注。 创业公司如雨后春笋，今天上一个Agent框架，明天融资千万，后天就有人来问你要不要加…",
+            "reasoning": "",
+            "craap_score": 34.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "2026年Q1，AI Agent赛道融资额已经超过50亿美元",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2021666052174540934",
+            "source_domain": "zhihu.com",
+            "source_title": "2026年，AI Agent到底是风口还是泡沫？我测了20+款产品，说说我的判断",
+            "source_author": "",
+            "quote": "2026年Q1，AI Agent赛道融资额已经超过50亿美元",
+            "reasoning": "",
+            "craap_score": 34.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "这个数字，是2025年全年的3倍，是2024年的10倍",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2021666052174540934",
+            "source_domain": "zhihu.com",
+            "source_title": "2026年，AI Agent到底是风口还是泡沫？我测了20+款产品，说说我的判断",
+            "source_author": "",
+            "quote": "这个数字，是2025年全年的3倍，是2024年的10倍",
+            "reasoning": "",
+            "craap_score": 34.7,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_14",
+        "statement": "agent（英语单词）_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/agent/3345399",
+            "source_domain": "baidu.com",
+            "source_title": "agent（英语单词）_百度百科",
+            "source_author": "",
+            "quote": "agent（英语名词，音标 /ˈeɪdʒənt/，源自拉丁语 agere，意为“去做”）是横跨语言学、法学、化学与计算机科学的术语，汉语对应“智能 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "Agent",
+        "evidence": [
+          {
+            "source_url": "https://agent.360.com/",
+            "source_domain": "360.com",
+            "source_title": "Agent",
+            "source_author": "",
+            "quote": "提供一套以大模型作为核心控制器的一站式AI应用开发平台，集成了PlayBook工作流编排、API 工具插件、Memory记忆体、Prompt指 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/datawhalechina/hello-agents",
+            "source_domain": "github.com",
+            "source_title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+            "source_author": "",
+            "quote": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"。技术的焦点正从训练更大的基础模型，转 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-08-03"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_23",
+        "statement": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+            "source_domain": "csdn.net",
+            "source_title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+            "source_author": "",
+            "quote": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent？ 2025 年被业界称 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_25",
+        "statement": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+        "evidence": [
+          {
+            "source_url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/agent",
+            "source_domain": "cambridge.org",
+            "source_title": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+            "source_author": "",
+            "quote": "Los Angeles is full of beautiful girls working as waitresses, hoping to be discovered by a movie agent. She has worked as an estate …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 9,
+    "verification_rate": 0.11,
+    "created_at": "2026-11-15T12:50:26.131331"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        1
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        9
+      ]
+    ]
+  }
+}

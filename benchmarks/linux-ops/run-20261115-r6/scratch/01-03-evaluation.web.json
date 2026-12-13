@@ -1,0 +1,13 @@
+{
+  "slot": "01-03-evaluation",
+  "query": "AI agent evaluation framework comparison ops evals best practices selection",
+  "key_points": [
+    "MLflow 2026 五强对比：MLflow/DeepEval/Ragas/Arize Phoenix/LangSmith",
+    "方法论要点：trajectory 与 outcome 双指标、隐藏失败诊断、evals 映射生产失败类别",
+    "Cameron Wolfe：评测套件要反映真实 agent 用法"
+  ],
+  "sources": [
+    "https://mlflow.org/top-5-agent-evaluation-frameworks",
+    "https://cameronrwolfe.substack.com/p/agent-evals"
+  ]
+}

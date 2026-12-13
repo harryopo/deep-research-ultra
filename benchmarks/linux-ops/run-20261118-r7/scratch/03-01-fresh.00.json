@@ -1,0 +1,330 @@
+{
+  "query": "SRE Agent 产品 GA 最新发布",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Azure 站点可靠性工程 (SRE) 代理文档 | Microsoft Learn",
+      "url": "https://learn.microsoft.com/zh-cn/azure/sre-agent/",
+      "content": "Azure 站点可靠性工程 (SRE) 代理文档 Azure SRE 代理是一个由人工智能驱动的运营团队伙伴，帮助您提升运行时间、减少事故影响并减少运营负担。 它自动化分流，加速根源分析，并在你的 Azure 环境中运行受控的缓解措施。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 90,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 最新发布"
+    },
+    {
+      "title": "收藏！2026年国内外5款最火的AI SRE Agent工具（运维人必看）",
+      "url": "https://zhuanlan.zhihu.com/p/2036019194874024897",
+      "content": "如今， AI SRE Agent —— 一种能自主调查故障、定位根因、甚至自动修复的 智能体，正在成为破局的关键。 本文将从 “智能化水平、产品竞争力与场景适配性”等维度，全面梳理 2026 年国内外五款最具代表性的 AI SRE Agent 工具，为您选择合适的运维智能体提供参考。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 43.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 37.3,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 最新发布"
+    },
+    {
+      "title": "Azure SRE Agent documentation | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/sre-agent/",
+      "content": "Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs governed mitigations across your Azure environment.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 43.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 90,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 63.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 最新发布"
+    },
+    {
+      "title": "SRE Agent 选型指南：2026年企业级智能运维平台深度对比",
+      "url": "https://devpress.csdn.net/v1/article/detail/163663201",
+      "content": "Aug 11, 2026 · 本文将深入剖析 SRE Agent 选型的核心考量，并介绍嘉为蓝鲸智能体自治运维平台（Agentic Ops Platform）如何帮助企业构建真正能\"干活\"的 SRE Agent 体系。 二、企业运维面临的核心痛点：单点 AI 为何无法成为 SRE Agent？",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 49.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 最新发布"
+    },
+    {
+      "title": "Azure SRE Agent",
+      "url": "https://sre.azure.com/",
+      "content": "Complete guide for setting up automated incident response with Azure SRE Agents, including a sample Octopets application to test incident detection, diagnosis, and mitigation.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 43.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 49.8,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 最新发布"
+    },
+    {
+      "title": "Azure SRE 智能体 | Microsoft Azure - azure.microsoft.com",
+      "url": "https://azure.microsoft.com/zh-cn/products/sre-agent/",
+      "content": "通过 Azure SRE 智能体最大程度降低停机成本并缩短平均修复时间 (MTTR)。 在人工监督下，SRE 智能体可学习并帮助快速解决新出现的问题。 通过能够自动化执行监控、事件响应和根本原因分析的 SRE 智能体，优化云环境中的资源使用，减少浪费并降低运营成本。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 39.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 最新发布"
+    },
+    {
+      "title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+      "url": "https://juejin.cn/post/7672746776848793641",
+      "content": "Aug 12, 2026 · 嘉为蓝鲸智能体自治运维平台（Agentic Ops Platform）正是面向这一趋势打造的体系化方案，以智能体 PaaS 架构为核心，融合 Agent 开发、MCP 工具生态与丰富的一体化运维产品能力，通过 \"感知→诊断→决策→执行→验证\" 全链路智能体编排，助力企业运维从单点 AI ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 40.0,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 50.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "SRE Agent 产品 GA 最新发布"
+    }
+  ],
+  "verification": {
+    "query": "SRE Agent 产品 GA 最新发布",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Azure 站点可靠性工程 (SRE) 代理文档 | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/zh-cn/azure/sre-agent/",
+            "source_domain": "microsoft.com",
+            "source_title": "Azure 站点可靠性工程 (SRE) 代理文档 | Microsoft Learn",
+            "source_author": "",
+            "quote": "Azure 站点可靠性工程 (SRE) 代理文档 Azure SRE 代理是一个由人工智能驱动的运营团队伙伴，帮助您提升运行时间、减少事故影响并减少运营负担。 它自动化分流，加速根源分析，并在你的 Azure 环境中运行受控的缓解措施。",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://juejin.cn/post/7672746776848793641",
+            "source_domain": "juejin.cn",
+            "source_title": "SRE Agent 选型指南：2026 企业智能站点可靠性工程升级之路",
+            "source_author": "",
+            "quote": "Aug 12, 2026 · 嘉为蓝鲸智能体自治运维平台（Agentic Ops Platform）正是面向这一趋势打造的体系化方案，以智能体 PaaS 架构为核心，融合 Agent 开发、MCP 工具生态与丰富的一体化运维产品能力，通过 \"感知→诊断→决策→执行→验证\" 全链路智能体编排，助力企业运维从单点 AI ...",
+            "reasoning": "",
+            "craap_score": 50.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      },
+      {
+        "id": "claim_2",
+        "statement": "收藏！2026年国内外5款最火的AI SRE Agent工具（运维人必看）",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2036019194874024897",
+            "source_domain": "zhihu.com",
+            "source_title": "收藏！2026年国内外5款最火的AI SRE Agent工具（运维人必看）",
+            "source_author": "",
+            "quote": "如今， AI SRE Agent —— 一种能自主调查故障、定位根因、甚至自动修复的 智能体，正在成为破局的关键。 本文将从 “智能化水平、产品竞争力与场景适配性”等维度，全面梳理 2026 年国内外五款最具代表性的 AI SRE Agent 工具，为您选择合适的运维智能体提供参考。",
+            "reasoning": "",
+            "craap_score": 37.3,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://devpress.csdn.net/v1/article/detail/163663201",
+            "source_domain": "csdn.net",
+            "source_title": "SRE Agent 选型指南：2026年企业级智能运维平台深度对比",
+            "source_author": "",
+            "quote": "Aug 11, 2026 · 本文将深入剖析 SRE Agent 选型的核心考量，并介绍嘉为蓝鲸智能体自治运维平台（Agentic Ops Platform）如何帮助企业构建真正能\"干活\"的 SRE Agent 体系。 二、企业运维面临的核心痛点：单点 AI 为何无法成为 SRE Agent？",
+            "reasoning": "",
+            "craap_score": 49.5,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_3",
+        "statement": "Azure SRE Agent documentation | Microsoft Learn",
+        "evidence": [
+          {
+            "source_url": "https://learn.microsoft.com/en-us/azure/sre-agent/",
+            "source_domain": "microsoft.com",
+            "source_title": "Azure SRE Agent documentation | Microsoft Learn",
+            "source_author": "",
+            "quote": "Azure SRE Agent is an AI-powered operations teammate that helps you improve uptime, reduce incident impact, and cut operational toil. It automates triage, accelerates root cause analysis, and runs gov",
+            "reasoning": "",
+            "craap_score": 63.3,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_5",
+        "statement": "Azure SRE Agent",
+        "evidence": [
+          {
+            "source_url": "https://sre.azure.com/",
+            "source_domain": "azure.com",
+            "source_title": "Azure SRE Agent",
+            "source_author": "",
+            "quote": "Complete guide for setting up automated incident response with Azure SRE Agents, including a sample Octopets application to test incident detection, diagnosis, and mitigation.",
+            "reasoning": "",
+            "craap_score": 49.8,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_6",
+        "statement": "Azure SRE 智能体 | Microsoft Azure - azure.microsoft.com",
+        "evidence": [
+          {
+            "source_url": "https://azure.microsoft.com/zh-cn/products/sre-agent/",
+            "source_domain": "microsoft.com",
+            "source_title": "Azure SRE 智能体 | Microsoft Azure - azure.microsoft.com",
+            "source_author": "",
+            "quote": "通过 Azure SRE 智能体最大程度降低停机成本并缩短平均修复时间 (MTTR)。 在人工监督下，SRE 智能体可学习并帮助快速解决新出现的问题。 通过能够自动化执行监控、事件响应和根本原因分析的 SRE 智能体，优化云环境中的资源使用，减少浪费并降低运营成本。",
+            "reasoning": "",
+            "craap_score": 39.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 5,
+    "verification_rate": 0.4,
+    "created_at": "2026-11-18T23:57:28.800949"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 2,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "duckduckgo",
+        2
+      ]
+    ]
+  }
+}

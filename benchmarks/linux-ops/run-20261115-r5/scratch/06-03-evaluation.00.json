@@ -1,0 +1,271 @@
+{
+  "query": "agent 评测方法论 披露 复现",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "Agent Skill对照评测：从失败上线到可复现流程的完整方法论-CSDN博客",
+      "url": "https://blog.csdn.net/weixin_31499265/article/details/169116582",
+      "content": "Oct 25, 2026 · 这件事让我意识到一个很现实的问题： 给Agent装上Skill，结果真的变好了吗？ 这个问题不能靠感觉回答，得靠对照评测。 今天这篇文章，我就把这段时间做Agent Skill对照评测的完整方法论、踩过的坑、以及一套可复现的评测流程分享出来。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 64.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 57.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 评测方法论 披露 复现"
+    },
+    {
+      "title": "Agent评测方法论：从框架设计到落地实践的完整指南-CSDN博客",
+      "url": "https://blog.csdn.net/weixin_29054399/article/details/165669413",
+      "content": "Sep 16, 2026 · 文章浏览阅读7次。 评测是确保系统可靠性的关键环节，与传统模型评测不同，Agent评测关注的是模型、工具与循环决策组成的复合系统。 在实际工程中，仅靠演示用例验证远远不够，需要从任务完成度、鲁棒性、效率成本、安全合规等核心维度进行系统化评估。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 评测方法论 披露 复现"
+    },
+    {
+      "title": "AI Agent 评测的下半场：从方法论到落地实践第一章 Agent 评测方法论...",
+      "url": "https://juejin.cn/post/7628520551065681971",
+      "content": "Apr 14, 2026 · University of Adelaide 和 CSIRO Data61 在 2024 年提出了 EDDOps（Evaluation-Driven Development and Operations） 方法论，将评测定位为贯穿 Agent 整个生命周期的持续治理功能，而非开发末期的检查站（EDDOps: Evaluation-Driven Development and Operations of LLM Agents）。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 61.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 65.0,
+        "purpose": 60.0,
+        "total": 57.4,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 评测方法论 披露 复现"
+    },
+    {
+      "title": "Agent评估方法论：深度解密 AI Agent 评估体系 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1998542842180678006",
+      "content": "Jan 24, 2026 · 还在为 AI Agent 评测头疼？ Anthropic 工程师拆解核心方法论！ 涵盖编码、对话等多类 Agent 评测方案，教你选评分器、避坑，附从 0 搭建 roadmap，帮团队提前暴露问题、加速迭代，让 AI Agent 可靠上线～",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 39.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 评测方法论 披露 复现"
+    },
+    {
+      "title": "Anthropic Agent评测方法论精读：如何科学评估Agent能力",
+      "url": "https://www.cnblogs.com/32bin/p/22380540",
+      "content": "Aug 10, 2026 · 导语 Agent火了，但怎么评测Agent却成了难题。 普通大模型可以用客观题跑分，Agent是多步决策、工具调用、动态交互的系统，单一分数根本无法衡量其真实能力。 Anthropic公开的Agent评测方法论，系统地回答了\"如何科学评估智能体\"这个问题。 本文精读其核心设计 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 64.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 59.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 评测方法论 披露 复现"
+    },
+    {
+      "title": "Agent 评测：方法论与体系设计",
+      "url": "https://wiki.bytelighting.cn/sources/Agent记忆与评测/Agent-评测：方法论与体系设计",
+      "content": "Jul 6, 2026 · 工程化时要把 Trace 输出当作被测 Agent 的标准能力，而不是事后补救。 Trace 至少需要稳定记录工具名、入参、返回值、时间戳、耗时和错误；复杂 Agent 还应记录计划、检索、Guardrail等。 评测执行环境也要隔离，避免多个用例共享状态导致分数不可复现。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 52.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 53.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "agent 评测方法论 披露 复现"
+    }
+  ],
+  "verification": {
+    "query": "agent 评测方法论 披露 复现",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "Agent Skill对照评测：从失败上线到可复现流程的完整方法论-CSDN博客",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/weixin_31499265/article/details/169116582",
+            "source_domain": "csdn.net",
+            "source_title": "Agent Skill对照评测：从失败上线到可复现流程的完整方法论-CSDN博客",
+            "source_author": "",
+            "quote": "Oct 25, 2026 · 这件事让我意识到一个很现实的问题： 给Agent装上Skill，结果真的变好了吗？ 这个问题不能靠感觉回答，得靠对照评测。 今天这篇文章，我就把这段时间做Agent Skill对照评测的完整方法论、踩过的坑、以及一套可复现的评测流程分享出来。",
+            "reasoning": "",
+            "craap_score": 57.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/weixin_29054399/article/details/165669413",
+            "source_domain": "csdn.net",
+            "source_title": "Agent评测方法论：从框架设计到落地实践的完整指南-CSDN博客",
+            "source_author": "",
+            "quote": "Sep 16, 2026 · 文章浏览阅读7次。 评测是确保系统可靠性的关键环节，与传统模型评测不同，Agent评测关注的是模型、工具与循环决策组成的复合系统。 在实际工程中，仅靠演示用例验证远远不够，需要从任务完成度、鲁棒性、效率成本、安全合规等核心维度进行系统化评估。",
+            "reasoning": "",
+            "craap_score": 54.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://juejin.cn/post/7628520551065681971",
+            "source_domain": "juejin.cn",
+            "source_title": "AI Agent 评测的下半场：从方法论到落地实践第一章 Agent 评测方法论...",
+            "source_author": "",
+            "quote": "Apr 14, 2026 · University of Adelaide 和 CSIRO Data61 在 2024 年提出了 EDDOps（Evaluation-Driven Development and Operations） 方法论，将评测定位为贯穿 Agent 整个生命周期的持续治理功能，而非开发末期的检查站（EDDOps: Evaluation-Driven Development ",
+            "reasoning": "",
+            "craap_score": 57.4,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1998542842180678006",
+            "source_domain": "zhihu.com",
+            "source_title": "Agent评估方法论：深度解密 AI Agent 评估体系 - 知乎",
+            "source_author": "",
+            "quote": "Jan 24, 2026 · 还在为 AI Agent 评测头疼？ Anthropic 工程师拆解核心方法论！ 涵盖编码、对话等多类 Agent 评测方案，教你选评分器、避坑，附从 0 搭建 roadmap，帮团队提前暴露问题、加速迭代，让 AI Agent 可靠上线～",
+            "reasoning": "",
+            "craap_score": 39.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.cnblogs.com/32bin/p/22380540",
+            "source_domain": "cnblogs.com",
+            "source_title": "Anthropic Agent评测方法论精读：如何科学评估Agent能力",
+            "source_author": "",
+            "quote": "Aug 10, 2026 · 导语 Agent火了，但怎么评测Agent却成了难题。 普通大模型可以用客观题跑分，Agent是多步决策、工具调用、动态交互的系统，单一分数根本无法衡量其真实能力。 Anthropic公开的Agent评测方法论，系统地回答了\"如何科学评估智能体\"这个问题。 本文精读其核心设计 ...",
+            "reasoning": "",
+            "craap_score": 59.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://wiki.bytelighting.cn/sources/Agent记忆与评测/Agent-评测：方法论与体系设计",
+            "source_domain": "bytelighting.cn",
+            "source_title": "Agent 评测：方法论与体系设计",
+            "source_author": "",
+            "quote": "Jul 6, 2026 · 工程化时要把 Trace 输出当作被测 Agent 的标准能力，而不是事后补救。 Trace 至少需要稳定记录工具名、入参、返回值、时间戳、耗时和错误；复杂 Agent 还应记录计划、检索、Guardrail等。 评测执行环境也要隔离，避免多个用例共享状态导致分数不可复现。",
+            "reasoning": "",
+            "craap_score": 53.3,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 6,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_3",
+        "statement": "Sep 16, 2026 · 文章浏览阅读7次",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/weixin_29054399/article/details/165669413",
+            "source_domain": "csdn.net",
+            "source_title": "Agent评测方法论：从框架设计到落地实践的完整指南-CSDN博客",
+            "source_author": "",
+            "quote": "Sep 16, 2026 · 文章浏览阅读7次",
+            "reasoning": "",
+            "craap_score": 54.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 6,
+    "total_claims": 2,
+    "verification_rate": 0.5,
+    "created_at": "2026-11-15T12:50:31.056457"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

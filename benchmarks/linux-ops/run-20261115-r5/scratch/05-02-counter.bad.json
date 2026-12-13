@@ -1,0 +1,79 @@
+{
+  "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "时间序列异常检测建模指南 - 为异常检测准备数据 - 增量异常检测",
+      "url": "https://www.bing.com/aclick?ld=e8tuVwCuD7PuWeyjAKW63SkzVUCUx2H4L_X8fN6ahuVfaNkQXW29-Z6COE-QOqbaUdBvJpJFCeF4vOjon5Npf8W2Aeb9byLs0-QdNr2L1jL6i85TsgGMJbXl5zfITbvC9e-eHL9kAjIZvW8hW2gUpn6XiFxvOHsfgUXedyTVJBfFjf0J7FSYS6vK__moZ3DFThbCe6hfvbUhFfJkFMDkihbCbE06k&u=aHR0cHMlM2ElMmYlMmZwaXhlbC5ldmVyZXN0dGVjaC5uZXQlMmY4NjY0JTJmY3ElM2Zldl9zaWQlM2QxMCUyNmV2X2xuJTNkYW5vbWFseSUyNTIwZGV0ZWN0aW9uJTI2ZXZfbHR4JTNkJTI2ZXZfbHglM2Rrd2QtODIyNTkwNzM2Mzg5NDElM2Fsb2MtMzklMjZldl9jcnglM2Q4MjI1NzY0NDMyNTkzNyUyNmV2X210JTNkcCUyNmV2X2R2YyUzZGMlMjZldl9waHklM2QyMjgzMDUlMjZldl9sb2MlM2QlMjZldl9jeCUzZDUyNDIxOTY1OCUyNmV2X2F4JTNkMTMxNjExODMwMDY2NjMzOSUyNmV2X2VmaWQlM2Q5YWFiYWE0MGNiYWUxZTI4MWE5YWMwYjlmYzk2NTM5NiUzYUclM2FzJTI2dXJsJTNkaHR0cHMlMjUzQSUyNTJGJTI1MkZ3dzIubWF0aHdvcmtzLmNuJTI1MkZjYW1wYWlnbnMlMjUyRm9mZmVycyUyNTJGYW5vbWFseS1kZXRlY3Rpb24uaHRtbCUyNTNGZWZfaWQlMjUzRDlhYWJhYTQwY2JhZTFlMjgxYTlhYzBiOWZjOTY1Mzk2JTI1M0FHJTI1M0FzJTI1MjZzX2t3Y2lkJTI1M0RBTCE4NjY0ITEwITgyMjU3NjQ0MzI1OTM3ISEhITgyMjU5MDczNjM4OTQxISE1MjQyMTk2NTghMTMxNjExODMwMDY2NjMzOSUyNTI2c19laWQlMjUzRHBzbl8xMzE2MTE4MzAwNjY2MzM5JTI2bXNjbGtpZCUzZDlhYWJhYTQwY2JhZTFlMjgxYTlhYzBiOWZjOTY1Mzk2&rlid=9aabaa40cbae1e281a9ac0b9fc965396",
+      "content": "探索如何使用 MATLAB 识别数据中与预期行为不符的事件或模式。阅读指南。. 本指南侧重于时间序列数据。这类数据在工程应用中很普遍。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 35.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例"
+    }
+  ],
+  "verification": {
+    "query": "Agent 化运维产品动作与安全事件（2026 下半年增量） 失败 缺陷 批评 反例",
+    "verified_claims": [],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "时间序列异常检测建模指南 - 为异常检测准备数据 - 增量异常检测",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8tuVwCuD7PuWeyjAKW63SkzVUCUx2H4L_X8fN6ahuVfaNkQXW29-Z6COE-QOqbaUdBvJpJFCeF4vOjon5Npf8W2Aeb9byLs0-QdNr2L1jL6i85TsgGMJbXl5zfITbvC9e-eHL9kAjIZvW8hW2gUpn6XiFxvOHsfgUXedyTVJBfFjf0J7FSYS6vK__moZ3DFThbCe6hfvbUhFfJkFMDkihbCbE06k&u=aHR0cHMlM2ElMmYlMmZwaXhlbC5ldmVyZXN0dGVjaC5uZXQlMmY4NjY0JTJmY3ElM2Zldl9zaWQlM2QxMCUyNmV2X2xuJTNkYW5vbWFseSUyNTIwZGV0ZWN0aW9uJTI2ZXZfbHR4JTNkJTI2ZXZfbHglM2Rrd2QtODIyNTkwNzM2Mzg5NDElM2Fsb2MtMzklMjZldl9jcnglM2Q4MjI1NzY0NDMyNTkzNyUyNmV2X210JTNkcCUyNmV2X2R2YyUzZGMlMjZldl9waHklM2QyMjgzMDUlMjZldl9sb2MlM2QlMjZldl9jeCUzZDUyNDIxOTY1OCUyNmV2X2F4JTNkMTMxNjExODMwMDY2NjMzOSUyNmV2X2VmaWQlM2Q5YWFiYWE0MGNiYWUxZTI4MWE5YWMwYjlmYzk2NTM5NiUzYUclM2FzJTI2dXJsJTNkaHR0cHMlMjUzQSUyNTJGJTI1MkZ3dzIubWF0aHdvcmtzLmNuJTI1MkZjYW1wYWlnbnMlMjUyRm9mZmVycyUyNTJGYW5vbWFseS1kZXRlY3Rpb24uaHRtbCUyNTNGZWZfaWQlMjUzRDlhYWJhYTQwY2JhZTFlMjgxYTlhYzBiOWZjOTY1Mzk2JTI1M0FHJTI1M0FzJTI1MjZzX2t3Y2lkJTI1M0RBTCE4NjY0ITEwITgyMjU3NjQ0MzI1OTM3ISEhITgyMjU5MDczNjM4OTQxISE1MjQyMTk2NTghMTMxNjExODMwMDY2NjMzOSUyNTI2c19laWQlMjUzRHBzbl8xMzE2MTE4MzAwNjY2MzM5JTI2bXNjbGtpZCUzZDlhYWJhYTQwY2JhZTFlMjgxYTlhYzBiOWZjOTY1Mzk2&rlid=9aabaa40cbae1e281a9ac0b9fc965396",
+            "source_domain": "bing.com",
+            "source_title": "时间序列异常检测建模指南 - 为异常检测准备数据 - 增量异常检测",
+            "source_author": "",
+            "quote": "探索如何使用 MATLAB 识别数据中与预期行为不符的事件或模式。阅读指南。. 本指南侧重于时间序列数据。这类数据在工程应用中很普遍。",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 1,
+    "total_claims": 1,
+    "verification_rate": 0.0,
+    "created_at": "2026-11-15T12:38:17.646487"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 1,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "duckduckgo",
+        1
+      ]
+    ]
+  }
+}

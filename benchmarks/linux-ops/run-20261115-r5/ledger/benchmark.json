@@ -1,0 +1,108 @@
+{
+  "claims": [
+    {
+      "id": "c-bench-01",
+      "text": "SRE 运维 Agent 的实测天花板远低于宣传水位：SRE-Marathon 论文（arXiv 2609.33023 v1，2026-09-26，arXiv API 摘要全文）『Across three applications and about sixty faults per run, the best of 10 methods reaches only 41.3 out of 100. Agents often correlate and localize faults, but almost never complete repairs while the faults remain active.』【原文】；themoonlight 论文评述『现有的现场可靠性工程 (Site Reliability Engineering, SRE) 基准测试大多基于“片段式 (Episodic)”评估，即在干净环境中注入单一故障并要求模型处理。』【摘要，抓取被反爬拦截】。skeptic 提示：41.3/100 是出题方自定义 Marathon-Score（correlation/localization/repair 有序进度分）口径下的单篇 v1 结果，无独立复现；“几乎不能在故障活跃期内完成修复”说明长程持续运维与单事件问答基准不可同榜比较，41.3 不能直接换算成其他榜单百分位。",
+      "topic": "Agent 运维能力天花板与基准测评",
+      "perspective": "skeptic",
+      "confidence": 0.75,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（arXiv 官方摘要 XML + themoonlight 评述 snippet）; 数据源=arXiv API+snippet; 年份=2026-09; dual_source=true; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-bench-02",
+      "text": "Agent 基准高分存在系统性“背题”效应，公开榜单分数在全新任务上会塌方：onlythinking《AI Agent评测基准的真相：为何刷榜容易、实战难》（2026-04-12，全文）『2024 年的一项研究做了这样一个实验：用完全新的任务（从未出现在任何训练数据中）评估主流编程 Agent，结果平均准确率从公开榜单的 60-70% 暴跌至不到 20%。』【原文】；同文『OpenAI 和 Anthropic 各自构建了内部评测体系，题目对外部完全保密，模型无法针对性准备。这类评测虽然可信度高，但代价是无法被社区复现和迭代。』【原文】。skeptic 提示：该文是对 UC Berkeley RDI 文章《How We Broke Top AI Agent Benchmarks》的中文二手转述，60-70%→<20% 实验未附原始出处，应视为传闻级证据；“保密私有评测可信但不可复现”本身构成披露度悖论，两难未被作者正面解决。",
+      "topic": "Agent 运维能力天花板与基准测评",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "（成立范围：样本=1 源（onlythinking 个人博客全文，转述 Berkeley RDI）; 数据源=webReader全文通道; 年份=2026-04; dual_source=false; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-bench-03",
+      "text": "跨基准分数不可横向比较，且榜单暴涨曲线不能直接读成能力跃迁：掘金《Agent 能力评测——2026 年基准测试全景与模型真实能力画像》（2026-10-05，全文）『直接比较 WebArena 的 74.3% 和 OSWorld 的 66.3% 是没有意义的——它们测量的是完全不同的能力维度和环境拓扑。』【原文】；同文论及 CLI/终端类基准『即使在最强配置下，通用终端 Agent 距真正可靠完成现实工作仍有相当距离。』【原文】。skeptic 提示：文中同时给出 WebArena 15%→74.3%、Cybench 15%→93%、MLE-bench 17%→64.4% 的 18-24 个月暴涨曲线——对 skeptic 而言这既可能是真实能力提升，也可能是基准饱和与过拟合信号；文中 GPT-5.4 75.0%、Claude Opus 4.8 65.8% 等数字为二手汇总，未附原始 leaderboard 链接，TUA-Bench 65.8% 一项即为“最强配置”口径。",
+      "topic": "Agent 运维能力天花板与基准测评",
+      "perspective": "skeptic",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "（成立范围：样本=1 源（掘金技术社区全文，汇总 6 个基准的二手数字）; 数据源=webReader全文通道; 年份=2026-10; dual_source=false; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-bench-04",
+      "text": "“无法建立可靠评测体系”被引为企业 Agent 项目停在 POC 的首要原因：腾讯云开发者社区《终结“原型陷阱”：Agent评测工程化、持续回归与自动化基准实战》（2026-08-09，全文）『83%的企业Agent项目停留在POC（概念验证）阶段无法上线，其中61%的直接原因是“无法建立可靠的评测体系”——团队不知道Agent在什么条件下会犯错，不知道Prompt改动是变好了还是变差了，更不知道新版本上线后会不会引入隐性退化。』【原文】；同文另引『OpenAI内部测试报告泄露：即便是GPT-5级别的模型，在复杂ReAct任务中的端到端成功率也仅有47%，“Agent能力被严重高估”成为行业共识。』【原文】。skeptic 提示：83%/61% 是对 Anthropic《State of AI Agents in Production》的二手转引，原报告未核验；“内部报告泄露 47%”属传闻性论据且无出处；该文为厂商社区内容，后文推销自家评测工程方案，存在带货动机，数字不宜直接采信。",
+      "topic": "Agent 运维能力天花板与基准测评",
+      "perspective": "skeptic",
+      "confidence": 0.55,
+      "status": "pending",
+      "scope": "（成立范围：样本=1 源（腾讯云开发者社区全文，转引 Anthropic 报告）; 数据源=webReader全文通道; 年份=2026-08; dual_source=false; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-bench-05",
+      "text": "单一 Benchmark 分数被方法论解读文明确判定不能代表 Agent 真实能力：博客园《Anthropic Agent评测方法论精读：如何科学评估Agent能力》（2026-08-10，全文）『Agent是多步决策、工具调用、动态交互的系统，单一分数根本无法衡量其真实能力。』【原文】；同文对自动评分的约束『任何自动评测指标，都必须和人工评测做相关性校准。不校准的分数没有意义。』【原文】。skeptic 提示：该文是对 Anthropic 方法论的中文二次精读而非官方原文，六维度框架未附原始链接，属立场性转述；“单一分数无意义”与业界 leaderboard 实践存在张力，且“人工校准”本身成本高、不可扩展，作者未给出校准后分歧的量化容忍度。",
+      "topic": "Agent 运维能力天花板与基准测评",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "（成立范围：样本=1 源（博客园全文，转述 Anthropic 方法论）; 数据源=webReader全文通道; 年份=2026-08; dual_source=false; same_underlying_survey=false; facet=evaluation）"
+    },
+    {
+      "id": "c-bench-06",
+      "text": "基准/评测失效的工程根源是训练数据泄露与部署维度缺失，不同域来源在此互证：博客园同文指出评测集构建红线『确保评测任务没有出现在训练数据里。否则就是考背答案，不是考能力。』【原文】；掘金同文引 2026 年综述『一篇 2026 年的综述批判性地分析了 15 个主要 Agent 基准，指出当前评测体系在成本效率、安全合规性、可维护性和工作流集成等部署关键维度上覆盖不足。』【原文】。skeptic 提示：两文分属不同注册域（cnblogs.com / juejin.cn），但都是中文二手解读——cnblogs 引 Anthropic 口径、juejin 引不具名“2026 年综述”（15 个基准的原始文献未给出），只能互证“评测工程化/防泄露”是共识方向，不能互证任何具体数字；且两文引用的上游一手文献均未在本轮核验。",
+      "topic": "Agent 运维能力天花板与基准测评",
+      "perspective": "skeptic",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "（成立范围：样本=2 源（cnblogs.com 全文 + juejin.cn 全文，不同注册域）; 数据源=webReader全文通道; 年份=2026-08/2026-10; dual_source=true; same_underlying_survey=false; facet=evaluation）"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-bench-01",
+      "url": "https://arxiv.org/abs/2609.33023",
+      "title": "SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-bench-01",
+      "url": "https://www.themoonlight.io/zh/review/sre-marathon-a-continuous-change-driven-benchmark-for-autonomous-site-reliability-agents",
+      "title": "[论文评述] SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-bench-02",
+      "url": "https://www.onlythinking.com/post/2026-04-12-ai-ai-agent评测基准的真相为何刷榜容易实战难/",
+      "title": "AI Agent评测基准的真相：为何刷榜容易、实战难 - 编程码农",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-bench-03",
+      "url": "https://juejin.cn/post/7692641228115410971",
+      "title": "Agent 能力评测——2026 年基准测试全景与模型真实能力画像",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-bench-04",
+      "url": "https://cloud.tencent.com/developer/article/2723117",
+      "title": "终结“原型陷阱”：Agent评测工程化、持续回归与自动化基准实战",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-bench-05",
+      "url": "https://www.cnblogs.com/32bin/p/22380540",
+      "title": "Anthropic Agent评测方法论精读：如何科学评估Agent能力",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-bench-06",
+      "url": "https://www.cnblogs.com/32bin/p/22380540",
+      "title": "Anthropic Agent评测方法论精读：如何科学评估Agent能力",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-bench-06",
+      "url": "https://juejin.cn/post/7692641228115410971",
+      "title": "Agent 能力评测——2026 年基准测试全景与模型真实能力画像",
+      "tier": 3
+    }
+  ]
+}

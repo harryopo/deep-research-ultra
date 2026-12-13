@@ -1,0 +1,132 @@
+{
+  "claims": [
+    {
+      "id": "c-adoption-01",
+      "text": "AIOps 落地普遍采用分阶段渐进路径，起点是数据准备而非选模型，收尾是试点后再推广：CSDN《智能运维AIOps实战教程》『1. 数据准备：理清楚数据源→把采集工具部署好→搭建好清洗的流程；2. 算法构建：首先选关键的场景，然后配上算法，最后训练优化模型；3. 平台搭建：按照规模来选类型（开源轻量化或者企业级分布式），接着进行层间集成；4. 应用落地：先有试点的场景，然后开展用户培训，接着全面去推行，最后持续优化』【原文】；CSDN《AIOps落地避坑指南》给出带时间轴的三阶段版本并主张先规则后深度学习『第一阶段（0-3个月）：基于阈值的规则引擎 + 统计异常检测（3-sigma、IQR）。验证数据管道和告警收敛的基本逻辑。』『第三阶段（6-12个月）：基于业务需求引入深度学习模型（如LSTM用于时序异常检测，GNN用于故障传播分析）。』【原文】。practitioner 提示：两篇均为 CSDN 个人博客经验总结（同一注册域 csdn.net，不构成独立双源互证），阶段划分是作者建议而非行业标准；避坑指南明确“在验证简单模型有效性之前，禁止引入深度学习方案”，与很多团队上来就接大模型的做法相反。",
+      "topic": "AIOps 落地成本与路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个中文技术社区全文源（CSDN实战教程2026-03、CSDN避坑指南2026-07）; 数据源=webReader全文通道; 年份=2026; dual_source=false; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-adoption-02",
+      "text": "自建与采购商业 AIOps 产品的成本结构完全不同：自建交付慢但长期 TCO 更低、依赖团队 MLOps 能力，商业产品开箱即用但定价不透明需询价：CSDN《AIOps落地避坑指南》『自建方案的首次交付周期约4-6个月，采购方案约1-2个月。但自建方案的12个月TCO通常比采购方案低30%-50%，前提是团队具备MLOps能力』【原文】；Dynatrace 官方中文平台页全文未列出任何价格数字，仅转述第三方评价其定价『在日志管理、数据驱动自动化与修复、定价灵活性与透明度等 17 项评估标准中均获最高分』【原文】。practitioner 提示：TCO 对比数字出自个人博客、无第三方审计佐证；“定价灵活性获最高分”是 Forrester 评奖措辞而非报价，主流商业 AIOps 平台（Dynatrace 等）官网均不公布 $/主机/小时 或年费标价，预算须走销售询价，且黑盒产品在根因分析场景易引发信任问题（原文同篇亦指出其“黑盒特性在根因分析场景下极易引发信任危机”）。",
+      "topic": "AIOps 落地成本与路径",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个源（CSDN避坑指南2026-07全文 + Dynatrace官方平台页2026-11全文，后者仅佐证“官方渠道无标价”这一观察而非具体数字）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=data）"
+    },
+    {
+      "id": "c-adoption-03",
+      "text": "AIOps 投入以人力为大头（约50%），且初始构建成本高、回报是长期人力节省：CSDN《AIOps落地避坑指南》『AIOps的投入包括：基础设施成本（GPU推理资源，约占30%）、人力成本（约占50%）、工具/平台成本（约占20%）』【原文】；华为官方百科《什么是AIOps》承认前期投入高但主张长期划算『虽然初始构建和开发AIOps系统成本较高，但一旦投入使用，可节省大量维护人力』【原文】。practitioner 提示：成本占比（30/50/20）为博主给出的经验配比、非统计调查；华为是 AIOps 方案卖家（iMaster NCE），其“长期性价比更高”论述带天然卖方立场，且该页同样没有任何具体价格数字；数据工程投入占 60%-70%、初期需 1-2 名运维做 3 个月标注（同篇建议）应计入预算。",
+      "topic": "AIOps 落地成本与路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个不同注册域源（CSDN避坑指南2026-07全文 + 华为官方百科页2024发布/2026-06修改全文）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-adoption-04",
+      "text": "AIOps 首轮落地失败是普遍现象，约六成项目不达预期：腾讯云开发者社区《AIOps 落地失败复盘》（运维八年从业者自述）『在我参与和走访的十余家家企业AIOps落地项目中，超过60%的团队第一轮智能化改造都以失败告终』【原文】；CSDN《AIOps落地避坑指南》转引『根据Gartner 2025年AIOps市场调研数据，超过60%的AIOps项目在落地后的18个月内未能达到预期ROI』【原文】。practitioner 提示：两个 60% 口径不同——前者是博主个人走访的一手观察（“第一轮改造失败”），后者声称转引 Gartner 但原始报告无法在本次检索中核实（“18个月内未达ROI”），且两文疑似同一内容农场生态（腾讯云文与 CSDN 另一文同标题同日发布），60% 只能当作“失败常见”的量级提示，不可当作精确统计引用。",
+      "topic": "AIOps 落地成本与路径",
+      "perspective": "practitioner",
+      "confidence": 0.6,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个不同注册域源（腾讯云开发者社区2026-07-20全文 + CSDN避坑指南2026-07-12全文）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=counter）"
+    },
+    {
+      "id": "c-adoption-05",
+      "text": "中小企业可行路径是用轻量开源栈围绕 1-2 个最小场景切入，而非买大平台：CSDN《智能运维AIOps实战教程》给出 3 人团队最小方案『1. 核心场景：告警降噪+日志智能检索』『2. 技术栈组合：ELK+Prometheus+Python脚本』并在工具对比表中明确『中小企业选Prometheus（部署简单）』【原文】；CSDN《从概念到落地：2026年AIOps实战观察与思考》指出门槛正在下降『随着SaaS化的AIOps产品成熟，不用自己建团队也能用得起智能运维』【原文】。practitioner 提示：三篇均出自 CSDN 同一注册域、无独立第二域佐证；“某电商创业公司（50人规模）订单故障自愈、恢复从15分钟缩短到30秒”为该教程中的未署名案例，数字可信度有限；SaaS 化降门槛是博主预判而非已验证事实。",
+      "topic": "AIOps 落地成本与路径",
+      "perspective": "practitioner",
+      "confidence": 0.65,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个同域源（CSDN实战教程2026-03全文 + CSDN 2026实战观察2026-07全文）; 数据源=webReader全文通道; 年份=2026; dual_source=false; same_underlying_survey=false; facet=fact）"
+    },
+    {
+      "id": "c-adoption-06",
+      "text": "大模型推理的持续 Token 成本与硬件开销是 AIOps 隐性成本主坑，最佳实践是“规则算法处理简单场景、大模型只接复杂场景”的分层处理：CSDN《从概念到落地：2026年AIOps实战观察与思考》『大模型推理是要花钱的，尤其是多智能体的模式，一次排查可能要调用好几次模型，Token消耗哗哗的。如果每天告警几万条，每条都让大模型分析一遍，那个账单会很好看』【原文】；腾讯云开发者社区《AIOps 落地失败复盘》复盘选型踩坑『绝大多数中小团队落地AIOps都存在这个问题，盲目堆砌高端模型和硬件，不结合自身业务场景做轻量化适配』【原文】（其团队为支撑百亿级模型额外升级服务器，违背降本初衷；改用 7B 量化模型+LoRA 微调后普通 16G 显存服务器即可部署）。practitioner 提示：两文观点一致且相互独立（不同注册域），但“分层处理”的比例（规则扛80%）是作者经验值；落地前应按自家告警量测算 Token 账单，避免“每条告警都过大模型”。",
+      "topic": "AIOps 落地成本与路径",
+      "perspective": "practitioner",
+      "confidence": 0.7,
+      "status": "pending",
+      "scope": "（成立范围：样本=2个不同注册域源（CSDN 2026实战观察2026-07全文 + 腾讯云开发者社区2026-07-20全文）; 数据源=webReader全文通道; 年份=2026; dual_source=true; same_underlying_survey=false; facet=fresh）"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "c-adoption-03",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+      "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-02",
+      "url": "https://www.dynatrace.com/cn/platform/aiops/",
+      "title": "AIOps（用于 IT 运维的人工智能） - Dynatrace 官方平台页",
+      "tier": 1
+    },
+    {
+      "claim_id": "c-adoption-01",
+      "url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+      "title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践从入门到精通",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-01",
+      "url": "https://blog.csdn.net/qwe0iop0/article/details/162815073",
+      "title": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败模式",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-02",
+      "url": "https://blog.csdn.net/qwe0iop0/article/details/162815073",
+      "title": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败模式",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-03",
+      "url": "https://blog.csdn.net/qwe0iop0/article/details/162815073",
+      "title": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败模式",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-04",
+      "url": "https://blog.csdn.net/qwe0iop0/article/details/162815073",
+      "title": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败模式",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-04",
+      "url": "https://developer.cloud.tencent.com/article/2712762",
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑 - 腾讯云开发者社区",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-06",
+      "url": "https://developer.cloud.tencent.com/article/2712762",
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑 - 腾讯云开发者社区",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-05",
+      "url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+      "title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践从入门到精通",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-05",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "title": "从概念到落地：2026年AIOps实战观察与思考",
+      "tier": 3
+    },
+    {
+      "claim_id": "c-adoption-06",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "title": "从概念到落地：2026年AIOps实战观察与思考",
+      "tier": 3
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "GitHub - lihaiya/FreeAiOps: 专注在智能运维、自动化运维、Zabbix、P...",
+      "url": "https://github.com/lihaiya/FreeAiOps",
+      "content": "专注在智能运维、自动化运维、Zabbix、Prometheus、Grafana、Nagios、ELK Stack（Elasticsearch、Logstash、Kibana）、Graylog、Ansible、SaltStack、Puppet、Chef、Terraform、Docker、Kubernetes、OpenShift、Jenkins、MySQL、PostgreSQL、MariaDB、Redis、MongoDB、InfluxDB、Ceph、MinIO，RabbitMQ、Kafka、NATS、Apache ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 56.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta"
+    },
+    {
+      "title": "如何构建企业级智能运维平台：Keep开源AIOps架构深度解析-CSDN博客",
+      "url": "https://blog.csdn.net/gitblog_00167/article/details/162171993",
+      "content": "Jun 21, 2026 · Keep正是填补了这一关键空白，成为首个真正意义上的开源AIOps平台。 \"我们的目标是将AIOps民主化，让各种规模的团队都能受益于智能运维技术。 \" —— Keep设计哲学 与传统的企业级AIOps工具不同，Keep采用了\"后LLM时代\"的设计理念。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta"
+    },
+    {
+      "title": "Keep：开源告警聚合与 AIOps 平台 - CSDN博客",
+      "url": "https://blog.csdn.net/gitblog_00788/article/details/156038644",
+      "content": "Sep 13, 2026 · Keep是一个开源AIOps平台，专注于告警聚合、降噪、智能路由与事件关联。 支持Prometheus、Datadog等100+监控数据源接入，提供基于CEL的告警过滤、自定义指纹去重、YAML驱动的自动化工作流引擎，并集成OpenAI、DeepSeek等AI后端实现告警富化与Transformer驱动的告警-事件 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.6,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 54.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta"
+    },
+    {
+      "title": "SRE / AIOps / 智能运维开源项目完全汇总 - GitHub",
+      "url": "https://github.com/fadewalk/awesome-sre-aiops",
+      "content": "Jul 9, 2026 · 整理时间：2026年7月 本文档汇总了国内外各大互联网公司及开源社区在SRE智能体、AIOps、AI原生监控、自动化运维等领域的主流开源项目，涵盖项目地址、核心特点、优缺点及适用场景。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 42.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 80,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 70.5,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta"
+    },
+    {
+      "title": "Keep - Open-source AIOps platform",
+      "url": "https://www.keephq.dev/",
+      "content": "Keep, the open-source AIOps and alert management platform, seamlessly integrates with your existing monitoring, incident response, ticketing, source control, change management, and CMDB systems.",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 42.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 51.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta"
+    },
+    {
+      "title": "从告警混乱到智能运维：AIOps工具Keep的全面落地指南",
+      "url": "https://zhuanlan.zhihu.com/p/1961382113916982440",
+      "content": "直到我发现了Keep——这款开源的 AIOps 平台，才真正解决了这些痛点。 它不仅能把所有工具的告警集中到一个界面，还能通过 自动化工作流 减少重复操作，甚至结合AI帮我筛选关键问题。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 47.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 37.5,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta"
+    },
+    {
+      "title": "Keep开源AIOps平台：如何构建智能化的运维数字哨兵系统",
+      "url": "https://devpress.csdn.net/v1/article/detail/162171874",
+      "content": "Jun 21, 2026 · 但当数十个哨兵同时呼喊时，运维团队往往会陷入\"警报疲劳\"的困境。 Keep正是为了解决这一痛点而生的开源AIOps平台，它将分散的监控信号转化为有意义的行动指令，让运维工作从被动响应转变为主动管理。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 54.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.0,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta"
+    }
+  ],
+  "verification": {
+    "query": "开源 AIOps 栈 Prometheus Keep SigNoz Robusta",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "GitHub - lihaiya/FreeAiOps: 专注在智能运维、自动化运维、Zabbix、P...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/lihaiya/FreeAiOps",
+            "source_domain": "github.com",
+            "source_title": "GitHub - lihaiya/FreeAiOps: 专注在智能运维、自动化运维、Zabbix、P...",
+            "source_author": "",
+            "quote": "专注在智能运维、自动化运维、Zabbix、Prometheus、Grafana、Nagios、ELK Stack（Elasticsearch、Logstash、Kibana）、Graylog、Ansible、SaltStack、Puppet、Chef、Terraform、Docker、Kubernetes、OpenShift、Jenkins、MySQL、PostgreSQL、MariaDB、Red",
+            "reasoning": "",
+            "craap_score": 56.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/gitblog_00167/article/details/162171993",
+            "source_domain": "csdn.net",
+            "source_title": "如何构建企业级智能运维平台：Keep开源AIOps架构深度解析-CSDN博客",
+            "source_author": "",
+            "quote": "Jun 21, 2026 · Keep正是填补了这一关键空白，成为首个真正意义上的开源AIOps平台。 \"我们的目标是将AIOps民主化，让各种规模的团队都能受益于智能运维技术。 \" —— Keep设计哲学 与传统的企业级AIOps工具不同，Keep采用了\"后LLM时代\"的设计理念。",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/gitblog_00788/article/details/156038644",
+            "source_domain": "csdn.net",
+            "source_title": "Keep：开源告警聚合与 AIOps 平台 - CSDN博客",
+            "source_author": "",
+            "quote": "Sep 13, 2026 · Keep是一个开源AIOps平台，专注于告警聚合、降噪、智能路由与事件关联。 支持Prometheus、Datadog等100+监控数据源接入，提供基于CEL的告警过滤、自定义指纹去重、YAML驱动的自动化工作流引擎，并集成OpenAI、DeepSeek等AI后端实现告警富化与Transformer驱动的告警-事件 ...",
+            "reasoning": "",
+            "craap_score": 54.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://github.com/fadewalk/awesome-sre-aiops",
+            "source_domain": "github.com",
+            "source_title": "SRE / AIOps / 智能运维开源项目完全汇总 - GitHub",
+            "source_author": "",
+            "quote": "Jul 9, 2026 · 整理时间：2026年7月 本文档汇总了国内外各大互联网公司及开源社区在SRE智能体、AIOps、AI原生监控、自动化运维等领域的主流开源项目，涵盖项目地址、核心特点、优缺点及适用场景。",
+            "reasoning": "",
+            "craap_score": 70.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://github.com/fadewalk/awesome-sre-aiops",
+            "source_domain": "github.com",
+            "source_title": "SRE / AIOps / 智能运维开源项目完全汇总 - GitHub",
+            "source_author": "",
+            "quote": "Jul 9, 2026 · 整理时间：2026年7月 本文档汇总了国内外各大互联网公司及开源社区在SRE智能体、AIOps、AI原生监控、自动化运维等领域的主流开源项目，涵盖项目地址、核心特点、优缺点及适用场景",
+            "reasoning": "",
+            "craap_score": 70.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1961382113916982440",
+            "source_domain": "zhihu.com",
+            "source_title": "从告警混乱到智能运维：AIOps工具Keep的全面落地指南",
+            "source_author": "",
+            "quote": "直到我发现了Keep——这款开源的 AIOps 平台，才真正解决了这些痛点。 它不仅能把所有工具的告警集中到一个界面，还能通过 自动化工作流 减少重复操作，甚至结合AI帮我筛选关键问题。",
+            "reasoning": "",
+            "craap_score": 37.5,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://devpress.csdn.net/v1/article/detail/162171874",
+            "source_domain": "csdn.net",
+            "source_title": "Keep开源AIOps平台：如何构建智能化的运维数字哨兵系统",
+            "source_author": "",
+            "quote": "Jun 21, 2026 · 但当数十个哨兵同时呼喊时，运维团队往往会陷入\"警报疲劳\"的困境。 Keep正是为了解决这一痛点而生的开源AIOps平台，它将分散的监控信号转化为有意义的行动指令，让运维工作从被动响应转变为主动管理。",
+            "reasoning": "",
+            "craap_score": 54.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 6,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_6",
+        "statement": "Keep - Open-source AIOps platform",
+        "evidence": [
+          {
+            "source_url": "https://www.keephq.dev/",
+            "source_domain": "keephq.dev",
+            "source_title": "Keep - Open-source AIOps platform",
+            "source_author": "",
+            "quote": "Keep, the open-source AIOps and alert management platform, seamlessly integrates with your existing monitoring, incident response, ticketing, source control, change management, and CMDB systems.",
+            "reasoning": "",
+            "craap_score": 51.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 7,
+    "total_claims": 2,
+    "verification_rate": 0.5,
+    "created_at": "2026-11-18T23:56:32.907457"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo"
+  ],
+  "language_note": {
+    "triggered": false,
+    "query_cjk": true,
+    "unrated": 0,
+    "foreign_corpus": [],
+    "same_script_corpus": []
+  }
+}

@@ -1,0 +1,24 @@
+URL: https://www.ibm.com/reports/data-breach
+Title: Cost of a Data Breach Report 2026 | IBM
+Fetched: 2026-11-15 via webReader (return_format=text)
+Note: 落地页正文仅含推广要点，未含 63%/37% 等统计数字；数字经宿主 WebSearch 摘要补位（IBM Think 页 https://www.ibm.com/think/insights/data-matters/cost-of-a-data-breach ），claim 中标注为摘要。
+
+Page content (as fetched):
+
+### Secure and control agentic identities
+
+As AI agents proliferate, security teams must transform identity access and control to secure agentic identities. They must ensure that AI agents operate safely through dynamic, identity-based access controls, tightly scoped permissions continuously enforced at runtime, human attribution and auditability.
+
+### Elevate AI data security practices
+
+Implement strong data security fundamentals: data discovery, classification, real-time monitoring, threat response and achieve compliance simplification. Leverage AI and data security to protect data integrity and avoid compromise. These measures are essential as AI becomes both a threat vector and a security tool.
+
+### Manage and secure AI systems anywhere
+
+As organizations scale AI across platforms, cloud and ecosystems, they can lose control over how models operate—and how data is transformed and accessed. To retain control, organizations should strengthen app, data and machine-agent security and ensure that cloud workloads are configured and monitored.
+
+### Prepare for post-quantum threats
+
+Gaps in encryption and cryptography management expose organizations to risk. To manage cryptography in the quantum era, organizations should transition to post-quantum encryption algorithms and modernize security practices by discovering cryptography in their environments, analyzing vulnerabilities and remediating risks.
+
+Metadata: title "Cost of a Data Breach Report 2026 | IBM"; description "IBM's global Cost of a Data Breach Report 2026 provides up-to-date insights into cybersecurity data breaches and their financial impacts on organizations."

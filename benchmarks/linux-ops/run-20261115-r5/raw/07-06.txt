@@ -1,0 +1,46 @@
+URL: https://artificialintelligenceact.eu/article/99/
+TITLE: Article 99: Penalties | EU Artificial Intelligence Act (EU AI Act Explorer, Future of Life Institute 项目；条文原文镜像，页面注记 Article 99 于 2025-08-02 生效 per Article 113(b)；含 Digital Omnibus 修订后的 6a 条 SMC 段)
+
+正文（webReader 全文提取；页面内嵌术语弹窗注释混入正文处以下方干净引文为准）：
+
+Comes into force 2 August 2025, according to Article 113(b)
+
+1.
+In accordance with the terms and conditions laid down in this Regulation, Member States shall lay down the rules on penalties and other enforcement measures, which may also include administrative fines, warnings and non-monetary measures, applicable to any infringement of this Regulation by operators, and shall take all measures necessary to ensure that they are properly and effectively implemented, thereby taking into account the guidelines issued by the Commission pursuant to Article 96. The penalties provided for shall be effective, proportionate and dissuasive. The Member States shall take into account the interests of SMEs, including start-ups, and SMCs, and their economic viability when imposing penalties.
+
+2.
+The Member States shall, without delay and at the latest by the date of entry into application, notify the Commission of the rules on penalties and of other enforcement measures referred to in paragraph 1, and shall notify it, without delay, of any subsequent amendment to them.
+
+3.
+Non-compliance with the prohibition of the AI practices referred to in Article 5 [页面内嵌术语注释，略] to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.
+
+4.
+Non-compliance with any of the following provisions related to operators or notified bodies, other than those laid down in Articles 5, shall be subject [页面内嵌术语注释，略] to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher:
+(a) obligations of providers pursuant to Article 16;
+(b) obligations of authorised representatives pursuant to Article 22;
+(c) obligations of importers pursuant to Article 23;
+(d) obligations of distributors pursuant to Article 24;
+(da) obligations of providers and operators pursuant to Article 25(2) and (4)
+(e) obligations of deployers pursuant to Article 26;
+(f) requirements and obligations of notified bodies pursuant to Article 31, Article 33(1), (3) and (4) or Article 34;
+(g) transparency obligations for providers and deployers pursuant to Article 50.
+
+5.
+The supply of incorrect, incomplete or misleading information to notified bodies or national competent authorities in reply to a request shall be subject [页面内嵌术语注释，略] to administrative fines of up to EUR 7 500 000 or, if the offender is an undertaking, up to 1 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.
+
+6.
+In the case of SMEs, including start-ups, each fine referred to in this Article shall be up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever thereof is lower.
+
+6a.
+In the case of SMCs, each fine referred to in paragraphs 4 and 5 shall be up to the percentages or amount referred therein, whichever is lower.
+
+7.
+When deciding whether to impose an administrative fine and when deciding on the amount of the administrative fine in each individual case, all relevant circumstances of the specific situation shall be taken into account and, as appropriate, regard shall be given to the following: (a) the nature, gravity and duration of the infringement and of its consequences, [...] (d) the size, the annual turnover and market share of the operator committing the infringement; (e) any other aggravating or mitigating factor applicable to the circumstances of the case, such as financial benefits gained, or losses avoided, directly or indirectly, from the infringement; (f) the degree of cooperation with the national competent authorities, in order to remedy the infringement and mitigate the possible adverse effects of the affected persons; [...]
+
+8.
+Each Member State shall lay down rules on to what extent administrative fines may be imposed on public authorities and bodies established in that Member State.
+
+11.
+Member States shall, on an annual basis, report to the Commission about the administrative fines they have issued during that year, in accordance with this Article, and about any related litigation or judicial proceedings.
+
+【提取者注】原页面第 3/4/5 段中 "shall be subject" 与 "to administrative fines" 之间被站点内嵌术语弹窗注释（"subject for the purpose of real-world testing, means a natural person who participates in testing in real-world conditions Article 3(58)"）打断，上文以 [页面内嵌术语注释，略] 标示；金额句 "administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher." 为页面逐字原文。

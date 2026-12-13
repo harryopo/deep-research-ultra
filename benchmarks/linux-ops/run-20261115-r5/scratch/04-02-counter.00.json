@@ -1,0 +1,805 @@
+{
+  "query": "AIOps 采购 失败 坑 中小企业",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败...",
+      "url": "https://blog.csdn.net/qwe0iop0/article/details/162815073",
+      "content": "Jul 12, 2026 · AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败模式 一、AIOps的\"期望鸿沟\"：为什么大多数 项目 在第一年就失败了 根据Gartner 2025年AIOps市场调研数据，超过60%的AIOps项目在落地后的18个月内未能达到预期ROI。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 37.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 75.0,
+        "total": 49.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_智能化运维 (ai...",
+      "url": "https://blog.csdn.net/q7w8e9r4/article/details/163054883",
+      "content": "Jul 20, 2026 · 二、AIOps落地核心流程（初代失败架构） 为了方便大家对照自查，我把初代失败版本的完整落地流程梳理如下，这也是目前市面上80%失败AIOps项目的通用架构，几乎所有踩坑问题都源于这套不合理的流程设计。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 37.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 49.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+      "url": "https://developer.cloud.tencent.com/article/2712762",
+      "content": "Jul 20, 2026 · 近两年几乎所有企业都在推进运维智能化改造，不管是中小互联网公司，还是传统政企机房，都纷纷引入大模型、智能监控、自动排障等AIOps能力。 但在我参与和走访的十余家家企业AIOps落地项目中， 超过60%的团队第一轮智能化改造都以失败告终。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 44.4,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 51.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_mb62bc1a7a0a5e...",
+      "url": "https://blog.51cto.com/u_15702012/14784623",
+      "content": "Jul 20, 2026 · 二、AIOps落地核心流程（初代失败架构） 为了方便大家对照自查，我把初代失败版本的完整落地流程梳理如下，这也是目前市面上80%失败AIOps项目的通用架构，几乎所有踩坑问题都源于这套不合理的流程设计。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 37.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 65.0,
+        "purpose": 70.0,
+        "total": 49.2,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "AI 导入失败 7 个常见原因：中小企业避坑全指南（2026 版） | ZhenheA...",
+      "url": "https://zhenheai.com/zh-cn/blog/ai-adoption-7-pitfalls/",
+      "content": "May 10, 2026 · 这篇把 ZhenheAI 在采购咨询中最常看到的 7 个 AI 导入失败原因摊开，每一坑都附「为什么会这样 / 真实场景 / 怎么修」。 如果你正在规划完整路线图，可以先看 中小企业 AI 数字化转型 90 天行动计划，再回来对照这 7 个坑。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 58.9,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 55.6,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "为什么你买的AI工具不好用？中小企业用AI避坑指南 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2031873076972008911",
+      "content": "太长不看版：78% 的中小企业 AI 工具采购项目，在 6 个月内降级为「偶尔用用」或彻底停用失败原因不是 AI 不行，而是中小企业在采购、落地、使用全流程中都踩了系统性错误本文给出 3 个经过验证的「小步切入」方法…",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 53.3,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 40.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "工厂AI采购避坑指南：6个最常见的坑和应对方案 - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/2084672772425376992",
+      "content": "Sep 19, 2026 · 信息差摆在那儿，不踩坑才怪。 今天这篇回答，我把工厂AI采购里最常见的6个坑全部讲透。 每个坑都拆解三段式：供应商怎么说、真相是什么、你该怎么应对。 看完你不用懂AI技术，也能在谈判桌上心里有底。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 60,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 22.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+      "content": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-17",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+      "url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+      "content": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径。 重点涵盖 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 32.2,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 54.3,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-03-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "AIOps（用于 IT 运维的人工智能） - Dynatrace",
+      "url": "https://www.dynatrace.com/cn/platform/aiops/",
+      "content": "2 天之前 · 什么是 AIOps？ AIOps 是利用人工智能最大化 IT 运维潜力的实践方法。 它通过从技术栈的每一层摄取数据，并运用 AI 技 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "从概念到落地：2026年AIOps实战观察与思考_aiops2026 ...",
+      "url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+      "content": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-07-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "什么是 AIOps 平台？2026 年 AIOps 平台定义与深度解析",
+      "url": "https://zhuanlan.zhihu.com/p/1995083363011297694",
+      "content": "2026年1月15日 · 下面，我们就来深入看看 AIOps 究竟是怎么一回事。 什么是 AIOps？ AIOps 是 Artificial Intelligence for IT …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-01-15",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "睿象云-智能运维管理平台-智能运维系统-自动化运维性能 ...",
+      "url": "https://aiops.com/",
+      "content": "2026年10月16日 · 联系我们 公司介绍 Cloud Alert 交流群 CPT&CT 交流群 友情链接 问询邮箱 info@aiops.com 400-151-0800 028 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-10-16",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "什么是智能运维 AIOps (智能运维平台)?| IBM",
+      "url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+      "content": "2 天之前 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件和数据 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能 ...",
+      "url": "https://github.com/fadewalk/awesome-sre-aiops",
+      "content": "2026年7月9日 · SRE / AIOps / 智能运维开源项目完全汇总 整理时间：2026年7月 本文档汇总了国内外各大互联网公司及开源社区 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 75,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-07-09",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "国际AIOps挑战赛",
+      "url": "https://competition.aiops.cn/",
+      "content": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 90.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 41.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2025-06-08",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    },
+    {
+      "title": "AIOps 详解",
+      "url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops",
+      "content": "AIOps 即“面向 IT 运维的 AI”（AI for IT operations），是一种利用机器学习及其他先进 AI 技术来实现 IT 运维自动化的方法。",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AIOps 采购 失败 坑 中小企业"
+    }
+  ],
+  "verification": {
+    "query": "AIOps 采购 失败 坑 中小企业",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败...",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/qwe0iop0/article/details/162815073",
+            "source_domain": "csdn.net",
+            "source_title": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败...",
+            "source_author": "",
+            "quote": "Jul 12, 2026 · AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败模式 一、AIOps的\"期望鸿沟\"：为什么大多数 项目 在第一年就失败了 根据Gartner 2025年AIOps市场调研数据，超过60%的AIOps项目在落地后的18个月内未能达到预期ROI。",
+            "reasoning": "",
+            "craap_score": 49.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/qwe0iop0/article/details/162815073",
+            "source_domain": "csdn.net",
+            "source_title": "AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败...",
+            "source_author": "",
+            "quote": "Jul 12, 2026 · AIOps落地避坑指南：从技术选型到组织推动的七大关键决策点与常见失败模式 一、AIOps的\"期望鸿沟\"：为什么大多数 项目 在第一年就失败了 根据Gartner 2025年AIOps市场调研数据，超过60%的AIOps项目在落地后的18个月内未能达到预期ROI",
+            "reasoning": "",
+            "craap_score": 49.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/q7w8e9r4/article/details/163054883",
+            "source_domain": "csdn.net",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_智能化运维 (ai...",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 二、AIOps落地核心流程（初代失败架构） 为了方便大家对照自查，我把初代失败版本的完整落地流程梳理如下，这也是目前市面上80%失败AIOps项目的通用架构，几乎所有踩坑问题都源于这套不合理的流程设计。",
+            "reasoning": "",
+            "craap_score": 49.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/q7w8e9r4/article/details/163054883",
+            "source_domain": "csdn.net",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_智能化运维 (ai...",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 二、AIOps落地核心流程（初代失败架构） 为了方便大家对照自查，我把初代失败版本的完整落地流程梳理如下，这也是目前市面上80%失败AIOps项目的通用架构，几乎所有踩坑问题都源于这套不合理的流程设计",
+            "reasoning": "",
+            "craap_score": 49.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://developer.cloud.tencent.com/article/2712762",
+            "source_domain": "tencent.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 近两年几乎所有企业都在推进运维智能化改造，不管是中小互联网公司，还是传统政企机房，都纷纷引入大模型、智能监控、自动排障等AIOps能力。 但在我参与和走访的十余家家企业AIOps落地项目中， 超过60%的团队第一轮智能化改造都以失败告终。",
+            "reasoning": "",
+            "craap_score": 51.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://developer.cloud.tencent.com/article/2712762",
+            "source_domain": "tencent.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑",
+            "source_author": "",
+            "quote": "但在我参与和走访的十余家家企业AIOps落地项目中， 超过60%的团队第一轮智能化改造都以失败告终",
+            "reasoning": "",
+            "craap_score": 51.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.51cto.com/u_15702012/14784623",
+            "source_domain": "51cto.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_mb62bc1a7a0a5e...",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 二、AIOps落地核心流程（初代失败架构） 为了方便大家对照自查，我把初代失败版本的完整落地流程梳理如下，这也是目前市面上80%失败AIOps项目的通用架构，几乎所有踩坑问题都源于这套不合理的流程设计。",
+            "reasoning": "",
+            "craap_score": 49.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.51cto.com/u_15702012/14784623",
+            "source_domain": "51cto.com",
+            "source_title": "AIOps 落地失败复盘：多数团队智能化运维踩过的相同坑_mb62bc1a7a0a5e...",
+            "source_author": "",
+            "quote": "Jul 20, 2026 · 二、AIOps落地核心流程（初代失败架构） 为了方便大家对照自查，我把初代失败版本的完整落地流程梳理如下，这也是目前市面上80%失败AIOps项目的通用架构，几乎所有踩坑问题都源于这套不合理的流程设计",
+            "reasoning": "",
+            "craap_score": 49.2,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhenheai.com/zh-cn/blog/ai-adoption-7-pitfalls/",
+            "source_domain": "zhenheai.com",
+            "source_title": "AI 导入失败 7 个常见原因：中小企业避坑全指南（2026 版） | ZhenheA...",
+            "source_author": "",
+            "quote": "May 10, 2026 · 这篇把 ZhenheAI 在采购咨询中最常看到的 7 个 AI 导入失败原因摊开，每一坑都附「为什么会这样 / 真实场景 / 怎么修」。 如果你正在规划完整路线图，可以先看 中小企业 AI 数字化转型 90 天行动计划，再回来对照这 7 个坑。",
+            "reasoning": "",
+            "craap_score": 55.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2031873076972008911",
+            "source_domain": "zhihu.com",
+            "source_title": "为什么你买的AI工具不好用？中小企业用AI避坑指南 - 知乎",
+            "source_author": "",
+            "quote": "太长不看版：78% 的中小企业 AI 工具采购项目，在 6 个月内降级为「偶尔用用」或彻底停用失败原因不是 AI 不行，而是中小企业在采购、落地、使用全流程中都踩了系统性错误本文给出 3 个经过验证的「小步切入」方法…",
+            "reasoning": "",
+            "craap_score": 40.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2031873076972008911",
+            "source_domain": "zhihu.com",
+            "source_title": "为什么你买的AI工具不好用？中小企业用AI避坑指南 - 知乎",
+            "source_author": "",
+            "quote": "太长不看版：78% 的中小企业 AI 工具采购项目，在 6 个月内降级为「偶尔用用」或彻底停用失败原因不是 AI 不行，而是中小企业在采购、落地、使用全流程中都踩了系统性错误本文给出 3 个经过验证的「小步切入」方法…",
+            "reasoning": "",
+            "craap_score": 40.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2084672772425376992",
+            "source_domain": "zhihu.com",
+            "source_title": "工厂AI采购避坑指南：6个最常见的坑和应对方案 - 知乎",
+            "source_author": "",
+            "quote": "Sep 19, 2026 · 信息差摆在那儿，不踩坑才怪。 今天这篇回答，我把工厂AI采购里最常见的6个坑全部讲透。 每个坑都拆解三段式：供应商怎么说、真相是什么、你该怎么应对。 看完你不用懂AI技术，也能在谈判桌上心里有底。",
+            "reasoning": "",
+            "craap_score": 22.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+            "source_domain": "huawei.com",
+            "source_title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+            "source_author": "",
+            "quote": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-17"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+            "source_domain": "csdn.net",
+            "source_title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+            "source_author": "",
+            "quote": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径。 重点涵盖 …",
+            "reasoning": "",
+            "craap_score": 54.3,
+            "published_date": "2026-03-03"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_59164520/article/details/158621404",
+            "source_domain": "csdn.net",
+            "source_title": "智能运维AIOps实战教程（非常详细），技术架构与落地实践 ...",
+            "source_author": "",
+            "quote": "2026年3月3日 · 本文系统阐述AIOps的本质内涵、分层技术架构（数据层、算法层、平台层、应用层）及企业级落地路径",
+            "reasoning": "",
+            "craap_score": 54.3,
+            "published_date": "2026-03-03"
+          },
+          {
+            "source_url": "https://www.dynatrace.com/cn/platform/aiops/",
+            "source_domain": "dynatrace.com",
+            "source_title": "AIOps（用于 IT 运维的人工智能） - Dynatrace",
+            "source_author": "",
+            "quote": "2 天之前 · 什么是 AIOps？ AIOps 是利用人工智能最大化 IT 运维潜力的实践方法。 它通过从技术栈的每一层摄取数据，并运用 AI 技 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+            "source_domain": "csdn.net",
+            "source_title": "从概念到落地：2026年AIOps实战观察与思考_aiops2026 ...",
+            "source_author": "",
+            "quote": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-07-12"
+          },
+          {
+            "source_url": "https://blog.csdn.net/2401_89482714/article/details/162770322",
+            "source_domain": "csdn.net",
+            "source_title": "从概念到落地：2026年AIOps实战观察与思考_aiops2026 ...",
+            "source_author": "",
+            "quote": "2026年7月12日 · 很多人一听到AIOps，第一反应是\"人工智能+运维\"，然后就开始脑补什么机器人替代运维工程师，什么全自动无人值 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-07-12"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1995083363011297694",
+            "source_domain": "zhihu.com",
+            "source_title": "什么是 AIOps 平台？2026 年 AIOps 平台定义与深度解析",
+            "source_author": "",
+            "quote": "2026年1月15日 · 下面，我们就来深入看看 AIOps 究竟是怎么一回事。 什么是 AIOps？ AIOps 是 Artificial Intelligence for IT …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-15"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1995083363011297694",
+            "source_domain": "zhihu.com",
+            "source_title": "什么是 AIOps 平台？2026 年 AIOps 平台定义与深度解析",
+            "source_author": "",
+            "quote": "2026年1月15日 · 下面，我们就来深入看看 AIOps 究竟是怎么一回事",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-15"
+          },
+          {
+            "source_url": "https://aiops.com/",
+            "source_domain": "aiops.com",
+            "source_title": "睿象云-智能运维管理平台-智能运维系统-自动化运维性能 ...",
+            "source_author": "",
+            "quote": "2026年10月16日 · 联系我们 公司介绍 Cloud Alert 交流群 CPT&CT 交流群 友情链接 问询邮箱 info@aiops.com 400-151-0800 028 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-10-16"
+          },
+          {
+            "source_url": "https://aiops.com/",
+            "source_domain": "aiops.com",
+            "source_title": "睿象云-智能运维管理平台-智能运维系统-自动化运维性能 ...",
+            "source_author": "",
+            "quote": "2026年10月16日 · 联系我们 公司介绍 Cloud Alert 交流群 CPT&CT 交流群 友情链接 问询邮箱 info@aiops",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-10-16"
+          },
+          {
+            "source_url": "https://www.ibm.com/cn-zh/think/topics/aiops",
+            "source_domain": "ibm.com",
+            "source_title": "什么是智能运维 AIOps (智能运维平台)?| IBM",
+            "source_author": "",
+            "quote": "2 天之前 · 在 AIOps，ML 有助于实现 异常检测 、根本原因分析 (RCA)、事件关联和预测分析。 AIOps 程序会从各种网络组件和数据 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://github.com/fadewalk/awesome-sre-aiops",
+            "source_domain": "github.com",
+            "source_title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能 ...",
+            "source_author": "",
+            "quote": "2026年7月9日 · SRE / AIOps / 智能运维开源项目完全汇总 整理时间：2026年7月 本文档汇总了国内外各大互联网公司及开源社区 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-07-09"
+          },
+          {
+            "source_url": "https://competition.aiops.cn/",
+            "source_domain": "aiops.cn",
+            "source_title": "国际AIOps挑战赛",
+            "source_author": "",
+            "quote": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+            "reasoning": "",
+            "craap_score": 41.5,
+            "published_date": "2025-06-08"
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 16,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_13",
+        "statement": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+        "evidence": [
+          {
+            "source_url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/AIOps.html",
+            "source_domain": "huawei.com",
+            "source_title": "什么是AIOps？AIOps有什么特点和价值？ - 华为",
+            "source_author": "",
+            "quote": "2026年6月17日 · AIOps（智能运维）是指利用人工智能（AI）等技术，精准地管控和分析IT系统中的海量运维数据，并通过自动化、 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_25",
+        "statement": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能 ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/fadewalk/awesome-sre-aiops",
+            "source_domain": "github.com",
+            "source_title": "GitHub - fadewalk/awesome-sre-aiops: SRE / AIOps / 智能 ...",
+            "source_author": "",
+            "quote": "2026年7月9日 · SRE / AIOps / 智能运维开源项目完全汇总 整理时间：2026年7月 本文档汇总了国内外各大互联网公司及开源社区 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-07-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_27",
+        "statement": "国际AIOps挑战赛",
+        "evidence": [
+          {
+            "source_url": "https://competition.aiops.cn/",
+            "source_domain": "aiops.cn",
+            "source_title": "国际AIOps挑战赛",
+            "source_author": "",
+            "quote": "2025年6月8日 · CCF国际AIOps挑战赛作为社区的年度重要赛事之一， 旨在借助行业的力量，运用人工智能技术解决各类运维难题， …",
+            "reasoning": "",
+            "craap_score": 41.5,
+            "published_date": "2025-06-08"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_29",
+        "statement": "AIOps 详解",
+        "evidence": [
+          {
+            "source_url": "https://www.redhat.com/zh-cn/topics/ai/what-is-aiops",
+            "source_domain": "redhat.com",
+            "source_title": "AIOps 详解",
+            "source_author": "",
+            "quote": "AIOps 即“面向 IT 运维的 AI”（AI for IT operations），是一种利用机器学习及其他先进 AI 技术来实现 IT 运维自动化的方法。",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 5,
+    "verification_rate": 0.2,
+    "created_at": "2026-11-15T12:49:43.944555"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        9
+      ],
+      [
+        "duckduckgo",
+        1
+      ]
+    ]
+  }
+}

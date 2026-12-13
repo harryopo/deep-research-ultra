@@ -1,0 +1,550 @@
+{
+  "query": "Agent 运维 失败案例 缺陷 幻觉 风险",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "分析飞行数据，设计更安全的系统 - 为异常检测准备数据 - 增量异常检测",
+      "url": "https://www.bing.com/aclick?ld=e8XhyqA2YFSb5va27_sPu4SzVUCUwTzb0uFgnUA6O-4mPoVR9hst-znfIDeuYNjXY4CzxpObF1x4krahRyc7Oxts3yfaK4GR2mEKvFrQPY0mI1C7WZM_Rz6TepTnZjPgFa55JXoNhIgI0rDseoCbpzc8hCGP85PW91iLVu1wgKx7kTlQNYi7GpmCa6VVF0gwQW1WEhD86lMvrIYDPEX0cs1rT0ImM&u=aHR0cHMlM2ElMmYlMmZwaXhlbC5ldmVyZXN0dGVjaC5uZXQlMmY4NjY0JTJmY3ElM2Zldl9zaWQlM2QxMCUyNmV2X2xuJTNkYW5vbWFseSUyNTIwZGV0ZWN0aW9uJTI2ZXZfbHR4JTNkJTI2ZXZfbHglM2Rrd2QtODIyNTkwNzM2Mzg5NDElM2Fsb2MtMzklMjZldl9jcnglM2Q4MjI1NzY0NDMyNTkzNyUyNmV2X210JTNkcCUyNmV2X2R2YyUzZGMlMjZldl9waHklM2QyMjgzMDUlMjZldl9sb2MlM2QlMjZldl9jeCUzZDUyNDIxOTY1OCUyNmV2X2F4JTNkMTMxNjExODMwMDY2NjMzOSUyNmV2X2VmaWQlM2Q0NDBmMzdiMjcxYzAxNzE4ZmZhMjVkNGI0ODY0OGVjNSUzYUclM2FzJTI2dXJsJTNkaHR0cHMlMjUzQSUyNTJGJTI1MkZ3dzIubWF0aHdvcmtzLmNuJTI1MkZjYW1wYWlnbnMlMjUyRm9mZmVycyUyNTJGYW5vbWFseS1kZXRlY3Rpb24uaHRtbCUyNTNGZWZfaWQlMjUzRDQ0MGYzN2IyNzFjMDE3MThmZmEyNWQ0YjQ4NjQ4ZWM1JTI1M0FHJTI1M0FzJTI1MjZzX2t3Y2lkJTI1M0RBTCE4NjY0ITEwITgyMjU3NjQ0MzI1OTM3ISEhITgyMjU5MDczNjM4OTQxISE1MjQyMTk2NTghMTMxNjExODMwMDY2NjMzOSUyNTI2c19laWQlMjUzRHBzbl8xMzE2MTE4MzAwNjY2MzM5JTI2bXNjbGtpZCUzZDQ0MGYzN2IyNzFjMDE3MThmZmEyNWQ0YjQ4NjQ4ZWM1&rlid=440f37b271c01718ffa25d4b48648ec5",
+      "content": "探索如何使用 MATLAB 识别数据中与预期行为不符的事件或模式。阅读指南。. 本指南概述了工程应用中异常检测算法设计的各种方法，选择合适的 AI 与统计检测技术并部署算法。 高效异常检测 · 支持AI算法 · 简化数据分析 · 可靠建模支持",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 35.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+      "content": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化。 一、最早的 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-01-26",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "agent（英语单词）_百度百科",
+      "url": "https://baike.baidu.com/item/agent/3345399",
+      "content": "agent（英语名词，音标 /ˈeɪdʒənt/，源自拉丁语 agere，意为“去做”）是横跨语言学、法学、化学与计算机科学的术语，汉语对应“智能 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+      "url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+      "content": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 30.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "2026-08-05",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "Agent",
+      "url": "https://agent.360.com/",
+      "content": "提供一套以大模型作为核心控制器的一站式AI应用开发平台，集成了PlayBook工作流编排、API 工具插件、Memory记忆体、Prompt指 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "Agents Anywhere — 在桌面、手机和 Web 使用你的 AI Agent",
+      "url": "https://www.agents-anywhere.com/",
+      "content": "配置 Agent 与项目 配置所用 Agent 的账号与工作目录，创建会话，发送第一个任务。 跨设备访问 在手机、平板或 Web 登录同一服务 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "content": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"。技术的焦点正从训练更大的基础模型，转 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 75,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 45.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 2,
+        "tier_label": "权威/官方文档"
+      },
+      "published_date": "2026-08-03",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+      "url": "https://developer.volcengine.com/articles/7673072533139030067",
+      "content": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点。但不同产品成熟度差得挺 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-08-12",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+      "url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+      "content": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent？ 2025 年被业界称 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 43.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-06-09",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/agent",
+      "content": "Los Angeles is full of beautiful girls working as waitresses, hoping to be discovered by a movie agent. She has worked as an estate …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    },
+    {
+      "title": "agent是什么意思_agent的翻译_音标_读音_用法_例句_爱 ...",
+      "url": "https://www.iciba.com/word?w=agent",
+      "content": "But the most cutting-edge tool under development is the \"teachable agent\" —a computerized character who learns, tries, makes …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "Agent 运维 失败案例 缺陷 幻觉 风险"
+    }
+  ],
+  "verification": {
+    "query": "Agent 运维 失败案例 缺陷 幻觉 风险",
+    "verified_claims": [
+      {
+        "id": "claim_2",
+        "statement": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+            "source_domain": "zhihu.com",
+            "source_title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+            "source_author": "",
+            "quote": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化。 一、最早的 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-26"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/1999160608529072176",
+            "source_domain": "zhihu.com",
+            "source_title": "人人都在说的 Agent，到底是个什么东西？ - 知乎",
+            "source_author": "",
+            "quote": "2026年1月26日 · 今天我们就从头说清楚这个词： 看看从哲学、人工智能到 大模型时代，“Agent”到底经历了怎样的进化",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-01-26"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+            "source_author": "",
+            "quote": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-08-05"
+          },
+          {
+            "source_url": "https://zhuanlan.zhihu.com/p/2068372273170593618",
+            "source_domain": "zhihu.com",
+            "source_title": "AI Agent哪个好用？2026国产桌面Agent排行榜，16款一次看清",
+            "source_author": "",
+            "quote": "2026年8月5日 · AI Agent在今年算是彻底火了，从国外到国内，从社交媒体到实际的工具，大家都在尝试使用Agent来代替自己的工作 …",
+            "reasoning": "",
+            "craap_score": 30.0,
+            "published_date": "2026-08-05"
+          },
+          {
+            "source_url": "https://www.agents-anywhere.com/",
+            "source_domain": "agents-anywhere.com",
+            "source_title": "Agents Anywhere — 在桌面、手机和 Web 使用你的 AI Agent",
+            "source_author": "",
+            "quote": "配置 Agent 与项目 配置所用 Agent 的账号与工作目录，创建会话，发送第一个任务。 跨设备访问 在手机、平板或 Web 登录同一服务 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://github.com/datawhalechina/hello-agents",
+            "source_domain": "github.com",
+            "source_title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+            "source_author": "",
+            "quote": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-08-03"
+          },
+          {
+            "source_url": "https://developer.volcengine.com/articles/7673072533139030067",
+            "source_domain": "volcengine.com",
+            "source_title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+            "source_author": "",
+            "quote": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点。但不同产品成熟度差得挺 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-08-12"
+          },
+          {
+            "source_url": "https://developer.volcengine.com/articles/7673072533139030067",
+            "source_domain": "volcengine.com",
+            "source_title": "国内 AI Agent 大全（2026 最新版） - 文章 - 开发者社区 ...",
+            "source_author": "",
+            "quote": "2026年8月12日 · 写在最后：2026 年国内 Agent 的一个明显趋势是，\"执行\"正在取代\"对话\"成为核心卖点",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-08-12"
+          },
+          {
+            "source_url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+            "source_domain": "csdn.net",
+            "source_title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+            "source_author": "",
+            "quote": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-09"
+          },
+          {
+            "source_url": "https://www.iciba.com/word?w=agent",
+            "source_domain": "iciba.com",
+            "source_title": "agent是什么意思_agent的翻译_音标_读音_用法_例句_爱 ...",
+            "source_author": "",
+            "quote": "But the most cutting-edge tool under development is the \"teachable agent\" —a computerized character who learns, tries, makes …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 7,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_1",
+        "statement": "分析飞行数据，设计更安全的系统 - 为异常检测准备数据 - 增量异常检测",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8XhyqA2YFSb5va27_sPu4SzVUCUwTzb0uFgnUA6O-4mPoVR9hst-znfIDeuYNjXY4CzxpObF1x4krahRyc7Oxts3yfaK4GR2mEKvFrQPY0mI1C7WZM_Rz6TepTnZjPgFa55JXoNhIgI0rDseoCbpzc8hCGP85PW91iLVu1wgKx7kTlQNYi7GpmCa6VVF0gwQW1WEhD86lMvrIYDPEX0cs1rT0ImM&u=aHR0cHMlM2ElMmYlMmZwaXhlbC5ldmVyZXN0dGVjaC5uZXQlMmY4NjY0JTJmY3ElM2Zldl9zaWQlM2QxMCUyNmV2X2xuJTNkYW5vbWFseSUyNTIwZGV0ZWN0aW9uJTI2ZXZfbHR4JTNkJTI2ZXZfbHglM2Rrd2QtODIyNTkwNzM2Mzg5NDElM2Fsb2MtMzklMjZldl9jcnglM2Q4MjI1NzY0NDMyNTkzNyUyNmV2X210JTNkcCUyNmV2X2R2YyUzZGMlMjZldl9waHklM2QyMjgzMDUlMjZldl9sb2MlM2QlMjZldl9jeCUzZDUyNDIxOTY1OCUyNmV2X2F4JTNkMTMxNjExODMwMDY2NjMzOSUyNmV2X2VmaWQlM2Q0NDBmMzdiMjcxYzAxNzE4ZmZhMjVkNGI0ODY0OGVjNSUzYUclM2FzJTI2dXJsJTNkaHR0cHMlMjUzQSUyNTJGJTI1MkZ3dzIubWF0aHdvcmtzLmNuJTI1MkZjYW1wYWlnbnMlMjUyRm9mZmVycyUyNTJGYW5vbWFseS1kZXRlY3Rpb24uaHRtbCUyNTNGZWZfaWQlMjUzRDQ0MGYzN2IyNzFjMDE3MThmZmEyNWQ0YjQ4NjQ4ZWM1JTI1M0FHJTI1M0FzJTI1MjZzX2t3Y2lkJTI1M0RBTCE4NjY0ITEwITgyMjU3NjQ0MzI1OTM3ISEhITgyMjU5MDczNjM4OTQxISE1MjQyMTk2NTghMTMxNjExODMwMDY2NjMzOSUyNTI2c19laWQlMjUzRHBzbl8xMzE2MTE4MzAwNjY2MzM5JTI2bXNjbGtpZCUzZDQ0MGYzN2IyNzFjMDE3MThmZmEyNWQ0YjQ4NjQ4ZWM1&rlid=440f37b271c01718ffa25d4b48648ec5",
+            "source_domain": "bing.com",
+            "source_title": "分析飞行数据，设计更安全的系统 - 为异常检测准备数据 - 增量异常检测",
+            "source_author": "",
+            "quote": "探索如何使用 MATLAB 识别数据中与预期行为不符的事件或模式。阅读指南。. 本指南概述了工程应用中异常检测算法设计的各种方法，选择合适的 AI 与统计检测技术并部署算法。 高效异常检测 · 支持AI算法 · 简化数据分析 · 可靠建模支持",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_4",
+        "statement": "agent（英语单词）_百度百科",
+        "evidence": [
+          {
+            "source_url": "https://baike.baidu.com/item/agent/3345399",
+            "source_domain": "baidu.com",
+            "source_title": "agent（英语单词）_百度百科",
+            "source_author": "",
+            "quote": "agent（英语名词，音标 /ˈeɪdʒənt/，源自拉丁语 agere，意为“去做”）是横跨语言学、法学、化学与计算机科学的术语，汉语对应“智能 …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_7",
+        "statement": "Agent",
+        "evidence": [
+          {
+            "source_url": "https://agent.360.com/",
+            "source_domain": "360.com",
+            "source_title": "Agent",
+            "source_author": "",
+            "quote": "提供一套以大模型作为核心控制器的一站式AI应用开发平台，集成了PlayBook工作流编排、API 工具插件、Memory记忆体、Prompt指 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+        "evidence": [
+          {
+            "source_url": "https://github.com/datawhalechina/hello-agents",
+            "source_domain": "github.com",
+            "source_title": "GitHub - datawhalechina/hello-agents: 《从零开始构建智能 ...",
+            "source_author": "",
+            "quote": "2026年8月3日 · 如果说 2024 年是\"百模大战\"的元年，那么 2025 年无疑开启了\"Agent 元年\"。技术的焦点正从训练更大的基础模型，转 …",
+            "reasoning": "",
+            "craap_score": 45.0,
+            "published_date": "2026-08-03"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+        "evidence": [
+          {
+            "source_url": "https://blog.csdn.net/m0_73614031/article/details/161773783",
+            "source_domain": "csdn.net",
+            "source_title": "2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发",
+            "source_author": "",
+            "quote": "2026年6月9日 · 2026 AI Agent 学习路线图：从小白到实战，系统掌握智能体开发 一、为什么现在必须学 Agent？ 2025 年被业界称 …",
+            "reasoning": "",
+            "craap_score": 43.0,
+            "published_date": "2026-06-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+        "evidence": [
+          {
+            "source_url": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/agent",
+            "source_domain": "cambridge.org",
+            "source_title": "AGENT中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+            "source_author": "",
+            "quote": "Los Angeles is full of beautiful girls working as waitresses, hoping to be discovered by a movie agent. She has worked as an estate …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 11,
+    "total_claims": 7,
+    "verification_rate": 0.14,
+    "created_at": "2026-11-15T12:48:39.788409"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 11,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        1
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        9
+      ],
+      [
+        "duckduckgo",
+        1
+      ]
+    ]
+  }
+}

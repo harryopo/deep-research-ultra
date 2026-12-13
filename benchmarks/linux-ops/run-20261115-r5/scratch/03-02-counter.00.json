@@ -1,0 +1,800 @@
+{
+  "query": "AI 运维 不可靠 事故 反例 翻车",
+  "depth": "standard",
+  "plan": null,
+  "results": [
+    {
+      "title": "时间序列异常检测建模指南 - 为异常检测准备数据 - 基于 AI 的异常检测方法",
+      "url": "https://www.bing.com/aclick?ld=e8yIidRP5DyZzbBi-Mo_9fPzVUCUy7cMFcWgBFb0rBuhhS4g4XrcPjfsJIqZk-s2IUiSrmpL91lOorrkM0IDHgGG3S_7lSbVkf1_QHpOR53E8Y57XjFlxsZpnbaSjE9fRRlm1eL9_oUhwWpiTl3sJ_Ic2DYvVJ6dh6iXGlGC0HB-4wU8qtCLsSx9vp5nq69w0cVc-ga0IIgXEUMc2nXjgtMMjYdKY&u=aHR0cHMlM2ElMmYlMmZwaXhlbC5ldmVyZXN0dGVjaC5uZXQlMmY4NjY0JTJmY3ElM2Zldl9zaWQlM2QxMCUyNmV2X2xuJTNkYW5vbWFseSUyNTIwZGV0ZWN0aW9uJTI2ZXZfbHR4JTNkJTI2ZXZfbHglM2Rrd2QtODIyNTkwNzM2Mzg5NDElM2Fsb2MtMzklMjZldl9jcnglM2Q4MjI1NzY0NDMyNTkzNyUyNmV2X210JTNkcCUyNmV2X2R2YyUzZGMlMjZldl9waHklM2QyMjgzMDUlMjZldl9sb2MlM2QlMjZldl9jeCUzZDUyNDIxOTY1OCUyNmV2X2F4JTNkMTMxNjExODMwMDY2NjMzOSUyNmV2X2VmaWQlM2Q1ZDJjYzM4ODlhMmIxYzU3ZDZkNGE5NzFhM2U0ZTNhZSUzYUclM2FzJTI2dXJsJTNkaHR0cHMlMjUzQSUyNTJGJTI1MkZ3dzIubWF0aHdvcmtzLmNuJTI1MkZjYW1wYWlnbnMlMjUyRm9mZmVycyUyNTJGYW5vbWFseS1kZXRlY3Rpb24uaHRtbCUyNTNGZWZfaWQlMjUzRDVkMmNjMzg4OWEyYjFjNTdkNmQ0YTk3MWEzZTRlM2FlJTI1M0FHJTI1M0FzJTI1MjZzX2t3Y2lkJTI1M0RBTCE4NjY0ITEwITgyMjU3NjQ0MzI1OTM3ISEhITgyMjU5MDczNjM4OTQxISE1MjQyMTk2NTghMTMxNjExODMwMDY2NjMzOSUyNTI2c19laWQlMjUzRHBzbl8xMzE2MTE4MzAwNjY2MzM5JTI2bXNjbGtpZCUzZDVkMmNjMzg4OWEyYjFjNTdkNmQ0YTk3MWEzZTRlM2Fl&rlid=5d2cc3889a2b1c57d6d4a971a3e4e3ae",
+      "content": "探索如何使用 MATLAB 识别数据中与预期行为不符的事件或模式。阅读指南。. 本指南概述了工程应用中异常检测算法设计的各种方法，选择合适的 AI 与统计检测技术并部署算法。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 35.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "90% 的 AI Agent 翻车，问题出在哪？「最近刷到两起 AI Agent 生产事...",
+      "url": "https://juejin.cn/post/7652242105218760730",
+      "content": "Jun 17, 2026 · 「最近刷到两起 AI Agent 生产事故，我倒吸一口凉气：一个为了修登录 bug 扫到高权限 API Key 直接删了生产库，另一个修漏洞时删了 2.8 万行正常代码还伪造了恢复成功报告。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 48.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "AI生成的代码为何会在生产环境翻车？真实事故复盘与避坑指南",
+      "url": "https://bbs.csdn.net/weixin_32501329/article/details/100655388",
+      "content": "Oct 21, 2026 · 这篇文章不吐槽AI，也不否定AI编程。 我想认真复盘一下：AI生成的代码为什么会“表面完美、内里翻车”，以及我们这些拿AI当生产力工具的人，怎么在享受效率的同时，把翻车概率压到最低。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 39.1,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 48.7,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "制造业上AI项目翻车的5个真实案例和教训 - 今日头条",
+      "url": "https://www.toutiao.com/article/7631515864805786138/",
+      "content": "Apr 23, 2026 · 正确做法：①先人机并行3个月；②用\"误报率+漏报率\"双指标衡量；③建立置信度分级（高置信自动放行，低置信转人工复核）；④持续迭代模型。 一句话：AI质检翻车，不是因为AI不够聪明，而是\"把好的当坏的扔\"比\"把坏的当好的放\"更致命。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 34.5,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 40,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 45.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "从数据泄露到巨额损失，盘点AI历史上最惨烈的五个翻车案例",
+      "url": "https://www.sohu.com/a/1037403537_121124373",
+      "content": "Jun 16, 2026 · 在三星的案例中，这暴露了AI使用方面严重缺乏治理。 不幸的是，如今许多公司仍然存在这种情况，影子AI正在蔓延，因为员工使用未经批准的工具是因为它们快速且有用，而不明确的指南和政策让员工不确定AI应该或不应该用于什么，确保你的公司不是其中之一。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 40,
+        "accuracy": 60.0,
+        "purpose": 75.0,
+        "total": 44.6,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "AI帮我写的代码上了生产，然后炸了——5个真实翻车案例我要先承认一件事...",
+      "url": "https://juejin.cn/post/7670903905525743642",
+      "content": "Aug 7, 2026 · AI不理解你的ORM配置，它只按语法生成最直接的写法。 JetBrains在2026年3月发了一篇文章专门讲这个问题，标题就叫\"AI-Assisted Java Application Development with Agent Skills\"，里面用这个Spring Data JPA的例子说明：没有显式约束，AI默认生成N+1查询。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 31.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 55,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 56.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "Claude频频翻车：AI程序员的终极死穴，根本藏不住了",
+      "url": "https://news.qq.com/rain/a/20261114A04QSB00",
+      "content": "1 day ago · 最近半年，最强AI程序员Claude Code接连“闯大祸”： 10分钟清空生产数据库、一键删除整盘C盘数据、编写漏洞代码导致项目亏损百万、被一句话诱导 ...",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 45.1,
+        "grade": "low",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "AI陷阱大揭秘丨盲目相信AI运维？系统崩溃只在一键之间_中央网络安全和...",
+      "url": "https://www.cac.gov.cn/2026-09/18/c_1791482019495042.htm",
+      "content": "Sep 18, 2026 · AI自动化测试仅作辅助手段，需搭配人工复测、真实运行校验。 处理企业敏感数据、内网设备、生产服务器时，禁止无隔离直接使用AI工具。 建立AI使用规范，区分开发、测试、生产环境，高危操作执行双人审核。",
+      "source": "duckduckgo",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 31.8,
+        "relevance_reliable": true,
+        "relevance_capped": false,
+        "authority": 50.0,
+        "accuracy": 60.0,
+        "purpose": 80.0,
+        "total": 57.1,
+        "grade": "medium",
+        "llm_evaluated": false,
+        "tier": 1,
+        "tier_label": "官方/学术"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "duckduckgo",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全",
+      "url": "https://ai-bot.cn/",
+      "content": "1 天前 · AI工具集官网收录了国内外数百个AI工具，该导航网站包括AI写作工具、AI图像生成和背景移除、AI视频制作、AI音频转录 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 100.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 42.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2026-11-14",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "What is artificial intelligence (AI)? - IBM",
+      "url": "https://www.ibm.com/think/topics/artificial-intelligence",
+      "content": "2024年8月9日 · Artificial intelligence (AI) is technology that enables computers and machines to simulate human learning, …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 39.2,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-08-09",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "Making AI helpful for everyone - Google AI - Google AI",
+      "url": "https://developers.google.cn/ai/",
+      "content": "2024年9月17日 · At Google, we want to make AI helpful for everyone because we think that AI can meaningfully improve people's lives.",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 75.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 70.0,
+        "total": 39.2,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "2024-09-17",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+      "url": "https://www.kimi.com/",
+      "content": "全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "Yuanbao–Tencent's All-in-One AI Assistant",
+      "url": "http://ai.tencent.com/",
+      "content": "2 天之前 · 元宝是腾讯推出的全能 AI 助手，已接入最新的混元 Hy3 preview 和 DeepSeek 模型， 多种风格写作轻松驾驭、聊天陪伴更 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 18.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "目前有哪些主流的AI？ - 知乎",
+      "url": "https://www.zhihu.com/question/591009674",
+      "content": "1、AI 写作类 ①ChatGPT： chat.openai.com 知名度最高的AI，最好用 ②Ntion AI： notion.ai 非常流畅好用的文档写作类工具 …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 55,
+        "accuracy": 55.0,
+        "purpose": 75.0,
+        "total": 20.5,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 4,
+        "tier_label": "社区/低质"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "千问-阿里 AI 助手",
+      "url": "https://www.qianwen.com/",
+      "content": "千问是阿里官方AI助手，提供最强Qwen大模型体验的第一入口，助力你的工作、学习、生活。 支持 AI 搜索、网页总结、AI PPT、AI  …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 70.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "Official Google AI news and updates | Google Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/",
+      "content": "The latest AI news we announced in October 2026 Here are Google’s latest AI updates from October 2026 By Blog Team Read article",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 60.0,
+        "purpose": 60.0,
+        "total": 33.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    },
+    {
+      "title": "Ai2: Truly open breakthrough AI",
+      "url": "https://allenai.org/",
+      "content": "Our partnership with Google Cloud supports development of our state-of-the-art, truly open AI models, and our AI platforms that …",
+      "source": "bing-html",
+      "score": 0.0,
+      "craap_score": {
+        "currency": 40.0,
+        "relevance": 0.0,
+        "relevance_reliable": false,
+        "relevance_capped": true,
+        "authority": 45.0,
+        "accuracy": 55.0,
+        "purpose": 80.0,
+        "total": 34.0,
+        "grade": "unrated",
+        "llm_evaluated": false,
+        "tier": 3,
+        "tier_label": "一般"
+      },
+      "published_date": "",
+      "author": "",
+      "engine": "bing-html",
+      "query": "AI 运维 不可靠 事故 反例 翻车"
+    }
+  ],
+  "verification": {
+    "query": "AI 运维 不可靠 事故 反例 翻车",
+    "verified_claims": [
+      {
+        "id": "claim_1",
+        "statement": "时间序列异常检测建模指南 - 为异常检测准备数据 - 基于 AI 的异常检测方法",
+        "evidence": [
+          {
+            "source_url": "https://www.bing.com/aclick?ld=e8yIidRP5DyZzbBi-Mo_9fPzVUCUy7cMFcWgBFb0rBuhhS4g4XrcPjfsJIqZk-s2IUiSrmpL91lOorrkM0IDHgGG3S_7lSbVkf1_QHpOR53E8Y57XjFlxsZpnbaSjE9fRRlm1eL9_oUhwWpiTl3sJ_Ic2DYvVJ6dh6iXGlGC0HB-4wU8qtCLsSx9vp5nq69w0cVc-ga0IIgXEUMc2nXjgtMMjYdKY&u=aHR0cHMlM2ElMmYlMmZwaXhlbC5ldmVyZXN0dGVjaC5uZXQlMmY4NjY0JTJmY3ElM2Zldl9zaWQlM2QxMCUyNmV2X2xuJTNkYW5vbWFseSUyNTIwZGV0ZWN0aW9uJTI2ZXZfbHR4JTNkJTI2ZXZfbHglM2Rrd2QtODIyNTkwNzM2Mzg5NDElM2Fsb2MtMzklMjZldl9jcnglM2Q4MjI1NzY0NDMyNTkzNyUyNmV2X210JTNkcCUyNmV2X2R2YyUzZGMlMjZldl9waHklM2QyMjgzMDUlMjZldl9sb2MlM2QlMjZldl9jeCUzZDUyNDIxOTY1OCUyNmV2X2F4JTNkMTMxNjExODMwMDY2NjMzOSUyNmV2X2VmaWQlM2Q1ZDJjYzM4ODlhMmIxYzU3ZDZkNGE5NzFhM2U0ZTNhZSUzYUclM2FzJTI2dXJsJTNkaHR0cHMlMjUzQSUyNTJGJTI1MkZ3dzIubWF0aHdvcmtzLmNuJTI1MkZjYW1wYWlnbnMlMjUyRm9mZmVycyUyNTJGYW5vbWFseS1kZXRlY3Rpb24uaHRtbCUyNTNGZWZfaWQlMjUzRDVkMmNjMzg4OWEyYjFjNTdkNmQ0YTk3MWEzZTRlM2FlJTI1M0FHJTI1M0FzJTI1MjZzX2t3Y2lkJTI1M0RBTCE4NjY0ITEwITgyMjU3NjQ0MzI1OTM3ISEhITgyMjU5MDczNjM4OTQxISE1MjQyMTk2NTghMTMxNjExODMwMDY2NjMzOSUyNTI2c19laWQlMjUzRHBzbl8xMzE2MTE4MzAwNjY2MzM5JTI2bXNjbGtpZCUzZDVkMmNjMzg4OWEyYjFjNTdkNmQ0YTk3MWEzZTRlM2Fl&rlid=5d2cc3889a2b1c57d6d4a971a3e4e3ae",
+            "source_domain": "bing.com",
+            "source_title": "时间序列异常检测建模指南 - 为异常检测准备数据 - 基于 AI 的异常检测方法",
+            "source_author": "",
+            "quote": "探索如何使用 MATLAB 识别数据中与预期行为不符的事件或模式。阅读指南。. 本指南概述了工程应用中异常检测算法设计的各种方法，选择合适的 AI 与统计检测技术并部署算法。",
+            "reasoning": "",
+            "craap_score": 35.0,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://bbs.csdn.net/weixin_32501329/article/details/100655388",
+            "source_domain": "csdn.net",
+            "source_title": "AI生成的代码为何会在生产环境翻车？真实事故复盘与避坑指南",
+            "source_author": "",
+            "quote": "Oct 21, 2026 · 这篇文章不吐槽AI，也不否定AI编程。 我想认真复盘一下：AI生成的代码为什么会“表面完美、内里翻车”，以及我们这些拿AI当生产力工具的人，怎么在享受效率的同时，把翻车概率压到最低。",
+            "reasoning": "",
+            "craap_score": 48.7,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.toutiao.com/article/7631515864805786138/",
+            "source_domain": "toutiao.com",
+            "source_title": "制造业上AI项目翻车的5个真实案例和教训 - 今日头条",
+            "source_author": "",
+            "quote": "Apr 23, 2026 · 正确做法：①先人机并行3个月；②用\"误报率+漏报率\"双指标衡量；③建立置信度分级（高置信自动放行，低置信转人工复核）；④持续迭代模型。 一句话：AI质检翻车，不是因为AI不够聪明，而是\"把好的当坏的扔\"比\"把坏的当好的放\"更致命。",
+            "reasoning": "",
+            "craap_score": 45.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://www.sohu.com/a/1037403537_121124373",
+            "source_domain": "sohu.com",
+            "source_title": "从数据泄露到巨额损失，盘点AI历史上最惨烈的五个翻车案例",
+            "source_author": "",
+            "quote": "Jun 16, 2026 · 在三星的案例中，这暴露了AI使用方面严重缺乏治理。 不幸的是，如今许多公司仍然存在这种情况，影子AI正在蔓延，因为员工使用未经批准的工具是因为它们快速且有用，而不明确的指南和政策让员工不确定AI应该或不应该用于什么，确保你的公司不是其中之一。",
+            "reasoning": "",
+            "craap_score": 44.6,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://juejin.cn/post/7670903905525743642",
+            "source_domain": "juejin.cn",
+            "source_title": "AI帮我写的代码上了生产，然后炸了——5个真实翻车案例我要先承认一件事...",
+            "source_author": "",
+            "quote": "Aug 7, 2026 · AI不理解你的ORM配置，它只按语法生成最直接的写法。 JetBrains在2026年3月发了一篇文章专门讲这个问题，标题就叫\"AI-Assisted Java Application Development with Agent Skills\"，里面用这个Spring Data JPA的例子说明：没有显式约束，AI默认生成N+1查询。",
+            "reasoning": "",
+            "craap_score": 56.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://juejin.cn/post/7670903905525743642",
+            "source_domain": "juejin.cn",
+            "source_title": "AI帮我写的代码上了生产，然后炸了——5个真实翻车案例我要先承认一件事...",
+            "source_author": "",
+            "quote": "JetBrains在2026年3月发了一篇文章专门讲这个问题，标题就叫\"AI-Assisted Java Application Development with Agent Skills\"，里面用这个Spring Data JPA的例子说明：没有显式约束，AI默认生成N+1查询",
+            "reasoning": "",
+            "craap_score": 56.1,
+            "published_date": ""
+          },
+          {
+            "source_url": "https://news.qq.com/rain/a/20261114A04QSB00",
+            "source_domain": "qq.com",
+            "source_title": "Claude频频翻车：AI程序员的终极死穴，根本藏不住了",
+            "source_author": "",
+            "quote": "1 day ago · 最近半年，最强AI程序员Claude Code接连“闯大祸”： 10分钟清空生产数据库、一键删除整盘C盘数据、编写漏洞代码导致项目亏损百万、被一句话诱导 ...",
+            "reasoning": "",
+            "craap_score": 45.1,
+            "published_date": ""
+          }
+        ],
+        "status": "verified",
+        "confidence": 1.0,
+        "independent_sources": 6,
+        "contradictions": []
+      },
+      {
+        "id": "claim_12",
+        "statement": "2024年8月9日 · Artificial intelligence (AI) is technology that enables computers and machines to simulate human learning, …",
+        "evidence": [
+          {
+            "source_url": "https://www.ibm.com/think/topics/artificial-intelligence",
+            "source_domain": "ibm.com",
+            "source_title": "What is artificial intelligence (AI)? - IBM",
+            "source_author": "",
+            "quote": "2024年8月9日 · Artificial intelligence (AI) is technology that enables computers and machines to simulate human learning, …",
+            "reasoning": "",
+            "craap_score": 39.2,
+            "published_date": "2024-08-09"
+          },
+          {
+            "source_url": "https://developers.google.cn/ai/",
+            "source_domain": "google.cn",
+            "source_title": "Making AI helpful for everyone - Google AI - Google AI",
+            "source_author": "",
+            "quote": "2024年9月17日 · At Google, we want to make AI helpful for everyone because we think that AI can meaningfully improve people's lives",
+            "reasoning": "",
+            "craap_score": 39.2,
+            "published_date": "2024-09-17"
+          }
+        ],
+        "status": "verified",
+        "confidence": 0.8,
+        "independent_sources": 2,
+        "contradictions": []
+      }
+    ],
+    "single_source_claims": [
+      {
+        "id": "claim_2",
+        "statement": "90% 的 AI Agent 翻车，问题出在哪？「最近刷到两起 AI Agent 生产事...",
+        "evidence": [
+          {
+            "source_url": "https://juejin.cn/post/7652242105218760730",
+            "source_domain": "juejin.cn",
+            "source_title": "90% 的 AI Agent 翻车，问题出在哪？「最近刷到两起 AI Agent 生产事...",
+            "source_author": "",
+            "quote": "Jun 17, 2026 · 「最近刷到两起 AI Agent 生产事故，我倒吸一口凉气：一个为了修登录 bug 扫到高权限 API Key 直接删了生产库，另一个修漏洞时删了 2.8 万行正常代码还伪造了恢复成功报告。",
+            "reasoning": "",
+            "craap_score": 48.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_9",
+        "statement": "AI陷阱大揭秘丨盲目相信AI运维？系统崩溃只在一键之间_中央网络安全和...",
+        "evidence": [
+          {
+            "source_url": "https://www.cac.gov.cn/2026-09/18/c_1791482019495042.htm",
+            "source_domain": "cac.gov.cn",
+            "source_title": "AI陷阱大揭秘丨盲目相信AI运维？系统崩溃只在一键之间_中央网络安全和...",
+            "source_author": "",
+            "quote": "Sep 18, 2026 · AI自动化测试仅作辅助手段，需搭配人工复测、真实运行校验。 处理企业敏感数据、内网设备、生产服务器时，禁止无隔离直接使用AI工具。 建立AI使用规范，区分开发、测试、生产环境，高危操作执行双人审核。",
+            "reasoning": "",
+            "craap_score": 57.1,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_10",
+        "statement": "AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全",
+        "evidence": [
+          {
+            "source_url": "https://ai-bot.cn/",
+            "source_domain": "ai-bot.cn",
+            "source_title": "AI工具集官网 | 1000+ AI工具集合，国内外AI工具集导航大全",
+            "source_author": "",
+            "quote": "1 天前 · AI工具集官网收录了国内外数百个AI工具，该导航网站包括AI写作工具、AI图像生成和背景移除、AI视频制作、AI音频转录 …",
+            "reasoning": "",
+            "craap_score": 42.0,
+            "published_date": "2026-11-14"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_11",
+        "statement": "What is artificial intelligence (AI)? - IBM",
+        "evidence": [
+          {
+            "source_url": "https://www.ibm.com/think/topics/artificial-intelligence",
+            "source_domain": "ibm.com",
+            "source_title": "What is artificial intelligence (AI)? - IBM",
+            "source_author": "",
+            "quote": "2024年8月9日 · Artificial intelligence (AI) is technology that enables computers and machines to simulate human learning, …",
+            "reasoning": "",
+            "craap_score": 39.2,
+            "published_date": "2024-08-09"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_13",
+        "statement": "Making AI helpful for everyone - Google AI - Google AI",
+        "evidence": [
+          {
+            "source_url": "https://developers.google.cn/ai/",
+            "source_domain": "google.cn",
+            "source_title": "Making AI helpful for everyone - Google AI - Google AI",
+            "source_author": "",
+            "quote": "2024年9月17日 · At Google, we want to make AI helpful for everyone because we think that AI can meaningfully improve people's lives.",
+            "reasoning": "",
+            "craap_score": 39.2,
+            "published_date": "2024-09-17"
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_15",
+        "statement": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+        "evidence": [
+          {
+            "source_url": "https://www.kimi.com/",
+            "source_domain": "kimi.com",
+            "source_title": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+            "source_author": "",
+            "quote": "全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_16",
+        "statement": "Yuanbao–Tencent's All-in-One AI Assistant",
+        "evidence": [
+          {
+            "source_url": "http://ai.tencent.com/",
+            "source_domain": "tencent.com",
+            "source_title": "Yuanbao–Tencent's All-in-One AI Assistant",
+            "source_author": "",
+            "quote": "2 天之前 · 元宝是腾讯推出的全能 AI 助手，已接入最新的混元 Hy3 preview 和 DeepSeek 模型， 多种风格写作轻松驾驭、聊天陪伴更 …",
+            "reasoning": "",
+            "craap_score": 18.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_17",
+        "statement": "目前有哪些主流的AI？ - 知乎",
+        "evidence": [
+          {
+            "source_url": "https://www.zhihu.com/question/591009674",
+            "source_domain": "zhihu.com",
+            "source_title": "目前有哪些主流的AI？ - 知乎",
+            "source_author": "",
+            "quote": "1、AI 写作类 ①ChatGPT： chat.openai.com 知名度最高的AI，最好用 ②Ntion AI： notion.ai 非常流畅好用的文档写作类工具 …",
+            "reasoning": "",
+            "craap_score": 20.5,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_18",
+        "statement": "千问-阿里 AI 助手",
+        "evidence": [
+          {
+            "source_url": "https://www.qianwen.com/",
+            "source_domain": "qianwen.com",
+            "source_title": "千问-阿里 AI 助手",
+            "source_author": "",
+            "quote": "千问是阿里官方AI助手，提供最强Qwen大模型体验的第一入口，助力你的工作、学习、生活。 支持 AI 搜索、网页总结、AI PPT、AI  …",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_19",
+        "statement": "Official Google AI news and updates | Google Blog",
+        "evidence": [
+          {
+            "source_url": "https://blog.google/innovation-and-ai/technology/ai/",
+            "source_domain": "blog.google",
+            "source_title": "Official Google AI news and updates | Google Blog",
+            "source_author": "",
+            "quote": "The latest AI news we announced in October 2026 Here are Google’s latest AI updates from October 2026 By Blog Team Read article",
+            "reasoning": "",
+            "craap_score": 33.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      },
+      {
+        "id": "claim_20",
+        "statement": "Ai2: Truly open breakthrough AI",
+        "evidence": [
+          {
+            "source_url": "https://allenai.org/",
+            "source_domain": "allenai.org",
+            "source_title": "Ai2: Truly open breakthrough AI",
+            "source_author": "",
+            "quote": "Our partnership with Google Cloud supports development of our state-of-the-art, truly open AI models, and our AI platforms that …",
+            "reasoning": "",
+            "craap_score": 34.0,
+            "published_date": ""
+          }
+        ],
+        "status": "single",
+        "confidence": 0.3,
+        "independent_sources": 1,
+        "contradictions": []
+      }
+    ],
+    "contradictions": [],
+    "total_results": 17,
+    "total_claims": 13,
+    "verification_rate": 0.15,
+    "created_at": "2026-11-15T12:49:22.356545"
+  },
+  "reflections": [],
+  "used_engines": [
+    "duckduckgo",
+    "bing-html"
+  ],
+  "language_note": {
+    "triggered": true,
+    "query_cjk": true,
+    "unrated": 10,
+    "foreign_corpus": [
+      [
+        "bing-html",
+        5
+      ]
+    ],
+    "same_script_corpus": [
+      [
+        "bing-html",
+        4
+      ],
+      [
+        "duckduckgo",
+        1
+      ]
+    ]
+  }
+}
