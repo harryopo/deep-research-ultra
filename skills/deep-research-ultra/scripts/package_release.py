@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -170,24 +171,29 @@ def build(version: str, dry_run: bool = False) -> int:
                      "不会把它们打进包 —— 包里是 HEAD 的内容。")
 
     out = DIST / ("deep-research-ultra-%s.candidate.zip" % version)
+    # archive 只做一次、两条路径共用：--dry-run 也要**真的核对到内容**，
+    # 否则它只能核对到「没有包」这件事。v6.134.0 之前这里 dry-run 跳过写入、
+    # 却仍在下面 zipfile.ZipFile(out) → 干净仓库上直接 FileNotFoundError。
+    r = subprocess.run(
+        ["git", "archive", "--format=zip", "--prefix=" + PREFIX, "HEAD"],
+        cwd=str(REPO), capture_output=True)
+    if r.returncode != 0:
+        print("  git archive 失败：%s" % r.stderr.decode("utf-8", "replace"))
+        return 1
+    data = r.stdout
     if dry_run:
-        print("\n  --dry-run：不写文件，只做后面的核对")
+        print("\n  --dry-run：不写 dist/，只核对下面这些（约 %.0f KB）"
+              % (len(data) / 1024))
     else:
         DIST.mkdir(exist_ok=True)
         if out.exists():
             out.unlink()
-        r = subprocess.run(
-            ["git", "archive", "--format=zip", "--prefix=" + PREFIX, "HEAD"],
-            cwd=str(REPO), capture_output=True)
-        if r.returncode != 0:
-            print("  git archive 失败：%s" % r.stderr.decode("utf-8", "replace"))
-            return 1
-        out.write_bytes(r.stdout)
+        out.write_bytes(data)
         print("  已写 %s  %.0f KB" % (out.name, out.stat().st_size / 1024))
 
     # ---------------------------------------------------------------- 结构
     print("\n【结构】")
-    with zipfile.ZipFile(out) as z:
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
         names = [n for n in z.namelist() if not n.endswith("/")]
         inside = [n[len(PREFIX):] for n in names if n.startswith(PREFIX)]
         blobs = {n: z.read(n) for n in names if n.startswith(PREFIX)}
