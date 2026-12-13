@@ -120,6 +120,24 @@ def test_unknown_skip_reason_is_a_problem():
         "白名单之外的 skip 没有被报出来：%s" % problems)
 
 
+def test_aggregated_count_marker_is_expanded_not_counted_as_one_line():
+    """`-rs` 把「同文件、同行、同理由」的多次跳过聚合成 `SKIPPED [2] …` 一行。
+
+    按行数计就会少数 —— v6.136.0 的包里 9 条跳过被数成 8 条，打包据此判
+    「不可用」，而包内测试其实是 1571 过 / 0 挂。少数和多数一样是账实不符。
+    """
+    out = ("x\n"
+           "=========================== short test summary info ===========================\n"
+           "SKIPPED [2] %s\n"
+           "SKIPPED [1] %s\n"
+           "\n1 passed, 3 skipped in 1.00s\n" % (OK_SKIPS[0], OK_SKIPS[1]))
+    reasons, problems = PR.reconcile_skips(out, claimed=3)
+    assert len(reasons) == 3, (
+        "聚合行 `[2]` 没展开：抓到 %d 条，问题 %s" % (len(reasons), problems))
+    assert problems == [], (
+        "按行数计数，把 3 条 skip 数成 2 条后判成问题：%s" % problems)
+
+
 # ---------------------------------------------------------------- 工具本身
 
 def test_help_exits_zero():
