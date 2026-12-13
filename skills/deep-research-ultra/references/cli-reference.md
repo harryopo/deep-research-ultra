@@ -1,6 +1,105 @@
-# 命令速查（自 SKILL.md 迁出，v6.111）
+# 命令速查（自 SKILL.md 迁出，v6.111；参数总表 v6.133 起由脚本生成）
 
-> 全部子命令与常用参数组合。每轮要抄的账本签名表仍在 SKILL.md §14.3。
+> 本文件分两半：**参数总表**由 `scripts/gen_cli_reference.py` 从 `research.py --help`
+> 生成、由 `tests/test_v6133_cli_reference_sync.py` 对账（勿手改）；**照抄用的命令组合**
+> 仍是手写，Lead 每轮要用。账本签名表仍在 SKILL.md §14.3。
+>
+> 为什么要生成：v6.111 迁出时这文件 74 行、只写"常用组合"，之后每版加参数而文档只跟了
+> 一半 —— 实测 42 个选项里 34 个一次都没出现在文档里（`--facet`、`--export-commands`
+> 这些真写在派单命令里的也在其中）。手写清单没有机械判据拦着它腐烂，所以改成生成 + 对账。
+
+<!-- CLI-OPTIONS:BEGIN -->
+<!-- 本块由 scripts/gen_cli_reference.py 生成，勿手改；改了会被 tests/test_v6133_cli_reference_sync.py 判红 -->
+
+### 参数总表（共 44 项，由 `research.py --help` 生成）
+
+**位置参数**
+
+| 参数 | 说明 |
+| --- | --- |
+| `query` | 调研主题或搜索关键词 |
+
+**选项**
+
+| 选项（含取值） | 说明 |
+| --- | --- |
+| `-h, --help` | show this help message and exit |
+| `--depth, -d {quick,standard,deep,extreme}` | 调研深度（quick=2-3子问题, standard=4-6, deep=7-10, extreme=10+） |
+| `--effort {quick,standard,deep,exhaustive}` | 努力程度（quick=1轮检索跳过专家团 ... exhaustive=red-team对抗评审） |
+| `--breadth BREADTH` | 并行子主题数（0=随 effort 自动；供主 Agent 并行派发参考） |
+| `--auto-claim` | 把每条搜索结果的标题自动写成一条 claim（默认关闭：标题是别人页面的标题而不是本调研的论断，会灌进 5 星空仓库与广告噪声并虚高覆盖率；只在需要旧版逐条落 claim 的行为时用） |
+| `--ledger LEDGER` | 证据账本目录（.research/session/ledger），搜索结果落盘并用于反思/报告 |
+| `--perspectives PERSPECTIVES` | 专家团视角，逗号分隔（如 domain_expert,skeptic,practitioner；"0" 关闭） |
+| `--reflect-rounds REFLECT_ROUNDS` | 反思循环轮数（0=禁用, 1=默认, 3=深度模式） |
+| `--goal GOAL` | 用户的真实用途与期望结论形态（例：要在 2026 招生季前选定报志愿用的备考系统，读完能直接说出选哪个）。写不出具体用途说明意图没问清——先问用户，别编一个。 |
+| `--dimensions DIMENSIONS` | 调研维度，逗号分隔（如：性能,生态,案例） |
+| `--time-range TIME_RANGE` | 时间范围（如：2024-2025, 近1年） |
+| `--language LANGUAGE` | 查询语言（auto/zh/en） |
+| `--region REGION` | 查询区域（cn/global） |
+| `--sources, -s SOURCES` | 指定数据源，逗号分隔（v3 引擎名自动映射到 Layer 4）；未指定时回退读环境变量 DRUX_RETRIEVER（逗号分隔，同格式）——子 Agent 不带 CLI 参数也能继承 Lead 的引擎选择 |
+| `--source-query 引擎名=查询词` | 给指定引擎换检索词，可重复；未点名的引擎仍用主题查询。英文学术库（arxiv/openalex/semantic- scholar）给英文词，国内平台（baidu-xueshu/sogou-weixin）给中文词——相关性打分按字面词覆盖算，跨语言必然判成噪声 |
+| `--facet FACET` | X-D18 分类型查询标记（fact/data/counter/evaluation/fresh/primary）——进缓存 key 使不同 facet 不串缓存，子 Agent 分片 scope 标注用 |
+| `--all, -a` | 搜索所有可用引擎（聚合模式） |
+| `--no-plan` | 跳过 MECE 计划生成（快速搜索模式） |
+| `--auto-route` | 智能路由：自动根据查询意图选择引擎链（学术→论文引擎，开源→GitHub，理论+联网+实际） |
+| `--route` | 仅展示路由分析结果（不执行搜索） |
+| `--format, -f {html,markdown,json,csv}` | 输出格式（v4 默认 html，含 Mermaid 图表） |
+| `--output, -o OUTPUT` | 输出文件路径（html 格式推荐） |
+| `--limit, -n LIMIT` | 每个引擎最大结果数 |
+| `--search-depth {basic,advanced}` | Tavily 类引擎检索深度（advanced 更深入，多消耗配额） |
+| `--min-score MIN_SCORE` | 最低 CRAAP 总分（0-100），低于此分过滤 |
+| `--min-relevance MIN_RELEVANCE` | 最低 CRAAP 相关性分（0-100），高相关结果够数时丢弃低相关结果；0=关闭 |
+| `--strict-anchor` | 再加一道主题锚词过滤（标题须命中锚词表）。实测 211 条标注样本 precision 84%→95%、recall 只掉 2%；默认关闭，只报数——它有实测天花板（书评类标题三个锚词全中仍是噪声，而 alibaba/zvec 这种真·向量数据库标题里没有 vector 会被误杀） |
+| `--llm-score` | 启用 LLM 语义评分（更准确，消耗 token） |
+| `--no-cache` | 禁用缓存 |
+| `--cache-ttl HOURS` | 缓存生存时间（小时），默认 1；同主题跨轮调研可设 168（7 天）省钱——搜索结果一周内通常不变（X-D18 同主题跨轮复用） |
+| `--mcp-check` | MCP 健康检查 |
+| `--probe` | 引擎功能自检：真实发探针查询，验证引擎今天是否出得来数据 |
+| `--probe-gap PROBE_GAP` | 同族引擎（同上游）之间的间隔秒数，默认 3；设 0 关掉。共用一个上游时背靠背连发会互相限流（实测 S2 族双双 429） |
+| `--probe-query PROBE_QUERY` | 覆盖探针查询词（默认按引擎定制，见 probe.py 的 PROBE_QUERIES） |
+| `--theme-query 查询词` | 主题级预演：把 Lead 本维度真要派出去的查询词逐条打一次（可重复），须配 --sources；区分"引擎活着"与"对本主题到得到数据" |
+| `--allow-degraded` | --probe 环境闸门不足时仍放行（默认退出码 3 停住，先配环境再调研） |
+| `--env-check` | 环境分级验证（minimal/opensource/academic/full） |
+| `--env-profile {minimal,opensource,academic,full}` | 环境验证 profile（默认 full） |
+| `--no-net` | 跳过网络连通性探测（--env-check 用） |
+| `--list, -l` | 列出所有引擎（四层架构） |
+| `--plan-only` | 仅生成 MECE 计划，不执行搜索 |
+| `--export-commands` | 导出每个子问题的分类型查询命令清单为 JSON 文件（与 --plan-only 联用） |
+| `--proxy PROXY` | HTTP 代理地址 |
+
+<!-- CLI-OPTIONS:END -->
+
+## 只靠 `--help` 看不出来的四件事
+
+1. **`--facet`（v6.122）**：`--help` 只写一句"分类型查询标记"，但它的真实用途在派单侧 ——
+   它进缓存 key（不同 facet 不串缓存），并且 `--plan-only --export-commands` 生成的每条
+   命令都带它。Lead 抄命令时看得见它，却未必知道它为什么在那里。
+2. **`--export-commands`（v6.128）生成的是什么**：与 `plan.json` 同目录的
+   `plan_commands.json`，每个子问题的各 facet 一条可直接执行的命令（含 `--facet`、`--no-cache`）。
+   v6.131 起查询词 >28 字会在 stderr 告警（R6 实证：40+ 字被搜索引擎关键词稀释、整轮跑题），
+   v6.132 起超长条目额外附一个机械精炼的替代词（**只是起点压缩，不是终点** ——
+   38 字实测仍劣化，语义精炼仍归 Lead）。
+3. **"来源域名互斥度"（v6.126，不是参数）**：报告 facts 行尾会写
+   `来源域名互斥度 XX%（N 域名/M 源）`，口径是 `ledger._registered_domain`。
+   它存在的理由是把"扇出到底换来了几个独立来源"变成正文里看得见的数字，
+   而不是让 Lead 自己数 —— 它不是评分，别拿它当质量结论。
+4. **`relocate_anchors.py`（v6.127 入库，不在 `research.py` 里）**：改源码导致行号平移后，
+   用它一次重写 `tests/verify_boundary_pins.py` 的 CLAIMED / EQUIVALENT / PIN_ANCHORS 三表。
+   `--dry-run` 先看要动哪些锚点；指纹命中 0 行会打 `MISS` 且不动（锚点行内容变了，需人工核对）。
+   v6.133 起支持 `--help`，且未知参数以退出码 2 拒绝 —— **此前 `--help` 会被静默忽略然后直接写入**。
+
+## 其它脚本的入口（不属于 research.py）
+
+| 脚本 | 用途 |
+| --- | --- |
+| `preflight.py --only {smoke,single,prov,evals,meta}` | 交付前的过程门；`meta` 含"版本号在 CHANGELOG 里查得到吗" |
+| `run_all_tests.py` | 全量测试（内核 `scripts/tests` + 插件壳 `tests`），报的是"通过数"不是收集数 |
+| `sync_test_counts.py` | 增删测试后同步 README / index.html 里的计数（有钉子测试会拦） |
+| `gen_cli_reference.py [--check]` | 重生成 / 核对本文件的参数总表 |
+| `skeleton.py <ledger_dir> [--audience agent\|human]` | 报告骨架；`human` 直出人读版草稿（v6.113） |
+| `verify_quotes.py --demote` | 引文对账与降级；v6.130 起 `『』/「」/“”` 三形态同口径 |
+
+---
 
 ## 十四、命令速查
 
@@ -71,4 +170,3 @@ pip install curl_cffi
 # 5.（可选）配置 GITHUB_TOKEN 增强 GitHub 深度搜索
 export GITHUB_TOKEN=your_token
 ```
-
