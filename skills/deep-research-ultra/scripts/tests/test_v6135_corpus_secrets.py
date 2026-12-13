@@ -56,8 +56,14 @@ def test_placeholders_are_not_hits():
 
 
 def test_private_key_header_is_always_a_hit():
-    """私钥头不适用占位符白名单：真实事故里连头一起抄进文档很常见。"""
-    hits = SCS.scan_text("-----BEGIN RSA PRIVATE KEY-----")
+    """私钥头不适用占位符白名单：真实事故里连头一起抄进文档很常见。
+
+    这里的字面量刻意拆开拼接 —— 整段写进来，本文件自己就会被扫描门抓到
+    （这条门对准的正是「文件里躺着一段私钥头」）。第一次写这条测试时就是这么
+    被自己抓住的，改测试而不是给门开白名单。
+    """
+    header = "-----BEGIN " + "RSA PRIVATE KEY-----"
+    hits = SCS.scan_text(header)
     assert hits and hits[0][0] == "私钥块"
 
 
