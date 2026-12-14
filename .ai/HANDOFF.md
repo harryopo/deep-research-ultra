@@ -118,7 +118,7 @@
 - `P0` ~~对比类报告实跑验收~~ ✅ 已完成（compare-os-agents-20261004，过门盖戳 body=b5f033a5）
 - `P0` ~~检索器热切换~~ ✅ DRUX_RETRIEVER 已落（v6.57.0）；custom search engine 端点待下一批
 - `P0` ~~对抗红蓝压测升级~~ ✅ 多轮持续对抗压测已落（v6.60.0，四轮升级攻击语料）
-- `P1` ~~GitHub push~~ ✅ 已推；~~dist 重打包~~ ✅ 已按 HEAD 重打（v6.60.0）；~~上传 Release~~ ✅ v7.0.0 资产已替换（2026-10-10，SHA256 对撞一致）；~~v7.17.0 候选包~~ ✅ 2026-12-13 包内全绿（1571 过 / 0 挂 / 9 跳），`dist/deep-research-ultra-v7.17.0.candidate.zip`——**尚未上传 Release**（候选包，命名带 `.candidate`，发布前需人工确认）
+- `P1` ~~GitHub push~~ ✅ 已推；~~dist 重打包~~ ✅ 已按 HEAD 重打（v6.60.0）；~~上传 Release~~ ✅ v7.0.0 资产已替换（2026-10-10，SHA256 对撞一致）；~~v7.17.0 候选包~~ ✅ 2026-12-14 包内全绿（1578 过 / 0 挂 / 9 跳，skip 对账 9/9，安装布局验证 exit=0），`dist/deep-research-ultra-v7.17.0.candidate.zip`，内容 = HEAD `ed234f9`，13831817 字节，SHA256 `2D67C36B…31211C`——**尚未上传 Release**（命名带 `.candidate`，发布前需人工确认）；重打注意：`package_release.py` 打的是 `git archive HEAD`，**工作区有未提交改动时包里是旧代码**，脚本会打警告
 - `P1` 报告正文/证据分层呈现
 - `P1` ~~基准重放评测（L3 分类器误报率实测）~~ ✅ 已落（v6.58.0，precision/recall 量化 + KNOWN_FP 档案）
 - `P1` ~~子 Agent 按角色配模型~~ ✅ 已落（v6.61.0，配档表＋回执行＋5 项测试）
