@@ -36,12 +36,16 @@
 新增 `tests/test_v6163_privacy_paths.py` **2 项**：扫被跟踪文件（`git ls-files`；git 不可用则回退目录遍历、
 跳过 `.research`/`.mimosa`/`.superpowers` 等本地目录），命中上述形态即红；阳性对照用字符串拼接构造旧形态。
 
-### 没做的（需用户拍板，如实）
+### 同日晚些：全历史重写 + force push（用户确认后执行）
 
-- **历史提交里仍是旧值**：origin 四条分支（main / master / plan-a / plan-b）与本地 ahead 的已有提交都含旧值。
-  彻底清除要重写历史 + force push —— 按 CLAUDE.md §12.4「不自行 force push 重写历史」，等用户拍板。
-- **其他分支的树未动**（main / master / plan-a 仍有少量同类命中）。
-- **未 push**。
+用户明确授权「重写历史 + force push」后，用 `git filter-repo` 重写全部 315 个提交并 force push 覆盖远端：
+
+- 作者 / 提交者 / tagger → `harryopo <harryopo@users.noreply.github.com>`（审核提醒漏了提交元数据——只扫了文件内容；元数据里的旧值是一条真实邮箱与两个姓名）
+- 全历史 blob（含二进制 .pyc 里嵌入的源码路径）与提交消息里的本机路径 / 用户名 → 与上面同一套占位
+- 4 条分支（main / master / plan-a/plugin-shell / plan-b/continued-optimization）与 6 个 tag 名称不变，315 个提交一个不少；plan-b tip 的树内容逐字节一致（`04cbd0f5…`）
+- 旧提交哈希全部改变：三条文档里的旧短哈希引用已同步（`61221d9` → `e500896`、`c2aceb6` → `fed0673`）；其余文档里的旧短哈希不再可解析，属正常
+- 验收：重写后全历史复扫（内容 / 身份 / tagger）全 0 命中；全量 2046 passed / 0 failed / 4 skipped，exit 0；preflight 过
+- 遗留：GitHub 侧旧的 dangling 提交对象短期内仍可按 SHA 访问（GitHub 侧 GC 只能联系 GitHub Support）
 ## v6.158.1 — SKILL.md 纯净：按工作区规范 §10 清掉 56 处版本标注
 
 ### 为什么
