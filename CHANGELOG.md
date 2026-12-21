@@ -5,6 +5,43 @@
 
 ---
 
+## v6.158.2 — 隐私脱敏：清掉当前树里的本机路径与用户名
+
+### 为什么
+
+2026-12-21 工作区的隐私审查（另一会话只读扫描）指出：本仓 PUBLIC，当前树约 20 个文件含
+本机绝对路径（`C:\Users\<user>` / `D:\ai\<work>`）与用户名、`pytest-of-<user>` 痕迹。
+按工作区《CLAUDE.md》§12 / README §六：推往 Public 远程前必须敏感扫描。
+
+### 改了什么（当前树，22 文件，+118/−118 行）
+
+批量替换（脚本、bytes 层，不动编码）：
+
+- `C:\Users\<user>` 及 `\`、`/`、`/c/Users/<user>`（Git-Bash 形态）→ `~`
+- 工作区绝对路径（`D:\ai\<工作区名>`）→ `<工作区>`；`D:\ai\<其他项目>` → `<工作区>/`
+- pytest 临时目录名（`pytest-of-<user>` 形态）→ `pytest-of-<user>`
+- `ls -la` 输出里的用户名列（`<user> 197121`）→ `<user> <id>`
+- 另一处旧机器的用户目录路径 → `~`
+
+命中最多的是 `docs/plans/evidence-mcp-path.md`、`docs/plans/2026-09-20-drux-plugin-shell.md`，
+其余散在 `docs/dev/references/*.md`、`benchmarks/linux-ops/run-20261031-r3/raw/*.txt`（5 个）、
+`CHANGELOG.md`（2 处）、`.ai/knowledge/environment/zcode-agents-junction.md`，以及 4 个测试文件注释里。
+提醒文档自身（`docs/2026-12-21-隐私泄露整改提醒.md`）引用的形态一并脱敏，并改顺了替换后不通的措辞。
+
+**复扫**：四类模式 0 命中；无真实密钥（`ghp_`/`sk-`/`AKIA` 0 命中，`tvly-` 是占位符模板）；
+余下的 `Administrator` 字样全是公开网页里的通用词（System Administrator、Administrator's Guide 等）。
+
+### 守卫
+
+新增 `tests/test_v6163_privacy_paths.py` **2 项**：扫被跟踪文件（`git ls-files`；git 不可用则回退目录遍历、
+跳过 `.research`/`.mimosa`/`.superpowers` 等本地目录），命中上述形态即红；阳性对照用字符串拼接构造旧形态。
+
+### 没做的（需用户拍板，如实）
+
+- **历史提交里仍是旧值**：origin 四条分支（main / master / plan-a / plan-b）与本地 ahead 的已有提交都含旧值。
+  彻底清除要重写历史 + force push —— 按 CLAUDE.md §12.4「不自行 force push 重写历史」，等用户拍板。
+- **其他分支的树未动**（main / master / plan-a 仍有少量同类命中）。
+- **未 push**。
 ## v6.158.1 — SKILL.md 纯净：按工作区规范 §10 清掉 56 处版本标注
 
 ### 为什么

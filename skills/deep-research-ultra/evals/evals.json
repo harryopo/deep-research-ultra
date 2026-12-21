@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.1",
+  "version": "6.158.2",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -262,6 +262,11 @@
       "summary": "按工作区 CLAUDE.md §10（SKILL.md 纯净原则）清掉 SKILL.md 里 56 处 v6.x 版本标注，并加守卫测试 test_v6162_skillmd_pure.py 钉住不再长回来。",
       "evidence": "清理前 57 行带 v6.x 标注 → 清理后剩 1 行（docs/dev/v6.84-… 文档路径，豁免）；读 SKILL.md 的 44 个测试文件 437 passed；新增守卫 2 项。",
       "not_claimed": "只清标注不改规则内容；SKILL.md frontmatter 的 version: 6.88.0 仍与 CHANGELOG 版本号不同步（既有纪律：打包时才抬），本版不动。"
+    },
+    "v6.158.2": {
+      "summary": "隐私脱敏：当前树 22 文件的本机路径/用户名形态批量替换为占位（用户目录→~、工作区路径→<工作区>、pytest 临时目录→占位）；新增守卫 test_v6163_privacy_paths.py 2 项。",
+      "evidence": "脱敏后复扫四类模式 0 命中（脱敏前 47+24+5+12 处）；无真实密钥；余下 Administrator 均为公开网页通用词；守卫 2 项通过。",
+      "not_claimed": "历史提交与 origin 四条分支仍是旧值——彻底清除需重写历史 + force push，按规范等用户拍板；其他分支树未动；未 push。"
     }
   },
   "evals": [
