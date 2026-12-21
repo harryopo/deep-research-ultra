@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.4",
+  "version": "6.158.5",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -277,6 +277,11 @@
       "summary": "正文容器定位：body_fetch.main_container() 用 stdlib html.parser 建轻量 DOM，给块级元素打分选正文容器，再按「得分占比 ≥75% 且字数 ≥50%」下沉到最内层；不足 400 字回落全文去标签。fetch_document 接入：容器文本替掉全文去标签（找不到逐字不变）。",
       "evidence": "同批 34 条 HTML：容器命中 28/34；模板词 21→3；正文中位 2410→2124；provenance roots 17→14 / confirmed 9→4 / syndicated 9→2；attribution 94→93 条次、22→21 独立根源。新增 tests/test_v6165_body_container.py 14 项。",
       "not_claimed": "剩余 3 条模板词（容器内小尾巴）未清；容器把页头「来源: X」也甩掉了 → syndicated 探出下降（代价照实说）；正文容器之外的出处声明未另取出；JS 壳页仍不可抓；不做站点特化规则。"
+    },
+    "v6.158.5": {
+      "summary": "同源复述（派生根源回声）不再关闭缺口：LeafCounts/Attribution 增加 derivative_relevant_count；apply_counts 对「全是回声」的叶子仍判缺口（root_count None 不变）；fulfill_requirement 加 derivative 参数（relevant - derivative >= 1 才 resolved）；reflect 缺口理由写明回声；summary 明说回声条数。",
+      "evidence": "同批 61 条：84 条次相关 / 61 条不同结果 / 独立根源 23 个；其中 26 条相关结果来自派生根源；逐叶回声条次 13/5/11/9/1；apply_counts 缺口 []、需求状态全 resolved（与改前一致）。新增 tests/test_v6166_echo_gap.py 12 项。",
+      "not_claimed": "这批数据上没有叶子只靠回声（所以缺口数不变）——这一版堵的是合成/边缘场景；relevant_count 本身仍是条次事实，不改；文档级聚类（claim 级独立性）仍未做。"
     }
   },
   "evals": [

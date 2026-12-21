@@ -5,6 +5,52 @@
 
 ---
 
+## v6.158.5 — 同源复述不再关闭缺口：回声条次单列
+
+### 为什么
+
+v6.158.0 把「独立根源」摆到 relevant_count 旁边，但缺口判据仍只看 relevant_count。
+同一批 61 条里，sohu / 知乎 / 头条这类聚合稿贡献了 **39 条次**相关条次（去重 26 条），
+独立根源增量 0 —— 按旧判据，一个只拿到这类回声的叶子会被判「有证据」并关掉缺口。
+attribution 模块开头早就写着「转载与跑题的……不该关闭缺口」，这一版才真正落地。
+
+### 改了什么
+
+- `LeafCounts.derivative_relevant_count` / `Attribution.derivative_relevant_count`：
+  相关条次（去重后条数）里来自**派生根源**（转载 / 解读 / 聚合）的「回声」。
+- `apply_counts`：缺口判据 = 相关条次 < min_relevant **或** 全是回声
+  （`derivative_relevant_count >= relevant_count > 0`）。`root_count is None`
+  （没 URL、判不了）照旧按 relevant_count 判 —— 判不了 ≠ 没有。
+- `plan.fulfill_requirement(..., derivative=0)`：`has_relevant_evidence` 要
+  `relevant - derivative >= 1` 才算 resolved（全是回声 → partially）。
+- `reflect._identify_gaps` 读 `derivative_relevant_count` 并传给 `_fulfill`；
+  缺口理由写明「相关 N 条**全是派生根源的回声**（转载/解读/聚合）」。
+- `summary_line`：`独立根源 N 个（其中 M 条相关结果来自派生根源：转载/解读/聚合，不是独立证据）`。
+- `SubQuestion.derivative_relevant_count` 写回 + `to_dict`。
+
+### 实测（同一批 61 条）
+
+| 口径 | 值 |
+|---|---|
+| 相关条次 / 去重相关结果 / 独立根源 | 84 / 61 / 23 |
+| 其中来自派生根源（去重） | **26** 条 |
+| 逐叶回声条次（relevant 里派生） | 13 / 5 / 11 / 9 / 1（5 个叶子） |
+| `apply_counts` 缺口 | `[]`（与改前一致——这批没有「只靠回声」的叶子） |
+| 需求状态 | 5 叶全 resolved（同上） |
+
+> 判据修好但**这批数据上不翻任何叶子**：5 个叶子都另有独立根源（root_count 4~10）。
+> 这一版堵的是「只拿到聚合稿」的叶子会误关缺口的洞。
+
+### 测试（新增 12 项）
+
+`tests/test_v6166_echo_gap.py`：全是回声 → 缺口 / 机关原文 + 回声 → 关闭 /
+同正文三站（非派生）→ 1 根源 0 回声不缺口 / 无 URL → None 不算回声 /
+fulfill_requirement 回声 partially / requirement_statuses 读叶子字段 /
+apply_counts 写回 / reflect 报缺口且理由写明回声 / reflect 有独立根源不报 /
+summary 明说回声条数 / to_dict 带字段 / 回声条次逐叶计、Attribution 去重。
+
+---
+
 ## v6.158.4 — 正文容器定位：用 DOM 结构甩掉模板骨架，正则到此为止
 
 ### 为什么

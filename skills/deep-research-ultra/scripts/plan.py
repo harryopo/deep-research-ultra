@@ -454,18 +454,23 @@ def derive_requirements(leaf_id: str, question: str,
 
 def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
                         relevant: int = 0,
-                        supported: Optional[int] = None) -> str:
+                        supported: Optional[int] = None,
+                        derivative: int = 0) -> str:
     """按判据算需求状态。返回 REQUIREMENT_STATUSES 之一。
 
     `supported is None` 表示"账本还没有归属信息"——这时 claim 类判据只能给
     unknown。写 0 会把"没查"伪装成"查了没有"，那是本仓 v6.62 修过的同一类错。
+
+    v6.158.5：`derivative` 是 relevant 里来自**派生根源**（转载/解读/聚合）的
+    回声条次。全是回声（relevant - derivative <= 0）时相关数据再多也不算满足——
+    同源复述不是独立证据。默认 0 = 不改变旧行为（判不了根源身份时不给它减分）。
     """
     rule = req.fulfillment_rule
     if rule == 'any_retrieved':
         return 'resolved' if retrieved >= 1 else 'unresolved'
     if rule == 'has_relevant_evidence':
         need = max(1, int(req.min_evidence or 1))
-        if relevant >= need:
+        if relevant >= need and relevant - derivative >= 1:
             return 'resolved'
         return 'partially' if relevant > 0 else 'unresolved'
     # claim 级判据：本版无法判定，如实返回 unknown
@@ -516,6 +521,10 @@ class SubQuestion:
     supported_claim_count: Optional[int] = None  # 能被账本 claim 支撑的条数；None=未知
     # v6.158.0：相关结果覆盖的**独立证据根源**数（attribution.root_count 写回）
     root_count: Optional[int] = None             # None=判不了（没有 URL）
+    # v6.158.5：相关条次里来自**派生根源**（转载/解读/聚合）的「回声」条次。
+    # 全是回声（derivative_relevant_count >= relevant_count > 0）时需求不算满足——
+    # 同源复述只抬高条次，不是独立证据。
+    derivative_relevant_count: int = 0
     # v6.139 新增：这个叶子需要什么才算被回答
     evidence_requirements: List[EvidenceRequirement] = field(default_factory=list)
 
@@ -538,7 +547,8 @@ class SubQuestion:
         """本节点全部需求的当前状态（供回执与校验器读）。"""
         return {r.requirement_id: fulfill_requirement(
             r, self.retrieved_count, self.relevant_count,
-            self.supported_claim_count)
+            self.supported_claim_count,
+            derivative=self.derivative_relevant_count)
             for r in self.evidence_requirements}
 
     def to_dict(self) -> Dict:
@@ -566,6 +576,7 @@ class SubQuestion:
             'unjudgeable_count': self.unjudgeable_count,
             'supported_claim_count': self.supported_claim_count,
             'root_count': self.root_count,
+            'derivative_relevant_count': self.derivative_relevant_count,
             'evidence_requirements': [r.to_dict() for r in self.evidence_requirements],
             'children': [c.to_dict() for c in self.children],
         }

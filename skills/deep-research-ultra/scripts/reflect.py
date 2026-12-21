@@ -43,12 +43,18 @@ except ImportError:      # pragma: no cover
     _plan_fulfill = None
 
 
-def _fulfill(req: Any, retrieved: int, relevant: int, supported: Optional[int]) -> str:
-    """算一条证据需求的状态；plan 不可用时退回"看相关条数"。"""
+def _fulfill(req: Any, retrieved: int, relevant: int, supported: Optional[int],
+             derivative: int = 0) -> str:
+    """算一条证据需求的状态；plan 不可用时退回"看相关条数"。
+
+    v6.158.5：`derivative` = 相关条次里来自派生根源（转载/解读/聚合）的回声条次；
+    全是回声时不算满足（与 plan.fulfill_requirement 同一判据）。
+    """
     if _plan_fulfill is not None:
-        return _plan_fulfill(req, retrieved, relevant, supported)
+        return _plan_fulfill(req, retrieved, relevant, supported,
+                             derivative=derivative)
     need = int(getattr(req, 'min_evidence', 1) or 1)
-    if relevant >= need:
+    if relevant >= need and relevant - derivative >= 1:
         return 'resolved'
     return 'partially' if relevant > 0 else 'unresolved'
 
@@ -642,10 +648,14 @@ class Reflector:
             relevant = int(getattr(q, 'relevant_count',
                                   getattr(q, 'findings_count', 0)) or 0)
             supported = getattr(q, 'supported_claim_count', None)
+            # v6.158.5：相关条次里有多少是派生根源（转载/解读/聚合）的回声。
+            # 全是回声 → 需求不算满足（同源复述不是独立证据，不能关闭缺口）。
+            derivative = int(getattr(q, 'derivative_relevant_count', 0) or 0)
+            echo_only = relevant > 0 and derivative >= relevant
             if reqs:
                 open_reqs = []
                 for r in reqs:
-                    st = _fulfill(r, retrieved, relevant, supported)
+                    st = _fulfill(r, retrieved, relevant, supported, derivative)
                     if st != 'resolved':
                         open_reqs.append((r, st))
                 if open_reqs:
@@ -656,19 +666,23 @@ class Reflector:
                     notes = getattr(q, 'reflection_notes', None)
                     if isinstance(notes, list):
                         notes.append(f'需求未关闭（{detail}）')
+                    echo = (f'；相关 {relevant} 条**全是派生根源的回声**'
+                            f'（转载/解读/聚合）——同源复述不算独立证据') if echo_only else ''
                     gaps.append(CoverageGap(
                         dimension=q.question,
                         reason=(f'子问题 "{q.question}" 的证据需求未满足（{detail}）；'
-                                f'捞到 {retrieved} 条、其中相关 {relevant} 条'),
+                                f'捞到 {retrieved} 条、其中相关 {relevant} 条{echo}'),
                         suggested_question=f'深入调研：{q.question}',
                         priority=prio,
                         related_keywords=getattr(q, 'keywords', []),
                     ))
-            elif relevant < self.MIN_RESULTS_PER_QUESTION:
+            elif relevant < self.MIN_RESULTS_PER_QUESTION or echo_only:
                 gaps.append(CoverageGap(
                     dimension=q.question,
                     reason=(f'子问题 "{q.question}" 的相关证据不足'
-                            f'（相关 {relevant} 条 / 捞到 {retrieved} 条）'),
+                            f'（相关 {relevant} 条 / 捞到 {retrieved} 条）'
+                            + ('；全是派生根源的回声（转载/解读/聚合）'
+                               if echo_only else '')),
                     suggested_question=f'深入调研：{q.question}',
                     priority='medium',
                     related_keywords=getattr(q, 'keywords', []),

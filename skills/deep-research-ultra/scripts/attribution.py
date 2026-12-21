@@ -20,6 +20,8 @@ GPT 评审里那句话是这一版的立论：查询归属是检索过程事实�
 | `retrieved_count` | 归属到该叶子的结果条数 | 词面命中（宽），检索过程事实 |
 | `relevant_count` | 其中相关性达标的条数 | CRAAP relevance 过阈值（严） |
 | `supported_claim_count` | 其中能被账本 claim 支撑的条数 | **本版恒 None（未知）** |
+| `root_count`（v6.158.0） | 相关结果覆盖的独立证据根源数 | provenance 同尺；派生根源不计 |
+| `derivative_relevant_count`（v6.158.5） | 相关条次里来自派生根源的「回声」条次 | 全是回声 → 不关闭缺口 |
 
 第三档故意不给数：账本 claim 目前没有 `leaf_id`，任何赋值都是猜。按本仓既有纪律
 （v6.63「不可判定时不装懂」、v6.62「没查过 ≠ 查过了没问题」），未知就写未知，
@@ -107,6 +109,10 @@ class LeafCounts:
     # 全组都是派生角色——转载/解读/聚合——的根源不计）。None = 判不了（结果没有 URL
     # 或 provenance 不可用），**不是 0**。
     root_count: Optional[int] = None
+    # v6.158.5：相关条次中来自**派生根源**（转载/解读/聚合）的条次 —— 「回声」。
+    # 与 relevant_count 同轴（条次，多归属会重复计）；全部来自派生根源时
+    # `derivative_relevant_count >= relevant_count > 0`：缺口判据不认它（见 apply_counts）。
+    derivative_relevant_count: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -118,6 +124,7 @@ class LeafCounts:
             'supported_claim_count': self.supported_claim_count,
             'matched_anchors': self.matched_anchors,
             'root_count': self.root_count,
+            'derivative_relevant_count': self.derivative_relevant_count,
         }
 
 
@@ -142,6 +149,9 @@ class Attribution:
     # v6.158.0：这些相关结果背后有几个**独立证据根源**（同 provenance.independent_roots
     # 的口径：派生角色占满的根源不计）。None = 判不了（没有 URL），不是 0。
     unique_roots: Optional[int] = None
+    # v6.158.5：**去重后的**相关结果里，来自派生根源（转载/解读/聚合）的条数。
+    # 与 unique_relevant 同轴（条数，不重复计）；同源复述不增加独立根源，只抬高这两个数。
+    derivative_relevant_count: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -151,6 +161,7 @@ class Attribution:
             'multi_attributed': self.multi_attributed,
             'unique_relevant': self.unique_relevant,
             'unique_roots': self.unique_roots,
+            'derivative_relevant_count': self.derivative_relevant_count,
             'min_relevance': self.min_relevance,
             'leaves': [c.to_dict() for c in self.per_leaf.values()],
         }
@@ -167,6 +178,11 @@ class Attribution:
             # v6.158.0：条次与独立根源分开报。11 条同题复述可以是 61 条不同结果
             # 只对应 26 个独立根源——只报条次会把它读成「证据很多」。
             inner += f' / 独立根源 {self.unique_roots} 个'
+            if self.derivative_relevant_count:
+                # v6.158.5：把「回声」明说出来。同源复述（转载/解读/聚合）只抬高
+                # 条次、不增加独立根源——不标出来，读者还是会把 61 条读成 61 份证据。
+                inner += (f'（其中 {self.derivative_relevant_count} 条相关结果来自派生根源：'
+                          f'转载/解读/聚合，不是独立证据）')
         line = (f'{self.total_results} 条结果：{n_attr} 条次归到 {n_hit}/{len(self.per_leaf)} '
                 f'个子问题（{inner}）')
         if self.multi_attributed:
@@ -464,6 +480,9 @@ def attribute(plan: Any, results: List[Any],
             att.unique_relevant += 1
             if root_here:
                 relevant_roots.add(root_here)
+                if root_here in deriv_roots:
+                    # v6.158.5：同源复述（转载/解读/聚合）——抬高条次，不增加独立根源
+                    att.derivative_relevant_count += 1
         for lid, matched in targets.items():
             counts = att.per_leaf[lid]
             counts.retrieved_count += 1
@@ -477,6 +496,8 @@ def attribute(plan: Any, results: List[Any],
                 counts.relevant_count += 1
                 if root_here:
                     leaf_roots.setdefault(lid, set()).add(root_here)
+                    if root_here in deriv_roots:
+                        counts.derivative_relevant_count += 1
     if annotated is not None:
         att.unique_roots = len(relevant_roots - deriv_roots)
         for lid, roots in leaf_roots.items():
@@ -496,6 +517,12 @@ def apply_counts(plan: Any, att: Attribution,
     v6.149.1：缺口的判据是"**一条相关都没有**"（`min_relevant=1`），不是"少于三条"。
     条数闸门挪不走的东西（根源是否独立、字段是否齐）交给 evidence_grade 与字段层，
     它们才看得见内容。
+
+    v6.158.5：另一类缺口——**相关条次全是派生根源的回声**（转载/解读/聚合）。
+    同源复述只抬高 relevant_count、不增加独立根源，不能拿它关闭缺口；判据是
+    `derivative_relevant_count >= relevant_count > 0`（条次全是回声）。只有
+    拿得到根源身份（有 URL、provenance 可用）时才判；`root_count is None`
+    （没 URL，判不了）照旧按 relevant_count 判——**判不了 ≠ 没有**。
     """
     gaps: List[str] = []
     for leaf in _walk(list(_get(plan, 'issue_tree', []) or [])):
@@ -511,10 +538,14 @@ def apply_counts(plan: Any, att: Attribution,
             # v6.158.0：独立根源数也写回计划节点（与 relevant_count 并排，
             # 条次是检索事实，这个才是「证据有几个独立来源」）。
             leaf.root_count = c.root_count
+            # v6.158.5：回声条次也写回（reflect 判需求状态时要看它）
+            leaf.derivative_relevant_count = c.derivative_relevant_count
             leaf.findings_count = c.relevant_count
         except AttributeError:      # dict 形状的计划：只读，不改
             continue
         if c.relevant_count < min_relevant:
+            gaps.append(lid)
+        elif c.derivative_relevant_count >= c.relevant_count > 0:
             gaps.append(lid)
     return gaps
 
