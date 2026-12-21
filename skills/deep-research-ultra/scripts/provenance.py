@@ -66,6 +66,11 @@ except ImportError:
     def text_similarity(a: str, b: str) -> float:  # type: ignore[misc]
         return 1.0 if (a or '') == (b or '') and a else 0.0
 
+try:
+    from similarity import char_ngrams as _char_ngrams
+except ImportError:
+    _char_ngrams = None      # 没有 similarity：cluster_roots 退回逐对比（旧路径）
+
 # ---------------------------------------------------------------------------
 # 枚举：宁可多一个 unknown，也不要少一个 unknown
 # ---------------------------------------------------------------------------
@@ -268,8 +273,15 @@ def classify_role(url: str, title: str = '', text: str = '') -> str:
 # ---------------------------------------------------------------------------
 
 def body_of(src: Dict[str, Any]) -> str:
-    """取一条来源可用的正文文本。`content_head` 是写入账本时留下的指纹正文。"""
-    for key in ('content', 'body', 'content_head', 'snippet', 'summary'):
+    """取一条来源可用的正文文本。`content_head` 是写入账本时留下的指纹正文。
+
+    v6.158.0：`body_text`（v6.148 起抓回的页面正文）排到最前。
+    在此之前这里只读 `content` 等键——那是引擎给的 80~100 字摘要，
+    于是「正文近重复」比的一直是摘要，抓回来的正文从没进过近重复比对。
+    实测同一批 61 条：只比摘要 roots=24 / confirmed=2，一条自报转载都没认出；
+    比正文 roots=26 / confirmed=6，还多认出 5 条自报转载（declared_origin）。
+    """
+    for key in ('body_text', 'content', 'body', 'content_head', 'snippet', 'summary'):
         val = src.get(key)
         if isinstance(val, str) and len(val.strip()) >= MIN_BODY_CHARS:
             return val.strip()
@@ -291,17 +303,58 @@ def _norm(text: str) -> str:
         return re.sub(r'\s+', '', str(text or '').lower())
 
 
-def verbatim_ratio(a: str, b: str) -> float:
-    """最长逐字重合块 / 较短文本长度。回答"这篇有多少是逐字照抄那篇"。
-
-    用 stdlib `difflib`，不引第三方库；对"加导语的转载"比整篇 Jaccard 稳。
-    """
-    na, nb = _norm(a)[:_VERBATIM_MAX], _norm(b)[:_VERBATIM_MAX]
+def _verbatim_ratio_norm(na: str, nb: str) -> float:
+    """`verbatim_ratio` 的已归一化版本（cluster_roots 预计算后复用，省掉逐对重复归一）。"""
+    na, nb = na[:_VERBATIM_MAX], nb[:_VERBATIM_MAX]
     if not na or not nb:
         return 0.0
     sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
     m = sm.find_longest_match(0, len(na), 0, len(nb))
     return m.size / min(len(na), len(nb))
+
+
+def verbatim_ratio(a: str, b: str) -> float:
+    """最长逐字重合块 / 较短文本长度。回答"这篇有多少是逐字照抄那篇"。
+
+    用 stdlib `difflib`，不引第三方库；对"加导语的转载"比整篇 Jaccard 稳。
+    """
+    return _verbatim_ratio_norm(_norm(a), _norm(b))
+
+
+# 长正文两两比 difflib 的最长公共块是 O(m·n)：24 条唯一全文实测 3.77s
+# （24 选 2 = 276 对）。先用**朴素 3-gram 的包含度**筛一道再决定要不要进 difflib：
+# verbatim >= 0.6 意味着较长文本里有一块至少占较短文本六成的连续子串，
+# 其 3-gram 至少有 ~六成落在对方集合里。实测 56 对 verbatim>=0.6 的 pair，
+# 包含度最低 0.891 —— 闸放 0.4，留足余量。
+#
+# 注意这里用朴素字符 3-gram，不是 similarity.char_ngrams：后者把连续字母数字
+# 串当成一个 token（'W:...'），纯英文文本只会产出 1 个 token、包含度非 0 即 1，
+# 拿它当闸会把「英文原文 + 后接一段」这种本该靠 verbatim 命中的 pair 误筛掉。
+_VERBATIM_GUARD = 0.4
+
+
+def _plain_trigrams(t: str) -> set:
+    if len(t) < 3:
+        return {t} if t else set()
+    return {t[i:i + 3] for i in range(len(t) - 2)}
+
+
+def _same_root_prepared(na: str, nb: str, ta: set, tb: set, ca: set, cb: set,
+                        threshold: float) -> bool:
+    """same_root_text 的预计算版：na/nb 已 `_norm`；ca/cb 是 similarity.char_ngrams；
+    ta/tb 是朴素 3-gram（只用于包含度闸）。判据与 same_root_text 逐条等价。"""
+    if not na or not nb:
+        return False
+    if ca and cb:
+        inter = len(ca & cb)
+        union = len(ca) + len(cb) - inter
+        if union and inter / union >= threshold:
+            return True
+    if ta and tb:
+        inter2 = len(ta & tb)
+        if inter2 / min(len(ta), len(tb)) < _VERBATIM_GUARD:
+            return False
+    return _verbatim_ratio_norm(na, nb) >= ROOT_VERBATIM
 
 
 def same_root_text(a: str, b: str,
@@ -337,13 +390,29 @@ def cluster_roots(sources: Sequence[Dict[str, Any]],
         if ri != rj:
             parent[max(ri, rj)] = min(ri, rj)
 
+    # v6.158.0：同一份正文的 norm / 两套 n-gram 只算一次（原来逐对重算）。
+    # 判据本身没动：仍是「整篇 Jaccard >= threshold 或 verbatim >= ROOT_VERBATIM」，
+    # 只是把 difflib 那一步放到了包含度闸之后。
+    norms = [_norm(b) if b else '' for b in bodies]
+    if _char_ngrams is not None:
+        cgrams = [_char_ngrams(b) if b else set() for b in bodies]
+        trigrams = [_plain_trigrams(nm) if nm else set() for nm in norms]
+    else:
+        cgrams = trigrams = None
+
     for i in range(n):
         if not bodies[i]:
             continue
         for j in range(i + 1, n):
             if not bodies[j]:
                 continue
-            if same_root_text(bodies[i], bodies[j], threshold):
+            if cgrams is not None:
+                hit = _same_root_prepared(
+                    norms[i], norms[j], trigrams[i], trigrams[j],
+                    cgrams[i], cgrams[j], threshold)
+            else:
+                hit = same_root_text(bodies[i], bodies[j], threshold)
+            if hit:
                 union(i, j)
 
     groups: Dict[int, List[int]] = {}

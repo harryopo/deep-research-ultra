@@ -103,6 +103,10 @@ class LeafCounts:
     # 本版恒 None：账本 claim 没有 leaf_id，给它一个数字就是编
     supported_claim_count: Optional[int] = None
     matched_anchors: List[str] = field(default_factory=list)
+    # v6.158.0：相关结果覆盖的**独立证据根源**数（与 provenance.independent_roots 同口径：
+    # 全组都是派生角色——转载/解读/聚合——的根源不计）。None = 判不了（结果没有 URL
+    # 或 provenance 不可用），**不是 0**。
+    root_count: Optional[int] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -113,6 +117,7 @@ class LeafCounts:
             'unjudgeable_count': self.unjudgeable_count,
             'supported_claim_count': self.supported_claim_count,
             'matched_anchors': self.matched_anchors,
+            'root_count': self.root_count,
         }
 
 
@@ -134,6 +139,9 @@ class Attribution:
     # 去重后的相关结果条数。`per_leaf[*].relevant_count` 求和是**条次**（多归属会重复计），
     # 两者混用就是拿一个数字糊两个轴 —— v6.152 覆盖率栽的正是这个坑。
     unique_relevant: int = 0
+    # v6.158.0：这些相关结果背后有几个**独立证据根源**（同 provenance.independent_roots
+    # 的口径：派生角色占满的根源不计）。None = 判不了（没有 URL），不是 0。
+    unique_roots: Optional[int] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -142,6 +150,7 @@ class Attribution:
             'topic_only': self.topic_only,
             'multi_attributed': self.multi_attributed,
             'unique_relevant': self.unique_relevant,
+            'unique_roots': self.unique_roots,
             'min_relevance': self.min_relevance,
             'leaves': [c.to_dict() for c in self.per_leaf.values()],
         }
@@ -153,8 +162,13 @@ class Attribution:
         # v6.151.0：措辞改准。原来写"落进 N 个叶子"，而 N 是**叶子总数**，
         # 一条都没归上时它会读成"10 条落进 5 个叶子"，恰好把最该说清的
         # "一条都没归上"遮掉。
+        inner = f'{n_rel} 条次相关 / {self.unique_relevant} 条不同结果'
+        if self.unique_roots is not None:
+            # v6.158.0：条次与独立根源分开报。11 条同题复述可以是 61 条不同结果
+            # 只对应 26 个独立根源——只报条次会把它读成「证据很多」。
+            inner += f' / 独立根源 {self.unique_roots} 个'
         line = (f'{self.total_results} 条结果：{n_attr} 条次归到 {n_hit}/{len(self.per_leaf)} '
-                f'个子问题（{n_rel} 条次相关 / {self.unique_relevant} 条不同结果）')
+                f'个子问题（{inner}）')
         if self.multi_attributed:
             # 必须说出来：一篇文件同时答三个子问题时，三个叶子各自的计数都 +1，
             # 不说清会被读成"这里有 3 条独立证据"。
@@ -308,6 +322,31 @@ def _walk(nodes: List[Any]) -> List[Any]:
 # 归属
 # ---------------------------------------------------------------------------
 
+def _annotate_results(results: List[Any]) -> Optional[List[dict]]:
+    """用 provenance 给每条结果补 来源角色 / 证据根源（不改入参）。
+
+    v6.158.0：之前 attribution 完全不知道 provenance——同一份内容被 11 个站转载
+    就算 11 条「不同结果」。这里把两者接上：条次照旧数条，另给一列独立根源。
+    失败（模块不可用 / 数据畸形）返回 None → 调用方把 root_count 留成 None。
+    """
+    try:
+        from provenance import annotate
+    except Exception:
+        return None
+    sources = []
+    for r in results:
+        sources.append({
+            'url': str(_get(r, 'url', '') or ''),
+            'title': str(_get(r, 'title', '') or ''),
+            'content': str(_get(r, 'content', '') or ''),
+            'body_text': str(_get(r, 'body_text', '') or ''),
+        })
+    try:
+        return annotate(sources)
+    except Exception:
+        return None
+
+
 def attribute(plan: Any, results: List[Any],
               min_relevance: float = DEFAULT_MIN_RELEVANCE,
               include_secondary: bool = True,
@@ -337,7 +376,32 @@ def attribute(plan: Any, results: List[Any],
             leaf_id=lid, question=str(_get(leaf, 'question', '') or ''))
         anchors_by_leaf[lid] = leaf_anchors(leaf, topic)
 
-    for r in results:
+    # v6.158.0：给结果补 provenance 身份，算「独立根源」这一列。
+    # 只有真的有 URL 才判（没有 URL 的结果给不了根源身份，留 None 而不是编 0）。
+    annotated = None
+    deriv_roots: set = set()
+    if any(str(_get(r, 'url', '') or '').strip() for r in results):
+        annotated = _annotate_results(results)
+    if annotated is not None:
+        try:
+            from provenance import DERIVATIVE_ROLES
+        except Exception:
+            annotated = None
+    if annotated is not None:
+        roles_by_root: Dict[str, set] = {}
+        for a in annotated:
+            root = str(a.get('evidence_root_id') or '')
+            roles_by_root.setdefault(root, set()).add(
+                str(a.get('source_role') or 'unknown'))
+        deriv_roles = set(DERIVATIVE_ROLES)
+        deriv_roots = {root for root, roles in roles_by_root.items()
+                       if roles and roles <= deriv_roles}
+        for c in att.per_leaf.values():
+            c.root_count = 0
+    leaf_roots: Dict[str, set] = {}
+    relevant_roots: set = set()
+
+    for idx, r in enumerate(results):
         text = _result_text(r)
         rq = str(_get(r, 'query', '') or '').strip()
 
@@ -391,10 +455,15 @@ def attribute(plan: Any, results: List[Any],
         rel, capped = _relevance_of(r)
         judged = not capped and rel is not None
         is_rel = judged and rel >= min_relevance
+        root_here = ''
+        if annotated is not None and str(_get(r, 'url', '') or '').strip():
+            root_here = str(annotated[idx].get('evidence_root_id') or '')
         if is_rel:
             # 去重计数：这条结果只算**一个**不同的相关结果，
             # 哪怕它同时是三个叶子的证据（条次 ≠ 条数，v6.152 的坑）。
             att.unique_relevant += 1
+            if root_here:
+                relevant_roots.add(root_here)
         for lid, matched in targets.items():
             counts = att.per_leaf[lid]
             counts.retrieved_count += 1
@@ -406,6 +475,12 @@ def attribute(plan: Any, results: List[Any],
                 counts.unjudgeable_count += 1
             elif is_rel:
                 counts.relevant_count += 1
+                if root_here:
+                    leaf_roots.setdefault(lid, set()).add(root_here)
+    if annotated is not None:
+        att.unique_roots = len(relevant_roots - deriv_roots)
+        for lid, roots in leaf_roots.items():
+            att.per_leaf[lid].root_count = len(roots - deriv_roots)
     return att
 
 
@@ -433,6 +508,9 @@ def apply_counts(plan: Any, att: Attribution,
             leaf.relevant_count = c.relevant_count
             leaf.unjudgeable_count = c.unjudgeable_count
             leaf.supported_claim_count = c.supported_claim_count
+            # v6.158.0：独立根源数也写回计划节点（与 relevant_count 并排，
+            # 条次是检索事实，这个才是「证据有几个独立来源」）。
+            leaf.root_count = c.root_count
             leaf.findings_count = c.relevant_count
         except AttributeError:      # dict 形状的计划：只读，不改
             continue
@@ -471,8 +549,10 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     print(att.summary_line())
     for c in att.per_leaf.values():
+        rc = '未知' if c.root_count is None else c.root_count
         print(f'  {c.leaf_id}  {c.question[:40]}  '
               f'捞到 {c.retrieved_count} / 相关 {c.relevant_count} / '
+              f'独立根源 {rc} / '
               f'判不了 {c.unjudgeable_count} / 支撑未知')
     if args.apply:
         gaps = apply_counts(plan, att)

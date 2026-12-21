@@ -514,6 +514,8 @@ class SubQuestion:
     relevant_count: int = 0                    # 其中相关性达标的条数
     unjudgeable_count: int = 0                 # 相关性判不出来的条数（capped/未评分）
     supported_claim_count: Optional[int] = None  # 能被账本 claim 支撑的条数；None=未知
+    # v6.158.0：相关结果覆盖的**独立证据根源**数（attribution.root_count 写回）
+    root_count: Optional[int] = None             # None=判不了（没有 URL）
     # v6.139 新增：这个叶子需要什么才算被回答
     evidence_requirements: List[EvidenceRequirement] = field(default_factory=list)
 
@@ -563,6 +565,7 @@ class SubQuestion:
             'relevant_count': self.relevant_count,
             'unjudgeable_count': self.unjudgeable_count,
             'supported_claim_count': self.supported_claim_count,
+            'root_count': self.root_count,
             'evidence_requirements': [r.to_dict() for r in self.evidence_requirements],
             'children': [c.to_dict() for c in self.children],
         }

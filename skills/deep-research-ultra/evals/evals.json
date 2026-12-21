@@ -1,8 +1,8 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.157.2",
+  "version": "6.158.0",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-21",
   "architecture": {
     "phase_1_plan": "MECE 问题树 + 假设生成 + 数据源匹配",
     "phase_2_execute": "并行子 Agent + 反思循环 + Drill-down",
@@ -252,6 +252,11 @@
       "summary": "出版者归一从「主机名末两段」改成 eTLD+1。修前 kjj.beijing.gov.cn（北京市科委）与 kjj.gd.gov.cn（广东省科技厅）都归一成 gov.cn，不同发文机关被并成同一个出版者。",
       "evidence": "13 个样本逐条验过：四个 gov.cn 子域各自归到 beijing/gd/ndrc/most，www.gov.cn 仍归 gov.cn，github 三通道仍归 github.com，bbc.co.uk / ox.ac.uk 正确。端到端：五个省市的同主题政策，provenance.independent_roots() 从 1 变成 5。新增 test_v6160_publisher_etld.py 12 项。",
       "not_claimed": "不增加抓取、不改相关性分数，只改独立根源数报得对不对。attribution 里派生来源抬高相关条次那条仍未动（会改缺口判定与 drill 行为，需先做对照实测）。后缀表是保守列举（40 个），不是完整 PSL，未列入的二级后缀仍按末两段处理。"
+    },
+    "v6.158.0": {
+      "summary": "归属层补「独立根源」一列（root_count / unique_roots，与 provenance.independent_roots 同口径），并把抓回的正文接进 provenance：body_of 优先读 body_text，cluster_roots 加朴素 3-gram 包含度预筛（difflib 挪到闸后）。",
+      "evidence": "同一批 61 条：只比摘要 roots=24/confirmed=2/syndicated=0 → 比正文 26/6/5；attribution 现在报 85 条次相关 / 61 条不同结果 / 独立根源 26 个（逐叶 9/4/7/11/7）；unique_roots == provenance.independent_roots；attribute() 含 provenance 0.18s（原先仅 annotate 3.89s）。新增 test_v6161_attribution_roots.py 13 项。",
+      "not_claimed": "relevant_count 的定义没动（条次照数），缺口判据 min_relevant=1 没动；文档级聚类不是 claim 级；账本路径 add_source 仍没传 content（evidence_grade 的根源仍按出版者）。阈值仍是词面阈值，近义改写不算同源。"
     }
   },
   "evals": [

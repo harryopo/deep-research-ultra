@@ -5,6 +5,107 @@
 
 ---
 
+## v6.158.0 — 归属层补「独立根源」一列，并把抓回的正文接进 provenance
+
+### 解决哪件事
+
+v6.157.0 放行 sohu 之后，同一题的 11 条 SEO 文进了 `relevant_count`：给 5 个叶子
+多贡献 25 条次相关，而独立根源 0 增量。同一批 61 条，**attribution 报「61 条不同结果」，
+provenance 报「26 个独立根源」——两层口径没对齐**。v6.157.2 那条待办就是这个。
+
+这一版把两层接上，顺带补掉一个一直漏着的口子：**provenance 从来看不见抓回来的正文**。
+
+### 一、两处没接上的口子
+
+1. **`provenance.body_of()` 只读 `content`**（引擎摘要，80~100 字）。
+   v6.148 抓回的页面正文存在 `body_text`，却从没进过近重复比对——
+   比的一直是摘要。近重复判定、自报转载（`declared_origin`）都只看了摘要。
+2. **`attribution.attribute()` 完全不知道 provenance**：11 个站转载同一份内容，
+   就算 11 条「不同结果」。`relevant_count` 是条次（这个没改），
+   但它旁边没有「独立根源」这一列。
+
+### 二、实测（同一批 61 条，v6.155 真跑存档重抓）
+
+只改 `body_of` 读 `body_text`（左右两列同批同数据）：
+
+| 口径 | 只比摘要（旧） | **比正文（v6.158.0）** |
+|---|---|---|
+| `roots`（独立根源） | 24 | **26** |
+| `confirmed_roots`（有正文比对或出处声明支撑） | 2 | **6** |
+| `role_counts` 里的 `syndicated`（自报转载） | 0 | **5** |
+| `derivative_roots` | 6 | **7** |
+
+attribution 的 summary 行（同一批）：
+
+```
+61 条结果：85 条次归到 5/5 个子问题（85 条次相关 / 61 条不同结果 / 独立根源 26 个）
+```
+
+逐叶子：`relevant_count / root_count`
+
+| 叶子 | 相关条次 | **独立根源** |
+|---|---|---|
+| q_c82375f5 | 24 | **9** |
+| q_bcd531e7 | 10 | **4** |
+| q_7849545a | 19 | **7** |
+| q_71ff6461 | 20 | **11** |
+| q_b91a6c2b | 12 | **7** |
+
+`attribution.unique_roots`（26）与 `provenance.independent_roots(results)['roots']`（26）
+**相等**——同一把尺，有测试钉住。
+
+### 三、判据怎么定的
+
+- **`root_count` 就是 `provenance.independent_roots` 的口径**：同一个 `evidence_root_id`
+  算 1 个根源；**全组都是派生角色**（aggregator / commentary）的根源不计。
+  不另造一套判据。
+- **`None` ≠ 0**：没有 URL 的结果给不了根源身份，留 `None`（「判不了」），
+  不编 0。只有真的存在带 URL 的结果才去算。
+- **`relevant_count` 的定义没动**：条次是检索过程事实，多归属会重复计。
+  新增一列，不是改旧数字。
+- **缺口判据没动**（`min_relevant=1`）：那根轴问「有没有证据」；
+  「够不够硬」归 evidence_grade。改它要连带改 drill 行为，本版不碰。
+
+### 四、顺手做的性能优化：difflib 挪到闸后
+
+比全文要付代价：24 条唯一全文的 `annotate` 原本 3.77s（276 对 difflib，
+`SequenceMatcher` 最长公共块是 O(m·n)）。
+
+先在前面加一道「朴素字符 3-gram 的**包含度**」闸：`verbatim >= 0.6` 意味着较长文本里
+有一块至少占较短文本六成的连续子串，其 3-gram 至少也有约六成落在对方集合里
+（实测 56 对 verbatim>=0.6 的 pair，包含度最低 **0.891**；闸放 0.4）。
+
+- 闸后：`attribute()` 含 provenance **0.18s**（原先仅 `annotate` 一处就 3.89s）。
+- **闸必须用朴素 3-gram，不能用 `similarity.char_ngrams`**：后者把连续字母数字串
+  当成一个 token（`W:...`），纯英文文本只会产出 1 个 token、包含度非 0 即 1，
+  拿它当闸会把「英文原文 + 后接一段」这种本该靠 verbatim 命中的 pair 误筛掉。
+- 判据不变：`test_cluster_roots_matches_bruteforce_pairwise` 拿逐对暴力版
+  （`same_root_text`）对照同一份语料的分组，**完全相等**；另有英文前缀对单测。
+
+### 五、测试
+
+新增 `test_v6161_attribution_roots.py` **13 项**，三组：
+
+- **正文进 provenance**（2）：`body_of` 优先 `body_text`；同一正文不同摘要仍并成 1 个根源
+  （且是 `body_cluster` 支撑的 confirmed）。
+- **独立根源一列**（9）：3 份同正文只算 1 根源（条次仍 3）；北京科委 vs 广东科技厅算 2 个；
+  全是 aggregator 的根源算 0；aggregator 挨着 origin 只算 origin 那 1 个；
+  `unique_roots == provenance.independent_roots` 同尺；**没有 URL 留 None 不是 0**；
+  summary 行会说「独立根源 1 个」；`to_dict` 带字段；`apply_counts` 写回 `SubQuestion.root_count`。
+- **预筛不改判据**（2）：逐对暴力对照分组相等；英文前缀对仍能并上。
+
+### 六、没解决的
+
+- **「同源复述抬高 relevant_count」这件事本身没有改**——条次照数（那是过程事实）。
+  现在并排给了 `root_count`，读者要看的是它。
+- **文档级聚类，不是 claim 级**：两篇文章对 A 事实同源、对 B 事实独立时判不了
+  （新闻学那条「按事实逐条判独立性」我们做不到）。
+- **账本那一路还没吃到正文**：`research._write_ledger` 调 `ledger.add_source` 时
+  没传 `content`，所以账本里的 source 没有 `content_head`；`evidence_grade` 的
+  根源判定仍按出版者算（assumed）。要改得同时过 `freshness.summarize(body)`
+  （正文里的「废止」等字眼会改 `effective_status`）——影响面大，另开一版。
+- 阈值（0.86 / 0.6）仍是词面阈值，近义改写、跨语言改写都不算同源。
+
 ## v6.157.2 — 出版者归一改成 eTLD+1：让「多地政策对比」的独立根源数不再被压成 1
 
 ### 一、一个看不见的低估
