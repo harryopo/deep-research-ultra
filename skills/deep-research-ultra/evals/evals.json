@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.0",
+  "version": "6.158.1",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -257,6 +257,11 @@
       "summary": "归属层补「独立根源」一列（root_count / unique_roots，与 provenance.independent_roots 同口径），并把抓回的正文接进 provenance：body_of 优先读 body_text，cluster_roots 加朴素 3-gram 包含度预筛（difflib 挪到闸后）。",
       "evidence": "同一批 61 条：只比摘要 roots=24/confirmed=2/syndicated=0 → 比正文 26/6/5；attribution 现在报 85 条次相关 / 61 条不同结果 / 独立根源 26 个（逐叶 9/4/7/11/7）；unique_roots == provenance.independent_roots；attribute() 含 provenance 0.18s（原先仅 annotate 3.89s）。新增 test_v6161_attribution_roots.py 13 项。",
       "not_claimed": "relevant_count 的定义没动（条次照数），缺口判据 min_relevant=1 没动；文档级聚类不是 claim 级；账本路径 add_source 仍没传 content（evidence_grade 的根源仍按出版者）。阈值仍是词面阈值，近义改写不算同源。"
+    },
+    "v6.158.1": {
+      "summary": "按工作区 CLAUDE.md §10（SKILL.md 纯净原则）清掉 SKILL.md 里 56 处 v6.x 版本标注，并加守卫测试 test_v6162_skillmd_pure.py 钉住不再长回来。",
+      "evidence": "清理前 57 行带 v6.x 标注 → 清理后剩 1 行（docs/dev/v6.84-… 文档路径，豁免）；读 SKILL.md 的 44 个测试文件 437 passed；新增守卫 2 项。",
+      "not_claimed": "只清标注不改规则内容；SKILL.md frontmatter 的 version: 6.88.0 仍与 CHANGELOG 版本号不同步（既有纪律：打包时才抬），本版不动。"
     }
   },
   "evals": [
