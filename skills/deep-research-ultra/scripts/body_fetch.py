@@ -32,6 +32,7 @@ from __future__ import annotations
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 import urllib.parse
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -175,6 +176,175 @@ def strip_nav_runs(text: Any) -> str:
     if not s:
         return s
     return _NAV_RUN.sub(' ', s)
+
+
+# ---------------------------------------------------------------- 正文容器定位（v6.158.4）
+# v6.157.1 在「频道条剥掉后露出下一层模板骨架」处停手：正则只能删见过的形态，
+# 模板骨架有任意多层。真正的判据是**结构**——正文装在一个 DOM 容器里，容器外面
+# 是导航 / 日期 / 频道标签 / 相关阅读。这里用标准库 `html.parser` 建轻量 DOM，
+# 给块级元素打分选容器，再沿「拿到 ≥75% 文本的单个子块」下沉到最内层。
+# 定位不到（或太短）就回 ''，调用方退回原来的全文去标签 —— **宁可不裁，也不误删**
+# （v6.148 写下的取舍：给检索用时丢正文比带页脚更糟）。
+_VOID_TAGS = frozenset({
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
+    'meta', 'param', 'source', 'track', 'wbr'})
+_BLOCK_TAGS = frozenset({
+    'div', 'article', 'section', 'main', 'td', 'body', 'blockquote', 'li',
+    'dd', 'center', 'table'})
+# class/id 的正负词：负词只降权（不排除）——「content-sidebar」这类混写的名字
+# 里也有 content，一刀切会把正文容器一起扔掉；最终仍由「文本量」说话。
+_POS_CLASS = re.compile(
+    r'(article|content|post|entry|main|text|detail|body|正文|内容)', re.I)
+_NEG_CLASS = re.compile(
+    r'(nav|menu|footer|header|sidebar|breadcrumb|crumb|comment|related|recommend|'
+    r'share|login|signin|subscri|banner|advert|ads?\b|copyright|pagination|'
+    r'pager|toolbar|tags?|category|channel)', re.I)
+# 容器里的正文不足这个数就当没找到（与 MIN_BODY_CHARS 同值：低于它本来就是「壳」）。
+_CONTAINER_MIN = MIN_BODY_CHARS
+# 下沉门槛：子块得分 ≥ 全部子块得分之和的 75%，**且** 子块字数 ≥ 父块的 50%。
+# 两条缺一不可：只看得分占比，会在「父块正文多在直接文本里、唯一子块是 40 字的
+# 小尾巴」时被骗进去（实测：辽宁某页一路沉到 37 字的附件表，整页退回全文）；
+# 只看字数占比，又会被字数很大的负词块（评论区）拖住沉不下去。
+_DESCEND_RATIO = 0.75
+_DESCEND_CHAR_RATIO = 0.5
+
+
+class _DomNode:
+    __slots__ = ('tag', 'attrs', 'children', 'parent')
+
+    def __init__(self, tag, attrs=None, parent=None):
+        self.tag = tag
+        self.attrs = dict(attrs or ())
+        self.children: list = []
+        self.parent = parent
+
+
+class _DomBuilder(HTMLParser):
+    """极简 DOM：只关心「谁套着谁」，属性原样留着供打分。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _DomNode('#root')
+        self.cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        node = _DomNode(tag, attrs, self.cur)
+        self.cur.children.append(node)
+        if tag not in _VOID_TAGS:
+            self.cur = node
+
+    def handle_startendtag(self, tag, attrs):
+        self.cur.children.append(_DomNode(tag, attrs, self.cur))
+
+    def handle_endtag(self, tag):
+        # 容错：乱序/未闭合的标签一路往上找，找不到就当没这回事（不抛）
+        n = self.cur
+        while n is not None and n.tag != tag:
+            n = n.parent
+        if n is not None and n.parent is not None:
+            self.cur = n.parent
+
+    def handle_data(self, data):
+        if data:
+            self.cur.children.append(data)
+
+
+def _node_text(node: Any) -> Tuple[str, int]:
+    """子树文本（原样拼接，不 squash）+ 其中落在 <a> 里的字数（链接密度用）。"""
+    parts: List[str] = []
+    link_chars = 0
+    stack: List[Tuple[Any, bool]] = [(node, False)]
+    while stack:
+        n, in_a = stack.pop()
+        if isinstance(n, str):
+            parts.append(n)
+            if in_a:
+                link_chars += len(_WS_ANY.sub('', n))
+            continue
+        inside = in_a or n.tag == 'a'
+        for c in reversed(n.children):
+            stack.append((c, inside))
+    return ''.join(parts), link_chars
+
+
+def _container_score(node: Any):
+    """块级元素的得分 = 文本量 × (1−链接密度) × 标签/词面权重。0 分不可选。"""
+    if node.tag in ('script', 'style', 'noscript', 'template', 'head'):
+        return None
+    text, link_chars = _node_text(node)
+    chars = len(_WS_ANY.sub('', text))
+    if chars == 0:
+        return None
+    density = min(1.0, link_chars / chars)
+    score = chars * (1.0 - density)
+    if node.tag in ('article', 'main'):
+        score *= 1.4
+    label = ' '.join(str(v) for k, v in node.attrs.items()
+                     if str(k).lower() in ('class', 'id'))
+    if label and _NEG_CLASS.search(label):
+        score *= 0.15
+    if label and _POS_CLASS.search(label):
+        score *= 1.3
+    return score, chars, density
+
+
+def main_container(html: Any) -> str:
+    """正文容器的文本（未 squash）；定位不到返回 ''。
+
+    规则：
+      1. 给所有块级元素打分：`文本量 × (1−链接密度)`，article/main 加分，
+         class/id 命中 nav/footer/comment 这类负词降权、命中 content/article 这类正词加分。
+      2. 取最高分者；再往下沉：某个子块拿到当前容器**全部子块得分之和的 ≥75%、
+         且字数 ≥ 当前容器 50%** 就换它，直到没有这样的单子块为止（把包着正文的外壳逐层剥掉）。
+      3. 容器文本不足 `_CONTAINER_MIN`（400）字 → 当没找到，回 ''。
+    """
+    if not html:
+        return ''
+    b = _DomBuilder()
+    try:
+        b.feed(str(html))
+        b.close()
+    except Exception:
+        return ''
+    scored = []
+    stack = [b.root]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, str):
+            continue
+        if n.tag in _BLOCK_TAGS:
+            sc = _container_score(n)
+            if sc:
+                scored.append((n, sc[0], sc[1], sc[2]))
+        stack.extend(c for c in n.children if not isinstance(c, str))
+    if not scored:
+        return ''
+    node, score, chars, dens = max(scored, key=lambda t: t[1])
+    while True:
+        kids = []
+        for c in node.children:
+            if isinstance(c, str) or c.tag not in _BLOCK_TAGS:
+                continue
+            sc = _container_score(c)
+            if sc:
+                kids.append((c, sc[0], sc[1], sc[2]))
+        if not kids:
+            break
+        # 下沉看**得分占比**：子块得分 ≥ 全部子块得分之和的 75% 才继续往里走。
+        # （不能拿「字数占父块的 75%」判——负词块字数再大也不该把它一起框进来；
+        #   也不能拿「子块分 ≥ 父块分 75%」判——article/main 的 1.4 倍加分
+        #   挂在父块分上，子块永远够不到，反而沉不下去。）
+        k = max(kids, key=lambda t: t[1])
+        total = sum(t[1] for t in kids)
+        if not total or k[1] < _DESCEND_RATIO * total:
+            break
+        if k[2] < _DESCEND_CHAR_RATIO * chars:
+            break
+        node, score, chars, dens = k
+    text, _ = _node_text(node)
+    if len(_WS_ANY.sub('', text)) < _CONTAINER_MIN:
+        return ''
+    return text
 
 
 def code_hits(text: Any) -> int:
@@ -403,9 +573,17 @@ def fetch_document(url: str, timeout: int = DEFAULT_TIMEOUT,
     try:
         # 顺序不能反：先剥 script/style，再去标签。反了的话 `<script>` 里的
         # JS 会被当成正文（实跑 6 条政策页，未剥离时中位 17114 字，绝大多数是 jQuery）。
-        text = squash(_fb._text_of(strip_boilerplate(html)))
+        stripped = strip_boilerplate(html)
+        text = squash(_fb._text_of(stripped))
+        # v6.158.4：先在 DOM 上找正文容器（readability 式，纯标准库）。
+        # 找到就用容器的文本 —— 标题模板 / 频道条 / 日期栏这些「容器外」的骨架
+        # 自然不在里面；找不到（或容器不足 400 字）就退回上面那行全文去标签，
+        # 行为与改前逐字一致。**宁可不裁，也不误删**。
+        _main = main_container(stripped)
+        if _main:
+            text = _main
         # v6.157.1：剥门户频道导航带（「新闻 体育 汽车 …」）。
-        # 放在 _text_of 之后：这时已经拿到纯文本，频道名之间只剩空白，
+        # 放在取文本之后：这时已经拿到纯文本，频道名之间只剩空白，
         # 判据「空白分隔」才成立（HTML 阶段它们之间隔着 <a> 标签）。
         text = squash(strip_nav_runs(text))
     except Exception as e:

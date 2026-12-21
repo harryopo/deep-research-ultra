@@ -323,6 +323,8 @@ PROVENANCE = {
     "v6.158.3": [SCRIPTS / "provenance.py", SCRIPTS / "ledger.py",
                  SCRIPTS / "research.py",
                  SCRIPTS / "tests" / "test_v6164_ledger_body.py"],
+    "v6.158.4": [SCRIPTS / "body_fetch.py",
+                 SCRIPTS / "tests" / "test_v6165_body_container.py"],
     "v6.158.1": [SCRIPTS.parent / "SKILL.md",
                 SCRIPTS / "tests" / "test_v6162_skillmd_pure.py"],
     "v6.158.0": [SCRIPTS / "provenance.py", SCRIPTS / "attribution.py",

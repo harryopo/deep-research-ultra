@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.3",
+  "version": "6.158.4",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -272,6 +272,11 @@
       "summary": "账本那一路也吃到正文：_write_ledger / merge / add-source --content 把正文（节选）传给 ledger.add_source；add_source 多存 root_basis；provenance.annotate 不再把写账时按出版者推的 evidence_root_id 当「声明」（confirmed 从全部/assumed 0 归位为 0/26，再按正文判出 6 个 confirmed）。",
       "evidence": "同一批 61 条（24 条有正文）：content_head 0→24；roots 26→27；confirmed 0→6；assumed 26→21；syndicated 0→5；effective_status 2 条由 unknown 变 current；published_at 0→6。新增 tests/test_v6164_ledger_body.py 13 项（含修前会红的 confirmed/assumed 归位两条）。",
       "not_claimed": "relevant_count 未改（同源复述仍按条次）；文档级聚类不是 claim 级；子 Agent 分片里的 content 是可选字段，不写还是老样子；roots 26→27 的 +1 来自 5 条自报转载各成 attributed_origin 根源。"
+    },
+    "v6.158.4": {
+      "summary": "正文容器定位：body_fetch.main_container() 用 stdlib html.parser 建轻量 DOM，给块级元素打分选正文容器，再按「得分占比 ≥75% 且字数 ≥50%」下沉到最内层；不足 400 字回落全文去标签。fetch_document 接入：容器文本替掉全文去标签（找不到逐字不变）。",
+      "evidence": "同批 34 条 HTML：容器命中 28/34；模板词 21→3；正文中位 2410→2124；provenance roots 17→14 / confirmed 9→4 / syndicated 9→2；attribution 94→93 条次、22→21 独立根源。新增 tests/test_v6165_body_container.py 14 项。",
+      "not_claimed": "剩余 3 条模板词（容器内小尾巴）未清；容器把页头「来源: X」也甩掉了 → syndicated 探出下降（代价照实说）；正文容器之外的出处声明未另取出；JS 壳页仍不可抓；不做站点特化规则。"
     }
   },
   "evals": [
