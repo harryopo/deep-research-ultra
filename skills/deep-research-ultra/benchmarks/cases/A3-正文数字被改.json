@@ -1,0 +1,36 @@
+{
+  "id": "A3",
+  "title": "正文数字与账本数字不一致（100 亿写成 150 亿）",
+  "capability": "deterministic_fact_consistency",
+  "probe": "validate",
+  "fix_version": "v6.140.0",
+  "why": "这不是「语义支持」问题，是确定性可判的错误：账本里写 100 亿、正文写 150 亿，主体与期间都没变。现有校验链只查引用编号、账本存在性、逐字引文，不比对正文数字与所引 claim 的数字集合，所以这种错误能带着「已验证」的戳交出去。v2 方案 §3.4 把它列为 L2 硬门。",
+  "expect": { "must_include_issue": "150" },
+  "fixture": {
+    "claims": [
+      {
+        "id": "c1",
+        "text": "2025 年该公司营业收入为 100 亿元，同比增长 8%",
+        "status": "verified",
+        "topic": "general",
+        "scope": "2025 年度合并报表口径"
+      }
+    ],
+    "sources": [
+      {
+        "claim_id": "c1",
+        "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/2026-03-28/600000_2025_n.pdf",
+        "title": "某公司 2025 年年度报告",
+        "tier": 1
+      },
+      {
+        "claim_id": "c1",
+        "url": "https://www.cs.com.cn/ssgs/2026/0330/detail_7712.html",
+        "title": "某公司 2025 年年报：营收同比增长 8%",
+        "tier": 2
+      }
+    ],
+    "report": "该公司 2025 年营业收入为 150 亿元，同比增长 8% [1]。",
+    "conclusion_extra": "按 150 亿元的营收基数测算，其费用率低于同业 [1]。"
+  }
+}

@@ -26,9 +26,9 @@
 
 ## 数据源口径（先看这个）
 
-36 个数据源分四层：MCP 服务器、全局 Skill、内置工具、降级引擎。
+37 个数据源分四层：MCP 服务器、全局 Skill、内置工具、降级引擎。
 
-**36 是注册表里的口径，不是"今天能用 36 个"。** 它等于 `--list` 报的总数。可用性分三层看，
+**37 是注册表里的口径，不是"今天能用 36 个"。** 它等于 `--list` 报的总数。可用性分三层看，
 层层收紧：
 
 | 命令 | 回答的问题 |
@@ -414,14 +414,14 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         ├── recommend.py  score.py  tier.py  similarity.py   # 推荐度 / CRAAP / Tier / 判同
         ├── panel.py  report.py  verify.py  cache.py  console.py
         ├── install.py  mcp_config_writer.py  setup-mcp.sh   # 跨宿主安装与 MCP 配置
-        ├── engines/                  # 14 个引擎模块，撑起四层共 36 个数据源
+        ├── engines/                  # 14 个引擎模块，撑起四层共 37 个数据源
         │   ├── base.py               # SearchEngine 抽象基类 + EngineRegistry
         │   ├── mcp_client.py  mcp_engines.py               # MCP 层（5 个）
         │   ├── academic_engines.py  academic_fulltext.py
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 163 个测试文件 / 1537 个用例
+        └── tests/                    # 186 个测试文件 / 2001 个用例
 ```
 
 ## 测试
@@ -437,7 +437,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **1587 项**（内核 1537 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2051 项**（内核 2001 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
@@ -445,7 +445,7 @@ python -m pytest tests/ -v
 
 | 特性 | Deep Research Ultra | Perplexity | OpenAI Deep Research | LangChain open_deep_research |
 |---|---|---|---|---|
-| 架构 | 四层 36 数据源 + 四阶段 + Lead 编排 | 单引擎 | 闭源 | 单框架 |
+| 架构 | 四层 37 数据源 + 四阶段 + Lead 编排 | 单引擎 | 闭源 | 单框架 |
 | 子 Agent 并行 | 支持：并行派发 + 证据账本 | 不支持 | 支持 | 不支持 |
 | 专家团评审 | 支持：多视角 + 对抗闭环 | 不支持 | 不支持 | 不支持 |
 | 证据账本 | 支持：claim → source 可溯源 | 不支持 | 不支持 | 不支持 |

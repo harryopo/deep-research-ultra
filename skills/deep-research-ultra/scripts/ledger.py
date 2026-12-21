@@ -24,7 +24,7 @@ import sys
 import uuid
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 try:
     from tier import domain_tier, tier_label
@@ -74,13 +74,44 @@ def scan_untrusted(text: str) -> list:
 VALID_STATUS = {'pending', 'searching', 'verified', 'conflict', 'supplementing', 'completed'}
 
 
+# 二级公共后缀（保守列举，不做 PSL 联网查询）。
+# 「末两段」不等于「注册域」：`gov.cn` / `co.uk` / `com.au` 这类后缀之上还有
+# 一级真正的发布单位。v6.157.2 之前一律取末两段，于是 `kjj.beijing.gov.cn`
+# （北京市科委）与 `kjj.gd.gov.cn`（广东省科技厅）都归一成 `gov.cn`——
+# 两个不同发文机关被算成同一个出版者。方向是保守的（不会假绿），但会让
+# 「多地政策对比」这类调研**系统性低估独立性**：本来有 5 个独立来源的对比，
+# 会被读成 1 个。
+_PUBLIC_SUFFIXES = frozenset({
+    'gov.cn', 'edu.cn', 'ac.cn', 'com.cn', 'net.cn', 'org.cn', 'mil.cn',
+    'gov.hk', 'edu.hk', 'com.hk', 'net.hk', 'org.hk',
+    'gov.uk', 'ac.uk', 'co.uk', 'net.uk', 'org.uk',
+    'gov.tw', 'edu.tw', 'com.tw', 'net.tw', 'org.tw',
+    'gov.au', 'edu.au', 'com.au', 'net.au', 'org.au',
+    'go.jp', 'co.jp', 'ne.jp', 'or.jp', 'ac.jp', 'ed.jp',
+    'go.kr', 'co.kr', 'ne.kr', 'or.kr', 'ac.kr',
+    'gov.sg', 'edu.sg', 'com.sg', 'net.sg', 'org.sg',
+    'gov.in', 'co.in', 'com.br', 'com.mx', 'com.tr', 'com.tw',
+    'gouv.fr', 'gov.ie', 'gc.ca', 'gov.br',
+})
+
+# 站内通用前缀：不是发布单位。`www.gov.cn` 与 `gov.cn` 是同一个发布者，
+# 但 `kjj.beijing.gov.cn` 里的 `beijing` 是真机构名，不能剥——所以只剥这张表。
+_GENERIC_HOST_LABELS = frozenset({
+    'www', 'www2', 'm', 'wap', 'mobile', 'news', 'mail', 'web', 'app', 'api',
+})
+
+
 def _registered_domain(url: str) -> str:
-    """取注册域（近似）：github.com 与 api.github.com 同属 github.com。
+    """取注册域（近似 eTLD+1）：github.com 与 api.github.com 同属 github.com。
 
     档 B 判据依赖它——同一制品的不同检索通道（仓库页 / REST API）算一个域。
     GitHub 的同一份内容有三个合法入口（blob 页 / REST API / raw 字节流），
     它们的注册域并不相同（github.com vs githubusercontent.com），按纯注册域
     判同会把「拿 raw 链接复核 blob 链接」这种真实反查误拒，故整个家族归一。
+
+    v6.157.2：从「末两段」改成 eTLD+1。理由是出版者回答的是**谁发的**，
+    而 `kjj.beijing.gov.cn` 和 `kjj.gd.gov.cn` 是两个不同的发文机关。
+    单段主机名、以及剥完只剩通用前缀的情况，都落到 eTLD 本身。
     """
     m = re.match(r'https?://([^/]+)', str(url or ''))
     if not m:
@@ -88,8 +119,20 @@ def _registered_domain(url: str) -> str:
     host = m.group(1).lower().split(':')[0]
     if host.endswith('githubusercontent.com') or host.endswith('github.com'):
         return 'github.com'
-    parts = host.split('.')
-    return '.'.join(parts[-2:]) if len(parts) >= 2 else parts[0]
+    parts = [x for x in host.split('.') if x]
+    if not parts:
+        return ''
+    if len(parts) == 1:
+        return parts[0]
+    etld_len = 2 if '.'.join(parts[-2:]) in _PUBLIC_SUFFIXES else 1
+    need = etld_len + 1
+    etld = '.'.join(parts[-etld_len:])
+    if len(parts) < need:
+        return etld
+    # 左边那一段是通用前缀（www / m / news …）时，它不构成发布单位
+    if parts[-need] in _GENERIC_HOST_LABELS:
+        return etld
+    return '.'.join(parts[-need:])
 
 
 _ARXIV_ID_RE = re.compile(r'(\d{4}\.\d{4,5})')
@@ -672,7 +715,8 @@ class ResearchLedger:
     def add_claim(self, claim: str, topic: str = 'general',
                   status: str = 'pending', perspective: str = 'general',
                   confidence: float = 0.5, claim_id: Optional[str] = None,
-                  note: str = '', scope: str = '') -> Dict[str, Any]:
+                  note: str = '', scope: str = '',
+                  claim_type: str = '') -> Dict[str, Any]:
         """写入一条 claim。
 
         status ∈ {verified, conflict, supplementing, pending, completed}
@@ -682,6 +726,12 @@ class ResearchLedger:
         scope 是这条结论的**成立范围**（样本 / 数据源 / 年份 / 是否同行评议 / 是不是一手）。
         实测教训：两路结论方向相反，差别全藏在一个限定语里（"读者自打标签"vs"纯书单"），
         各自省略后看起来像互相打脸；数字少了这行就会被当成普适结论引用。
+
+        claim_type（v6.143）是**断言类型**，决定"这条结论需要什么级别的证据"：
+        `policy_rule`/`disclosure`/`standard_clause` 一手文件即可成立；
+        `measurement`/`general` 要 ≥2 个独立证据根源。留空按 `general` 处理——
+        保守方向：宁可让政策类断言多要一份交叉证据，也不要让"行业普遍如此"
+        凭一篇解读就升绿。
         """
         status = status if status in VALID_STATUS else 'pending'
         cid = claim_id or f'c-{uuid.uuid4().hex[:10]}'
@@ -693,6 +743,12 @@ class ResearchLedger:
             'confidence': float(min(max(confidence, 0.0), 1.0)),
             'note': note, 'scope': _one_line(scope), 'created_at': _now(),
         }
+        # 只在真给了类型时才落字段：老账本没有这一行，读方一律 `.get()`，
+        # 突然给所有新 claim 写一个 `general` 会让"我没标注"与"我标成通用"
+        # 看起来一模一样。
+        ctype = str(claim_type or '').strip()
+        if ctype:
+            entry['claim_type'] = ctype
         hits = scan_untrusted(text_line)
         if hits:
             # L3：命中注入模式只标记不删除（防 DoS-by-poisoning）；带标 claim
@@ -703,11 +759,36 @@ class ResearchLedger:
 
     def add_source(self, claim_id: str, url: str, title: str = '',
                    tier: Optional[int] = None,
-                   craap_score: Optional[float] = None) -> Dict[str, Any]:
+                   craap_score: Optional[float] = None,
+                   content: str = '',
+                   publisher_id: Optional[str] = None,
+                   evidence_root_id: Optional[str] = None,
+                   source_role: Optional[str] = None,
+                   independence_status: Optional[str] = None,
+                   published_at: Optional[str] = None,
+                   effective_status: Optional[str] = None,
+                   effect_evidence: str = '') -> Dict[str, Any]:
         """为 claim 关联一条来源（多源）。tier 缺省时自动分级。
 
         可点击性闸门与 add_evidence / merge 同一条：三条写入路径漏任何一条，
         点不开的字符串都会拿到 primary_index 编号进报告的引用登记表。
+
+        v6.140：来源身份四字段 + 时效三字段。**为什么必须在这里落盘**：转载判定
+        与时效判定都要看正文，而正文只在抓取那一刻在手（账本从不存全文）。所以
+        写入时把判定结果与"指纹正文"一起留下，事后 `validate_report` 才能重算，
+        而不是拿标题去猜。
+
+        - `content`：正文（可选）。只保留前 400 字作 `content_head`（近重复比对的
+          输入）并记 `content_sha256`，不存全文——账本是账本，不是网页镜像。
+        - `publisher_id` / `evidence_root_id` / `source_role` /
+          `independence_status`：缺省时由 `provenance` 按可离线复现的规则推
+          （注册域 / 正文近重复 / 出处声明）；推不出来就是 `unknown`，
+          **不写 independent**。
+        - `published_at` / `effective_status` / `effect_evidence`：缺省时由
+          `freshness` 从给定文本里抽结构化标记；抽不到是 `unknown`，
+          **不是"现行有效"**。
+
+        全部新字段可缺省，老账本读回照旧（读方一律 `.get()`）。
         """
         url = str(url).strip()
         if not _is_traceable(url):
@@ -719,12 +800,66 @@ class ResearchLedger:
                              f'只收 http(s) 绝对地址')
         t = int(tier) if tier is not None else (domain_tier(url) if domain_tier else 3)
         t = min(max(t, 1), 4)
+        body = str(content or '').strip()
         entry = {
             'type': 'source', 'claim_id': claim_id, 'url': url,
             'title': _one_line(title), 'tier': t,
             'craap_score': float(craap_score) if craap_score is not None else None,
             'created_at': _now(),
         }
+
+        # ---- v6.140 来源身份 ------------------------------------------------
+        # 延迟导入：provenance 反向用本模块的 _registered_domain，
+        # 顶部互相 import 会成环（reflect.py 有同样的先例）。
+        if None in (publisher_id, evidence_root_id, source_role, independence_status) or body:
+            try:
+                from provenance import annotate as _annotate
+            except ImportError:
+                _annotate = None
+            if _annotate is not None:
+                ann = _annotate([{'url': url, 'title': entry['title'],
+                                  'tier': t, 'content': body}])[0]
+                publisher_id = publisher_id if publisher_id is not None \
+                    else ann.get('publisher_id')
+                evidence_root_id = evidence_root_id if evidence_root_id is not None \
+                    else ann.get('evidence_root_id')
+                source_role = source_role if source_role is not None else ann.get('source_role')
+                independence_status = independence_status if independence_status is not None \
+                    else ann.get('independence_status')
+        if publisher_id:
+            entry['publisher_id'] = publisher_id
+        if evidence_root_id:
+            entry['evidence_root_id'] = evidence_root_id
+        if source_role:
+            entry['source_role'] = source_role
+        if independence_status:
+            entry['independence_status'] = independence_status
+
+        # ---- v6.140 时效 ----------------------------------------------------
+        if effective_status is None or published_at is None:
+            try:
+                from freshness import summarize as _fresh
+            except ImportError:
+                _fresh = None
+            if _fresh is not None:
+                got = _fresh(url, entry['title'], body)
+                if published_at is None:
+                    published_at = got.get('published_at')
+                if effective_status is None:
+                    effective_status = got.get('effective_status')
+                    effect_evidence = effect_evidence or (got.get('effect_evidence') or '')
+        if published_at:
+            entry['published_at'] = str(published_at)
+        entry['effective_status'] = effective_status or 'unknown'
+        if effect_evidence:
+            entry['effect_evidence'] = str(effect_evidence)[:80]
+
+        if body:
+            import hashlib
+            norm = re.sub(r'\s+', '', body)
+            entry['content_sha256'] = hashlib.sha256(norm.encode('utf-8')).hexdigest()
+            entry['content_head'] = body[:400]
+
         _atomic_append(self.entries_path, json.dumps(entry, ensure_ascii=False))
         return entry
 
@@ -1245,6 +1380,37 @@ class ResearchLedger:
         return [e for e in self._all()
                 if e.get('type') == 'source' and e.get('claim_id') == claim_id]
 
+    def sources(self) -> List[Dict[str, Any]]:
+        """全部来源条目（v6.143：证据三色分级要一次性拿全，逐 claim 查会 O(n²)）。"""
+        return [e for e in self._all() if e.get('type') == 'source']
+
+    def domains_by_claim(self, claim_ids: Optional[Iterable[str]] = None) -> Dict[str, List[str]]:
+        """每条 claim 的**独立注册域**清单（v6.142 缺口判据的唯一口径）。
+
+        为什么单独立这一个方法：`needs_cross_verification` 里那段算法是"档 B
+        一致性"的判据（同域不同入口算一个来源），v6.142 的 drill 也要拿同一口径
+        判"这条 claim 是不是只有 1 个独立来源"。两处各写一遍，迟早一处改了另一处
+        没改，于是门禁说"已跨域"、drill 说"还缺"——同一条 claim 两个结论。
+        所以口径收在这里，两边都调它。
+        """
+        wanted = {str(c) for c in (claim_ids or []) if c} or None
+        out: Dict[str, List[str]] = {}
+        for e in self._all():
+            if e.get('type') != 'source':
+                continue
+            cid = str(e.get('claim_id') or '')
+            if not cid or (wanted is not None and cid not in wanted):
+                continue
+            host = _registered_domain(e.get('url', ''))
+            if not host:
+                continue
+            doms = out.setdefault(cid, [])
+            if host not in doms:
+                doms.append(host)
+        for doms in out.values():
+            doms.sort()
+        return out
+
     def needs_cross_verification(self) -> List[Dict[str, Any]]:
         """逐条列出"只挂了一个注册域"的待验证 claim（v6.50）。
 
@@ -1265,14 +1431,8 @@ class ResearchLedger:
         Returns:
             [{'claim_id', 'topic', 'domains', 'source_count', 'need_more_domains'}]
         """
-        domains_by_claim: Dict[str, set] = {}
-        for e in self._all():
-            if e.get('type') != 'source':
-                continue
-            cid = str(e.get('claim_id') or '')
-            host = _registered_domain(e.get('url', ''))
-            if cid and host:
-                domains_by_claim.setdefault(cid, set()).add(host)
+        domains_by_claim: Dict[str, set] = {
+            cid: set(doms) for cid, doms in (self.domains_by_claim() or {}).items()}
 
         out: List[Dict[str, Any]] = []
         for e in self._all():

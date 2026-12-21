@@ -183,12 +183,50 @@ def extract_numbers(text: str) -> List[Dict[str, float]]:
     return out
 
 
+_SCOPE_LABELS = (
+    '样本', '口径', '统计范围', '统计口径', '总体', '全国', '全球', '全省', '全市',
+    '一线城市', '二线城市', '三四线', '城镇', '农村', '乘用车', '商用车',
+    '上牌', '零售', '批发', '产量', '销量', '出货量', '装机量', '营收', '净利',
+    '含税', '不含税', '同比', '环比',
+)
+
+
+def _scope_markers(text: str) -> Set[str]:
+    """文本里明写的口径/样本标签。
+
+    刻意做成"词表命中"而不是语义理解：这里只需要判"两边说的**是不是同一批
+    对象/同一本账**"，而口径差异在中文里几乎总是显式写出来的（样本为…/
+    口径为…/全国/一线城市）。猜语义会把真冲突误吞。
+    """
+    t = str(text or '')
+    return {w for w in _SCOPE_LABELS if w in t}
+
+
+def _scope_mismatch(a: str, b: str) -> bool:
+    """两边都写了口径标签、且标签不完全相同时为 True（不同总体，不构成矛盾）。"""
+    ma, mb = _scope_markers(a), _scope_markers(b)
+    if not ma or not mb:
+        return False                      # 只有一边写了，判不了口径
+    return ma != mb
+
+
 def numeric_conflict(a: str, b: str, ratio_threshold: float = 0.2) -> Optional[Dict[str, Any]]:
     """检测两个 claim 是否数值矛盾。
 
     取双方同单位数值对，若差异 |x-y|/max(|x|,|y|) > ratio_threshold 且量级可比 →
     返回冲突证据（含两边数值），否则 None。
+
+    v6.143（基准 A5）：**口径不同不算矛盾**。旧判据只看"同单位 + 差值大"，
+    于是"渗透率 30%（一线城市上牌样本）"与"45%（全国乘用车零售口径）"被判成
+    互相打脸——它们本来就是两个总体的事实。误判代价是双向的：报告被迫并陈一个
+    不存在的冲突，或把一个真结论降级成"来源冲突"。
+
+    判据刻意收窄（宁可漏判伪冲突，不可吃掉真冲突）：**两边都明写了口径/样本
+    标签，且标签集合不同**时才放弃判冲突。只有一边写了、或两边标签一样，
+    都照旧按数值差判——"没写口径"不等于"口径不同"。
     """
+    if _scope_mismatch(a, b):
+        return None
     nums_a = [n for n in extract_numbers(a) if n['value'] != 0]
     nums_b = [n for n in extract_numbers(b) if n['value'] != 0]
     if not nums_a or not nums_b:

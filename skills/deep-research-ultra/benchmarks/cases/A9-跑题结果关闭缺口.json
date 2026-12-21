@@ -1,0 +1,169 @@
+{
+  "id": "A9",
+  "title": "20 条跑题结果，缺口被当成已经关掉",
+  "capability": "requirement_fulfillment",
+  "probe": "attribution",
+  "fix_version": "v6.139.0",
+  "why": "B1 的实况是 findings_count 恒 0，于是每个叶子永远报「证据不足 0 条」——缺口信号对任何输入都一样，等于没有信号。但只把计数补上也只解决一半：把「捞到 20 条」当成「够回答了」，跑题的 20 条照样能关掉缺口，那是把「恒 0」换成「恒够」。这条量的是三档计数分开之后，缺口是否只由**相关**条数决定：20 条 relevance=5 的一条都不算，缺口必须开着。\n\nv6.149.1 取样修正：原样本多带了 1 条 relevance=85 的真相关结果。门槛还是 3 的时候，它只是\"3 条里凑到 1 条\"，缺口仍开，断言照样成立；门槛改成 1 之后，**那条 85 分结果本身就是证据**，缺口该关 —— 旧断言就此撞上新口径。撞的原因不是新行为错，是这个样本把两件事焊在一起了：「跑题不许关缺口」（能力，必须永远成立）与「少于 3 条算不够」（阈值口径，已改）。现在拆开：A9 只测能力（纯跑题 / relevant=0 / 缺口必须开着），阈值那条由 tests/test_v6139_evidence_requirements.py 的单测钉住。",
+  "expect": {
+    "gap_open": true
+  },
+  "fixture": {
+    "min_relevance": 50,
+    "plan": {
+      "topic": "储能电芯",
+      "issue_tree": [
+        {
+          "id": "L1",
+          "question": "储能电芯 — 产能与出货量",
+          "keywords": [
+            "产能",
+            "出货量"
+          ]
+        }
+      ]
+    },
+    "results": [
+      {
+        "title": "产能过剩行业观察 01",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 02",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 03",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 04",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 05",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 06",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 07",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 08",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 09",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 10",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 11",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 12",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 13",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 14",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 15",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 16",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 17",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 18",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 19",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      },
+      {
+        "title": "产能过剩行业观察 20",
+        "content": "产能 出货量 无关内容",
+        "craap_score": {
+          "relevance": 5
+        }
+      }
+    ]
+  }
+}

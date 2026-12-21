@@ -84,6 +84,19 @@ def _text_of(fragment: str) -> str:
 
     return _strip(_unesc(_strip(fragment or ''))).strip()
 
+BING_INTERNAL_HOSTS = ('cn.bing.com', 'www.bing.com', 'bing.com')
+
+
+def _is_bing_internal(url: str) -> bool:
+    """是不是必应自己的站内页（实体卡/作者页），而不是被检索到的外部来源。"""
+    import urllib.parse as _up
+    try:
+        host = (_up.urlsplit(url).hostname or '').lower()
+    except ValueError:
+        return False
+    return host in BING_INTERNAL_HOSTS
+
+
 SERP_MIN_BYTES = 20_000    # 真 SERP 页面实测 0.9M–1.4M 字节；被降级时实测只有 1.4KB
 
 # 中文 SERP 里的日期写法
@@ -196,6 +209,28 @@ _EGRESS_ALLOW = frozenset({
     # 中文/通用搜索
     'baidu.com', 'sogou.com', 'sm.cn', 'so.com', 'bing.com', 'duckduckgo.com',
     'brave.com', 'ecosia.org', 'startpage.com', 'google.com',
+    # v6.148：政府信息公开站——**唯一按「内容性质」放行的一类**，理由必须写在这里。
+    # ①用途：政策/法规类调研的正文就在这些站上，且百度和必应学术返回的政策页
+    #   7/10 落在这个后缀下（实测 2026-12-15：beijing/gd/miit/wuhan/chengdu 各站）；
+    # ②为什么可以放行：内容是政府公开信息，来源可审计、可回溯、无用户数据，
+    #   抓取风险低于任何商业站点；且它们是「被检索到之后才访问」的落地页，
+    #   不是可被任意书写的目的地；
+    # ③边界：只放行 `.gov.cn` 后缀，不包含任何内网名、IP、以及形似域名
+    #   （`gov.cn.evil.io` 靠「点前缀」匹配天然被拒，`fakegov.cn` 同理——
+    #   见 test_v653_egress_canary 的相似名用例）。
+    'gov.cn',
+    # v6.157：UGC/转载平台的正文页 —— 按「内容性质」放行的第二类，理由与边界写全。
+    # ①起因（2026-12-16 实测 61 条抓取目标）：32 条（52%）卡在白名单这一步，
+    #   头部是 sohu 12 / zhihu 8 / toutiao 3。政策解读、地方政务转载、从业者答问
+    #   大量落在这两家；不放行就只能拿摘要（中位 89 字），锚词命中接近 0。
+    # ②为什么敢放：只放行「被检索到之后才访问」的落地页，不是可被任意书写的
+    #   目的地；GET 正文，不登录、不带态、不执行脚本。
+    # ③代价必须一并处理：这两家是 UGC/转载性质，其正文**不得被当成独立证据或一手
+    #   来源**——否则「同一份政策原文的两个转载」会被读成「交叉印证」。这条约束
+    #   落在 provenance._AGGREGATOR_HOSTS，**不在本文件**。改这里必须同改那里。
+    # ④toutiao 仍拒：转载质量最差、站内重复率最高，评估为净增噪音（2026-12-16 决定）。
+    #   要临时放行用 --allow-host toutiao.com 或 DRUX_EGRESS_ALLOW，不必改代码。
+    'sohu.com', 'zhihu.com',
     # key 制/抓取服务
     'tavily.com', 'firecrawl.dev', 'jina.ai',
 })
@@ -203,10 +238,14 @@ _EGRESS_LOCAL = {'localhost', '127.0.0.1', '::1'}
 
 
 def _egress_env_hosts() -> set:
-    """启动时由配置固定的动态出口（自建服务）：CRAWL4AI_URL / SEARXNG_URL 的主机。
+    """启动时由配置固定的动态出口（自建服务 + v6.148 用户声明的正文站点）。
 
     配置驱动的白名单项同样满足 I2"启动时固定"——它们来自环境变量，
     不来自任何检索到的内容。
+
+    v6.148 新增 `DRUX_EGRESS_ALLOW`（逗号分隔的后缀域名）：正文补全要抓的
+    gov.cn / 机构站，**只能由用户或部署配置在这条通道里声明**，
+    绝不许从候选 URL 反推（那正是"检索内容指挥出口"的注入形态）。
     """
     hosts = set()
     for var in ('CRAWL4AI_URL', 'SEARXNG_URL'):
@@ -216,6 +255,14 @@ def _egress_env_hosts() -> set:
                 hosts.add((urllib.parse.urlsplit(v).hostname or '').lower())
             except ValueError:
                 pass
+    for raw in (os.environ.get('DRUX_EGRESS_ALLOW') or '').split(','):
+        h = raw.strip().lower().lstrip('.')
+        if not h:
+            continue
+        # 只收域名形态：IP 字面量、带协议/路径/端口的写法一律当误配忽略，
+        # 免得一条 `--allow-host 10.0.0.5` 就把内网拉进可达范围。
+        if re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+', h):
+            hosts.add(h)
     hosts.discard('')
     return hosts
 
@@ -228,13 +275,18 @@ def egress_denied_reason(url: str) -> str:
         return f'出口白名单拒绝：URL 无法解析（{str(url)[:60]}）'
     if not host:
         return f'出口白名单拒绝：URL 无主机（{str(url)[:60]}）'
-    if host in _EGRESS_LOCAL or host in _egress_env_hosts():
+    if host in _EGRESS_LOCAL:
+        return ''
+    # v6.148：env 声明的主机按「后缀」匹配——`DRUX_EGRESS_ALLOW=miit.gov.cn`
+    # 要能覆盖 `www.miit.gov.cn`，否则每换一个子站就得重配一次。
+    env_hosts = _egress_env_hosts()
+    if host in env_hosts or any(host == d or host.endswith('.' + d) for d in env_hosts):
         return ''
     if any(host == d or host.endswith('.' + d) for d in _EGRESS_ALLOW):
         return ''
     return (f'出口白名单拒绝 {host}：不在启动时固定的允许清单内（L1/I2）。'
             f'evidence 里的 URL 是引用，不因登记而成为可 fetch 目标；'
-            f'确需新主机时改 engines/fallback.py 的 _EGRESS_ALLOW 并过测试')
+            f'要抓这类站点的正文，用 --allow-host <域名> 或 DRUX_EGRESS_ALLOW 声明（启动时生效）')
 
 
 def _http_get(
@@ -802,6 +854,124 @@ class BingHtmlEngine(SearchEngine):
             ))
 
         return results   # 取数成功但一条没解析出来＝0 结果，不是通道故障；None 会让断路器把引擎记成不可用
+
+
+class BingAcademicHtmlEngine(SearchEngine):
+    """Bing 学术端点的 HTML 解析（`cn.bing.com/academic/search`）。
+
+    为什么要单独一条通道（v6.145，2026-12-15 实测）：
+
+    同一出口、同一时刻，`cn.bing.com/search` 在多词查询上**只按第一个词出结果**——发
+    `技术转移 政策`，回来的是「技术」的词条页；而页面 `<title>` 与搜索框都回显整条查询，
+    响应里也没有任何「已改写查询」的提示，所以从外面看完全像一次成功检索。学术端点则按
+    整条查询走，还直接给落地页（gov.cn / most.gov.cn / miit.gov.cn），不是跳转壳，带摘要。
+
+    本机三条通道的实测边界（2026-12-15，同一 IP）：
+    - `bing-html`：永远有 10 条，但多词查询退化成只搜首项（发 3 次都这样）；
+    - `baidu-html`：尊重整条查询、结果权威，但连打两三发后回 0（风控），不能当主力；
+    - `duckduckgo` / `mojeek` / `brave` / `startpage` / `yandex`：这里取不到（None）。
+
+    所以这条通道的意义不是「多一个源」，而是「本机唯一既尊重整条查询、又不要 key、
+    又能连续打的通道」。它失效时的表现与其它 HTML 引擎一致：返回 None（通道故障）
+    或空列表（取到了但一条没解析出来＝真 0 结果）。
+    """
+
+    SEARCH_URL = "https://cn.bing.com/academic/search"
+
+    # 结果项：<li class="aca_algo">…</li>，块尾靠下一个 li 或列表收尾来切
+    ITEM_PATTERN = re.compile(
+        r'<li[^>]*class="aca_algo"[^>]*>(.*?)(?=<li[^>]*class="aca_algo"|</ol>|</ul>|\Z)',
+        re.DOTALL)
+    TITLE_PATTERN = re.compile(r'<h2[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.DOTALL)
+    ABSTRACT_PATTERN = re.compile(r'class="caption_abstract"[^>]*>(.*?)</div>', re.DOTALL)
+    VENUE_PATTERN = re.compile(r'class="caption_venue"[^>]*>(.*?)</div>', re.DOTALL)
+    AUTHORS_PATTERN = re.compile(r'class="caption_author"[^>]*>(.*?)</div>', re.DOTALL)
+
+    @property
+    def metadata(self) -> EngineMetadata:
+        return EngineMetadata(
+            name="bing-academic",
+            layer=4,
+            description="Bing 学术端点（尊重整条查询，直出权威落地页，无需 key）",
+            requires_config=False,
+            config_keys=[],
+            is_async_supported=False,
+            is_china_friendly=True,
+            # 305：排在 duckduckgo(300) 之后、baidu(310)/bing(320) 之前。
+            # 依据是实测保真度，不是"哪个更权威"——这一层的前两个都不尊重多词查询/不能连打。
+            priority=305,
+            capabilities=["search", "academic"],
+        )
+
+    def is_available(self) -> bool:
+        """无 key 依赖：能出网就能打（与 bing-html 同主机同策略）"""
+        return True
+
+    def search(self, query: str, max_results: int = 10, **kwargs) -> Optional[List[SearchResult]]:
+        page = kwargs.get('page', 1)
+        proxy = kwargs.get('proxy')
+        # 只发 q（翻页再加 first）。**不要加 setlang**：实测同一个 q 带上
+        # `setlang=zh-CN` 后，学术端点回的是一张通用 SERP 外壳（71KB、0 个 aca_algo），
+        # 不带则是正常的学术结果页（249KB、10 条）。多一个"看起来无害"的参数就整条通道空转。
+        params = {'q': query}
+        if page and int(page) > 1:
+            params['first'] = str((int(page) - 1) * max_results + 1)
+        url = f"{self.SEARCH_URL}?{urllib.parse.urlencode(params)}"
+
+        raw = _http_get(url, timeout=20, proxy=proxy)
+        if not raw or _stub_page(raw):
+            return None
+        html = _decode_html(raw)
+
+        results: List[SearchResult] = []
+        for block in self.ITEM_PATTERN.findall(html):
+            if len(results) >= max_results:
+                break
+            title_match = self.TITLE_PATTERN.search(block)
+            if not title_match:
+                continue
+            from html import unescape as _unesc
+            # href 里的 `&amp;` 不解就会带着实体进账本与报告（实测学术端点的
+            # profile 链接就是 `?id=…&amp;e=…` 的形态）
+            link = _abs_url(_unesc(title_match.group(1)), self.SEARCH_URL)
+            title = _text_of(title_match.group(2))
+            if not title or not _is_http_url(link):
+                continue
+            # 站内实体卡（`/academic/profile?id=…`）不是一手来源：查 `python`
+            # 这类泛词时它会把整页占满，标题是「Machine Learning」这种词条名，
+            # 点进去是必应自己的实体页。它是**能点开但不是来源**，收进账本只会
+            # 让 Tier 分级与引用追溯失真，所以按"取到了但没有可引的源"丢掉。
+            if _is_bing_internal(link):
+                continue
+
+            snippet = ''
+            m = self.ABSTRACT_PATTERN.search(block)
+            if m:
+                snippet = _text_of(m.group(1))
+            if snippet.endswith('…'):
+                snippet = snippet[:-1].rstrip()
+
+            author = ''
+            m = self.AUTHORS_PATTERN.search(block)
+            if m:
+                author = _text_of(m.group(1))
+            venue = ''
+            m = self.VENUE_PATTERN.search(block)
+            if m:
+                venue = _text_of(m.group(1))
+
+            results.append(SearchResult(
+                title=title,
+                url=link,
+                content=snippet,
+                source='bing-academic',
+                score=0.0,
+                published_date=_cn_date_of(block),
+                author=author or venue,
+                engine='bing-academic',
+            ))
+
+        return results
 
 
 # ============================================================

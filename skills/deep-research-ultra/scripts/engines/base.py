@@ -44,6 +44,15 @@ class SearchResult:
     engine: str = ''                 # 实际使用的引擎
     query: str = ''                  # 命中此结果实际发出去的查询（引擎改写查询时必须记，否则命中不可解释）
     raw: Dict = field(default_factory=dict)  # 原始数据（调试用）
+    # v6.148 内容完整性：抓回来的页面正文与「到底抓到了什么」分开记。
+    # `body_text` 是判定器读的（`score._score_relevance` 走 `body_text or content`），
+    # `content` 仍是引擎给的摘要（报告/markdown 展示读它）——两者混用会让
+    # 「摘要」这个词同时指两样东西，事故复盘时正是这么被绕进去的。
+    # 正文本身不进 to_dict：2700 字正文塞进每条 JSON 会撑爆输出，需要时按 URL 重抓。
+    body_text: str = ''                      # 抓回的页面正文（未抓到为空）
+    body_status: str = ''                    # 六态之一，见 body_fetch.ALL_STATUSES
+    body_chars: int = 0                      # 正文字数（不计空白）
+    fetch_error: str = ''                    # 抓取失败原因（成功为空）
 
     def to_dict(self) -> Dict:
         """转为字典"""
@@ -58,6 +67,9 @@ class SearchResult:
             'author': self.author,
             'engine': self.engine,
             'query': self.query,
+            'body_status': self.body_status,
+            'body_chars': self.body_chars,
+            'fetch_error': self.fetch_error,
         }
 
 

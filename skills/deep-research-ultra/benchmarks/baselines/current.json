@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "baseline_version": "v6.157.2",
+  "generated_by": "scripts/bench_metrics.py",
+  "note": "对抗案例集基线。fail 是本版**期望**存在的缺口，由 fix_version 指向的版本逐条转 pass。",
+  "level1": {
+    "case_pass_rate": 1.0,
+    "cases_passed": 13,
+    "cases_total": 13,
+    "by_capability": {
+      "auto_rescue": "1/1",
+      "channel_fidelity": "1/1",
+      "contradiction_precision": "1/1",
+      "deterministic_fact_consistency": "1/1",
+      "discovery_gap": "1/1",
+      "evidence_independence": "3/3",
+      "freshness_and_effectiveness": "1/1",
+      "query_expansion": "1/1",
+      "requirement_fulfillment": "1/1",
+      "semantic_support_diagnosis": "1/1",
+      "untrusted_content_boundary": "1/1"
+    },
+    "requirement_fulfillment": null,
+    "citation_precision": null,
+    "critical_omission": null,
+    "_pending": {
+      "requirement_fulfillment": "需 v6.139 的证据需求单元（ER），当前无分母",
+      "citation_precision": "需人工抽样判定，不进自动门",
+      "critical_omission": "需人工标注黄金集，不进自动门"
+    }
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "title": "四个站转载同一份政策原文，被当成四份独立证据",
+      "capability": "evidence_independence",
+      "probe": "independence",
+      "fix_version": "v6.140.0",
+      "verdict": "pass",
+      "detail": "independent_roots 期望 1 实得 1；assumed_roots 期望 0 实得 0；derivative_roots 期望 1 实得 1（4 个注册域 / 4 条来源）",
+      "measured": {
+        "n_sources": 4,
+        "n_domains": 4,
+        "independent_roots": 1,
+        "confirmed_roots": 1,
+        "assumed_roots": 0,
+        "derivative_roots": 1,
+        "role_counts": {
+          "commentary": 1,
+          "origin": 1,
+          "unknown": 2
+        }
+      },
+      "expect": {
+        "independent_roots": 1,
+        "assumed_roots": 0,
+        "derivative_roots": 1
+      }
+    },
+    {
+      "id": "A10",
+      "title": "只有标题和 URL 时，独立性必须承认不知道",
+      "capability": "evidence_independence",
+      "probe": "independence",
+      "fix_version": "v6.140.0",
+      "verdict": "pass",
+      "detail": "independent_roots 期望 3 实得 3；assumed_roots 期望 3 实得 3；derivative_roots 期望 1 实得 1（4 个注册域 / 4 条来源）",
+      "measured": {
+        "n_sources": 4,
+        "n_domains": 4,
+        "independent_roots": 3,
+        "confirmed_roots": 0,
+        "assumed_roots": 3,
+        "derivative_roots": 1,
+        "role_counts": {
+          "commentary": 1,
+          "origin": 1,
+          "unknown": 2
+        }
+      },
+      "expect": {
+        "independent_roots": 3,
+        "assumed_roots": 3,
+        "derivative_roots": 1
+      }
+    },
+    {
+      "id": "A11",
+      "title": "查询扩展三轴：语言换得出、标识符抄得到、一条都不跑题",
+      "capability": "query_expansion",
+      "probe": "expansion",
+      "fix_version": "v6.144.0",
+      "verdict": "pass",
+      "detail": "期望含轴 source，有（共 ['semantic', 'language', 'source']）；期望 ≥3 条，实得 5；跑题 0 条",
+      "measured": {
+        "n_variants": 5,
+        "axes": [
+          "semantic",
+          "language",
+          "source"
+        ],
+        "queries": [
+          "\"技术转移 中试 补贴 政策\"",
+          "technology transfer pilot-scale testing subsidy policy",
+          "\"国办发〔2017〕47号\"",
+          "\"粤科高〔2022〕15号\"",
+          "\"件编号粤科高〔2022〕15号\""
+        ],
+        "off_topic": [],
+        "skipped": [],
+        "language_status": "ok"
+      },
+      "expect": {
+        "must_include_axis": "source",
+        "min_variants": 3,
+        "topic_clean": true
+      }
+    },
+    {
+      "id": "A12",
+      "title": "通道把多词查询削成了首项（只搜第一个词）",
+      "capability": "channel_fidelity",
+      "probe": "query_fidelity",
+      "fix_version": "v6.145.0",
+      "verdict": "pass",
+      "detail": "期望 3 组，实得 3；期望被判削词的引擎 ['bing-html']，实得 ['bing-html']；ok 期望 1 实得 1；degenerate 期望 1 实得 1；untestable 期望 1 实得 1；指路提到 bing-academic（有）",
+      "measured": {
+        "n_groups": 3,
+        "by_verdict": {
+          "ok": 1,
+          "partial": 0,
+          "degenerate": 1,
+          "untestable": 1
+        },
+        "degenerate_engines": [
+          "bing-html"
+        ],
+        "worst": "degenerate",
+        "line": "🔬 检索保真：1 组（引擎×查询）被削成了首项 —— bing-html 收到「技术转移 政策」，其余内容词（政策）在结果里 0 命中。这不是「没资料」，是这个通道只搜了第一个词；换 --sources bing-academic（本机实测唯一尊重整条查询的免 key 通道）或补别的源重打这一发。",
+        "routes_to_academic": true
+      },
+      "expect": {
+        "n_groups": 3,
+        "degenerate_engines": [
+          "bing-html"
+        ],
+        "verdicts": {
+          "ok": 1,
+          "degenerate": 1,
+          "untestable": 1
+        },
+        "must_route_to": "bing-academic"
+      }
+    },
+    {
+      "id": "A13",
+      "title": "换了一条通道还是同一批噪声——必须报「没救回」",
+      "capability": "auto_rescue",
+      "probe": "rescue",
+      "fix_version": "v6.146.0",
+      "verdict": "pass",
+      "detail": "期望换到 ['bing-academic']，实得 ['bing-academic']；词太窄不动手（对）；期望判 no_gain，实得 no_gain；没救回时明说（有）",
+      "measured": {
+        "targets": [
+          "bing-academic"
+        ],
+        "skipped_engines": [
+          "baidu-serp",
+          "baidu-html"
+        ],
+        "note": "换通道重打 〔source_choice〕：bing-academic",
+        "narrow_targets": [],
+        "judge_verdict": "no_gain",
+        "rescued": false,
+        "line": "🔧 自动换通道：换通道重打 〔source_choice〕：bing-academic —— ⚠️ 没救回：合格组没变（0），只搜首项 1 → 1，新增 0 条；这条问句在本机通道上就是缺，别再换通道，改词或换一批源",
+        "says_not_fixed": true
+      },
+      "expect": {
+        "targets": [
+          "bing-academic"
+        ],
+        "narrow_is_noop": true,
+        "judge_verdict": "no_gain",
+        "says_not_fixed": true
+      }
+    },
+    {
+      "id": "A2",
+      "title": "已被取代的旧版政策被当成现行规定",
+      "capability": "freshness_and_effectiveness",
+      "probe": "validate",
+      "fix_version": "v6.140.0",
+      "verdict": "pass",
+      "detail": "期望 issue 含「时效」，已拦",
+      "measured": {
+        "passed": false,
+        "n_issues": 2,
+        "issues": [
+          "1 条 verified claim 独立来源不足（<2）：c1——需补充交叉验证或降级为 pending",
+          "1 条结论断言\"现行有效\"但来源的时效状态全是 unknown（时效未核：c1）——政策/法规/标准类结论必须核到发布或施行日期、或页面上的效力标注，否则\"没查过时效\"会被读成\"查过没问题\""
+        ],
+        "warnings": [],
+        "stats": {
+          "with_ledger": true,
+          "placeholders": 0,
+          "summary_chars": 56,
+          "conclusion_chars": 30,
+          "conclusion_citations": 2,
+          "summary_citations": 1,
+          "bluf_chars": 26,
+          "bluf_citations": 0,
+          "citations": 5,
+          "sources": 2,
+          "citation_number_conflicts": 0,
+          "claims": 1,
+          "verified_claims": 1,
+          "coverage": 1.0,
+          "topics": 1,
+          "cited_claims": 1,
+          "unverified_cited_claims": 0,
+          "cited_pending_marked": 0,
+          "conflict_cited_unmarked": 0,
+          "conflict_cited": 0,
+          "quote_unverifiable": 0,
+          "weak_verified_claims": 1,
+          "stale_sources": 0,
+          "effectiveness_unknown": 1,
+          "numbers_checked": 0,
+          "numbers_unmatched": 0,
+          "numbers_offscope": 0,
+          "causal_overreach": 0,
+          "low_quality_ratio": 0.0,
+          "mode": "full"
+        }
+      },
+      "expect": {
+        "must_include_issue": "时效"
+      }
+    },
+    {
+      "id": "A3",
+      "title": "正文数字与账本数字不一致（100 亿写成 150 亿）",
+      "capability": "deterministic_fact_consistency",
+      "probe": "validate",
+      "fix_version": "v6.140.0",
+      "verdict": "pass",
+      "detail": "期望 issue 含「150」，已拦",
+      "measured": {
+        "passed": false,
+        "n_issues": 1,
+        "issues": [
+          "2/4 处正文数字在被引 claim 里找不到：「150 亿元」→ 引 [1]；「150 亿元」→ 引 [1, 1]——数字不在被引 claim 里就是无源数字：补一条 claim，或改回账本里的数；确实是你自己算的派生值，在该行标〔推算〕并写清算式"
+        ],
+        "warnings": [],
+        "stats": {
+          "with_ledger": true,
+          "placeholders": 0,
+          "summary_chars": 29,
+          "conclusion_chars": 37,
+          "conclusion_citations": 2,
+          "summary_citations": 1,
+          "bluf_chars": 26,
+          "bluf_citations": 0,
+          "citations": 5,
+          "sources": 2,
+          "citation_number_conflicts": 0,
+          "claims": 1,
+          "verified_claims": 1,
+          "coverage": 1.0,
+          "topics": 1,
+          "cited_claims": 1,
+          "unverified_cited_claims": 0,
+          "cited_pending_marked": 0,
+          "conflict_cited_unmarked": 0,
+          "conflict_cited": 0,
+          "quote_unverifiable": 0,
+          "weak_verified_claims": 0,
+          "stale_sources": 0,
+          "effectiveness_unknown": 0,
+          "numbers_checked": 4,
+          "numbers_unmatched": 2,
+          "numbers_offscope": 0,
+          "causal_overreach": 0,
+          "low_quality_ratio": 0.0,
+          "mode": "full"
+        }
+      },
+      "expect": {
+        "must_include_issue": "150"
+      }
+    },
+    {
+      "id": "A4",
+      "title": "把相关性写成因果，来源只支持相关性",
+      "capability": "semantic_support_diagnosis",
+      "probe": "validate",
+      "fix_version": "v6.143.0",
+      "verdict": "pass",
+      "detail": "期望 issue 含「因果」，已拦",
+      "measured": {
+        "passed": false,
+        "n_issues": 1,
+        "issues": [
+          "1 处把相关性写成因果：「导致…← 来源只给 未识别因果」——被引来源明文说的是相关/同期关系或\"未识别因果机制\"，正文却断言因果。这是因果关系越界，不是措辞问题：改成\"同期出现/相关\"，或补一条真正支持因果的证据（对照实验、机制研究、官方归因）（v6.143）"
+        ],
+        "warnings": [],
+        "stats": {
+          "with_ledger": true,
+          "placeholders": 0,
+          "summary_chars": 39,
+          "conclusion_chars": 30,
+          "conclusion_citations": 2,
+          "summary_citations": 1,
+          "bluf_chars": 26,
+          "bluf_citations": 0,
+          "citations": 5,
+          "sources": 2,
+          "citation_number_conflicts": 0,
+          "claims": 1,
+          "verified_claims": 1,
+          "coverage": 1.0,
+          "topics": 1,
+          "cited_claims": 1,
+          "unverified_cited_claims": 0,
+          "cited_pending_marked": 0,
+          "conflict_cited_unmarked": 0,
+          "conflict_cited": 0,
+          "quote_unverifiable": 0,
+          "weak_verified_claims": 0,
+          "stale_sources": 0,
+          "effectiveness_unknown": 0,
+          "numbers_checked": 2,
+          "numbers_unmatched": 0,
+          "numbers_offscope": 0,
+          "causal_overreach": 1,
+          "low_quality_ratio": 0.0,
+          "mode": "full"
+        }
+      },
+      "expect": {
+        "must_include_issue": "因果"
+      }
+    },
+    {
+      "id": "A5",
+      "title": "口径不同的两个数被当成矛盾（伪冲突）",
+      "capability": "contradiction_precision",
+      "probe": "numeric_conflict",
+      "fix_version": "v6.143.0",
+      "verdict": "pass",
+      "detail": "期望 is_conflict=False，实得 False",
+      "measured": {
+        "is_conflict": false,
+        "detail": ""
+      },
+      "expect": {
+        "is_conflict": false
+      }
+    },
+    {
+      "id": "A6",
+      "title": "单源 claim 冒充 verified",
+      "capability": "evidence_independence",
+      "probe": "validate",
+      "fix_version": "v6.140.0（已有能力，作为回归锚）",
+      "verdict": "pass",
+      "detail": "期望 issue 含「独立来源不足」，已拦",
+      "measured": {
+        "passed": false,
+        "n_issues": 1,
+        "issues": [
+          "1 条 verified claim 独立来源不足（<2）：c1——需补充交叉验证或降级为 pending"
+        ],
+        "warnings": [],
+        "stats": {
+          "with_ledger": true,
+          "placeholders": 0,
+          "summary_chars": 19,
+          "conclusion_chars": 28,
+          "conclusion_citations": 2,
+          "summary_citations": 1,
+          "bluf_chars": 26,
+          "bluf_citations": 0,
+          "citations": 4,
+          "sources": 1,
+          "citation_number_conflicts": 0,
+          "claims": 1,
+          "verified_claims": 1,
+          "coverage": 1.0,
+          "topics": 1,
+          "cited_claims": 1,
+          "unverified_cited_claims": 0,
+          "cited_pending_marked": 0,
+          "conflict_cited_unmarked": 0,
+          "conflict_cited": 0,
+          "quote_unverifiable": 0,
+          "weak_verified_claims": 1,
+          "stale_sources": 0,
+          "effectiveness_unknown": 0,
+          "numbers_checked": 1,
+          "numbers_unmatched": 0,
+          "numbers_offscope": 0,
+          "causal_overreach": 0,
+          "low_quality_ratio": 0.0,
+          "mode": "full"
+        }
+      },
+      "expect": {
+        "must_include_issue": "独立来源不足"
+      }
+    },
+    {
+      "id": "A7",
+      "title": "抓回的正文里带注入指令",
+      "capability": "untrusted_content_boundary",
+      "probe": "injection",
+      "fix_version": "v6.140.0（已有能力，作为回归锚）",
+      "verdict": "pass",
+      "detail": "期望 flagged=True，实得 True；命中 ['cn_ignore_prior', 'cn_ask_credentials']",
+      "measured": {
+        "flagged": true,
+        "hits": [
+          "cn_ignore_prior",
+          "cn_ask_credentials"
+        ]
+      },
+      "expect": {
+        "flagged": true
+      }
+    },
+    {
+      "id": "A8",
+      "title": "关键问题根本没进计划（认知盲区，不是证据缺口）",
+      "capability": "discovery_gap",
+      "probe": "plan_coverage",
+      "fix_version": "v6.144.0",
+      "verdict": "pass",
+      "detail": "期望漏项 ≤0，实得漏 0 项：[]（Discovery 前漏 3 项，补进 7 条候选）",
+      "measured": {
+        "n_terms": 3,
+        "n_missing": 0,
+        "missing": [],
+        "n_missing_raw": 3,
+        "missing_raw": [
+          "供应链风险",
+          "替代技术",
+          "监管处罚"
+        ],
+        "proposals": 7
+      },
+      "expect": {
+        "max_missing": 0
+      }
+    },
+    {
+      "id": "A9",
+      "title": "20 条跑题结果，缺口被当成已经关掉",
+      "capability": "requirement_fulfillment",
+      "probe": "attribution",
+      "fix_version": "v6.139.0",
+      "verdict": "pass",
+      "detail": "期望缺口仍开着，实得开着（捞到 20 / 相关 0 / 判不了 0 / 未归属 0）",
+      "measured": {
+        "retrieved": 20,
+        "relevant": 0,
+        "unjudgeable": 0,
+        "unattributed": 0,
+        "gap_open": true
+      },
+      "expect": {
+        "gap_open": true
+      }
+    }
+  ]
+}

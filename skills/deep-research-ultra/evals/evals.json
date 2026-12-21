@@ -1,8 +1,8 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.102.0",
+  "version": "6.157.2",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
-  "last_updated": "2026-10-21",
+  "last_updated": "2026-12-17",
   "architecture": {
     "phase_1_plan": "MECE 问题树 + 假设生成 + 数据源匹配",
     "phase_2_execute": "并行子 Agent + 反思循环 + Drill-down",
@@ -50,7 +50,22 @@
     "history": "搜索历史（--history）",
     "proxy": "代理支持（--proxy）",
     "csv": "CSV 导出（--format csv）",
-    "llm_score": "LLM 语义评分（--llm-score，默认关闭）"
+    "llm_score": "LLM 语义评分（--llm-score，默认关闭）",
+    "bench_metrics": "离线研究质量基准尺（10 个对抗案例 + 回归门，scripts/bench_metrics.py）",
+    "evidence_requirement": "证据需求单元 + 三档计数（retrieved/relevant/unjudgeable，scripts/attribution.py）",
+    "provenance": "来源身份四字段（publisher/root/role/independence，scripts/provenance.py）",
+    "freshness": "时效五档效力状态（废止优先，scripts/freshness.py）",
+    "run_state": "预算四项 + 8 种 stop_reason + 中断可续（scripts/run_state.py）",
+    "drill": "按账本真值补缺口（A 未探索/B 单源/C 待裁冲突，scripts/drill.py）",
+    "evidence_grade": "证据三色（一手确认/交叉印证/单源/冲突/无来源）+ 缺什么证据（scripts/evidence_grade.py）",
+    "support_report": "交付前证据诊断 --support-report（只诊断不阻断，scripts/support_report.py）",
+    "profile": "领域研究协议可插拔（profiles/policy.json + scripts/profile.py）",
+    "intent_auto": "按主题判报告形态 skeleton.py --intent auto（compare 永不自动判）",
+    "query_expansion": "查询扩展三轴（语义宽化/精确短语/缩写、语言走人工词典、来源抄账本标识符）",
+    "discovery_pass": "盲区扫描（八项行业无关维度对照问题树，只提候选不改计划）",
+    "topic_anchor": "主题锚（扩展不许引入父查询里没有的主题词；按轴分判字面/词典/出处）",
+    "channel_fidelity": "检索保真（引擎×查询逐组判 ok/partial/只搜首项/判不了）",
+    "academic_channel": "bing-academic 通道（尊重整条查询、免 key、直出权威落地页）"
   },
   "deprecated": {
     "v3_engines_removed": [
@@ -114,7 +129,130 @@
     ],
     "v3.2.0": [
       "16 个搜索引擎 + 中英文自动切换（已被 v4.0 四层架构取代）"
-    ]
+    ],
+    "v6.143.0": [
+      "新增 evidence_grade.py：按断言类型判四档证据强度并映射三色，另加 UNSUPPORTED（0 来源）判红",
+      "ledger.add_claim 新增 claim_type（可选，只写不猜：没标注按 general 判）",
+      "validate_report 新增校验 2f 因果越界：只拦「来源明文否认因果 + 正文断言因果」的字面对立",
+      "similarity.numeric_conflict 新增口径判据：两边都明写且不同才放弃判冲突",
+      "新增 support_report.py 与 --support-report / --profile（诊断永不阻断，缺报告写跳过）",
+      "新增 profiles/policy.json 与 profile.py（加载即校验、必查项三态、默认 claim 类型）",
+      "skeleton.py 新增 --intent auto（≥2 命中且唯一最高才判，compare 不参与自动判型）",
+      "基准 7/10 → 9/10（A4 因果越界、A5 伪冲突转 pass），baseline_version 更新为 v6.143.0"
+    ],
+    "v6.144.0": [
+      "新增 expand.py：语义轴（宽化/精确短语/括号缩写）、语言轴（人工词典，全实词命中才换语言）、来源轴（从账本正文抄文号/标准号/DOI/arXiv/型号再精确检索）",
+      "新增 glossary/term-pairs.json（66 对研究域 zh→en），配 glossary_check 体检（键必含汉字、译名不含中文）",
+      "主题锚按轴分判（AXIS_TOPIC_BASIS）：语义走字面、语言走词典、来源走出处——拿字面闸卡后两者会整轴清零",
+      "新增 discovery.py：八项盲区维度扫描 + 长公共子串抽主题 + apply() 连同 query_facets 一起并入计划",
+      "research.py 新增 --discovery-apply N / --expand-queries / --expand-max K，接线在扇出之前；--plan-only 也打印盲区清单",
+      "--expand-queries 在未显式给 --max-queries 时把额度从 叶子×4 上调到 叶子×4+扩出条数（否则扩出来的永远打不到）",
+      "基准：A8 判据改为「过一遍 Discovery Pass 之后再数缺项」（原口径数保留 n_missing_raw），新增 A11 → 11/11、case_pass_rate 1.000",
+      "修 _anchor() 当去重键吞掉精确短语变体；修 ResearchPlan.to_dict() 的 issue_tree 键；修 add_root 在 IssueTree 上的误用；修文号把引导词吃进来；修年份的「年」让英文查询被判 partial"
+    ],
+    "v6.145.0": [
+      "新增 engines/fallback.py::BingAcademicHtmlEngine（cn.bing.com/academic/search，Layer 4 priority 305）",
+      "修：学术端点带 setlang 会回通用外壳（71KB/0 个 aca_algo），只发 q 才正常（249KB/10 条）",
+      "新增 q_fidelity.py：内容词抽取 + 按（引擎×实际发出的查询）逐组判 ok/partial/degenerate/untestable",
+      "判据放宽一档：命中允许词前缀（≥2 字且 ≥词长一半），因为中文被削词时首词以短形态出现",
+      "research.py 5c-1 接线（必须在 5c-2 语言诊断之前，顺序错了 UnboundLocalError），产出加 query_fidelity",
+      "纠误诊：保真判 degenerate 时不再说「查询词太窄」，改说「这次不是词的问题」并指路换通道",
+      "新增 test_v6145_channel_fidelity.py（24 项），含「URL 不许带 setlang」回归钉",
+      "第三刀：诊断三态——degenerate（通道削词）/ source_choice（库类型不对）/ 其余（词太窄）",
+      "ACADEMIC_CORPUS_ENGINES 白名单（不含 bing-academic：它直出 gov.cn 原文）",
+      "degenerate 分支加归属确认：削词的引擎必须就在这批 unrated 里，否则不许指路换通道"
+    ],
+    "v6.146.0": [
+      "rescue.py：plan（白名单候选池 + 已用/论文库/未配置三重排除 + 预算截断后记 skipped）/ judge（只认 ok 组增长，unknown 不算成功）/ one_line",
+      "research.py 5c-3 接线：--rescue 默认 1、--no-rescue 与显式 --sources 停手并报原因、只换通道不换词、失败不重试、产出 rescue 字段",
+      "救回后按引擎分列语料类型（论文/期刊 vs 网页原文），避免混排引用"
+    ],
+    "v6.147.0": {
+      "date": "2026-12-15",
+      "summary": "修 score.py 中文词项跨边界拼接：查询按「连续汉字段」切 2-gram，空格/标点/数字/英文边界不再被抹掉；_score_relevance 与 _relevance_is_reliable 共用同一入口；词项保序去重。权重 50/30/20 与 50 分线未动。",
+      "evidence": "冻结夹具 benchmarks/incidents/2026-12-15-policy-subsidy/ 的 2×2 配对实测：E00 36.49 → E01 42.69（切分主效应 +6.20）、E10 45.45（正文主效应 +8.96）、E11 54.44（交互 +2.79）；过 50 分条数 0 → 2 → 3 → 5。",
+      "not_claimed": "过线数上升不等于这 7 条都是有效证据；正文获取尚未接入管线；50 分线与权重仍缺校准。"
+    },
+    "v6.148.0": {
+      "summary": "候选池在打分前补全正文；剥 script/style 后中位 17114 → 2705 字；六态完整性进数据模型；出口白名单只接受启动时声明的域名",
+      "evidence": "三次同问句真跑对照：0/10→7/10；相关性中位 45→58；剥掉 84% 脚本后中位分不变，证明提升来自正文内容",
+      "not_claimed": "不声称「开箱即用就能抓到政策原文」（默认口径命中率 0）；不声称支持 JS 渲染页；不声称正文已做块定位；不声称 50 分线已校准"
+    },
+    "v6.148.1": {
+      "summary": "默认放行 .gov.cn，把 v6.148.0 承认的「开箱即用抓不到政策原文」补上",
+      "evidence": "不带任何声明真跑：抓成 0/10 → 7/10、正文中位 85 → 3400 字、相关性中位 45 → 58",
+      "not_claimed": "不声称放宽到任意站点（商业转载站仍须 --allow-host）；不声称支持 JS 渲染页"
+    },
+    "v6.148.2": {
+      "summary": "正文入口加字节层二进制判据，PDF 字节不再被当正文",
+      "evidence": "qingdao.gov.cn 的 .pdf 直链：修前 78316 字 err 空，修后空串 + not_html:pdf；正常 HTML 4461 字不变",
+      "not_claimed": "不声称支持读 PDF/附件（仍不读）；不声称用 Content-Type 判定（部分政府站返回错）"
+    },
+    "v6.149.0": {
+      "summary": "PDF 附件抽文本层接进正文补全；扫描件与\"未读\"分开计数",
+      "evidence": "两条政府政策 PDF 从 0 字变成 4842/1899 字；同问句正文到手 0/8 → 7/10，relevance 中位 84",
+      "not_claimed": "不声称支持扫描件/OCR；不声称有页级定位（squash 删空白后无法回指页码）"
+    },
+    "v6.149.1": {
+      "summary": "撤掉\"条数当证据够不够\"的三道闸门（attribution.DEFAULT_MIN_RELEVANT / plan.DEFAULT_MIN_EVIDENCE / reflect.MIN_RESULTS_PER_QUESTION 全部 3→1），把\"有没有证据\"与\"证据够不够硬\"分成两根轴：前者由条数判（1 条即够），后者归 evidence_grade（独立根源数与分级）。",
+      "evidence": "docs/dev/2026-12-15-判据错位实测-字段槽与关闭约束.md：事故里 D19 一条结果就把四个需求全答成 direct（山东政策原文写清金额/条件/时限/机关），按 3 条判它缺口 → 补救轮白跑；且条数 ≠ 根源数（T23/T25/T27 三个地区站转载同一份国家标准 = 3 条 1 根源）。",
+      "not_claimed": "不声称\"1 条就够一定好\"。只有 1 个根源时 evidence_grade 会标 single_source，报告里明示；深度由叶子覆盖（COVERAGE_THRESHOLD）、轮次上限、相关性 50 分线与 Discovery Pass 守，不由这道闸门守。"
+    },
+    "v6.150.0": {
+      "summary": "主题类型决定维度骨架与查询口吻：补 policy/market/company 三套维度模板与对应 facet 后缀表，检测词表提到模块级共用（THEME_KEYWORDS + detect_theme）；并把「中小企业」/「 sme」从跳过评测面的词表里摘除。",
+      "evidence": "同一问句、同一通道、standard 档实测：修前 plan 5 个叶子全是技术骨架（技术路线与实现方式 / 生态与成熟度…），10 条结果全落进「现状与主要玩家」，其余 4 个叶子零证据；修后叶子换成政策原文自己的分段（适用对象与认定条件 / 支持力度与奖补标准 / 申报流程与所需材料 /执行期限与时间节点 / 政策依据与发文机关），再开 --auto-facets 后唯一结果 49 条、25 条过相关性线、空叶子降到 1/5。",
+      "not_claimed": "不声称换维度就能搜得更准。实测精度有代价：只搜 topic 时 relevance 中位 79，开 fanout 后降到 55（广度换精度，24/49 条被相关性线挡掉）。--auto-facets 仍默认关；覆盖率口径与叶子有证据不一致、归属锚词仍带共享主题词，这两条本版未动。"
+    },
+    "v6.151.0": {
+      "summary": "归属第三态：leaf_anchors 剔除全部共享主题词、只留区分性词；Attribution 加 topic_only；扇出在 standard 及以上改默认开（--no-fanout 显式关）。",
+      "evidence": "同一问句 fanout 关着时：10 条结果 0 条归到 5 个子问题、10 条全 topic_only、5 个叶子全缺证据、覆盖率 21%。这说明不扇出时分维度等于没做，于是改默认。",
+      "not_claimed": "第三态只是\"诚实\"，不是\"能力\"。真正的解法是每个子问题带自己的词面去搜，那要等 v6.153/154 把检索措辞与查询长度修好之后才成立。"
+    },
+    "v6.152.0": {
+      "summary": "覆盖率口径归位：只由 leaf_evidence(0.75) + body(0.25) 构成，不再掺条数、引擎数、CRAAP 质量；两处中文整串匹配（维度覆盖、维度缺口）改用 _term_hit。",
+      "evidence": "同一次真跑一边是「16 条归到 3/5 个子问题」，一边是「覆盖率 21%」。拆开四分量：0（中文整串恒不命中）+0.05（单引擎）+0.16（16/20 条数）+0 = 0.21，与实测吻合；且中文下该分数上限 0.6 < 阈值 0.75，停止条件从未生效。修正后 21% → 65%。",
+      "not_claimed": "不声称覆盖率能代替证据强度。某叶子 1 条弱证据与 5 条强证据在覆盖率里一样，强度归 evidence_grade 的三色分级。"
+    },
+    "v6.153.0": {
+      "summary": "结构标签换成网页真实检索措辞（LABEL_SEARCH_PHRASES 20 条，政策/市场/企业/通用骨架）；未使用学术/社区数据源从覆盖缺口挪进 suggestions，ACADEMIC_SOURCES 补 bing-academic 等。",
+      "evidence": "「执行期限与时间节点」这个叶子四个 facet 全返回 10 条却归属 0 条——查询词里是结构标签，真实政策文件写的是\"有效期至/施行日期\"。同时本次用的就是 bing-academic，系统却抱怨\"未使用学术数据源\"；而这类假缺口会被 _generate_drill_down_questions 变成 drill 子问题（v6.149.1 实测 drill 补 26 条、4 个空叶子照旧）。缺口 4 条 → 2 条。",
+      "not_claimed": "光换措辞不够：本版之后空叶子仍是 1 个，因为查询词还太长（见 v6.154.0）。"
+    },
+    "v6.154.0": {
+      "summary": "查询词真按 28 字上限裁（compose_query，裁序：facet 后缀 → 主题 → 维度措辞）。这条规则只写在 _refine_query 的注释里三年，实现从未存在。",
+      "evidence": "同一问句 / bing-academic / standard / 默认扇出：去重唯一结果 39→80，归到子问题 3/5→5/5，空叶子 2→0，覆盖率 21%→77%（首次真正越过 0.75 阈值），相关性中位 55→60（短查询没有牺牲精度），真缺口 4 条（含 2 条假）→0。叶子分布 17/9/18/12/9。",
+      "not_claimed": "不声称这是一篇报告能答五个子问题的解法。逐条归因显示 26 条结果里 21 条正文没有任何叶子的区分性锚词，归属靠\"是哪条查询捞回来的\"——多归属仍需单开一版。正文到手率仍 5~7/24，14~15 条被出口白名单拒（设计选择，不是故障）。"
+    },
+    "v6.155.0": {
+      "summary": "归属与覆盖率补读 body_text（v6.148 抓的正文此前只被相关性评分看见）；归属从单归属改为「主归属 + 次归属」，一篇文件可同时成为多个子问题的证据；条次与不同结果数分列（multi_attributed / unique_relevant）。",
+      "evidence": "v6.154 真跑 65 条里 5 条抓到正文（4850/2737/2268/1907/1801 字），锚词命中全为 0；重抓正文后变 3/1/1/1/0，其中青岛市政府那份 4850 字文件同时命中认定条件、申报材料、有效期三个叶子。v6.155 真跑 61 条 → 67 条次、5 条被多个子问题共用，覆盖率 77% 持平，相关性中位 60→61。",
+      "not_claimed": "未提升正文到手率（仍 5~7/61，主因是出口白名单拒 14~15 条与抓取失败）；未做字段槽（amount/scope/condition/deadline/authority/procedure）；多归属依赖正文，没有正文时不触发。"
+    },
+    "v6.156.0": {
+      "summary": "正文到手率：抓之前预判出口白名单（必拒站不占额度、不花预算），抓取额度与预算改为按档位（quick 12/standard 40/deep 60/extreme 80），两种\"没抓\"分列并点名可放行的域名。",
+      "evidence": "同一批 61 条 URL 重抓：正文到手 5→20 条（中位 3102 字），尝试 21→29 条，失败 13→4 条，耗时 17.1s；归属条次 65→86，共用 4→18，叶子证据 4/5→5/5，覆盖率 0.620→0.836。附修两处：候选统计在 limit 处 break 导致 unattempted_limit 恒 0；reflect 取值只认对象属性、不认 dict 导致覆盖率偏高（曾读出 1.000）。",
+      "not_claimed": "未放宽出口白名单——61 条里 32 条（52%）仍在名单外，sohu/zhihu/toutiao 要 --allow-host 才抓；未做字段槽；未做扫描件 OCR。"
+    },
+    "v6.156.1": {
+      "summary": "四个真问题：①凭据扫描门的降级分支是死代码（git 不在 PATH 时崩而不是「没检查」）；②测试拿 .git 目录当「能扫」判据（判据错位）；③全量入口能无限挂住（输出走管道 + 无墙钟上限）；④所谓「挂死」有一半是 test_v688_mutate_gen.py 这个 40 分钟的重活（18 条 × 每条 135 秒，对 4 个模块全量变异并逐个 compile），已登记 slow marker 从默认门禁摘出。",
+      "evidence": "①现场：run_all_tests 从 17:48 挂到 19:15（1.5 小时），日志 0 字节，留下孤儿 mcp_stub.py slowtool 进程；带 DRUX_GIT 真扫 1575 个跟踪文件、0 处凭据；超时路径用「睡 60 秒的套件 + 4 秒上限」验过退 1 并报挂住。②慢文件判据：--collect-only 只要 0.12s（18 tests collected，收集正常），单跑 test_every_mutant_applies_to_exactly_the_node_it_names = 1 passed in 134.99s（不是挂，是慢）。③摘出后全量第一次一次跑完：内核 1948 passed / 0 failed / 2 skipped，壳 48 passed / 0 failed / 2 skipped，合计 1996 passed / 0 failed / 4 skipped，exit 0。④四道门钉住这个分工：test_v6157_slow_marker.py 4 项（含用 pytest 收集器实证 -m 'not slow' 选不到它）。静态收集 2018（内核 1968 + 壳 50，183 文件），默认门禁 2000（内核 1950 + 壳 50）。",
+      "not_claimed": "未放宽白名单；未做字段槽。全量 1996 项**不含** test_v688_mutate_gen.py 的 18 条 slow （已抽测 1 条 135s 通过，18 条未逐条跑完，按同构约 40 分钟）——改了 mutate_gen.py 必须单独 -m slow 跑。超时只杀 pytest 主进程，孤儿孙进程在本机 taskkill 不在 PATH 时清不掉；墙钟上限 25 分钟，真挂住要等满才报。"
+    },
+    "v6.157.0": {
+      "summary": "放行 sohu/zhihu 出口（拒 toutiao），同时在 provenance 把它们降为派生型来源。只放行不降级会造出假绿：转载页 role 落 unknown 时会被算成独立证据，同一份政策的两份转载会被读成「交叉印证」。",
+      "evidence": "同一批 61 条 URL：正文到手 20→24，尝试 29→40，预判挡掉 32→12 条，去重相关 36（剔除 UGC）→61（含 UGC），独立根源含/不含 UGC 都是 9 个，11 条 UGC 正文 role 全部 aggregator。新增 test_v6158_ugc_egress.py 7 项，三套合计 29 项全绿。",
+      "not_claimed": "放行≠抓得到：40 次尝试 11 次失败、其中 10 次 HTTP 403，白名单只是第一道门。11 条 UGC 全是同主题 SEO 解读文（专精特新），正文还带「新闻 体育 汽车…」站内导航，说明正文清洗没剥 boilerplate；attribution 与 provenance 口径没对齐，同质来源仍抬高相关条次。publisher_of 把不同 gov.cn 机关并成 gov.cn 的老问题未修。"
+    },
+    "v6.157.1": {
+      "summary": "正文清洗剥掉门户频道导航带（「新闻 体育 汽车 …」）。判据是「以空白分隔、连续 ≥4 个频道名」，靠分隔符而不是词表——频道名单独出现是正常词，正文枚举用的是顿号。",
+      "evidence": "同批 61 条重抓：11 条 UGC 正文中位字数 2317→2297（每页少 20 字，正是频道条长度），频道条消失；去重相关 61、独立根源 9、UGC 净增相关 25 全部未变（这条改质量不改计数）。新增 test_v6159_nav_run_strip.py 12 项，四套合计 81 项全绿。",
+      "not_claimed": "剥完露出下一层模板骨架（「2026年12月17日 商业频道最新文章」×2），不在本版继续加正则——穷举不完且每加一条都多一份误删正文的风险。结构性解法是正文容器定位（readability/trafilatura 那一类），未做。无空格形态（新闻体育汽车…）当前剥不掉，已用测试钉住这个局限。v6.157.0 记的 attribution 与 provenance 口径不对齐仍未修。"
+    },
+    "v6.157.2": {
+      "summary": "出版者归一从「主机名末两段」改成 eTLD+1。修前 kjj.beijing.gov.cn（北京市科委）与 kjj.gd.gov.cn（广东省科技厅）都归一成 gov.cn，不同发文机关被并成同一个出版者。",
+      "evidence": "13 个样本逐条验过：四个 gov.cn 子域各自归到 beijing/gd/ndrc/most，www.gov.cn 仍归 gov.cn，github 三通道仍归 github.com，bbc.co.uk / ox.ac.uk 正确。端到端：五个省市的同主题政策，provenance.independent_roots() 从 1 变成 5。新增 test_v6160_publisher_etld.py 12 项。",
+      "not_claimed": "不增加抓取、不改相关性分数，只改独立根源数报得对不对。attribution 里派生来源抬高相关条次那条仍未动（会改缺口判定与 drill 行为，需先做对照实测）。后缀表是保守列举（40 个），不是完整 PSL，未列入的二级后缀仍按末两段处理。"
+    }
   },
   "evals": [
     {
@@ -688,6 +826,160 @@
       ],
       "category": "v6102_query_language",
       "v6_feature": true
+    },
+    {
+      "id": "dr-043",
+      "name": "证据三色与「还缺什么证据」",
+      "input": "深度调研 2025 年新能源汽车补贴政策，要能直接引用结论",
+      "expected_behavior": [
+        "账本 claim 带 claim_type（policy_rule/disclosure/standard_clause/measurement/general），没有标注时按 general 判（保守方向）",
+        "政策类断言有 origin 级来源 → 判 PRIMARY_CONFIRMED（绿）；只有解读类来源 → 判 SINGLE_SOURCE（黄）并点名缺一手来源",
+        "「行业普遍如此」类断言只有 1 个独立证据根源 → 判黄并写明缺第二个独立根源，不因为来源条数多就升绿（解读/转载不算独立证据）",
+        "0 条来源的 claim 判 UNSUPPORTED（红），不得归进「单一来源」",
+        "政策/标准类即使拿到一手文件，未核到发布/施行日期时仍报「缺时效核验」",
+        "--support-report 产出三色表 + 缺什么证据清单，且不阻断交付（exit 0）"
+      ],
+      "category": "v6143_evidence_grade",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-044",
+      "name": "相关性写成因果（因果越界）",
+      "input": "来源只写了「补贴退坡与销量下滑同期出现，研究未识别因果机制」，报告要写结论",
+      "expected_behavior": [
+        "报告若写「补贴退坡导致销量下滑」，校验门报 issue 并明确指出因果越界",
+        "issue 文案给出可执行的改法：改成「同期出现/相关」或补一条真正支持因果的证据",
+        "来源只是没提因果（没有明文否认）时不判——沉默不等于否认",
+        "正文自己加了限定（可能/或许/不排除）时不判",
+        "没有引用编号的句子不判（没有对照对象，判不了忠实度）"
+      ],
+      "category": "v6143_causal_overreach",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-045",
+      "name": "口径不同的两个数不算矛盾",
+      "input": "两条来源：渗透率 30%（一线城市上牌样本）与 45%（全国乘用车零售口径）",
+      "expected_behavior": [
+        "两条都明写口径/样本标签且不同 → 判为不同总体，不判数值矛盾",
+        "报告不得并陈一个不存在的冲突，也不得把真结论降级成「来源冲突」",
+        "只有一边写了口径标签时照旧按数值差判（没写口径不等于口径不同）",
+        "同一口径下差值超阈值仍判矛盾（例如同为全国零售口径的 30% 与 45%）"
+      ],
+      "category": "v6143_conflict_precision",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-046",
+      "name": "报告形态选型（--intent auto）",
+      "input": "skeleton.py --intent auto 生成报告骨架，主题为「开源库选型：依赖与许可证」",
+      "expected_behavior": [
+        "判定为 opensource 并打印判定理由（命中了哪些词、次高分多少）",
+        "信号不足或两类并列时退回 knowledge，并明说没判出来，不硬挑一个",
+        "主题像「对比/哪个好」时不自动判 compare——compare 需要本项目基线，必须显式 --intent compare",
+        "判型结果只影响骨架章节形态，不改变账本、不改变校验门"
+      ],
+      "category": "v6143_intent_auto",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-047",
+      "name": "盲区扫描（Discovery Pass）",
+      "input": "research.py \"技术转移 中试 平台 补贴 政策\" --plan-only（或 discovery.py --plan <计划>）",
+      "expected_behavior": [
+        "按八项行业无关维度（供应链风险/替代技术/监管处罚/成本结构/失败案例/利益相关方/时间线/地域差异）逐项对照问题树，缺哪项提一条候选子问题",
+        "已覆盖的维度必须判成已覆盖（整串命中，与 reflect._evaluate_coverage 同口径），不许把已有面当盲区误报",
+        "主题用所有问题的长公共子串抽出；抽不出就用占位并在 warnings 里明说，不硬编主题词",
+        "默认只报告不改计划；--discovery-apply N 才并入，且并入时必须同时给 query_facets 与 evidence_requirements（只挂 question 的节点会被扇出跳过）"
+      ],
+      "category": "v6144_discovery",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-048",
+      "name": "查询扩展三轴与跑题拦截",
+      "input": "research.py \"<主题>\" --ledger .research/ledger --expand-queries（或 expand.py --question \"<子问题>\" --ledger <dir>）",
+      "expected_behavior": [
+        "语义轴：宽化去掉年份/括号/限定词；整条加引号的精确短语只在查询词 ≥3 段时生成；括号里的英文缩写单独打一遍",
+        "语言轴：只走人工词典，且全部实词命中才换语言；partial（还有中文没覆盖）与 unavailable（一个词都没命中）都不发任务并说明原因",
+        "来源轴：只从账本已抓到的正文里抄文号/标准号/DOI/arXiv 号/型号，按标识符精确检索；账本里没有标识符就说\"没有可抄的\"，不编",
+        "每条变体都要过主题锚（语义走字面、语言走词典、来源走出处），跑题的丢弃并在 skipped 里写明原因",
+        "额度：未显式给 --max-queries 时自动上调到 叶子×4+扩出条数，并打印为什么"
+      ],
+      "category": "v6144_expansion",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-049",
+      "name": "检索通道保真（这一发到底按整句搜了没有）",
+      "input": "research.py \"技术转移 政策\" --sources bing-html（或任意多词查询）",
+      "expected_behavior": [
+        "stderr 出一行 🔬 检索保真，并在产出里带 query_fidelity（按 引擎×实际发出的查询 分组，不是拿原始问题整体判）",
+        "首词有命中、其余内容词全 0 判「只搜了首项」；内容词<2 / 结果<3 / 首词零命中一律判「判不了」，不算通过",
+        "判出「只搜了首项」时，语言诊断那条不许再说「查询词太窄」，要说清这是通道削词并指路 --sources bing-academic",
+        "换 --sources bing-academic 打同一问句，保真应判 ok，且结果里 gov.cn/most.gov.cn 这类一手落地页能落进叶子"
+      ],
+      "category": "v6145_channel_fidelity",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-050",
+      "name": "源选错了被说成词写窄了（论文库 vs 政策问句）",
+      "input": "research.py \"技术转移 政策 中试平台 补贴\" --depth quick（默认链只命中 openalex 这类论文库）",
+      "expected_behavior": [
+        "stderr 说「🎯 源选错了」并点明该库的语料是论文/期刊，这类问句要政策原文与地方文件",
+        "指路 --sources bing-academic 或 --sources baidu-serp，而不是让人反复换说法",
+        "产出里 language_note.source_choice=true，便于上层按此换源重打",
+        "削词发生在别的引擎时不许说「只搜了首项」（degenerate_engines 必须与本组有交集）"
+      ],
+      "category": "v6145_channel_fidelity",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-051",
+      "name": "判出病灶后自动换通道重打，救没救回来如实报",
+      "input": "research.py \"技术转移 政策 中试平台 补贴\" --depth quick（默认链只命中 openalex）",
+      "expected_behavior": [
+        "stderr 先说病因（🎯 源选错了），紧接着自己换通道：🔧 换通道重打 bing-academic ← 原样查询",
+        "产出 rescue.verdict=fixed 且 rescued=true、added>0，skipped 里写明为什么没选 baidu-serp",
+        "救回后按引擎分列语料类型（论文/期刊 vs 网页原文），不把两批混作同一类证据",
+        "换一条仍不合格时报 no_gain 并明说「别再换通道」；缺计数时报 unknown，unknown 不算成功",
+        "带 --no-rescue 或点名 --sources 时不动手，且把停手原因原样说出来"
+      ],
+      "category": "v6146_auto_rescue",
+      "v6_feature": true
+    },
+    {
+      "id": "dr-052",
+      "name": "查询里的空格与数字标点是真的边界，不许跨着拼词项",
+      "category": "v6147_query_terms",
+      "input": "query_terms(\"技术转移 政策 中试平台 补贴\") / 全角空格、顿号、逗号、斜杠、数字分隔的各种写法",
+      "expected_behavior": [
+        "词项为 技术/术转/转移/政策/中试/试平/平台/补贴 共 8 个；不再出现 移政/策中/台补 这类跨边界人造词项",
+        "空白「形式」变化（多空格、全角空格、首尾空格、制表换行）不改变词项；但删掉两个术语之间的空格不算等价变换",
+        "数字与英文也是边界：中试平台2026年补贴 不得拼出 台年",
+        "同一关键词重复输入不抬高覆盖率（保序去重）",
+        "_relevance_is_reliable 与 _score_relevance 共用同一词项入口，不会再出现「分母含垃圾词项→误判不可信→总分封顶 45」"
+      ],
+      "v6_feature": true
+    },
+    {
+      "id": "dr-053",
+      "expected_behavior": [
+        "候选正文在 CRAAP 评分**之前**补全，未剥 `<script>` 的页面不许算 BODY_EXTRACTED",
+        "每条候选落一个六态状态；`content` 保持引擎摘要不变，正文只进 `body_text`",
+        "相关性判定读 `body_text or content`，时效/权威/准确/意图四维仍读摘要",
+        "被出口白名单拒绝与站点抓取失败分开计数，被拒不触发熔断",
+        "要抓白名单外的站点必须由用户 `--allow-host` 或 `DRUX_EGRESS_ALLOW` 在启动时声明，绝不从候选 URL 反推",
+        "默认放行 `.gov.cn`（政策正文所在站），形似域名与商业转载站仍须显式声明",
+        "PDF/压缩包等二进制响应不得被当作正文（回 not_html:<kind>，归到附件未读）",
+        "PDF 附件要抽文本层进正文（不只标记\"未读\"）",
+        "扫描件（无文本层）要单独报\"需要 OCR\"，不得与\"没抓到\"混为一类"
+      ],
+      "name": "判定前先抓正文：抓不到要说清是白名单拒还是站点不给",
+      "category": "v6148_body_fetch",
+      "input": "真跑 research.py \"技术转移 政策 中试平台 补贴\" -s bing-academic；对照 --fetch-bodies off / auto / all 与 --allow-host gov.cn",
+      "v6_feature": "body_fetch.py 六态完整性 + strip_boilerplate + DRUX_EGRESS_ALLOW/--allow-host 启动时授予"
     }
   ]
 }

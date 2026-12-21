@@ -1,0 +1,669 @@
+{
+ "incident": "2026-12-15-policy-subsidy",
+ "query": "技术转移 政策 中试平台 补贴",
+ "annotator": "dev-ai（开发者自标；**不是独立标注者**，故不宣称主观一致性）",
+ "blind_note": "标注时未逐条比对 relevance 分数，但标注者此前已看过本轮的分数分布，所以**不是严格盲标**。这一条限制必须随文件一起传下去。 第二轮延迟复标已补（8 条、一致 6/8），见 recheck。",
+ "frozen_spec": {
+  "relevance": {
+   "relevant": "主题指向中试平台/中试基地/科技成果转化",
+   "irrelevant": "与该主题无关"
+  },
+  "support": {
+   "direct": "原文明确给出该需求要的具体信息（金额/比例/条件值/起止日期），不需外部推理",
+   "partial": "只回答需求的一部分（如说了有补贴但无金额；给了产业范围但没给可执行条件）",
+   "background": "主题相关，但只表明方向/意义，不回答该需求",
+   "none": "不涉及",
+   "uncertain": "原文不完整（未获取/被截断），无法判断——不等于\"没有证据\""
+  },
+  "applicability": {
+   "applicable": "地区/年份/对象与需求匹配",
+   "not_applicable": "明确是别的地区/已废止/研究对象不同",
+   "uncertain": "判不了"
+  },
+  "rule": "同主题但错地区/已废止的文件**不许标成 irrelevant**：主题相关性可以成立，只是适用性不满足。"
+ },
+ "labels": [
+  {
+   "document_id": "D01",
+   "requirement_id": "ER-02",
+   "relevance": "irrelevant",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "snippet",
+   "quote": "environmental protection and economy growth",
+   "quote_match": "exact",
+   "quote_offset": 67,
+   "duplicate_of": null,
+   "reason": "环保规制与政府补贴对企业创新的耦合影响研究，研究对象是企业创新，不是中试平台；摘要里连\"中试\"都没有。属于\"同领域临近主题\"，不是本次需求的证据。"
+  },
+  {
+   "document_id": "D02",
+   "requirement_id": "ER-02",
+   "relevance": "irrelevant",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "title",
+   "quote": "中韩移动支付平台技术架构与用户体验对比",
+   "quote_match": "exact",
+   "quote_offset": 0,
+   "duplicate_of": null,
+   "reason": "移动支付平台。标题里\"平台\"是支付平台，与中试平台无关。"
+  },
+  {
+   "document_id": "D03",
+   "requirement_id": "ER-02",
+   "relevance": "irrelevant",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "snippet",
+   "quote": "地方政府差别化供地策略对城市间技术互补的影响",
+   "quote_match": "exact",
+   "quote_offset": 411,
+   "duplicate_of": null,
+   "reason": "供地策略与技术互补，含\"技术\"二字但不含中试/补贴。"
+  },
+  {
+   "document_id": "D04",
+   "requirement_id": "ER-02",
+   "relevance": "irrelevant",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "title",
+   "quote": "电力技术中电力节能技术应用",
+   "quote_match": "exact",
+   "quote_offset": 0,
+   "duplicate_of": null,
+   "reason": "电力节能技术综述。"
+  },
+  {
+   "document_id": "D05",
+   "requirement_id": "ER-02",
+   "relevance": "background",
+   "applicability": "not_applicable",
+   "support": "background",
+   "evidence_basis": "snippet",
+   "quote": "政府补贴退坡政策对企业研发策略调整与市场份额变动的差异化影响",
+   "quote_match": "exact",
+   "quote_offset": 39,
+   "duplicate_of": null,
+   "reason": "讲的是新能源汽车补贴退坡的效应，可作\"补贴政策会改变企业行为\"的背景，但完全不回答\"中试平台补多少\"。",
+   "relabel": {
+    "round1": "background",
+    "round2": "background",
+    "round2_reason": "谈补贴退坡对企业研发与市占的影响，4.2pp/2.8pp 是市占率变化，不是扶持额度",
+    "agree": true
+   }
+  },
+  {
+   "document_id": "D06",
+   "requirement_id": "ER-02",
+   "relevance": "irrelevant",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "title",
+   "quote": "金融科技应用于高新技术企业融资的政策建议",
+   "quote_match": "exact",
+   "quote_offset": 0,
+   "duplicate_of": null,
+   "reason": "高新技术企业融资，非中试。"
+  },
+  {
+   "document_id": "D07",
+   "requirement_id": "ER-02",
+   "relevance": "background",
+   "applicability": "not_applicable",
+   "support": "background",
+   "evidence_basis": "snippet",
+   "quote": "设立专项补贴，推动设备更新",
+   "quote_match": "exact",
+   "quote_offset": 110,
+   "duplicate_of": null,
+   "reason": "广电工程领域提到\"设立专项补贴推动设备更新\"，说明\"专项补贴\"这种工具，但不是中试平台的政策，没有金额也没有对象。",
+   "relabel": {
+    "round1": "background",
+    "round2": "background",
+    "round2_reason": "摘要只提\"设立专项补贴，推动设备更新\"，无额度、且对象不是中试平台",
+    "agree": true
+   }
+  },
+  {
+   "document_id": "D08",
+   "requirement_id": "ER-02",
+   "relevance": "irrelevant",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "title",
+   "quote": "轻量化AR技术在思政教育中的创新应用",
+   "quote_match": "exact",
+   "quote_offset": 0,
+   "duplicate_of": null,
+   "reason": "思政教育 + AR。"
+  },
+  {
+   "document_id": "D09",
+   "requirement_id": "ER-02",
+   "relevance": "irrelevant",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "title",
+   "quote": "数字化技术在市政工程中应用的研究进展",
+   "quote_match": "exact",
+   "quote_offset": 0,
+   "duplicate_of": null,
+   "reason": "市政工程数字化。"
+  },
+  {
+   "document_id": "D10",
+   "requirement_id": "ER-02",
+   "relevance": "background",
+   "applicability": "not_applicable",
+   "support": "none",
+   "evidence_basis": "title",
+   "quote": "技术转移人才产教融合培养模式研究",
+   "quote_match": "exact",
+   "quote_offset": 10,
+   "duplicate_of": null,
+   "reason": "秦创原技术转移人才，涉及\"技术转移载体\"，但不涉及中试补贴。｜复标改判：全篇讲技术转移人才产教融合培养，摘要无任何资金/补贴字样",
+   "relabel": {
+    "round1": "background",
+    "round2": "none",
+    "round2_reason": "全篇讲技术转移人才产教融合培养，摘要无任何资金/补贴字样",
+    "agree": false,
+    "final": "none",
+    "resolution": "按收紧后的 background 定义裁决，取第二轮判断"
+   }
+  },
+  {
+   "document_id": "D10",
+   "requirement_id": "ER-01",
+   "relevance": "background",
+   "applicability": "not_applicable",
+   "support": "background",
+   "evidence_basis": "snippet",
+   "quote": "秦创原创新驱动平台是陕西省落实创新驱动发展战略、打通科技成果转化“最后一公里”的核心载体",
+   "quote_match": "exact",
+   "quote_offset": 0,
+   "duplicate_of": null,
+   "reason": "给了\"技术转移平台\"的一种定位说法，但不是中试平台的定义。"
+  },
+  {
+   "document_id": "D11",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "uncertain",
+   "evidence_basis": "snippet",
+   "quote": "对通过认定授牌并投入运行的省级新材料中试平台（基地）",
+   "quote_match": "exact",
+   "quote_offset": 2,
+   "duplicate_of": null,
+   "reason": "摘要明确写到\"按照《湖南省…若干财政支持政策》规定，根据中试平台技术水平…\"，说明确实存在一条财政支持链条，但金额与比例在摘要截断处，正文没抓到。按规范：需要正文才能确认，判 uncertain（U），不当作\"没有证据\"。",
+   "relabel": {
+    "round1": "uncertain",
+    "round2": "uncertain",
+    "round2_reason": "摘要断在\"根据中试平台技术水平\"处，后面显然该接标准，但正文没抓到",
+    "agree": true
+   }
+  },
+  {
+   "document_id": "D11",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "uncertain",
+   "evidence_basis": "snippet",
+   "quote": "对通过认定授牌并投入运行的省级新材料中试平台（基地）",
+   "quote_match": "exact",
+   "quote_offset": 2,
+   "duplicate_of": null,
+   "reason": "\"通过认定授牌并投入运行\"暗示前置条件（认定 + 运营），但具体条件要正文。"
+  },
+  {
+   "document_id": "D12",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "snippet",
+   "quote": "对中试平台建设和运营提供高额补贴",
+   "quote_match": "exact",
+   "quote_offset": 8,
+   "duplicate_of": null,
+   "reason": "摘要直说\"高额补贴\"，回答了\"有补贴、补建设与运营两端\"，但没给金额或比例。",
+   "relabel": {
+    "round1": "partial",
+    "round2": "partial",
+    "round2_reason": "明说有\"高额补贴\"并给了补贴对象（建设、运营、成果交易、高校院所），但无一个数字",
+    "agree": true
+   }
+  },
+  {
+   "document_id": "D12",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "snippet",
+   "quote": "中试平台申报需满足设备投入、人才团队、服务经验和信誉管理要求",
+   "quote_match": "exact",
+   "quote_offset": 47,
+   "duplicate_of": null,
+   "reason": "列出了四类申报条件（设备投入 / 人才团队 / 服务经验 / 信誉管理），但没有具体门槛值。"
+  },
+  {
+   "document_id": "D13",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "snippet",
+   "quote": "组建产业领域中试联合体，科学布局中试平台，打造产业中试平台体系",
+   "quote_match": "exact",
+   "quote_offset": 42,
+   "duplicate_of": null,
+   "reason": "摘要只给了十条措施的目录级内容，能看到\"中试平台体系\"这个说法，但看不到定义本身。"
+  },
+  {
+   "document_id": "D13",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "uncertain",
+   "evidence_basis": "snippet",
+   "quote": "《若干措施》共提出了10条措施",
+   "quote_match": "exact",
+   "quote_offset": 0,
+   "duplicate_of": null,
+   "reason": "摘要是目录，看不到是否含资金条款；正文没抓到。无法判断，判 U。",
+   "relabel": {
+    "round1": "uncertain",
+    "round2": "uncertain",
+    "round2_reason": "只读到 10 条措施的标题式简述，金额在后续条目里，正文抓不到",
+    "agree": true
+   }
+  },
+  {
+   "document_id": "D14",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "body",
+   "quote": "对中试平台和概念验证中心的概念与功能进行规范深化",
+   "quote_match": "exact",
+   "quote_offset": 391,
+   "duplicate_of": null,
+   "reason": "报道说《办法》规范并深化了两类载体的概念与功能，但这句话本身没给出定义内容。"
+  },
+  {
+   "document_id": "D14",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "对绩效评估结果为优秀、良好的中试平台，分别给予100万元、50万元补助",
+   "quote_match": "exact",
+   "quote_offset": 2259,
+   "duplicate_of": null,
+   "reason": "明确给出金额（100 万 / 50 万）与触发条件（绩效评估结果），直接回答\"补多少\"。"
+  },
+  {
+   "document_id": "D14",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "中试平台需配备不少于2名专职技术经理人",
+   "quote_match": "exact",
+   "quote_offset": 734,
+   "duplicate_of": null,
+   "reason": "给出可核查的申报/备案条件（专职技术经理人 ≥2 名）；另文还有\"项目储备库 ≥5 个\"与\"专项经费不低于200万元\"。"
+  },
+  {
+   "document_id": "D15",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "突出公共服务性质和功能",
+   "quote_match": "exact",
+   "quote_offset": 771,
+   "duplicate_of": null,
+   "reason": "工信部文件明确中试平台的公共服务属性，并给出\"储备—部重点培育—国家级\"的梯次路径，这是国家层面的定位表述。"
+  },
+  {
+   "document_id": "D15",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "background",
+   "evidence_basis": "body",
+   "quote": "加大资金、土地、人才等政策供给和资源支持",
+   "quote_match": "exact",
+   "quote_offset": 2065,
+   "duplicate_of": null,
+   "reason": "只要求\"加大资金等政策供给\"，没有金额、比例或具体工具。对\"补多少\"这个问题，它只表明方向，不构成回答。",
+   "relabel": {
+    "round1": "background",
+    "round2": "background",
+    "round2_reason": "正文只有\"加大资金、土地、人才等政策供给和资源支持\"，无额度",
+    "agree": true
+   }
+  },
+  {
+   "document_id": "D15",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "动员符合条件的中试平台依托单位登录制造业中试数字化管理服务平台",
+   "quote_match": "exact",
+   "quote_offset": 1663,
+   "duplicate_of": null,
+   "reason": "给出申报路径与时间节点（平台填报、11月28日前、依据附件3条件），可操作。"
+  },
+  {
+   "document_id": "D16",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "body",
+   "quote": "中试平台属于 《武汉市科技成果转化中试平台建设规划（ 2022-2025年）》重点支持方向",
+   "quote_match": "exact",
+   "quote_offset": 679,
+   "duplicate_of": null,
+   "reason": "说明中试平台被列为地方重点支持方向（定位线索），但不是定义。"
+  },
+  {
+   "document_id": "D16",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "background",
+   "evidence_basis": "body",
+   "quote": "近两年对外开放中试服务项目不少于 30 项或者中试服务收入不少于 500 万元",
+   "quote_match": "exact",
+   "quote_offset": 788,
+   "duplicate_of": null,
+   "reason": "这是补助资金的申报门槛（服务量/收入），能回答\"拿补助要够什么量\"，但文档里没抽到补助金额或比例本身。｜复标改判：正文数字是**申报门槛**（服务收入≥500万、设备投入≥1000万、单台套≥50万），不是补助额度；对\"补多少\"只说明\"有这笔补助\"",
+   "relabel": {
+    "round1": "partial",
+    "round2": "background",
+    "round2_reason": "正文数字是**申报门槛**（服务收入≥500万、设备投入≥1000万、单台套≥50万），不是补助额度；对\"补多少\"只说明\"有这笔补助\"",
+    "agree": false,
+    "final": "background",
+    "resolution": "按收紧后的 background 定义裁决，取第二轮判断"
+   }
+  },
+  {
+   "document_id": "D16",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "将签字盖章纸质版推荐汇总表",
+   "quote_match": "exact",
+   "quote_offset": 1439,
+   "duplicate_of": null,
+   "reason": "给出区级推荐 + 纸质材料报送（2024年5月7日前、武汉科技大厦1607室）的完整申报动作。"
+  },
+  {
+   "document_id": "D17",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "中试平台则是指企事业单位基于科技成果转化需要，依托一定的固定场所和设施设备条件自主建设、为特定技术成果提供中试（概念验证）服务，具备公共服务属性的科技成果转化平台",
+   "quote_match": "exact",
+   "quote_offset": 1015,
+   "duplicate_of": null,
+   "reason": "省级文件里的定义式表述，直接回答\"它是什么\"。"
+  },
+  {
+   "document_id": "D17",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "按实现中试平台功能必备的仪器设备（不含场地、厂房等建筑物投入）投资额现值的 20%，一次性给予最高不超过 1000 万元后补助支持",
+   "quote_match": "exact",
+   "quote_offset": 2100,
+   "duplicate_of": null,
+   "reason": "比例（20%）+ 上限（1000 万）+ 计费口径（设备投资现值、不含场地厂房）+ 排除条款（已获其他财政支持的不重复补助），信息完整。"
+  },
+  {
+   "document_id": "D17",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "平台的人才团队是否真实在岗且具备中试服务能力，基础条件（场地、设备、安全环保）是否达标并开放共享",
+   "quote_match": "exact",
+   "quote_offset": 1830,
+   "duplicate_of": null,
+   "reason": "列出核查要点（人才在岗、场地设备安全环保、开放共享、财务与信用），是申报条件的可直接执行版本。"
+  },
+  {
+   "document_id": "D18",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "中试平台主要功能是面向产业创新发展需求，以推动技术成果工程化突破和产业化应用为目标",
+   "quote_match": "exact",
+   "quote_offset": 760,
+   "duplicate_of": null,
+   "reason": "给了完整功能定义（研发转化、工艺放大、型式试验、小批量试生产、设备共享等），这是本批材料里最完整的定位表述之一。"
+  },
+  {
+   "document_id": "D18",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "对符合市政府固定资产投资支持条件的新建项目按照项目总投资25%、最高不超过5000万元予以补助支持",
+   "quote_match": "exact",
+   "quote_offset": 1323,
+   "duplicate_of": null,
+   "reason": "比例 + 上限都给；同文另有 35%/1亿、30%/5000万、20%/3000万 等分档，是本批材料里最细的财政口径。"
+  },
+  {
+   "document_id": "D18",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "body",
+   "quote": "对符合市政府固定资产投资支持条件的新建项目",
+   "quote_match": "exact",
+   "quote_offset": 1238,
+   "duplicate_of": null,
+   "reason": "条件写的是\"符合市政府固定资产投资支持条件\"——把资格判断外包给了另一套条件，本文没写清。所以只能算部分回答。"
+  },
+  {
+   "document_id": "D18",
+   "requirement_id": "ER-04",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "body",
+   "quote": "[实施日期] 2026-01-04 [成文日期] 2026-01-04",
+   "quote_match": "exact",
+   "quote_offset": 174,
+   "duplicate_of": null,
+   "reason": "页面元数据给了实施/成文日期与发文字号（京发改…），能确定生效时点；但没看到\"有效期至\"。"
+  },
+  {
+   "document_id": "D19",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "中试基地定位于创新链中下游，致力于实现从科技研发到成果产业化的无缝衔接，是“放大的实验室、缩小的生产线”",
+   "quote_match": "exact",
+   "quote_offset": 599,
+   "duplicate_of": null,
+   "reason": "省级办法第三条的定位表述，另有第二条给出完整定义（依托法人单位、聚集设施设备与人才、对小试成果做熟化与中间性放大）。"
+  },
+  {
+   "document_id": "D19",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "对上年度绩效评价结果为“优秀”的中试基地，给予每年最高200万元的奖补支持",
+   "quote_match": "exact",
+   "quote_offset": 3010,
+   "duplicate_of": null,
+   "reason": "金额（每年最高 200 万）+ 触发条件（上年度绩效评价优秀）+ 频次（每年）。"
+  },
+  {
+   "document_id": "D19",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "有工艺验证、放大生产、产品检测等必需的固定场所，有开展中间试验必需的专用设备，设备原值原则上不低于1000万元",
+   "quote_match": "exact",
+   "quote_offset": 1471,
+   "duplicate_of": null,
+   "reason": "给出可量化门槛（设备原值 ≥1000 万），另有\"近两年中试服务收入到账额不低于200万元\"与第十条申报材料清单。"
+  },
+  {
+   "document_id": "D19",
+   "requirement_id": "ER-04",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "本办法自印发之日起施行，有效期至2028年12月10日",
+   "quote_match": "exact",
+   "quote_offset": 3387,
+   "duplicate_of": null,
+   "reason": "起止都写明，是这批材料里唯一给出完整有效期的。"
+  },
+  {
+   "document_id": "D20",
+   "requirement_id": "ER-01",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "中试平台主要功能是面向产业创新发展需求，以推动技术成果工程化突破和产业化应用为目标",
+   "quote_match": "exact",
+   "quote_offset": 331,
+   "duplicate_of": "D18",
+   "reason": "与 D18 同一段文字的转载版本（同一发文字号政策，另一站点发布）。"
+  },
+  {
+   "document_id": "D20",
+   "requirement_id": "ER-02",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "direct",
+   "evidence_basis": "body",
+   "quote": "对新建项目按照总投资25%、最高不超过5000万元予以补助支持",
+   "quote_match": "exact",
+   "quote_offset": 1695,
+   "duplicate_of": "D18",
+   "reason": "与 D18 同一政策条款的转载版本。**独立根源只算 1 条**。"
+  },
+  {
+   "document_id": "D20",
+   "requirement_id": "ER-03",
+   "relevance": "relevant",
+   "applicability": "applicable",
+   "support": "partial",
+   "evidence_basis": "body",
+   "quote": "对于新一代信息技术、智能网联新能源汽车等能级提升产业",
+   "quote_match": "exact",
+   "quote_offset": 1657,
+   "duplicate_of": "D18",
+   "reason": "同 D18，给出的是产业范围而不是可执行条件。"
+  }
+ ],
+ "counts": {
+  "ER-01": {
+   "docs": 9,
+   "by_support": {
+    "background": 1,
+    "partial": 3,
+    "direct": 5
+   },
+   "independent_roots_with_support": 7
+  },
+  "ER-02": {
+   "docs": 20,
+   "by_support": {
+    "none": 8,
+    "background": 4,
+    "uncertain": 2,
+    "partial": 1,
+    "direct": 5
+   },
+   "independent_roots_with_support": 5
+  },
+  "ER-03": {
+   "docs": 9,
+   "by_support": {
+    "uncertain": 1,
+    "partial": 3,
+    "direct": 5
+   },
+   "independent_roots_with_support": 7
+  },
+  "ER-04": {
+   "docs": 2,
+   "by_support": {
+    "partial": 1,
+    "direct": 1
+   },
+   "independent_roots_with_support": 2
+  }
+ },
+ "recheck": {
+  "date": "2026-12-15",
+  "n": 8,
+  "agree": 6,
+  "agree_rate": 0.75,
+  "agree_docs": [
+   "D05",
+   "D07",
+   "D11",
+   "D12",
+   "D13",
+   "D15"
+  ],
+  "disagree": [
+   {
+    "doc": "D10",
+    "round1": "background",
+    "round2": "none"
+   },
+   {
+    "doc": "D16",
+    "round1": "partial",
+    "round2": "background"
+   }
+  ],
+  "sampling": "选的是第一轮判在最模糊地带（background / partial / uncertain 之间）的 8 条",
+  "method": "先由脚本只输出标题、摘要和正文里含金额/扶持措辞的句子（不含任何旧标签），再按冻结规范重判，最后程序比对",
+  "same_annotator": true,
+  "caveat": "同一个标注者隔不久重标，只能测\"规范是否可复现\"，不能替代独立双标和 Cohen κ",
+  "spec_tightened": "background 收紧为：只体现\"存在这类支持\"或讨论该议题，但**不含任何金额、比例或计算方式**；含申报门槛/资金渠道但无额度的，仍记 background；全文无资金字样的记 none。"
+ }
+}

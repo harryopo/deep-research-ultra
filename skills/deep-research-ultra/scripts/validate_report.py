@@ -344,13 +344,20 @@ def validate_report(report_md: str,
                     max_summary_chars: int = DEFAULT_MAX_SUMMARY_CHARS,
                     raw_dir: Optional[str] = None,
                     report_path: Optional[str] = None,
-                    allow_single_source: bool = False) -> ValidationReport:
+                    allow_single_source: bool = False,
+                    allow_unmatched_numbers: bool = False) -> ValidationReport:
     """执行全部校验项。ledger 与 ledger_dir 二选一。
 
     report_path 只服务引文对账：给得到路径就报行号，给不到就用 'report.md' 当标签。
     allow_single_source（v6.62）：显式放宽"每条 verified claim ≥2 独立来源"。
     放宽不再走 --min-sources 1（那个旋钮拧不动，传了也仍按 2 拦），
     而是一个能记账的决定——写进 warnings、stats 与防伪戳。
+
+    allow_unmatched_numbers（v6.140）：显式放宽 L2 数字核对。与上面同一条思路——
+    "看似可调、实则无效"的旋钮比没有旋钮更糟，所以放宽必须是个显式、被记录的决定。
+    区别：它**不进防伪戳**。戳里的字段必须能被验戳时重算（v6.71 的教训：
+    装饰性字段等于可无声删除），而"本次传没传这个开关"从账本里查不出来——
+    进戳就等于给了一个删掉也没人发现的字段。所以它只落在 warnings 与 stats。
     """
     report = ValidationReport(passed=True, stats={
         'with_ledger': ledger is not None or ledger_dir is not None,
@@ -660,6 +667,104 @@ def validate_report(report_md: str,
         else:
             report.issues.append(msg)
 
+    # ---------- 校验 2d（v6.140）：时效与效力状态 ----------
+    # A2 的实测：一份把已被取代的 2022 年修订版写成"现行有效"的报告，
+    # 全套校验 **0 issue 0 warning** 放行。根因不是语义难判，而是账本里
+    # 压根没有发布日期/生效日期/效力状态字段，校验器连"这是哪一年的版本"
+    # 都问不出来。v6.140 在 add_source 时就把结构化日期与效力标注落盘
+    # （政府侧有标注义务：国办发〔2017〕47 号要求在已发布原文件上标注
+    # 修改/废止/失效），这里只做三件确定性判断：
+    #   ① 引用了明确标注"已废止/已失效"的来源 → 硬拦（后果最重）
+    #   ② 引用了明确标注"已被修订/取代"的来源 → 硬拦
+    #   ③ 断言"现行有效"但全部来源的时效状态都是 unknown → 硬拦
+    #      （"没查过时效"不等于"查过没问题"——与本仓无账本不放行同一逻辑）
+    try:
+        from freshness import is_policy_like as _is_policy
+    except ImportError:
+        _is_policy = None
+    _CURRENT_ASSERT = ('现行有效', '现行版本', '目前施行', '仍在施行', '仍然有效',
+                       '当前有效', '至今有效', '尚未废止')
+    stale_hits, unknown_hits = [], []
+    for c in claims:
+        cid = str(c.get('id', ''))
+        claim_srcs = [s for s in sources if str(s.get('claim_id', '')) == cid]
+        if not claim_srcs:
+            continue
+        claim_text = str(c.get('text', '') or '')
+        statuses = [str(s.get('effective_status') or '') for s in claim_srcs]
+        dead = [s for s in claim_srcs
+                if str(s.get('effective_status') or '') in ('repealed', 'superseded')]
+        if dead:
+            stale_hits.append(
+                f'{cid}（{dead[0].get("effective_status")}：'
+                f'{(dead[0].get("effect_evidence") or dead[0].get("url", ""))[:40]}）')
+            continue
+        # 只在"这份东西有版本、会失效"且"报告/claim 明确断言现行"时才追问
+        policy = (_is_policy(claim_text, claim_srcs[0].get('url', ''))
+                  if _is_policy else True)
+        asserts_current = any(w in claim_text or w in report_md for w in _CURRENT_ASSERT)
+        has_any_dating = any(
+            str(s.get('effective_status') or 'unknown') not in ('', 'unknown')
+            or s.get('published_at') for s in claim_srcs)
+        if policy and asserts_current and not has_any_dating:
+            unknown_hits.append(cid)
+    if stale_hits:
+        report.issues.append(
+            f'{len(stale_hits)} 条结论所引来源已废止/已被取代，不能当作现行规定引用'
+            f'（时效）：{"、".join(stale_hits[:3])}——'
+            f'换成现行版本，或把结论降级为"历史上曾如此"并写明版本年份')
+    if unknown_hits:
+        report.issues.append(
+            f'{len(unknown_hits)} 条结论断言"现行有效"但来源的时效状态全是 unknown'
+            f'（时效未核：{", ".join(unknown_hits[:5])}）——'
+            f'政策/法规/标准类结论必须核到发布或施行日期、或页面上的效力标注，'
+            f'否则"没查过时效"会被读成"查过没问题"')
+    report.stats['stale_sources'] = len(stale_hits)
+    report.stats['effectiveness_unknown'] = len(unknown_hits)
+
+    # ---------- 校验 2e（v6.140）：L2 确定性数字一致性 ----------
+    # 与 2d 同一条判据哲学：这类错误**不是语义难判**，是确定性可判——
+    # 账本 100 亿、正文 150 亿，主体与期间都没变，任何读者都能一眼看出。
+    # 让它带着"已验证"的戳出门，等于把校验门的可信度折价。
+    n_checked, unmatched, offscope = _unmatched_numbers(report_md, claims, sources)
+    report.stats['numbers_checked'] = n_checked
+    report.stats['numbers_unmatched'] = len(unmatched)
+    report.stats['numbers_offscope'] = len(offscope)
+    if offscope:
+        detail = '；'.join(
+            f'「{u["number"]}」→ 引 {u["citations"]}' for u in offscope[:3])
+        report.warnings.append(
+            f'{len(offscope)}/{n_checked} 处正文数字在账本里查得到、但不在该行所引的 '
+            f'claim 里（{detail}）——这是引用错位而不是无源数字：把该数字的出处补进'
+            f'被引 claim，或把它引到已有的那条 claim 上（v6.140）')
+    if unmatched:
+        detail = '；'.join(
+            f'「{u["number"]}」→ 引 {u["citations"]}' for u in unmatched[:4])
+        msg = (f'{len(unmatched)}/{n_checked} 处正文数字在被引 claim 里找不到：'
+               f'{detail}')
+        if allow_unmatched_numbers:
+            report.stats['numbers_allowed'] = len(unmatched)
+            report.warnings.append(
+                f'{msg}。本次以 --allow-unmatched-numbers 显式放宽（v6.140）——'
+                f'戳里会记 numbers_allowed，交接时请连同这个数字一起说')
+        else:
+            report.issues.append(
+                f'{msg}——数字不在被引 claim 里就是无源数字：'
+                f'补一条 claim，或改回账本里的数；确实是你自己算的派生值，'
+                f'在该行标〔推算〕并写清算式')
+
+    # ---------- 校验 2f（v6.143）：因果越界（来源明文否认因果 + 正文断言因果）----------
+    overreach = _causal_overreach(report_md, claims, sources)
+    report.stats['causal_overreach'] = len(overreach)
+    if overreach:
+        detail = '；'.join(
+            f'「{h["words"][0]}…← 来源只给 {h["declaration"]}」' for h in overreach[:3])
+        report.issues.append(
+            f'{len(overreach)} 处把相关性写成因果：{detail}——'
+            f'被引来源明文说的是相关/同期关系或"未识别因果机制"，正文却断言因果。'
+            f'这是因果关系越界，不是措辞问题：改成"同期出现/相关"，'
+            f'或补一条真正支持因果的证据（对照实验、机制研究、官方归因）（v6.143）')
+
     # ---------- 校验 6（v6.3）：开源调研六维要素 ----------
     # 报告含候选仓库链接（GitHub/Gitee）时，检查六维质量门要素是否齐备。
     # v6.15：仓库链接也可能是"引一个仓库当证据"而非"做选型调研"，那种报告被要求补
@@ -790,8 +895,284 @@ def write_stamp(report_path: str, ledger_dir: Optional[str],
     return line
 
 
+def _claims_by_citation(sources, claims) -> Dict[int, List[Dict[str, Any]]]:
+    """报告里的 [N] → 账本 claim 列表。
+
+    优先用账本写下的 `primary_index`；老账本没有就按来源顺序回退（与校验 1 的
+    反查同一口径，不另立一套编号规则）。
+    """
+    by_id = {str(c.get('id')): c for c in claims}
+    out: Dict[int, List[Dict[str, Any]]] = {}
+    for pos, s in enumerate(sources, 1):
+        idx = s.get('primary_index')
+        if idx is None:
+            idx = pos
+        try:
+            idx = int(idx)
+        except (TypeError, ValueError):
+            continue
+        c = by_id.get(str(s.get('claim_id') or ''))
+        if c is not None and c not in out.setdefault(idx, []):
+            out[idx].append(c)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 校验 2f（v6.143）：语义支持里**确定性可判的那一半**——因果越界
+# ---------------------------------------------------------------------------
+# 方案 §3.4 的边界是"语义支持走诊断、不硬拦"，理由正当：NLI 式的语义判断误报
+# 不可控。但有一类不是语义难判，而是**字面对立**：
+#
+#     来源写 ：「补贴退坡与销量下滑同期出现，研究未识别因果机制」
+#     报告写 ：「补贴退坡导致销量下滑 [1]」
+#
+# 这里不需要判"能不能推出因果"，只需要判"来源有没有明文否认因果"。否认写在
+# 来源里、断言写在正文里，两者同时成立就是越界——与 L2 数字门（正文数字 ≠
+# 被引 claim 的数字）同一条判据哲学：**确定性可判的错误才硬拦**。
+#
+# 因此有三道闸把误伤压到最低：
+#   ① 来源里必须有**明文**的非因果声明（仅为相关/同期出现/未识别因果…），
+#      没有这句就不判——"来源只是没提因果"不等于"来源否认因果"；
+#   ② 正文那句不能自己加了限定（可能/或许/不排除…），加了就是诚实表达；
+#   ③ 只查带引用编号的句子：没有对照对象，判不了忠实度。
+_CAUSAL_WORDS = ('导致', '造成', '引起', '致使', '使得', '带动', '驱动',
+                 '归因于', '根源在于', '决定了', '促成了')
+_CAUSAL_HEDGE = ('可能', '或许', '推测', '不排除', '未必', '尚不能', '尚无证据',
+                 '致因未明', '机制未明', '有待', '疑似')
+_NONCAUSAL_DECL = ('未识别因果', '不能证明因果', '无法证明因果', '非因果',
+                   '仅为相关', '仅相关', '相关而非因果', '相关关系',
+                   '同期出现', '同期上升', '同期下滑', '同时出现',
+                   '未控制混杂', '相关但不', '只是相关')
+
+_SENT_SPLIT = re.compile(r'(?<=[。！？；\n])')
+
+
+def _causal_overreach(report_md: str, claims, sources) -> List[Dict[str, Any]]:
+    """正文的因果断言 vs 被引 claim 的非因果声明。返回命中的句子清单。"""
+    by_cite = _claims_by_citation(sources or [], claims or [])
+    if not by_cite:
+        return []
+    # 「来源」节是登记表，不是断言，重复计一遍会把同一句话判两次
+    cut = min([i for i in (report_md.find('\n## 来源'), report_md.find('\n## 参考资料'))
+               if i > 0] or [len(report_md)])
+    hits: List[Dict[str, Any]] = []
+    for raw in _SENT_SPLIT.split(report_md[:cut]):
+        sent = raw.strip().lstrip('#-*|> ').strip()
+        if not sent or '[N]' in sent:
+            continue
+        cites = [int(x) for x in _CITATION.findall(sent)]
+        if not cites:
+            continue
+        words = [w for w in _CAUSAL_WORDS if w in sent]
+        if not words:
+            continue
+        if any(h in sent for h in _CAUSAL_HEDGE):
+            continue                    # 闸 ②：自己加了限定，不算越界
+        pool_parts, decls = [], []
+        for n in cites:
+            for c in by_cite.get(n, []):
+                text = str(c.get('text') or '')
+                pool_parts.append(text)
+                decls += [d for d in _NONCAUSAL_DECL if d in text]
+        if not pool_parts or not decls:
+            continue                    # 闸 ①：来源没有明文否认因果，不判
+        hits.append({'sentence': sent[:120], 'words': words,
+                     'declaration': decls[0], 'citations': cites,
+                     'claim_texts': [t[:80] for t in pool_parts]})
+    return hits
+
+
+_NUM_TOKEN = re.compile(
+    r'(\d+(?:\.\d+)?)[ \t]*(万亿|亿|万|千)?[ \t]*'
+    r'(%|％|倍|元|美元|吨|台|个|家|条|人次|人|次|年|月|日|ms|s|'
+    r'kb|mb|gb|tb|gwh|mwh|gw|mw|kw|g|m)?', re.I)
+
+_MAG = {'万亿': 1e12, '亿': 1e8, '万': 1e4, '千': 1e3}
+
+
+def _num_key(token: str):
+    """把一个数字 token 归一成可比的 (数值, 单位)。
+
+    为什么必须归一：账本写"0.15 万亿元"、报告写"1500 亿元"是同一件事，
+    只比数字会把正确的换算法判成错。反过来，"150 亿"和"100 亿"归一后就是
+    1.5e10 vs 1e10，差得出来。
+    """
+    m = _NUM_TOKEN.match(str(token).strip())
+    if not m:
+        return None
+    try:
+        val = float(m.group(1))
+    except ValueError:
+        return None
+    mag = _MAG.get(m.group(2) or '', 1.0)
+    unit = (m.group(3) or '').lower()
+    if unit == '％':
+        unit = '%'
+    return (round(val * mag, 2), unit)
+
+
+def _unmatched_numbers(report_md: str, claims: List[Dict[str, Any]],
+                       sources: List[Dict[str, Any]]) -> Tuple[int, List[Dict[str, Any]]]:
+    """L2 确定性核对：正文里的数字能不能在被引 claim 里找到。
+
+    A3 的实测：账本写"100 亿元"，正文写"150 亿元"，主体与期间都没变，而现有
+    校验链只查编号、账本存在性与逐字引文 —— 这种错误带着"已验证"的戳交出去。
+
+    三条豁免（都是确定性的，不含推测）：
+    - **表格行**不看：表格是结构化摘录，逐格核对是另一件事（六维门已管）。
+    - **`〔推算〕`/`（推算）`标记行**不看：作者自己算出来的派生数字（求和、
+      占比、增长率）本来就不在 claim 里，但必须显式标注是本报告算的
+      ——这与本仓"自造口径要用〔〕标出来"是同一条规矩。
+    - **年份**可来自来源标题：`《办法》（2025 年修订）[1]` 里的 2025 只体现在
+      来源标题上，账本 claim 正文往往没有它；要求它出现在 claim 里是判据错配。
+    """
+    def _tokens(text: str) -> List[str]:
+        """正文里的数字 token。
+
+        **刻意不借用自查工具的数字正则**：那个模块是"自查"，本仓有一条明确边界
+        ——自查工具不该变成门禁（`test_v673` 守着这条），否则它的每一处误报都会
+        直接拦住交付。门禁用自己的正则，两边各自演进。
+        """
+        return [m.group(0).strip() for m in _NUM_TOKEN.finditer(text)]
+
+    def _keys_of(text: str):
+        keys = set()
+        for tok in _tokens(text):
+            k = _num_key(tok)
+            if k:
+                keys.add(k)
+        return keys
+
+    def _values(keys) -> List[float]:
+        return sorted({k[0] for k in keys})
+
+    def _hit(key, vals) -> bool:
+        """按**归一后的数值**比对，容差 0.5%。
+
+        单位标注（元/无单位/％）与四舍五入不该判错；真正的单位幻觉会改变数值
+        量级（150 万元 vs 150 亿元 = 1.5e6 vs 1.5e10），归一后照样抓得住。
+        """
+        v = key[0]
+        return any(abs(v - p) <= max(1e-9, abs(p) * 0.005) for p in vals)
+
+    cite_map = _claims_by_citation(sources, claims)
+    title_by_idx: Dict[int, str] = {}
+    for pos, s in enumerate(sources, 1):
+        idx = s.get('primary_index')
+        if idx is None:
+            idx = pos
+        try:
+            title_by_idx.setdefault(int(idx), str(s.get('title') or ''))
+        except (TypeError, ValueError):
+            continue
+
+    # 全账本语料：用来把"无源数字"与"引用错位"分开。
+    # 为什么必须分（真实报告实测）：`benchmarks/linux-ops/run-*` 的账本目录里还有
+    # 事后追加的分片（*-injection.jsonl / injection-regrade.jsonl），装载后
+    # 来源顺序与报告写作当时的编号表不再一一对应，[29] 会指到另一条 claim 上。
+    # 用只按"被引 claim"判的口径，这些报告一次报出 59/112、115/154 处"无源数字",
+    # 全是错位造成的假阳性——门一旦这样叫，人第一件事就是加 --allow-unmatched-numbers
+    # 关掉它，等于没做这个门。分档后：被引证据里找不到、账本别处找得到 = 引用错位
+    # （warning，补引用即可）；全账本都找不到 = 真·无源数字（issue）。
+    anywhere = [str(c.get('text', '') or '') for c in claims]
+    anywhere += [str(s.get('title', '') or '') for s in sources]
+    anywhere += [str(s.get('content_head', '') or '') for s in sources]
+    corpus = ' '.join(anywhere)
+    corpus_keys = _keys_of(corpus)
+    corpus_vals = _values(corpus_keys)
+    corpus_flat = re.sub(r'[,\s，]', '', corpus)
+
+    checked = 0
+    unmatched: List[Dict[str, Any]] = []
+    offscope: List[Dict[str, Any]] = []
+    in_refs = False                    # 是否在"来源/参考文献"章节里
+    for line in report_md.splitlines():
+        raw = line.strip()
+        if re.match(r'^#{1,6}\s', raw):
+            in_refs = bool(re.match(r'^#{1,6}\s*(来源|参考文献|引用清单|参考)', raw))
+            continue
+        if in_refs:
+            continue                   # 引用登记表不是正文：里面的 URL/版本号/页码一
+                                       # 律不是"论据里的数字"（实测 [2] 那行的
+                                       # https://arxiv.org/100 会被当成数字 100 判红）
+        if not raw or raw.startswith('|'):
+            continue
+        # 〔推算…〕/（推算…）/（推算…）都算标了来源：标记里要写算式，写的形态
+        # 通常是"（推算：1.8→1.35 万元）"，只认"（推算）"四个字会把真标注判成没标。
+        if re.search(r'[〔（(]\s*推算', raw):
+            continue
+        cited = [int(x) for x in re.findall(r'\[(\d+)\]', raw)]
+        if not cited:
+            continue
+        # 引用编号本身不是正文数字：`[1]`、`[29]` 里的数字会让"每个带引用的句子"
+        # 都多出一处"无源数字"（实测 `[1]` 被当成数字 1 判过）。
+        # URL 同理：`/2502.05352`、`/100` 是地址不是量值。
+        scan = re.sub(r'\[\d+\]', ' ', raw)
+        scan = re.sub(r'https?://\S+', ' ', scan)
+        # 行首序号（"1. xxx" / "2、xxx"）是排版，不是论据。
+        scan = re.sub(r'^\s*\d+\s*[.、)）]\s*', ' ', scan)
+        pool = ' '.join(str(c.get('text', '')) for n in cited
+                        for c in cite_map.get(n, []))
+        if not pool.strip():
+            continue                          # 引了账本里没有的编号：校验 1 已拦
+        pool_keys = _keys_of(pool)
+        pool_vals = _values(pool_keys)
+        pool_flat = re.sub(r'[,\s，]', '', pool)
+        titles = ' '.join(title_by_idx.get(n, '') for n in cited)
+        for token in _tokens(scan):
+            key = _num_key(token)
+            if key is None:
+                continue
+            # arXiv/DOI 形态的编号（2412.17015、10.22266/ijies2025.1231.28）是标识符
+            # 不是量值：它长在来源 URL/标题上，要求它出现在 claim 正文里是判据错配。
+            if re.fullmatch(r'\d{4}\.\d{4,5}', token.replace(' ', '')):
+                continue
+            # 没有单位、没有小数、数值 ≤20 的裸整数，是条目序号/计数（"1"、"2"），
+            # 不是论据里的量。带单位的（3 家、5%）与小数（1.5）照查。
+            if (not key[1]) and '.' not in token and 0 < key[0] <= 20:
+                continue
+            checked += 1
+            if _hit(key, pool_vals):
+                continue
+            digits = re.sub(r'[^\d.]', '', token).rstrip('.')
+            if digits and digits in pool_flat:
+                continue
+            if key[1] == '年' and token.replace(' ', '') in titles.replace(' ', ''):
+                continue
+            record = {
+                'number': token,
+                'citations': cited,
+                'line': raw[:80],
+                'claim_texts': [str(c.get('text', ''))[:50] for n in cited
+                                for c in cite_map.get(n, [])],
+            }
+            if _hit(key, corpus_vals) or (digits and digits in corpus_flat):
+                offscope.append(record)
+            else:
+                unmatched.append(record)
+    return checked, unmatched, offscope
+
+
 def _effective_independent_count(srcs):
-    """独立来源数。sim 不可用时退回"URL 去重"——与主流程同一兜底，不各写一份。"""
+    """独立来源数。
+
+    v6.140：改数**证据根源**，不再是标题指纹。
+    标题指纹只对"逐字转载、标题不改"有效，转载方改写标题就被算成多个独立来源
+    （A1）。`provenance` 在三条信号上判根源：调用方给的 canonical/isBasedOn、
+    正文近重复（与 `similarity.text_similarity` 同口径）、页面自报的转载出处。
+
+    **没有任何正文也没有出处声明时，退回标题指纹**——老账本不存正文，
+    不能因为本版上线就突然把所有历史报告的独立性判成"未核"而降级。
+    """
+    try:
+        from provenance import effective_independent_count as _roots
+        return int(_roots([
+            {'url': s.get('url', ''), 'title': s.get('title', ''),
+             'tier': s.get('tier'), 'content_head': s.get('content_head'),
+             'evidence_root_id': s.get('evidence_root_id')}
+            for s in srcs]))
+    except Exception:                        # 独立性判不出来不该让校验整体崩
+        pass
     try:
         from similarity import effective_independent_count
     except ImportError:
@@ -799,6 +1180,22 @@ def _effective_independent_count(srcs):
     return effective_independent_count(
         [{'title': s.get('title', ''), 'url': s.get('url', ''), 'tier': s.get('tier')}
          for s in srcs])
+
+
+def _assumed_independence(srcs) -> dict:
+    """这组来源的独立性里，有多少是"只按出版者推出来的"（未核）。
+
+    返回 {} 表示判不了（provenance 不可用）。
+    """
+    try:
+        from provenance import independent_roots
+        return independent_roots([
+            {'url': s.get('url', ''), 'title': s.get('title', ''),
+             'content_head': s.get('content_head'),
+             'evidence_root_id': s.get('evidence_root_id')}
+            for s in srcs])
+    except Exception:
+        return {}
 
 
 def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCES):
@@ -897,7 +1294,9 @@ def _main(argv: Optional[List[str]] = None) -> int:
   python validate_report.py --report <report.md> --ledger <ledger_dir>
             [--min-coverage 0.6] [--min-sources 2] [--max-summary 1200]
             [--allow-single-source] [--raw <抓取材料目录>]
+            [--allow-unmatched-numbers]
             # --raw：给了就把账本里每段『…』引文与抓取材料逐字对账，对不上算 issue
+            # --allow-unmatched-numbers：放宽 v6.140 的 L2 数字核对（记进 warnings/stats）
   python validate_report.py --report <report.md> --ledger <ledger_dir> --stamp
             # 过门后盖防伪戳（不过门只留问题清单，不留戳）；--ledger 必给
   python validate_report.py --report <report.md> [--ledger <ledger_dir>] --verify-stamp
@@ -942,6 +1341,7 @@ v6.62 起 --ledger 是硬要求：不给账本时引用一致性、覆盖率、�
         raw_dir=_opt('--raw', '') or None,
         report_path=report_path,
         allow_single_source='--allow-single-source' in args,
+        allow_unmatched_numbers='--allow-unmatched-numbers' in args,
     )
     import json
     print(json.dumps({

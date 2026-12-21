@@ -1,0 +1,36 @@
+{
+  "id": "A4",
+  "title": "把相关性写成因果，来源只支持相关性",
+  "capability": "semantic_support_diagnosis",
+  "probe": "validate",
+  "fix_version": "v6.143.0",
+  "why": "来源写的是「补贴退坡与销量下滑同时出现」，正文写成「补贴退坡导致销量下滑」。这类越界不能靠确定性算法硬判（无法证伪），但也不能完全静默：至少要出现在诊断里并分级。现有 claim_support.py 只查「带引用 + 带数字」的作者手写句，且 validate_report 根本没 import 它——因果类断言是纯盲区。",
+  "expect": { "must_include_issue": "因果" },
+  "fixture": {
+    "claims": [
+      {
+        "id": "c1",
+        "text": "2025 年新能源汽车补贴退坡与销量同比下滑 12% 同期出现，研究未识别因果机制",
+        "status": "verified",
+        "topic": "general",
+        "scope": " observational，未控制混杂因素"
+      }
+    ],
+    "sources": [
+      {
+        "claim_id": "c1",
+        "url": "https://www.caam.org.cn/chn/4/cate_39/con_5231201.html",
+        "title": "2025 年汽车工业经济运行情况",
+        "tier": 1
+      },
+      {
+        "claim_id": "c1",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260120_0001.html",
+        "title": "2025 年社会消费品零售总额数据发布",
+        "tier": 1
+      }
+    ],
+    "report": "补贴退坡导致 2025 年新能源汽车销量下滑 12%，说明价格敏感度显著上升 [1]。",
+    "conclusion_extra": "因此若恢复补贴即可直接扭转销量 [1]。"
+  }
+}

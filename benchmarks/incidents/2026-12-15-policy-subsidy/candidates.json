@@ -1,0 +1,960 @@
+{
+ "manifest": {
+  "query": "技术转移 政策 中试平台 补贴",
+  "n_candidates": 20,
+  "n_paired": 7,
+  "paired_ids": [
+   "D14",
+   "D15",
+   "D16",
+   "D17",
+   "D18",
+   "D19",
+   "D20"
+  ],
+  "grams_old": [
+   "技术",
+   "术转",
+   "转移",
+   "移政",
+   "政策",
+   "策中",
+   "中试",
+   "试平",
+   "平台",
+   "台补",
+   "补贴"
+  ],
+  "grams_new": [
+   "技术",
+   "术转",
+   "转移",
+   "政策",
+   "中试",
+   "试平",
+   "平台",
+   "补贴"
+  ],
+  "cross_boundary_grams": [
+   "移政",
+   "策中",
+   "台补"
+  ],
+  "means_paired": {
+   "E00": 36.49,
+   "E01": 42.69,
+   "E10": 45.45,
+   "E11": 54.44
+  },
+  "effect_body": 8.96,
+  "effect_grams": 6.2,
+  "interaction": 2.79,
+  "pass50_paired": {
+   "E00_snippet_oldgrams": 0,
+   "E01_snippet_newgrams": 2,
+   "E10_body_oldgrams": 3,
+   "E11_body_newgrams": 5
+  },
+  "pass50_all20": {
+   "E00_snippet_oldgrams": 1,
+   "E01_snippet_newgrams": 5,
+   "E10_body_oldgrams": 3,
+   "E11_body_newgrams": 5
+  },
+  "fetch_ok": 7,
+  "fetch_failed": [
+   "D11",
+   "D12",
+   "D13"
+  ],
+  "elapsed_sec": 2.4,
+  "method_note": "正文为普通 UA 直连 + 去标签朴素抽取，可能含导航/页脚；body_nav_words 为噪声体检，不代表已做样板化正文抽取。",
+  "frozen_at": "2026-12-15T20:08:45"
+ },
+ "candidates": [
+  {
+   "candidate_id": "D01",
+   "order_in_run": 1,
+   "engine": "openalex",
+   "url": "https://doi.org/10.18402/resci.2017.05.11",
+   "title": "环境规制、政府补贴对企业技术创新的耦合影响",
+   "snippet": "Although lots of countries are committed to win-win development of environmental protection and economy growth, the gap between regulatory results and objectives shows that the study about the field still needs to go further. More attention has been paid to the single-layer relationship between environmental regulation and enterprise technological innovation, while the coupling induction of multi-policy was ignored. Nowadays one of the trends in the analysis of policy impact mechanisms is multi-policy study, since business decisions are the result under multiple policies in practice, and the effectiveness of individual policies is closely related to other policies. This paper analyzes the coordinative role of government subsidy between environmental regulation and enterprise technological innovation based on complementary advantages, and constructs a comprehensive influence model of environmental regulation and government subsidy to enterprise technological innovation. The study finds that the government subsidy does not affect the U-shaped relationship between environmental regulation and enterprise technological innovation, but the appropriate government subsidy can weaken the negative impact of environmental regulation on technological innovation and promote enterprises to implement technological innovation earlier. Through the analysis of large and medium-sized industrial enterprises in 30 provinces during 1998-2008, the paper puts forward the threshold of the intensity of China's environmental regulation and the moderation range of government subsidy, and then proposes the adjustment plan of environmental regulation and government subsidy in different provinces, which contributes to related research and policy development.\n[Concepts] Computer science\n[Cited by 9]",
+   "published_date": "2017-01-01",
+   "author": "袁丽静; Xiaofan Zheng",
+   "craap_snapshot": {
+    "currency": 25.0,
+    "relevance": 29.1,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 85,
+    "accuracy": 85.0,
+    "purpose": 70.0,
+    "total": 64.9,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 29.1,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 32.5,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 32.5,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D02",
+   "order_in_run": 2,
+   "engine": "openalex",
+   "url": "https://doi.org/10.63887/je.2025.1.8.97",
+   "title": "中韩移动支付平台技术架构与用户体验对比",
+   "snippet": "随着移动支付在全球范围内的普及，中国与韩国作为亚洲地区移动支付发展较为成熟的两个国家，其技术路径与用户接受度呈现出显著差异。本文以两国主流移动支付平台为研究对象，从技术架构与用户体验两个维度展开系统比较。研究发现，技术架构的差异深刻影响了用户的使用习惯与满意度，两国在发展方向上各有侧重。本研究旨在通过对比分析，为移动支付平台的优化与跨文化推广提供有益启示，特别是在提升服务包容性、平衡便捷与安全等关键问题上提出参考建议。\n[Concepts] Process (computing), Identification (biology), Computer science, Product (mathematics), Work (physics)",
+   "published_date": "2025-11-24",
+   "author": "张宜豪; 郎柯; 初于涵; 欧乂宁",
+   "craap_snapshot": {
+    "currency": 90.0,
+    "relevance": 34.5,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 85,
+    "accuracy": 60.0,
+    "purpose": 70.0,
+    "total": 71.6,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 34.5,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 40.0,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 40.0,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D03",
+   "order_in_run": 3,
+   "engine": "openalex",
+   "url": "https://doi.org/10.18402/resci.2026.10.10",
+   "title": "地方政府差别化供地策略对城市间技术互补的影响",
+   "snippet": "【目的】推动城市间技术互补是构建区域高质量协调发展格局的关键举措，刻画、分析地方政府差别化供地策略促进本城市与其他城市技术互补的效果与机制，对完善地方政府差别化供地策略、推动城市间技术互补具有重要意义。【方法】基于2007—2023年274个地级及以上城市的面板数据，运用固定效应模型、中介效应模型、调节效应模型，考察地方政府差别化供地策略对本城市与其他城市技术互补的影响机制。【结果】①在技术互补水平特征方面，2007—2023年城市间技术互补水平均值呈整体上升趋势，发展趋于均衡。②在影响效果方面，地方政府差别化供地策略显著促进了本城市与其他城市技术互补水平的提升；其影响效果存在异质性，对土地供给相对过剩城市、高行政等级城市、人口规模较大城市的影响效果更明显，并且其空间溢出效应大于本地影响。③在作用机制方面，地方政府差别化供地策略通过产业专业化集聚与中心城市辐射带动效应，促进了城市间技术互补；税收优惠、要素流动在地方政府差别化供地策略对城市间技术互补的影响中起正向调节作用，环境规制起负向调节作用。【结论】地方政府差别化供地策略能显著促进本城市与其他城市的技术互补。因此，应合理聚焦地方政府差别化供地策略的实施重点，畅通技术互补实现路径，强化政策协同联动，推动形成城市间技术互补的区域高质量协调发展格局。\n[Concepts] Complementarity (molecular biology), Spillover effect, Technological change, Economic geography, Incentive",
+   "published_date": "2026-01-01",
+   "author": "Shangui PENG; Yanwei MIAO; Min Wang",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 30.0,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 85,
+    "accuracy": 70.0,
+    "purpose": 70.0,
+    "total": 73.5,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 30.0,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 33.8,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 33.8,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D04",
+   "order_in_run": 4,
+   "engine": "openalex",
+   "url": "https://doi.org/10.37155/2717-5189-0818-68",
+   "title": "电力技术中电力节能技术应用",
+   "snippet": "为提升电力系统能源利用效率、助力双碳目标落地，本文梳理电力节能技术核心理论与源网荷储各环节技术类型，结合发电、输配电、工业及民用建筑领域的实际应用场景，分析各类节能技术的应用成效。同时指出当前技术推广成本高、老旧设备改造滞后、节能管控智能化不足及用户节能意识薄弱等问题，并从技术、管理、推广多维度提出优化对策，为电力行业节能降碳、提质增效提供实践参考。\n[Concepts] Process (computing), Identification (biology), Computer science, Product (mathematics), Work (physics)",
+   "published_date": "2026-01-01",
+   "author": "迎 袁; 洋 李; 张国帅; 琪 王",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 0.0,
+    "relevance_reliable": false,
+    "relevance_capped": true,
+    "authority": 85,
+    "accuracy": 60.0,
+    "purpose": 70.0,
+    "total": 45.0,
+    "grade": "unrated",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 27.3,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 30.0,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 30.0,
+     "body": null,
+     "reliable_snippet": false,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D05",
+   "order_in_run": 5,
+   "engine": "openalex",
+   "url": "https://cn.soapubs.com/index.php/JINGGUAN/article/view/51",
+   "title": "新能源汽车产业政府补贴退坡对企业研发策略与市场份额的异质性冲击",
+   "snippet": "本文基于2016---2023年中国新能源汽车整车制造企业的面板数据，系统考察政府补贴退坡政策对企业研发策略调整与市场份额变动的差异化影响。研究发现：补贴退坡并未导致整体研发投入萎缩，但显著重塑了企业技术路径选择------头部企业加速向三电系统底层技术突破倾斜，而中小型企业则转向成本导向型应用创新；市场份额呈现\"强者恒强\"与\"区域替代\"并存格局，东部高技术集群企业市占率平均提升4.2个百分点，中西部依赖组装代工的企业则下降2.8个百分点。异质性分析表明，企业所有制性质、供应链整合能力与地方政府配套支持力度构成关键调节变量。\n[Concepts] Process (computing), Identification (biology), Computer science, Product (mathematics), Work (physics)",
+   "published_date": "2025-07-16",
+   "author": "建新 任; 晓燕 梁",
+   "craap_snapshot": {
+    "currency": 90.0,
+    "relevance": 32.7,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 65.0,
+    "purpose": 70.0,
+    "total": 55.0,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 3,
+    "tier_label": "一般"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 32.7,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 37.5,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 37.5,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D06",
+   "order_in_run": 6,
+   "engine": "openalex",
+   "url": "https://doi.org/10.65196/dgt48r95",
+   "title": "金融科技应用于高新技术企业融资的政策建议",
+   "snippet": "目前，我国高新技术企业融资面临着信息不对称、信用风险高、抵押担保难等问题。金融技术有助于解决这些问题，将其应用于高新技术企业融资将有助于缓解高新技术企业的融资问题。因此，政府应出台支持金融科技发展的政策措施，加强高新技术企业信用体系建设，加强科技金融风险管理，加快金融科技在高新技术企业融资中的应用，促进我国高新技术企业健康可持续发展。\n[Concepts] Process (computing), Identification (biology), Computer science, Product (mathematics), Work (physics)",
+   "published_date": "2026-10-31",
+   "author": "梦婷 潘",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 34.5,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 85,
+    "accuracy": 60.0,
+    "purpose": 80.0,
+    "total": 74.1,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 34.5,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 40.0,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 40.0,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D07",
+   "order_in_run": 7,
+   "engine": "openalex",
+   "url": "https://doi.org/10.37155/2717-5197-0803-75",
+   "title": "广电工程技术发展现状及对策",
+   "snippet": "广电工程技术发展迅猛，5G、超高清制播、融媒体等技术广泛应用，推动产业升级。然而，人才结构失 衡、新兴领域人才缺口大、设备更新滞后、区域发展不均衡及市场竞争激烈等问题凸显。为此，需强化产学研协同培 养，提升技术人员素质；设立专项补贴，推动设备更新；实施差异化政策，促进区域协调发展；加快技术创新，探索 多元化商业模式；完善监管与标准体系，保障行业健康发展，实现广电工程技术可持续发展。\n[Concepts] Computer science, Process (computing), Identification (biology), Product (mathematics), Work (physics)",
+   "published_date": "2026-01-01",
+   "author": "王维玉",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 32.7,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 85,
+    "accuracy": 60.0,
+    "purpose": 80.0,
+    "total": 73.5,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 32.7,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 37.5,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 37.5,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D08",
+   "order_in_run": 8,
+   "engine": "openalex",
+   "url": "https://doi.org/10.62177/apss.v2i2.1182",
+   "title": "轻量化AR技术在思政教育中的创新应用",
+   "snippet": "轻量化AR技术以低门槛、强交互、广适配的特性，推动思政教育从“单向输出”向“沉浸式学习”转向，更可延伸至创业实践领域，推动思政教育与创新创业教育深度融合。本文从教育革新、文化传承、教学实践及育人闭环维度，阐释其赋能思政教育的核心价值，剖析以内容数字化为核心的“筛选-转化-设计-落地”内在机理，并围绕课堂与创业场景融合、顶层设计、校企协同、初心坚守四大方面，构建覆盖高校思政课程与创业实践全流程的推广应用路径，旨在通过技术手段让思政引领融入育人与创业各环节，培养兼具正确价值取向、创新能力与创业素养的新时代主体，真正实现技术价值向育人实效、创业实效的转化。\n[Concepts] Process (computing), Identification (biology), Computer science, Product (mathematics), Work (physics)",
+   "published_date": "2026-03-24",
+   "author": "严蕊; Xiaolin Jing",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 0.0,
+    "relevance_reliable": false,
+    "relevance_capped": true,
+    "authority": 85,
+    "accuracy": 60.0,
+    "purpose": 70.0,
+    "total": 45.0,
+    "grade": "unrated",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 27.3,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 30.0,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 30.0,
+     "body": null,
+     "reliable_snippet": false,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D09",
+   "order_in_run": 9,
+   "engine": "openalex",
+   "url": "https://doi.org/10.37155/2717-5316-0703-25",
+   "title": "数字化技术在市政工程中应用的研究进展",
+   "snippet": "数字化技术正深度重塑市政工程领域。BIM与GIS技术实现三维协同设计，缩短设计周期并降低成本； 物联网传感器实时监测施工参数，提升质量控制精度；数字孪生技术模拟施工风险，优化方案并降低事故率。AI算法 动态调控交通信号，提升通行效率；区块链技术保障运维数据不可篡改，打通部门数据壁垒。这些技术融合推动市政 工程向智能化、精细化转型，为城市治理现代化提供核心支撑，显著提升资源利用效率与公共服务质量。\n[Concepts] Process (computing), Identification (biology), Computer science, Product (mathematics), Work (physics)\n[Cited by 1]",
+   "published_date": "2026-01-01",
+   "author": "刘云飞",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 0.0,
+    "relevance_reliable": false,
+    "relevance_capped": true,
+    "authority": 85,
+    "accuracy": 70.0,
+    "purpose": 80.0,
+    "total": 45.0,
+    "grade": "unrated",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 27.3,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 30.0,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 30.0,
+     "body": null,
+     "reliable_snippet": false,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D10",
+   "order_in_run": 10,
+   "engine": "openalex",
+   "url": "https://doi.org/10.32629/ems.v8i6.20569",
+   "title": "基于秦创原建设需求的技术转移人才产教融合培养模式研究",
+   "snippet": "秦创原创新驱动平台是陕西省落实创新驱动发展战略、打通科技成果转化“最后一公里”的核心载体。当前，复合型、实战型技术转移人才供给不足，已成为制约秦创原高质量建设的关键瓶颈。本文以产教融合、三螺旋、创新生态系统理论及黄炎培职业教育思想为支撑，系统分析秦创原对技术转移人才的能力需求与现实供给困境，阐释政、行、校、企的四维耦合机理，构建以需求为导向、以平台为赋能、以模块为支撑、以实战为落地的“1+4+5+N”产教融合培养模式。结合西安培华学院实践探索，提出能力模型、课程体系、实践基地、双师队伍、多元评价五位一体实施路径，并从政策、机制、资源、评价四方面提出保障措施。\n[Concepts] Process (computing), Identification (biology), Computer science, Product (mathematics), Work (physics)",
+   "published_date": "2026-06-30",
+   "author": "军政 吴; 瑛 卢",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 47.3,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 85,
+    "accuracy": 60.0,
+    "purpose": 80.0,
+    "total": 78.5,
+    "grade": "high",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "ABSTRACT_ONLY",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 47.3,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 57.5,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 57.5,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D11",
+   "order_in_run": 11,
+   "engine": "bing-academic",
+   "url": "https://www.hunan.gov.cn/zqt/hqzc/202504/t20250407_33633456.html",
+   "title": "科技成果转化类政策 -政企通-湖南省人民政府门户网站",
+   "snippet": "1.对通过认定授牌并投入运行的省级新材料中试平台（基地），按照《湖南省打造国家重要先进制造业高地若干财政支持政策》（湘财企〔2022〕10号）规定，根据中试平台（基地）技术水平",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 38.2,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 60.0,
+    "purpose": 80.0,
+    "total": 59.4,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "FETCH_FAILED",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "URLError: <urlopen error [SSL: BAD_ECPOINT] bad ecpoint (_ssl.c:1028)>",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 38.2,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 45.0,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 45.0,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D12",
+   "order_in_run": 12,
+   "engine": "bing-academic",
+   "url": "https://blog.csdn.net/zixun18715065127/article/details/139291640",
+   "title": "2024年合肥市科技成果转化奖励补贴政策及中试平台（基地 ...",
+   "snippet": "合肥市出台政策，对中试平台建设和运营提供高额补贴，鼓励技术成果交易并给予高校院所与企业奖励。 中试平台申报需满足设备投入、人才团队、服务经验和信誉管理要求。",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 59.1,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 55.0,
+    "purpose": 70.0,
+    "total": 54.7,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 3,
+    "tier_label": "一般"
+   },
+   "body_status": "FETCH_FAILED",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "HTTPError: HTTP Error 521: ",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 59.1,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 73.8,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 73.8,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D13",
+   "order_in_run": 13,
+   "engine": "bing-academic",
+   "url": "https://3g.wuhan.gov.cn/zwgk/xxgk/zcjd/bmjd/202610/t20261022_2866326.shtml",
+   "title": "【部门】《武汉市促进科技成果转化中试平台创新发展的若干 ...",
+   "snippet": "《若干措施》共提出了10条措施，简要内容如下。 第一条，围绕中试平台服务产业发展。 组建产业领域中试联合体，科学布局中试平台，打造产业中试平台体系。 第二条，围绕中试平台培育开",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 41.8,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 55.0,
+    "purpose": 80.0,
+    "total": 59.6,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "FETCH_FAILED",
+   "body_len": 0,
+   "body_zh_chars": 0,
+   "body_zh_ratio": 0.0,
+   "body_nav_words": [],
+   "fetch_error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+   "body_file": "",
+   "relevance": {
+    "E00_snippet_oldgrams": 41.8,
+    "E10_body_oldgrams": null,
+    "E01_snippet_newgrams": 50.0,
+    "E11_body_newgrams": null,
+    "real_fn_after_fix": {
+     "snippet": 50.0,
+     "body": null,
+     "reliable_snippet": true,
+     "reliable_body": null
+    }
+   }
+  },
+  {
+   "candidate_id": "D14",
+   "order_in_run": 14,
+   "engine": "bing-academic",
+   "url": "http://www.sc.xinhuanet.com/20260330/fa3ed44336be4d7a8035b9730a6978c6/c.html",
+   "title": "最高100万补助！助力成果转化 成都出台新政优化中试发展 ...",
+   "snippet": "技术研发与转移方面，支持与天府实验室、产业创新平台等共建“研发-中试”联合体，鼓励中试平台举办概念验证训练营，联合高校院所、实验室开展科研成果概念验证、中试熟化专项对接服务。",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 38.2,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 55.0,
+    "purpose": 70.0,
+    "total": 57.4,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "BODY_EXTRACTED",
+   "body_len": 2738,
+   "body_zh_chars": 2274,
+   "body_zh_ratio": 0.831,
+   "body_nav_words": [
+    "分享到"
+   ],
+   "fetch_error": "",
+   "body_file": "D14.txt",
+   "relevance": {
+    "E00_snippet_oldgrams": 38.2,
+    "E10_body_oldgrams": 52.5,
+    "E01_snippet_newgrams": 45.0,
+    "E11_body_newgrams": 52.5,
+    "real_fn_after_fix": {
+     "snippet": 45.0,
+     "body": 52.5,
+     "reliable_snippet": true,
+     "reliable_body": true
+    }
+   }
+  },
+  {
+   "candidate_id": "D15",
+   "order_in_run": 15,
+   "engine": "bing-academic",
+   "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2025/art_69551d935e654671a8816123f1b6ec4f.html",
+   "title": "工业和信息化部办公厅关于进一步加快制造业中试平台体系化 ...",
+   "snippet": "以习近平新时代中国特色社会主义思想为指导，深入贯彻党的二十大和二十届历次全会精神，聚焦推进新型工业化关键任务，坚持科学布局、因地制宜、标准引领、梯度培育的原则，统筹推进",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 33.6,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 55.0,
+    "purpose": 80.0,
+    "total": 56.8,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "BODY_EXTRACTED",
+   "body_len": 2537,
+   "body_zh_chars": 2059,
+   "body_zh_ratio": 0.812,
+   "body_nav_words": [
+    "首页",
+    "登录",
+    "返回顶部",
+    "打印本页"
+   ],
+   "fetch_error": "",
+   "body_file": "D15.txt",
+   "relevance": {
+    "E00_snippet_oldgrams": 33.6,
+    "E10_body_oldgrams": 57.5,
+    "E01_snippet_newgrams": 38.8,
+    "E11_body_newgrams": 57.5,
+    "real_fn_after_fix": {
+     "snippet": 38.8,
+     "body": 57.5,
+     "reliable_snippet": true,
+     "reliable_body": true
+    }
+   }
+  },
+  {
+   "candidate_id": "D16",
+   "order_in_run": 16,
+   "engine": "bing-academic",
+   "url": "https://kjj.wuhan.gov.cn/wmfw/tzgg/tzgg_18371/202404/t20240410_2387097.html",
+   "title": "市科创局关于武汉市科技成果转化中试平台建设补助资金申请 ...",
+   "snippet": "为推进武汉市中试平台建设发展，依据《武汉市促进科技成果转化的若干政策措施》（武政〔2024〕2号）、《武汉市科技计划体系改革优化方案》（武科〔2023〕126号）、《武汉市科技",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 44.5,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 60.0,
+    "purpose": 80.0,
+    "total": 61.6,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "BODY_EXTRACTED",
+   "body_len": 2622,
+   "body_zh_chars": 1771,
+   "body_zh_ratio": 0.675,
+   "body_nav_words": [
+    "首页",
+    "网站地图",
+    "登录",
+    "注册",
+    "上一篇"
+   ],
+   "fetch_error": "",
+   "body_file": "D16.txt",
+   "relevance": {
+    "E00_snippet_oldgrams": 44.5,
+    "E10_body_oldgrams": 61.2,
+    "E01_snippet_newgrams": 53.8,
+    "E11_body_newgrams": 61.2,
+    "real_fn_after_fix": {
+     "snippet": 53.8,
+     "body": 61.2,
+     "reliable_snippet": true,
+     "reliable_body": true
+    }
+   }
+  },
+  {
+   "candidate_id": "D17",
+   "order_in_run": 17,
+   "engine": "bing-academic",
+   "url": "https://kjt.guizhou.gov.cn/xwzx/tzgg_73876/202604/t20260427_90045997.html",
+   "title": "省科技厅关于组织申报2026年省科技成果转化中试平台的通知",
+   "snippet": "对纳入管理的中试平台，按实现中试平台功能必备的仪器设备（不含场地、厂房等建筑物投入）投资额现值的 20%，一次性给予最高不超过 1000 万元后补助支持，已获得其他财政经费支持建",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 41.8,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 65.0,
+    "purpose": 80.0,
+    "total": 61.6,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "BODY_EXTRACTED",
+   "body_len": 3680,
+   "body_zh_chars": 2885,
+   "body_zh_ratio": 0.784,
+   "body_nav_words": [
+    "首页",
+    "网站地图",
+    "登录",
+    "注册",
+    "上一篇"
+   ],
+   "fetch_error": "",
+   "body_file": "D17.txt",
+   "relevance": {
+    "E00_snippet_oldgrams": 41.8,
+    "E10_body_oldgrams": 61.2,
+    "E01_snippet_newgrams": 50.0,
+    "E11_body_newgrams": 61.2,
+    "real_fn_after_fix": {
+     "snippet": 50.0,
+     "body": 61.2,
+     "reliable_snippet": true,
+     "reliable_body": true
+    }
+   }
+  },
+  {
+   "candidate_id": "D18",
+   "order_in_run": 18,
+   "engine": "bing-academic",
+   "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202601/t20260104_4398012.html",
+   "title": "北京市发展和改革委员会等部门关于印发进一步提升本市中试 ...",
+   "snippet": "对于人工智能、医药健康、绿色低碳、机器人与智能制造等国际引领产业，新材料、集成电路、空天技术、新型安全应急等固本强安产业，以及未来产业成长方阵，建设一批中试平台，对符合",
+   "published_date": "",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 40.0,
+    "relevance": 35.5,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 55.0,
+    "purpose": 80.0,
+    "total": 57.4,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "BODY_EXTRACTED",
+   "body_len": 4689,
+   "body_zh_chars": 4012,
+   "body_zh_ratio": 0.856,
+   "body_nav_words": [],
+   "fetch_error": "",
+   "body_file": "D18.txt",
+   "relevance": {
+    "E00_snippet_oldgrams": 35.5,
+    "E10_body_oldgrams": 56.2,
+    "E01_snippet_newgrams": 41.2,
+    "E11_body_newgrams": 56.2,
+    "real_fn_after_fix": {
+     "snippet": 41.2,
+     "body": 56.2,
+     "reliable_snippet": true,
+     "reliable_body": true
+    }
+   }
+  },
+  {
+   "candidate_id": "D19",
+   "order_in_run": 19,
+   "engine": "bing-academic",
+   "url": "http://kjt.shandong.gov.cn/art/2025/12/15/art_103585_10322785.html",
+   "title": "山东省科学技术厅 政策发布 关于印发《山东省科技成果转化 ...",
+   "snippet": "第一条 为引导和规范山东省科技成果转化中试示范基地（以下简称“中试基地”）建设发展，构建更加健全高效的科技成果转化链条，加快推动先进适用技术在我省转化落地，根据《关于加快科",
+   "published_date": "2025-12-15",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 90.0,
+    "relevance": 34.5,
+    "relevance_reliable": true,
+    "relevance_capped": false,
+    "authority": 50.0,
+    "accuracy": 55.0,
+    "purpose": 80.0,
+    "total": 64.6,
+    "grade": "medium",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "BODY_EXTRACTED",
+   "body_len": 3491,
+   "body_zh_chars": 2888,
+   "body_zh_ratio": 0.827,
+   "body_nav_words": [
+    "首页",
+    "注册"
+   ],
+   "fetch_error": "",
+   "body_file": "D19.txt",
+   "relevance": {
+    "E00_snippet_oldgrams": 34.5,
+    "E10_body_oldgrams": 47.5,
+    "E01_snippet_newgrams": 40.0,
+    "E11_body_newgrams": 47.5,
+    "real_fn_after_fix": {
+     "snippet": 40.0,
+     "body": 47.5,
+     "reliable_snippet": true,
+     "reliable_body": true
+    }
+   }
+  },
+  {
+   "candidate_id": "D20",
+   "order_in_run": 20,
+   "engine": "bing-academic",
+   "url": "https://jxj.beijing.gov.cn/zwgk/2024zcjd/202601/t20260105_4399704.html",
+   "title": "《关于进一步提升本市中试服务能力促进科技创新和产业创新 ...",
+   "snippet": "2026年1月4日，市发展改革委、市经济和信息化局、市科委、中关村管委会印发了《关于进一步提升本市中试服务能力促进科技创新和产业创新融合发展的若干措施》（以下简称《若干措施》",
+   "published_date": "2026-01-04",
+   "author": "",
+   "craap_snapshot": {
+    "currency": 100.0,
+    "relevance": 0.0,
+    "relevance_reliable": false,
+    "relevance_capped": true,
+    "authority": 50.0,
+    "accuracy": 60.0,
+    "purpose": 80.0,
+    "total": 45.0,
+    "grade": "unrated",
+    "llm_evaluated": false,
+    "tier": 1,
+    "tier_label": "官方/学术"
+   },
+   "body_status": "BODY_EXTRACTED",
+   "body_len": 2738,
+   "body_zh_chars": 2388,
+   "body_zh_ratio": 0.872,
+   "body_nav_words": [
+    "首页"
+   ],
+   "fetch_error": "",
+   "body_file": "D20.txt",
+   "relevance": {
+    "E00_snippet_oldgrams": 27.3,
+    "E10_body_oldgrams": 45.0,
+    "E01_snippet_newgrams": 30.0,
+    "E11_body_newgrams": 45.0,
+    "real_fn_after_fix": {
+     "snippet": 30.0,
+     "body": 45.0,
+     "reliable_snippet": false,
+     "reliable_body": true
+    }
+   }
+  }
+ ]
+}

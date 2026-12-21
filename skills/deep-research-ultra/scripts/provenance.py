@@ -1,0 +1,525 @@
+#!/usr/bin/env python3
+"""provenance.py — 证据的来源身份：出版者 / 证据根源 / 来源角色 / 独立性  [v6.140.0]
+
+## 为什么要有这个
+
+`similarity.effective_independent_count` 只做两级去重：**归一化标题指纹** + URL。
+它对"逐字转载、标题不改"有效，对"转载方改写标题"就失效了（A1 的实测：四个站转载
+同一份政策原文，标题各不相同，被算成 4 个独立来源，于是 `verified` 要求的
+"≥2 独立来源"退化成形式上的交叉验证）。
+
+真正该数的是**证据根源**：这几条来源背后是不是同一份原始文件。业界做法有三类信号，
+本模块按可离线、可复现的优先级收：
+
+1. **页面自报的派生关系**（最强）：`rel=canonical` / Schema.org `isBasedOn`
+   （"A resource from which this work is derived"，取代了旧的 `isBasedOnUrl`）/
+   正文里的转载声明（"转载自"、"来源："、"本文来自"）。
+   出处：https://schema.org/isBasedOn ；Marfeel 的转载识别文档明确 `isBasedOn`
+   优先于 canonical 决定归属。
+2. **正文近重复**（最实用）：w-shingling + Jaccard。这是 MITRE CEDAR、ACM
+   "News Provenance"（ICLR/CHI 系）与 TakeLab 都走的路——**转载改标题不改正文**，
+   所以比标题指纹稳。本仓 `similarity.text_similarity` 就是字符 3-gram Jaccard，
+   直接复用，不另造口径。
+3. **出版者**（最弱，但总比没有强）：注册域（eTLD+1）。它是"谁发的"，不是
+   "谁做的"——同一出版者的两个栏目算一个出版者，但**不同出版者不等于独立根源**。
+
+## 设计立场（本仓一贯的三条）
+
+- **不装懂**：只有标题和 URL、没有正文也没有出处声明时，**判不出**是否同源。
+  这种情况写 `independence_status='unknown'` 并计入 `assumed_roots`，
+  **不假装它是独立来源，也不假装它是转载**。两个方向的假装都会造成实际损失：
+  前者让"四份转载"冒充交叉验证，后者把"四家各自独立报道"合并成一条，
+  会让真结论被判定为单源。
+- **不改别人的口径**：出版者归一走 `ledger._registered_domain`，近重复走
+  `similarity.text_similarity`，阈值与 `is_same_content` 默认值一致（0.86）。
+- **只做确定性判断**：不猜"这篇像不像转载"，只认声明、只算相似度、只取注册域。
+
+## 用法
+
+    python provenance.py --sources sources.json          # 只看分组
+    python provenance.py --sources sources.json --json   # 机器可读
+"""
+from __future__ import annotations
+
+import argparse
+import difflib
+import hashlib
+import json
+import re
+import sys
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+from urllib.parse import urlparse
+
+try:
+    from ledger import _registered_domain
+except ImportError:                      # 独立运行时的最小兜底（不做 PSL 查询）
+    def _registered_domain(url: str) -> str:      # type: ignore[misc]
+        host = (urlparse(str(url)).hostname or '').lower()
+        if not host:
+            return ''
+        parts = host.split('.')
+        return '.'.join(parts[-2:]) if len(parts) >= 2 else host
+
+try:
+    from similarity import text_similarity
+except ImportError:
+    def text_similarity(a: str, b: str) -> float:  # type: ignore[misc]
+        return 1.0 if (a or '') == (b or '') and a else 0.0
+
+# ---------------------------------------------------------------------------
+# 枚举：宁可多一个 unknown，也不要少一个 unknown
+# ---------------------------------------------------------------------------
+
+# origin      —— 一手发布者（发文机关、原始文件所在站点）
+# syndicated  —— 明确声明自己转载/依据别处的副本
+# commentary  —— 对同一原文的解读、评论、盘点（不是独立观察）
+# aggregator  —— 聚合/导航站（本身不产生证据）
+# unknown     —— 没有足够信息判定
+SOURCE_ROLES = ('origin', 'syndicated', 'commentary', 'aggregator', 'unknown')
+
+# independent —— 该组只有它一条，且正文在手（近重复比对跑过了）
+# same_root   —— 与组内其他来源同源
+# unknown     —— 没有正文也没有出处声明，判不了（**不是"独立"**）
+INDEPENDENCE_STATUSES = ('independent', 'same_root', 'unknown')
+
+# 整篇近重复阈值：与 similarity.is_same_content 的默认值保持一致
+ROOT_SIMILARITY = 0.86
+# 逐字重合块占较短文本的比例阈值。
+# 为什么要多这一条：转载的典型形态是"加一段自己的导语 + 照抄原文"，整篇
+# 3-gram Jaccard 会被那段导语稀释（实测一段 40 字导语就能把 0.96 压到 0.80，
+# 跌破 0.86 阈值），于是"加导语的转载"判定失败——而加导语恰恰是转载最常见的做法。
+# 0.6 的取法：独立报道即便大量引用原文，也很少出现**连续六成以上**的逐字重合；
+# 而"六成逐字相同"在人工判读里已经是照抄。
+ROOT_VERBATIM = 0.6
+# 太短的正文不足以判近重复（导航条/摘要尾巴），宁可不判
+MIN_BODY_CHARS = 80
+_VERBATIM_MAX = 4000          # SequenceMatcher 的最坏情况保护
+
+# ---------------------------------------------------------------------------
+# 信号一：页面自报的派生关系
+# ---------------------------------------------------------------------------
+
+# 转载声明。只收**明确的**句式——"据……报道"这类在正常新闻里满地都是，
+# 收进来会把每一篇原创报道都判成转载。
+_DERIVATION_DECL = [
+    re.compile(r'(?:本文|本篇|稿件)?\s*转(?:载|自)\s*自?\s*[:：]?\s*(?P<who>[^\s，。；|]{2,30})'),
+    re.compile(r'(?:文章|内容|稿件)?\s*来源\s*[:：]\s*(?P<who>[^\s，。；|]{2,30})'),
+    re.compile(r'本(?:文|稿)\s*(?:原|首)发\s*于\s*(?P<who>[^\s，。；|]{2,30})'),
+    re.compile(r'原文(?:链接|地址|出处)\s*[:：]\s*(?P<who>\S{4,200})'),
+    re.compile(r'[Rr]eprinted\s+from\s+(?P<who>[^\s，。;|]{2,60})'),
+    re.compile(r'[Oo]riginally\s+published\s+(?:by|in)\s+(?P<who>[^\s，。;|]{2,60})'),
+    re.compile(r'[Tt]his\s+(?:article|story)\s+was\s+originally\s+published\s+on\s+'
+               r'(?P<who>[^\s，。;|]{2,60})'),
+]
+
+# 解读/评论/盘点：对同一原文的加工，不是独立观察。这类标题很常见（"一文读懂…"），
+# 它们可以作为理解材料，但**不能当作交叉验证的第二条来源**。
+_COMMENTARY_DECL = [
+    re.compile(r'一文(?:读懂|看懂|读透|搞懂|了解)'),
+    re.compile(r'(?:深度)?(?:解读|解析|拆解|盘点|梳理|速览|观察|评论|时评|社论)'),
+    # 只收"专家解读/分析"这类**文体**，不收"专家称/表示/认为"——
+    # 后者是报道动词，原创新闻稿最常见的写法（"专家称短期影响有限"本来就是记者写的），
+    # 把它当派生会误杀真正独立的采访稿，方向比漏判更糟：漏判只是少一道护栏，
+    # 误杀会让本来够数的独立来源被压到 1 个、报告被无谓拦下。
+    re.compile(r'专家(?:解读|分析|点评|视点)'),
+    re.compile(r'(?:全文|政策)解读'),
+]
+
+# 派生型来源：聚合导航站、转载平台、问答社区 —— 本身不产生独立证据。
+#
+# v6.157：sohu / zhihu 出口放行后**必须同时列在这里**，否则转载页的 role 会落到
+# `unknown`，而 `unknown` 不在 DERIVATIVE_ROLES（只有 commentary/aggregator）里，
+# 于是「同一份政策原文被两个站转载」会被读成「两个独立根源交叉印证」——假绿。
+# 出口放行解决「抓不抓得到」，这里解决「算不算证据」，两件事成对改。
+#
+# 匹配方式是子串（`h in url`），所以 `fakesohu.com` 也会落进派生 —— 这是保守方向：
+# 把非派生判成派生只会少算证据，不会多算。出口侧用的是严格后缀匹配，两者不冲突。
+_AGGREGATOR_HOSTS = (
+    'news.google.', 'news.baidu.', 'toutiao.com', 'weibo.com',
+    'zhihu.com', 'sohu.com',
+    'reddit.com', 'news.ycombinator.com', 'flipboard.com', 'smartnews',
+    'buzzingfeed', 'feedly.com', 'alltop.com',
+)
+
+# 一手发布的站点形态：政府/机关发文页、政策库、公报、法规库
+_ORIGIN_HOST_SUFFIX = ('.gov.cn', 'gov.cn', '.gov', '.gov.uk', '.europa.eu', '.int')
+_ORIGIN_PATH_HINTS = (
+    '/zhengce/', '/zhengceku/', '/gongbao/', '/xxgk/', '/zfxxgk', '/fl/',
+    '/gongkai/', '/content_', '/art/', '/law', '/statute', '/legislation',
+)
+
+
+def publisher_of(url: str) -> str:
+    """出版者 = 注册域。它回答"谁发的"，不回答"谁做的"。"""
+    return _registered_domain(str(url or ''))
+
+
+# 托管/仓储型站点：域名是"库"，不是"出版者"。
+# 同一个 arxiv.org 上的两篇论文来自不同作者、不同研究组，把它们并成一个根源是
+# 错的；同一家报社的两篇文章（同域名）才该并。这两种情况必须分开处理。
+_HOSTING_PLATFORMS = (
+    'arxiv.org', 'openreview.net', 'ssrn.com', 'researchgate.net',
+    'semanticscholar.org', 'biorxiv.org', 'medrxiv.org', 'zenodo.org',
+    'figshare.com', 'osf.io', 'github.com', 'gitee.com', 'doi.org',
+    'ncbi.nlm.nih.gov', 'papers.nips.cc', 'aclanthology.org', 'ieeexplore.ieee.org',
+    'dl.acm.org', 'springer.com', 'sciencedirect.com', 'nature.com', 'mdpi.com',
+)
+
+
+def is_hosting_platform(url: str) -> bool:
+    host = (urlparse(str(url or '')).hostname or '').lower()
+    if not host:
+        return False
+    return any(host == p or host.endswith('.' + p) for p in _HOSTING_PLATFORMS)
+
+
+def _hosted_work_id(url: str) -> str:
+    """托管站上的"这一件作品"的 id。
+
+    关键区别：arxiv 的 `/abs/x` 与 `/pdf/x` 是**同一篇论文的两个通道**，
+    它们必须并成一个根源（否则"同一个制品被两条通道反查"会被算成两份证据）；
+    而 `/abs/x` 与 `/abs/y` 是两篇论文，必须分开（否则"都在 arxiv.org"会把
+    不同研究组的独立工作并成一条）。
+    """
+    u = str(url or '')
+    host = (urlparse(u).hostname or '').lower()
+    path = (urlparse(u).path or '')
+    low = path.lower()
+    if host == 'arxiv.org' or host.endswith('.arxiv.org'):
+        m = re.search(r'(\d{4}\.\d{4,5})', path)
+        if m:
+            return 'arxiv:' + m.group(1)
+    if host in ('doi.org', 'dx.doi.org'):
+        return 'doi:' + path.strip('/').lower()
+    if host in ('github.com', 'gitee.com', 'gitlab.com'):
+        parts = [p for p in path.split('/') if p]
+        if len(parts) >= 2:
+            return f'{host}/' + '/'.join(parts[:2]).lower()
+    if host == 'openreview.net':
+        m = re.search(r'[?&]id=([\w-]+)', u)
+        if m:
+            return 'openreview:' + m.group(1)
+    return u.split('#')[0].split('?')[0].rstrip('/').lower()
+
+
+def root_key_of(url: str) -> str:
+    """来源的**根源键**：同键即视为同一份证据。
+
+    默认用出版者（注册域）；托管/仓储型站点改用"这一件作品的 id"——
+    域名是"库"不是"出版者"，同一家库里的两篇论文不能并成一条证据。
+    """
+    u = str(url or '')
+    if is_hosting_platform(u):
+        return _hosted_work_id(u)
+    return publisher_of(u)
+
+
+def declared_origin(text: str) -> str:
+    """正文/标题里自报的派生出处。没有声明就返回 ''（不猜）。"""
+    blob = str(text or '')
+    if not blob:
+        return ''
+    for pat in _DERIVATION_DECL:
+        m = pat.search(blob)
+        if m:
+            who = (m.group('who') or '').strip()
+            if who and who not in ('无', '不详', '未知', '-', '—'):
+                return who
+    return ''
+
+
+def looks_commentary(title: str) -> bool:
+    t = str(title or '')
+    return any(p.search(t) for p in _COMMENTARY_DECL)
+
+
+def looks_aggregator(url: str) -> bool:
+    u = str(url or '').lower()
+    return any(h in u for h in _AGGREGATOR_HOSTS)
+
+
+def looks_origin_host(url: str) -> bool:
+    """一手发布者的站点形态。注意：这是"可能是原文"，不是"一定是"。"""
+    u = str(url or '')
+    host = (urlparse(u).hostname or '').lower()
+    if not host:
+        return False
+    if any(host == s.lstrip('.') or host.endswith(s) for s in _ORIGIN_HOST_SUFFIX):
+        return True
+    path = (urlparse(u).path or '').lower()
+    return any(h in path for h in _ORIGIN_PATH_HINTS)
+
+
+def classify_role(url: str, title: str = '', text: str = '') -> str:
+    """来源角色。判断顺序即优先级：声明 > 聚合 > 解读 > 一手形态 > 未知。"""
+    if declared_origin(text) or declared_origin(title):
+        return 'syndicated'
+    if looks_aggregator(url):
+        return 'aggregator'
+    if looks_commentary(title):
+        return 'commentary'
+    if looks_origin_host(url):
+        return 'origin'
+    return 'unknown'
+
+
+# ---------------------------------------------------------------------------
+# 信号二：正文近重复 → 证据根源分组
+# ---------------------------------------------------------------------------
+
+def body_of(src: Dict[str, Any]) -> str:
+    """取一条来源可用的正文文本。`content_head` 是写入账本时留下的指纹正文。"""
+    for key in ('content', 'body', 'content_head', 'snippet', 'summary'):
+        val = src.get(key)
+        if isinstance(val, str) and len(val.strip()) >= MIN_BODY_CHARS:
+            return val.strip()
+    return ''
+
+
+def _root_id(urls: Sequence[str]) -> str:
+    """根源 id 必须**与传入顺序无关**：同一组来源在任何子集里都应算出同一个 id，
+    否则账本分开写、分开读时会得到两个根源（比不合并更糟）。"""
+    joined = '|'.join(sorted(str(u) for u in urls))
+    return 'root:' + hashlib.sha1(joined.encode('utf-8')).hexdigest()[:10]
+
+
+def _norm(text: str) -> str:
+    try:
+        from similarity import normalize_text
+        return normalize_text(text)
+    except Exception:
+        return re.sub(r'\s+', '', str(text or '').lower())
+
+
+def verbatim_ratio(a: str, b: str) -> float:
+    """最长逐字重合块 / 较短文本长度。回答"这篇有多少是逐字照抄那篇"。
+
+    用 stdlib `difflib`，不引第三方库；对"加导语的转载"比整篇 Jaccard 稳。
+    """
+    na, nb = _norm(a)[:_VERBATIM_MAX], _norm(b)[:_VERBATIM_MAX]
+    if not na or not nb:
+        return 0.0
+    sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
+    m = sm.find_longest_match(0, len(na), 0, len(nb))
+    return m.size / min(len(na), len(nb))
+
+
+def same_root_text(a: str, b: str,
+                   threshold: float = ROOT_SIMILARITY,
+                   verbatim: float = ROOT_VERBATIM) -> bool:
+    """两段正文是否同出一源。整篇相似 **或** 存在大段逐字重合都算。"""
+    if not a or not b:
+        return False
+    if verbatim_ratio(a, b) >= verbatim:
+        return True
+    return text_similarity(a, b) >= threshold
+
+
+def cluster_roots(sources: Sequence[Dict[str, Any]],
+                  threshold: float = ROOT_SIMILARITY) -> List[List[int]]:
+    """按正文近重复把来源分组（并查集），返回下标分组。
+
+    只对**有正文**的来源做近重复比对；没有正文的来源各自成组——
+    这是"不知道"的忠实表达，不是"判定它们独立"。
+    """
+    bodies = [body_of(s) for s in sources]
+    n = len(sources)
+    parent = list(range(n))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i: int, j: int) -> None:
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            parent[max(ri, rj)] = min(ri, rj)
+
+    for i in range(n):
+        if not bodies[i]:
+            continue
+        for j in range(i + 1, n):
+            if not bodies[j]:
+                continue
+            if same_root_text(bodies[i], bodies[j], threshold):
+                union(i, j)
+
+    groups: Dict[int, List[int]] = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(i)
+    return [groups[k] for k in sorted(groups)]
+
+
+def annotate(sources: Sequence[Dict[str, Any]],
+             threshold: float = ROOT_SIMILARITY) -> List[Dict[str, Any]]:
+    """给每条来源补上 publisher_id / evidence_root_id / source_role /
+    independence_status 四个字段（不修改入参，返回新列表）。
+
+    根源的确定顺序（与业界信号强度一致）：
+    1. 调用方已写明 `evidence_root_id`（最权威，来自抓取阶段解析的
+       canonical / isBasedOn）→ 直接用；
+    2. 正文近重复分组（同组的用同一个 root id）；
+    3. 正文里自报转载出处 → root 用出处归一；
+    4. 都不成立 → root = 出版者（**assumed**，不是 confirmed）。
+    """
+    out: List[Dict[str, Any]] = []
+    groups = cluster_roots(sources, threshold)
+    member_of: Dict[int, List[int]] = {i: g for g in groups for i in g}
+
+    for idx, src in enumerate(sources):
+        item = dict(src)
+        url = str(item.get('url', '') or '')
+        title = str(item.get('title', '') or '')
+        body = body_of(item)
+        pub = item.get('publisher_id') or publisher_of(url)
+        role = item.get('source_role') or classify_role(url, title, body)
+        origin_decl = declared_origin(body) or ''
+
+        explicit_root = str(item.get('evidence_root_id') or '').strip()
+        group = member_of.get(idx, [idx])
+        group_urls = [str(sources[i].get('url', '') or '') for i in group]
+
+        if explicit_root:
+            root, basis = explicit_root, 'declared_root'
+        elif body and len(group) > 1:
+            root, basis = _root_id(group_urls), 'body_cluster'
+        elif origin_decl:
+            root, basis = _root_id([origin_decl] + group_urls), 'attributed_origin'
+        else:
+            root, basis = root_key_of(url) or _root_id([url]), 'publisher_only'
+            if is_hosting_platform(url):
+                basis = 'per_url_host'
+
+        if len(group) > 1 or (explicit_root and root != (pub or url)):
+            status = 'same_root'
+        elif basis in ('body_cluster', 'declared_root', 'attributed_origin'):
+            status = 'independent'
+        else:
+            status = 'unknown'
+
+        item['publisher_id'] = pub
+        item['evidence_root_id'] = root
+        item['source_role'] = role
+        item['independence_status'] = status
+        item['root_basis'] = basis
+        if origin_decl:
+            item['declared_origin'] = origin_decl
+        out.append(item)
+    return out
+
+
+# 「派生型」角色：解读、评论、聚合。它们**不是独立证据**——
+# 一篇"一文读懂某政策"和原文说的是同一件事，把它算成第二份独立证据，
+# 等于把"我读过同一份文件两次"当成交叉验证（实测：现在 10 篇解读能被算成
+# 10 个独立来源）。转发（syndicated）不在此列：它已被并入同一个根源组，
+# 用来证明"这份文件确实存在并流传"，但不是独立观察。
+DERIVATIVE_ROLES = ('commentary', 'aggregator')
+
+
+def independent_roots(sources: Sequence[Dict[str, Any]],
+                      threshold: float = ROOT_SIMILARITY) -> Dict[str, Any]:
+    """独立根源统计。
+
+    - `roots`             —— 判出来的**独立证据根源**数（替代"注册域数"的计数；
+      全部由解读/聚合构成的根源不计入，见 `derivative_roots`）
+    - `confirmed_roots`   —— 有正文近重复或出处声明支撑的根源数
+    - `assumed_roots`     —— 只靠"不同出版者"推出来的根源数（独立性**未核**）
+    - `derivative_roots`  —— 只由解读/聚合构成的组数（存在，但不是独立证据）
+    - `role_counts`       —— 角色分布，供报告披露"其中几篇是解读/转载"
+    """
+    ann = annotate(sources, threshold)
+    groups: Dict[str, List[str]] = {}
+    basis_of: Dict[str, str] = {}
+    roles_of: Dict[str, List[str]] = {}
+    roles: Dict[str, int] = {}
+    for s in ann:
+        root = str(s.get('evidence_root_id', ''))
+        groups.setdefault(root, []).append(str(s.get('url', '')))
+        basis_of.setdefault(root, str(s.get('root_basis', '')))
+        role = str(s.get('source_role', 'unknown'))
+        roles_of.setdefault(root, []).append(role)
+        roles[role] = roles.get(role, 0) + 1
+    derivative = [r for r in groups
+                  if all(x in DERIVATIVE_ROLES for x in roles_of.get(r, []))]
+    counted = [r for r in groups if r not in derivative]
+    confirmed = sum(1 for r in counted if basis_of[r] != 'publisher_only')
+    return {
+        'sources': len(ann),
+        'publishers': len({s.get('publisher_id') for s in ann if s.get('publisher_id')}),
+        'roots': len(counted),
+        'confirmed_roots': confirmed,
+        'assumed_roots': len(counted) - confirmed,
+        'derivative_roots': len(derivative),
+        'role_counts': dict(sorted(roles.items())),
+        'root_groups': {r: groups[r] for r in sorted(counted)},
+        'annotated': ann,
+    }
+
+
+def effective_independent_count(sources: Sequence[Dict[str, Any]],
+                                threshold: float = ROOT_SIMILARITY) -> int:
+    """有效独立来源数 = 根源数。
+
+    与 `similarity.effective_independent_count`（标题指纹去重）的关系：
+    标题指纹是**根源判定的一个弱信号**，所以在没有任何正文、也没有出处声明时，
+    这里退回标题指纹去重——保持既有行为不变（老账本没有正文，不能因为本版
+    就突然全部判定"独立性未核"而降级历史报告）。
+    """
+    if not sources:
+        return 0
+    has_body = any(body_of(s) for s in sources)
+    has_decl = any(str(s.get('evidence_root_id') or '').strip() for s in sources) or \
+        any(declared_origin(body_of(s)) for s in sources)
+    if not has_body and not has_decl:
+        try:
+            from similarity import effective_independent_count as _title_count
+            return _title_count(list(sources))
+        except Exception:
+            pass
+    return int(independent_roots(sources, threshold)['roots'])
+
+
+# ---------------------------------------------------------------------------
+# 一个把发现说人话的摘要（给报告与回执用）
+# ---------------------------------------------------------------------------
+
+def describe(stats: Dict[str, Any]) -> str:
+    roles = stats.get('role_counts') or {}
+    bits = [f"{stats['sources']} 条来源 → {stats['roots']} 个证据根源"]
+    if stats.get('assumed_roots'):
+        bits.append(f"其中 {stats['assumed_roots']} 个只按出版者推定、独立性未核")
+    if stats.get('derivative_roots'):
+        bits.append(f"{stats['derivative_roots']} 个根源整组都是解读/聚合，不计入独立证据")
+    if roles.get('syndicated'):
+        bits.append(f"{roles['syndicated']} 条自报转载")
+    if roles.get('commentary'):
+        bits.append(f"{roles['commentary']} 条为解读/评论（不构成独立验证）")
+    return '；'.join(bits)
+
+
+def _main(argv: Optional[List[str]] = None) -> int:
+    ap = argparse.ArgumentParser(
+        description='来源身份：出版者 / 证据根源 / 角色 / 独立性（离线、只看给定字段）')
+    ap.add_argument('--sources', required=True, help='来源 JSON：列表或 {"sources": [...]}')
+    ap.add_argument('--threshold', type=float, default=ROOT_SIMILARITY,
+                    help=f'正文近重复阈值（默认 {ROOT_SIMILARITY}）')
+    ap.add_argument('--json', action='store_true', help='输出机器可读 JSON')
+    args = ap.parse_args(argv)
+
+    raw = json.loads(open(args.sources, encoding='utf-8').read())
+    srcs = raw.get('sources', []) if isinstance(raw, dict) else raw
+    stats = independent_roots(srcs, args.threshold)
+    if args.json:
+        print(json.dumps(stats, ensure_ascii=False, indent=2))
+        return 0
+    print(describe(stats))
+    for root, urls in stats['root_groups'].items():
+        for u in urls:
+            print(f'  {root}  {u}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(_main())

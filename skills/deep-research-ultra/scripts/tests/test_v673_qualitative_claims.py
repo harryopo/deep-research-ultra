@@ -76,9 +76,18 @@ def _run(tmp: Path, text: str, tag: str):
     L = _build(tmp)
     p = tmp / f'{tag}.md'
     p.write_text(text, encoding='utf-8')
-    r = subprocess.run([sys.executable, str(SUPPORT), '--report', str(p),
-                        '--ledger', str(L)],
-                       capture_output=True, text=True, encoding='utf-8', errors='replace')
+    # timeout 不是装饰：2026-12-16 全量跑到 84% 时，这条端到端测试让整轮验收
+    # 挂住 1.5 小时——单跑 15~22 秒、连跑三次全过，只在全量里（前面已起过上千
+    # 个子进程）卡在 subprocess 的 CreateProcess 上。没有 timeout，一条正常的
+    # 测试就能把整轮门禁拖成「无限等」；有了它，最坏是这条红、其余照常出数。
+    # 180s 对 20 秒的正常耗时留了 9 倍余量，负载抖动不会误伤。
+    try:
+        r = subprocess.run([sys.executable, str(SUPPORT), '--report', str(p),
+                            '--ledger', str(L)],
+                           capture_output=True, text=True, encoding='utf-8',
+                           errors='replace', timeout=180)
+    except subprocess.TimeoutExpired:
+        return 99, f'{tag}: 子进程 180s 没返回（资源紧张时才会发生，不是断言失败）'
     return r.returncode, (r.stdout + r.stderr).strip()
 
 

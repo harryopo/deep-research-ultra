@@ -25,6 +25,7 @@ GitHub 的 push protection 确实会拦，但它拦在 **push 那一刻** ——
 from __future__ import annotations
 
 import re
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -66,15 +67,37 @@ def scan_text(text: str):
     return hits
 
 
-def tracked_files() -> list[Path] | None:
-    r = subprocess.run(["git", "rev-parse", "--show-toplevel"],
-                       capture_output=True, text=True, encoding="utf-8",
-                       errors="replace")
+def _git_exe() -> str:
+    """git 可执行文件。默认 `git`；环境变量 DRUX_GIT 可指定全路径。
+
+    本机 git 在 C:\\Program Files\\Git\\cmd\\git.exe 而不在 PATH —— 不设这个
+    入口，凭据扫描门就只能退化成「没检查」。让路径可注入，门才是真在跑。
+    """
+    return os.environ.get("DRUX_GIT") or "git"
+
+
+def tracked_files() -> tuple[Path, list[Path]] | tuple[None, None]:
+    """拿跟踪文件清单；拿不到就 (None, None) —— 调用方据此说「没检查」。
+
+    v6.156.1：git 不在 PATH 时 `subprocess.run` 抛 FileNotFoundError，而下面的
+    降级分支在它之后——异常先到，降级永远走不到，脚本直接崩（退 1）。一个安全
+    扫描门在「环境里没有 git」这种情况下崩掉，比报错更糟：它看起来像门坏了，
+    而不是像门说了句「这次没检查」。两次调用都套 OSError。
+    """
+    try:
+        r = subprocess.run([_git_exe(), "rev-parse", "--show-toplevel"],
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
+    except OSError:
+        return None, None
     if r.returncode != 0:
         return None, None
     root = Path(r.stdout.strip())
-    names = subprocess.run(["git", "ls-files", "-z"], cwd=str(root),
-                           capture_output=True).stdout
+    try:
+        names = subprocess.run([_git_exe(), "ls-files", "-z"], cwd=str(root),
+                               capture_output=True).stdout
+    except OSError:
+        return None, None
     return root, [root / n for n in names.decode("utf-8", "replace").split("\0") if n]
 
 

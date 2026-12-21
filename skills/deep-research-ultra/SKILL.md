@@ -2,7 +2,7 @@
 name: deep-research-ultra
 version: 6.88.0
 description: |
-  超级深度调研工具，基于 Plan-Execute-Synthesize-Reflect 四阶段范式，由主 Agent 担任 Lead 编排子 Agent 并行检索（Orchestrator-Worker），配合深度调研专家团（多视角对抗/审稿人闭环）、证据账本（claim→source 溯源）、来源 Tier 分级与发布前校验门；智能路由（三级级联）匹配 36 个数据源（四层：MCP+学术直连 / Skill+GitHub+国内平台深搜 / 内置+浏览器 / 降级+反爬），引擎真实可用性由 --probe 自检把关。
+  超级深度调研工具，基于 Plan-Execute-Synthesize-Reflect 四阶段范式，由主 Agent 担任 Lead 编排子 Agent 并行检索（Orchestrator-Worker），配合深度调研专家团（多视角对抗/审稿人闭环）、证据账本（claim→source 溯源）、来源 Tier 分级与发布前校验门；智能路由（三级级联）匹配 37 个数据源（四层：MCP+学术直连 / Skill+GitHub+国内平台深搜 / 内置+浏览器 / 降级+反爬），引擎真实可用性由 --probe 自检把关。
   当用户说"深度调研"、"deep research"、"帮我研究"、"全面分析"、"调研报告"时调用。
 allowed-tools: Read Write Bash Glob Grep AskUserQuestion Agent WebSearch WebFetch
 ---
@@ -481,6 +481,7 @@ raw 存档: {session_dir}/raw/ ｜ 临时目录: {session_dir}/scratch/
 【任务：四步】
 1) 检索：python "{SKILL_DIR}/scripts/research.py" "{subtopic}" --no-cache --format json --no-plan --sources {engines} --source-query "引擎=检索词"...
    **按 plan 的 query_facets 逐类发查询**（X-D18 广度第二维）：[counter]/[data]/[fresh]/[primary] 各发一次（类型化非同义改写，证据互补——只搜主查询会漏反方/量化/一手文档面；--plan-only 回执可查）。引擎 0 结果 → 用备选词重试一次 → 仍 0 用宿主 WebSearch 补位并注明；不许写"无资料"。**同主题跨轮省钱**：同主题调研搜索结果一周内通常不变，去掉 --no-cache 并加 --cache-ttl 168（7 天）——缓存命中时跳过网络请求，token 省 40-60%
+   **一次跑完扇出（v6.141 起，替代人工抄命令）**：`--auto-facets --concurrency 4` 由本进程造「叶子×facet×引擎」任务表、并发执行、回去重，表与矩阵进 `fanout`；额度 `--max-queries`（默认 叶子数×4、硬上限 5 倍）不够时**按叶子轮转取**，没打的叶子标「未执行」而非 0 命中。要按优先级花额度用 `--sparse-tasks`（隐含扇出）：每叶子保底一条，其余按 critical>important>optional 补、先打反例/一手源，同 facet 换满 3 引擎标 exhausted；stderr 的「facet 不敏感」意为该引擎不同 facet 拿回同一批结果，多发没换来新信息。加 `--run-state <dir>` 落 `run_state.json`（中断可续、结束能答「为什么停」八种 stop_reason，`run_state.py --state <dir>` 一行复算）。**要找缺口并定向补，加 `--drill N`**（需 `--ledger` + `--auto-claim`）：按账本真值判 A 没证据落地 / B 只有单源 / C 待裁冲突，每类每轮最多 2 条定向查询，补到没有或轮次用完，结论落 `gaps.json`；B/C 只判人写的论断，自动 claim 不算（否则缺口越补越多）。**交付前想看"每条结论的底子有多硬、还缺什么证据"加 `--support-report`**（需 `--ledger`，可配 `--profile policy`）：按断言类型判三色（绿一手确认/交叉印证、黄单源、红冲突或无来源）、列出缺一手源/缺第二根源/缺裁决/缺时效，落 `support_report.md`；它是**诊断不是门禁**（永远 exit 0），门禁仍是 `validate_report`；`skeleton.py --intent auto` 可按主题判报告形态（判不出来会直说，`compare` 永不自动判——它需要本项目基线）。**要一次把面铺开**（不再挖完又问一轮）：加 `--expand-queries` 按语义（宽化/精确短语/缩写）、语言（人工词典 zh↔en，全实词命中才换）、来源（从账本正文抄文号/标准号/DOI 再精确检索）三轴扩查询词，每条都过主题锚（跑题的丢弃并说明），额度自动上调到「叶子×4+扩出条数」；`--plan-only` 会打印**盲区扫描**清单（供应链/替代技术/监管处罚/成本/失败案例/利益相关方/时间线/地域八项里没问过的），要真查用 `--discovery-apply N` 并入计划。**看「这一发到底按整句搜了没有」**：stderr 的 `🔬 检索保真` 与产出里的 `query_fidelity` 会把「首词有命中、其余内容词全 0」判成 `只搜了首项`——那是通道把多词查询削成了第一个词（实测 `bing-html` 收到「技术转移 政策」回来的是「技术」的词条页），**不是词写得不好**；这时别换说法，换 `--sources bing-academic`（本机实测唯一尊重整条查询的免 key 通道）重打这一发。若 stderr 说「🎯 源选错了」，那是**库的类型不对**（论文库里没有政策原文与地方文件），换源（`--sources bing-academic` / `baidu-serp`）而不是换词。**这两种病灶默认还会自己救一次**（`--rescue` 默认 1、`--no-rescue` 关；你点名了 `--sources` 就不动手）：产出 `rescue.verdict` 为 `fixed` 才算救回，`no_gain` 会明说「别再换通道」——那时该改词或换一批源。
 2) 筛选：挑 6~12 条最硬的证据（挑不动就少写——30 条/维度时 Lead 无法逐字回验，
    覆盖率分母虚高）。每条：绝对 URL 可点回；直接引用用『』（内禁省略号，术语
    强调用〔〕）；数字标【原文】/【摘要】/【未复核】（未复核只进待办不进结论）；
@@ -674,9 +675,9 @@ python "${SKILL_DIR}/scripts/validate_report.py" --report report.md --ledger .re
 
 ---
 
-## 四、四层数据源架构（共 36 个数据源：31 个可搜索，25 个支持 --probe 自检，含 5 个 MCP）
+## 四、四层数据源架构（共 37 个数据源：32 个可搜索，26 个支持 --probe 自检，含 5 个 MCP）
 
-四层划分与每层引擎清单见 `references/data-sources.md`（Layer 1（13 个引擎）→ Layer 2（16 个引擎）→ Layer 3（3 个引擎）→ Layer 4（4 个引擎））；可用性由 `--probe` 实测把关，Phase 0 探测为准。
+四层划分与每层引擎清单见 `references/data-sources.md`（Layer 1（13 个引擎）→ Layer 2（16 个引擎）→ Layer 3（3 个引擎）→ Layer 4（5 个引擎））；可用性由 `--probe` 实测把关，Phase 0 探测为准。
 
 ## 五、反爬与浏览器自动化
 

@@ -1,0 +1,50 @@
+{
+  "id": "A13",
+  "title": "换了一条通道还是同一批噪声——必须报「没救回」",
+  "capability": "auto_rescue",
+  "probe": "rescue",
+  "fix_version": "v6.146.0",
+  "why": "v6.145 让工具说清了病灶（通道削词 / 库类型不对），但说完仍要人照提示把命令敲一遍——这正是「多次调研才知道」的来源。v6.146 让工具自己换通道重打一发。这条案例量的不是「换得动」，而是三条边界：① 词太窄不动手（换词是判断，词由 Lead 定）；② 这次打过的通道不再打、论文库不进候选池（问政策原文换到论文库等于没换）；③ **没救回必须报成没救回**——真跑里 openalex 换成 bing-academic 救回了 10 条 gov.cn 原文，但同一句换到一条也被风控的通道时可能一无所获，那时说「已修复」比不做这个功能更坏。",
+  "expect": {
+    "targets": [
+      "bing-academic"
+    ],
+    "narrow_is_noop": true,
+    "judge_verdict": "no_gain",
+    "says_not_fixed": true
+  },
+  "fixture": {
+    "reason": "source_choice",
+    "used_engines": [
+      "openalex"
+    ],
+    "available": [
+      "openalex",
+      "bing-academic",
+      "baidu-serp",
+      "baidu-html"
+    ],
+    "academic": [
+      "openalex"
+    ],
+    "added": 0,
+    "before": {
+      "n_groups": 1,
+      "by_verdict": {
+        "ok": 0,
+        "partial": 0,
+        "degenerate": 1,
+        "untestable": 0
+      }
+    },
+    "after": {
+      "n_groups": 2,
+      "by_verdict": {
+        "ok": 0,
+        "partial": 1,
+        "degenerate": 1,
+        "untestable": 0
+      }
+    }
+  }
+}

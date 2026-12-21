@@ -11,7 +11,7 @@
 <!-- CLI-OPTIONS:BEGIN -->
 <!-- 本块由 scripts/gen_cli_reference.py 生成，勿手改；改了会被 tests/test_v6133_cli_reference_sync.py 判红 -->
 
-### 参数总表（共 44 项，由 `research.py --help` 生成）
+### 参数总表（共 70 项，由 `research.py --help` 生成）
 
 **位置参数**
 
@@ -31,6 +31,24 @@
 | `--ledger LEDGER` | 证据账本目录（.research/session/ledger），搜索结果落盘并用于反思/报告 |
 | `--perspectives PERSPECTIVES` | 专家团视角，逗号分隔（如 domain_expert,skeptic,practitioner；"0" 关闭） |
 | `--reflect-rounds REFLECT_ROUNDS` | 反思循环轮数（0=禁用, 1=默认, 3=深度模式） |
+| `--run-state PATH` | 运行状态落盘路径（json 文件或目录）。写入预算、计数器、每个任务的命中数与停止原因；同一路径再跑一次即续跑（已完成的任务不再重打）。默认关闭，不改变现有输出 |
+| `--max-queries N` | 查询数预算（0=不限）。用尽即停，原因记为 budget_queries |
+| `--max-rounds N` | 轮次预算（0=不限）。与 --reflect-rounds 是两种东西：那是"打算跑几轮"，这是"最多允许跑几轮" |
+| `--max-seconds S` | 墙钟时间预算（秒，0=不限） |
+| `--max-failures N` | 连续"没取到数据"的次数上限（0=不限）。引擎被限流时每次查询都成功返回空、queries 预算照烧却一条结果没有，只有这条能叫停并说清是环境坏了而不是主题没料 |
+| `--auto-facets` | 一次跑完「叶子问题 × facet × 引擎」的全部查询，替代人工抄 --export-commands 逐条执行。需要计划（不能与 --no- plan 同用）；查询词语言与引擎不匹配的组合会跳过并报数 |
+| `--concurrency N` | 扇出并发数（默认 4，硬上限 8）。结果顺序仍按任务表，与哪个线程先回来无关 |
+| `--no-fanout` | 关掉默认扇出，退回只搜主题一次。standard 及以上默认扇出（叶子×facet×引擎）；关掉后每个子问题都拿不到自己的词面证据，结果会全部记成" 主题相关但分不出属于哪个子问题"——那是诚实的，但报告会很薄 |
+| `--sparse-tasks` | 规则驱动的稀疏调度：每个叶子先保底一条，剩余额度按缺口优先级（critical > important > optional）补，同一 facet 最多换 3 个引擎后标 exhausted。与 --auto-facets 的差别是"不铺满笛卡尔积再截断"；隐含 --auto-facets |
+| `--include-domain DOMAIN` | 只在这些域名内检索（可重复）。目前仅 tavily 支持；其它源会打一条"该源不支持域名限定"的提示，不会静默吞掉 |
+| `--exclude-domain DOMAIN` | 排除这些域名（可重复）。同上，仅 tavily 支持 |
+| `--drill N` | 缺口回填轮数上限（默认 0＝不启用）。按账本真值判三类缺口（A 叶子无 claim / B claim 只有 1 个独立注册域 / C claim 为 conflict），每类每项最多 2 条定向查询，补到的证据增量入账并落 gaps.json。需要同时给 --ledger 与 --auto- claim，且不可与 --no-plan 同用 |
+| `--drill-retries N` | 一轮定向查询里"没取到数据"的那几条，退避后重试几次（默认 1；0＝不重试，行为与无此参数一致） |
+| `--drill-backoff SEC` | 退避秒数（默认 10；0＝立刻重试，仅用于测试） |
+| `--rescue N` | 判出「通道削词 / 库类型不对」后自动换通道重打的条数上限（默认 1；0＝只报病灶不动手） |
+| `--no-rescue` | 只报病灶，不自动换通道重打（默认会换：补救动作是确定的） |
+| `--support-report` | 生成证据诊断（三色 + 缺什么证据 + 正文越界提示），写入输出目录的 support_report.md。需要 --ledger；**这不是门禁**，门禁仍是 validate_report |
+| `--profile NAME` | 套用领域研究协议（目前有 policy）。协议给必查项三态与默认 claim 类型；与 --support-report 同用才出「协议必查项」段 |
 | `--goal GOAL` | 用户的真实用途与期望结论形态（例：要在 2026 招生季前选定报志愿用的备考系统，读完能直接说出选哪个）。写不出具体用途说明意图没问清——先问用户，别编一个。 |
 | `--dimensions DIMENSIONS` | 调研维度，逗号分隔（如：性能,生态,案例） |
 | `--time-range TIME_RANGE` | 时间范围（如：2024-2025, 近1年） |
@@ -42,6 +60,9 @@
 | `--all, -a` | 搜索所有可用引擎（聚合模式） |
 | `--no-plan` | 跳过 MECE 计划生成（快速搜索模式） |
 | `--auto-route` | 智能路由：自动根据查询意图选择引擎链（学术→论文引擎，开源→GitHub，理论+联网+实际） |
+| `--discovery-apply N` | 把 ≤N 条盲区候选子问题并入计划后再扇出（默认 0=只报告）。清单是行业无关的通用表，所以要不要加由你定 |
+| `--expand-queries` | 按语义/语言/来源三轴给每个叶子扩查询词并一起扇出（默认只跑原 facet） |
+| `--expand-max K` | 每个叶子最多扩 K 条（默认 6；0 取默认值） |
 | `--route` | 仅展示路由分析结果（不执行搜索） |
 | `--format, -f {html,markdown,json,csv}` | 输出格式（v4 默认 html，含 Mermaid 图表） |
 | `--output, -o OUTPUT` | 输出文件路径（html 格式推荐） |
@@ -49,6 +70,11 @@
 | `--search-depth {basic,advanced}` | Tavily 类引擎检索深度（advanced 更深入，多消耗配额） |
 | `--min-score MIN_SCORE` | 最低 CRAAP 总分（0-100），低于此分过滤 |
 | `--min-relevance MIN_RELEVANCE` | 最低 CRAAP 相关性分（0-100），高相关结果够数时丢弃低相关结果；0=关闭 |
+| `--fetch-bodies MODE` | 判定前补全候选正文：auto=只抓网页候选、学术库按摘要判（默认）；all=连学术库落地页一起抓；off=不抓，判定只用引擎摘要 |
+| `--fetch-limit N` | 最多补全多少条候选正文（0=按档位：quick 12 / standard 40 / deep 60 / extreme 80；all 模式下不限） |
+| `--fetch-budget SEC` | 正文补全总预算秒数（0=按档位：quick 45 / standard 120 / deep 180 / extreme 240），超了即停，剩余按原摘要判 |
+| `--fetch-timeout SEC` | 单条正文抓取超时秒数（默认 10） |
+| `--allow-host DOMAIN` | 显式放行哪些域名可以抓正文（可多次/逗号分隔，后缀匹配）。L1 出口白名单默认只放行检索端与学术库；政策站等正文站必须由用户在启动时声明——绝不从候选 URL 反推。内网名与 IP 字面量会被忽略 |
 | `--strict-anchor` | 再加一道主题锚词过滤（标题须命中锚词表）。实测 211 条标注样本 precision 84%→95%、recall 只掉 2%；默认关闭，只报数——它有实测天花板（书评类标题三个锚词全中仍是噪声，而 alibaba/zvec 这种真·向量数据库标题里没有 vector 会被误杀） |
 | `--llm-score` | 启用 LLM 语义评分（更准确，消耗 token） |
 | `--no-cache` | 禁用缓存 |

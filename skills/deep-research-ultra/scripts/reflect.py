@@ -32,7 +32,89 @@ Deep Research Ultra v4.0 — Phase 2 反思循环（Reflect）
 import json
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Dict, List, Optional, Any, Set
+from typing import Dict, List, Optional, Any, Set, Tuple
+
+# v6.139：需求满足状态的判据只在 plan.py 定义一处。
+# 这里 import 失败（独立跑本脚本/测试）时退回 None，由 _fulfill 走计数兜底——
+# 两份实现各写一遍，改了门槛只改一处，另一处就会拿旧口径质疑新结论。
+try:
+    from plan import fulfill_requirement as _plan_fulfill
+except ImportError:      # pragma: no cover
+    _plan_fulfill = None
+
+
+def _fulfill(req: Any, retrieved: int, relevant: int, supported: Optional[int]) -> str:
+    """算一条证据需求的状态；plan 不可用时退回"看相关条数"。"""
+    if _plan_fulfill is not None:
+        return _plan_fulfill(req, retrieved, relevant, supported)
+    need = int(getattr(req, 'min_evidence', 1) or 1)
+    if relevant >= need:
+        return 'resolved'
+    return 'partially' if relevant > 0 else 'unresolved'
+
+
+# v6.152.0：并列连词——复合维度名（「支持力度与奖补标准」）是两个概念拼的，
+# 要求整串出现在正文里等于要求正文同时讲两件事，那不是"覆盖"的判据。
+_CONJ = ('与', '及', '和', '或', '、', '/')
+
+
+def _sub_terms(term: str) -> List[str]:
+    """把复合名按并列连词拆成子概念，保序去重，去掉 <2 字碎片。"""
+    parts = [str(term or '')]
+    for c in _CONJ:
+        nxt: List[str] = []
+        for seg in parts:
+            nxt.extend(seg.split(c))
+        parts = nxt
+    out: List[str] = []
+    for x in parts:
+        x = x.strip()
+        if len(x) >= 2 and x not in out:
+            out.append(x)
+    return out or [str(term or '').strip()]
+
+
+def _has_cjk(s: str) -> bool:
+    return any('\u4e00' <= ch <= '\u9fff' for ch in s)
+
+
+def _term_hit(text: str, term: str) -> bool:
+    """这段文字里提到 term 了吗（中文连写也能判）。
+
+    `_split_terms` 只按分隔符切，中文连写时返回整串、永不命中——旧覆盖率
+    与维度缺口两个假数都出在这里。这里只做"包含判定"，不参与归属竞争。
+    """
+    text = str(text or '').lower()
+    term = str(term or '').strip().lower()
+    if not text or not term:
+        return False
+    if term in text:
+        return True
+    for sub in _sub_terms(term):
+        if len(sub) < 2:
+            continue
+        if sub in text:
+            return True
+        # ≥5 字才走 2-gram。4 字词切出来只有 3 个 gram，其中两个可以靠
+        # 共享主题词凑到（「认定条件」→ 认定+条件 = 2/3），等于给主题词开后门。
+        if _has_cjk(sub) and len(sub) >= 5:
+            grams = [sub[i:i + 2] for i in range(len(sub) - 1)]
+            got = sum(1 for g in grams if g in text)
+            if got >= max(1, int(len(grams) * 0.65)):
+                return True
+    return False
+
+
+def _leaf_nodes(nodes: List[Any]) -> List[Any]:
+    """展平到叶子。有子节点的中间节点不承载证据，对它判缺口会重复计一遍。"""
+    out: List[Any] = []
+    for n in nodes or []:
+        kids = getattr(n, 'children', None) or []
+        if kids:
+            out.extend(_leaf_nodes(kids))
+        else:
+            out.append(n)
+    return out
 
 
 # ============================================================
@@ -132,6 +214,21 @@ class ReflectionHistory:
 # 反思器
 # ============================================================
 
+def _pick(result: Any, name: str, default: Any = '') -> Any:
+    """从 SearchResult 或 dict 里取字段，两种形状都认。
+
+    v6.156.0。`attribution` 从 v6.139 起就有这个兼容（`_get`），reflect 一直缺，
+    于是它只认得对象：dict 输入时 `hasattr` 为假，两个 ratio 都返回 None
+    （"不可判"），`_evaluate_coverage` 就把权重归一化成只看 leaf_evidence
+    ——"正文一条没到手"也能读出接近满分。CLI 与离线诊断都传 dict，所以这不是边角。
+    """
+    if isinstance(result, dict):
+        v = result.get(name, default)
+    else:
+        v = getattr(result, name, default)
+    return default if v is None else v
+
+
 class Reflector:
     """
     反思器
@@ -148,10 +245,19 @@ class Reflector:
 
     # 覆盖率阈值（达到则停止）
     COVERAGE_THRESHOLD = 0.75
+
+    # v6.152.0：覆盖率只由"覆盖"构成。
+    # 旧实现四分量里三条是别的轴（条数、引擎数、证据质量），剩一条在中文下恒为 0。
+    # 这里只留两件真的关于"覆盖"的事，谁不可判就跳过并把权重归一。
+    COVERAGE_WEIGHTS = {'leaf_evidence': 0.75, 'body': 0.25}
     # 最大反思轮次
     DEFAULT_MAX_ROUNDS = 3
-    # 最小结果数（少于则继续）
-    MIN_RESULTS_PER_QUESTION = 3
+    # 最小结果数（少于则继续）。
+    #
+    # v6.149.1：3 → 1，与 plan.DEFAULT_MIN_EVIDENCE 同口径。这道只对**没有 ER 的老计划**
+    # 生效（有 ER 就走 fulfill_requirement）。1 的含义是"一条相关的都没有才继续"；
+    # "覆盖面够不够"由上面的 COVERAGE_THRESHOLD 与问题树覆盖判，不由条数判。
+    MIN_RESULTS_PER_QUESTION = 1
 
     def __init__(
         self,
@@ -245,7 +351,8 @@ class Reflector:
 
         # 6. 生成改进建议
         suggestions = self._generate_suggestions(
-            coverage_score, gaps, verified_count, single_count, contradiction_count
+            coverage_score, gaps, verified_count, single_count, contradiction_count,
+            results=results,
         )
 
         reflection = Reflection(
@@ -274,24 +381,163 @@ class Reflector:
     # 覆盖率评估
     # ------------------------------------------------------------
 
+    # ------------------------------------------------------------
+    # v6.152.0 覆盖率的两件零件
+    # ------------------------------------------------------------
+
+    @staticmethod
+    def _blob(result: Any) -> str:
+        """一条结果可匹配的文字面：标题 + 摘要 + 抓回的正文，小写。
+
+        v6.155.0：补 `body_text`，与 `attribution._result_text` 同口径。
+        原来只拼 title + content，而 v6.148 起正文进 `body_text`、`content` 仍是
+        引擎摘要（89~104 字）——于是"覆盖率"判据看不见正文，和归属判据读的不是
+        同一份文本：一条 4800 字的政府文件正文里明明写着三个维度的词，覆盖率却说
+        一个子问题都没被覆盖。
+        """
+        if hasattr(result, 'content'):
+            t = getattr(result, 'title', '') or ''
+            c = getattr(result, 'content', '') or ''
+            b = getattr(result, 'body_text', '') or ''
+        elif isinstance(result, dict):
+            t = result.get('title', '') or ''
+            c = result.get('content', '') or ''
+            b = result.get('body_text', '') or ''
+        else:
+            t, c, b = '', '', ''
+        return (str(t) + ' ' + str(c) + ' ' + str(b)).lower()
+
+    def _leaf_evidence_ratio(self, plan: Any, results: List[Any]) -> Optional[float]:
+        """计划里的子问题，有多少个拿到了属于它自己的证据。None 表示不可判。
+
+        两级判据，和 `attribution.py` 同口径：
+          ① 结果带 `leaf_id`（扇出时精确命中）→ 直接按 id 判
+          ② 没有 id（未扇出）→ 退到叶子的**区分性**锚词（`leaf_anchors`），
+             共享主题词不算——否则每个叶子都命中每个结果，比例恒 1.0 变假满分
+        """
+        leaves: List[Any] = []
+        if plan is not None and getattr(plan, 'issue_tree', None):
+            try:
+                leaves = list(plan.get_leaf_questions() or [])
+            except Exception:
+                leaves = []
+        if not leaves:
+            leaves = list(getattr(plan, 'questions', []) or []) if plan is not None else []
+        if not leaves:
+            return None
+
+        # ① 精确：leaf_id
+        got_ids = set()
+        for r in results:
+            lid = _pick(r, 'leaf_id', '')
+            if lid:
+                got_ids.add(str(lid))
+        if got_ids:
+            hit = 0
+            for i, q in enumerate(leaves):
+                cands = {str(_pick(q, 'leaf_id', '') or ''),
+                         str(getattr(q, 'id', '') or ''),
+                         'L%d' % (i + 1)}
+                cands.discard('')
+                if cands & got_ids:
+                    hit += 1
+            return hit / len(leaves)
+
+        # ② 回退：区分性锚词
+        try:
+            from attribution import leaf_anchors
+        except Exception:
+            return None
+        topic = str(getattr(plan, 'topic', '') or '')
+        blobs = [self._blob(r) for r in results]
+        hit = 0
+        for q in leaves:
+            try:
+                anchors = leaf_anchors(q, topic)
+            except Exception:
+                anchors = []
+            anchors = [a for a in anchors if len(a) >= 2]
+            if anchors and any(_term_hit(b, a) for a in anchors for b in blobs):
+                hit += 1
+        return hit / len(leaves)
+
+    def _dimension_ratio(self, plan: Any, results: List[Any]) -> Optional[float]:
+        """计划里的维度，有多少个在结果里被提到。None 表示不可判。
+
+        只在**没有叶子**时用（老调用方 / 只传 dimensions 的计划）。判据走 `_term_hit`：
+        旧的 `dim.lower().split()` 对中文返回整串、恒不命中，那是 v6.152 修掉的病，
+        不能在这里复活。
+        """
+        dims = list(getattr(plan, 'dimensions', []) or []) if plan is not None else []
+        if not dims:
+            return None
+        blobs = [self._blob(r) for r in results]
+        if not blobs:
+            return 0.0
+        hit = 0
+        for dim in dims:
+            terms = _sub_terms(str(dim))
+            if any(_term_hit(b, t) for t in terms for b in blobs):
+                hit += 1
+        return hit / len(dims)
+
+    def _body_ratio(self, results: List[Any]) -> Optional[float]:
+        """尝试抓过正文的条目里，真的读到正文的比例。None 表示没抓过（不可判）。
+
+        只算 `body_status` 非空的：那些是**试过**抓的。没试过的不是"抓不到"，
+        混进分母会把"没尝试"读成"失败"。
+        `PARTIAL_TEXT` 不算到手——它是空壳（导航/水印/登录墙），
+        `body_fetch` 里就已判定不进判定器，这里不能又算一次满分。
+        """
+        tried = 0
+        ok = 0
+        for r in results:
+            st = str(_pick(r, 'body_status', '') or '')
+            if not st:
+                continue
+            tried += 1
+            if st == 'BODY_EXTRACTED':
+                ok += 1
+        if not tried:
+            return None
+        return ok / tried
+
     def _evaluate_coverage(self, plan: Any, results: List[Any]) -> float:
-        """
-        评估覆盖率（0-1）
+        """覆盖率（0-1）：只回答"覆盖到了没有"。
 
-        评估维度：
-        1. 维度覆盖（40%）：计划中的维度是否都有结果
-        2. 来源多样性（20%）：使用了多少种数据源
-        3. 结果数量（20%）：是否有足够的结果
-        4. 验证充分性（20%）：已验证结论占比（如有验证结果）
+        v6.152.0 重写。旧四分量见本版 CHANGELOG：三条管的是别的轴（条数/引擎数/
+        证据质量），一条在中文下恒为 0，合起来让中文调研的覆盖率永远卡在 0.2 上下、
+        永远够不到 0.75 阈值，于是"覆盖足够"这道停止条件从不生效。
         """
+        w_leaf = self.COVERAGE_WEIGHTS['leaf_evidence']
+        parts: List[Tuple[float, float]] = []
+        leaf = self._leaf_evidence_ratio(plan, results)
+        if leaf is not None:
+            parts.append((leaf, w_leaf))
+        else:
+            # 没有叶子树 → 退回维度覆盖（同一个权重位置）。
+            # **不许**因为判不了就给 0：那和"真的没覆盖"在数字上分不开，
+            # 而 dr-013 正是靠这一点暴露了它（覆盖率报 0.000，结果其实覆盖了两个维度之一）。
+            dim_ratio = self._dimension_ratio(plan, results)
+            if dim_ratio is not None:
+                parts.append((dim_ratio, w_leaf))
+        body = self._body_ratio(results)
+        if body is not None:
+            parts.append((body, self.COVERAGE_WEIGHTS['body']))
+        if not parts:
+            # 连维度都没有（plan=None 且没抓正文）：确实无法评估。
+            # 这个 0.0 是"没得判"，调用方要看 stop_reason 而不是这个数字。
+            return 0.0
+        wsum = sum(w for _, w in parts)
+        return sum(s * w for s, w in parts) / wsum
+
+    def _evaluate_coverage_legacy(self, plan: Any, results: List[Any]) -> float:
+        """旧四分量（保留供对照，不再被调用）。"""
         scores = []
-
-        # 1. 维度覆盖
         dimensions = getattr(plan, 'dimensions', []) if plan else []
         if dimensions:
             covered = 0
             for dim in dimensions:
-                # 检查结果中是否有覆盖该维度的内容
                 dim_keywords = dim.lower().split()
                 for result in results:
                     content = ''
@@ -353,17 +599,23 @@ class Reflector:
         gaps = []
 
         # 1. 维度覆盖空白
+        #
+        # v6.152.0：有计划树时整节跳过。维度是叶子的来源（一个维度生成一个叶子问题），
+        # 第 2 节已经按 ER 状态精确判过每个叶子；再按维度名单独判一遍，等于**用错判据
+        # 把同一个空子问题报第二次**（`dim.lower().split()` 对中文返回整串，永不命中，
+        # 于是每个维度每轮都报一条 high 假缺口）。没有叶子时才用切片词兜底。
         dimensions = getattr(plan, 'dimensions', []) if plan else []
+        if _leaf_nodes(getattr(plan, 'issue_tree', []) or []):
+            dimensions = []
         for dim in dimensions:
-            dim_keywords = dim.lower().split()
+            # 判据交给 _term_hit（它自己会拆子概念 + 中文 2-gram 兜底）。
+            # 旧代码在这里用 `dim.lower().split()`：中文返回整串、永不命中，
+            # 于是每个维度每轮一条 high 假缺口。
+            dim_keywords = _sub_terms(str(dim))
             covered = False
             for result in results:
-                content = ''
-                if hasattr(result, 'content'):
-                    content = (result.content or '').lower()
-                elif isinstance(result, dict):
-                    content = (result.get('content', '') or '').lower()
-                if any(kw in content for kw in dim_keywords):
+                blob = self._blob(result)
+                if any(_term_hit(blob, kw) for kw in dim_keywords):
                     covered = True
                     break
             if not covered:
@@ -375,18 +627,52 @@ class Reflector:
                     related_keywords=dim_keywords,
                 ))
 
-        # 2. 子问题覆盖空白
+        # 2. 子问题覆盖空白（v6.139：判据从「捞到几条」换成「相关几条 + 需求状态」）
+        #
+        # 改之前的实际行为：`findings_count` 全仓没有赋值语句（B1），恒 0，
+        # 于是每个叶子每轮都报"证据不足 0 条"——`--reflect-rounds N` 只是在
+        # 同一个假缺口上重算 N 次。单纯把计数补上也只解决一半：把"捞到 20 条"
+        # 当成"够回答了"，只会把「恒 0」换成「恒够」。
+        # 所以这里读的是 v6.139 的三档计数（attribution.py 写入），
+        # 优先按证据需求（ER）的满足状态判，老计划没有 ER 才退回计数。
         issue_tree = getattr(plan, 'issue_tree', []) if plan else []
-        for q in issue_tree:
-            if hasattr(q, 'question') and hasattr(q, 'findings_count'):
-                if q.findings_count < self.MIN_RESULTS_PER_QUESTION:
+        for q in _leaf_nodes(issue_tree):
+            reqs = list(getattr(q, 'evidence_requirements', []) or [])
+            retrieved = int(getattr(q, 'retrieved_count', 0) or 0)
+            relevant = int(getattr(q, 'relevant_count',
+                                  getattr(q, 'findings_count', 0)) or 0)
+            supported = getattr(q, 'supported_claim_count', None)
+            if reqs:
+                open_reqs = []
+                for r in reqs:
+                    st = _fulfill(r, retrieved, relevant, supported)
+                    if st != 'resolved':
+                        open_reqs.append((r, st))
+                if open_reqs:
+                    prio = ('high' if any(getattr(r, 'priority', '') == 'critical'
+                                          for r, _ in open_reqs) else 'medium')
+                    detail = '；'.join(
+                        f'{getattr(r, "requirement_id", "ER")}:{st}' for r, st in open_reqs[:3])
+                    notes = getattr(q, 'reflection_notes', None)
+                    if isinstance(notes, list):
+                        notes.append(f'需求未关闭（{detail}）')
                     gaps.append(CoverageGap(
                         dimension=q.question,
-                        reason=f'子问题 "{q.question}" 的证据不足（{q.findings_count} 条）',
+                        reason=(f'子问题 "{q.question}" 的证据需求未满足（{detail}）；'
+                                f'捞到 {retrieved} 条、其中相关 {relevant} 条'),
                         suggested_question=f'深入调研：{q.question}',
-                        priority='medium',
+                        priority=prio,
                         related_keywords=getattr(q, 'keywords', []),
                     ))
+            elif relevant < self.MIN_RESULTS_PER_QUESTION:
+                gaps.append(CoverageGap(
+                    dimension=q.question,
+                    reason=(f'子问题 "{q.question}" 的相关证据不足'
+                            f'（相关 {relevant} 条 / 捞到 {retrieved} 条）'),
+                    suggested_question=f'深入调研：{q.question}',
+                    priority='medium',
+                    related_keywords=getattr(q, 'keywords', []),
+                ))
 
         # 3. 单源结论（需要交叉验证）
         if verification_result:
@@ -408,8 +694,26 @@ class Reflector:
                     priority='high',
                 ))
 
-        # 5. 数据源类型空白
-        sources_used = set()
+        # 5. 数据源类型空白 —— v6.153.0：**不再产出缺口**
+        #
+        # 这里原先把「未使用学术数据源」「未使用社区数据源」当覆盖缺口报，
+        # 而 `_generate_drill_down_questions` 会把每条缺口变成 drill 子问题：
+        #   ① 自相矛盾：本次用的就是 bing-academic，它不在 academic_sources 里，
+        #      于是系统抱怨"未使用学术数据源"；
+        #   ② drill 打空：v6.149.1 实测补掉 4 项、新入账 26 条，相关结果还是
+        #      原来那 10 条、4 个空叶子照旧 —— 补的就是这些教条缺口。
+        # 它们不是"这个子问题没证据"，是"还能换个通道"，属于建议，不是缺口。
+
+        return gaps
+
+    # 通道类型：既用于建议措辞，也用于判"显式指定的通道算不算学术"
+    ACADEMIC_SOURCES = {'arxiv', 'paper-search', 'sciverse', 'openalex', 'crossref',
+                        'semantic-scholar', 's2', 'pubmed', 'dblp', 'bing-academic'}
+    COMMUNITY_SOURCES = {'agent-reach', 'last30days'}
+
+    @staticmethod
+    def _sources_used(results: List[Any]) -> Set[str]:
+        out: Set[str] = set()
         for result in results:
             source = ''
             if hasattr(result, 'source'):
@@ -417,31 +721,8 @@ class Reflector:
             elif isinstance(result, dict):
                 source = result.get('source', '')
             if source:
-                sources_used.add(source)
-
-        # 检查是否缺少学术源
-        academic_sources = {'arxiv', 'paper-search', 'sciverse'}
-        if not (sources_used & academic_sources):
-            gaps.append(CoverageGap(
-                dimension='学术文献',
-                reason='未使用学术数据源，可能遗漏重要研究',
-                suggested_question='搜索相关学术论文和研究',
-                priority='medium',
-                related_keywords=['论文', 'paper', 'research'],
-            ))
-
-        # 检查是否缺少社区源
-        community_sources = {'agent-reach', 'last30days'}
-        if not (sources_used & community_sources):
-            gaps.append(CoverageGap(
-                dimension='社区讨论',
-                reason='未使用社区数据源，可能遗漏真实使用案例',
-                suggested_question='搜索社区讨论和真实使用案例',
-                priority='low',
-                related_keywords=['reddit', '讨论', 'discussion'],
-            ))
-
-        return gaps
+                out.add(str(source))
+        return out
 
     # ------------------------------------------------------------
     # Drill-down 问题生成
@@ -571,6 +852,7 @@ class Reflector:
         verified_count: int,
         single_count: int,
         contradiction_count: int,
+        results: Optional[List[Any]] = None,   # v6.153.0：判通道建议用
     ) -> List[str]:
         """生成改进建议"""
         suggestions = []
@@ -591,6 +873,14 @@ class Reflector:
             suggestions.append(f'优先补充：{", ".join(g.dimension for g in high_gaps[:3])}')
         if medium_gaps:
             suggestions.append(f'建议补充：{", ".join(g.dimension for g in medium_gaps[:3])}')
+
+        # v6.153.0：通道类建议挪到这里（原来当缺口报，会变成 drill 子问题去打空）
+        used = self._sources_used(results) if results is not None else set()
+        if used and not (used & self.ACADEMIC_SOURCES):
+            suggestions.append('未使用学术通道（arxiv/openalex/bing-academic 等）；'
+                               '政策法规类可不必，技术类建议补一次')
+        if used and not (used & self.COMMUNITY_SOURCES):
+            suggestions.append('未使用社区通道（reddit/HN 等）；需要真实使用体验时再补')
 
         return suggestions
 

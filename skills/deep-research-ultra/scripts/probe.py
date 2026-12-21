@@ -68,6 +68,9 @@ PROBE_QUERIES: Dict[str, str] = {
     'duckduckgo': 'python',
     'baidu-html': 'python',
     'bing-html': 'python',
+    # v6.145：学术端点。它和 bing-html 不共用限流桶（同域不同端点），故不进 ENGINE_FAMILY
+    # 必须给多词中文：这个端点在单词/英文泛词上回的是必应自己的实体卡（`/academic/profile?id=…`，已按站内页过滤），探针会误报 0 条
+    'bing-academic': '技术转移 政策',
     'searxng': 'python',
 }
 

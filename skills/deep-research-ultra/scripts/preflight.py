@@ -252,6 +252,81 @@ PROVENANCE = {
     # 包内那份由 package_release.py 的「包内验证 + 安装布局验证」跑出来。
     # 两个入口都要跑几分钟到十几分钟，所以这道门只核对脚本在库，不每跑一次门就跑一次包。
     "v6.136.0": [SCRIPTS / "sync_test_counts.py", SCRIPTS / "package_release.py"],
+    # v6.138 的数字就是**基准尺自己的输出**（2/8 通过、case_pass_rate 0.250、
+    # A2/A3/A4 各 0 issue 0 warning），复算入口是 bench_metrics.py ——
+    # 全离线、秒级、结果确定，跑一次就是一次复核。
+    "v6.138.0": [SCRIPTS / "bench_metrics.py"],
+    # v6.139 的数字是**同一个基准尺第二次的输出**（3/9 通过、case_pass_rate 0.333、
+    # A9 实测 捞到 21 / 相关 1 / 判不了 0 / 未归属 0），复算入口仍是
+    # bench_metrics.py —— 一趟跑完就是一个案例一行、三档数全打出来。
+    # 登记两次的理由同 v6.95/v6.96：按版本段核对，「这版没登记新东西」不是豁免理由。
+    "v6.139.0": [SCRIPTS / "bench_metrics.py"],
+    # v6.140 有两组数字，两组都可复算：
+    # ①基准尺（7/10 通过、case_pass_rate 0.700、A1/A2/A3/A6/A10 全绿）→ bench_metrics.py
+    # ②数字门在真实报告上的判红率（32/2248 = 1.4%）→ 直接对
+    #   benchmarks/linux-ops/run-*/report.md 跑 validate_report.py --json，
+    #   读 stats.numbers_unmatched / numbers_checked 即可，不需要额外脚本。
+    "v6.140.0": [SCRIPTS / "bench_metrics.py"],
+    # v6.141 的数字全部出自两个脚本自己：run_state.py 的 `--state <dir>` 打一行
+    # 摘要（查询 / 尝试 / 结果 / 轮次 / 失败 / 用时 / 任务状态分布），碰到"引擎没取
+    # 到数据"时的停止原因也在这行里；fanout.py 的任务表与覆盖率矩阵是纯函数输出
+    # （额度、截断条数、逐叶子命中数），不联网也能复算。所以复算入口就是这两个脚本，
+    # 不需要重跑联网检索：账本与任务表都可从磁盘或计划重放。
+    "v6.141.0": [SCRIPTS / "run_state.py", SCRIPTS / "fanout.py"],
+    # v6.142 的数字出自两处：①三类缺口的判据与清单（A/B/C 计数、每类每轮 ≤2 条、
+    # 停因六种）是 drill.py 的纯函数，`python -c "import drill; ..."` 或跑
+    # tests/test_v6141_drill.py 即可复算，不联网；②账本口径（每条 claim 的独立
+    # 注册域）由 ledger.py 的 domains_by_claim 给，`--state` 之外不需要新脚本。
+    # "越补越坏"（B 从 10 涨到 20）这次实际发生并被 regressions() 拦住，它的
+    # 复算方式是同一份 gaps.json 里的 gaps_before/gaps_after/regressed 三个字段。
+    "v6.142.0": [SCRIPTS / "drill.py", SCRIPTS / "fanout.py"],
+    # v6.143 的数字出自两处：①基准 7/10 → 9/10 的 A4/A5 转 pass 由 bench_metrics.py
+    # 复算（全离线、秒级，`--assert-no-regression` 就是回归门）；②三色计数与
+    # "缺什么证据"由 evidence_grade.grade_all 复算（纯函数，喂 claims+sources 即可），
+    # 34 项测试钉住四档判据的正反例。两处都不联网。
+    "v6.143.0": [SCRIPTS / "bench_metrics.py", SCRIPTS / "evidence_grade.py"],
+    # v6.144：查询扩展三轴与盲区扫描改的是"搜什么"，基准的 A8/A11 直接量它。
+    # A11 的六条变体由 expand.py 复算（纯函数、无网络），A8 的"补进几条候选"
+    # 由 discovery.py 复算（清单式扫描，确定性）。
+    "v6.144.0": [SCRIPTS / "bench_metrics.py", SCRIPTS / "discovery.py",
+                 SCRIPTS / "expand.py"],
+    # v6.145：通道保真。判定本体是 q_fidelity.py（纯函数、离线），新通道在
+    # engines/fallback.py。复核方式：q_fidelity.assess() 喂结果集即可，或整跑一次看
+    # stderr 的「🔬 检索保真」与产出里的 query_fidelity。
+    "v6.145.0": [SCRIPTS / "q_fidelity.py", SCRIPTS / "engines" / "fallback.py",
+                   SCRIPTS / "bench_metrics.py"],
+"v6.146.0": [SCRIPTS / "rescue.py", SCRIPTS / "research.py",
+                   SCRIPTS / "bench_metrics.py"],
+	# v6.147.0：中文词项边界。**不新增复算脚本是刻意的** —— 2×2 的八个数字
+	# （E00/E01/E10/E11 与三个效应）全部可由 `score._score_relevance()` 在冻结夹具
+	# `benchmarks/incidents/2026-12-15-policy-subsidy/candidates.json` 上重算：
+	# 读 candidates，逐条喂 `snippet`（→当 E01）与 `bodies/*.txt`（→当 E11），配对取均值。
+	# 已实测「真函数输出 = 离线预测」0 条不一致，再包一层脚本只是给同一件事造第二个入口。
+	"v6.147.0": [SCRIPTS / "score.py"],
+    "v6.148.0": [SCRIPTS / "body_fetch.py", SCRIPTS / "score.py"],
+    "v6.148.1": [SCRIPTS / "engines" / "fallback.py"],
+    "v6.148.2": [SCRIPTS / "body_fetch.py"],
+    "v6.149.0": [SCRIPTS / "pdf_text.py", SCRIPTS / "body_fetch.py"],
+    "v6.149.1": [SCRIPTS / "attribution.py", SCRIPTS / "plan.py",
+                 SCRIPTS / "reflect.py"],
+    "v6.150.0": [SCRIPTS / "plan.py"],
+    # v6.151~154：同一轮的四个台阶，改动的文件不同，所以分开列——
+    # PROVENANCE 的用途是"这个版本号的数字能在哪些文件里复核"，合并会失去追溯价值。
+    "v6.151.0": [SCRIPTS / "attribution.py", SCRIPTS / "research.py"],
+    "v6.152.0": [SCRIPTS / "reflect.py"],
+    "v6.153.0": [SCRIPTS / "plan.py", SCRIPTS / "reflect.py"],
+    "v6.154.0": [SCRIPTS / "plan.py"],
+    "v6.155.0": [SCRIPTS / "attribution.py", SCRIPTS / "reflect.py"],
+    "v6.156.0": [SCRIPTS / "body_fetch.py", SCRIPTS / "reflect.py",
+                 SCRIPTS / "research.py"],
+    "v6.157.2": [SCRIPTS / "ledger.py",
+                SCRIPTS / "tests" / "test_v6160_publisher_etld.py"],
+    "v6.157.1": [SCRIPTS / "body_fetch.py",
+                SCRIPTS / "tests" / "test_v6159_nav_run_strip.py"],
+    "v6.157.0": [SCRIPTS / "engines" / "fallback.py", SCRIPTS / "provenance.py",
+                SCRIPTS / "tests" / "test_v6158_ugc_egress.py"],
+    "v6.156.1": [SCRIPTS / "scan_corpus_secrets.py",
+                 REPO / "run_all_tests.py"],
 }
 
 # 豁免：同样是实测数字，但**不需要**分析脚本 —— 必须在代码里写清理由，
@@ -830,6 +905,12 @@ def check_metadata() -> bool:
             nums = re.findall(r"\d+", str(v))
             return int(nums[1]) if len(nums) > 1 else -1
         gap = mid(latest) - mid(declared)
+        if gap <= 0:
+            # v6.143：声明追平后不该再挂着"差 N 个中版本"的提示——那段话是给
+            # 落后情形写的，对齐了还打一遍等于把"已处理"的旧事当新警告。
+            print("  [OK  ] evals.json 声明 version=%s（last_updated=%s）与 "
+                  "CHANGELOG 最新 %s 已对齐" % (declared, declared_at, latest))
+            return ok
         print("  [ -- ] evals.json 声明 version=%s（last_updated=%s），"
               "CHANGELOG 最新 %s" % (declared, declared_at, latest))
         print("         差 %s 个中版本。**不判红**：声明落后不等于声明说谎，"

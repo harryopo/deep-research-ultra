@@ -11,3 +11,6 @@ dist/
 # 本机MCP 运行时配置（setup-mcp.sh 生成，按机器不同）
 .mcp.json
 .mimosa/
+
+# 测试运行残留（tests_*.log 为 run_all_tests.py 落盘的 stdout 转存，非交付物）
+tests_*.log

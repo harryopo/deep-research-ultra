@@ -31,9 +31,15 @@ REPO = Path(__file__).resolve().parents[4]
 
 
 def test_repo_is_clean_now():
-    # 这条测的是「跟踪文件里没有凭据形态」，前提是有 .git —— 包里没有，
-    # 那样脚本会如实退 2（没检查），这里就该跳过而不是判失败。
-    if not (REPO / ".git").exists():
+    # 这条测的是「跟踪文件里没有凭据形态」，真实前提是 **git 可调**（扫的是
+    # `git ls-files` 的清单），不是 `.git` 目录在不在。v6.156.1 前的判据是后者，
+    # 于是「有 .git、没 PATH 里的 git」时会红 —— 红的原因不是仓库有凭据，是测试
+    # 问错了问题。本机正是这个状态：git 在 C:\\Program Files\\Git\\cmd\\，
+    # 不在 PATH，用 DRUX_GIT 指过去就能真扫。
+    import shutil as _sh
+    if _sh.which(SCS._git_exe()) is None:
+        if (REPO / ".git").exists():
+            pytest.skip("有 .git 但 git 不可调（设 DRUX_GIT 指到 git 全路径可让本测试真跑）")
         pytest.skip("需要 git 检出（扫的是跟踪文件清单）；包里没有 .git")
     r = subprocess.run([sys.executable, "-X", "utf8", str(SCRIPT)],
                        cwd=str(REPO), capture_output=True, text=True,
@@ -81,3 +87,27 @@ def test_non_git_dir_says_not_checked():
                            encoding="utf-8", errors="replace", timeout=120)
     assert r.returncode == 2, "非 git 目录应退 2（未检查），实际 %d" % r.returncode
     assert "没检查" in (r.stdout or ""), r.stdout
+
+
+def test_git_missing_also_says_not_checked(monkeypatch):
+    """git 不在 PATH 时必须走同一条降级分支，而不是抛 FileNotFoundError。
+
+    v6.156.1 修：`subprocess.run(["git", ...])` 抛 OSError 时原本会直接崩，
+    写好的 (None, None) 降级路径永远走不到。这条用 monkeypatch 模拟「机器上
+    没有 git」——本机正是这个状态（git 在 C:\\Program Files\\Git\\cmd\\，
+    不在 PATH），所以它同时也是真实环境的回归。
+    """
+    def boom(*a, **kw):
+        raise FileNotFoundError(2, "系统找不到指定的文件。")
+
+    monkeypatch.setattr(SCS.subprocess, "run", boom)
+    root, files = SCS.tracked_files()
+    assert root is None and files is None
+
+
+def test_git_exe_respects_env(monkeypatch):
+    """DRUX_GIT 能指定 git 全路径 —— 否则本机的凭据门永远只是「没检查」。"""
+    monkeypatch.setenv("DRUX_GIT", r"C:\Program Files\Git\cmd\git.exe")
+    assert SCS._git_exe() == r"C:\Program Files\Git\cmd\git.exe"
+    monkeypatch.delenv("DRUX_GIT", raising=False)
+    assert SCS._git_exe() == "git"

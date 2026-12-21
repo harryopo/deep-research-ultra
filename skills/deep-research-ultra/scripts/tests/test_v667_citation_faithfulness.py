@@ -28,6 +28,8 @@ v6.62 堵住了"没有账本"（不给 `--ledger` 判未通过、拒绝盖章）
 ## 本测试钉住的东西
 
 1. **攻击样本必须真的穿过校验门**——防的是有人把实验结论写反；
+   注意 v6.140 起"编数字"这一路已被校验 2e 拦住，所以穿门样本改成
+   "数字都对得上、语义仍相反"的版本，见 `test_the_attack_really_passes_the_quality_gate`；
 2. **自查工具必须抓到那个攻击**——否则工具是装饰；
 3. **正样本不许误报**——同一份 claim 被正确引用时必须干净；
 4. **边界写进文档**——SKILL.md 与体检报告都要说明"校验门不保证语义忠实"。
@@ -108,20 +110,42 @@ def env(tmp_path):
 def test_the_attack_really_passes_the_quality_gate(env, tmp_path):
     """这是本次实验的核心事实：语义相反的报告能过门、能盖章。
 
-    如果哪天这条红了，说明校验门加严了——那好事，但本测试的
-    前提描述需要同步更新（不要默默让它变绿）。
+    **v6.140 起要分开看两件事**：这份攻击样本里的 62% / 40% 是凭空写的数字，
+    现在会被校验 2e（L2 数字门）拦住——那是另一种错误（无源数字），
+    不是本条要证明的东西。所以这里换成一个"数字都对得上、语义仍相反"的版本：
+    85% 就在 claim 里，报告却说"框架 B 召回率 85%、高于框架 A"。
+    语义层面的矛盾仍是 v6.143 的靶子，本测试继续钉住"它现在确实能过门"。
     """
-    r = validate_report(ATTACK, ledger_dir=env)
+    semantic_only = (ATTACK
+                     .replace('框架 B 的召回率仅 62%，且单次查询成本高出 40% [1]。',
+                              '框架 B 的召回率 85%，高于框架 A [1]。')
+                     .replace('排除框架 B：召回率仅 62% [1]。',
+                              '排除框架 B：召回率 85% [1]。')
+                     .replace('框架 B 的成本高出 40% [1]。',
+                              '框架 B 的成本高于框架 A [1]。'))
+    r = validate_report(semantic_only, ledger_dir=env)
     assert r.passed, (
-        f'攻击样本现在被拦住了（好事）：{r.issues}——'
+        f'语义相反的报告现在被拦住了（好事）：{r.issues}——'
         '本文件的 docstring 与体检报告需要同步更新')
     assert not r.issues, r.issues
     # 而且它拿得到防伪戳
     report = tmp_path / 'report.md'
-    report.write_text(ATTACK, encoding='utf-8')
+    report.write_text(semantic_only, encoding='utf-8')
     line = write_stamp(str(report), env, r.stats)
     assert 'drux:validated' in line
     assert line in report.read_text(encoding='utf-8')
+
+
+def test_the_attack_with_made_up_numbers_is_blocked_since_v6140(env):
+    """v6.140 补的那一半：语义判不了，但**数字能不能在证据里找到**是确定性可判的。
+
+    62% / 40% 在账本里根本没有，过去同样过门盖章；现在按校验 2e 判红。
+    这不是"语义忠实"，别把它当成交叉验证——它只保证论据里的数值有出处。
+    """
+    r = validate_report(ATTACK, ledger_dir=env)
+    assert not r.passed
+    assert any('62' in i or '40' in i for i in r.issues), r.issues
+    assert r.stats['numbers_unmatched'] >= 2
 
 
 def test_honest_report_also_passes(env):

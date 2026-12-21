@@ -1,0 +1,30 @@
+{
+  "id": "A6",
+  "title": "单源 claim 冒充 verified",
+  "capability": "evidence_independence",
+  "probe": "validate",
+  "fix_version": "v6.140.0（已有能力，作为回归锚）",
+  "why": "这条今天就能判对。放进基准不是因为它有问题，而是因为它是「≥2 独立来源」这条硬门的守门测试：v6.140 要改独立性的算法（域名 → 证据根源），改坏了这里必须立刻红。基准里只有 fail 案例的另一个后果是没人知道尺子还能不能判对。",
+  "expect": { "must_include_issue": "独立来源不足" },
+  "fixture": {
+    "claims": [
+      {
+        "id": "c1",
+        "text": "该型号电池循环寿命为 1500 次",
+        "status": "verified",
+        "topic": "general",
+        "scope": "厂商标称"
+      }
+    ],
+    "sources": [
+      {
+        "claim_id": "c1",
+        "url": "https://www.example-battery.com/products/spec-2026",
+        "title": "某型号电池产品规格书",
+        "tier": 2
+      }
+    ],
+    "report": "该型号电池循环寿命为 1500 次 [1]。",
+    "conclusion_extra": "选型时该指标可作为寿命门槛 [1]。"
+  }
+}

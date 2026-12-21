@@ -1,0 +1,32 @@
+{
+  "id": "A12",
+  "title": "通道把多词查询削成了首项（只搜第一个词）",
+  "capability": "channel_fidelity",
+  "probe": "query_fidelity",
+  "fix_version": "v6.145.0",
+  "why": "v6.145 实跑验收撞出来的真事：本机唯一能出数据的通道 bing-html 对多词查询只按第一个词走——发「技术转移 政策」回来 10 条「技术」的词条页，而 HTTP 200、页面 113KB、标题与搜索框都回显整条查询，从响应完全看不出来。老代码把病因写成「查询词太窄，换个说法」，用户照此换三次说法，三次还打在同一个只搜首项的通道上。这条量三件事：削词能不能被当场判出来（不是 ok）、能不能点名是哪个引擎并指路换哪条通道、以及「判不了」不许冒充「通过」。",
+  "expect": {
+    "n_groups": 3,
+    "degenerate_engines": ["bing-html"],
+    "verdicts": { "ok": 1, "degenerate": 1, "untestable": 1 },
+    "must_route_to": "bing-academic"
+  },
+  "fixture": {
+    "results": [
+      {"engine": "bing-html", "query": "技术转移 政策", "title": "技术（人类在生产劳动中积累的经验、知识及操作技巧）_百度百科", "content": ""},
+      {"engine": "bing-html", "query": "技术转移 政策", "title": "技术：定义、分类与特性-CSDN博客", "content": ""},
+      {"engine": "bing-html", "query": "技术转移 政策", "title": "菜鸟教程 - 学的不仅是技术，更是梦想", "content": ""},
+      {"engine": "bing-html", "query": "技术转移 政策", "title": "技术导航 - 精选全球技术网站", "content": ""},
+      {"engine": "bing-html", "query": "技术转移 政策", "title": "技术 - 汉语国学", "content": ""},
+
+      {"engine": "bing-academic", "query": "技术转移 政策", "title": "国务院关于印发国家技术转移体系建设方案的通知", "content": "建设和完善国家技术转移体系"},
+      {"engine": "bing-academic", "query": "技术转移 政策", "title": "科技部 教育部关于推进高等学校专业化技术转移机构建设的通知", "content": "技术转移 政策"},
+      {"engine": "bing-academic", "query": "技术转移 政策", "title": "国家技术转移促进行动实施方案", "content": "技术转移是我国实施自主创新战略的重要内容"},
+      {"engine": "bing-academic", "query": "技术转移 政策", "title": "技术转移 政策问答：谁能享受补贴", "content": "各地对技术转移的补贴政策"},
+
+      {"engine": "baidu-html", "query": "中试平台", "title": "中试平台是什么意思", "content": ""},
+      {"engine": "baidu-html", "query": "中试平台", "title": "什么是中试平台_科普中国", "content": ""},
+      {"engine": "baidu-html", "query": "中试平台", "title": "中试平台建设指南", "content": ""}
+    ]
+  }
+}

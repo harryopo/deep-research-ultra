@@ -1,0 +1,302 @@
+{
+ "query": "技术转移 政策 中试平台 补贴",
+ "layers": {
+  "candidates": 20,
+  "body_extracted": 7,
+  "fetch_failed": 3,
+  "topic_relevant_ER02": 10,
+  "supporting_ER02_ge_partial": 6,
+  "independent_roots_with_support": 5,
+  "system_passed_before": 1,
+  "system_passed_after": 8,
+  "system_passed_and_supporting": 4,
+  "independent_roots_covered_after": 4
+ },
+ "before": {
+  "tag": "修前（E00，摘要×旧切分）",
+  "n_pass": 1,
+  "pass_docs": [
+   "D12"
+  ],
+  "pass_with_support": 1,
+  "precision_at_pass_set_ge_partial": 1.0,
+  "recall_ge_partial": 0.167,
+  "direct_total": 5,
+  "direct_hit": 0,
+  "direct_recall": 0.0,
+  "direct_missed": [
+   "D14",
+   "D17",
+   "D18",
+   "D19",
+   "D20"
+  ]
+ },
+ "after": {
+  "tag": "修后（E11/E01，正文或摘要×新切分）",
+  "n_pass": 8,
+  "pass_docs": [
+   "D10",
+   "D12",
+   "D13",
+   "D14",
+   "D15",
+   "D16",
+   "D17",
+   "D18"
+  ],
+  "pass_with_support": 4,
+  "precision_at_pass_set_ge_partial": 0.5,
+  "recall_ge_partial": 0.667,
+  "direct_total": 5,
+  "direct_hit": 3,
+  "direct_recall": 0.6,
+  "direct_missed": [
+   "D19",
+   "D20"
+  ]
+ },
+ "rows": [
+  {
+   "doc": "D01",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "snippet",
+   "rel_before": 29.1,
+   "rel_after": 32.5,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D02",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "title",
+   "rel_before": 34.5,
+   "rel_after": 40.0,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D03",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "snippet",
+   "rel_before": 30.0,
+   "rel_after": 33.8,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D04",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "title",
+   "rel_before": 27.3,
+   "rel_after": 30.0,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D05",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "background",
+   "dup_of": null,
+   "basis": "snippet",
+   "rel_before": 32.7,
+   "rel_after": 37.5,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D06",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "title",
+   "rel_before": 34.5,
+   "rel_after": 40.0,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D07",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "background",
+   "dup_of": null,
+   "basis": "snippet",
+   "rel_before": 32.7,
+   "rel_after": 37.5,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D08",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "title",
+   "rel_before": 27.3,
+   "rel_after": 30.0,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D09",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "title",
+   "rel_before": 27.3,
+   "rel_after": 30.0,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D10",
+   "engine": "openalex",
+   "body_status": "ABSTRACT_ONLY",
+   "support": "none",
+   "dup_of": null,
+   "basis": "title",
+   "rel_before": 47.3,
+   "rel_after": 57.5,
+   "pass_before": false,
+   "pass_after": true
+  },
+  {
+   "doc": "D11",
+   "engine": "bing-academic",
+   "body_status": "FETCH_FAILED",
+   "support": "uncertain",
+   "dup_of": null,
+   "basis": "snippet",
+   "rel_before": 38.2,
+   "rel_after": 45.0,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D12",
+   "engine": "bing-academic",
+   "body_status": "FETCH_FAILED",
+   "support": "partial",
+   "dup_of": null,
+   "basis": "snippet",
+   "rel_before": 59.1,
+   "rel_after": 73.8,
+   "pass_before": true,
+   "pass_after": true
+  },
+  {
+   "doc": "D13",
+   "engine": "bing-academic",
+   "body_status": "FETCH_FAILED",
+   "support": "uncertain",
+   "dup_of": null,
+   "basis": "snippet",
+   "rel_before": 41.8,
+   "rel_after": 50.0,
+   "pass_before": false,
+   "pass_after": true
+  },
+  {
+   "doc": "D14",
+   "engine": "bing-academic",
+   "body_status": "BODY_EXTRACTED",
+   "support": "direct",
+   "dup_of": null,
+   "basis": "body",
+   "rel_before": 38.2,
+   "rel_after": 52.5,
+   "pass_before": false,
+   "pass_after": true
+  },
+  {
+   "doc": "D15",
+   "engine": "bing-academic",
+   "body_status": "BODY_EXTRACTED",
+   "support": "background",
+   "dup_of": null,
+   "basis": "body",
+   "rel_before": 33.6,
+   "rel_after": 57.5,
+   "pass_before": false,
+   "pass_after": true
+  },
+  {
+   "doc": "D16",
+   "engine": "bing-academic",
+   "body_status": "BODY_EXTRACTED",
+   "support": "background",
+   "dup_of": null,
+   "basis": "body",
+   "rel_before": 44.5,
+   "rel_after": 61.2,
+   "pass_before": false,
+   "pass_after": true
+  },
+  {
+   "doc": "D17",
+   "engine": "bing-academic",
+   "body_status": "BODY_EXTRACTED",
+   "support": "direct",
+   "dup_of": null,
+   "basis": "body",
+   "rel_before": 41.8,
+   "rel_after": 61.2,
+   "pass_before": false,
+   "pass_after": true
+  },
+  {
+   "doc": "D18",
+   "engine": "bing-academic",
+   "body_status": "BODY_EXTRACTED",
+   "support": "direct",
+   "dup_of": null,
+   "basis": "body",
+   "rel_before": 35.5,
+   "rel_after": 56.2,
+   "pass_before": false,
+   "pass_after": true
+  },
+  {
+   "doc": "D19",
+   "engine": "bing-academic",
+   "body_status": "BODY_EXTRACTED",
+   "support": "direct",
+   "dup_of": null,
+   "basis": "body",
+   "rel_before": 34.5,
+   "rel_after": 47.5,
+   "pass_before": false,
+   "pass_after": false
+  },
+  {
+   "doc": "D20",
+   "engine": "bing-academic",
+   "body_status": "BODY_EXTRACTED",
+   "support": "direct",
+   "dup_of": "D18",
+   "basis": "body",
+   "rel_before": 27.3,
+   "rel_after": 45.0,
+   "pass_before": false,
+   "pass_after": false
+  }
+ ],
+ "note": "分数是 CRAAP.relevance（标题覆盖×50+正文覆盖×30+标题长度×20），标注是人工对「补多少」这一需求的证据支持判断，两者互相独立。"
+}

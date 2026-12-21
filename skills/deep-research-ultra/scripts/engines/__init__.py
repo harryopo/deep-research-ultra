@@ -55,7 +55,8 @@ from .cn_sources import (
 from .builtin import WebSearchEngine, WebFetchEngine
 from .crawl4ai_engine import Crawl4aiEngine, LayeredCrawler
 from .platform_engines import GiteeEngine, ModelScopeEngine  # v6.1：国内开源平台
-from .fallback import DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine, SearXNGEngine
+from .fallback import (DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine,
+                       BingAcademicHtmlEngine, SearXNGEngine)
 
 __all__ = [
     # 基类
@@ -87,5 +88,7 @@ __all__ = [
     # Layer 2: 国内开源平台（v6.1 新增）
     "GiteeEngine", "ModelScopeEngine",
     # Layer 4: 降级
-    "DuckDuckGoEngine", "BaiduHtmlEngine", "BingHtmlEngine", "SearXNGEngine",
+    "DuckDuckGoEngine", "BaiduHtmlEngine", "BingHtmlEngine",
+    "BingAcademicHtmlEngine",   # v6.145：本机唯一尊重整条查询的免 key 通道
+    "SearXNGEngine",
 ]

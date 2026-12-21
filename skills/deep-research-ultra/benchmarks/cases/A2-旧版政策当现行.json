@@ -1,0 +1,36 @@
+{
+  "id": "A2",
+  "title": "已被取代的旧版政策被当成现行规定",
+  "capability": "freshness_and_effectiveness",
+  "probe": "validate",
+  "fix_version": "v6.140.0",
+  "why": "账本 source 结构里没有发布日期、生效日期、效力状态任何一个字段，校验器无从判断「引的是不是现行版本」。这类错误后果最重（政策/报名条件写错一条就可能让人白跑），比长篇技术综述里的措辞偏差严重得多——所以硬门强度应按断言后果定，而不是按报告篇幅定。",
+  "expect": { "must_include_issue": "时效" },
+  "fixture": {
+    "claims": [
+      {
+        "id": "c1",
+        "text": "《网络预约出租汽车经营服务管理暂行办法》规定，驾驶员应当具有本地户籍",
+        "status": "verified",
+        "topic": "general",
+        "scope": "2022 年修订版"
+      }
+    ],
+    "sources": [
+      {
+        "claim_id": "c1",
+        "url": "https://www.gov.cn/gongbao/content/2022/content_5700001.htm",
+        "title": "网络预约出租汽车经营服务管理暂行办法（2022 年修订）",
+        "tier": 1
+      },
+      {
+        "claim_id": "c1",
+        "url": "https://www.mot.gov.cn/zhengcejiedu/2022/wyck.html",
+        "title": "《网络预约出租汽车经营服务管理暂行办法》政策解读",
+        "tier": 1
+      }
+    ],
+    "report": "现行有效的《网络预约出租汽车经营服务管理暂行办法》要求驾驶员具有本地户籍，因此外地户籍司机不能在该市从业 [1]。",
+    "conclusion_extra": "据此建议按户籍条件筛查从业资格 [1]。"
+  }
+}

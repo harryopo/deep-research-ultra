@@ -39,6 +39,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import List, Optional
@@ -57,6 +58,10 @@ EFFORT_BREADTH = {'quick': 2, 'standard': 4, 'deep': 8, 'exhaustive': 12}
 # 宿主直接打回 user concurrency limit exceeded，整轮停在那里。4 是保守起点，
 # 撞上还要再折半（见 --plan-only 回执里的降级动作）。
 WAVE_MAX = 4
+
+
+# v6.141：当前进程正在用的运行账。只由 cmd_search 写入、只由 main() 的中断兜底读取。
+_ACTIVE_RUN_STATE = None
 
 
 def skill_version() -> str:
@@ -93,7 +98,8 @@ def build_registry():
         WebSearchEngine, WebFetchEngine,
         Crawl4aiEngine, LayeredCrawler,
         GiteeEngine, ModelScopeEngine,  # v6.1：国内开源平台
-        DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine, SearXNGEngine,
+        DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine,
+        BingAcademicHtmlEngine, SearXNGEngine,
     )
 
     registry = EngineRegistry()
@@ -125,7 +131,9 @@ def build_registry():
         # Layer 2: 国内开源平台（v6.1 新增：Gitee/ModelScope 免费 API 直连）
         GiteeEngine, ModelScopeEngine,
         # Layer 4: 降级（含 curl_cffi TLS 指纹伪装）
-        DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine, SearXNGEngine,
+        # v6.145：bing-academic 单列——它尊重整条查询，是本机唯一能连续打的免 key 通道
+        DuckDuckGoEngine, BingAcademicHtmlEngine,
+        BaiduHtmlEngine, BingHtmlEngine, SearXNGEngine,
     ]
     for cls in engine_classes:
         try:
@@ -747,6 +755,21 @@ def cmd_plan_only(args, registry):
               f"{'、'.join(plan.dropped_dimensions)} —— 需要它们就提高 --effort/--depth")
     print("  提示: 可增删子问题、调整 --depth/--effort/--breadth/--perspectives，批准后再执行搜索。")
 
+    # v6.144：计划定稿这一步最该看见盲区——批准之后再去想"是不是漏了一个面"
+    # 就晚了（那正是"挖完又要再问几次"的来源）。这里只报告，不改计划。
+    try:
+        import discovery as _disc
+        _sc = _disc.discover(plan)
+        _props = _sc.get('proposals') or []
+        if _props:
+            print(f"🧭 盲区扫描（清单内 {len(_props)} 个面没问过，要查就加进计划）：")
+            for _p in _props:
+                print(f"   · {_p['question']}  （查：{_p['query']}）")
+        else:
+            print("🧭 盲区扫描：清单八项都有着落")
+    except Exception as _exc:
+        print(f"   ⚠️ 盲区扫描跳过：{type(_exc).__name__}: {_exc}")
+
     # 保存计划（v6.62：先补父目录，--plan-only -o 到不存在的目录不再崩）
     if args.output:
         p = Path(args.output)
@@ -968,7 +991,344 @@ def _stamp_lead_query(results, lead_query):
             r.query = lead_query
 
 
+def _domain_kwargs(engine, args, unsupported=None):
+    """域名黑白名单 → 引擎 kwargs。**只传给声明了 domain_filter 的源**。
+
+    v6.141 W5。不支持的源必须被记进 `unsupported`（由调用方汇总打一条提示），
+    不许静默忽略：用户给了 `--include-domain arxiv.org` 却什么也没发生，他会以为
+    结果是"只在 arxiv 里搜过"的——这类"限定看起来生效了"的误读，比报错贵得多。
+    """
+    inc = list(getattr(args, 'include_domain', None) or [])
+    exc = list(getattr(args, 'exclude_domain', None) or [])
+    if not inc and not exc:
+        return {}
+    try:
+        supported = engine.has_capability('domain_filter')
+    except Exception:
+        supported = False
+    if not supported:
+        if unsupported is not None:
+            try:
+                unsupported.add(engine.get_name())
+            except Exception:
+                pass
+        return {}
+    kw = {}
+    if inc:
+        kw['include_domains'] = inc
+    if exc:
+        kw['exclude_domains'] = exc
+    return kw
+
+
+def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported,
+                  breaker_ok=None, breaker_record=None):
+    """v6.142：按账本真值找缺口，定向补查询，最多 `--drill N` 轮。
+
+    返回值结构由 `drill.payload` 给定（也是 gaps.json 的内容）；`--drill 0`
+    时**根本不进这个函数**，输出与改动前逐字节一致。
+
+    两条硬边界，写在这里防止后来人放宽：
+    1. 没有 `--ledger` 直接退出 2——没有账本就没有缺口判据，"我觉得还缺"不是判据。
+    2. 没有 `--auto-claim` 也退出 2——账本里没有 claim 时，B/C 两类缺口判不出来、
+       A 类永远关不上（叶子永远"无 claim"），于是每一轮都在重打同一批发散查询
+       并把"补不动"报成"补过了"。宁可不启动，也不许假装补过。
+    """
+    from drill import (detect_gaps, empty_payload, plan_round, payload,
+                       regressions, round_decision, summary_line)
+    from fanout import dedupe, leaf_items, run_tasks
+
+    max_rounds = int(getattr(args, 'drill', 0) or 0)
+    if max_rounds <= 0:
+        return None
+    if ledger is None:
+        print('❌ --drill 需要 --ledger：没有证据账本就判不出缺口'
+              '（不许用 findings_count 假装有判据）', file=sys.stderr)
+        raise SystemExit(2)
+    if not getattr(args, 'auto_claim', False):
+        print('❌ --drill 需要 --auto-claim：账本里没有 claim 时 B/C 判不出来、'
+              'A 永远关不上，每一轮都会重打同一批发散查询并把"补不动"报成"补过了"。'
+              '加上 --auto-claim 再试', file=sys.stderr)
+        raise SystemExit(2)
+    if plan is None:
+        print('❌ --drill 需要计划（叶子由 plan 给出）：不能与 --no-plan 同用',
+              file=sys.stderr)
+        raise SystemExit(2)
+
+    items = leaf_items(plan)
+    leaves = [{'leaf_id': f'L{i + 1}', 'question': it.get('question', '')}
+              for i, it in enumerate(items)]
+    leaf_questions = {l['leaf_id']: l['question'] for l in leaves}
+    engines_by_name = {e.get_name(): e for e in chain}
+    engines = [e.get_name() for e in chain]
+
+    def _snapshot():
+        """账本快照：claim 文本/状态 + 独立注册域 + 挂的来源 URL（判 A 类要用）。
+
+        `auto` 标记 `--auto-claim` 自动落的 claim（note 以 'auto:' 开头）：
+        B/C 两类缺口只看人写的论断，不看自动标题——否则每检索一次就多出一批
+        "只有 1 个来源"的 claim，缺口永远补不完（真跑踩过：一轮后 B 从 10 涨到 20）。
+        """
+        claims = ledger.claims()
+        doms = ledger.domains_by_claim([c.get('id') for c in claims])
+        out = []
+        for c in claims:
+            cid = str(c.get('id') or '')
+            urls = [str(s.get('url') or '') for s in ledger.sources_for_claim(cid)]
+            out.append({'id': cid, 'text': str(c.get('text') or ''),
+                        'status': str(c.get('status') or ''),
+                        'auto': str(c.get('note') or '').startswith('auto:'),
+                        'domains': list(doms.get(cid) or []), 'urls': urls})
+        return out
+
+    def _count_map(gaps):
+        from drill import GAP_KINDS
+        out = {k: 0 for k in GAP_KINDS}
+        for g in gaps:
+            out[g.kind] = out.get(g.kind, 0) + 1
+        return out
+
+    def _counts(gaps):
+        return '/'.join(str(v) for v in _count_map(gaps).values())
+
+    snap_before = _snapshot()
+    auto_only = bool(snap_before) and all(c.get('auto') for c in snap_before)
+    gaps_before = detect_gaps(leaves, snap_before, all_results)
+    gaps_now = gaps_before
+    print(f'🕳 缺口清单（A 未探索 / B 单源 / C 矛盾）：{_counts(gaps_before)}'
+          f'，共 {len(gaps_before)} 项；上限 {max_rounds} 轮', file=sys.stderr)
+    if auto_only:
+        print('   ℹ️ 账本里只有 --auto-claim 自动落的 claim（搜索结果标题，每条天然'
+              '一个来源）：B/C 两类判据对它不适用，本轮只补 A 类（叶子无证据落地）。'
+              '要让 B/C 生效，得用 ledger.py add-claim 写真正的论断', file=sys.stderr)
+
+    already = set()
+    rounds = []
+    stopped = ''
+    seen_urls = {str(getattr(r, 'url', '') or '') for r in all_results}
+    prev_counts = _count_map(gaps_before)
+
+    for round_no in range(1, max_rounds + 1):
+        if not gaps_now:
+            stopped = 'gaps_closed'
+            break
+        steps = plan_round(gaps_now, engines, round_no, already=already,
+                           leaf_questions=leaf_questions)
+        if not steps:
+            stopped = 'no_new_queries'
+            break
+        for s in steps:
+            already.add((s.engine, s.query))
+        todo = [s for s in steps
+                if rs is None or rs.should_run(s.engine, s.query, s.facet, s.leaf_id)]
+        if not todo:
+            stopped = 'budget_stop'
+            print('   ⏸ 运行状态判停：本轮定向查询一条都不许再打', file=sys.stderr)
+            break
+        print(f'   ▸ 轮 {round_no}：{len(todo)} 条定向查询（'
+              + '；'.join(f'{s.gap["kind"].split("_")[0]}→{s.engine}：「{s.query[:28]}」'
+                          for s in todo[:3])
+              + (f' 等 {len(todo)} 条' if len(todo) > 3 else '') + '）', file=sys.stderr)
+
+        bucket = {}
+
+        def _search(step):
+            eng = engines_by_name.get(step.engine)
+            if eng is None:
+                raise RuntimeError(f'引擎 {step.engine} 不在本次链里')
+            # 断路器与记账函数由调用方注入：它们持有 `breaker_router`（cmd_search 的
+            # 局部对象）。第一版这里直接调 `_breaker_ok`，而它是嵌套函数、模块级看不见，
+            # 于是每一发定向查询都抛 NameError 被记成 unavailable——**表面上是"引擎
+            # 没取到数据"，实际是我自己的名字错**。教训：失败原因必须打到 stderr，
+            # 否则这种错会被当成环境问题读进调研结论。
+            if breaker_ok is not None and not breaker_ok(step.engine):
+                raise RuntimeError(f'断路器 OPEN：{step.engine}')
+            got = eng.search(step.query, max_results=args.limit,
+                             search_depth=getattr(args, 'search_depth', 'basic'),
+                             time_range=getattr(args, 'time_range', '') or None,
+                             **_domain_kwargs(eng, args, domain_unsupported))
+            if breaker_record is not None:
+                breaker_record(step.engine, bool(got))
+            if got:
+                _stamp_lead_query(got, step.query)
+                for r in got:
+                    try:
+                        r.facet, r.leaf_id = step.facet, step.leaf_id or ''
+                    except Exception:
+                        pass
+                bucket[(step.engine, step.query)] = got
+            return got
+
+        def _on_record(rec):
+            # 与扇出同一套记账口径：unavailable（没查成）走 note_failure，
+            # 空返回（查了没有）走 note_query(hits=0)。两者混记会让
+            # --max-failures 把正常空结果当引擎坏了，也会让摘要读起来像"没资料"。
+            if rs is None:
+                return None
+            ok = rec.state != 'unavailable'
+            if ok:
+                rs.note_query(rec.task.engine, rec.task.query, rec.hits,
+                              facet=rec.task.facet)
+            else:
+                rs.note_failure(rec.task.engine, rec.task.query, facet=rec.task.facet)
+            hit = rs.stop_check()
+            return 'stop' if hit else None
+
+        if rs is not None:
+            rs.note_round()
+
+        # 每一发查询的**终态**（按 (引擎, 查询) 记账，重试会覆盖旧状态）：
+        # states 最后统一从它数出来，避免"重试成功但旧 unavailable 还留着"被数两遍。
+        final_state = {}
+
+        def _run_once(steps_to_run):
+            recs_out = run_tasks(steps_to_run, _search,
+                                 concurrency=getattr(args, 'concurrency', 4) or 1,
+                                 on_record=_on_record) or []
+            for rec in recs_out:
+                final_state[(rec.task.engine, rec.task.query)] = rec.state
+            return recs_out
+
+        recs = _run_once(todo)
+        ran = list(todo)
+
+        # 退避重试（默认 1 次、退避 10s）：定向查询是在扇出之后紧接着打的，引擎
+        # 偶发返 None（网络抖动、临时频控）的概率不低，而这一发恰好是"补缺口"的
+        # 关键一发。退避后重打一次比把"这次没查成"直接写进调研结论便宜得多。
+        # 次数与退避都可配，都为 0 时行为与不重试完全一致。
+        # 注意：重试只治**偶发**，治不了系统性错误——第一次真跑里 4 发全失败，
+        # 原因是本地 NameError（`_breaker_ok` 是嵌套函数），重试 10 次也一样失败。
+        # 所以下面把失败原因原样打出来：重试有没有用，得看原因。
+        tries_left = max(0, int(getattr(args, 'drill_retries', 1) or 0))
+        backoff = max(0.0, float(getattr(args, 'drill_backoff', 10) or 0))
+        while tries_left > 0:
+            failed = [rec.task for rec in recs if rec.state == 'unavailable']
+            if rs is not None:
+                # 重试也要过预算门：退避重试不是绕过额度检查的后门
+                failed = [s for s in failed
+                          if rs.should_run(s.engine, s.query, s.facet, s.leaf_id)]
+            if not failed:
+                break
+            tries_left -= 1
+            if backoff:
+                print(f'   ⏳ 轮 {round_no}：{len(failed)} 条没取到数据，退避 {backoff:.0f}s 后'
+                      f'重试（引擎频控冷却，不是"没资料"）', file=sys.stderr)
+                time.sleep(backoff)
+            recs = _run_once(failed)
+            ran.extend(failed)
+
+        states = {'done': 0, 'empty': 0, 'unavailable': 0, 'skipped': 0}
+        for st in final_state.values():
+            states[st] = states.get(st, 0) + 1
+        # 失败原因必须打出来：只报"没查成"而不说是"引擎返 None"还是"抛了异常"，
+        # 下一轮就只能靠猜。取前两条，多了刷屏。
+        errs = [rec.error for rec in recs if rec.state == 'unavailable' and rec.error]
+        for msg in errs[:2]:
+            print(f'   ⚠️ 定向查询失败原因：{msg}', file=sys.stderr)
+
+        fresh = []
+        for s in ran:
+            for r in (bucket.get((s.engine, s.query)) or []):
+                u = str(getattr(r, 'url', '') or '')
+                if u and u in seen_urls:
+                    continue
+                if u:
+                    seen_urls.add(u)
+                fresh.append(r)
+        if fresh:
+            all_results.extend(fresh)
+            from verify import CrossVerifier
+            verifier = CrossVerifier()
+            verification = verifier.verify(fresh, query=args.query)
+            written = _write_ledger(ledger, fresh, verification, args.query,
+                                    auto_claim=args.auto_claim)
+            print(f'   📒 增量落盘：{_ledger_summary(written)}', file=sys.stderr)
+            new_units = int(written.get('claims', 0)) + int(written.get('evidence', 0))
+        else:
+            new_units = 0
+            print('   ↳ 本轮没有新增可入账的证据', file=sys.stderr)
+
+        gaps_now = detect_gaps(leaves, _snapshot(), all_results)
+        now_counts = _count_map(gaps_now)
+        regress = regressions(prev_counts, now_counts)
+        prev_counts = now_counts
+        if regress:
+            print(f'   ⚠️ 缺口变多了：{"/".join(regress)} 越补越多——判据多半把"补充动作本身"'
+                  f'也算成了缺口，这份账要当心读（不是补成功了）', file=sys.stderr)
+        stop_now, reason = round_decision(round_no, max_rounds, len(gaps_now),
+                                          new_units, len(todo), states=states)
+        rounds.append({'round': round_no, 'steps': [s.to_dict() for s in todo],
+                       'new_units': new_units, 'gaps_after': _counts(gaps_now),
+                       'states': states, 'regressed': regress, 'stop': reason})
+        print(f'   ↳ 轮 {round_no} 完：{states["done"]} 有结果 / {states["empty"]} 空返回 / '
+              f'{states["unavailable"]} 没查成；新增入账 {new_units}，'
+              f'缺口 A/B/C {_counts(gaps_now)}'
+              + (f'；停：{reason}' if stop_now else ''), file=sys.stderr)
+        if stop_now:
+            stopped = reason
+            break
+    else:
+        stopped = 'rounds_exhausted'
+    if not stopped:
+        stopped = 'rounds_exhausted'
+
+    res = payload(rounds, gaps_before, gaps_now, stopped, max_rounds,
+                  auto_claims_only=auto_only)
+    print(summary_line(res), file=sys.stderr)
+    try:
+        import json as _json
+        target = os.path.join(str(args.ledger), 'gaps.json')
+        tmp = target + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as fh:
+            _json.dump(res, fh, ensure_ascii=False, indent=2, sort_keys=True)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, target)
+        print(f'   📝 缺口账已落盘：{target}', file=sys.stderr)
+    except Exception as e:
+        print(f'⚠️ gaps.json 写入失败: {e}', file=sys.stderr)
+    return res
+
+
 def cmd_search(args, registry):
+    # v6.141：--sparse-tasks 隐含 --auto-facets（稀疏调度换的只是"任务表怎么造"）。
+    # 归一必须发生在下面所有的门禁之前，否则 --sparse-tasks --no-plan 会漏检。
+    if getattr(args, 'sparse_tasks', False):
+        args.auto_facets = True
+
+    # v6.151.0：standard 及以上**默认扇出**。
+    #
+    # 起因是实测：fanout 关着时，10 条结果 0 条能归到 5 个子问题里的任何一个，
+    # 全部落进 topic_only，5 个叶子全缺证据、覆盖率 21%。那是真相，但也说明
+    # **关着 fanout 时"分维度"这件事等于没做**——用户要的"任何调研都能全面搜索"，
+    # 在默认配置下五个子问题一个都答不上。上一版把"要不要改默认"留给数据判，
+    # 现在数据有了：不开就是不可用，不是权衡。
+    #
+    # 三个例外必须尊重：
+    #   --no-fanout     显式关（且优先级最高）
+    #   --export-commands 只导出命令清单，不该真发请求
+    #   --no-plan        没有计划就没有 facet（下面本来就会报错退出）
+    # quick 档保持关：它的语义是"快速摸底"，接受"分不出"的诚实话语。
+    if getattr(args, 'no_fanout', False):
+        args.auto_facets = False
+    elif not getattr(args, 'auto_facets', False) \
+            and not getattr(args, 'export_commands', False) \
+            and not getattr(args, 'no_plan', False):
+        _tier = str(getattr(args, 'effort', None) or getattr(args, 'depth', 'standard')
+                    or 'standard')
+        if _tier != 'quick':
+            args.auto_facets = True
+    # v6.141：--auto-facets 的 facet 来自计划，没有计划就没有 facet。
+    # 这里必须**报错退出**而不是静默退化成"跑一次主题查询"：静默降级会让人
+    # 以为扇出跑过了，实际只搜了一个词，比直接失败更坏。
+    if getattr(args, 'auto_facets', False) and getattr(args, 'no_plan', False):
+        print('❌ --auto-facets / --sparse-tasks 需要计划（facet 来自计划的叶子问题），'
+              '不能与 --no-plan 同用；要么去掉 --no-plan，要么直接跑一次主题查询',
+              file=sys.stderr)
+        sys.exit(2)
+    if getattr(args, 'auto_facets', False) and getattr(args, 'export_commands', False):
+        print('⚠️ --auto-facets 与 --export-commands 同开：前者会真的发请求，'
+              '后者只是导出命令清单——两者都跑等于同一批查询花两次额度', file=sys.stderr)
     """v4 搜索模式"""
     from cache import LRUCache
     from score import CraapScorer
@@ -1002,6 +1362,10 @@ def cmd_search(args, registry):
         facet=getattr(args, 'facet', '') or None,
         # 专用查询词变了就是另一次检索，不得复用上一跑的缓存
         source_queries=';'.join(f'{k}={v}' for k, v in sorted(source_queries.items())),
+        # v6.141 W5：域名限定进 key。不加就会串——"限定 arxiv.org 搜过一遍"的缓存
+        # 被不限定的一次命中，结果是全网结果被当成站内结果用。
+        include_domains=','.join(sorted(getattr(args, 'include_domain', None) or [])) or None,
+        exclude_domains=','.join(sorted(getattr(args, 'exclude_domain', None) or [])) or None,
     )
     if not args.no_cache:
         cached = cache.get(cache_key)
@@ -1053,15 +1417,24 @@ def cmd_search(args, registry):
         print(f"📋 MECE 计划已生成（{len(plan.issue_tree)} 个子问题）",
               file=sys.stderr)
 
+    # v6.141：运行状态（可选，--run-state）。建在账本**之前**：账本初始化失败属于
+    # fatal_error，那种情况下 run_state 得留下墓碑，否则下次续跑看到的还是上一次
+    # 干干净净的 completed。
+    rs = _start_run_state(args, args.query)
+
     # v6.0：证据账本（可选，--ledger 指定目录）
     ledger = None
     if args.ledger:
         from ledger import ResearchLedger
-        ledger = ResearchLedger(args.ledger).init()
+        try:
+            ledger = ResearchLedger(args.ledger).init()
+        except Exception as e:
+            if rs is not None:
+                rs.finish('fatal_error', f'账本初始化失败：{e}')
+            raise
         print(f"📒 证据账本已初始化: {args.ledger}", file=sys.stderr)
 
-    # 3. 执行搜索（按降级链）
-    #    候选集取"配置就绪"而不是"实时探测可用"：后者对每个引擎现发一次网络请求，
+    # 3. 执行搜索（按降级链）    #    候选集取"配置就绪"而不是"实时探测可用"：后者对每个引擎现发一次网络请求，
     #    探测一失败该源就从链里消失——实测 --sources openalex 两跑之间就这样变成
     #    "❌ 未找到结果"，把"你的源此刻探测失败"说成了"这个主题没资料"。
     #    真出不出数据由下面那次 search() 如实报（None→没取到数据，[]→调通但 0 结果）
@@ -1081,6 +1454,7 @@ def cmd_search(args, registry):
     used_engines = []
     empty_engines = []      # 调通但 0 结果
     unavailable = []        # 返回 None / 抛异常
+    domain_unsupported = set()   # v6.141 W5：给了域名限定但该源兑现不了，汇总报一次
     # 用户显式 --sources 点名的引擎即使不声明 search 能力也照样调用（如 modelscope 详情查询）
     explicit_sources = {s.strip() for s in args.sources.split(',')} if args.sources else set()
 
@@ -1148,6 +1522,38 @@ def cmd_search(args, registry):
         except Exception:
             pass
 
+    mid_stop = None      # 检索阶段撞到预算时记下的 (原因, 说明)
+
+    def _rs_skip(name, q, facet: str = '') -> bool:
+        """续跑时跳过已完成任务；返回 True 表示这条不用打。"""
+        if rs is None or rs.should_run(name, q, facet):
+            return False
+        print(f'⏭ 跳过已完成任务: {name} · {q}', file=sys.stderr)
+        return True
+
+    def _rs_record(name, q, hits: int, ok: bool, facet: str = '') -> bool:
+        """记账并判预算；返回 True 表示检索该收尾了。
+
+        ok=False 只给"没取到数据"（None/异常）：空返回是"查了没有"，是结论；
+        失败是"没查成"，是环境问题。两者混记会让 --max-failures 把正常空结果
+        也算成引擎坏了，也会让 run_state 读起来像"这个主题没资料"。
+        """
+        nonlocal mid_stop
+        if rs is None:
+            return False
+        if ok:
+            rs.note_query(name, q, int(hits or 0), facet=facet)
+        else:
+            rs.note_failure(name, q, facet=facet)
+        hit = rs.stop_check()
+        if hit:
+            from run_state import stop_reason_label
+            mid_stop = hit
+            rs.save()
+            print(f'⏹ 停止：{stop_reason_label(hit[0])} — {hit[1]}', file=sys.stderr)
+            return True
+        return False
+
     # 专用查询词点名了不在本次引擎链里的源＝写错了引擎名。不吭声的话，那个源照旧
     # 收主题查询，看上去"搜过了"，实际换词没生效
     chain_names = {e.get_name() for e in chain}
@@ -1156,7 +1562,248 @@ def cmd_search(args, registry):
               f"该查询词不会生效（引擎名对不对？有没有被 --sources 排除？）",
               file=sys.stderr)
 
-    if args.all:
+    # v6.141：一次跑完「叶子 × facet × 引擎」的扇出（--auto-facets）。
+    # 放在原来的逐引擎循环之前并且**替代**它：两条路都跑等于双倍烧额度。
+    fanout_report = None
+    # ------------------------------------------------------------------
+    # 6.5 v6.144：盲区扫描（Discovery Pass）与查询扩展三轴
+    #
+    # 两件事都放在扇出之前，因为它们的产出必须**进任务表**才有意义——跑完再
+    # 提"你好像没问供应链风险"属于马后炮。
+    # 两件事都**默认只诊断**：盲区清单是行业无关的通用表，猜错就把预算花在
+    # 没用的子问题上；扩出来的查询词同样要用户点头才发。`--discovery-apply N`
+    # 与 `--expand-queries` 是那个点头动作。
+    # ------------------------------------------------------------------
+    discovery_payload = None
+    expand_payload = None
+    try:
+        import discovery as _disc
+        discovery_payload = _disc.discover(plan)
+        _props = discovery_payload.get('proposals') or []
+        if _props:
+            _names = '、'.join(p['name'] for p in _props[:4]) + ('…' if len(_props) > 4 else '')
+            print(f"🧭 盲区扫描：清单里还有 {len(_props)} 个面没问过（{_names}）；"
+                  f"要真查它们用 --discovery-apply {len(_props)}", file=sys.stderr)
+        else:
+            print("🧭 盲区扫描：清单八项都有着落", file=sys.stderr)
+        _n_apply = int(getattr(args, 'discovery_apply', 0) or 0)
+        if _n_apply > 0 and _props:
+            from plan import (SubQuestion, derive_requirements as _dr,
+                              generate_query_facets as _gqf)
+            _added = []
+            for _i, _p in enumerate(_props[:_n_apply], 1):
+                # 注意：`add_root` 在 IssueTree 上，不在这条主流程用的 ResearchPlan 上
+                # ——本版第一版照着 grep 结果写了 plan.add_root(...)，被自己的测试当场
+                # 抓住（异常还会被外层 except 吞成一行 warning，看起来像"扫了但没加"）。
+                _node = SubQuestion(id=f'q_disc{_i}', question=_p['question'], depth=0)
+                # 只挂 question 不给 facet 等于加了个不会被扇出的空节点：
+                # fanout 跳过没有 facet 的叶子，报告上看起来"加了 5 条"，
+                # 实际一条都没查。三个字段必须一起给。
+                _node.query_facets = _gqf(_p['question'], preset_key=preset_key)
+                _node.evidence_requirements = _dr(_node.id, _p['question'])
+                plan.issue_tree.append(_node)
+                _added.append(f"{_p['name']}")
+            discovery_payload['applied'] = _added
+            print(f"   ➕ 已并入 {len(_added)} 条盲区子问题：{'、'.join(_added)}",
+                  file=sys.stderr)
+    except Exception as _exc:
+        print(f"   ⚠️ 盲区扫描跳过：{type(_exc).__name__}: {_exc}", file=sys.stderr)
+
+    if getattr(args, 'expand_queries', False):
+        try:
+            import expand as _exp
+            _cap = int(getattr(args, 'expand_max', 0) or _exp.MAX_VARIANTS)
+            _by_axis: dict = {}
+            _total = 0
+            _touched = 0
+            for _q in plan.get_all_questions():
+                _one = _exp.expand(_q.question, ledger_dir=args.ledger or None,
+                                   max_total=max(1, _cap))
+                _variants = _one.get('variants') or []
+                if not _variants:
+                    continue
+                _seen = {str(f.get('query') or '') for f in (_q.query_facets or [])}
+                _n = 0
+                for _v in _variants:
+                    if _v['query'] in _seen:
+                        continue
+                    _q.query_facets.append({
+                        'facet': f"x_{_v['axis']}", 'query': _v['query'],
+                        'cures': f"扩展：{_v['why']}"})
+                    _seen.add(_v['query'])
+                    _by_axis[_v['axis']] = _by_axis.get(_v['axis'], 0) + 1
+                    _n += 1
+                if _n:
+                    _touched += 1
+                    _total += _n
+            expand_payload = {'variants_added': _total, 'by_axis': _by_axis,
+                              'leaves_touched': _touched}
+            if _total:
+                _detail = ' / '.join(f"{k} {v}" for k, v in sorted(_by_axis.items()))
+                if not int(getattr(args, 'max_queries', 0) or 0):
+                    _leaves = max(1, len(plan.get_all_questions()))
+                    args.max_queries = _leaves * 4 + _total
+                    print(f"🔎 查询扩展：+{_total} 条（{_detail}），额度随之上调到 "
+                          f"{args.max_queries}（默认 {_leaves * 4} 已被原 facet 占满，"
+                          f"不调则扩出来的永远打不到）", file=sys.stderr)
+                else:
+                    print(f"🔎 查询扩展：+{_total} 条（{_detail}）；"
+                          f"--max-queries 已显式指定，额度不动", file=sys.stderr)
+            else:
+                print("🔎 查询扩展：没有可加的变体（词典未覆盖 / 账本无标识符 / "
+                      "主题锚拦下）", file=sys.stderr)
+        except Exception as _exc:
+            print(f"   ⚠️ 查询扩展跳过：{type(_exc).__name__}: {_exc}", file=sys.stderr)
+
+    if getattr(args, 'auto_facets', False):
+        from fanout import (build_tasks, coverage_matrix, dedupe, facet_insensitivity,
+                            merge_leaf_ids, run_tasks, schedule_tasks, summarize_matrix)
+        engine_names = [e.get_name() for e in chain]
+        if getattr(args, 'sparse_tasks', False):
+            tp = schedule_tasks(plan, engine_names,
+                                max_queries=getattr(args, 'max_queries', 0),
+                                explicit_engines=explicit_sources)
+            print(f"🧮 稀疏任务表：{len(tp.tasks)} 条（保底 {len(tp.guarantee)} / "
+                  f"补缺口 {len(tp.tasks) - len(tp.guarantee)}；"
+                  f"叶子 {len(tp.leaves)} × facet × 引擎 全量本可有 {tp.available} 条）"
+                  f"｜本次额度 {tp.limit}（默认 {tp.budget}，硬上限 {tp.hard_cap}）",
+                  file=sys.stderr)
+            if tp.exhausted:
+                print(f"   🧯 已试满上限仍无进展：{len(tp.exhausted)} 项"
+                      f"（例：{tp.exhausted[0]['leaf_id']} {tp.exhausted[0]['facet']} — "
+                      f"{tp.exhausted[0]['reason']}）", file=sys.stderr)
+        else:
+            tp = build_tasks(plan, engine_names,
+                             max_queries=getattr(args, 'max_queries', 0),
+                             explicit_engines=explicit_sources)
+            print(f"🧭 扇出任务表：{len(tp.tasks)} 条"
+                  f"（叶子 {len(tp.leaves)} × 引擎 {len(engine_names)}）"
+                  f"｜本次额度 {tp.limit}（默认 {tp.budget}＝叶子数×4，硬上限 {tp.hard_cap}）",
+                  file=sys.stderr)
+        fanout_report = tp.to_dict()
+        if tp.skipped_language:
+            print(f"   按查询词语言跳过 {len(tp.skipped_language)} 条跨语言组合"
+                  f"（例：{tp.skipped_language[0]['why']}）", file=sys.stderr)
+        if tp.cross_language_by_source:
+            print(f"   ⚠️ --sources 点名后仍派 {len(tp.cross_language_by_source)} 条"
+                  f"跨语言组合，这些多半是白花额度"
+                  f"（例：{tp.cross_language_by_source[0]['why']}）", file=sys.stderr)
+        if tp.truncated:
+            print(f"   ✂️ 额度截断：本计划可跑 {tp.available} 条，按额度 {tp.limit} 只执行前 "
+                  f"{len(tp.tasks)} 条，剩 {tp.truncated} 条未执行"
+                  f"（默认额度 {tp.budget}＝叶子数×4，硬上限 {tp.hard_cap}）",
+                  file=sys.stderr)
+
+        todo = [t for t in tp.tasks
+                if rs is None or rs.should_run(t.engine, t.query, t.facet, t.leaf_id)]
+        if len(todo) < len(tp.tasks):
+            print(f"   ⏭ 续跑：{len(tp.tasks) - len(todo)} 条已完成任务不再重打",
+                  file=sys.stderr)
+
+        engines_by_name = {e.get_name(): e for e in chain}
+        bucket = {}
+
+        def _fanout_search(task):
+            eng = engines_by_name.get(task.engine)
+            if eng is None:
+                raise RuntimeError(f'引擎 {task.engine} 不在本次链里')
+            if not _breaker_ok(task.engine):
+                raise RuntimeError(f'断路器 OPEN：{task.engine}')
+            got = eng.search(task.query, max_results=args.limit,
+                             search_depth=getattr(args, 'search_depth', 'basic'),
+                             time_range=getattr(args, 'time_range', '') or None,
+                             **_domain_kwargs(eng, args, domain_unsupported))
+            _breaker_record(task.engine, bool(got))
+            if got:
+                _stamp_lead_query(got, task.query)
+                for r in got:
+                    # facet / leaf 落在结果上：之后做归属与覆盖率时能按叶子复算
+                    try:
+                        r.facet, r.leaf_id = task.facet, task.leaf_id
+                    except Exception:
+                        pass
+                bucket[(task.engine, task.query, task.facet, task.leaf_id)] = got
+            return got
+
+        def _fanout_on_record(rec):
+            ok = rec.state != 'unavailable'
+            # 引擎级结论要回填：0 结果时那段诊断靠 unavailable / empty_engines
+            # 区分"引擎没取到数据"与"取到了但都是 0 条"。第一版漏了这步，
+            # 真跑时 4 次全 None 却报成"全部查询 0 结果"，等于把环境坏了说成没资料。
+            if rec.state == 'unavailable':
+                if rec.task.engine not in unavailable:
+                    unavailable.append(rec.task.engine)
+            elif rec.state == 'empty':
+                if rec.task.engine not in empty_engines:
+                    empty_engines.append(rec.task.engine)
+            hit = _rs_record(rec.task.engine, rec.task.query, rec.hits, ok=ok,
+                             facet=rec.task.facet)
+            return 'stop' if hit else None
+
+        records = run_tasks(todo, _fanout_search,
+                            concurrency=getattr(args, 'concurrency', 4) or 1,
+                            on_record=_fanout_on_record)
+        # 并发执行，但结果按**任务表顺序**拼回来：排序取决于任务序号，
+        # 不取决于哪个线程先回来，否则同一份输入两次运行产出不同报告
+        for t in todo:
+            got = bucket.get((t.engine, t.query, t.facet, t.leaf_id)) or []
+            if got:
+                all_results.extend(got)
+                score_queries.extend([t.query] * len(got))
+                # 一个引擎会被多个任务打到：这里按引擎去重，否则摘要里"来自 N 个引擎"
+                # 数出来的是任务数（实测 1 个引擎 6 个任务被报成"来自 6 个引擎"）
+                if t.engine not in used_engines:
+                    used_engines.append(t.engine)
+        pairs = list(zip(all_results, score_queries))
+        kept, dropped = dedupe(pairs, get_url=lambda p: getattr(p[0], 'url', '') or '',
+                               get_title=lambda p: getattr(p[0], 'title', '') or '')
+        if dropped:
+            print(f"🧹 扇出去重：URL/标题指纹重复 {len(dropped)} 条已丢弃"
+                  f"（同一份内容被多个查询词命中很正常，数成多条就成了假多源）",
+                  file=sys.stderr)
+        all_results = [p[0] for p in kept]
+        score_queries = [p[1] for p in kept]
+        # 去重丢的是重复副本，不是叶子归属：把副本带回的 leaf_id 合进保留项，
+        # 否则"三个叶子命中同一批 URL"会被读成"两个叶子没有证据"（真跑踩过）
+        merged_leaf_ids = merge_leaf_ids(all_results, [p[0] for p in dropped])
+        if merged_leaf_ids:
+            print(f"🧩 叶子归属合并：{merged_leaf_ids} 个重复副本的叶子归属并入保留项"
+                  f"（条数不变，只是别把'搜过但结果重复'读成'没搜'）", file=sys.stderr)
+        matrix = coverage_matrix(records, leaves=tp.leaves)
+        # facet 敏感性：哪个 (叶子, 引擎) 上不同 facet 拿回同一批 URL。
+        # 实测 bing-html 在 fact / counter 两个面返回完全相同的 10 条 —— 这种时候
+        # 矩阵"每个 facet 都有命中"是真的，但多打的那几发一条新信息也没换来。
+        urls_by_leaf_engine = {}
+        for t in todo:
+            got = bucket.get((t.engine, t.query, t.facet, t.leaf_id)) or []
+            if not got:
+                continue
+            urls = [getattr(r, 'url', '') or '' for r in got]
+            urls_by_leaf_engine.setdefault((t.leaf_id, t.engine), {})[t.facet] = urls
+        insensitive = facet_insensitivity(urls_by_leaf_engine)
+        states = {'done': 0, 'empty': 0, 'unavailable': 0, 'skipped': 0}
+        for r in records:
+            states[r.state] = states.get(r.state, 0) + 1
+        print(f"🗺 覆盖率矩阵（叶子 × facet 命中数，**去重前、按查询计**；空返回/无数据分列）：",
+              file=sys.stderr)
+        for line in summarize_matrix(matrix, questions=tp.leaf_questions):
+            print(line, file=sys.stderr)
+        print(f"   任务状态：{states['done']} 有结果 / {states['empty']} 空返回 / "
+              f"{states['unavailable']} 没取到数据 / {states['skipped']} 未执行",
+              file=sys.stderr)
+        # 矩阵按查询计，同一份内容被 fact/data 两条查询词同时命中会记两次；
+        # 去重后的唯一文档数才是"手上有多少条证据"。两个数都报，别拿一个当另一个。
+        print(f"   ↳ 去重后唯一结果 {len(all_results)} 条"
+              f"（矩阵按查询计，不等于唯一文档数）", file=sys.stderr)
+        if insensitive:
+            print(f"   🪞 facet 不敏感：{len(insensitive)} 个(叶子, 引擎)组合上不同 facet 拿到"
+                  f"同一批结果 —— 这些查询没换来新信息"
+                  f"（例：{insensitive[0]['why']}）", file=sys.stderr)
+        fanout_report.update({'matrix': matrix, 'states': states,
+                              'facet_insensitivity': insensitive,
+                              'records': [r.to_dict() for r in records]})
+
+    elif args.all:
         # 搜索所有可用引擎
         for engine in chain:
             name = engine.get_name()
@@ -1167,27 +1814,36 @@ def cmd_search(args, registry):
                 continue
             print(f"🔍 搜索中: {name}...", file=sys.stderr)
             q = source_queries.get(name) or args.query
+            if _rs_skip(name, q, facet=getattr(args, 'facet', '') or ''):
+                continue
             try:
                 results = engine.search(q, max_results=args.limit,
                                 search_depth=getattr(args, 'search_depth', 'basic'),
-                                time_range=getattr(args, 'time_range', '') or None)
+                                time_range=getattr(args, 'time_range', '') or None,
+                                **_domain_kwargs(engine, args, domain_unsupported))
                 if results is None:
                     # 基类契约：None = 引擎没取到数据（依赖/鉴权/契约变更）
                     _breaker_record(name, False)
                     unavailable.append(name)
+                    stop_now = _rs_record(name, q, 0, ok=False, facet=getattr(args, 'facet', '') or '')
                 elif results:
                     _breaker_record(name, True)
                     _stamp_lead_query(results, q)
                     all_results.extend(results)
                     score_queries.extend([q] * len(results))
                     used_engines.append(name)
+                    stop_now = _rs_record(name, q, len(results), ok=True, facet=getattr(args, 'facet', '') or '')
                 else:
                     _breaker_record(name, True)
                     empty_engines.append(name)
+                    stop_now = _rs_record(name, q, 0, ok=True, facet=getattr(args, 'facet', '') or '')
             except Exception as e:
                 _breaker_record(name, False)
                 unavailable.append(name)
                 print(f"⚠️ {name} 搜索失败: {e}", file=sys.stderr)
+                stop_now = _rs_record(name, q, 0, ok=False, facet=getattr(args, 'facet', '') or '')
+            if stop_now:
+                break
     else:
         # 按降级链搜索，命中即停（或聚合前 N 个）
         for engine in chain:
@@ -1199,13 +1855,18 @@ def cmd_search(args, registry):
                 continue
             print(f"🔍 搜索中: {name}...", file=sys.stderr)
             q = source_queries.get(name) or args.query
+            if _rs_skip(name, q, facet=getattr(args, 'facet', '') or ''):
+                continue
             try:
                 results = engine.search(q, max_results=args.limit,
                                 search_depth=getattr(args, 'search_depth', 'basic'),
-                                time_range=getattr(args, 'time_range', '') or None)
+                                time_range=getattr(args, 'time_range', '') or None,
+                                **_domain_kwargs(engine, args, domain_unsupported))
                 if results is None:
                     _breaker_record(name, False)
                     unavailable.append(name)
+                    if _rs_record(name, q, 0, ok=False, facet=getattr(args, 'facet', '') or ''):
+                        break
                     continue
                 _breaker_record(name, True)
                 if results:
@@ -1213,6 +1874,8 @@ def cmd_search(args, registry):
                     all_results.extend(results)
                     score_queries.extend([q] * len(results))
                     used_engines.append(name)
+                    if _rs_record(name, q, len(results), ok=True, facet=getattr(args, 'facet', '') or ''):
+                        break
                     if len(all_results) >= args.limit and not args.sources:
                         # 没点名源时命中即停，省时间；但用户显式 --sources 点了多个源，
                         # 要的就是多源交叉验证——第一个源填满额度就走会把其余源全挤掉
@@ -1220,10 +1883,20 @@ def cmd_search(args, registry):
                         break
                 else:
                     empty_engines.append(name)
+                    if _rs_record(name, q, 0, ok=True, facet=getattr(args, 'facet', '') or ''):
+                        break
             except Exception as e:
                 _breaker_record(name, False)
                 unavailable.append(name)
                 print(f"⚠️ {name} 搜索失败: {e}", file=sys.stderr)
+                if _rs_record(name, q, 0, ok=False, facet=getattr(args, 'facet', '') or ''):
+                    break
+
+    # v6.141 W5：域名限定只有声明 domain_filter 的源能兑现。**必须报一次**——
+    # 用户给了 --include-domain 却什么也没发生，他会把全网结果当成站内结果读。
+    if domain_unsupported:
+        print(f"⚠️ 这些源不支持域名限定（参数对它们无效）: "
+              f"{', '.join(sorted(domain_unsupported))}", file=sys.stderr)
 
     if not all_results:
         # v6.5：如实区分「调通了但 0 结果」与「引擎没取到数据」，
@@ -1236,9 +1909,56 @@ def cmd_search(args, registry):
             print(f"❌ 未取到数据: {', '.join(unavailable)}", file=sys.stderr)
         print("💡 先跑 --probe 看哪些引擎今天真的出得来数据，再调整 --sources 或查询词",
               file=sys.stderr)
+        if rs is not None:
+            # 一条都没捞到时，别把上一条预算原因顶掉：预算停的就说预算；
+            # 没撞预算的才轮到"都搜过了没有"，且要分开"引擎没取到数据"
+            # 与"取到了但都是 0 条"——这两种情况的下一步动作完全不同。
+            if mid_stop:
+                reason, detail = mid_stop
+            elif unavailable and not empty_engines:
+                reason, detail = ('no_more_tasks',
+                                  f'全部引擎没取到数据（尝试 {rs.attempts_total} 次，'
+                                  f'涉及 {len(unavailable)} 个引擎）；这不是"没有资料"')
+            else:
+                reason, detail = ('no_more_tasks',
+                                  f'全部查询 0 结果（尝试 {rs.attempts_total} 次）')
+            rs.finish(reason, detail)
+            print(rs.summary_line(), file=sys.stderr)
         sys.exit(1)
 
     print(f"📊 找到 {len(all_results)} 条结果（来自 {len(used_engines)} 个引擎）", file=sys.stderr)
+
+    # 3d. v6.148 正文补全：**判定之前**先把候选的正文抓回来。
+    #     事故实测（2026-12-15「技术转移 政策 中试平台 补贴」）：20 条候选的 content
+    #     平均只有 85 字符，10 条政策原文 10/10 都没取到正文——而其中 7 条用普通 HTTP
+    #     就能抓 2537–4689 字。同一份 CraapScorer 拿正文重算，过 50 分线从 1 条变 7 条。
+    #     所以旧结论「判定器不认公文体」是错的方向：它压根没看到公文体。
+    #     抓不到就记 FETCH_FAILED 并说出来，不许把"没取到"混成"内容没问题"。
+    _fetch_mode = str(getattr(args, 'fetch_bodies', 'auto') or 'auto')
+    try:
+        from body_fetch import enrich as _enrich_bodies, summary_line as _bf_line
+        if _fetch_mode == 'off':
+            print(_bf_line({'enabled': False}), file=sys.stderr)
+        else:
+            # v6.156.0：额度与预算按档位给。写死的 24 与结果条数、档位都无关——
+            # 61 条结果时 37 条从没被尝试，而"没尝试"过去只会显示成"只有摘要"。
+            _depth_key = str(getattr(args, 'depth', 'standard') or 'standard')
+            _def_limit = {'quick': 12, 'standard': 40,
+                          'deep': 60, 'extreme': 80}.get(_depth_key, 40)
+            _def_budget = {'quick': 45, 'standard': 120,
+                           'deep': 180, 'extreme': 240}.get(_depth_key, 120)
+            _lim = int(getattr(args, 'fetch_limit', 0) or 0) or _def_limit
+            _bud = float(getattr(args, 'fetch_budget', 0) or 0) or float(_def_budget)
+            _bf = _enrich_bodies(
+                all_results,
+                limit=(len(all_results) if _fetch_mode == 'all' else _lim),
+                budget_sec=_bud,
+                timeout=int(getattr(args, 'fetch_timeout', 10) or 10),
+                skip_academic=(_fetch_mode == 'auto'),
+                enabled=True)
+            print(_bf_line(_bf), file=sys.stderr)
+    except Exception as _e:      # 补全失败不许拖垮整轮调研，但也必须说出来
+        print(f"⚠️ 正文补全失败（判定将只用引擎摘要）: {_e}", file=sys.stderr)
 
     # 4. CRAAP 评分：按**各家自己的检索词**判相关性。相关性打分是字面词覆盖，
     #    用中文主题去判英文库的命中必然判成噪声（实测同一篇切题论文 28.0 vs 76.7）
@@ -1273,10 +1993,166 @@ def cmd_search(args, registry):
     #     所以抽成函数（缓存命中那条分支会直接 return）。
     _report_relevance_spread(all_results, args.min_relevance)
 
+    # 5c-1. v6.145：检索保真 —— 这一发查询，通道到底搜了什么
+    #
+    # 为什么要在这里说：实测 bing-html 收到多词查询时只按第一个词出结果，而页面
+    # 回显的仍是整条查询、结果条数也正常（10 条）。下游看到的现象是"10 条全 unrated"，
+    # 于是把病因写成"查询词太窄，换个说法"——用户照做三次，三次还打在同一个通道上。
+    # 这一段的职责就是把"通道削词"和"词写得不好"分开说。
+    # 顺序有讲究：必须排在 5c-2 语言诊断之前——那条诊断要引用这里的判定。
+    query_fidelity = None
+    if all_results:
+        try:
+            import q_fidelity
+            query_fidelity = q_fidelity.assess_run(all_results)
+            line = q_fidelity.one_line(query_fidelity)
+            if line:
+                print(line, file=sys.stderr)
+            elif query_fidelity.get('n_groups'):
+                bv = query_fidelity.get('by_verdict') or {}
+                print(f"🔬 检索保真：{query_fidelity['n_groups']} 组（引擎×查询）判定 "
+                      f"ok {bv.get('ok', 0)} / 部分 {bv.get('partial', 0)} / "
+                      f"只搜首项 {bv.get('degenerate', 0)} / 判不了 {bv.get('untestable', 0)}",
+                      file=sys.stderr)
+        except Exception as _exc:
+            print(f'   ⚠️ 检索保真判定跳过：{type(_exc).__name__}: {_exc}', file=sys.stderr)
+
     # 5c-2. v6.105：语言不匹配的诊断（中文查询 × 英文语料 → 判定器判不了）。
     #     工具不自动翻词（playbooks §1.6 已实测否决三条自动取词的路子），
     #     但必须把「为什么这批证据没有先后」和「怎么给词」说清楚。
-    language_note = _report_language_mismatch(all_results, args.query)
+    language_note = _report_language_mismatch(all_results, args.query,
+                                              fidelity=query_fidelity)
+
+    # 5c-3. v6.146：自治补救 —— 病灶判出来了，就**自己换通道重打一发**。
+    #
+    # 只对前两种病灶动手：`degenerate`（这一发被削词）与 `source_choice`（库类型不对）。
+    # 它们的补救动作是确定的——同一句查询换一条通道，不需要用户再提供任何信息，
+    # 也不需要新的判断。第三种（词太窄）**不动手**：换词是判断，词由 Lead 定
+    # （references/playbooks.md §1.6 已实测否决三条自动取词的路子）。
+    # 候选池与预算的理由写在 rescue.py 的模块文档里，这里只负责接线。
+    rescue_report = None
+    _rescue_reason = ''
+    if language_note.get('source_choice'):
+        _rescue_reason = 'source_choice'
+    elif (query_fidelity or {}).get('degenerate_engines'):
+        _rescue_reason = 'degenerate'
+    if _rescue_reason:
+        try:
+            import rescue as _rmod
+            import q_fidelity as _qf
+            _disabled = ''
+            if getattr(args, 'no_rescue', False):
+                _disabled = '--no-rescue：只报病灶，不自动换通道'
+            elif explicit_sources:
+                _disabled = '你点名了 --sources，不自动换通道（免得违背你的指定）'
+            _plan = _rmod.plan(
+                _rescue_reason,
+                used_engines=used_engines,
+                available_engines=[e.get_name() for e in registry.get_all()],
+                academic_engines=ACADEMIC_CORPUS_ENGINES,
+                budget=int(getattr(args, 'rescue', 1) or 0),
+                disabled_reason=_disabled)
+            _tried, _added = 0, []
+            for _name in list(_plan['targets']):
+                _eng = registry.get(_name)
+                if _eng is None or not _eng.has_capability('search'):
+                    _plan['skipped'].append({'engine': _name, 'why': '没有 search 能力'})
+                    continue
+                if not _breaker_ok(_name):
+                    _plan['skipped'].append({'engine': _name, 'why': '断路器 OPEN'})
+                    continue
+                _tried += 1
+                print(f'🔧 换通道重打：{_name} ← 原样查询「{args.query}」', file=sys.stderr)
+                try:
+                    _got = _eng.search(
+                        args.query, max_results=args.limit,
+                        search_depth=getattr(args, 'search_depth', 'basic'),
+                        time_range=getattr(args, 'time_range', '') or None,
+                        **_domain_kwargs(_eng, args, domain_unsupported))
+                except Exception as _exc:
+                    print(f'   ⚠️ {_name} 重打失败: {type(_exc).__name__}: {_exc}',
+                          file=sys.stderr)
+                    _got = None
+                if _got is None:
+                    unavailable.append(_name)
+                    _plan.setdefault('outcomes', []).append(
+                        {'engine': _name, 'state': 'unavailable'})
+                    continue
+                if not _got:
+                    empty_engines.append(_name)
+                    _plan.setdefault('outcomes', []).append(
+                        {'engine': _name, 'state': 'empty'})
+                    continue
+                _stamp_lead_query(_got, args.query)
+                for _r in _got:
+                    try:
+                        _r.craap_score = scorer.score(_r, query=args.query,
+                                                      enable_llm=args.llm_score)
+                    except Exception:
+                        pass
+                _kept, _dropped, _weak = filter_by_relevance(
+                    _got, args.min_relevance, args.limit,
+                    strict_anchor=getattr(args, 'strict_anchor', False))
+                _seen = set()
+                for _r in all_results:
+                    _seen.add((str(getattr(_r, 'url', '') or '').strip(),
+                               str(getattr(_r, 'title', '') or '').strip()))
+                _fresh = []
+                for _r in _kept:
+                    _key = (str(getattr(_r, 'url', '') or '').strip(),
+                            str(getattr(_r, 'title', '') or '').strip())
+                    if _key in _seen:
+                        continue
+                    _seen.add(_key)
+                    _fresh.append(_r)
+                _plan.setdefault('outcomes', []).append(
+                    {'engine': _name, 'state': 'done', 'raw': len(_got),
+                     'kept': len(_kept), 'dropped': _dropped, 'fresh': len(_fresh)})
+                if _fresh:
+                    all_results.extend(_fresh)
+                    score_queries.extend([args.query] * len(_fresh))
+                    if _name not in used_engines:
+                        used_engines.append(_name)
+                    _added.extend(_fresh)
+            _judge = None
+            if _added:
+                _after = _qf.assess_run(all_results)
+                # 按**救援组**判，不按全局 ok 计数：真跑两跑，一跑判 fixed、
+                # 一跑判 no_gain 并劝人「别再换通道」——可那一次明明救回了 10 条
+                # gov.cn 原文，只是保真判 partial。判定器的无能不能说成通道没用。
+                _judge = _rmod.judge(query_fidelity, _after,
+                                     engines=list(_plan['targets']))
+                if _judge.get('verdict') != 'unknown':
+                    query_fidelity = _after
+            _line = _rmod.one_line(_plan, _judge, added=len(_added), tried=_tried)
+            if _line:
+                print(_line, file=sys.stderr)
+            # 换来的是**另一种语料**，不是同一批证据的更全版本。真跑形态：救回后
+            # 20 条 = openalex 10 条中日韩期刊论文 + bing-academic 10 条 gov.cn 原文。
+            # 不说清，报告里就会出现「论文」和「政策原文」混排当同一类证据引用——
+            # 那比没有这条通道更糟（源头真实，用法造假）。
+            if _added:
+                from collections import Counter as _Counter
+                _mix = _Counter(str(getattr(_r, 'engine', '') or '?') for _r in all_results)
+                _parts = []
+                for _n, _c in _mix.most_common():
+                    _kind = ('论文/期刊' if _n in ACADEMIC_CORPUS_ENGINES
+                             else '网页原文')
+                    _parts.append(f'{_n} {_c} 条（{_kind}）')
+                print('   ↳ 现在这批证据按引擎：' + '、'.join(_parts) +
+                      ' —— 引用时按语料类型分开说，别把论文当政策原文', file=sys.stderr)
+            rescue_report = {
+                'enabled': bool(_plan['targets']) and not _disabled,
+                'reason': _rescue_reason, 'targets': list(_plan['targets']),
+                'skipped': list(_plan['skipped']), 'note': _plan['note'],
+                'outcomes': list(_plan.get('outcomes') or []),
+                'tried': _tried, 'added': len(_added),
+                'verdict': (_judge or {}).get('verdict'),
+                'rescued': bool((_judge or {}).get('rescued')),
+                'detail': (_judge or {}).get('detail', ''),
+            }
+        except Exception as _exc:
+            print(f'   ⚠️ 自动换通道跳过：{type(_exc).__name__}: {_exc}', file=sys.stderr)
 
     # 5d. v6.83：主题锚词命中情况——**默认只报数不过滤**。详见 _report_anchor_hits。
     _report_anchor_hits(all_results, getattr(args, 'strict_anchor', False))
@@ -1296,6 +2172,37 @@ def cmd_search(args, registry):
                                 auto_claim=args.auto_claim)
         print(f"📒 落盘：{_ledger_summary(written)}", file=sys.stderr)
 
+    # 6.55 v6.142：缺口回填（--drill N，默认 0＝不启用）。
+    #     放在归属与反思**之前**：补进来的证据要参与后面的归属计数与反思判据，
+    #     否则"这一轮补到了什么"下一段读不到，反思还在读旧账本。
+    drill_report = None
+    if int(getattr(args, 'drill', 0) or 0) > 0:
+        drill_report = _drill_rounds(args, plan, ledger, chain, all_results, rs,
+                                     domain_unsupported,
+                                     breaker_ok=_breaker_ok,
+                                     breaker_record=_breaker_record)
+
+    # 6.6 v6.139：结果归属与三档计数 —— B1 的修复点。
+    #
+    # B1 的实况：findings_count 在 plan.py 声明为 0，全仓没有赋值语句，
+    # 而 reflect._identify_gaps 拿它判"证据是否不足" → 每个叶子恒报"0 条"。
+    # 这里在反思循环**之前**把计数写上，缺口判据第一次有真值。
+    # 放在反思之前而不是之后：反思循环每轮都读它，放后面第一轮读到的还是 0。
+    attribution = None
+    if plan:
+        try:
+            from attribution import attribute, apply_counts
+            attribution = attribute(plan, all_results, args.min_relevance)
+            gap_leaves = apply_counts(plan, attribution)
+            print(f'🧭 归属：{attribution.summary_line()}', file=sys.stderr)
+            if gap_leaves:
+                print(f'  相关证据仍不足的叶子 {len(gap_leaves)} 个'
+                      f'（共 {len(attribution.per_leaf)} 个）：'
+                      f'{", ".join(gap_leaves[:5])}', file=sys.stderr)
+        except Exception as e:
+            # 归属失败不该让整次检索白跑：证据集照出，只是缺口信号退回未知
+            print(f'⚠️ 结果归属失败（缺口信号将不可用）: {e}', file=sys.stderr)
+
     # 7. 反思循环（如果 --reflect-rounds > 0；账本已就绪，证据充分性停止生效）
     reflections = []
     if args.reflect_rounds > 0 and plan:
@@ -1306,6 +2213,8 @@ def cmd_search(args, registry):
             reflection = reflector.reflect(plan, all_results, round_num, verification,
                                            ledger=ledger, previous_claim_count=prev_claims)
             reflections.append(reflection)
+            if rs is not None:
+                rs.note_round()
             print(f"🔄 反思轮 {round_num}: 覆盖率 {reflection.coverage_score:.0%}, "
                   f"{'需 Drill-down' if reflection.should_drill_down else '停止: ' + (reflection.stop_reason or '')}",
                   file=sys.stderr)
@@ -1313,6 +2222,34 @@ def cmd_search(args, registry):
                 break
             if ledger is not None:
                 prev_claims = len(ledger.claims())
+
+    # 7.5 v6.141：收尾记账。缺口数取最后一轮的真值（不是 findings_count），
+    # 并区分"缺口关了所以停"与"没得搜了缺口还开着"——后者必须是 no_more_tasks。
+    if rs is not None:
+        gaps_open = 0
+        reflect_gaps = 0
+        if reflections:
+            last = reflections[-1]
+            reflect_gaps = len(last.insufficient_topics) + len(last.coverage_gaps)
+            if last.should_drill_down and not reflect_gaps:
+                reflect_gaps = 1
+        gaps_open = reflect_gaps
+        # v6.142：drill 开着时，收尾缺口数以**账本判据**为准（它在跑完之后重算过一次），
+        # 反思的 coverage 缺口是另一把尺子（按覆盖率算，不看账本落没落地）。
+        # 两把尺子读数不同时必须都说出来，否则同一份运行会出现
+        # "缺口回填：0 项，停因 gaps_closed" 与 "仍有 9 个开放缺口未关" 并列的怪相。
+        if drill_report and drill_report.get('enabled'):
+            ledger_gaps = len(drill_report.get('still_open') or [])
+            gaps_open = ledger_gaps
+            if reflect_gaps and reflect_gaps != ledger_gaps:
+                print(f'ℹ️ 两个缺口口径不一致：账本缺口 {ledger_gaps} 项（drill 判据）、'
+                      f'覆盖率缺口 {reflect_gaps} 项（reflect 判据）。收尾结论按账本口径记，'
+                      f'两者量的是不同东西——账本问"有没有证据落地"，覆盖率问"够不够多"',
+                      file=sys.stderr)
+        reason, detail = mid_stop or rs.stop_check(gaps_open=gaps_open,
+                                                   queue_empty=True)
+        rs.finish(reason, detail)
+        print(rs.summary_line(), file=sys.stderr)
 
     # 8. 准备输出数据（所有对象转为可 JSON 序列化的字典）
     def _to_dict_safe(obj):
@@ -1328,6 +2265,29 @@ def cmd_search(args, registry):
         else:
             return obj
 
+    # 6.6 v6.143：交付前的证据诊断（--support-report）。**只诊断不拦截**：
+    # 三色与"还缺什么证据"是给 Lead 与用户看的话，不是门禁判据。门禁仍由
+    # validate_report 承担，两者的分工写进 support_report 的模块注释。
+    support_payload = None
+    if getattr(args, 'support_report', False) and ledger is not None:
+        try:
+            import support_report as _sr
+            prof = None
+            prof_name = str(getattr(args, 'profile', '') or '')
+            if prof_name:
+                from profile import load_profile
+                prof = load_profile(prof_name)
+            support_payload = _sr.build(str(getattr(ledger, 'root', '')), None, prof)
+            md = _sr.render_md(support_payload)
+            out_dir = Path(args.output).parent if args.output else Path('.')
+            target = out_dir / 'support_report.md'
+            target.write_text(md, encoding='utf-8')
+            print(f'🩺 证据诊断：{support_payload["headline"]} → {target}', file=sys.stderr)
+            for line in support_payload['missing_lines'][:3]:
+                print(f'   · {line}', file=sys.stderr)
+        except Exception as exc:              # 诊断失败不该拖垮调研
+            print(f'⚠️ 证据诊断未生成：{type(exc).__name__}: {exc}', file=sys.stderr)
+
     output_data = {
         'query': args.query,
         'depth': args.depth,
@@ -1336,8 +2296,29 @@ def cmd_search(args, registry):
         'verification': _to_dict_safe(verification),
         'reflections': [_to_dict_safe(r) for r in reflections],
         'used_engines': used_engines,
+        # v6.139：归属结果进产出——"哪条落到哪个叶子、哪些没归属"必须可查，
+        # 否则覆盖率的变化无法复算
+        'attribution': attribution.to_dict() if attribution else None,
         # v6.105：语言不匹配的诊断也进产出（账本/报告读者看到的和回执一样）
         'language_note': _to_dict_safe(language_note),
+        # v6.141：这次为什么停、花了多少额度、哪些任务还没打——报告读者与续跑
+        # 都要它，不能只留在 stderr
+        'run_state': rs.summary() if rs is not None else None,
+        # v6.141：扇出任务表、覆盖率矩阵、每个任务的命中数——覆盖率的变化要能复算
+        'fanout': fanout_report,
+        # v6.142：缺口回填的完整交代（补了哪几类、补到没有、还缺什么），
+        # 与 gaps.json 同源——两处内容必须一致，读者不必二选一
+        'drill': drill_report,
+        # v6.143：证据三色与"还缺什么证据"（只在 --support-report 时非空）
+        'support': support_payload,
+        # v6.144：盲区扫描结果（清单里哪些面没问过、要不要并进计划）与查询扩展
+        # 交代（扩了几条、分别来自哪条轴）——报告读者要能看出"这次铺面铺到哪"
+        'discovery': discovery_payload,
+        'expansion': expand_payload,
+        # v6.145：检索保真——"这一发查询有没有被通道削成首项"进产出，
+        # 否则读者看到的只是"10 条结果全都判不了相关"，病因不可复算
+        'query_fidelity': query_fidelity,
+        'rescue': rescue_report,
     }
 
     # 9. 缓存
@@ -1435,7 +2416,25 @@ def _result_engine(r):
     return getattr(r, 'engine', None) or getattr(r, 'source', None) or '?'
 
 
-def _report_language_mismatch(results, query: str) -> dict:
+# 语料是「论文/期刊」的引擎（Layer 1 学术直连那一类）。
+#
+# 为什么需要这张表：中文政策/补贴/认定/中试这类问句要的是**政策原文与地方文件**，
+# 学术库里天然没有；命中不了不是"词写窄了"。真跑实测（2026-12-15）：问句
+# 「技术转移 政策 中试平台 补贴」默认只走 openalex，回来 10 条中文期刊论文
+# （「中韩移动支付平台技术架构与用户体验对比」「电力技术中节能技术应用」），
+# 一条政策原文都没有，而老诊断把它写成「查询词太窄，换更具体的说法」——
+# 用户照此改词，改多少次都还是打在同一个库里。这是「把源的病记到词的账上」。
+#
+# **故意不含 `bing-academic`**：它虽叫 academic，实际是通用网页索引的学术视图，
+# 真跑能直出 gov.cn / miit.gov.cn 的政策原文（v6.145 实测 10 条里 8 条相关），
+# 把它算成"论文库"反而会指向错误结论。
+ACADEMIC_CORPUS_ENGINES = frozenset({
+    'openalex', 'semantic-scholar', 'pubmed', 'europepmc', 'crossref',
+    'arxiv', 'paper-search', 's2-citation-graph', 'unpaywall',
+})
+
+
+def _report_language_mismatch(results, query: str, fidelity: dict = None) -> dict:
     """**语言不匹配**的诊断：中文查询打英文语料，判定器判不了（v6.105）。
 
     ## 为什么要单独报一段
@@ -1461,7 +2460,8 @@ def _report_language_mismatch(results, query: str) -> dict:
     英文查询不报（那条路径判定是有效的，见 playbooks §1.6 的同语种实测）。
     """
     out = {'triggered': False, 'query_cjk': False, 'unrated': 0,
-           'foreign_corpus': [], 'same_script_corpus': []}
+           'foreign_corpus': [], 'same_script_corpus': [],
+           'source_choice': False}
     if not query or not re.search(r'[\u4e00-\u9fff]', query):
         return out
     out['query_cjk'] = True
@@ -1493,9 +2493,33 @@ def _report_language_mismatch(results, query: str) -> dict:
               "against sources\"", file=sys.stderr)
     if same:
         engines = ', '.join(f'{e}({n} 条)' for e, n in out['same_script_corpus'])
-        print(f"🔍 查询词太窄：{engines} 的语料是中文（或看不出语种），"
-              f"却一个查询词都没命中（unrated）—— 换更具体的说法，或补 --sources。",
-              file=sys.stderr)
+        # v6.145：同一批 unrated 有两个完全不同的病因，别再一律说"换词"。
+        # 真跑实测：bing-html 收到「技术转移 政策」回来的是「技术」的词条页，
+        # 10 条全 unrated —— 那时候词写得再具体也没用，病在通道把查询削成了首项。
+        # 削词可能发生在**别的**引擎上：这里必须先确认被判 degenerate 的引擎
+        # 就在这批 unrated 里，否则指路会指反（v6.145 实测：openalex 的 unrated
+        # 被告知"换 bing-academic"，而削词的是 bing-html）。
+        _deg_engines = set((fidelity or {}).get('degenerate_engines') or [])
+        _same_engines = {e for e, _ in out['same_script_corpus']}
+        _degenerate_here = (bool(_deg_engines) and bool(_deg_engines & _same_engines))
+        if _degenerate_here:
+            print(f"🔍 相关性判不了：{engines} 的语料是中文，却一个查询词都没命中 —— "
+                  f"但**这次不是词的问题**：检索保真那一段已经认定这一发只搜了首项。"
+                  f"换通道（--sources bing-academic）重打，而不是换说法。",
+                  file=sys.stderr)
+        elif all(e in ACADEMIC_CORPUS_ENGINES
+                 for e, _ in out['same_script_corpus']):
+            # 第三个病因（v6.145）：库是论文/期刊，问句要的是政策原文与地方文件。
+            out['source_choice'] = True
+            print(f"🎯 源选错了：{engines} 的语料是**论文/期刊**，"
+                  f"而这类问句要的是政策原文与地方文件 —— 库里本来就没有，"
+                  f"不是词的问题。换源重打：--sources bing-academic（直出 gov.cn 落地页）"
+                  f"或 --sources baidu-serp；只有确实要论文时才留在学术库。",
+                  file=sys.stderr)
+        else:
+            print(f"🔍 查询词太窄：{engines} 的语料是中文（或看不出语种），"
+                  f"却一个查询词都没命中（unrated）—— 换更具体的说法，或补 --sources。",
+                  file=sys.stderr)
     return out
 
 
@@ -1804,6 +2828,88 @@ def _generate_simple_html(data, results, verification=None):
 # 主函数
 # ============================================================
 
+def _start_run_state(args, query: str):
+    """按 --run-state 建/续一份运行账；没给就返回 None（默认路径零影响）。
+
+    为什么要模块级持有 `_ACTIVE_RUN_STATE`：中断处理只能在进程边界做。把
+    `cmd_search` 整段包进 try/except KeyboardInterrupt 需要重排一百多行缩进，
+    那种 diff 没法评审也容易被下一次改动打回原形；而"中断时把已跑的账落盘"
+    又恰恰是 interrupted 这一项存在的理由。折中是只在 main() 那一个入口兜底，
+    账本对象由模块级变量交出去。
+    """
+    global _ACTIVE_RUN_STATE
+    path = getattr(args, 'run_state', None)
+    if not path:
+        return None
+    from run_state import Budget, RunState, is_resumable, stop_reason_label
+    st = RunState(path, budget=Budget.from_args(args), query=query)
+    resumed_id = st.run_id
+    prev_reason = st.stop_reason
+    st.start()
+    st.save()
+    _ACTIVE_RUN_STATE = st
+    if resumed_id:
+        tail = ''
+        if prev_reason:
+            tail = (f'；上一次停在「{stop_reason_label(prev_reason)}」'
+                    f'（{"可续跑" if is_resumable(prev_reason) else "不可续跑"}）')
+        print(f'🗂 续跑 run {resumed_id}（{st.path}）{tail}', file=sys.stderr)
+        done = sum(1 for t in st.tasks if t.state in ('done', 'empty', 'skipped'))
+        if done:
+            print(f'   已完成任务 {done} 条将跳过；未取到数据的任务会重打', file=sys.stderr)
+    else:
+        print(f'🗂 新建 run {st.run_id}（{st.path}）', file=sys.stderr)
+    limits = st.budget.limits()
+    print(f'   预算：{limits or "未设（不限）"}', file=sys.stderr)
+    return st
+
+
+_HOST_FORM = re.compile(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+')
+_PRIVATE_SUFFIX = ('.local', '.internal', '.lan', '.localhost', '.home.arpa')
+
+
+def _is_declarable_host(raw) -> bool:
+    """--allow-host 只收「公网域名」形态。
+
+    拒掉 IP 字面量与内网名不是洁癖：被提示注入骗一句 `--allow-host 10.0.0.5`，
+    就等于把内网拉进可达范围，而 L1 白名单存在的意义正是拦住这一步。
+    """
+    h = str(raw or '').strip().lower().lstrip('.')
+    if not h or ':' in h or '/' in h:
+        return False
+    if re.fullmatch(r'[0-9.]+', h):          # IP 字面量
+        return False
+    if h == 'localhost' or h.endswith(_PRIVATE_SUFFIX):
+        return False
+    return bool(_HOST_FORM.fullmatch(h))
+
+
+def _apply_allow_hosts(raw_hosts) -> list:
+    """把 --allow-host 折成 DRUX_EGRESS_ALLOW（必须在任何请求之前调用）。
+
+    为什么不直接改 `_EGRESS_ALLOW`：那是启动时固定的静态集合（L1/I2 的确定性来源），
+    动它等于把防线变成可变状态。环境变量这条路仓库里已有先例
+    （CRAWL4AI_URL / SEARXNG_URL），且测试钉住了「撤掉后同一主机必须被拒」。
+    """
+    items = []
+    for chunk in (raw_hosts or []):
+        items.extend(str(chunk).replace('，', ',').split(','))
+    good, bad = [], []
+    for h in items:
+        h = h.strip()
+        if not h:
+            continue
+        (good if _is_declarable_host(h) else bad).append(h.lower().lstrip('.'))
+    if bad:
+        print(f"⚠️ 忽略这些 --allow-host（不是公网域名，或指向内网/IP 字面量）: "
+              f"{', '.join(bad)}", file=sys.stderr)
+    if good:
+        cur = os.environ.get('DRUX_EGRESS_ALLOW', '')
+        os.environ['DRUX_EGRESS_ALLOW'] = ','.join(
+            [c for c in (cur, ','.join(good)) if c])
+    return good
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=f'Deep Research Ultra v{skill_version()} — '
@@ -1855,6 +2961,83 @@ v3 兼容（自动降级到 Layer 4）:
                         help='专家团视角，逗号分隔（如 domain_expert,skeptic,practitioner；"0" 关闭）')
     parser.add_argument('--reflect-rounds', type=int, default=1,
                         help='反思循环轮数（0=禁用, 1=默认, 3=深度模式）')
+    # v6.141：运行状态与预算四项。四个 --max-* 的 0 一律表示"不限"：
+    # 0 当零额度会让默认参数直接停跑，那等于给所有人加了一个默认熄火的开关。
+    parser.add_argument('--run-state', default=None, metavar='PATH',
+                        help='运行状态落盘路径（json 文件或目录）。写入预算、计数器、'
+                             '每个任务的命中数与停止原因；同一路径再跑一次即续跑'
+                             '（已完成的任务不再重打）。默认关闭，不改变现有输出')
+    parser.add_argument('--max-queries', type=int, default=0, metavar='N',
+                        help='查询数预算（0=不限）。用尽即停，原因记为 budget_queries')
+    parser.add_argument('--max-rounds', type=int, default=0, metavar='N',
+                        help='轮次预算（0=不限）。与 --reflect-rounds 是两种东西：'
+                             '那是"打算跑几轮"，这是"最多允许跑几轮"')
+    parser.add_argument('--max-seconds', type=float, default=0, metavar='S',
+                        help='墙钟时间预算（秒，0=不限）')
+    parser.add_argument('--max-failures', type=int, default=0, metavar='N',
+                        help='连续"没取到数据"的次数上限（0=不限）。引擎被限流时'
+                             '每次查询都成功返回空、queries 预算照烧却一条结果没有，'
+                             '只有这条能叫停并说清是环境坏了而不是主题没料')
+    # v6.141：一次跑完扇出。默认关闭——请求量是叶子×facet×引擎，开不开由人决定。
+    parser.add_argument('--auto-facets', action='store_true',
+                        help='一次跑完「叶子问题 × facet × 引擎」的全部查询，替代人工'
+                             '抄 --export-commands 逐条执行。需要计划（不能与 --no-plan 同用）；'
+                             '查询词语言与引擎不匹配的组合会跳过并报数')
+    parser.add_argument('--concurrency', type=int, default=4, metavar='N',
+                        help='扇出并发数（默认 4，硬上限 8）。结果顺序仍按任务表，'
+                             '与哪个线程先回来无关')
+    # v6.141 W5：域名黑白名单。只有声明了 domain_filter 能力的源能兑现，
+    # 其余源必须明说"这条限定没生效"——静默忽略会让人以为已经限定在某站了。
+    parser.add_argument('--no-fanout', action='store_true',
+                        help='关掉默认扇出，退回只搜主题一次。'
+                             'standard 及以上默认扇出（叶子×facet×引擎）；关掉后每个子问题'
+                             '都拿不到自己的词面证据，结果会全部记成"主题相关但分不出属于'
+                             '哪个子问题"——那是诚实的，但报告会很薄')
+    parser.add_argument('--sparse-tasks', action='store_true',
+                        help='规则驱动的稀疏调度：每个叶子先保底一条，剩余额度按缺口优先级'
+                             '（critical > important > optional）补，同一 facet 最多换 3 个引擎'
+                             '后标 exhausted。与 --auto-facets 的差别是"不铺满笛卡尔积再截断"；'
+                             '隐含 --auto-facets')
+    parser.add_argument('--include-domain', action='append', metavar='DOMAIN',
+                        help='只在这些域名内检索（可重复）。目前仅 tavily 支持；'
+                             '其它源会打一条"该源不支持域名限定"的提示，不会静默吞掉')
+    parser.add_argument('--exclude-domain', action='append', metavar='DOMAIN',
+                        help='排除这些域名（可重复）。同上，仅 tavily 支持')
+    # v6.142：缺口回填。默认 0＝不启用（输出与改动前逐字节一致）；>0 是轮次上限。
+    # 三条前置没满足就退出 2，不许降级成空跑：没有账本/没有 claim 时
+    # "缺口"无从判断，硬跑等于把"我没判据"包装成"我补过了"。
+    parser.add_argument('--drill', type=int, default=0, metavar='N',
+                        help='缺口回填轮数上限（默认 0＝不启用）。按账本真值判三类缺口'
+                             '（A 叶子无 claim / B claim 只有 1 个独立注册域 / C claim 为 '
+                             'conflict），每类每项最多 2 条定向查询，补到的证据增量入账并'
+                             '落 gaps.json。需要同时给 --ledger 与 --auto-claim，且不可与 '
+                             '--no-plan 同用')
+    # v6.142：退避重试。真跑实测：同一引擎连打 9 发后开始稳定返 None，而同一批
+    # 查询隔十几秒单独跑就正常（各回 5 条）——那是频控冷却，不是"没资料"。
+    parser.add_argument('--drill-retries', type=int, default=1, metavar='N',
+                        help='一轮定向查询里"没取到数据"的那几条，退避后重试几次'
+                             '（默认 1；0＝不重试，行为与无此参数一致）')
+    parser.add_argument('--drill-backoff', type=float, default=10.0, metavar='SEC',
+                        help='退避秒数（默认 10；0＝立刻重试，仅用于测试）')
+    # v6.146：自治补救。病灶（通道削词 / 库类型不对）判出来后，自己换通道重打一发。
+    # 默认开启、预算 1：补救动作是**确定的**（同一句查询换一条通道），不需要用户
+    # 再给信息；而换一条仍不合格说明这题在本机通道上就是缺，继续换只是把同一次
+    # 失败重演（耗时翻倍），所以不做自动重试。
+    parser.add_argument('--rescue', type=int, default=1, metavar='N',
+                        help='判出「通道削词 / 库类型不对」后自动换通道重打的条数上限'
+                             '（默认 1；0＝只报病灶不动手）')
+    parser.add_argument('--no-rescue', action='store_true',
+                        help='只报病灶，不自动换通道重打（默认会换：补救动作是确定的）')
+    # v6.143：交付前的证据诊断。只诊断不拦截——把"每条结论的底子有多硬"与
+    # "还缺什么证据"写成一份 support_report.md，落到输出目录。不带此参数时
+    # 产出与改动前逐字节一致（`support` 字段为 null）。
+    parser.add_argument('--support-report', action='store_true',
+                        help='生成证据诊断（三色 + 缺什么证据 + 正文越界提示），'
+                             '写入输出目录的 support_report.md。需要 --ledger；'
+                             '**这不是门禁**，门禁仍是 validate_report')
+    parser.add_argument('--profile', default='', metavar='NAME',
+                        help='套用领域研究协议（目前有 policy）。协议给必查项三态'
+                             '与默认 claim 类型；与 --support-report 同用才出「协议必查项」段')
     parser.add_argument('--goal', help='用户的真实用途与期望结论形态（例：要在 2026 招生季前选定报志愿用的备考系统，''读完能直接说出选哪个）。写不出具体用途说明意图没问清——先问用户，别编一个。')
     parser.add_argument('--dimensions', help='调研维度，逗号分隔（如：性能,生态,案例）')
     parser.add_argument('--time-range', help='时间范围（如：2024-2025, 近1年）')
@@ -1880,6 +3063,16 @@ v3 兼容（自动降级到 Layer 4）:
                         help='跳过 MECE 计划生成（快速搜索模式）')
     parser.add_argument('--auto-route', action='store_true',
                         help='智能路由：自动根据查询意图选择引擎链（学术→论文引擎，开源→GitHub，理论+联网+实际）')
+    # v6.144：两条腿——补盲区（问题树里根本没那条）与扩查询（一条子问题多打几个面）。
+    # 都默认只诊断；下面两个参数才是"真动手"。
+    parser.add_argument('--discovery-apply', type=int, default=0, metavar='N',
+                        help='把 ≤N 条盲区候选子问题并入计划后再扇出（默认 0=只报告）。'
+                             '清单是行业无关的通用表，所以要不要加由你定')
+    parser.add_argument('--expand-queries', action='store_true',
+                        help='按语义/语言/来源三轴给每个叶子扩查询词并一起扇出'
+                             '（默认只跑原 facet）')
+    parser.add_argument('--expand-max', type=int, default=0, metavar='K',
+                        help='每个叶子最多扩 K 条（默认 6；0 取默认值）')
     parser.add_argument('--route', action='store_true',
                         help='仅展示路由分析结果（不执行搜索）')
 
@@ -1904,6 +3097,22 @@ v3 兼容（自动降级到 Layer 4）:
                         help='最低 CRAAP 总分（0-100），低于此分过滤')
     parser.add_argument('--min-relevance', type=float, default=50,
                         help='最低 CRAAP 相关性分（0-100），高相关结果够数时丢弃低相关结果；0=关闭')
+    parser.add_argument('--fetch-bodies', choices=['auto', 'all', 'off'],
+                        default='auto', metavar='MODE',
+                        help='判定前补全候选正文：auto=只抓网页候选、学术库按摘要判（默认）；'
+                             'all=连学术库落地页一起抓；off=不抓，判定只用引擎摘要')
+    parser.add_argument('--fetch-limit', type=int, default=0, metavar='N',
+                        help='最多补全多少条候选正文（0=按档位：quick 12 / standard 40 / '
+                             'deep 60 / extreme 80；all 模式下不限）')
+    parser.add_argument('--fetch-budget', type=int, default=0, metavar='SEC',
+                        help='正文补全总预算秒数（0=按档位：quick 45 / standard 120 / '
+                             'deep 180 / extreme 240），超了即停，剩余按原摘要判')
+    parser.add_argument('--fetch-timeout', type=int, default=10, metavar='SEC',
+                        help='单条正文抓取超时秒数（默认 10）')
+    parser.add_argument('--allow-host', action='append', default=None, metavar='DOMAIN',
+                        help='显式放行哪些域名可以抓正文（可多次/逗号分隔，后缀匹配）。'
+                             'L1 出口白名单默认只放行检索端与学术库；政策站等正文站必须由用户'
+                             '在启动时声明——绝不从候选 URL 反推。内网名与 IP 字面量会被忽略')
     parser.add_argument('--strict-anchor', action='store_true',
                         help='再加一道主题锚词过滤（标题须命中锚词表）。'
                              '实测 211 条标注样本 precision 84%%→95%%、recall 只掉 2%%；'
@@ -1954,6 +3163,14 @@ v3 兼容（自动降级到 Layer 4）:
     parser.add_argument('--proxy', help='HTTP 代理地址')
 
     args = parser.parse_args()
+    # v6.148：正文补全要抓的站点，只能由**用户在启动时**显式声明。
+    # L1 出口白名单的红线是「不许由检索到的内容决定能访问谁」——所以这里
+    # 只认命令行/环境变量给出的域名，绝不从候选 URL 反推。
+    _grant = _apply_allow_hosts(getattr(args, 'allow_host', None))
+    if _grant:
+        print(f"🔓 出口白名单：本轮显式放行 {', '.join(_grant)}"
+              f"（--allow-host，启动时固定；只影响能不能抓正文，不改任何判定）",
+              file=sys.stderr)
     # v6.57 P0：DRUX_RETRIEVER 环境变量作为 --sources 的回退默认值——
     # 子 Agent 不带 CLI 参数也能继承 Lead 的引擎选择（GPT-Researcher 的
     # RETRIEVER=tavily,arxiv 模式对齐，见对比报告 v6.54 P0 建议）
@@ -2011,4 +3228,16 @@ v3 兼容（自动降级到 Layer 4）:
 if __name__ == '__main__':
     from console import force_utf8
     force_utf8()
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        # v6.141：中断也要留账，否则下次续跑看到的是上一次干干净净的 completed，
+        # 把"被打断了"读成"跑完了"。这里不复位信号，也不吞掉 130 退出码语义。
+        _st = globals().get('_ACTIVE_RUN_STATE')
+        if _st is not None and not _st.stop_reason:
+            try:
+                _st.finish('interrupted', '收到中断信号（Ctrl-C）；已完成部分可续跑')
+                print(_st.summary_line(), file=sys.stderr)
+            except Exception:
+                pass
+        raise SystemExit(130)

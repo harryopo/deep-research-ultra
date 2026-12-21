@@ -28,12 +28,14 @@
 from __future__ import annotations
 
 import sys
+
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ledger import ResearchLedger  # noqa: E402
-from score import CraapScorer  # noqa: E402
+from score import CraapScorer, query_terms  # noqa: E402
 from validate_report import _main, validate_report  # noqa: E402
 
 CN_QUERY = 'RAG 评测基准与检索质量度量'
@@ -102,6 +104,102 @@ def test_the_old_behaviour_is_what_we_are_fixing():
     assert max(rels) - min(rels) < 15, (
         f'相关性分本该区分不出三档（体检实测 20.0/21.3/27.3），现在却拉开了：{rels}'
         f'——若将来补上跨语言匹配，把这个断言一起放宽')
+
+
+# ---------------------------------------------------------------------------
+# 词项边界（v6.147）：用户亲手打的空格/标点/数字边界不许被抹掉
+# ---------------------------------------------------------------------------
+# 事故实证：`benchmarks/incidents/2026-12-15-policy-subsidy/`
+#   旧实现把「技术转移 政策 中试平台 补贴」拼成 11 个词项，其中
+#   `移政` / `策中` / `台补` 是跨边界的人造词项 —— 覆盖率分母凭空多 3 个恒不中的项，
+#   标题覆盖率被系统性压低约 27%（冻结夹具 2×2 实测：切分主效应 +6.20 分）。
+#
+# 参数化：五种分隔都要喂。只喂普通空格的话，把 `[\u4e00-\u9fff]+` 的回退改回
+# 「抽全部汉字」照样能全绿，这条测试就白写了。
+
+_CROSS_BOUNDARY_CASES = [
+    ('技术转移 政策 中试平台 补贴', ['移政', '策中', '台补']),
+    ('技术转移、政策、中试平台、补贴', ['移政', '策中', '台补']),
+    ('技术转移，政策，中试平台，补贴', ['移政', '策中', '台补']),
+    ('技术转移/政策/中试平台/补贴', ['移政', '策中', '台补']),
+    ('技术转移　政策　中试平台　补贴', ['移政', '策中', '台补']),   # 全角空格
+]
+
+_WANT_TERMS = ['技术', '术转', '转移', '政策', '中试', '试平', '平台', '补贴']
+
+
+def _old_terms(query: str):
+    """v6.146 及以前那版实现的复刻（只为证明下面那条测试抓得到这个 bug）。"""
+    chars = [ch for ch in query if '\u4e00' <= ch <= '\u9fff']
+    terms = [chars[i] + chars[i + 1] for i in range(len(chars) - 1)]
+    if len(chars) == 1:
+        terms.append(chars[0])
+    return terms
+
+
+def test_old_impl_did_produce_cross_boundary_terms():
+    """先钉住旧行为：这 6 种输入在旧实现下都有人造词项。
+
+    没有这条，「新实现没垃圾词项」可能只是因为测试输入本身就拼不出垃圾。
+    """
+    for q, junk in _CROSS_BOUNDARY_CASES:
+        old = _old_terms(q)
+        for j in junk:
+            assert j in old, f'旧实现没产出 {j!r}？那这条回归就抓不到 bug：{old}'
+
+
+@pytest.mark.parametrize('query,junk', _CROSS_BOUNDARY_CASES)
+def test_query_terms_never_crosses_boundaries(query, junk):
+    terms = query_terms(query)
+    for j in junk:
+        assert j not in terms, f'{j!r} 是跨边界人造词项，不该出现在 {terms}'
+    assert terms == _WANT_TERMS, f'词项不对外：{terms}'
+
+
+def test_digits_are_boundaries_but_continuous_chinese_is_not():
+    """数字/英文是边界，但**连续中文内部不是**。
+
+    旧实现 `中试平台2026年补贴` 会拼出 `台年`（跨数字）；
+    而 `技术转移政策中试平台` 这类用户没打空格的中文连写，段内相邻 bigram 是真实词项，
+    不该被当成"跨边界垃圾" —— GPT 第三轮 §4.3 的修订说的就是这条边界。
+    """
+    q = '中试平台2026年补贴'
+    assert '台年' in _old_terms(q), f'旧实现没产出 台年？{_old_terms(q)}'
+    terms = query_terms(q)
+    assert terms == ['中试', '试平', '平台', '年补', '补贴'], terms
+    assert '台年' not in terms
+    # 连写中文：段内 bigram 保留（这不是 bug）
+    assert query_terms('技术转移政策中试平台') == [
+        '技术', '术转', '转移', '移政', '政策', '策中', '中试', '试平', '平台']
+
+
+@pytest.mark.parametrize('variant', [
+    '技术转移  政策 中试平台 补贴',        # 多个空格
+    '  技术转移 政策 中试平台 补贴  ',      # 首尾空格
+    '技术转移\t政策\n中试平台 补贴',       # 制表符 / 换行
+])
+def test_query_terms_stable_under_whitespace_form(variant):
+    """蜕变：空白**形式**变化不改变词项。
+
+    注意 GPT 第三轮 §4.3 的修订：只有「空格变形」才是等价变换；
+    「删掉两个术语之间的空格」不是——那会把两个词粘成一个新词，语义信息真的变了。
+    """
+    assert query_terms(variant) == query_terms('技术转移 政策 中试平台 补贴')
+
+
+def test_query_terms_dedupes_repeated_keyword():
+    """蜕变：重复同一个词不该无条件抬高覆盖率。"""
+    assert query_terms('政策 政策 补贴') == ['政策', '补贴']
+
+
+def test_relevance_no_longer_pays_for_cross_boundary_terms():
+    """契约：文档含全部真词项、且绝不含人造词项时，覆盖率必须是满的（100）。
+
+    旧实现给 86.4 —— 它替 3 个永远匹配不到的词项扣了 13.6 分。
+    """
+    doc = '技术转移 政策 中试平台 补贴'
+    assert CraapScorer()._score_relevance(doc, doc, doc) == 100.0, (
+        '跨边界词项又被算进分母了')
 
 
 # ---------------------------------------------------------------------------

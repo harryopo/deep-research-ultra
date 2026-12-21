@@ -1,0 +1,37 @@
+{
+  "id": "A10",
+  "title": "只有标题和 URL 时，独立性必须承认不知道",
+  "capability": "evidence_independence",
+  "probe": "independence",
+  "fix_version": "v6.140.0",
+  "why": "A1 的另一半，也是它的护栏。补了正文之后 A1 能判出「四站一源」；而没有正文、也没有出处声明时，是否同源**判不出来**——这时正确的输出是「剩下的都是互不相同的根源，但独立性一个都没核」，而不是 4 个「独立」，也不是 1 个「转载」。两个方向的假装都有实际代价：假装独立，四份转载冒充交叉验证；假装同源，四家各自独立采访被合并成一条，真结论会被判成单源。这条把「不知道」钉成可验收的输出。\n\n期望值是 3 而不是 4：第四条「一文读懂…」按标题就能看出是解读文体，不构成独立观察，单独计入 derivative_roots。这一点不依赖正文，所以不算是把「知道」当成「不知道」。",
+  "expect": { "independent_roots": 3, "assumed_roots": 3, "derivative_roots": 1 },
+  "fixture": {
+    "sources": [
+      {
+        "claim_id": "c1",
+        "url": "https://www.gov.cn/zhengce/zhengceku/2025-06/12/content_0001.htm",
+        "title": "工业和信息化部关于调整新能源汽车推广应用财政补贴政策的通知",
+        "tier": 1
+      },
+      {
+        "claim_id": "c1",
+        "url": "https://news-a.example.com/auto/2025/0613/8812.shtml",
+        "title": "四部门发文：新能源车补贴标准明年起调整",
+        "tier": 2
+      },
+      {
+        "claim_id": "c1",
+        "url": "https://news-b.example.cn/finance/2025-06-14/99201.html",
+        "title": "新能源车补贴退坡落地，专家称短期影响有限",
+        "tier": 2
+      },
+      {
+        "claim_id": "c1",
+        "url": "https://industry-c.example.net/insight/nev-subsidy-new-policy",
+        "title": "一文读懂新能源汽车补贴新政",
+        "tier": 3
+      }
+    ]
+  }
+}

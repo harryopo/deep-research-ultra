@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": "policy",
+  "title": "政策/法规类研究协议",
+  "why": "政策类结论的失败方式与别处不同：不是「搜得不够多」，而是「引了废止版本」「没写文号」「把征求意见稿当现行规定」。这类错误确定性可判，所以做成可插拔协议：一套字段 + 一组必查项。本文件是**样板**——专利/财报/标准/招标暂不铺第二套（见方案 §2 收紧②：没有真实语料就先造五套配置，等于把猜测固化成架构）。",
+  "version": 1,
+  "applies_when": {
+    "topic_keywords": ["政策", "法规", "条例", "办法", "通知", "规划", "指导意见", "规定", "标准", "文号", "国务院", "部委", "发布"],
+    "min_hits": 1
+  },
+  "fields": [
+    {"key": "doc_number", "label": "文号", "required": true,
+     "hint": "如「国办发〔2017〕47号」。没有文号的「某部委发布」无法核实是哪一份文件"},
+    {"key": "issuer", "label": "发布机构", "required": true,
+     "hint": "写到具体部门，不写「有关部门」"},
+    {"key": "published_at", "label": "发布日", "required": true,
+     "hint": "YYYY-MM-DD；只写年份无法与修订版区分"},
+    {"key": "effective_at", "label": "生效日", "required": true,
+     "hint": "施行/生效日期；与发布日不同时要分开写"},
+    {"key": "effectiveness", "label": "时效状态", "required": true,
+     "hint": "现行有效 / 已废止 / 已修订 / 征求意见稿。**征求意见稿不得当作现行规定**"},
+    {"key": "region", "label": "适用地区", "required": false,
+     "hint": "全国 / 省 / 市；跨地区适用要标明"}
+  ],
+  "required_checks": [
+    {"key": "doc_number", "label": "文号", "report_keywords": ["号", "文号"],
+     "hint": "正文是否写出文号"},
+    {"key": "issuer", "label": "发布机构", "report_keywords": ["发布", "印发", "颁布"],
+     "hint": "正文是否写清发布机构"},
+    {"key": "effective_date", "label": "施行日期", "report_keywords": ["施行", "生效", "发布日"],
+     "hint": "政策类结论必须给出施行/生效时间，否则读者无法判断此刻是否适用"},
+    {"key": "effectiveness", "label": "时效状态", "report_keywords": ["现行有效", "已废止", "已修订", "征求意见稿"],
+     "hint": "是否明确这份文件当前是否有效"},
+    {"key": "primary_source", "label": "一手来源", "report_keywords": ["gov.cn", "原文", "全文"],
+     "hint": "是否引到官方原文（gov.cn 或发布机构官网），而不是解读文章"}
+  ],
+  "claim_type_hint": {
+    "policy_rule": "发布日/生效日/一手的政策原文",
+    "standard_clause": "标准条文原文（含标准号与版本年）",
+    "disclosure": "财报/公告原文",
+    "measurement": "可复算的数据来源（口径、样本、期间）",
+    "general": "≥2 个独立证据根源"
+  },
+  "default_claim_type": "policy_rule"
+}

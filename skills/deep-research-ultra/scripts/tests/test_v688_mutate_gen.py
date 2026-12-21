@@ -16,12 +16,19 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 S = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(S))
 
 import mutate_gen as MG  # noqa: E402
 
 MODULES = ("score.py", "verify_quotes.py", "research.py", "ledger.py")
+
+# 每条要「4 个模块 × 每个变异体 compile 一次」，实测单条 135s、18 条约 40 分钟。
+# 标 slow 后默认全量门禁（run_all_tests.py 带 -m "not slow"）跳过；
+# 要跑：python -m pytest tests/test_v688_mutate_gen.py -q -m slow
+pytestmark = pytest.mark.slow
 
 
 def _all_for(name, cap=400):

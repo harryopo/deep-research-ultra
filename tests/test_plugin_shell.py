@@ -1,12 +1,30 @@
 """计划 A 探针：本地 Python 能否作为 stdio MCP server 被真握手。"""
+import importlib.util
 import os
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills' / 'deep-research-ultra' / 'scripts'))
 
 from engines.mcp_client import McpSession  # noqa: E402
+
+# server.py 用 `from mcp.server.mcpserver import MCPServer`——2.x 把 FastMCP 改名
+# MCPServer，1.x 没有这个模块（server.py:7-8 的原话）。所以这两条握手探针能不能跑，
+# 取决于当前解释器里装的是哪一代 mcp，不是代码对不对。
+# 本机为什么停在 1.30.0：同环境 strands-agents 1.53.0 硬钉 mcp<2.0.0，
+# `pip install "mcp>=2.1"` 装得上但会拆掉它。为跑通两条探针去破坏另一件在用的
+# 东西，划算不过来，于是这里按条件跳过——**跳过是记账，不是放行**：
+# 装了 mcp>=2.1 的机器上 skipif 自动失效、这两条照常真握手。
+_HAS_MCPSERVER = importlib.util.find_spec('mcp.server.mcpserver') is not None
+_MCP_SKIP_REASON = (
+    '需要 mcp>=2.1（server.py 用 mcp.server.mcpserver；2.x 把 FastMCP 改名 MCPServer）。'
+    '当前解释器是 mcp 1.x：同环境 strands-agents 1.53.0 钉住 mcp<2.0.0，'
+    '升级会拆掉它。装好 mcp>=2.1 后本跳过自动失效。'
+)
+_needs_mcpserver = pytest.mark.skipif(not _HAS_MCPSERVER, reason=_MCP_SKIP_REASON)
 
 
 def _session(budget: float = 25.0) -> McpSession:
@@ -25,6 +43,7 @@ BUSINESS_TOOLS = ['drux_session_start', 'drux_claim_add', 'drux_claim_verify',
                   'drux_gate_check', 'drux_stamp_issue']
 
 
+@_needs_mcpserver
 def test_server_hands_shake_and_lists_business_tools():
     """真握手拿到 tools/list，且列表就是计划 B 的五个业务工具。
 
@@ -47,6 +66,7 @@ def test_server_hands_shake_and_lists_business_tools():
         assert 'drux_ping' not in names, '探针未从协议层删除'
 
 
+@_needs_mcpserver
 def test_cjk_argument_round_trips():
     """中文入参经 stdio 往返：出站参数与回程结果都不许乱码。
 

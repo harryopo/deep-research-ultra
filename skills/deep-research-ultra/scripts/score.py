@@ -107,6 +107,54 @@ except ImportError:
     tier_penalty = lambda t: 0.0  # type: ignore
 
 
+# ===========================================================================
+# v6.147：查询 → 词项（唯一入口）
+# ===========================================================================
+# 事故实证（2026-12-15，冻结夹具见 benchmarks/incidents/2026-12-15-policy-subsidy/）：
+# 旧实现 `re.findall(r'[\u4e00-\u9fff]', query)` **先把全部汉字抽走再相邻拼 2-gram**，
+# 空格、标点、数字、英文这些用户亲手打的边界全被抹掉，于是查询
+#   「技术转移 政策 中试平台 补贴」
+# 产出 11 个词项，其中 3 个是跨词边界拼出来的：移政 / 策中 / 台补。
+# 它们是**人造词项**，不是用户表达的信息需求；在中文政策正文里几乎不出现，
+# 于是覆盖率分母凭空多出 3 个恒不中的项 —— 标题覆盖率被系统性压低约 27%。
+#
+# 冻结夹具上的 2×2 双因素实测（n=7 条政策原文，配对样本）：
+#   E00 摘要×旧切分 36.49 ｜ E01 摘要×新切分 42.69   → 切分主效应 +6.20
+#   E10 正文×旧切分 45.45                           → 正文主效应 +8.96
+#   E11 正文×新切分 54.44                           → 交互 +2.79
+#   过「50 分」的条数：0 → 2 → 3 → 5（旧 → 只修切分 → 只抓正文 → 两项都修）
+#
+# 只修「词项怎么来」，**不动权重、不动阈值**：50/30/20 与 50 分线仍缺校准依据，
+# 该不该拆是另一件事（见 docs/dev/2026-12-15-外部专家咨询-第三轮 回执 Q3）。
+_CHINESE_RUN = re.compile(r'[\u4e00-\u9fff]+')
+_LATIN_WORD = re.compile(r'[a-zA-Z]+')
+
+
+def chinese_bigrams(text: str) -> List[str]:
+    """连续汉字段内的 2-gram，不跨空格/标点/数字/英文边界。
+
+    长度 1 的独立汉字段（前后都不是汉字）保留该单字，否则会被整段吞掉。
+    """
+    terms: List[str] = []
+    for run in _CHINESE_RUN.findall(text or ''):
+        if len(run) == 1:
+            terms.append(run)
+        else:
+            terms.extend(run[i:i + 2] for i in range(len(run) - 1))
+    return terms
+
+
+def query_terms(query: str) -> List[str]:
+    """查询 → 词项：中文按连续段取 2-gram，英文按词，保序去重。
+
+    去重是刻意的：同一关键词重复输入不该无条件抬高覆盖率，
+    否则「政策 政策 补贴」会比「政策 补贴」更容易过线。
+    """
+    cn = chinese_bigrams(query)
+    en = _LATIN_WORD.findall((query or '').lower())
+    return list(dict.fromkeys(cn + en))
+
+
 class CraapScorer:
     """
     CRAAP 五维评分器
@@ -262,6 +310,7 @@ class CraapScorer:
             published_date = getattr(result, 'published_date', '')
             author = getattr(result, 'author', '')
             source = getattr(result, 'source', '')
+            relevance_text = getattr(result, 'body_text', '') or content
         else:
             title = result.get('title', '')
             url = result.get('url', '')
@@ -269,15 +318,20 @@ class CraapScorer:
             published_date = result.get('published_date', '')
             author = result.get('author', '')
             source = result.get('source', '')
+            relevance_text = result.get('body_text') or content
 
         # 五维评分
+        # v6.148：**只有相关性**吃正文（`body_text`），其余四维仍吃摘要。
+        # 理由：事故实测同一批候选换成正文后 relevance 平均抬 8.96 分，
+        # 但那是「文本变长、命中概率变高」，不是"这条更权威/更新鲜"。
+        # 让正文同时去抬时效/准确性，等于把一次抓取偷偷记成了四个维度的功劳。
         currency_score = self._score_currency(published_date, content)
-        relevance_score = self._score_relevance(query, title, content)
+        relevance_score = self._score_relevance(query, title, relevance_text)
         authority_score = self._score_authority(url, author, source)
         accuracy_score = self._score_accuracy(content, url)
         purpose_score = self._score_purpose(url, content)
         result_title_lower = (title or '').lower()
-        result_content_lower = (content or '').lower()
+        result_content_lower = (relevance_text or '').lower()
 
         # LLM 语义评分（可选）
         llm_evaluated = False
@@ -428,11 +482,7 @@ class CraapScorer:
         if not re.search(r'[\u4e00-\u9fff]', query):
             return True                      # 同语种：词法匹配有效
 
-        query_lower = query.lower()
-        words = re.findall(r'[a-zA-Z]+', query_lower)
-        chars = re.findall(r'[\u4e00-\u9fff]', query)
-        for i in range(len(chars) - 1):
-            words.append(chars[i] + chars[i + 1])
+        words = query_terms(query)   # v6.147：与 _score_relevance 共用同一词项入口
         if not words:
             return True
         haystack = f'{title_lower} {content_lower}'
@@ -451,6 +501,9 @@ class CraapScorer:
         - 查询词在内容中的覆盖度（30%）
         - 标题长度合理性（20%，避免标题党）
 
+        v6.147：词项改由 query_terms() 生成（不再跨空格/标点拼 2-gram），
+        权重 50/30/20 与 50 分线**未动**。
+
         v6.62 注意：本方法在「中文查询 × 英文/其他语料」上没有判别力
         （中文 2-gram 对英文标题恒零命中）。调用方必须配合
         _relevance_is_reliable() 判断这次评分是否有效，别把这里的低分
@@ -459,21 +512,11 @@ class CraapScorer:
         if not query:
             return 60.0
 
-        query_lower = query.lower()
         title_lower = title.lower()
         content_lower = content.lower() if content else ''
 
-        # 提取查询关键词
-        # 英文按空格分词
-        query_words = re.findall(r'[a-zA-Z]+', query_lower)
-        # 中文按字符提取（2-3 字符滑窗）
-        chinese_chars = re.findall(r'[\u4e00-\u9fff]', query)
-        if chinese_chars:
-            # 中文查询：提取 2-gram
-            for i in range(len(chinese_chars) - 1):
-                query_words.append(chinese_chars[i] + chinese_chars[i + 1])
-            if len(chinese_chars) == 1:
-                query_words.append(chinese_chars[0])
+        # 提取查询词项（v6.147：唯一入口 —— 按连续汉字段切，不跨边界拼接）
+        query_words = query_terms(query)
 
         if not query_words:
             return 50.0

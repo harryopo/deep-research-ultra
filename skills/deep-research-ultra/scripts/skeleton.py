@@ -368,13 +368,86 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
     return '\n'.join(lines) + '\n'
 
 
+# ---------------------------------------------------------------------------
+# --intent auto（v6.143）：判型只做一次关键词计数，不接分类器
+# ---------------------------------------------------------------------------
+# 为什么要 auto：`references/report-types.md` 里六型的差别是**章节形态**（学术要
+# "研究空白"、商业要"竞争格局表"、风险要"风险登记表"），而 Lead 拿到主题后
+# 选型这一步最容易跳过——跳过就等于所有主题都出"知识调研"骨架，报告形态与
+# 问题类型不匹配。规则计数不是要判得准，是要**把选型的默认值从"什么都不选"
+# 改成"按主题给一个可解释的初值"**：判错时用户看到理由就能改，判对了省一步。
+#
+# 两条自我约束：
+# 1. **compare 不参与自动判型**。它需要"本项目基线"，猜错会生成一整页空基线表，
+#    比没有骨架更坏——必须显式 `--intent compare`。
+# 2. 信号不够（最高分 <2 次命中或并列）时**退回 knowledge 并说明"没判出来"**，
+#    不硬挑一个。硬挑的代价是用户以为自己选过。
+_INTENT_SIGNALS = {
+    'academic': ('论文', '文献', '综述', '研究', '前沿', 'sota', 'arxiv', '学术',
+                 '预印本', '引用', '同行评议'),
+    'opensource': ('开源', '选型', '依赖', '许可证', 'license', 'star', '框架',
+                   '库', '仓库', 'github', '自造还是'),
+    'business': ('市场', '竞品', '竞争格局', '商业模式', '融资', '营收', '份额',
+                 '定价', '规模', '渗透率', '客户'),
+    'risk': ('风险', '安全', '合规', '隐私', '漏洞', '事故', '隐患', '靠谱',
+             '坑', 'cve'),
+}
+AUTO_EXCLUDED = {
+    'compare': '对比/优化型需要"本项目基线"，猜错会生成一整页空基线表——'
+               '必须显式 --intent compare',
+}
+INTENT_MIN_HITS = 2
+
+
+def guess_intent(topic: str) -> Dict[str, Any]:
+    """按主题判报告类型。返回 {intent, reason, scores}。
+
+    判不出来就说判不出来（intent='knowledge' + `decided=False`），不硬挑。
+    """
+    t = str(topic or '').lower()
+    scores = {k: sum(1 for w in ws if w in t) for k, ws in _INTENT_SIGNALS.items()}
+    ranked = sorted(scores.items(), key=lambda kv: -kv[1])
+    top, top_score = ranked[0]
+    second_score = ranked[1][1] if len(ranked) > 1 else 0
+    hits = [w for w in _INTENT_SIGNALS.get(top, ()) if w in t]
+    if top_score < INTENT_MIN_HITS:
+        return {'intent': 'knowledge', 'decided': False, 'scores': scores,
+                'reason': (f'没有类型信号（最高命中 {top_score} 次 < {INTENT_MIN_HITS}），'
+                           f'按默认知识调研出骨架；若主题确属对比/选型，'
+                           f'显式指定 --intent 更稳')}
+    if top_score == second_score:
+        return {'intent': 'knowledge', 'decided': False, 'scores': scores,
+                'reason': (f'两类信号并列（{ranked[0][0]}/{ranked[1][0]} 各 '
+                           f'{top_score} 次），不替你挑，按默认知识调研')}
+    return {'intent': top, 'decided': True, 'scores': scores,
+            'reason': f'命中 {top} 信号 {hits}（{top_score} 次，次高 {second_score} 次）'}
+
+
+def _ledger_topic(ledger_dir: str) -> str:
+    """账本里最常见的主题（`--intent auto` 且没给 --title 时的输入）。"""
+    try:
+        from ledger import ResearchLedger
+        claims = ResearchLedger(ledger_dir).claims()
+    except Exception:
+        return ''
+    counts: Dict[str, int] = {}
+    for c in claims:
+        t = str(c.get('topic') or '')
+        if t and t != 'general':
+            counts[t] = counts.get(t, 0) + 1
+    if not counts:
+        # 没有具名主题时退一步：把 claim 文本拼起来当判型输入（弱信号但比空好）
+        return ' '.join(str(c.get('text') or '') for c in claims[:20])
+    return max(counts.items(), key=lambda kv: kv[1])[0]
+
+
 def _main(argv: Optional[List[str]] = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ('-h', '--help'):
         print(__doc__)
         print('用法:\n  python skeleton.py <ledger_dir> [-o report_skeleton.md] '
               '（或 --ledger <ledger_dir>，与其它脚本统一）'
-              '[--title "报告标题"] [--merge-from 旧报告.md] [--intent compare] [--audience agent|human]')
+              '[--title "报告标题"] [--merge-from 旧报告.md] [--intent compare|auto] [--audience agent|human]')
         return 0
     # v6.72：账本目录现在两种写法都收——位置参数（旧，照跑）与 --ledger（新）。
     # 收 --ledger 不是为了改约定，是因为只有位置参数时，"我明明按 --ledger 写了
@@ -416,6 +489,18 @@ def _main(argv: Optional[List[str]] = None) -> int:
     if '--merge-from' in args:
         i = args.index('--merge-from')
         merge_from = args[i + 1] if i + 1 < len(args) else ''
+
+    # v6.143：--intent auto 在这里就地解析成具体类型，并**把判定理由说出来**。
+    # 不说理由的话，"骨架怎么变成商业形态了"会变成一个无人能答的问题。
+    if intent == 'auto':
+        seed = title or _ledger_topic(ledger_dir)
+        picked = guess_intent(seed)
+        for name, why in AUTO_EXCLUDED.items():
+            if name in seed.lower():
+                print(f'ℹ️ 主题里出现「{name}」相关说法，但 {why}', file=sys.stderr)
+        intent = picked['intent']
+        print(f'🧭 --intent auto → {intent}（{"判出来了" if picked["decided"] else "没判出来，走默认"}）：'
+              f'{picked["reason"]}', file=sys.stderr)
 
     try:
         md = build_skeleton(ledger_dir, title, merge_from=merge_from, intent=intent,

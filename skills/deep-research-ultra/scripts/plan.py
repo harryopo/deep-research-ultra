@@ -141,8 +141,167 @@ QUERY_FACETS = {
 FACET_COUNT_BY_PRESET = {'quick': 3, 'standard': 4, 'deep': 5, 'extreme': 5}
 
 
+# ---------------------------------------------------------------------------
+# v6.150.0：主题类型 → 查询口吻
+#
+# 上面那套 QUERY_FACETS 是**技术调研**的口吻（原理机制 / 失败缺陷反例 / 评测方法论）。
+# 拿它去问政策，问出来的是噪音：实测「专精特新 … 适用对象 认定条件 原理 机制」
+# 把 relevance 中位数从 79 拉到 55，还挤占额度。
+#
+# 同一种"信息需求"在不同领域有不同的问法，但**四种需求本身是通用的**：
+#   基础面（这东西是什么/谁适用）、量化面（多少钱/占比）、反方面（什么情况不成立/被驳）、
+#   时效面（最新一版）、原文面（一手文件）。
+# 所以只换后缀，不换 facet 名字 —— 下游skip_facets、cures、覆盖矩阵都不用动。
+# ---------------------------------------------------------------------------
+
+QUERY_FACETS_BY_THEME = {
+    'policy': {
+        'fact':    {'suffix': '适用条件 门槛 认定标准',   'cures': '基础面'},
+        'data':    {'suffix': '金额 比例 补贴标准',       'cures': '缺量化'},
+        'counter': {'suffix': '未通过 驳回 常见问题',     'cures': '只搜到吹的'},
+        'evaluation': {'suffix': '审核 评分 认定办法',    'cures': '缺评审口径'},
+        'fresh':   {'suffix': '2026 最新 修订',           'cures': '引用过期'},
+        'primary': {'suffix': 'filetype:pdf 通知 原文',   'cures': '二手转述污染'},
+    },
+    'market': {
+        'fact':    {'suffix': '定义 分类 产业链',         'cures': '基础面'},
+        'data':    {'suffix': '规模 增速 份额 数据',      'cures': '缺量化'},
+        'counter': {'suffix': '下滑 亏损 产能过剩',       'cures': '只搜到吹的'},
+        'evaluation': {'suffix': '口径 统计方法 测算',    'cures': '缺统计口径'},
+        'fresh':   {'suffix': '2026 最新 数据',           'cures': '引用过期'},
+        'primary': {'suffix': 'filetype:pdf 研报 白皮书', 'cures': '二手转述污染'},
+    },
+    'company': {
+        'fact':    {'suffix': '业务 产品 客户',           'cures': '基础面'},
+        'data':    {'suffix': '营收 毛利 现金流',         'cures': '缺量化'},
+        'counter': {'suffix': '诉讼 处罚 风险',           'cures': '只搜到吹的'},
+        'evaluation': {'suffix': '估值 可比公司 倍数',    'cures': '缺估值口径'},
+        'fresh':   {'suffix': '2026 最新 公告',           'cures': '引用过期'},
+        'primary': {'suffix': 'filetype:pdf 年报 招股书', 'cures': '二手转述污染'},
+    },
+}
+
+# 主题类型关键词。clarify_topic 与 generate_query_facets 共用同一张表，
+# 免得"选维度用一套词、选查询口吻用另一套词"，两边判出不同主题。
+THEME_KEYWORDS = {
+    'policy': ('政策', '补贴', '补助', '奖补', '奖励', '资助', '申报', '认定',
+               '资质', '税收', '优惠', '减免', '专项', '扶持', '办法', '条例',
+               '通知', '文号', '备案', '入库', '门槛', '条件', '标准'),
+    'company': ('公司', '企业', '尽调', '财报', '营收', '毛利', '融资',
+                '估值', '团队', '股权'),
+    'market': ('市场', '行业', '产业', '赛道', '规模', '份额', '格局',
+               '竞争', '供应链', '上下游', '需求', '渗透率'),
+}
+
+
+# ---------------------------------------------------------------------------
+# v6.153.0：结构标签 → 检索措辞
+#
+# 维度名是**结构标签**（给人看骨架：一份政策文件有"执行期限"这一节），
+# 检索词必须是**网页真实用词**（政策原文写"有效期至2026年12月31日"）。
+# 直接把标签拼进查询，实测让「执行期限与时间节点」这个叶子 0 命中 ——
+# 而零命中的原因不是没有这类资料，是没人用这个词写标题。
+#
+# 每个标签给两个真实用词：单独一个"有效期"太泛（会捞回一堆无关证照页），
+# 两个词并用能钉住语境，又不会像长句那样让搜索引擎丢掉后面的词。
+# ---------------------------------------------------------------------------
+LABEL_SEARCH_PHRASES = {
+    # 政策 / 补贴 / 申报（照着真实政策原文的段落用语）
+    '适用对象与认定条件': '认定条件 适用范围',
+    '支持力度与奖补标准': '奖补标准 补贴金额',
+    '申报流程与所需材料': '申报材料 申报流程',
+    '执行期限与时间节点': '有效期 施行日期',
+    '政策依据与发文机关': '发文机关 政策文号',
+    # 市场 / 行业
+    '市场规模与增速': '市场规模 增长率',
+    '竞争格局与份额': '市场份额 竞争格局',
+    '产业链与利润分配': '产业链 利润分配',
+    '驱动因素与约束': '驱动因素 制约条件',
+    '区域差异': '区域分布 地区差异',
+    # 企业 / 项目
+    '业务结构与收入构成': '主营业务 收入构成',
+    '财务与经营质量': '营收 毛利率 现金流',
+    '团队与治理': '管理层 股权结构',
+    '风险与诉讼': '诉讼 行政处罚',
+    '可比公司与估值': '可比公司 估值倍数',
+    # 通用技术骨架（兜底那五维）
+    '现状与主要玩家': '龙头厂商 市场份额',
+    '技术路线与实现方式': '技术路线 实现方案',
+    '生态与成熟度': '生态 集成 成熟度',
+    '风险与局限': '风险 局限 挑战',
+    '落地成本与路径': '实施成本 落地案例',
+}
+
+
+def search_phrases(label: str) -> list:
+    """标签对应的真实用词（已拆成词，供 keywords 用）。"""
+    s = LABEL_SEARCH_PHRASES.get(str(label or '').strip(), '')
+    return [w for w in str(s).split() if len(w) >= 2]
+
+
+def swap_label_for_phrase(text: str) -> str:
+    """把文本里的结构标签换成检索措辞。长标签优先，避免短标签截胡。"""
+    s = str(text or '')
+    for label in sorted(LABEL_SEARCH_PHRASES, key=len, reverse=True):
+        if label in s:
+            s = s.replace(label, LABEL_SEARCH_PHRASES[label])
+    return s
+
+
+def detect_theme(text: str) -> str:
+    """按关键词判主题类型，命中不了返回 ''（表示沿用通用技术口吻）。
+
+    顺序即优先级：政策最具体（"补贴标准对比"仍是政策问题，不是技术选型），
+    企业次之（"某公司市场份额"是尽调，不是行业研究），市场最宽。
+    """
+    low = str(text or '').lower()
+    for theme in ('policy', 'company', 'market'):
+        if any(kw in low for kw in THEME_KEYWORDS[theme]):
+            return theme
+    return ''
+
+
+def facets_for_theme(theme: str) -> dict:
+    """取该主题的 facet 后缀表；没有专属表就用通用技术表。"""
+    return QUERY_FACETS_BY_THEME.get(theme) or QUERY_FACETS
+
+
+# v6.154.0：R6/R7 实证的 28 字上限。这条规则一直只写在 `_refine_query` 的
+# 注释里，实现从未落地——真跑 20 条查询全在 37~38 字。
+QUERY_MAX_CHARS = 28
+
+
+def compose_query(topic_part: str, phrase_part: str, suffix: str,
+                  limit: int = QUERY_MAX_CHARS) -> str:
+    """三段拼一条查询，超长时按"后缀 → 主题 → 维度"的顺序裁。
+
+    裁的顺序就是破坏力从小到大的顺序：
+    - facet 后缀是**类型区分符**（适用条件/金额/未通过/审核），4 词留 1 词仍能区分
+    - 主题段是**实体锚**，v6.129 的教训是"查询丢了主题词就全跑题"，所以留 2 词起步
+    - 维度措辞是**叶子的区分依据**，最后才动
+    """
+    t = _refine_query(str(topic_part or '')).split()
+    p = _refine_query(str(phrase_part or '')).split()
+    s = _refine_query(str(suffix or '')).split()
+
+    def build() -> str:
+        return ' '.join(t + p + s).strip()
+
+    if len(build()) > limit and len(s) > 1:
+        s = s[:1]
+    if len(build()) > limit and len(t) > 2:
+        t = t[:2]
+    if len(build()) > limit and len(t) > 1:
+        t = t[:1]
+    if len(build()) > limit and len(p) > 1:
+        p = p[:1]
+    return build()
+
+
 def generate_query_facets(question: str, preset_key: str = 'standard',
-                          skip_facets: Optional[set] = None) -> list:
+                          skip_facets: Optional[set] = None,
+                          topic_part: Optional[str] = None,
+                          phrase_part: Optional[str] = None) -> list:
     """为子问题生成 3~5 条分类型查询词（X-D18），primary 类含检索算子（X-D20）。
 
     返回 [{'facet': 类型名, 'query': 完整查询词, 'cures': 治什么病}, ...]，
@@ -152,9 +311,15 @@ def generate_query_facets(question: str, preset_key: str = 'standard',
     （趋势判断不需要 counter、论文盘点不需要 fresh、落地不需要 evaluation），
     调用方也可通过 skip_facets 显式追加。
     """
-    q = _refine_query((question or '').strip())
+    # v6.153.0：先换措辞再 refine —— 反过来会让 `_refine_query` 先把标签里的
+    # 连接词（"与"）删掉，标签就匹配不上了。
+    q = _refine_query(swap_label_for_phrase((question or '').strip()))
     count = FACET_COUNT_BY_PRESET.get(preset_key, 4)
     skip = set(skip_facets or set())
+    # v6.150.0：按主题换后缀。自己判，不让调用方传——两边判主题用同一张词表，
+    # 才不会出现"维度按政策选、查询词按技术拼"的错位。
+    _theme = detect_theme(q)
+    _specs = facets_for_theme(_theme)
     # v6.123 内置裁剪：按 question 内容自动判断不适用的 facet
     _q_lower = q.lower()
     if any(w in _q_lower for w in ('趋势', 'trend', '预测', 'future', '2027', '2028')):
@@ -162,18 +327,149 @@ def generate_query_facets(question: str, preset_key: str = 'standard',
     if any(w in _q_lower for w in ('github', '开源', '论文', 'paper', 'benchmark',
                                     '盘点', '前沿', 'frontier')):
         skip.add('fresh')       # 论文/项目盘点不需要时效性
-    if any(w in _q_lower for w in ('落地', 'adoption', '成本', 'cost', '中小企业', ' sme',
-                                    '部署', 'deployment', '选型')):
+    # v6.150.0：把 '中小企业' / ' sme' 从这个词表里摘掉。
+    # 它们是**主体规模词**，不是"落地路径"信号；而政策问句里"中小企业"几乎必然出现，
+    # 于是每次都被静默砍掉 evaluation（审核/评分/认定办法）——那正是政策调研要的面。
+    # 留下的四个词才是真的"落地路径"语义。
+    if any(w in _q_lower for w in ('落地', 'adoption', '成本', 'cost',
+                                   '部署', 'deployment', '选型')):
         skip.add('evaluation')  # 落地路径不需要评测方法论
     facets = []
-    for name, spec in QUERY_FACETS.items():
+    for name, spec in _specs.items():
         if name in skip:
             continue
         if len(facets) >= count:
             break
-        facets.append({'facet': name, 'query': f'{q} {spec["suffix"]}'.strip(),
-                       'cures': spec['cures']})
+        if topic_part is not None or phrase_part is not None:
+            # v6.154.0：知道分段就真按 28 字裁（旧行为是全 37~38 字）
+            _q = compose_query(swap_label_for_phrase(topic_part or ''),
+                               swap_label_for_phrase(phrase_part or ''),
+                               spec['suffix'])
+        else:
+            _q = f'{q} {spec["suffix"]}'.strip()
+        facets.append({'facet': name, 'query': _q, 'cures': spec['cures']})
     return facets
+
+
+@dataclass
+class EvidenceRequirement:
+    """证据需求单元（v6.139.0）——"这个问题需要什么才算被回答了"。
+
+    在此之前，覆盖率的分母是**文档条数**：捞到 20 条就算够，20 条跑题的也算。
+    有了 ER，分母换成"用户真正需要被回答的信息单元"，`findings_count` 那种
+    "一条算一条"的口径才有东西可对。
+
+    设计上的两条克制（对应 `docs/plans/2026-12-14-方案定稿-v2-采纳与否决.md` §3.1）：
+
+    - **判据用枚举，不用 DSL**。`acceptance_rule` 那种可编程字符串会变成一座需要
+      维护的小语言；七个枚举值覆盖现有场景，加规则就加枚举，配套一个测试。
+    - **判不了就写 unknown**。`verified_claim*` / `primary_claim` / `two_independent_roots`
+      这几条要账本 claim 带 `leaf_id` 才能判，而 `leaf_id` 现在还没有——所以本版
+      一律返回 `unknown`，不冒充 `resolved`（v6.63「不可判定时不装懂」同一纪律）。
+    """
+    requirement_id: str
+    leaf_id: str = ''
+    question: str = ''
+    priority: str = 'important'          # critical / important / optional
+    required_source_role: str = 'any'    # any / primary / official / academic
+    time_window: str = ''
+    fulfillment_rule: str = 'has_relevant_evidence'
+    # v6.149.1：3 → 1。"几条相关"不是"够不够"的度量，见 DEFAULT_MIN_EVIDENCE 注释。
+    min_evidence: int = 1
+    status: str = 'unresolved'
+    supporting_claim_ids: List[str] = field(default_factory=list)
+
+    def to_dict(self) -> Dict:
+        return {
+            'requirement_id': self.requirement_id,
+            'leaf_id': self.leaf_id,
+            'question': self.question,
+            'priority': self.priority,
+            'required_source_role': self.required_source_role,
+            'time_window': self.time_window,
+            'fulfillment_rule': self.fulfillment_rule,
+            'min_evidence': self.min_evidence,
+            'status': self.status,
+            'supporting_claim_ids': self.supporting_claim_ids,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict) -> 'EvidenceRequirement':
+        known = {f for f in cls.__dataclass_fields__}   # 忽略未来字段，旧文件仍可读
+        return cls(**{k: v for k, v in (data or {}).items() if k in known})
+
+
+# 优先级与判据的合法值：写在这里一处，plan/reflect/测试都从这里取
+REQUIREMENT_PRIORITIES = ('critical', 'important', 'optional')
+FULFILLMENT_RULES = (
+    'has_relevant_evidence',      # 本版可判：相关结果够数
+    'any_retrieved',              # 本版可判：至少捞到一条
+    'any_claim',                  # 需账本 claim 带 leaf_id（待后续版本）
+    'verified_claim',
+    'verified_claim_with_number',
+    'primary_claim',
+    'two_independent_roots',
+)
+REQUIREMENT_STATUSES = ('unresolved', 'partially', 'resolved', 'unknown')
+
+# 一条证据需求默认要几条相关证据才算满足。
+#
+# v6.149.1 从 3 改成 1。这道闸门是**真正生效的那道**：`derive_requirements` 用它给每个
+# 叶子造一条 critical 需求，`reflect` 优先按需求判，所以前面 attribution 那个 3 改了而
+# 这里不改，等于没改。
+#
+# 改的理由：条数不是"证据够不够"的度量。
+#   - "有没有"  ← 1 条相关就是有。
+#   - "够不够硬" ← 另一根轴，evidence_grade.py 管：cross_corroborated 要求 ≥2 个**独立
+#     根源**，而 single_source **照样算证据**，只是标出来让读者知道。
+#   - 而条数 ≠ 根源数：同一份文件被三个地区站转载，是 3 条、1 个根源（v6.149 读通 PDF 后
+#     实测到的 T23/T25/T27 正是这种）。用 3 条去近似的"多源"，在这批数据上根本不成立。
+#
+# 实测依据（docs/dev/2026-12-15-判据错位实测-字段槽与关闭约束.md）：事故里 D19 **一条**
+# 结果就把四个需求全答成 direct（山东政策原文写清了金额/条件/时限/机关），按 3 条判它
+# "缺口"→ 补救轮白跑两轮，还可能补进噪音。那正是用户说的"要多次调研才知道"。
+#
+# 深度不靠这道闸门守：叶子覆盖（reflect.COVERAGE_THRESHOLD）、轮次上限、相关性 50 分线、
+# Discovery Pass 都还在。这道闸门只管一件事——别再为同一件事凑条数。
+DEFAULT_MIN_EVIDENCE = 1
+
+
+def derive_requirements(leaf_id: str, question: str,
+                        min_evidence: int = DEFAULT_MIN_EVIDENCE) -> List['EvidenceRequirement']:
+    """为一个叶子生成默认证据需求：把"回答这个问题"写成一条 critical 需求。
+
+    只生成一条，不按维度拆。理由：现在没有可靠的"这个叶子包含哪几个信息点"的
+    结构化来源，硬拆出来的子需求全是猜的，而猜错的分母比没有分母更坏
+    （覆盖率会一夜之间从 20% 变成 4%，没人说得清是真的差还是拆细了）。
+    """
+    return [EvidenceRequirement(
+        requirement_id=f'ER-{leaf_id}-1',
+        leaf_id=leaf_id,
+        question=question,
+        priority='critical',
+        fulfillment_rule='has_relevant_evidence',
+        min_evidence=min_evidence,
+    )]
+
+
+def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
+                        relevant: int = 0,
+                        supported: Optional[int] = None) -> str:
+    """按判据算需求状态。返回 REQUIREMENT_STATUSES 之一。
+
+    `supported is None` 表示"账本还没有归属信息"——这时 claim 类判据只能给
+    unknown。写 0 会把"没查"伪装成"查了没有"，那是本仓 v6.62 修过的同一类错。
+    """
+    rule = req.fulfillment_rule
+    if rule == 'any_retrieved':
+        return 'resolved' if retrieved >= 1 else 'unresolved'
+    if rule == 'has_relevant_evidence':
+        need = max(1, int(req.min_evidence or 1))
+        if relevant >= need:
+            return 'resolved'
+        return 'partially' if relevant > 0 else 'unresolved'
+    # claim 级判据：本版无法判定，如实返回 unknown
+    return 'unknown'
 
 
 @dataclass
@@ -201,7 +497,10 @@ class SubQuestion:
     query_facets: List[Dict] = field(default_factory=list)
     status: str = 'pending'  # pending/searching/verified/conflict/supplementing/completed
     search_count: int = 0                      # 已搜索次数
-    findings_count: int = 0                    # 已发现证据数
+    # v6.139：findings_count 的定义收窄为 relevant_count 的镜像。
+    # 它唯一的读方（reflect._identify_gaps）拿它判"够不够"，所以必须是"相关的条数"
+    # 而不是"捞到的条数"——否则 20 条跑题结果就能关掉缺口（把「恒 0」换成「恒够」）。
+    findings_count: int = 0                    # 已发现的**相关**证据数
     # v5.1 新增：问题链节点元数据（对齐秘塔 + Kimi）
     evidence: List[Dict] = field(default_factory=list)      # 关键证据 [{statement, source_url, source_domain, craap_grade}]
     confidence: float = 0.0                                  # 置信度 0-1
@@ -210,6 +509,18 @@ class SubQuestion:
     # v6.0 新增
     perspectives: List[str] = field(default_factory=list)    # 多视角角色（专家团注入）
     evidence_count: int = 0                                  # 独立来源数（证据充分性判据）
+    # v6.139 新增：三档计数分开记（归属是检索事实，支持是语义判断）
+    retrieved_count: int = 0                   # 归属到本叶子的结果条数（含跑题）
+    relevant_count: int = 0                    # 其中相关性达标的条数
+    unjudgeable_count: int = 0                 # 相关性判不出来的条数（capped/未评分）
+    supported_claim_count: Optional[int] = None  # 能被账本 claim 支撑的条数；None=未知
+    # v6.139 新增：这个叶子需要什么才算被回答
+    evidence_requirements: List[EvidenceRequirement] = field(default_factory=list)
+
+    def __post_init__(self):
+        # 默认需求只在这里生成一次：手写的（从 JSON 读回的）优先，不被覆盖
+        if not self.evidence_requirements:
+            self.evidence_requirements = derive_requirements(self.id, self.question)
 
     def add_child(self, child: 'SubQuestion') -> None:
         """添加子问题"""
@@ -220,6 +531,13 @@ class SubQuestion:
     def is_leaf(self) -> bool:
         """是否为叶子节点"""
         return len(self.children) == 0
+
+    def requirement_statuses(self) -> Dict[str, str]:
+        """本节点全部需求的当前状态（供回执与校验器读）。"""
+        return {r.requirement_id: fulfill_requirement(
+            r, self.retrieved_count, self.relevant_count,
+            self.supported_claim_count)
+            for r in self.evidence_requirements}
 
     def to_dict(self) -> Dict:
         """转为字典"""
@@ -241,6 +559,11 @@ class SubQuestion:
             'reflection_notes': self.reflection_notes,
             'perspectives': self.perspectives,
             'evidence_count': self.evidence_count,
+            'retrieved_count': self.retrieved_count,
+            'relevant_count': self.relevant_count,
+            'unjudgeable_count': self.unjudgeable_count,
+            'supported_claim_count': self.supported_claim_count,
+            'evidence_requirements': [r.to_dict() for r in self.evidence_requirements],
             'children': [c.to_dict() for c in self.children],
         }
 
@@ -319,6 +642,15 @@ class ResearchPlan:
         data = dict(q)
         data['children'] = [cls._subquestion_from_dict(c)
                             for c in (data.get('children') or [])]
+        # v6.139：证据需求从 JSON 读回时要还原成对象。
+        # 不还原的话 `requirement_statuses()` 会在 dict 上取 `.fulfillment_rule`
+        # 直接 AttributeError —— 而它只在"有需求"的分支里被调用，
+        # 空需求的老计划读回完全看不出来，问题会推迟到线上才发现。
+        reqs = data.get('evidence_requirements')
+        if reqs:
+            data['evidence_requirements'] = [
+                EvidenceRequirement.from_dict(r) if isinstance(r, dict) else r
+                for r in reqs]
         return SubQuestion(**data)
 
     @classmethod
@@ -755,17 +1087,37 @@ class PlanGenerator:
     }
 
     # 常见维度模板
+    #
+    # 每类维度都必须能回答"这个主题真正要问什么"。反面教材见 GENERIC_DIMENSIONS：
+    # 拿技术骨架去套政策问题，五个叶子里四个天然不可能有证据。
     DIMENSION_TEMPLATES = {
         'tech_select': ['性能', '生态', '学习曲线', '生产案例', '社区活跃度', '文档质量'],
         'comparison': ['特性对比', '性能基准', '适用场景', '生态成熟度', '迁移成本'],
         'trend': ['当前状态', '技术演进', '社区动态', '未来方向', '潜在风险'],
         'best_practice': ['核心原则', '常见模式', '反模式', '工具链', '案例分析'],
         'academic': ['理论基础', '关键论文', '实验方法', '数据集', '评估指标', '开源实现'],
+        # v6.150.0：政策/补贴/申报类。这五维直接照着一份真实政策原文的段落结构定的
+        # （《专精特新中小企业认定标准》：认定条件写门槛、支持政策写金额比例、申报流程
+        #  写材料时限、发文机关与文号写依据），不是凭空想的框架。
+        'policy': ['适用对象与认定条件', '支持力度与奖补标准',
+                   '申报流程与所需材料', '执行期限与时间节点', '政策依据与发文机关'],
+        # v6.150.0：市场/行业/产业类。
+        'market': ['市场规模与增速', '竞争格局与份额', '产业链与利润分配',
+                   '驱动因素与约束', '区域差异'],
+        # v6.150.0：企业/项目尽调类。
+        'company': ['业务结构与收入构成', '财务与经营质量', '团队与治理',
+                    '风险与诉讼', '可比公司与估值'],
     }
 
     # 通用 MECE 骨架：主题未命中 DIMENSION_TEMPLATES 时的兜底。
     # 此前兜底是 ['综合']，导致 --effort deep 也只生成 1 个子问题，
     # breadth/并行子 Agent 编排整体落空。
+    #
+    # 但它自身是**技术选型骨架**，套错主题的代价 v6.150.0 实测过：政策问句套上它，
+    # 5 个叶子 4 个天然不可能有证据（"奖励标准"没有"技术路线"），覆盖率 23%，
+    # 反思三轮不动、drill 补 26 条新结果仍是 4 个空叶子。
+    # 所以命中不了任何模板时，宁可用**主题自己的词**拆维度，也别硬套这套骨架——
+    # 见 `_topic_dims`。
     GENERIC_DIMENSIONS = [
         '现状与主要玩家', '技术路线与实现方式', '生态与成熟度',
         '风险与局限', '落地成本与路径',
@@ -787,17 +1139,23 @@ class PlanGenerator:
         topic_lower = topic.lower()
 
         # 检测维度模板
-        detected_dimension = ''
-        if any(kw in topic_lower for kw in ['vs', '对比', 'compare', '比较']):
-            detected_dimension = 'comparison'
-        elif any(kw in topic_lower for kw in ['趋势', 'trend', '未来', 'future', '演进']):
-            detected_dimension = 'trend'
-        elif any(kw in topic_lower for kw in ['最佳实践', 'best practice', '实践', 'practice']):
-            detected_dimension = 'best_practice'
-        elif any(kw in topic_lower for kw in ['论文', 'paper', '学术', 'academic', '研究', 'research']):
-            detected_dimension = 'academic'
-        elif any(kw in topic_lower for kw in ['选型', '选择', '哪个', 'best', '推荐']):
-            detected_dimension = 'tech_select'
+        #
+        # v6.150.0：政策与市场两类必须**排在技术类之前**判。理由是同一条问句里
+        # "标准""认定""奖励"这些词出现得更频繁，而技术类关键词（对比/趋势/选型）
+        # 在政策问句里通常不出现；顺序只在两者同时命中时才起作用，这时政策语境
+        # 更具体（"补贴标准对比"仍是政策问题，不是技术选型）。
+        detected_dimension = detect_theme(topic_lower)
+        if not detected_dimension:
+            if any(kw in topic_lower for kw in ['vs', '对比', 'compare', '比较']):
+                detected_dimension = 'comparison'
+            elif any(kw in topic_lower for kw in ['趋势', 'trend', '未来', 'future', '演进']):
+                detected_dimension = 'trend'
+            elif any(kw in topic_lower for kw in ['最佳实践', 'best practice', '实践', 'practice']):
+                detected_dimension = 'best_practice'
+            elif any(kw in topic_lower for kw in ['论文', 'paper', '学术', 'academic', '研究', 'research']):
+                detected_dimension = 'academic'
+            elif any(kw in topic_lower for kw in ['选型', '选择', '哪个', 'best', '推荐']):
+                detected_dimension = 'tech_select'
 
         suggested_dimensions = self.DIMENSION_TEMPLATES.get(detected_dimension, [])
 
@@ -816,7 +1174,8 @@ class PlanGenerator:
         # 建议深度
         if detected_dimension == 'academic':
             suggested_depth = 'deep'
-        elif detected_dimension in ['comparison', 'trend']:
+        elif detected_dimension in ['comparison', 'trend',
+                                    'policy', 'market', 'company']:
             suggested_depth = 'standard'
         else:
             suggested_depth = 'standard'
@@ -916,12 +1275,17 @@ class PlanGenerator:
                     hypothesis=f"假设：{dim} 维度存在值得关注的发现",
                     data_sources=self.match_data_sources(dim),
                     depth=0,
-                    keywords=[dim.lower()],
+                    # v6.153.0：结构标签 + 检索措辞都要进锚词。检索已经换成人话，
+                    # 若锚词还只有标签，结果正文里根本不会出现标签整串，归属全掉。
+                    keywords=[dim.lower()] + search_phrases(dim),
                     # v6.119（X-D18）：按信息需求类型扇出 3~5 条分类型查询
                     # v6.129（R5 基准缺陷修复）：查询词必须带主题锚——此前只传 dim
                     # （纯维度名），检索词丢主题词全跑题（"现状与主要玩家 原理"搜出
                     # 游戏 ELO/生态环境）；--export-commands 照抄执行即失焦。
-                    query_facets=generate_query_facets(f'{topic} {dim}', preset_key),
+                    # v6.154.0：把主题段与维度段分开传，才能在超长时按优先级裁。
+                    query_facets=generate_query_facets(f'{topic} {dim}', preset_key,
+                                                       topic_part=topic,
+                                                       phrase_part=dim),
                 )
                 issue_tree.append(q)
 

@@ -156,7 +156,9 @@ class TavilyMcpEngine(SearchEngine):
             is_async_supported=True,
             is_china_friendly=True,
             priority=10,
-            capabilities=["search", "extract", "crawl"],
+            # domain_filter：只有 Tavily 的 tavily-search 接受 include_domains /
+            # exclude_domains（见本类 search()）；其它源没这个入参，声明了就得兑现。
+            capabilities=["search", "extract", "crawl", "domain_filter"],
         )
 
     def is_available(self) -> bool:

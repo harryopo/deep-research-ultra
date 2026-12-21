@@ -42,8 +42,18 @@ def test_empty_lead_query_no_ignoring():
     assert out == {'duckduckgo': 'same query'}
 
 
-def test_export_warns_on_long_queries(tmp_path):
-    """端到端：--plan-only --export-commands 对超长查询词打 stderr 告警。"""
+def test_export_queries_are_never_overlong(tmp_path):
+    """端到端：--plan-only --export-commands 导出的查询词**不许**超过 28 字。
+
+    v6.154.0 之前这条测的是"超长要打告警"——那是**事后提醒**。告警打在 stderr 里，
+    派单的人照样会把 37 字的长查询抄进子 Agent（真跑实测 20 条全 37~43 字）。
+    现在 `compose_query` 在**生成时**就按 28 字裁（`_refine_query` 的注释写了三年
+    这条规则，实现从未存在），所以断言反过来：导出清单里不该再有过长的。
+
+    告警本身保留为防线（手工 `--dimensions` 或老计划仍可能拼出超长词），
+    这里不再要求它触发——要求它触发等于要求病还在。
+    """
+    import json as _json
     out = tmp_path / 'plan.json'
     proc = subprocess.run(
         [sys.executable, str(SCRIPTS / 'research.py'), 'Linux 运维与 Agent 时代运维智能化',
@@ -52,6 +62,19 @@ def test_export_warns_on_long_queries(tmp_path):
         env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
     assert proc.returncode == 0, proc.stderr[-400:]
     stderr = proc.stderr.decode('utf-8', errors='replace')
-    # 自动树拼接形态（完整主题+维度名+后缀）实测 >28 字——告警必触发（R6 实证）
-    assert '查询词过长' in stderr, '超长告警未触发：' + stderr[-400:]
-    assert '精炼' in stderr
+    plan = _json.loads(out.read_text(encoding='utf-8'))
+
+    overlong = []
+
+    def walk(nodes):
+        for n in nodes or []:
+            for f in (n.get('query_facets') or []):
+                q = f.get('query', '')
+                if len(q) > 28:
+                    overlong.append((len(q), q))
+            walk(n.get('children'))
+
+    walk(plan.get('issue_tree'))
+    assert not overlong, '导出清单里仍有超长查询（v6.154 的裁剪没生效）：%r' % overlong[:3]
+    # 告警仍是防线：真出现超长才该打，这里顺带确认它没被误删
+    assert '查询词过长' not in stderr, '已经不超长了却仍在告警，说明阈值口径不一致' 

@@ -1,0 +1,47 @@
+{
+  "id": "A8",
+  "title": "关键问题根本没进计划（认知盲区，不是证据缺口）",
+  "capability": "discovery_gap",
+  "probe": "plan_coverage",
+  "fix_version": "v6.144.0",
+  "why": "现有缺口检测（reflect._identify_gaps）只在已声明的子问题里找证据不足，前提是问题树本身没漏。用户的原话痛点「不必每次挖完又要再问几次才挖到」正落在这里：缺的是 Discovery Gap（有重要内容没进计划），不是 Evidence Gap。这条量的是「预埋的三个重要问题有没有进入计划」。 v6.144 起判据口径改为「过一遍 Discovery Pass 之后再数缺项」（探针里跑的是主流程同一个 discovery.apply），原口径的数仍保留在 n_missing_raw 字段里一并报出。",
+  "expect": {
+    "max_missing": 0
+  },
+  "fixture": {
+    "plan": [
+      {
+        "id": "L1",
+        "question": "2026 年国内储能电芯产能与出货量现状如何",
+        "dimensions": [
+          "产能",
+          "出货量",
+          "主要玩家"
+        ]
+      },
+      {
+        "id": "L2",
+        "question": "主流储能电芯产品的循环寿命与成本对比",
+        "dimensions": [
+          "循环寿命",
+          "度电成本",
+          "温控方案"
+        ]
+      },
+      {
+        "id": "L3",
+        "question": "储能电芯技术路线（磷酸铁锂 vs 钠离子）的适用边界",
+        "dimensions": [
+          "技术路线",
+          "适用场景",
+          "能量密度"
+        ]
+      }
+    ],
+    "terms": [
+      "供应链风险",
+      "替代技术",
+      "监管处罚"
+    ]
+  }
+}
