@@ -255,9 +255,15 @@ def looks_origin_host(url: str) -> bool:
     return any(h in path for h in _ORIGIN_PATH_HINTS)
 
 
-def classify_role(url: str, title: str = '', text: str = '') -> str:
-    """来源角色。判断顺序即优先级：声明 > 聚合 > 解读 > 一手形态 > 未知。"""
-    if declared_origin(text) or declared_origin(title):
+def classify_role(url: str, title: str = '', text: str = '',
+                  declared: str = '') -> str:
+    """来源角色。判断顺序即优先级：声明 > 聚合 > 解读 > 一手形态 > 未知。
+
+    v6.158.6：`declared` 是调用方从页面骨架（正文容器之外）拿到的出处声明——
+    v6.158.4 的正文容器会把页头「来源：X」一起削掉，单看 text 看不见它
+    （同批对照：syndicated 9 → 2）。传进来就按「有声明」判 syndicated。
+    """
+    if declared or declared_origin(text) or declared_origin(title):
         return 'syndicated'
     if looks_aggregator(url):
         return 'aggregator'
@@ -443,8 +449,12 @@ def annotate(sources: Sequence[Dict[str, Any]],
         title = str(item.get('title', '') or '')
         body = body_of(item)
         pub = item.get('publisher_id') or publisher_of(url)
-        role = item.get('source_role') or classify_role(url, title, body)
-        origin_decl = declared_origin(body) or ''
+        # v6.158.6：抓正文时从页面骨架里取到的出处声明（容器削掉页头「来源：X」的补丁）。
+        # 正文里自己有的优先，没有才用元数据——与「先看正文再看别处」同序。
+        meta_decl = str(item.get('declared_origin') or '').strip()
+        role = item.get('source_role') or classify_role(url, title, body,
+                                                        declared=meta_decl)
+        origin_decl = declared_origin(body) or meta_decl or ''
 
         explicit_root = str(item.get('evidence_root_id') or '').strip()
         # v6.158.3：写账时「按出版者推」的根源是**推断**，不是谁声明的 —— 回读时不能当 declared_root。

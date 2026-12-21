@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.5",
+  "version": "6.158.6",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -282,6 +282,11 @@
       "summary": "同源复述（派生根源回声）不再关闭缺口：LeafCounts/Attribution 增加 derivative_relevant_count；apply_counts 对「全是回声」的叶子仍判缺口（root_count None 不变）；fulfill_requirement 加 derivative 参数（relevant - derivative >= 1 才 resolved）；reflect 缺口理由写明回声；summary 明说回声条数。",
       "evidence": "同批 61 条：84 条次相关 / 61 条不同结果 / 独立根源 23 个；其中 26 条相关结果来自派生根源；逐叶回声条次 13/5/11/9/1；apply_counts 缺口 []、需求状态全 resolved（与改前一致）。新增 tests/test_v6166_echo_gap.py 12 项。",
       "not_claimed": "这批数据上没有叶子只靠回声（所以缺口数不变）——这一版堵的是合成/边缘场景；relevant_count 本身仍是条次事实，不改；文档级聚类（claim 级独立性）仍未做。"
+    },
+    "v6.158.6": {
+      "summary": "正文容器削掉的页头「来源：X」从页面骨架取回：body_fetch.declared_origin_of_page() 在切容器前的全文上取出处声明（复用 provenance.declared_origin 句式）→ fetch_document info[declared_origin] → SearchResult.declared_origin（enrich 写回）→ attribution → provenance.classify_role(declared=) / annotate。",
+      "evidence": "同一次抓取 61 条对照（摘掉元数据 vs 带元数据）：declared_origin 0→4；roots 23→26、confirmed 2→6、syndicated 1→5；attribution 独立根源 23→26；逐叶 root_count 8/4/7/10/6→9/4/7/11/6。新增 tests/test_v6167_declared_origin.py 10 项。",
+      "not_claimed": "只认 provenance.declared_origin 的明确句式（不猜）；元数据只覆盖抓取成功且容器被使用的页面；账本（ledger）侧未新增 declared_origin 字段。"
     }
   },
   "evals": [

@@ -574,7 +574,8 @@ def fetch_document(url: str, timeout: int = DEFAULT_TIMEOUT,
         # 顺序不能反：先剥 script/style，再去标签。反了的话 `<script>` 里的
         # JS 会被当成正文（实跑 6 条政策页，未剥离时中位 17114 字，绝大多数是 jQuery）。
         stripped = strip_boilerplate(html)
-        text = squash(_fb._text_of(stripped))
+        full_text = squash(_fb._text_of(stripped))
+        text = full_text
         # v6.158.4：先在 DOM 上找正文容器（readability 式，纯标准库）。
         # 找到就用容器的文本 —— 标题模板 / 频道条 / 日期栏这些「容器外」的骨架
         # 自然不在里面；找不到（或容器不足 400 字）就退回上面那行全文去标签，
@@ -590,7 +591,35 @@ def fetch_document(url: str, timeout: int = DEFAULT_TIMEOUT,
         return '', f'extract_error:{type(e).__name__}', dict(empty, source='web')
     if not text:
         return '', 'no_text_after_extract', dict(empty, source='web')
-    return text, '', dict(empty, source='web', chars=len(text), kind='html')
+    info = dict(empty, source='web', chars=len(text), kind='html')
+    # v6.158.6：容器把页头「来源：X」削掉了 → 从切容器前的全文里取一次，当元数据交回
+    if _main:
+        _decl = declared_origin_of_page(full_text, text)
+        if _decl:
+            info['declared_origin'] = _decl
+    return text, '', info
+
+
+def declared_origin_of_page(full_text: str, kept_text: str) -> str:
+    """页面骨架里自报的转载出处（v6.158.6）。
+
+    v6.158.4 的正文容器只留正文块 —— 页头那行「来源：X」跟着骨架一起没了，
+    同批 34 条对照：syndicated 探出 9 → 2（provenance 看不见自报出处的 sohu 稿
+    被归成 aggregator）。在切容器**之前**的全文上取一次出处声明，作为元数据
+    （SearchResult.declared_origin）交给 provenance；正文里已经有的就不必补。
+
+    只认 `provenance.declared_origin` 的判据（明确的「来源：/转载自」句式），
+    不另造一套；provenance 不可用时回 ''（宁可不补，也不猜）。
+    """
+    if not full_text:
+        return ''
+    try:
+        from provenance import declared_origin
+    except Exception:
+        return ''
+    if declared_origin(kept_text):
+        return ''
+    return declared_origin(full_text) or ''
 
 
 # ---------------------------------------------------------------- 批量补全
@@ -790,6 +819,10 @@ def enrich(results: Sequence[Any], *,
             _set(r, 'body_text', text)
             _set(r, 'body_chars', chars_of(text))
             _set(r, 'body_status', BODY_EXTRACTED)
+            # v6.158.6：容器外取到的出处声明（元数据，不塞回正文）
+            _decl = str((info or {}).get('declared_origin') or '')
+            if _decl:
+                _set(r, 'declared_origin', _decl)
             chars.append(chars_of(text))
             # 「剥没剥干净」要能被看见：代码残留量为 0 才敢说这是正文。
             residues.append(code_hits(text))

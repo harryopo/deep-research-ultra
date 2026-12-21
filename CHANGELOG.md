@@ -5,6 +5,42 @@
 
 ---
 
+## v6.158.6 — 正文容器削掉的页头「来源：X」，从页面骨架取回当元数据
+
+### 为什么
+
+v6.158.4 的正文容器只留正文块——页头那行「来源: 濮阳工信」跟着骨架一起没了，
+`provenance.declared_origin(body)` 再也看不见它：同批 34 条对照 syndicated 9 → 2。
+sohu 稿的 role 从 syndicated 掉成 aggregator（其根源进 derivative，不计独立根源）；
+政府站转载稿的「来源：经济日报」也一起丢了（origin → 不再带出处）。
+
+### 改了什么
+
+- `body_fetch.declared_origin_of_page(full_text, kept_text)`：在**切容器之前**的全文上取
+  一次出处声明（复用 `provenance.declared_origin` 的句式，不另造判据）；正文里已经
+  有的就不补。`fetch_document` 把它放进 `info['declared_origin']`。
+- `SearchResult.declared_origin`（engines/base.py）+ `to_dict`；`enrich` 把它写回结果。
+- `provenance.classify_role(..., declared='')`：声明优先于聚合 → 带元数据的 sohu 稿回到
+  syndicated；`annotate` 的 `origin_decl = declared_origin(body) or meta_decl`。
+- `attribution._annotate_results` 把 `declared_origin` 一路传进 provenance。
+
+### 实测（同一批 61 条，同一次抓取内 摘掉元数据 / 带元数据 对照）
+
+| 口径 | 无元数据（v6.158.5） | 带元数据（v6.158.6） |
+|---|---|---|
+| 带 `declared_origin` 的条数 | 0 | 4（濮阳工信 / 经济日报 / 中小企业局 / 中小企业促进处） |
+| roots / confirmed / assumed | 23 / 2 / 21 | **26 / 6 / 20** |
+| role_counts（aggregator / commentary / origin / syndicated / unknown） | 25 / 3 / 21 / 1 / 11 | 24 / 2 / 19 / 5 / 11 |
+| attribution：独立根源 / 派生根源相关结果 | 23 / 26 | **26 / 25** |
+| 逐叶 root_count | 8/4/7/10/6 | 9/4/7/11/6 |
+| 逐叶回声条次 | 13/5/11/9/1 | 12/5/11/9/1 |
+
+- 4 条找回的出处：sohu 的「来源: 濮阳工信」、gov.cn 的「来源：经济日报」、
+  安徽经信的「来源：中小企业局」、四川经信的「来源：中小企业促进处」。
+- 新增 `tests/test_v6167_declared_origin.py` **10 项**。
+
+---
+
 ## v6.158.5 — 同源复述不再关闭缺口：回声条次单列
 
 ### 为什么

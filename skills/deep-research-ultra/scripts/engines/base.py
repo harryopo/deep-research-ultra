@@ -53,6 +53,10 @@ class SearchResult:
     body_status: str = ''                    # 六态之一，见 body_fetch.ALL_STATUSES
     body_chars: int = 0                      # 正文字数（不计空白）
     fetch_error: str = ''                    # 抓取失败原因（成功为空）
+    # v6.158.6：正文容器（v6.158.4）会把页头那行「来源：X」一起削掉 → provenance 看不见
+    # 自报出处、syndicated 探出掉了一半。这里把**页面骨架里**的出处声明单独留下来，
+    # 当元数据传给 provenance（不塞回正文，免得又变成正文噪声）。
+    declared_origin: str = ''                # 页面自报的转载出处（容器外/页头），没有为空
 
     def to_dict(self) -> Dict:
         """转为字典"""
@@ -70,6 +74,7 @@ class SearchResult:
             'body_status': self.body_status,
             'body_chars': self.body_chars,
             'fetch_error': self.fetch_error,
+            'declared_origin': self.declared_origin,
         }
 
 

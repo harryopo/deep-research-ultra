@@ -356,6 +356,8 @@ def _annotate_results(results: List[Any]) -> Optional[List[dict]]:
             'title': str(_get(r, 'title', '') or ''),
             'content': str(_get(r, 'content', '') or ''),
             'body_text': str(_get(r, 'body_text', '') or ''),
+            # v6.158.6：抓取时从页面骨架拿到的出处声明（容器把页头「来源：X」削掉了）
+            'declared_origin': str(_get(r, 'declared_origin', '') or ''),
         })
     try:
         return annotate(sources)
