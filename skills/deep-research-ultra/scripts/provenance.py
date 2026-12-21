@@ -447,6 +447,18 @@ def annotate(sources: Sequence[Dict[str, Any]],
         origin_decl = declared_origin(body) or ''
 
         explicit_root = str(item.get('evidence_root_id') or '').strip()
+        # v6.158.3：写账时「按出版者推」的根源是**推断**，不是谁声明的 —— 回读时不能当 declared_root。
+        # 账本 source 记录存的是 add_source 单条 annotate 的原样输出（evidence_root_id 常年就等于
+        # publisher_id）；旧读法把它当「调用方声明的 canonical/isBasedOn」，于是
+        # independent_roots(ledger.sources()) 报 confirmed_roots=全部、assumed_roots=0 ——
+        # 「独立性未核」被算成了「已确认」（实测 2 个只按出版者的来源：confirmed 2 / assumed 0）。
+        # 判别：root_basis 写明 publisher_only；或老记录没有 root_basis、而 evidence_root_id
+        # 恰好就是出版者键。只有真正的声明（canonical / isBasedOn）与正文推出的根源才配 declared。
+        _basis_in = str(item.get('root_basis') or '').strip()
+        if explicit_root and (_basis_in == 'publisher_only'
+                              or (not _basis_in
+                                  and explicit_root == str(item.get('publisher_id') or ''))):
+            explicit_root = ''
         group = member_of.get(idx, [idx])
         group_urls = [str(sources[i].get('url', '') or '') for i in group]
 

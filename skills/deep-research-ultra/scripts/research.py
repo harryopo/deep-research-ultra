@@ -906,6 +906,13 @@ def _write_ledger(ledger, results, verification, query, auto_claim: bool = False
             # 不是 Lead 的主题查询——记主题查询会让按账本复现检索必然复现不出来
             hit_query = ((getattr(r, 'query', '')
                           or (r.get('query', '') if isinstance(r, dict) else '')) or '').strip()
+            # v6.158.3：账本那一路也要吃到正文。v6.148 抓回的 body_text 之前只喂了
+            # 判定与归属（score 的 body_text or content、attribution._result_text），
+            # 落账这一步却没带 —— add_source 不传 content 就没有 content_head，
+            # 账本里的来源在 provenance / evidence_grade 眼里只剩「按出版者推」。
+            # 抓不到正文就空着，不拿引擎给的摘要冒充正文。
+            body = ((getattr(r, 'body_text', '')
+                     or (r.get('body_text', '') if isinstance(r, dict) else '')) or '')
             ev = ledger.add_evidence(url=url, title=title, query=hit_query or query,
                                      engine=engine,
                                      tier=craap.get('tier'),
@@ -942,7 +949,8 @@ def _write_ledger(ledger, results, verification, query, auto_claim: bool = False
                 ledger.add_source(
                     claim['id'], str(url), str(title),
                     tier=craap.get('tier') if craap else None,
-                    craap_score=craap.get('total') if craap else None)
+                    craap_score=craap.get('total') if craap else None,
+                    content=str(body))
             written['claims'] += 1
         except Exception as e:
             print(f"⚠️ 账本写入失败: {e}", file=sys.stderr)

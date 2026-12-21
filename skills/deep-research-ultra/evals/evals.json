@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.2",
+  "version": "6.158.3",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -267,6 +267,11 @@
       "summary": "隐私脱敏：当前树 22 文件的本机路径/用户名形态批量替换为占位（用户目录→~、工作区路径→<工作区>、pytest 临时目录→占位）；新增守卫 test_v6163_privacy_paths.py 2 项。",
       "evidence": "脱敏后复扫四类模式 0 命中（脱敏前 47+24+5+12 处）；无真实密钥；余下 Administrator 均为公开网页通用词；守卫 2 项通过。",
       "not_claimed": "历史提交与 origin 四条分支仍是旧值——彻底清除需重写历史 + force push，按规范等用户拍板；其他分支树未动；未 push。"
+    },
+    "v6.158.3": {
+      "summary": "账本那一路也吃到正文：_write_ledger / merge / add-source --content 把正文（节选）传给 ledger.add_source；add_source 多存 root_basis；provenance.annotate 不再把写账时按出版者推的 evidence_root_id 当「声明」（confirmed 从全部/assumed 0 归位为 0/26，再按正文判出 6 个 confirmed）。",
+      "evidence": "同一批 61 条（24 条有正文）：content_head 0→24；roots 26→27；confirmed 0→6；assumed 26→21；syndicated 0→5；effective_status 2 条由 unknown 变 current；published_at 0→6。新增 tests/test_v6164_ledger_body.py 13 项（含修前会红的 confirmed/assumed 归位两条）。",
+      "not_claimed": "relevant_count 未改（同源复述仍按条次）；文档级聚类不是 claim 级；子 Agent 分片里的 content 是可选字段，不写还是老样子；roots 26→27 的 +1 来自 5 条自报转载各成 attributed_origin 根源。"
     }
   },
   "evals": [

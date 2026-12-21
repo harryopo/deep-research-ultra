@@ -5,6 +5,54 @@
 
 ---
 
+## v6.158.3 — 账本那一路也吃到正文；写账时推的根源不再冒充「声明」
+
+### 为什么
+
+v6.158.0 把正文接进了 attribution / provenance 的结果层，但账本那一路
+（`_write_ledger` → `ledger.add_source`、`ledger.merge`、`add-source` CLI）没传 `content`：
+账本 source 记录没有 `content_head`，provenance 的正文近重复 / 自报转载、freshness 的
+日期与效力都看不见它。
+
+回读还有一处更糟：`add_source` 把单条 `annotate` 的结果原样存进 `evidence_root_id`
+（大多数时候它就等于 `publisher_id`），而 `annotate` 把 `evidence_root_id` 当
+「调用方声明（canonical / isBasedOn）」→ `independent_roots(ledger.sources())`
+报 confirmed_roots=全部、assumed_roots=0（probe 实测 2 个只按出版者的来源：confirmed 2 / assumed 0，
+应为 0 / 2）——「独立性未核」被算成了「已确认」；而且 explicit_root 一短路，正文补上也没用。
+
+### 改了什么
+
+- `research._write_ledger`：auto-claim 写 source 时把 `body_text` 当 `content` 传下去（抓不到正文就空着，不拿摘要冒充正文）
+- `ledger.merge`：分片 source 里给了 `content`（或 `content_head`）就透传
+- `ledger.py add-source` 新增 `--content <正文节选>`
+- `ledger.add_source` 多存 `root_basis`（这条根源怎么推出来的：publisher_only / attributed_origin / per_url_host / declared_root）
+- `provenance.annotate`：`root_basis == 'publisher_only'`（或老记录没存 root_basis、而 `evidence_root_id` 恰好等于 `publisher_id`）→ 不当 explicit_root，按正文重判
+- SKILL.md：分片 schema 的 source 多一个可选 `content` 字段；add-source 签名加 `--content`
+
+### 实测（同一批 61 条，24 条有正文）
+
+| 口径 | 旧（正文不进账本） | 新（带正文） |
+|---|---|---|
+| source 带 content_head | 0 / 61 | 24 / 61 |
+| 独立根源 roots | 26 | 27 |
+| confirmed_roots | 0 | 6 |
+| assumed_roots | 26 | 21 |
+| source_role | aggregator 25 / commentary 3 / origin 22 / unknown 11 | aggregator 24 / commentary 2 / origin 19 / syndicated 5 / unknown 11 |
+| effective_status | 61 条 unknown | unknown 59 / current 2 |
+| published_at 有值 | 0 | 6 |
+
+逐条对比：effective_status 变 2、published_at 变 6、source_role 变 5
+（origin→syndicated 3、aggregator→syndicated 1、commentary→syndicated 1）。
+上表「旧」列是**修完 annotate 之后**的无正文基线（confirmed 0 / assumed 26）；修前旧读法是 confirmed 全部 / assumed 0。
+
+### 没做的（如实）
+
+- roots 26→27（+1）：正文把一组三份政府文件按正文并成 1 个根源，同时 5 条带「来源：X」自报出处的转载各自成为 attributed_origin 根源（与旧读法里按出版者并的组相比净 +1）。
+- 「同源复述抬高 relevant_count」仍未改（条次照数；并排给的 root_count 才是该看的）。
+- 文档级聚类，不是 claim 级。
+- 子 Agent 分片里的 `content` 是可选字段——不写还是老样子（但不会再被冒充 confirmed）。
+- 新增 `tests/test_v6164_ledger_body.py` **13 项**。
+
 ## v6.158.2 — 隐私脱敏：清掉当前树里的本机路径与用户名
 
 ### 为什么

@@ -105,17 +105,17 @@ CLAIMED = [
     ("research.py", 420, "compare", ">"),        # _relevance(r) >= min_relevance
     ("research.py", 431, "const", "6"),          # min(target_count, 5)
     ("research.py", 431, "compare", ">"),        # len(strong) >= needed
-    ("research.py", 921, "not", ""),             # elif not auto_claim
+    ("research.py", 928, "not", ""),             # elif not auto_claim
     # cmd_search 里的两道门：要真跑一遍检索流程才观察得到（夹具见测试文件）
-    ("research.py", 1973, "compare", ">="),       # args.min_score > 0
-    ("research.py", 1975, "compare", ">"),       # craap_score['total'] >= min_score
-    ("research.py", 2812, "compare", ">="),      # len(content) > 500
-    ("research.py", 2812, "const", "501"),       # content[:500]
-    ("ledger.py", 1136, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
-    ("ledger.py", 1136, "boolop", "and"),         # ... or ... -> and
-    ("ledger.py", 1675, "compare", ">="),        # len(val) > 1 -> >= 1
-    ("ledger.py", 1675, "const", "2"),           # len(val) > 1 -> > 2
-    ("ledger.py", 1675, "boolop", "or"),         # and -> or
+    ("research.py", 1981, "compare", ">="),       # args.min_score > 0
+    ("research.py", 1983, "compare", ">"),       # craap_score['total'] >= min_score
+    ("research.py", 2820, "compare", ">="),      # len(content) > 500
+    ("research.py", 2820, "const", "501"),       # content[:500]
+    ("ledger.py", 1145, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
+    ("ledger.py", 1145, "boolop", "and"),         # ... or ... -> and
+    ("ledger.py", 1689, "compare", ">="),        # len(val) > 1 -> >= 1
+    ("ledger.py", 1689, "const", "2"),           # len(val) > 1 -> > 2
+    ("ledger.py", 1689, "boolop", "or"),         # and -> or
     # validate_report.py：13 个边界一次没被跑过（v6.91 掐断在 67/87，
     # 掐掉的正是这个文件）。v6.92 加 --only 才第一次跑出 50.0%。
     # 未钉住的 7 条按类型：incl 4/5、thresh 2/3、len 1/2；guard 0/3。
@@ -139,11 +139,11 @@ CLAIMED = [
     # 也就是说：**边界清单有分母，随机抽样没有；两者互补，不是替代。**
     # 逐条实测过的可观察差异见 test_v688_boundary_pins.py 第十七节。
     ("research.py", 614, "boolop", "and"),    # goal=args.goal or ''  -> and
-    ("research.py", 1810, "compare", "in"),   # name not in explicit_sources -> in
-    ("research.py", 1851, "compare", "in"),   # 同上（降级链那份拷贝）
-    ("research.py", 2223, "compare", "is"),   # ledger is not None -> is None
+    ("research.py", 1818, "compare", "in"),   # name not in explicit_sources -> in
+    ("research.py", 1859, "compare", "in"),   # 同上（降级链那份拷贝）
+    ("research.py", 2231, "compare", "is"),   # ledger is not None -> is None
     ("ledger.py", 630, "const", "3"),         # max_retries=2 -> 3
-    ("ledger.py", 1040, "boolop", "or"),      # type=='source' and claim_id -> or
+    ("ledger.py", 1049, "boolop", "or"),      # type=='source' and claim_id -> or
 ]
 
 # 等价变异：改了但行为不变，**不该**被任何测试抓到。
@@ -173,7 +173,7 @@ EQUIVALENT = [
     # 而 `Reflector(max_rounds=0)` 构造本身没有副作用（实测可构造）。
     # 跑三次 cmd_search（rr=0/1/2）归一化时间戳后逐字节比对：**全部相同**。
     # 那一圈唯一的输出差异是报告里的「生成时间」，那是墙钟不是行为。
-    ("research.py", 2208, "compare", ">=",
+    ("research.py", 2216, "compare", ">=",
      "`args.reflect_rounds > 0` → `>= 0`：进分支但 range(1,1) 空转，"
      "Reflector(max_rounds=0) 无副作用；rr=0/1/2 三次实跑归一化时间戳后逐字节相同。"),
     # tier.py L135 `if len(parts) >= 2` 的两条：扫 13 个主机全部不变。
@@ -364,31 +364,31 @@ PIN_ANCHORS = {
     ('ledger.py', 262): "sub = host[:-len('.stackexchange.com')] if len(host) > len('stackexchange.com') else ''",
     ('ledger.py', 409): "if seg[0] in ('blob', 'tree', 'raw', 'resolve') and len(seg) > 1:",
     ('ledger.py', 630): 'raw = _http_get(url, timeout=45, max_retries=2)',
-    ('ledger.py', 1040): "if e.get('type') == 'source' and e.get('claim_id'):",
+    ('ledger.py', 1049): "if e.get('type') == 'source' and e.get('claim_id'):",
     ('verify_quotes.py', 167): 'parts = [p for p in _ELLIPSIS_RE.split(frag) if len(_fold(p)) >= 6]',
     ('verify_quotes.py', 246): 'if len(frag) < min_len and frag not in unchecked:',
     ('verify_quotes.py', 255): 'if len(frag) > max_len and frag not in overlong:',
-    ('ledger.py', 1136): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
-    ('ledger.py', 1675): "if len(val) > 1 and val.startswith('-'):",
+    ('ledger.py', 1145): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
+    ('ledger.py', 1689): "if len(val) > 1 and val.startswith('-'):",
     ('research.py', 413): 'if min_relevance <= 0:',
     ('research.py', 420): 'strong = [r for r in results if _relevance(r) >= min_relevance]',
     ('research.py', 431): 'needed = max(1, min(target_count, 5))',
     ('research.py', 431): 'if len(strong) >= needed:',
     ('research.py', 614): "goal=args.goal or '',",
     ('research.py', 776): 'if p.parent and not p.parent.exists():',
-    ('research.py', 921): 'elif not auto_claim:',
+    ('research.py', 928): 'elif not auto_claim:',
     # ⚠️ 1084 与 1114 是**同一行代码的两份拷贝**，指纹必然相同。
     #   `test_anchors_are_actually_distinctive_enough` 判的是
     #   「命中多行且不含自己」才报错，两行都在 hits 里所以放过 —— 这是对的：
     #   锚点在这里的作用是「别漂到别的算子上」，而这两行本来就该一起动。
     #   （v6.110 并入 dr-016 后整体 +6；尾段函数体另有 +53）
-    ('research.py', 1810): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 1851): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 1973): 'if args.min_score > 0:',
-    ('research.py', 1975): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
-    ('research.py', 2208): 'if args.reflect_rounds > 0 and plan:',
-    ('research.py', 2223): 'if ledger is not None:',
-    ('research.py', 2812): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
+    ('research.py', 1818): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 1859): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 1981): 'if args.min_score > 0:',
+    ('research.py', 1983): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
+    ('research.py', 2216): 'if args.reflect_rounds > 0 and plan:',
+    ('research.py', 2231): 'if ledger is not None:',
+    ('research.py', 2820): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
     ('score.py', 458): 'if years_ago <= 0:',
     ('score.py', 460): 'elif years_ago == 1:',
     ('score.py', 456): 'elif years_ago == 2:',

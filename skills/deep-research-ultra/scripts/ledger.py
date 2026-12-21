@@ -811,14 +811,18 @@ class ResearchLedger:
         # ---- v6.140 来源身份 ------------------------------------------------
         # 延迟导入：provenance 反向用本模块的 _registered_domain，
         # 顶部互相 import 会成环（reflect.py 有同样的先例）。
+        root_basis = ''
         if None in (publisher_id, evidence_root_id, source_role, independence_status) or body:
             try:
                 from provenance import annotate as _annotate
             except ImportError:
                 _annotate = None
             if _annotate is not None:
-                ann = _annotate([{'url': url, 'title': entry['title'],
-                                  'tier': t, 'content': body}])[0]
+                _ann_in = {'url': url, 'title': entry['title'],
+                           'tier': t, 'content': body}
+                if evidence_root_id is not None:
+                    _ann_in['evidence_root_id'] = evidence_root_id
+                ann = _annotate([_ann_in])[0]
                 publisher_id = publisher_id if publisher_id is not None \
                     else ann.get('publisher_id')
                 evidence_root_id = evidence_root_id if evidence_root_id is not None \
@@ -826,6 +830,9 @@ class ResearchLedger:
                 source_role = source_role if source_role is not None else ann.get('source_role')
                 independence_status = independence_status if independence_status is not None \
                     else ann.get('independence_status')
+                # v6.158.3：把「这条根源是怎么推出来的」一起存 —— 回读时才知道
+                # evidence_root_id 是声明、是正文比对，还是只按出版者的占位。
+                root_basis = str(ann.get('root_basis') or '')
         if publisher_id:
             entry['publisher_id'] = publisher_id
         if evidence_root_id:
@@ -834,6 +841,8 @@ class ResearchLedger:
             entry['source_role'] = source_role
         if independence_status:
             entry['independence_status'] = independence_status
+        if root_basis:
+            entry['root_basis'] = root_basis
 
         # ---- v6.140 时效 ----------------------------------------------------
         if effective_status is None or published_at is None:
@@ -1340,8 +1349,13 @@ class ResearchLedger:
                     if key in existing_src:
                         stats['deduped'] += 1
                         continue
+                    # v6.158.3：分片里给了 content（正文节选）就一路传下去 —— 账本据此
+                    # 存 content_head，provenance 的正文近重复 / 自报转载、freshness 的
+                    # 日期与效力标注才看得见它。没给就空着，不拿标题冒充正文。
                     self.add_source(cid, url, item.get('title', ''),
-                                    item.get('tier'), item.get('craap_score'))
+                                    item.get('tier'), item.get('craap_score'),
+                                    content=str(item.get('content')
+                                                or item.get('content_head') or ''))
                     existing_src.add(key)
                     stats['sources'] += 1
                 else:
@@ -1712,6 +1726,7 @@ def _main(argv: Optional[List[str]] = None) -> int:
                     [--perspective <p>] [--confidence <0-1>] [--id <id>] [--note <n>]
   python ledger.py add-source --ledger <dir> --claim-id <id> --url <u>
                     [--title <t>] [--tier <1-4>] [--craap <score>]
+                    [--content <正文节选，≤400 字>]  # 给了才判得出根源/时效
                     # --url 只收 http(s) 绝对地址：站内相对链接、javascript:、
                     # "见前面报告"这类点不回原文的一律退 2 拒收，不占引用编号
   python ledger.py status --ledger <dir> [--topic <t>]
@@ -1777,6 +1792,8 @@ def _main(argv: Optional[List[str]] = None) -> int:
                 claim_id=cid, url=url, title=_opt('--title'),
                 tier=int(_opt('--tier')) if _opt('--tier') else None,
                 craap_score=float(_opt('--craap')) if _opt('--craap') else None,
+                # v6.158.3：正文节选（可省）。给了才存 content_head —— 根源/时效按正文判
+                content=_opt('--content'),
             )
         except ValueError as e:
             print(str(e), file=sys.stderr)
