@@ -623,7 +623,7 @@ python "${SKILL_DIR}/scripts/ledger.py" add-claim --session <dir> --text "<claim
     [--topic <t>] [--status pending|verified|conflict] [--perspective <p>] \
     [--confidence <0-1>] [--id <id>] [--note <n>]
 python "${SKILL_DIR}/scripts/ledger.py" add-source --session <dir> --claim-id <id> --url <绝对URL> \
-    [--title <t>] [--tier <1-4>] [--craap <分数>]        # tier 不传则按域名自动判定
+    [--title <t>] [--tier <1-4>] [--craap <分数>] [--content <正文节选，≤400字>] [--declared-origin <页面自报转载出处>]   # tier 不传则按域名自动判定；content 给了才判得出根源/时效
     # 点不回原文的一律退 2 拒收（站内相对链接 /link?url=…、javascript:、"见前面报告"），
     # 与 merge 同一道闸门：这种字符串一旦入账就占一个引用编号，报告必须列进来源登记表
 python "${SKILL_DIR}/scripts/ledger.py" set-status --session <dir> --claim-id <id>[,<id>...] \
@@ -642,7 +642,7 @@ python "${SKILL_DIR}/scripts/ledger.py" content-identity --session <dir> --claim
 python "${SKILL_DIR}/scripts/ledger.py" merge --session <dir> --dir <分片所在目录> [--claim-cap N]
 python "${SKILL_DIR}/scripts/ledger.py" status --session <dir> [--topic <t>]   # 无 --topic 出 {"topics":…,"totals":…}
 python "${SKILL_DIR}/scripts/ledger.py" status --session <dir> --needs-cross    # 逐条列出"只挂了一个注册域"的孤证
-    # v6.50：status 只报主题总数，不指出**具体哪几条 claim 只差一个跨域来源**。
+    # status 只报主题总数，不指出**具体哪几条 claim 只差一个跨域来源**。
     # 归并后先跑这条，它直接给出该派哪几轮交叉补强——别再人工翻 claim 逐个查域。
     # 口径同档 A：按不同注册域计，同一作品的多个通道（arXiv /abs 与 /pdf、
     # 仓库页与 raw）折叠成一个域。verified 与 conflict 不出现在清单里。
@@ -658,17 +658,17 @@ python "${SKILL_DIR}/scripts/panel.py" review-draft --input <file|text> --role <
 # 5. 来源 Tier 分级（独立工具）
 python "${SKILL_DIR}/scripts/tier.py" "https://www.gov.cn/x"                          # → Tier 1
 
-# 6. 报告骨架（v6.14）：引用编号 + 来源登记表由账本直出，Lead 只补带【待写】标记的段落
-#    （v6.15：未验证 claim 渲染成 ⚠️ 仅作线索，不再逐条留待写标记）
-python "${SKILL_DIR}/scripts/skeleton.py" .research/session/ledger -o report.md --title "报告标题"
+# 6. 报告骨架：引用编号 + 来源登记表由账本直出，Lead 只补带【待写】标记的段落
+#    （未验证 claim 渲染成 ⚠️ 仅作线索，不再逐条留待写标记）
+python "${SKILL_DIR}/scripts/skeleton.py" --ledger .research/session/ledger -o report.md --title "报告标题"
 
-# 6b. 引文逐字对账（v6.44）：账本每段『…』与报告每段「…」都必须在存档的原始材料里逐字命中
+# 6b. 引文逐字对账：账本每段『…』与报告每段「…」都必须在存档的原始材料里逐字命中
 #     只折叠空白、不换字符形态（0–3 写成 0-3 就算 MISS）；材料没存档 → 退 2，不报通过
-#     自造口径写〔…〕：它不是引文承诺，两套引号识别都不收（v6.46）
+#     自造口径写〔…〕：它不是引文承诺，两套引号识别都不收
 python "${SKILL_DIR}/scripts/verify_quotes.py" --ledger .research/session/ledger --raw .research/session/raw
 python "${SKILL_DIR}/scripts/verify_quotes.py" --report report.md --raw .research/session/raw
 
-# 6c. L4 canary 哨兵（v6.53）：会话假凭据，检测注入是否外传——发布门前必过
+# 6c. L4 canary 哨兵：会话假凭据，检测注入是否外传——发布门前必过
 #     令牌只在 canary.txt 里是合法的；出现在其他任何文件＝注入生效实证，停止交付
 python "${SKILL_DIR}/scripts/canary.py" init --session .research/session
 python "${SKILL_DIR}/scripts/canary.py" token --session .research/session

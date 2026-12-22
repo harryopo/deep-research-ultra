@@ -5,6 +5,39 @@
 
 ---
 
+## v6.158.10 — 运行时手册的命令签名块不再漂移（playbooks §14.3 同步）+ bench 独立性探针透传
+
+### 为什么
+
+SKILL.md 里「证据账本（写命令签名照抄，不必再跑 --help）」那块 bash 签名，
+在 `references/playbooks.md` §14.3 还有一份副本（agent 查手册时抄的是它）。
+副本一直没有守卫，实测漂了三处：
+
+- `add-source` 少 `--content`（v6.158.3）与 `--declared-origin`（v6.158.7）——
+  照着抄就漏掉能判根源 / 时效的旗标
+- `skeleton.py` 还是旧的位置参数写法（`skeleton.py <dir>`，SKILL.md 已改 `--ledger <dir>`）
+- 注释停在 v6.14 / v6.44 / v6.53
+
+同类没收尾的还有 `bench_metrics.probe_independence`：它自己重搭五键白名单
+（title/url/tier/content/content_head），把 v6.158.3/6/7 的 publisher_id /
+root_basis / declared_origin / source_role 全丢掉——validate_report 那边 v6.158.7 修过，
+基准这边没跟上。
+
+### 改了什么
+
+- `references/playbooks.md` §14.3 命令块整体同步为 SKILL.md 的同一块（逐行一致）
+- `bench_metrics.probe_independence`：整条 fixture source 原样传给 `provenance.independent_roots`
+- 新增 `tests/test_v6171_playbooks_command_sync.py` 3 项
+
+### 测试（新增 3 项）
+
+- 两块逐行一致（strip、去空行后）
+- 两处都含 `--content` / `--declared-origin` / `skeleton.py --ledger`（防两处一起旧）
+- `probe_independence` 带 declared_origin 的 fixture 与 provenance 直接算逐项一致
+  （role_counts 里 syndicated=1；改前白名单会把它丢掉）
+
+---
+
 ## v6.158.9 — `two_independent_roots` 需求规则可判了（用叶子的 root_count）
 
 ### 为什么

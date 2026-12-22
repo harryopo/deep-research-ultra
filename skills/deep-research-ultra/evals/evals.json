@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.9",
+  "version": "6.158.10",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -302,6 +302,11 @@
       "summary": "two_independent_roots 需求规则可判：fulfill_requirement 加 roots 参数（root_count）→ ≥2 resolved / 1 partially / 0 unresolved / None unknown；requirement_statuses 与 reflect._fulfill/_identify_gaps 传 root_count（含无 plan 兜底分支）。",
       "evidence": "tests/test_v6170_two_roots_requirement.py 8 项；同批 61 条计划为默认 has_relevant_evidence（0 条 two_independent_roots）→ 数字不变。",
       "not_claimed": "claim 级规则（verified_claim 等）仍 unknown；该规则当前只有手写计划会用。"
+    },
+    "v6.158.10": {
+      "summary": "运行时手册漂移收尾：references/playbooks.md §14.3 命令块同步为 SKILL.md 同一块（之前缺 --content / --declared-origin、skeleton 还是旧位置参数、注释停在 v6.14）；bench_metrics.probe_independence 不再五键白名单重搭，整条 fixture source 透传 provenance。",
+      "evidence": "tests/test_v6171_playbooks_command_sync.py 3 项（两块逐行一致、新旗标两处都有、probe_independence 带 declared_origin 与 provenance 直接算一致）。",
+      "not_claimed": "不改 provenance 判据本身；不改 SKILL.md（850 行门）。"
     }
   },
   "evals": [

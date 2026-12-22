@@ -104,11 +104,13 @@ def probe_independence(fixture: dict, workdir: Path) -> dict:
     """
     from provenance import independent_roots
 
-    srcs = [{"title": s.get("title", ""), "url": s["url"], "tier": s.get("tier"),
-             "content": s.get("content", ""), "content_head": s.get("content_head", "")}
-            for s in fixture.get("sources", [])]
+    # v6.158.10：不再自己搭五键白名单——整条 fixture source 原样给 provenance。
+    # 白名单会悄悄丢掉 v6.158.3/6/7 加进来的 publisher_id / root_basis /
+    # declared_origin / source_role（validate_report 那边同一处已在 v6.158.7 修过），
+    # fixture 一旦带上出处声明，基准就会把它当没声明。
+    srcs = [dict(s) for s in fixture.get("sources", [])]
     stats = independent_roots(srcs)
-    domains = {_registered_domain(s["url"]) for s in srcs}
+    domains = {_registered_domain(s["url"]) for s in srcs if s.get("url")}
     domains.discard("")
     return {
         "n_sources": len(srcs),
@@ -559,7 +561,7 @@ def build_doc(results: list) -> dict:
     return {
         "schema": SCHEMA,
         # 手写常量：加案例/改判据后必须一起抬，否则基线里写着旧版本（v6.145 实测踩到）
-        "baseline_version": "v6.158.9",
+        "baseline_version": "v6.158.10",
         "generated_by": "scripts/bench_metrics.py",
         "note": ("对抗案例集基线。fail 是本版**期望**存在的缺口，"
                  "由 fix_version 指向的版本逐条转 pass。"),
