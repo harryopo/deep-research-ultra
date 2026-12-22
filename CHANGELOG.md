@@ -5,6 +5,46 @@
 
 ---
 
+## v6.158.11 — 四条 claim 级需求判据可判了（账本 claim 带 leaf_id，reflect 按叶子汇总计数）
+
+### 为什么
+
+`FULFILLMENT_RULES` 七条里，四条 claim 级（`any_claim` / `verified_claim` /
+`verified_claim_with_number` / `primary_claim`）一直返回 `unknown`——卡点是
+「账本 claim 没有 leaf_id」，reflect 不知道哪条 claim 属于哪个叶子。
+`unknown` 永远 != resolved → 带这四条规则的计划永远报缺口（同 v6.158.9 那条）。
+
+### 改了什么
+
+- `ledger.add_claim(leaf_id=)` 落字段（给了才写，与 claim_type 同规）；
+  `add-claim --leaf-id`、`--claim-type`（CLI 之前也没有）；`merge` 透传 leaf_id 与
+  claim_type（merge 之前连 claim_type 也丢）。
+- `reflect._claim_counts_by_leaf(ledger)`：账本按 `leaf_id` 汇总
+  `{'total', 'verified', 'verified_with_number', 'primary'}`；
+  `primary` = `evidence_tier == 'B'`，`verified_with_number` = verified 且文本含数字（\d）。
+- `plan.fulfill_requirement(..., claims=None)` 四分支：`any_claim` total≥1 resolved；
+  另三条 目标数≥1 resolved / 有 claim 没达标 partially / 没有 unresolved；
+  `claims is None`（没给账本）仍 unknown。`requirement_statuses(claims=None)` 透传。
+- `reflect._identify_gaps(..., ledger=None)` 收账本 → 逐叶 claims；`reflect()` 把 ledger
+  传进去；`_fulfill` 兜底分支（plan 不可用）实现同一判据。
+- SKILL.md：add-claim 签名加 `--claim-type` / `--leaf-id`（同一行，仍 850 行）；
+  分片 schema 的 claim 加可选 `leaf_id`；playbooks §14.3 命令块同步（v6.158.10 的守卫）。
+
+### 测试（新增 13 项）
+
+`tests/test_v6172_claim_level_requirements.py`：leaf_id 只在给了时落盘 / CLI 两个旗标 /
+merge 透传 leaf_id + claim_type / 四条规则状态表（None→unknown、0→unresolved、
+不达标→partially、达标→resolved）/ `requirement_statuses(claims=)` /
+reflect 用账本：pending 报缺口 → set_status verified 后不报 / 不传账本仍 unknown 报缺口 /
+没 leaf_id 的 claim 不关缺口 / `_claim_counts_by_leaf` 计数 / plan 不可用兜底同判据。
+
+### 没做的
+
+- `_write_ledger` 的自动 claim 没写 leaf_id（不知道结果归属哪一叶）；
+- 61 条那批计划仍是默认 has_relevant_evidence（无 claim 级规则）→ 数字不变。
+
+---
+
 ## v6.158.10 — 运行时手册的命令签名块不再漂移（playbooks §14.3 同步）+ bench 独立性探针透传
 
 ### 为什么

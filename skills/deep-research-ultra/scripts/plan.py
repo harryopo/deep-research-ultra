@@ -364,8 +364,10 @@ class EvidenceRequirement:
     - **判据用枚举，不用 DSL**。`acceptance_rule` 那种可编程字符串会变成一座需要
       维护的小语言；七个枚举值覆盖现有场景，加规则就加枚举，配套一个测试。
     - **判不了就写 unknown**。`verified_claim*` / `primary_claim` 这几条要账本 claim 带
-      `leaf_id` 才能判，而 `leaf_id` 现在还没有——所以本版一律返回 `unknown`，
-      不冒充 `resolved`（v6.63「不可判定时不装懂」同一纪律）。
+      `leaf_id`——v6.158.11 起 `add_claim(leaf_id=)` 落盘、reflect 按叶子汇总 claim 计数
+      喂进来，四条 claim 判据（any_claim / verified_claim / verified_claim_with_number /
+      primary_claim）由此**可判**；没给账本时仍返回 `unknown`，不冒充 `resolved`
+      （v6.63「不可判定时不装懂」同一纪律）。
       `two_independent_roots` 自 v6.158.9 起**可判**：attribution 的 `root_count`
       （v6.158.0，与 provenance 同尺：派生根源不计）写回了叶子，`roots >= 2` 即满足。
     """
@@ -406,12 +408,19 @@ REQUIREMENT_PRIORITIES = ('critical', 'important', 'optional')
 FULFILLMENT_RULES = (
     'has_relevant_evidence',      # 本版可判：相关结果够数
     'any_retrieved',              # 本版可判：至少捞到一条
-    'any_claim',                  # 需账本 claim 带 leaf_id（待后续版本）
-    'verified_claim',
-    'verified_claim_with_number',
-    'primary_claim',
+    'any_claim',                  # v6.158.11 可判：叶子下 claim ≥1（账本 claim 带 leaf_id）
+    'verified_claim',             # v6.158.11 可判：叶子下 status=verified 的 claim ≥1
+    'verified_claim_with_number', # v6.158.11 可判：verified 且文本含数字（\d）的 claim ≥1
+    'primary_claim',              # v6.158.11 可判：evidence_tier='B'（反查过一手）的 claim ≥1
     'two_independent_roots',      # v6.158.9 可判：叶子 root_count >= 2（与 provenance 同尺）
 )
+
+# claim 级判据 → reflect 按叶子汇总的 claim 计数里的键（v6.158.11）
+_CLAIM_RULE_KEY = {
+    'verified_claim': 'verified',
+    'verified_claim_with_number': 'verified_with_number',
+    'primary_claim': 'primary',
+}
 REQUIREMENT_STATUSES = ('unresolved', 'partially', 'resolved', 'unknown')
 
 # 一条证据需求默认要几条相关证据才算满足。
@@ -458,7 +467,8 @@ def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
                         relevant: int = 0,
                         supported: Optional[int] = None,
                         derivative: int = 0,
-                        roots: Optional[int] = None) -> str:
+                        roots: Optional[int] = None,
+                        claims: Optional[Dict[str, int]] = None) -> str:
     """按判据算需求状态。返回 REQUIREMENT_STATUSES 之一。
 
     `supported is None` 表示"账本还没有归属信息"——这时 claim 类判据只能给
@@ -470,6 +480,12 @@ def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
     v6.158.9：`roots` 是叶子的独立证据根源数（`root_count`，与 provenance 同尺）。
     `two_independent_roots` 规则由此可判：≥2 resolved、1 partially、0 unresolved、
     None unknown（没 URL 判不了，不写成 unresolved）。
+    v6.158.11：`claims` 是 reflect 从账本按叶子汇总的 claim 计数
+    `{'total': n, 'verified': v, 'verified_with_number': vn, 'primary': p}`。
+    四条 claim 级判据由此可判：any_claim（total≥1 即 resolved）与
+    verified_claim / verified_claim_with_number / primary_claim
+    （目标数≥1 resolved；有 claim 但没达标 partially；一条都没有 unresolved）。
+    `claims is None`（没给账本）仍返回 unknown——不把"没查"写成"没有"。
     """
     rule = req.fulfillment_rule
     if rule == 'any_retrieved':
@@ -485,7 +501,17 @@ def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
         if roots >= 2:
             return 'resolved'
         return 'partially' if roots == 1 else 'unresolved'
-    # claim 级判据：本版无法判定，如实返回 unknown
+    if rule == 'any_claim' or rule in _CLAIM_RULE_KEY:
+        if claims is None:
+            return 'unknown'            # 没给账本 = 没查，不是"没有 claim"
+        total = int((claims or {}).get('total', 0) or 0)
+        if rule == 'any_claim':
+            return 'resolved' if total >= 1 else 'unresolved'
+        n = int((claims or {}).get(_CLAIM_RULE_KEY[rule], 0) or 0)
+        if n >= 1:
+            return 'resolved'
+        return 'partially' if total >= 1 else 'unresolved'
+    # 其余枚举值（尚未落地的判据）如实返回 unknown
     return 'unknown'
 
 
@@ -555,13 +581,19 @@ class SubQuestion:
         """是否为叶子节点"""
         return len(self.children) == 0
 
-    def requirement_statuses(self) -> Dict[str, str]:
-        """本节点全部需求的当前状态（供回执与校验器读）。"""
+    def requirement_statuses(self, claims: Optional[Dict[str, int]] = None) -> Dict[str, str]:
+        """本节点全部需求的当前状态（供回执与校验器读）。
+
+        `claims`（v6.158.11）：该叶子按账本汇总的 claim 计数
+        `{'total':…,'verified':…,'verified_with_number':…,'primary':…}`；
+        不传 → claim 级判据 unknown。
+        """
         return {r.requirement_id: fulfill_requirement(
             r, self.retrieved_count, self.relevant_count,
             self.supported_claim_count,
             derivative=self.derivative_relevant_count,
-            roots=self.root_count)
+            roots=self.root_count,
+            claims=claims)
             for r in self.evidence_requirements}
 
     def to_dict(self) -> Dict:

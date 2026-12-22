@@ -497,7 +497,7 @@ raw 存档: {session_dir}/raw/ ｜ 临时目录: {session_dir}/scratch/
 【分片 schema】
 {"claims": [{"id": "c-{slug}-01", "text": "...（『逐字引文』在此；标记一律『』，勿用「」“”——对账与 --demote 按形态定位）", "topic": "{subtopic}",
   "perspective": "{perspective}", "confidence": 0.6, "status": "pending",
-  "scope": "样本=?；数据源=?；年份=?；同行评议=?；读到正文还是摘要=?"}],
+  "scope": "样本=?；数据源=?；年份=?；同行评议=?；读到正文还是摘要=?", "leaf_id": "L1（可选：归属的叶子问题 id，给了 claim 级需求判据才判得了）"}],
  "sources": [{"claim_id": "c-{slug}-01", "url": "https://...", "title": "...", "tier": 1, "content": "正文节选（可选，≤400字）：带日期/效力/转载出处的那段，账本据此判根源与时效", "declared_origin": "页面自报转载出处（可选，如「来源：X」里的 X）"}]}
 （merge 后 ledger.jsonl 是**唯一权威账本**，维度分片 JSON 仅为取证缓存，不一致以它为准）id 全局唯一带维度前缀；一条 claim 至少一个可点回的绝对 URL，否则别写。
 
@@ -761,7 +761,7 @@ python "${SKILL_DIR}/scripts/research.py" "子主题A" --ledger .research/sessio
 python "${SKILL_DIR}/scripts/ledger.py" init --session <ledger目录>
 python "${SKILL_DIR}/scripts/ledger.py" add-claim --session <dir> --text "<claim>" \
     [--topic <t>] [--status pending|verified|conflict] [--perspective <p>] \
-    [--confidence <0-1>] [--id <id>] [--note <n>]
+    [--confidence <0-1>] [--id <id>] [--note <n>] [--claim-type <type>] [--leaf-id <L1>]   # --leaf-id=归属叶子：给了 claim 级需求判据才判得了
 python "${SKILL_DIR}/scripts/ledger.py" add-source --session <dir> --claim-id <id> --url <绝对URL> \
     [--title <t>] [--tier <1-4>] [--craap <分数>] [--content <正文节选，≤400字>] [--declared-origin <页面自报转载出处>]   # tier 不传则按域名自动判定；content 给了才判得出根源/时效
     # 点不回原文的一律退 2 拒收（站内相对链接 /link?url=…、javascript:、"见前面报告"），

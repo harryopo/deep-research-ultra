@@ -30,6 +30,7 @@ Deep Research Ultra v4.0 — Phase 2 反思循环（Reflect）
 """
 
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional, Any, Set, Tuple
@@ -44,25 +45,80 @@ except ImportError:      # pragma: no cover
 
 
 def _fulfill(req: Any, retrieved: int, relevant: int, supported: Optional[int],
-             derivative: int = 0, roots: Optional[int] = None) -> str:
+             derivative: int = 0, roots: Optional[int] = None,
+             claims: Optional[Dict[str, int]] = None) -> str:
     """算一条证据需求的状态；plan 不可用时退回"看相关条数"。
 
     v6.158.5：`derivative` = 相关条次里来自派生根源（转载/解读/聚合）的回声条次；
     全是回声时不算满足（与 plan.fulfill_requirement 同一判据）。
     v6.158.9：`roots` = 叶子的独立证据根源数（root_count）—— `two_independent_roots`
     规则由它判（≥2 resolved / 1 partially / 0 unresolved / None unknown）。
+    v6.158.11：`claims` = reflect 按叶子汇总的 claim 计数（账本 claim 带 leaf_id）；
+    any_claim / verified_claim / verified_claim_with_number / primary_claim 由它判。
     """
     if _plan_fulfill is not None:
         return _plan_fulfill(req, retrieved, relevant, supported,
-                             derivative=derivative, roots=roots)
-    if getattr(req, 'fulfillment_rule', '') == 'two_independent_roots':
+                             derivative=derivative, roots=roots, claims=claims)
+    rule = getattr(req, 'fulfillment_rule', '')
+    if rule == 'two_independent_roots':
         if roots is None:
             return 'unknown'
         return 'resolved' if roots >= 2 else ('partially' if roots == 1 else 'unresolved')
+    if rule in ('any_claim', 'verified_claim', 'verified_claim_with_number',
+                'primary_claim'):
+        # 与 plan.fulfill_requirement 同一判据（plan 不可用时也不许换个口径）
+        if claims is None:
+            return 'unknown'
+        total = int((claims or {}).get('total', 0) or 0)
+        if rule == 'any_claim':
+            return 'resolved' if total >= 1 else 'unresolved'
+        key = {'verified_claim': 'verified',
+               'verified_claim_with_number': 'verified_with_number',
+               'primary_claim': 'primary'}[rule]
+        n = int((claims or {}).get(key, 0) or 0)
+        if n >= 1:
+            return 'resolved'
+        return 'partially' if total >= 1 else 'unresolved'
     need = int(getattr(req, 'min_evidence', 1) or 1)
     if relevant >= need and relevant - derivative >= 1:
         return 'resolved'
     return 'partially' if relevant > 0 else 'unresolved'
+
+
+# v6.158.11：逐叶 claim 计数（reflect 按 leaf_id 从账本汇总；join 键是 SubQuestion.id）
+_EMPTY_CLAIM_COUNTS = {'total': 0, 'verified': 0, 'verified_with_number': 0, 'primary': 0}
+
+
+def _claim_counts_by_leaf(ledger: Any) -> Dict[str, Dict[str, int]]:
+    """把账本 claim 按 `leaf_id` 汇总成计数。
+
+    四条 claim 级需求判据都只吃这几个数（不把整本账塞进 plan）：
+    - total                 该叶子下 claim 总数（any_claim 判它）
+    - verified              status == 'verified'
+    - verified_with_number  status == 'verified' 且文本含阿拉伯数字（\\d）
+    - primary               evidence_tier == 'B'（verify-primary 反查过一手制品）
+    没写 leaf_id 的 claim 不归任何叶子（老账本读回照旧，不影响既有判据）。
+    """
+    out: Dict[str, Dict[str, int]] = {}
+    try:
+        claims = ledger.claims()
+    except Exception:
+        return out
+    for c in claims:
+        if not isinstance(c, dict):
+            continue
+        leaf = str(c.get('leaf_id') or '').strip()
+        if not leaf:
+            continue
+        d = out.setdefault(leaf, dict(_EMPTY_CLAIM_COUNTS))
+        d['total'] += 1
+        if str(c.get('status') or '') == 'verified':
+            d['verified'] += 1
+            if re.search(r'\d', str(c.get('text') or '')):
+                d['verified_with_number'] += 1
+        if str(c.get('evidence_tier') or '') == 'B':
+            d['primary'] += 1
+    return out
 
 
 # v6.152.0：并列连词——复合维度名（「支持力度与奖补标准」）是两个概念拼的，
@@ -320,7 +376,7 @@ class Reflector:
             contradiction_count = len(verification_result.contradictions)
 
         # 3. 识别覆盖空白
-        gaps = self._identify_gaps(plan, results, verification_result)
+        gaps = self._identify_gaps(plan, results, verification_result, ledger=ledger)
 
         # 4. 生成新子问题（Drill-down）
         new_subquestions = self._generate_drill_down_questions(gaps, results)
@@ -606,9 +662,16 @@ class Reflector:
         plan: Any,
         results: List[Any],
         verification_result: Optional[Any],
+        ledger: Optional[Any] = None,
     ) -> List[CoverageGap]:
-        """识别覆盖空白"""
+        """识别覆盖空白
+
+        v6.158.11：`ledger` 给了才做 claim 级判据（按 leaf_id 汇总 claim 计数）。
+        没给 → claims=None → claim 级规则照旧返回 unknown（不把「没查」当成「没有」）。
+        """
         gaps = []
+        claim_counts: Optional[Dict[str, Dict[str, int]]] = (
+            _claim_counts_by_leaf(ledger) if ledger is not None else None)
 
         # 1. 维度覆盖空白
         #
@@ -659,11 +722,17 @@ class Reflector:
             derivative = int(getattr(q, 'derivative_relevant_count', 0) or 0)
             # v6.158.9：独立证据根源数（root_count）—— two_independent_roots 规则要用
             roots = getattr(q, 'root_count', None)
+            # v6.158.11：该叶子按账本汇总的 claim 计数（没传账本时 None → unknown）
+            claims = None
+            if claim_counts is not None:
+                claims = claim_counts.get(str(getattr(q, 'id', '') or ''),
+                                          _EMPTY_CLAIM_COUNTS)
             echo_only = relevant > 0 and derivative >= relevant
             if reqs:
                 open_reqs = []
                 for r in reqs:
-                    st = _fulfill(r, retrieved, relevant, supported, derivative, roots)
+                    st = _fulfill(r, retrieved, relevant, supported, derivative, roots,
+                                  claims)
                     if st != 'resolved':
                         open_reqs.append((r, st))
                 if open_reqs:

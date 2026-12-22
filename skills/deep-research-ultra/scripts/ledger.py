@@ -716,7 +716,8 @@ class ResearchLedger:
                   status: str = 'pending', perspective: str = 'general',
                   confidence: float = 0.5, claim_id: Optional[str] = None,
                   note: str = '', scope: str = '',
-                  claim_type: str = '') -> Dict[str, Any]:
+                  claim_type: str = '',
+                  leaf_id: str = '') -> Dict[str, Any]:
         """写入一条 claim。
 
         status ∈ {verified, conflict, supplementing, pending, completed}
@@ -732,6 +733,11 @@ class ResearchLedger:
         `measurement`/`general` 要 ≥2 个独立证据根源。留空按 `general` 处理——
         保守方向：宁可让政策类断言多要一份交叉证据，也不要让"行业普遍如此"
         凭一篇解读就升绿。
+
+        leaf_id（v6.158.11）是这条 claim 归属的叶子问题 id（如 'L1'）。填了才落字段
+        （与 claim_type 同：判断"没标注"与"标了"要分得开）。有了它，reflect 才能按
+        叶子汇总 claim 计数 → `any_claim` / `verified_claim` / `verified_claim_with_number` /
+        `primary_claim` 四条需求判据才可判（没给账本时仍 unknown）。
         """
         status = status if status in VALID_STATUS else 'pending'
         cid = claim_id or f'c-{uuid.uuid4().hex[:10]}'
@@ -749,6 +755,9 @@ class ResearchLedger:
         ctype = str(claim_type or '').strip()
         if ctype:
             entry['claim_type'] = ctype
+        leaf = _one_line(leaf_id)
+        if leaf:
+            entry['leaf_id'] = leaf
         hits = scan_untrusted(text_line)
         if hits:
             # L3：命中注入模式只标记不删除（防 DoS-by-poisoning）；带标 claim
@@ -1346,6 +1355,10 @@ class ResearchLedger:
                         confidence=item.get('confidence', 0.5),
                         claim_id=item.get('id'), note=item.get('note', ''),
                         scope=item.get('scope', ''),
+                        # v6.158.11：分片里的断言类型与叶子归属一路带下去
+                        # （之前 merge 只抄了 scope/note 这些，claim_type 与 leaf_id 丢了）
+                        claim_type=str(item.get('claim_type') or ''),
+                        leaf_id=str(item.get('leaf_id') or ''),
                     )
                     existing.add(item.get('id'))    # 同一份产物里重复 id 也算去重
                     stats['claims'] += 1
@@ -1738,6 +1751,10 @@ def _main(argv: Optional[List[str]] = None) -> int:
   python ledger.py init --ledger <dir>          # --session <dir> 是旧名，等价
   python ledger.py add-claim --ledger <dir> --text <claim> [--topic <t>] [--status <s>]
                     [--perspective <p>] [--confidence <0-1>] [--id <id>] [--note <n>]
+                    [--claim-type <type>] [--leaf-id <L1>]
+                    # --claim-type：断言类型（policy_rule/general/…，缺省按 general 判证据）
+                    # --leaf-id：归属的叶子问题 id —— 给了 any_claim / verified_claim* /
+                    # primary_claim 四条需求判据才判得了这个叶子
   python ledger.py add-source --ledger <dir> --claim-id <id> --url <u>
                     [--title <t>] [--tier <1-4>] [--craap <score>]
                     [--content <正文节选，≤400 字>]  # 给了才判得出根源/时效
@@ -1790,6 +1807,8 @@ def _main(argv: Optional[List[str]] = None) -> int:
             claim_id=_opt('--id', '') or None,
             note=_opt('--note', ''),
             scope=_opt('--scope', ''),
+            claim_type=_opt('--claim-type', ''),
+            leaf_id=_opt('--leaf-id', ''),
         )
         print(json.dumps(entry, ensure_ascii=False))
         return 0
