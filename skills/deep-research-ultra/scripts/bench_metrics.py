@@ -559,7 +559,7 @@ def build_doc(results: list) -> dict:
     return {
         "schema": SCHEMA,
         # 手写常量：加案例/改判据后必须一起抬，否则基线里写着旧版本（v6.145 实测踩到）
-        "baseline_version": "v6.158.6",
+        "baseline_version": "v6.158.7",
         "generated_by": "scripts/bench_metrics.py",
         "note": ("对抗案例集基线。fail 是本版**期望**存在的缺口，"
                  "由 fix_version 指向的版本逐条转 pass。"),

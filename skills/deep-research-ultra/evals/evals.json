@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.6",
+  "version": "6.158.7",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -287,6 +287,11 @@
       "summary": "正文容器削掉的页头「来源：X」从页面骨架取回：body_fetch.declared_origin_of_page() 在切容器前的全文上取出处声明（复用 provenance.declared_origin 句式）→ fetch_document info[declared_origin] → SearchResult.declared_origin（enrich 写回）→ attribution → provenance.classify_role(declared=) / annotate。",
       "evidence": "同一次抓取 61 条对照（摘掉元数据 vs 带元数据）：declared_origin 0→4；roots 23→26、confirmed 2→6、syndicated 1→5；attribution 独立根源 23→26；逐叶 root_count 8/4/7/10/6→9/4/7/11/6。新增 tests/test_v6167_declared_origin.py 10 项。",
       "not_claimed": "只认 provenance.declared_origin 的明确句式（不猜）；元数据只覆盖抓取成功且容器被使用的页面；账本（ledger）侧未新增 declared_origin 字段。"
+    },
+    "v6.158.7": {
+      "summary": "账本一路收 declared_origin：ledger.add_source(declared_origin=) 喂 annotate + 落盘；merge、_write_ledger、add-source --declared-origin、SKILL.md 分片 schema 同步。validate_report._effective_independent_count / _assumed_independence 改为整条 source 原样传provenance（不再重搭五键白名单，丢 publisher_id/root_basis/declared_origin）。",
+      "evidence": "同批 61 条走账本一路（NO-META vs WITH-META）：declared_origin 0→4；roots 24→27；confirmed 2→6；syndicated 1→5；VR._effective_independent_count 与 PV roots 两边相等（24==24、27==27）。修前白名单丢字段实况：两个 publisher_only 来源 confirmed 2/assumed 0（应 0/2）；sohu+declared_origin 的 _effective_independent_count 0（应 1）。新增 test_v6168 8 项。",
+      "not_claimed": "账本只存 content_head 前 400 字，近重复比对比 attribution 全文弱一档（27 vs 26）；SKILL.md 只补了字段与 CLI 参数（行数仍 850）。"
     }
   },
   "evals": [

@@ -913,6 +913,10 @@ def _write_ledger(ledger, results, verification, query, auto_claim: bool = False
             # 抓不到正文就空着，不拿引擎给的摘要冒充正文。
             body = ((getattr(r, 'body_text', '')
                      or (r.get('body_text', '') if isinstance(r, dict) else '')) or '')
+            # v6.158.7：页面自报的转载出处（v6.158.6 从页面骨架里取回的元数据）也落账 ——
+            # 账本一路的 provenance 才能判 syndicated（容器把页头「来源：X」削掉了）。
+            decl = ((getattr(r, 'declared_origin', '')
+                     or (r.get('declared_origin', '') if isinstance(r, dict) else '')) or '')
             ev = ledger.add_evidence(url=url, title=title, query=hit_query or query,
                                      engine=engine,
                                      tier=craap.get('tier'),
@@ -950,7 +954,8 @@ def _write_ledger(ledger, results, verification, query, auto_claim: bool = False
                     claim['id'], str(url), str(title),
                     tier=craap.get('tier') if craap else None,
                     craap_score=craap.get('total') if craap else None,
-                    content=str(body))
+                    content=str(body),
+                    declared_origin=str(decl))
             written['claims'] += 1
         except Exception as e:
             print(f"⚠️ 账本写入失败: {e}", file=sys.stderr)

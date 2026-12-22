@@ -1163,14 +1163,17 @@ def _effective_independent_count(srcs):
 
     **没有任何正文也没有出处声明时，退回标题指纹**——老账本不存正文，
     不能因为本版上线就突然把所有历史报告的独立性判成"未核"而降级。
+
+    v6.158.7：**整条 source 原样传过去**，不再重搭五键白名单。
+    白名单丢掉了 `publisher_id` / `root_basis`（v6.158.3）与 `declared_origin`
+    （v6.158.6）——实测两个只按出版者的来源：`provenance.independent_roots`
+    报 confirmed 0 / assumed 2，而这里经白名单重搭后报 confirmed 2 / assumed 0；
+    sohu 自报出处那条它的独立根源从 1 变 0（syndicated 掉成 aggregator）。
+    与 `evidence_grade` 同一把尺：同一个 `provenance`，同一份 source 记录。
     """
     try:
         from provenance import effective_independent_count as _roots
-        return int(_roots([
-            {'url': s.get('url', ''), 'title': s.get('title', ''),
-             'tier': s.get('tier'), 'content_head': s.get('content_head'),
-             'evidence_root_id': s.get('evidence_root_id')}
-            for s in srcs]))
+        return int(_roots(list(srcs)))
     except Exception:                        # 独立性判不出来不该让校验整体崩
         pass
     try:
@@ -1186,14 +1189,12 @@ def _assumed_independence(srcs) -> dict:
     """这组来源的独立性里，有多少是"只按出版者推出来的"（未核）。
 
     返回 {} 表示判不了（provenance 不可用）。
+    v6.158.7：与 `_effective_independent_count` 同一处修法——整条 source 原样传
+    （白名单重搭会丢 `publisher_id` / `root_basis` / `declared_origin`）。
     """
     try:
         from provenance import independent_roots
-        return independent_roots([
-            {'url': s.get('url', ''), 'title': s.get('title', ''),
-             'content_head': s.get('content_head'),
-             'evidence_root_id': s.get('evidence_root_id')}
-            for s in srcs])
+        return independent_roots(list(srcs))
     except Exception:
         return {}
 

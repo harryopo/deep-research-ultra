@@ -767,7 +767,8 @@ class ResearchLedger:
                    independence_status: Optional[str] = None,
                    published_at: Optional[str] = None,
                    effective_status: Optional[str] = None,
-                   effect_evidence: str = '') -> Dict[str, Any]:
+                   effect_evidence: str = '',
+                   declared_origin: str = '') -> Dict[str, Any]:
         """为 claim 关联一条来源（多源）。tier 缺省时自动分级。
 
         可点击性闸门与 add_evidence / merge 同一条：三条写入路径漏任何一条，
@@ -780,6 +781,10 @@ class ResearchLedger:
 
         - `content`：正文（可选）。只保留前 400 字作 `content_head`（近重复比对的
           输入）并记 `content_sha256`，不存全文——账本是账本，不是网页镜像。
+        - `declared_origin`（v6.158.7）：页面自报的转载出处（可选）。v6.158.4 的
+          正文容器会把页头「来源：X」削掉，抓取阶段在切容器前的全文里取到它、
+          经 `SearchResult.declared_origin` 传下来；存进账本后，账本一路的
+          `provenance` 也能判 syndicated（不用把出处那行塞回正文）。
         - `publisher_id` / `evidence_root_id` / `source_role` /
           `independence_status`：缺省时由 `provenance` 按可离线复现的规则推
           （注册域 / 正文近重复 / 出处声明）；推不出来就是 `unknown`，
@@ -801,6 +806,7 @@ class ResearchLedger:
         t = int(tier) if tier is not None else (domain_tier(url) if domain_tier else 3)
         t = min(max(t, 1), 4)
         body = str(content or '').strip()
+        decl = str(declared_origin or '').strip()
         entry = {
             'type': 'source', 'claim_id': claim_id, 'url': url,
             'title': _one_line(title), 'tier': t,
@@ -812,7 +818,8 @@ class ResearchLedger:
         # 延迟导入：provenance 反向用本模块的 _registered_domain，
         # 顶部互相 import 会成环（reflect.py 有同样的先例）。
         root_basis = ''
-        if None in (publisher_id, evidence_root_id, source_role, independence_status) or body:
+        if None in (publisher_id, evidence_root_id, source_role, independence_status) \
+                or body or decl:
             try:
                 from provenance import annotate as _annotate
             except ImportError:
@@ -820,6 +827,10 @@ class ResearchLedger:
             if _annotate is not None:
                 _ann_in = {'url': url, 'title': entry['title'],
                            'tier': t, 'content': body}
+                if decl:
+                    # v6.158.7：页面自报出处（v6.158.6 的元数据）也喂给 annotate ——
+                    # 否则容器削掉页头「来源：X」后，账本一路判不出 syndicated。
+                    _ann_in['declared_origin'] = decl
                 if evidence_root_id is not None:
                     _ann_in['evidence_root_id'] = evidence_root_id
                 ann = _annotate([_ann_in])[0]
@@ -843,6 +854,8 @@ class ResearchLedger:
             entry['independence_status'] = independence_status
         if root_basis:
             entry['root_basis'] = root_basis
+        if decl:
+            entry['declared_origin'] = decl
 
         # ---- v6.140 时效 ----------------------------------------------------
         if effective_status is None or published_at is None:
@@ -1355,7 +1368,8 @@ class ResearchLedger:
                     self.add_source(cid, url, item.get('title', ''),
                                     item.get('tier'), item.get('craap_score'),
                                     content=str(item.get('content')
-                                                or item.get('content_head') or ''))
+                                                or item.get('content_head') or ''),
+                                    declared_origin=str(item.get('declared_origin') or ''))
                     existing_src.add(key)
                     stats['sources'] += 1
                 else:
@@ -1794,6 +1808,8 @@ def _main(argv: Optional[List[str]] = None) -> int:
                 craap_score=float(_opt('--craap')) if _opt('--craap') else None,
                 # v6.158.3：正文节选（可省）。给了才存 content_head —— 根源/时效按正文判
                 content=_opt('--content'),
+                # v6.158.7：页面自报的转载出处（可省）。给了才判得出 syndicated
+                declared_origin=_opt('--declared-origin'),
             )
         except ValueError as e:
             print(str(e), file=sys.stderr)

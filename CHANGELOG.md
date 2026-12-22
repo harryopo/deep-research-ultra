@@ -5,6 +5,45 @@
 
 ---
 
+## v6.158.7 — 账本一路收 declared_origin + validate_report 独立性判据透传整条 source
+
+### 为什么
+
+两条都是「上一版只修了一半」：
+
+1. v6.158.6 把页头「来源：X」从页面骨架取回，但只接到 attribution → provenance；
+   账本那一路（`_write_ledger` / `merge` / `add-source` CLI）没传 → 账本里的 sohu
+   来源仍判 aggregator（派生）。
+2. `validate_report._effective_independent_count` / `_assumed_independence` 重搭五键
+   白名单（url/title/tier/content_head/evidence_root_id），丢掉 `publisher_id` /
+   `root_basis`（v6.158.3）与 `declared_origin`（v6.158.6）：实测两个只按出版者的
+   来源 → provenance 报 confirmed 0 / assumed 2，白名单重搭后报 confirmed 2 / assumed 0；
+   带 declared_origin 的 sohu 来源独立根源从 1 变 0。
+
+### 改了什么
+
+- `ledger.add_source(..., declared_origin='')`：喂给 `provenance.annotate`、落盘
+  `declared_origin` 字段；`merge` / `_write_ledger` / `add-source --declared-origin`
+  一路传；SKILL.md 分片 schema 与 CLI 行补上（不增行数，仍 850）。
+- `validate_report` 两处独立性判据改为**整条 source 原样传给 provenance**（与
+  `evidence_grade` 同一把尺）。
+
+### 实测（同批 61 条走账本一路，同一次抓取内 NO-META / WITH-META 对照）
+
+| 口径 | NO-META | WITH-META |
+|---|---|---|
+| declared_origin 条数 | 0 | 4 |
+| roots / confirmed / assumed | 24 / 2 / 22 | 27 / 6 / 21 |
+| role_counts（aggregator / origin / syndicated / …） | 25 / 21 / 1 | 24 / 19 / 5 |
+| `VR._effective_independent_count` == PV roots | 24 == 24 | 27 == 27 |
+
+- 账本只存 `content_head`（前 400 字）→ 近重复比对比 attribution（全文）弱一档：27 vs 26。
+- 白名单丢字段实况（修前）：两个 publisher_only 来源 confirmed 2 / assumed 0（应 0 / 2）；
+  sohu + declared_origin 的 `_effective_independent_count` 为 0（应 1）。
+- 新增 `tests/test_v6168_ledger_declared_origin.py` **8 项**。
+
+---
+
 ## v6.158.6 — 正文容器削掉的页头「来源：X」，从页面骨架取回当元数据
 
 ### 为什么
