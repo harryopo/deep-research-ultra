@@ -622,6 +622,41 @@ def declared_origin_of_page(full_text: str, kept_text: str) -> str:
     return declared_origin(full_text) or ''
 
 
+def _fetch_priority(r: Any) -> Tuple[int, int, float]:
+    """抓取名额的优先级：一手原文先抓，聚合 / 解读站后抓（v6.158.8）。
+
+    同批 61 条（预算 40）：11 条失败里 8 条是 zhihu 403；没排进额度的 9 条里
+    gov.cn 等一手站占多数 —— 名额花在了最没希望/最没价值的那批上。
+    只用已有判据（provenance 的 looks_origin_host / looks_aggregator /
+    looks_commentary，不另造名单）：0=一手站，2=聚合或解读，1=其余；
+    同桶按 CRAAP tier（1 最好）再按 relevance 高者优先。排序稳定（同键保原序）。
+    """
+    url = str(_get(r, 'url', '') or '')
+    title = str(_get(r, 'title', '') or '')
+    try:
+        from provenance import looks_aggregator, looks_commentary, looks_origin_host
+        if looks_origin_host(url):
+            bucket = 0
+        elif looks_aggregator(url) or looks_commentary(title):
+            bucket = 2
+        else:
+            bucket = 1
+    except Exception:
+        bucket = 1
+    tier, rel = 9, 0.0
+    craap = _get(r, 'craap_score', None)
+    if isinstance(craap, dict):
+        try:
+            tier = int(craap.get('tier') if craap.get('tier') is not None else 9)
+        except (TypeError, ValueError):
+            tier = 9
+        try:
+            rel = float(craap.get('relevance') or 0.0)
+        except (TypeError, ValueError):
+            rel = 0.0
+    return (bucket, tier, -rel)
+
+
 # ---------------------------------------------------------------- 批量补全
 def enrich(results: Sequence[Any], *,
            fetcher: Optional[Callable[[str], WebText]] = None,
@@ -723,6 +758,8 @@ def enrich(results: Sequence[Any], *,
         eligible.append(r)
 
     stats['candidates'] = len(eligible) + stats['egress_predicted']
+    # v6.158.8：名额有限时先抓一手原文，再抓聚合/解读（_fetch_priority，稳定排序）
+    eligible.sort(key=_fetch_priority)
     targets = eligible[:max(0, int(limit))]
     stats['targets'] = len(targets)
     stats['unattempted_limit'] = max(0, len(eligible) - len(targets))

@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.7",
+  "version": "6.158.8",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -292,6 +292,11 @@
       "summary": "账本一路收 declared_origin：ledger.add_source(declared_origin=) 喂 annotate + 落盘；merge、_write_ledger、add-source --declared-origin、SKILL.md 分片 schema 同步。validate_report._effective_independent_count / _assumed_independence 改为整条 source 原样传provenance（不再重搭五键白名单，丢 publisher_id/root_basis/declared_origin）。",
       "evidence": "同批 61 条走账本一路（NO-META vs WITH-META）：declared_origin 0→4；roots 24→27；confirmed 2→6；syndicated 1→5；VR._effective_independent_count 与 PV roots 两边相等（24==24、27==27）。修前白名单丢字段实况：两个 publisher_only 来源 confirmed 2/assumed 0（应 0/2）；sohu+declared_origin 的 _effective_independent_count 0（应 1）。新增 test_v6168 8 项。",
       "not_claimed": "账本只存 content_head 前 400 字，近重复比对比 attribution 全文弱一档（27 vs 26）；SKILL.md 只补了字段与 CLI 参数（行数仍 850）。"
+    },
+    "v6.158.8": {
+      "summary": "正文抓取名额按优先级稳定排序（body_fetch._fetch_priority）：一手站（looks_origin_host）-> 其余 -> 聚合/解读（looks_aggregator / looks_commentary 标题）；同桶按 CRAAP tier、再按 relevance。只用已有判据，不改额度数、不改六态判据。",
+      "evidence": "同批 61 条同一时段 A/B：BODY_EXTRACTED 24→32、FETCH_FAILED 11→3（403×10→403×2）、sohu 正文 11→11 未丢；新增 tests/test_v6169_fetch_priority.py 6 项。",
+      "not_claimed": "只是「有限名额先给谁」——没改 limit 数、没改出口白名单、没修 403；抓不到仍是抓不到（zhihu/baike 等）。"
     }
   },
   "evals": [

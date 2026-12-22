@@ -5,6 +5,37 @@
 
 ---
 
+## v6.158.8 — 抓取名额先给一手原文，再给聚合 / 解读站
+
+### 为什么
+
+同批 61 条（standard 档 `--fetch-limit` 40）的实况：**11 条失败里 8 条是 zhihu 403**；
+没排进额度的 9 条里 gov.cn 等一手站占多数 —— 名额被最没希望 / 最没价值的那批吃掉。
+不是"抓不到"，是"有限名额给谁"。
+
+### 改了什么
+
+`body_fetch.enrich()` 在截断前对 eligible 做**稳定排序**（`_fetch_priority`）：
+0 = 一手站（`provenance.looks_origin_host`，gov 形态）、2 = 聚合或解读
+（`looks_aggregator` / `looks_commentary` 标题）、1 = 其余；
+同桶按 CRAAP tier（1 最好）再按 relevance 高者优先。只用已有判据，不另造名单。
+不改是否抓、不改额度数、不改六态判据。
+
+### 实测（同一批 61 条，同一时段 A/B）
+
+| 六态 | 旧顺序 | 优先级排序 |
+|---|---|---|
+| BODY_EXTRACTED | 24 | **32** |
+| FETCH_FAILED | 11（403×10 / 404×1） | **3**（403×2 / 404×1） |
+| PARTIAL_TEXT | 5 | 5 |
+| SNIPPET_ONLY | 21 | 21 |
+
+- sohu 正文 11 → 11（没丢）；多出来的 8 条正文来自原先没排进额度的 gov.cn 等一手站。
+- SNIPPET_ONLY 21 = egress 预判 12 + 额度外 9（未变，仍如实报）。
+- 新增 `tests/test_v6169_fetch_priority.py` **6 项**。
+
+---
+
 ## v6.158.7 — 账本一路收 declared_origin + validate_report 独立性判据透传整条 source
 
 ### 为什么
