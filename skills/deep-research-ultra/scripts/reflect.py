@@ -44,15 +44,21 @@ except ImportError:      # pragma: no cover
 
 
 def _fulfill(req: Any, retrieved: int, relevant: int, supported: Optional[int],
-             derivative: int = 0) -> str:
+             derivative: int = 0, roots: Optional[int] = None) -> str:
     """算一条证据需求的状态；plan 不可用时退回"看相关条数"。
 
     v6.158.5：`derivative` = 相关条次里来自派生根源（转载/解读/聚合）的回声条次；
     全是回声时不算满足（与 plan.fulfill_requirement 同一判据）。
+    v6.158.9：`roots` = 叶子的独立证据根源数（root_count）—— `two_independent_roots`
+    规则由它判（≥2 resolved / 1 partially / 0 unresolved / None unknown）。
     """
     if _plan_fulfill is not None:
         return _plan_fulfill(req, retrieved, relevant, supported,
-                             derivative=derivative)
+                             derivative=derivative, roots=roots)
+    if getattr(req, 'fulfillment_rule', '') == 'two_independent_roots':
+        if roots is None:
+            return 'unknown'
+        return 'resolved' if roots >= 2 else ('partially' if roots == 1 else 'unresolved')
     need = int(getattr(req, 'min_evidence', 1) or 1)
     if relevant >= need and relevant - derivative >= 1:
         return 'resolved'
@@ -651,11 +657,13 @@ class Reflector:
             # v6.158.5：相关条次里有多少是派生根源（转载/解读/聚合）的回声。
             # 全是回声 → 需求不算满足（同源复述不是独立证据，不能关闭缺口）。
             derivative = int(getattr(q, 'derivative_relevant_count', 0) or 0)
+            # v6.158.9：独立证据根源数（root_count）—— two_independent_roots 规则要用
+            roots = getattr(q, 'root_count', None)
             echo_only = relevant > 0 and derivative >= relevant
             if reqs:
                 open_reqs = []
                 for r in reqs:
-                    st = _fulfill(r, retrieved, relevant, supported, derivative)
+                    st = _fulfill(r, retrieved, relevant, supported, derivative, roots)
                     if st != 'resolved':
                         open_reqs.append((r, st))
                 if open_reqs:

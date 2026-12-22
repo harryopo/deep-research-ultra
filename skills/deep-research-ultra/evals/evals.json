@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.8",
+  "version": "6.158.9",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -297,6 +297,11 @@
       "summary": "正文抓取名额按优先级稳定排序（body_fetch._fetch_priority）：一手站（looks_origin_host）-> 其余 -> 聚合/解读（looks_aggregator / looks_commentary 标题）；同桶按 CRAAP tier、再按 relevance。只用已有判据，不改额度数、不改六态判据。",
       "evidence": "同批 61 条同一时段 A/B：BODY_EXTRACTED 24→32、FETCH_FAILED 11→3（403×10→403×2）、sohu 正文 11→11 未丢；新增 tests/test_v6169_fetch_priority.py 6 项。",
       "not_claimed": "只是「有限名额先给谁」——没改 limit 数、没改出口白名单、没修 403；抓不到仍是抓不到（zhihu/baike 等）。"
+    },
+    "v6.158.9": {
+      "summary": "two_independent_roots 需求规则可判：fulfill_requirement 加 roots 参数（root_count）→ ≥2 resolved / 1 partially / 0 unresolved / None unknown；requirement_statuses 与 reflect._fulfill/_identify_gaps 传 root_count（含无 plan 兜底分支）。",
+      "evidence": "tests/test_v6170_two_roots_requirement.py 8 项；同批 61 条计划为默认 has_relevant_evidence（0 条 two_independent_roots）→ 数字不变。",
+      "not_claimed": "claim 级规则（verified_claim 等）仍 unknown；该规则当前只有手写计划会用。"
     }
   },
   "evals": [

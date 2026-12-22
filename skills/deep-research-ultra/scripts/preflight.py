@@ -337,6 +337,8 @@ PROVENANCE = {
                  SCRIPTS / "tests" / "test_v6168_ledger_declared_origin.py"],
     "v6.158.8": [SCRIPTS / "body_fetch.py",
                  SCRIPTS / "tests" / "test_v6169_fetch_priority.py"],
+    "v6.158.9": [SCRIPTS / "plan.py", SCRIPTS / "reflect.py",
+                 SCRIPTS / "tests" / "test_v6170_two_roots_requirement.py"],
     "v6.158.1": [SCRIPTS.parent / "SKILL.md",
                 SCRIPTS / "tests" / "test_v6162_skillmd_pure.py"],
     "v6.158.0": [SCRIPTS / "provenance.py", SCRIPTS / "attribution.py",

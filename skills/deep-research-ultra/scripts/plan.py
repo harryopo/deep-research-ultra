@@ -363,9 +363,11 @@ class EvidenceRequirement:
 
     - **判据用枚举，不用 DSL**。`acceptance_rule` 那种可编程字符串会变成一座需要
       维护的小语言；七个枚举值覆盖现有场景，加规则就加枚举，配套一个测试。
-    - **判不了就写 unknown**。`verified_claim*` / `primary_claim` / `two_independent_roots`
-      这几条要账本 claim 带 `leaf_id` 才能判，而 `leaf_id` 现在还没有——所以本版
-      一律返回 `unknown`，不冒充 `resolved`（v6.63「不可判定时不装懂」同一纪律）。
+    - **判不了就写 unknown**。`verified_claim*` / `primary_claim` 这几条要账本 claim 带
+      `leaf_id` 才能判，而 `leaf_id` 现在还没有——所以本版一律返回 `unknown`，
+      不冒充 `resolved`（v6.63「不可判定时不装懂」同一纪律）。
+      `two_independent_roots` 自 v6.158.9 起**可判**：attribution 的 `root_count`
+      （v6.158.0，与 provenance 同尺：派生根源不计）写回了叶子，`roots >= 2` 即满足。
     """
     requirement_id: str
     leaf_id: str = ''
@@ -408,7 +410,7 @@ FULFILLMENT_RULES = (
     'verified_claim',
     'verified_claim_with_number',
     'primary_claim',
-    'two_independent_roots',
+    'two_independent_roots',      # v6.158.9 可判：叶子 root_count >= 2（与 provenance 同尺）
 )
 REQUIREMENT_STATUSES = ('unresolved', 'partially', 'resolved', 'unknown')
 
@@ -455,7 +457,8 @@ def derive_requirements(leaf_id: str, question: str,
 def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
                         relevant: int = 0,
                         supported: Optional[int] = None,
-                        derivative: int = 0) -> str:
+                        derivative: int = 0,
+                        roots: Optional[int] = None) -> str:
     """按判据算需求状态。返回 REQUIREMENT_STATUSES 之一。
 
     `supported is None` 表示"账本还没有归属信息"——这时 claim 类判据只能给
@@ -464,6 +467,9 @@ def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
     v6.158.5：`derivative` 是 relevant 里来自**派生根源**（转载/解读/聚合）的
     回声条次。全是回声（relevant - derivative <= 0）时相关数据再多也不算满足——
     同源复述不是独立证据。默认 0 = 不改变旧行为（判不了根源身份时不给它减分）。
+    v6.158.9：`roots` 是叶子的独立证据根源数（`root_count`，与 provenance 同尺）。
+    `two_independent_roots` 规则由此可判：≥2 resolved、1 partially、0 unresolved、
+    None unknown（没 URL 判不了，不写成 unresolved）。
     """
     rule = req.fulfillment_rule
     if rule == 'any_retrieved':
@@ -473,6 +479,12 @@ def fulfill_requirement(req: 'EvidenceRequirement', retrieved: int = 0,
         if relevant >= need and relevant - derivative >= 1:
             return 'resolved'
         return 'partially' if relevant > 0 else 'unresolved'
+    if rule == 'two_independent_roots':
+        if roots is None:
+            return 'unknown'            # 判不了（没有 URL）≠ 没有根源
+        if roots >= 2:
+            return 'resolved'
+        return 'partially' if roots == 1 else 'unresolved'
     # claim 级判据：本版无法判定，如实返回 unknown
     return 'unknown'
 
@@ -548,7 +560,8 @@ class SubQuestion:
         return {r.requirement_id: fulfill_requirement(
             r, self.retrieved_count, self.relevant_count,
             self.supported_claim_count,
-            derivative=self.derivative_relevant_count)
+            derivative=self.derivative_relevant_count,
+            roots=self.root_count)
             for r in self.evidence_requirements}
 
     def to_dict(self) -> Dict:
