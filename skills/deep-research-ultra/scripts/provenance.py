@@ -516,6 +516,9 @@ def independent_roots(sources: Sequence[Dict[str, Any]],
     - `roots`             —— 判出来的**独立证据根源**数（替代"注册域数"的计数；
       全部由解读/聚合构成的根源不计入，见 `derivative_roots`）
     - `confirmed_roots`   —— 有正文近重复或出处声明支撑的根源数
+      （这一组本身有依据，不是只按出版者猜的；**不等于**已确认这一组与别的组
+      互相独立——那要 claim 级证据，v6.158.12 起 evidence_grade 不再拿 assumed
+      根源当独立证据）
     - `assumed_roots`     —— 只靠"不同出版者"推出来的根源数（独立性**未核**）
     - `derivative_roots`  —— 只由解读/聚合构成的组数（存在，但不是独立证据）
     - `role_counts`       —— 角色分布，供报告披露"其中几篇是解读/转载"

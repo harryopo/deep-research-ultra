@@ -88,15 +88,24 @@ def test_policy_rule_without_origin_is_yellow_and_names_primary():
     assert 'need_primary' in row['missing']
 
 
-def test_general_claim_needs_two_roots():
+def test_general_claim_needs_two_confirmed_roots():
     one = EG.grade_claim(_claim(), [
         {'url': 'https://a.example.com/1', 'title': '甲'}])
     assert one['grade'] == 'SINGLE_SOURCE' and 'need_second_root' in one['missing']
 
+    # v6.158.12（外部评审 P0-2）：两个域名只是两个「按出版者推」的根源（assumed）——
+    # 不同域名/不同措辞不等于独立证据，独立性未确认，不能升绿
     two = EG.grade_claim(_claim(), [
         {'url': 'https://a.example.com/1', 'title': '甲'},
         {'url': 'https://b.example.org/2', 'title': '乙'}])
-    assert two['grade'] == 'CROSS_CORROBORATED' and two['color'] == 'green'
+    assert two['grade'] == 'SINGLE_SOURCE' and two['color'] == 'yellow'
+    assert 'independence_unknown' in two['missing']
+
+    # 两个根源都有独立性依据（显式声明了不同的根源）→ 仍判交叉印证
+    confirmed = EG.grade_claim(_claim(), [
+        {'url': 'https://a.example.com/1', 'title': '甲', 'evidence_root_id': 'root:doc-a'},
+        {'url': 'https://b.example.org/2', 'title': '乙', 'evidence_root_id': 'root:doc-b'}])
+    assert confirmed['grade'] == 'CROSS_CORROBORATED' and confirmed['color'] == 'green'
 
 
 def test_repealed_source_cannot_support_current_claim():

@@ -224,24 +224,133 @@ def collect_sources(ledger_dir=None, report=None, claim_ids=None):
     return out
 
 
+# ---------------------------------------------------------------------------
+# v6.158.12（外部评审 P0-3）：引文必须对到「该 claim 声明的来源」上
+# ---------------------------------------------------------------------------
+# 旧判据：这段引文是否出现在整个 raw 语料里的**某份**文件？（任一份都算）
+# 那验证的是「语料里有」，不是「该 claim 声明的来源里有」——未关联的另一个
+# 页面里有这句话，也能替声明来源把缺口补上。
+# 现在：账本里挂了 source 的 claim，引文只认那些能绑定到其来源的 raw 文件；
+# 有来源却一个 raw 文件都绑不上 → fail-closed（不能拿未关联材料补足）。
+
+
+def _flat(text: str) -> str:
+    """去掉全部空白（sha / 子串比对用同一把尺：空白排版不影响判同）。"""
+    return re.sub(r'\s+', '', text or '')
+
+
+def _content_sha(body: str) -> str:
+    """与 `ledger.add_source` 的 content_sha256 同法：sha256(去空白后的正文)。"""
+    import hashlib
+    return hashlib.sha256(_flat(body).encode('utf-8')).hexdigest()
+
+
+def _corpus_index(corpus):
+    """[(path, folded_body)] → {path: {'body', 'flat', 'sha'}}。"""
+    out = {}
+    for path, body in corpus:
+        out[path] = {'body': body, 'flat': _flat(body), 'sha': _content_sha(body)}
+    return out
+
+
+def _source_hints(src):
+    """一条 ledger source 在 raw 语料里认亲的线索（强→弱）：sha / 正文节选 / title。
+
+    正文节选优先 `content_head`（add_source 写的 400 字指纹），老记录/手工记录
+    只有 `content` 也认（同一条正文，换个字段名而已）。
+    """
+    hints = {}
+    sha = str(src.get('content_sha256') or '').strip()
+    if sha:
+        hints['sha'] = sha
+    head = _flat(str(src.get('content_head') or src.get('content') or ''))
+    if len(head) >= 24:
+        hints['head'] = head[:400]
+    title = _flat(str(src.get('title') or ''))
+    if len(title) >= 6:
+        hints['title'] = title
+    return hints
+
+
+def _ledger_sources_by_claim(ledger_dir):
+    """读 ledger.jsonl 的 source 条目按 claim_id 分组。读不动 → None（退回旧行为）。"""
+    if not ledger_dir:
+        return None
+    path = os.path.join(str(ledger_dir), 'ledger.jsonl')
+    if not os.path.exists(path):
+        return None
+    out = {}
+    try:
+        with io.open(path, encoding='utf-8', errors='replace') as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if rec.get('type') != 'source':
+                    continue
+                cid = str(rec.get('claim_id') or '')
+                if cid:
+                    out.setdefault(cid, []).append(rec)
+    except OSError:
+        return None
+    return out
+
+
+def bind_sources_to_corpus(ledger_dir, corpus):
+    """claim_id → 能绑定到它声明来源的 raw 文件路径集合。
+
+    - 只收**账本里确有 source 记录**的 claim；
+    - 绑上 ≥1 个文件 → 这个 claim 的引文只认这些文件；
+    - 有 source 记录却一个都绑不上 → 空集（fail-closed：不能拿未关联材料补足）；
+    - 账本里没这个 claim 的 source → 不在返回表里（调用方按旧行为查全语料）。
+    """
+    by_claim = _ledger_sources_by_claim(ledger_dir)
+    if not by_claim:
+        return {}
+    index = _corpus_index(corpus)
+    out = {}
+    for cid, srcs in by_claim.items():
+        paths = set()
+        for s in srcs:
+            hints = _source_hints(s)
+            if not hints:
+                continue
+            for p, meta in index.items():
+                if ('sha' in hints and hints['sha'] == meta['sha']) \
+                        or ('head' in hints and hints['head'] in meta['flat']) \
+                        or ('title' in hints and hints['title'] in meta['flat']):
+                    paths.add(p)
+        out[cid] = paths
+    return out
+
+
 def check_quotes(ledger_dir, raw, claim_ids=None, min_len=15, report=None,
                  max_len=1200):
     corpus = load_corpus(raw)
     if not corpus:
         return {'checked': 0, 'misses': [], 'corpus_files': 0, 'sources': 0, 'unchecked': [],
+                'overlong': [], 'unbound_claims': [],
                 'error': '没有可比对的原始材料（%s 下没有非空的 txt/html/xml/md/json）——'
                          '引文对账需要抓回的正文或页面存档，缺它无法判定，不能当作通过' % raw}
     sources = collect_sources(ledger_dir, report, claim_ids)
     if not sources:
         return {'checked': 0, 'misses': [], 'corpus_files': len(corpus), 'sources': 0,
-                'unchecked': [],
+                'unchecked': [], 'overlong': [], 'unbound_claims': [],
                 'error': '没有待查文本：--ledger 指向的账本里没有 claim，也没给 --report'
                          '——"没东西可查"不等于"查过了没问题"，不能报通过'}
+    # v6.158.12：账本里挂了 source 的 claim，引文只认能绑定到其来源的 raw 文件
+    bound = bind_sources_to_corpus(ledger_dir, corpus) if ledger_dir else {}
+    unbound_claims = sorted(cid for cid, paths in bound.items() if not paths)
     checked = 0
     misses = []
     unchecked = []
     overlong = []
     for where, text in sources:
+        bound_paths = bound.get(where) if where in bound else None
         for frag in quoted_spans(text):
             if len(frag) < min_len and frag not in unchecked:
                 unchecked.append(frag)
@@ -254,14 +363,25 @@ def check_quotes(ledger_dir, raw, claim_ids=None, min_len=15, report=None,
             # 在往上下文/账本里灌——只告警不阻断（截断建议 ≤1200 字）
             if len(frag) > max_len and frag not in overlong:
                 overlong.append(frag)
-            if any(frag in body for _p, body in corpus):
-                continue
-            misses.append({'where': where, 'fragment': frag,
-                           'suggest': _suggest(frag, corpus),
-                           'segments': _ellipsis_segments(frag, corpus)})
+            if bound_paths is None:
+                # 没声明来源（或报告行）：旧口径——全语料任一命中即可
+                if any(frag in body for _p, body in corpus):
+                    continue
+            elif bound_paths:
+                if any(frag in body for p, body in corpus if p in bound_paths):
+                    continue
+            # 落到这里是 MISS：要么哪儿都没有，要么只在未关联的文件里有
+            miss = {'where': where, 'fragment': frag,
+                    'suggest': _suggest(frag, corpus),
+                    'segments': _ellipsis_segments(frag, corpus)}
+            if bound_paths is not None:
+                miss['bound'] = ('source_unbound' if not bound_paths
+                                 else 'not_in_declared_source')
+                miss['seen_elsewhere'] = any(frag in body for _p, body in corpus)
+            misses.append(miss)
     return {'checked': checked, 'misses': misses, 'corpus_files': len(corpus),
             'sources': len(sources), 'unchecked': unchecked, 'error': None,
-            'overlong': overlong}
+            'overlong': overlong, 'unbound_claims': unbound_claims}
 
 
 def _demote_in(text: str, miss_folds, note: str):

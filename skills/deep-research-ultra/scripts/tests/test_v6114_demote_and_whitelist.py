@@ -29,7 +29,10 @@ def _make_env(tmp_path: Path):
     entry = json.dumps({'type': 'claim', 'id': 'c-t1', 'text': text,
                         'topic': 'T', 'status': 'pending'}, ensure_ascii=False)
     src = json.dumps({'type': 'source', 'claim_id': 'c-t1',
-                      'url': 'https://good.example.com/a', 'title': 'A', 'tier': 1})
+                      'url': 'https://good.example.com/a', 'title': 'A', 'tier': 1,
+                      # v6.158.12：引文必须对到声明来源上——source 要带正文节选才绑得上 raw
+                      'content': 'archive page: this quote exists in raw verbatim and is '
+                                 'long enough to count.'}, ensure_ascii=False)
     (led / 'ledger.jsonl').write_text(entry + '\n' + src + '\n', encoding='utf-8')
     raw = tmp_path / 'raw'
     raw.mkdir()

@@ -17,8 +17,8 @@ v6.140 的交接里写明这件事得等 claim 级断言类型，本版补上：
 | 标签 | 什么时候给 | 三色 |
 |---|---|---|
 | `PRIMARY_CONFIRMED`  | 一手文件即可成立的断言（政策规定/财报披露/标准条文），且有 origin 级来源、时效非废止 | 绿 |
-| `CROSS_CORROBORATED` | 需要 ≥2 个独立证据根源的断言，且真的够了 | 绿 |
-| `SINGLE_SOURCE`      | 只有 1 个独立根源 | 黄 |
+| `CROSS_CORROBORATED` | 需要 ≥2 个独立证据根源的断言，且 ≥2 个根源有独立性依据（confirmed；v6.158.12 起，只按出版者推定的不算） | 绿 |
+| `SINGLE_SOURCE`      | 只有 1 个独立根源；或 ≥2 个根源里有的只按出版者推定（独立性未确认） | 黄 |
 | `CONFLICTED`         | 账本里这条 claim 处于 conflict（冲突未裁决） | 红 |
 
 外加一档本仓认为必须有的：`UNSUPPORTED`（0 条来源）**判红**。方案原文没列它，
@@ -79,12 +79,15 @@ GRADE_ZH = {
 }
 
 # "缺什么证据"的枚举。报告顶栏要能一句话说清补什么，而不是让人去读账本。
-MISSING = ('need_primary', 'need_second_root', 'need_arbitration', 'need_effectiveness')
+MISSING = ('need_primary', 'need_second_root', 'need_arbitration', 'need_effectiveness',
+           'independence_unknown')
 MISSING_ZH = {
     'need_primary': '缺一手来源（政策/财报/标准类结论必须落到原文）',
     'need_second_root': '缺第二个独立证据根源（同一原文的解读/转载不算）',
     'need_arbitration': '缺冲突裁决（两条结论方向相反，需第三方或一手文件定夺）',
     'need_effectiveness': '缺时效核验（政策/标准类必须核到发布或施行日期）',
+    'independence_unknown': '独立性未确认（多个根源里有的只按出版者推定——'
+                            '不同域名/不同措辞不等于独立证据，不能算交叉印证）',
 }
 
 # 一手文件即可成立的类型，出现这些来源角色才认"一手"。
@@ -150,6 +153,7 @@ def grade_claim(claim: Dict[str, Any],
 
     stats = _roots_stats(srcs)
     roots = int(stats.get('roots') or 0)
+    confirmed = int(stats.get('confirmed_roots') or 0)
     roles = [str(s.get('source_role') or '') for s in srcs]
     has_primary = any(r in PRIMARY_ROLES for r in roles)
     dead = [s for s in srcs
@@ -181,11 +185,27 @@ def grade_claim(claim: Dict[str, Any],
                 'why': ('一手文件即可成立的断言，且有 origin 级来源'
                         + ('；但还没核到发布/施行日期' if primary_needs_dating else ''))}
 
-    if roots >= 2:
+    if roots >= 2 and confirmed >= 2:
         return {'claim_id': cid, 'claim_type': ctype, 'grade': 'CROSS_CORROBORATED',
                 'color': COLOR['CROSS_CORROBORATED'], 'roots': roots,
                 'primary': has_primary, 'missing': missing,
                 'why': f'{roots} 个独立证据根源互相印证'}
+
+    if roots >= 2:
+        # v6.158.12（外部评审 P0-2）：光看 roots≥2 就升绿是错的——其中可能有
+        # 只按出版者推出来的根源（publisher_only / assumed）。不同域名、不同措辞
+        # 只是弱信号，不等于独立证据；要给「交叉印证」绿，必须是 confirmed 根源 ≥2。
+        missing.append('independence_unknown')
+        if ctype in PRIMARY_TYPES:
+            missing.append('need_primary')
+            if primary_needs_dating:
+                missing.append('need_effectiveness')
+        return {'claim_id': cid, 'claim_type': ctype, 'grade': 'SINGLE_SOURCE',
+                'color': COLOR['SINGLE_SOURCE'], 'roots': roots,
+                'primary': has_primary, 'missing': missing,
+                'why': (f'有 {roots} 个根源，但其中 {roots - confirmed} 个只按出版者推定'
+                        '（不同域名/不同措辞不等于独立证据）——独立性未确认，'
+                        '还不能算交叉印证')}
 
     # 走到这里：≤1 个独立根源
     if ctype in PRIMARY_TYPES:

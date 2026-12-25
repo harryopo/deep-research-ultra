@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.11",
+  "version": "6.158.12",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -312,6 +312,11 @@
       "summary": "claim 级需求判据可判：ledger.add_claim(leaf_id=) + add-claim --leaf-id/--claim-type + merge 透传；reflect._claim_counts_by_leaf 按叶子汇总 {total, verified, verified_with_number, primary}；plan.fulfill_requirement(claims=) 判 any_claim / verified_claim / verified_claim_with_number / primary_claim（claims=None 仍 unknown）；_identify_gaps 收 ledger；SKILL.md 签名与 playbooks 同步。",
       "evidence": "tests/test_v6172_claim_level_requirements.py 13 项；全量测试 exit 0；preflight 过。",
       "not_claimed": "_write_ledger 的自动 claim 不写 leaf_id；61 条批次计划无 claim 级规则，数字不变。"
+    },
+    "v6.158.12": {
+      "summary": "外部专家评审（2026-12-25）P0 修复：evidence_grade CROSS_CORROBORATED 要求 confirmed 根源≥2（assumed/publisher_only 不再直接升绿，新 missing 枚举 independence_unknown；PRIMARY_TYPES 同时点名 need_primary）；verify_quotes 引文绑到该 claim 声明的来源（bind_sources_to_corpus：sha/content_head/title；绑不上=source_unbound、只在别的文件里=not_in_declared_source；无 source 旧口径不变）。",
+      "evidence": "tests/test_v6173_expert_review_p0.py 13 项（含专家 7 项复现全 PASS）；全量测试 exit 0；preflight 过。",
+      "not_claimed": "validate_report._weak_verified_ids 仍用文档级 effective_independent_count（口径未统一）；claim 级独立证据对/四态模型/最小事实拆分未做；报告行引文仍全语料口径。"
     }
   },
   "evals": [

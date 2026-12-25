@@ -5,6 +5,52 @@
 
 ---
 
+## v6.158.12 — 外部专家评审 P0 修复：assumed 根源不再直接升绿 + 引文绑到声明来源
+
+外部专家（2026-12-25）读了 v6.158.2（e910b11）的代码，做了 7 项离线复现，报 3 个 P0。
+先在 v6.158.11 上逐条复现：P0-1（推断根源落盘被当显式声明）已在 v6.158.3 修——
+7 项里那 2 项现在 PASS；剩两项本版修（复现脚本 7/7 变绿）。
+
+### P0-2：只有不同出版者（assumed 根源）也能直接升绿
+
+- `evidence_grade.grade_claim`：`CROSS_CORROBORATED` 原来只看 `roots >= 2`，其中可能有
+  `publisher_only`（只按出版者推定）的 assumed 根源——两个不同域名、没有任何独立依据
+  就判绿。现在要求 **confirmed 根源 ≥2**（`independent_roots` 的 `confirmed_roots`）；
+  有 ≥2 个根源但 confirmed <2 → 落黄档 `SINGLE_SOURCE`，`missing` 新增枚举
+  `independence_unknown`（「独立性未确认（多个根源里有的只按出版者推定——不同域名/
+  不同措辞不等于独立证据，不能算交叉印证）」）；PRIMARY_TYPES 的断言在这条路上
+  同时点名 `need_primary`（不因 roots≥2 就放过缺一手）。
+- `provenance.independent_roots` 的文档补一句：confirmed_roots 只表示该根源组本身有依据，
+  **不等于**它与别的组被确认互相独立。
+- 两个旧测试按新语义改写（它们钉的就是「两个域名即绿」的旧口径）：
+  `test_v6143` 的 `test_general_claim_needs_two_roots` → `..._needs_two_confirmed_roots`
+  （加 confirmed 对照）；`test_v6164` 的「不同正文仍交叉印证」→「不同正文但独立性未确认」
+  （另补一条 confirmed 才绿的对照）。
+- 没做（如实）：`validate_report._weak_verified_ids` 仍用 `effective_independent_count`
+  （文档级 roots，含 assumed）——与分级口径还没统一成同一个裁决；留待下一版。
+
+### P0-3：引文对账没绑到「该 claim 声明的来源」
+
+- `verify_quotes.check_quotes`：旧判据 `any(frag in body for _p, body in corpus)` 验的是
+  「整个 raw 语料里有」，未关联的另一个页面能替声明的来源把缺口补上。
+  现在：账本里挂了 source 的 claim，引文只认能绑定到其来源的 raw 文件
+  （`bind_sources_to_corpus`：content_sha256 / content_head（或 content）/ title 三条线索）；
+  有 source 却一个 raw 文件都绑不上 → fail-closed（miss 标 `bound: source_unbound`）；
+  绑上了但引文只在别的文件里 → `bound: not_in_declared_source` + `seen_elsewhere: true`；
+  返回结果多 `unbound_claims`。
+- 账本里没挂 source 的 claim、报告行（`--report`）仍走旧口径（全语料）——老账本不被误伤。
+- `test_v6114` 的 fixture 给 source 补了 content（旧 fixture 的 source 没有正文，绑不上 raw）。
+- `verify_quotes.py` 的 2 个行号锚点重定位（246→355 / 255→364）。
+
+### 测试（新增 13 项）
+
+`tests/test_v6173_expert_review_p0.py`：专家 7 项复现（同文直判 / 落盘 roundtrip /
+verified 同文 / 两域名不绿 / policy 两域名不绿且点名一手 / 缺失引文被发现 /
+未关联材料不能补引文）+ confirmed 仍能绿 / grade_all 计 `independence_unknown` /
+引文绑上通过 / 绑上但别的文件里有=miss / 没 source 旧口径不变 / 绑表空表兜底。
+
+---
+
 ## v6.158.11 — 四条 claim 级需求判据可判了（账本 claim 带 leaf_id，reflect 按叶子汇总计数）
 
 ### 为什么

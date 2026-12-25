@@ -201,8 +201,10 @@ def test_evidence_grade_sees_body_cluster_in_ledger(tmp_path):
     assert row['grade'] == 'SINGLE_SOURCE' and row['color'] == 'yellow'
 
 
-def test_evidence_grade_still_cross_corroborates_different_bodies(tmp_path):
-    """反向对照：正文不同的两份独立来源，仍判 CROSS_CORROBORATED（不误伤）。"""
+def test_evidence_grade_different_bodies_still_independence_unknown(tmp_path):
+    """v6.158.12（外部评审 P0-2）：正文不同只说明没被并成同一个根源（roots=2），
+    但两个根源都是「按出版者推」的（assumed）——独立性未确认，不能再判绿。
+    「不同措辞不能自动成为独立证据」（外部评审原话）。"""
     led = _led(tmp_path)
     c = led.add_claim('行业普遍如此')
     other_body = ('另一篇独立报道：' + BODY).replace('新能源汽车', '电动车') \
@@ -211,5 +213,17 @@ def test_evidence_grade_still_cross_corroborates_different_bodies(tmp_path):
     led.add_source(c['id'], OTHER, '独立报道', tier=2, content=other_body)
     payload = EG.grade_all(led.claims(), led.sources())
     row = payload['claims'][0]
+    assert row['roots'] == 2
+    assert row['grade'] == 'SINGLE_SOURCE' and row['color'] == 'yellow'
+    assert 'independence_unknown' in row['missing']
+
+
+def test_evidence_grade_still_cross_corroborates_confirmed_roots():
+    """两个根源都有独立性依据（显式声明了不同的根源）→ 仍判 CROSS_CORROBORATED（不误伤）。"""
+    srcs = [
+        {'url': GOV, 'title': '通知', 'evidence_root_id': 'root:doc-a'},
+        {'url': OTHER, 'title': '独立报道', 'evidence_root_id': 'root:doc-b'},
+    ]
+    row = EG.grade_claim({'id': 'c1', 'text': '行业普遍如此', 'status': 'pending'}, srcs)
     assert row['roots'] == 2
     assert row['grade'] == 'CROSS_CORROBORATED' and row['color'] == 'green'
