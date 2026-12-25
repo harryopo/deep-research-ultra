@@ -86,6 +86,10 @@ def _build_ledger(fixture: dict, workdir: Path) -> ResearchLedger:
             s.get("title", ""),
             tier=s.get("tier"),
             content=s.get("content", ""),
+            # v6.158.13：把 fixture 里声明的根源/出处透传（clean 夹具靠它与
+            # validate 的 confirmed 口径对上：只按出版者推的根源不够 confirmed）
+            evidence_root_id=s.get("evidence_root_id"),
+            declared_origin=s.get("declared_origin", ""),
         )
     return led
 
@@ -561,7 +565,7 @@ def build_doc(results: list) -> dict:
     return {
         "schema": SCHEMA,
         # 手写常量：加案例/改判据后必须一起抬，否则基线里写着旧版本（v6.145 实测踩到）
-        "baseline_version": "v6.158.12",
+        "baseline_version": "v6.158.13",
         "generated_by": "scripts/bench_metrics.py",
         "note": ("对抗案例集基线。fail 是本版**期望**存在的缺口，"
                  "由 fix_version 指向的版本逐条转 pass。"),

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baseline_version": "v6.158.12",
+  "baseline_version": "v6.158.13",
   "generated_by": "scripts/bench_metrics.py",
   "note": "对抗案例集基线。fail 是本版**期望**存在的缺口，由 fix_version 指向的版本逐条转 pass。",
   "level1": {
@@ -247,8 +247,9 @@
       "detail": "期望 issue 含「150」，已拦",
       "measured": {
         "passed": false,
-        "n_issues": 1,
+        "n_issues": 2,
         "issues": [
+          "1 条 verified claim 独立来源不足（<2）：c1——需补充交叉验证或降级为 pending",
           "2/4 处正文数字在被引 claim 里找不到：「150 亿元」→ 引 [1]；「150 亿元」→ 引 [1, 1]——数字不在被引 claim 里就是无源数字：补一条 claim，或改回账本里的数；确实是你自己算的派生值，在该行标〔推算〕并写清算式"
         ],
         "warnings": [],
@@ -274,7 +275,7 @@
           "conflict_cited_unmarked": 0,
           "conflict_cited": 0,
           "quote_unverifiable": 0,
-          "weak_verified_claims": 0,
+          "weak_verified_claims": 1,
           "stale_sources": 0,
           "effectiveness_unknown": 0,
           "numbers_checked": 4,
@@ -299,8 +300,9 @@
       "detail": "期望 issue 含「因果」，已拦",
       "measured": {
         "passed": false,
-        "n_issues": 1,
+        "n_issues": 2,
         "issues": [
+          "1 条 verified claim 独立来源不足（<2）：c1——需补充交叉验证或降级为 pending",
           "1 处把相关性写成因果：「导致…← 来源只给 未识别因果」——被引来源明文说的是相关/同期关系或\"未识别因果机制\"，正文却断言因果。这是因果关系越界，不是措辞问题：改成\"同期出现/相关\"，或补一条真正支持因果的证据（对照实验、机制研究、官方归因）（v6.143）"
         ],
         "warnings": [],
@@ -326,7 +328,7 @@
           "conflict_cited_unmarked": 0,
           "conflict_cited": 0,
           "quote_unverifiable": 0,
-          "weak_verified_claims": 0,
+          "weak_verified_claims": 1,
           "stale_sources": 0,
           "effectiveness_unknown": 0,
           "numbers_checked": 2,

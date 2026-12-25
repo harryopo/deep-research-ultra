@@ -1199,6 +1199,28 @@ def _assumed_independence(srcs) -> dict:
         return {}
 
 
+def _confirmed_independent_count(srcs) -> int:
+    """有独立性依据的独立来源数（v6.158.13）——与 evidence_grade 同一把尺。
+
+    走 `provenance.independence_verdict` 的 `confirmed_roots`：只按出版者推出来的
+    （assumed / publisher_only）**不算**。原来 `_effective_independent_count`
+    数的是含 assumed 的文档级 roots —— 会出现「三色分级说独立性未确认（黄），
+    发布校验却照样放行 verified」的两套口径（外部评审八条不变量第 8 条）。
+    """
+    try:
+        from provenance import independence_verdict
+        return int(independence_verdict(list(srcs))['confirmed_roots'])
+    except Exception:                        # provenance 不可用时退回旧口径
+        pass
+    try:
+        from similarity import effective_independent_count
+    except ImportError:
+        return len({s.get('url') for s in srcs})
+    return effective_independent_count(
+        [{'title': s.get('title', ''), 'url': s.get('url', ''), 'tier': s.get('tier')}
+         for s in srcs])
+
+
 def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCES):
     """verified 但独立来源不足的 claim id 列表。
 
@@ -1214,7 +1236,7 @@ def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCE
             continue
         claim_srcs = [s for s in sources
                       if str(s.get('claim_id', '')) == str(c.get('id', ''))]
-        if _effective_independent_count(claim_srcs) < max(2, min_sources_per_claim):
+        if _confirmed_independent_count(claim_srcs) < max(2, min_sources_per_claim):
             out.append(c.get('id'))
     return out
 

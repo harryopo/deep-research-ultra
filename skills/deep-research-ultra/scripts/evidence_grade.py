@@ -118,16 +118,16 @@ def _group_sources(sources: Sequence[Dict[str, Any]]) -> Dict[str, List[Dict[str
 
 
 def _roots_stats(srcs: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """走 `provenance.independent_roots`，不另造一套根源判据。
+    """走 `provenance.independence_verdict`（v6.158.13）——与 validate_report 共用同一把尺。
 
     基准（`bench_metrics`）与校验器也走它——三处给出同一答案，才谈得上"可解释"。
     """
     try:
-        from provenance import independent_roots
+        from provenance import independence_verdict
     except Exception:                                   # pragma: no cover
         return {'roots': 0, 'confirmed_roots': 0, 'assumed_roots': 0,
-                'derivative_roots': 0, 'role_counts': {}}
-    return independent_roots(list(srcs))
+                'derivative_roots': 0, 'sufficient': False}
+    return independence_verdict(list(srcs), need=2)
 
 
 def grade_claim(claim: Dict[str, Any],

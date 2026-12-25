@@ -73,10 +73,15 @@ def test_clean_fixture_produces_zero_issues():
             'scope': '厂商标称',
         }],
         'sources': [
+            # v6.158.13：validate 的 weak 判定与 evidence_grade 同一把尺（confirmed 根源
+            # ≥2）——「两个域名」只是按出版者推的 assumed 根源，不再算；干净夹具要给
+            # 真正的独立依据（这里用显式声明的 canonical 根源 id）
             {'claim_id': 'c1', 'url': 'https://www.example-a.com/spec',
-             'title': '某型号电池产品规格书', 'tier': 2},
+             'title': '某型号电池产品规格书', 'tier': 2,
+             'evidence_root_id': 'doc:spec-sheet-a-2026'},
             {'claim_id': 'c1', 'url': 'https://www.example-b.org/report-2026',
-             'title': '第三方电池寿命测试报告', 'tier': 2},
+             'title': '第三方电池寿命测试报告', 'tier': 2,
+             'evidence_root_id': 'doc:third-party-test-2026'},
         ],
         'report': '该型号电池循环寿命为 1500 次 [1]。',
         'conclusion_extra': '选型时该指标可作为寿命门槛 [1]。',

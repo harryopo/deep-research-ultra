@@ -55,6 +55,16 @@ def _run(script, *args):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+# v6.158.13：validate 的 weak 判定与 evidence_grade 同一把尺（confirmed 根源 ≥2）——
+# 「两个域名」只是按出版者推的 assumed 根源，不再算；两源互证要各自有独立出处声明。
+_OK_P1_CONTENT = ('本文来源：国家工业软件评测中心。该中心发布年度评测报告，用三十个公开检索基准'
+                  '对比框架 A 与框架 B 的召回率，并给出明确结论：框架 A 在绝大多数任务上高于'
+                  '框架 B，口径统一、样本充足、重复实验一致。')
+_OK_P1B_CONTENT = ('本文来源：华东软件质量检测实验室。这份独立测试从另一批任务样本出发，逐项复核'
+                   '两种框架的检索表现与稳定性，结论同样显示框架 A 的召回率高于框架 B，'
+                   '且两者的置信区间不重叠、结论稳健。')
+
+
 def _fixture(tmp: Path):
     """1 verified（两源互证）+ 1 conflict（互斥未裁决）。"""
     L = tmp / 'ledger'
@@ -62,9 +72,9 @@ def _fixture(tmp: Path):
     steps = [
         ('add-claim', '--text', '框架 A 的召回率高于框架 B', '--id', 'c_ok', '--topic', '效果'),
         ('add-source', '--claim-id', 'c_ok', '--url', 'https://example.org/p1',
-         '--title', 'P1', '--tier', '1', '--craap', '80'),
+         '--title', 'P1', '--tier', '1', '--craap', '80', '--content', _OK_P1_CONTENT),
         ('add-source', '--claim-id', 'c_ok', '--url', 'https://dl.acm.org/x',
-         '--title', 'P1b', '--tier', '1', '--craap', '75'),
+         '--title', 'P1b', '--tier', '1', '--craap', '75', '--content', _OK_P1B_CONTENT),
         ('set-status', '--claim-id', 'c_ok', '--status', 'verified', '--note', '两源互证'),
         ('add-claim', '--text', '框架 A 的召回率低于框架 B', '--id', 'c_cf', '--topic', '效果'),
         ('add-source', '--claim-id', 'c_cf', '--url', 'https://example.org/p2',

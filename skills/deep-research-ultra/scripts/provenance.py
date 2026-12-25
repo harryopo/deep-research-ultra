@@ -552,6 +552,33 @@ def independent_roots(sources: Sequence[Dict[str, Any]],
     }
 
 
+def independence_verdict(sources: Sequence[Dict[str, Any]],
+                         need: int = 2,
+                         threshold: float = ROOT_SIMILARITY) -> Dict[str, Any]:
+    """一组来源的「独立性够不够」——统一的裁决（v6.158.13）。
+
+    evidence_grade（三色分级）与 validate_report（verified 的独立来源够不够）
+    **共用这一把尺**：一处说「黄：独立性未确认」、另一处照样放行 verified 的
+    两套口径不允许存在（外部评审八条不变量第 8 条）。
+
+    判据：`confirmed_roots >= need` 才算够——只按出版者推出来的（assumed，
+    publisher_only）不是独立证据：「不同域名/不同措辞不等于独立证据」。
+    """
+    st = independent_roots(sources, threshold)
+    roots = int(st.get('roots') or 0)
+    confirmed = int(st.get('confirmed_roots') or 0)
+    return {
+        'roots': roots,
+        'confirmed_roots': confirmed,
+        'assumed_roots': int(st.get('assumed_roots') or 0),
+        'derivative_roots': int(st.get('derivative_roots') or 0),
+        'need': int(need),
+        'sufficient': confirmed >= int(need),
+        'why': (f'{confirmed}/{roots} 个根源有独立性依据（需 {need} 个）'
+                if confirmed < int(need) else f'{confirmed} 个根源有独立性依据'),
+    }
+
+
 def effective_independent_count(sources: Sequence[Dict[str, Any]],
                                 threshold: float = ROOT_SIMILARITY) -> int:
     """有效独立来源数 = 根源数。

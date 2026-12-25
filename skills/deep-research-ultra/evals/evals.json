@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.12",
+  "version": "6.158.13",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -317,6 +317,11 @@
       "summary": "外部专家评审（2026-12-25）P0 修复：evidence_grade CROSS_CORROBORATED 要求 confirmed 根源≥2（assumed/publisher_only 不再直接升绿，新 missing 枚举 independence_unknown；PRIMARY_TYPES 同时点名 need_primary）；verify_quotes 引文绑到该 claim 声明的来源（bind_sources_to_corpus：sha/content_head/title；绑不上=source_unbound、只在别的文件里=not_in_declared_source；无 source 旧口径不变）。",
       "evidence": "tests/test_v6173_expert_review_p0.py 13 项（含专家 7 项复现全 PASS）；全量测试 exit 0；preflight 过。",
       "not_claimed": "validate_report._weak_verified_ids 仍用文档级 effective_independent_count（口径未统一）；claim 级独立证据对/四态模型/最小事实拆分未做；报告行引文仍全语料口径。"
+    },
+    "v6.158.13": {
+      "summary": "独立性裁决统一：provenance.independence_verdict(sources, need) 给 {roots, confirmed_roots, sufficient}；evidence_grade._roots_stats 与 validate_report._confirmed_independent_count 共用它；_weak_verified_ids 改判 confirmed 根源（两个裸域名不再够 verified 的独立来源，--allow-single-source 不变）；bench _build_ledger 透传 evidence_root_id/declared_origin；两个旧夹具按新语义改。",
+      "evidence": "tests/test_v6174_unified_independence_verdict.py 9 项；全量测试 exit 0；bench 13/13；preflight 过。",
+      "not_claimed": "四态模型 / claim_support(quote→span) / 最小原子事实拆分未做；_effective_independent_count 作为兼容口径保留没删。"
     }
   },
   "evals": [

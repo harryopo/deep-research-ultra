@@ -5,6 +5,43 @@
 
 ---
 
+## v6.158.13 — validate 与三色分级统一到同一把独立性尺（外部评审八条不变量第 8 条）
+
+外部评审：「同一判定在账本、分级、报告顶栏和发布校验中必须保持一致」。
+v6.158.12 把 `evidence_grade` 的 `CROSS_CORROBORATED` 收紧到 confirmed 根源 ≥2 之后，
+`validate_report._weak_verified_ids` 还在用 `effective_independent_count`（文档级 roots，
+含 assumed）——三色分级说「黄：独立性未确认」，发布校验却照样放行 verified，两套口径。
+
+### 改了什么
+
+- `provenance.independence_verdict(sources, need=2)`：统一裁决结构
+  `{roots, confirmed_roots, assumed_roots, derivative_roots, need, sufficient, why}`；
+  `sufficient = confirmed_roots >= need`（只按出版者推的 assumed 不算独立证据）。
+- `evidence_grade._roots_stats` 改走 `independence_verdict`（数字不变，同一把尺）。
+- `validate_report._confirmed_independent_count(srcs)` 走 `independence_verdict`；
+  `_weak_verified_ids` 改判 `_confirmed_independent_count < max(2, min_sources_per_claim)`
+  ——两个裸域名（assumed）的 verified 会被点名为弱验证；`--allow-single-source` 放行路径不变，
+  变的是「什么算弱」。`_effective_independent_count` 原样保留（老口径，test_v6168 钉着）。
+- `bench_metrics._build_ledger` 透传 fixture 的 `evidence_root_id` / `declared_origin`
+  （clean 夹具才能给「独立依据」而不是裸域名）。
+- 两个按旧口径搭的夹具按新语义改：`test_v6138` 的 clean 夹具两条 source 加显式
+  `evidence_root_id`；`test_v76` 的「两源互证」夹具给两条 source 各带「本文来源：…」出处声明。
+- `validate_report.py` 6 个行号锚点重定位。
+
+### 测试（新增 9 项）
+
+`tests/test_v6174_unified_independence_verdict.py`：`independence_verdict` 两态 / need 可配 /
+`_weak_verified_ids` 要 confirmed / declared 清掉 weak / grade 与 gate 两域名一致（黄⇔weak）/
+declared 一致（绿⇔不 weak）/ `_confirmed_independent_count` 与 verdict 一致 /
+`_effective_independent_count` 兼容保留。
+
+### 没做的
+
+- 四态模型（SHARED_ORIGIN / LIKELY_DEPENDENT / INDEPENDENT_SUPPORTED / UNKNOWN）、
+  claim→quote→span 的 `claim_support` 记录、最小原子事实拆分仍未做。
+
+---
+
 ## v6.158.12 — 外部专家评审 P0 修复：assumed 根源不再直接升绿 + 引文绑到声明来源
 
 外部专家（2026-12-25）读了 v6.158.2（e910b11）的代码，做了 7 项离线复现，报 3 个 P0。
