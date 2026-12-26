@@ -5,6 +5,37 @@
 
 ---
 
+## v6.158.17 — 互补证据不冒充交叉印证（最小原子事实拆分）
+
+外部评审 Q5：「符合申报条件的企业可以获得最高 500 万元补助，申报截止日期为 6 月 30 日」——
+来源 A 证明补贴金额、来源 B 证明截止日期，两条来源挂在同一个 claim 下，系统却把它们判成
+「交叉验证」。它们其实是在**互补**，并没有相互印证（另一类假绿）。
+
+### 改了什么
+
+- `evidence_grade._claim_clauses(text)`：claim 按标点切成原子片段（去『』/「」引号标记）。
+- `_support_clause_index(quote, clauses)`：support 的 quote 最像哪条子句
+  （字符二元组重叠系数，阈值 0.15；看不出 → None）。
+- `_complementary_only(claim_text, supports, anchored)`：claim 能切成 ≥2 条片段时，看不同
+  来源的 verified support 锚的是不是同一条子句；全都对不上 → True。
+- `grade_claim` 的 support 感知分支：`anchored_confirmed >= 2` 之后再过这道闸——
+  互补 → 黄档 `SINGLE_SOURCE` + 新 missing 枚举 `complementary_only`
+  （MISSING_ZH：「多源各自锚定的是 claim 的不同子句（互补证据）——不是对同一事实的相互
+  印证；应拆成原子事实各自判」）。
+- 单句 claim、归属不清（None）不否定、supports=None 旧行为——都不受影响。
+
+### 测试（新增 9 项）
+
+`tests/test_v6178_complementary_supports.py`：两条子句各锚一半 → complementary_only 黄 /
+同一条子句 → 绿 / 单句 claim 不受影响 / 归属不清不否定 / supports=None 旧行为 /
+`_claim_clauses` / `_support_clause_index` / MISSING_ZH / grade_all 计数。
+
+### 没做的
+
+- 四态模型、claim 级独立证据对、36 对标注集仍未做。
+
+---
+
 ## v6.158.16 — evidence_grade 进 support 感知模式：「分别支持该事实」要逐字锚定
 
 外部评审 7.1：「`CROSS_CORROBORATED` | 至少存在两份分别支持该事实、且独立性具有积极依据的

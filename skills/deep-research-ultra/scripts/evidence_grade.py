@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence
@@ -80,7 +81,7 @@ GRADE_ZH = {
 
 # "缺什么证据"的枚举。报告顶栏要能一句话说清补什么，而不是让人去读账本。
 MISSING = ('need_primary', 'need_second_root', 'need_arbitration', 'need_effectiveness',
-           'independence_unknown', 'support_unverified')
+           'independence_unknown', 'support_unverified', 'complementary_only')
 MISSING_ZH = {
     'need_primary': '缺一手来源（政策/财报/标准类结论必须落到原文）',
     'need_second_root': '缺第二个独立证据根源（同一原文的解读/转载不算）',
@@ -90,6 +91,8 @@ MISSING_ZH = {
                             '不同域名/不同措辞不等于独立证据，不能算交叉印证）',
     'support_unverified': '缺 quote→span 的逐字支持记录（support）：多源独立了，但还没有'
                           '任何来源锚定逐字支持这条结论的原文段（add-support 登记）',
+    'complementary_only': '多源各自锚定的是 claim 的不同子句（互补证据）——不是对同一事实的'
+                          '相互印证；应拆成原子事实各自判（外部评审 Q5 的另一类假绿）',
 }
 
 # 一手文件即可成立的类型，出现这些来源角色才认"一手"。
@@ -149,6 +152,77 @@ def _anchored_urls(supports: Sequence[Dict[str, Any]]) -> set:
         if url:
             out.add(url)
     return out
+
+
+def _claim_clauses(text: str) -> List[str]:
+    """把 claim 拆成「原子事实片段」（按标点分句，去掉『』/「」引号标记）（v6.158.17）。
+
+    外部评审 Q5：「符合申报条件的企业可以获得最高 500 万元补助，申报截止日期为 6 月 30 日」
+    是两条原子事实（金额 + 截止日）——来源 A 证金额、来源 B 证截止日，是互补不是互证。
+    切得糙一些没关系：这里只用来判「两份 support 锚的是不是同一条子句」。
+    """
+    t = re.sub(r'[『』「」“”"]', '', str(text or ''))
+    parts = [p.strip() for p in re.split(r'[，,；;。！？!?\n]+', t) if len(p.strip()) >= 4]
+    if parts:
+        return parts
+    return [t.strip()] if t.strip() else []
+
+
+def _bigrams(s: str) -> set:
+    s = re.sub(r'\s+', '', str(s or ''))
+    return {s[i:i + 2] for i in range(len(s) - 1)} if len(s) > 1 else set()
+
+
+def _support_clause_index(quote: str, clauses: Sequence[str]) -> Optional[int]:
+    """support 的 quote 最像 claim 的哪一条原子片段（None = 看不出来，不当互补证据）。
+
+    相似度用字符二元组重叠系数（`|q∩c| / min(|q|,|c|)`）：短的引文整段落在长子句里
+    也能得高分，不用被长度差惩罚。
+    """
+    q = _bigrams(quote)
+    if not q or not clauses:
+        return None
+    best_i, best = None, 0.0
+    for i, c in enumerate(clauses):
+        cg = _bigrams(c)
+        if not cg:
+            continue
+        score = len(q & cg) / max(1, min(len(q), len(cg)))
+        if score > best:
+            best_i, best = i, score
+    return best_i if best >= 0.15 else None
+
+
+def _complementary_only(claim_text: str, supports: Sequence[Dict[str, Any]],
+                        anchored: set) -> bool:
+    """多源 support 是不是「各锚各的子句」（互补，不是对同一事实的互证）。（v6.158.17）
+
+    只在 claim 能切成 ≥2 条原子片段时才有意义；单句 claim → False（不改变旧判）。
+    判据：任意两条（不同来源）的 verified support，只要有一条 atomic 片段归属相同
+    （或任一方归属不清）就算同事实互证；全都对不上 → 互补 → True。
+    """
+    clauses = _claim_clauses(claim_text)
+    if len(clauses) < 2:
+        return False
+    picks = []
+    for sp in supports or []:
+        if not isinstance(sp, dict) or not sp.get('quote_verified'):
+            continue
+        url = str(sp.get('source_url') or sp.get('url') or '').strip()
+        if url not in anchored:
+            continue
+        picks.append((url, _support_clause_index(str(sp.get('quote') or ''), clauses)))
+    if len(picks) < 2:
+        return False
+    for i in range(len(picks)):
+        for j in range(i + 1, len(picks)):
+            ui, ci = picks[i]
+            uj, cj = picks[j]
+            if ui == uj:
+                continue
+            if ci is None or cj is None or ci == cj:
+                return False        # 有同一子句的互证（或归属不清不否定）
+    return True
 
 
 def grade_claim(claim: Dict[str, Any],
@@ -232,6 +306,15 @@ def grade_claim(claim: Dict[str, Any],
                         'why': (f'{roots} 个 confirmed 根源里只有 {anchored_confirmed} 个有'
                                 '逐字支持记录（support，quote_verified=True）——'
                                 '「分别支持该事实」还没锚定到原文段，不能算交叉印证')}
+            if _complementary_only(str(claim.get('text') or ''), supports, anchored):
+                # v6.158.17：多源各自锚定的是 claim 的不同子句（互补证据）——
+                # 「来源 A 证金额、来源 B 证截止日」不是对同一事实的交叉印证。
+                missing.append('complementary_only')
+                return {'claim_id': cid, 'claim_type': ctype, 'grade': 'SINGLE_SOURCE',
+                        'color': COLOR['SINGLE_SOURCE'], 'roots': roots,
+                        'primary': has_primary, 'missing': missing,
+                        'why': ('多源 support 各自锚定的是 claim 的不同子句（互补）——'
+                                '不是对同一事实的相互印证，不能算交叉印证')}
         return {'claim_id': cid, 'claim_type': ctype, 'grade': 'CROSS_CORROBORATED',
                 'color': COLOR['CROSS_CORROBORATED'], 'roots': roots,
                 'primary': has_primary, 'missing': missing,
