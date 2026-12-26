@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.14",
+  "version": "6.158.15",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -327,6 +327,11 @@
       "summary": "claim→source→quote→span 的 support 记录：ledger.add_support（只收该 claim 已 add-source 的来源；raw_file 定位 span，坐标系=冻结规范化文本+text_sha256；找不到 quote_verified=false）、supports() 读回、add-support CLI、SKILL/playbooks 签名同步。",
       "evidence": "tests/test_v6175_claim_support_span.py 11 项；全量测试 exit 0；preflight 过。",
       "not_claimed": "support 还没被 evidence_grade / verify_quotes 用作判据；claim 级独立证据对 / 四态模型 / 最小原子事实拆分未做。"
+    },
+    "v6.158.15": {
+      "summary": "verify_quotes 吃 support 记录：_ledger_records_by_claim 抽出；_ledger_supports_by_claim；bind_sources_to_corpus 把 support 的 raw_ref（basename 对 corpus 文件）并入该 claim 的绑定文件集——source 没 content 也能绑上；support 指到别的文件不算覆盖。",
+      "evidence": "tests/test_v6176_verify_quotes_supports.py 7 项；全量测试 exit 0；preflight 过。",
+      "not_claimed": "support 还没进 evidence_grade 判据；四态模型 / 最小原子事实拆分未做。"
     }
   },
   "evals": [

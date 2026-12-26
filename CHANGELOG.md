@@ -5,6 +5,33 @@
 
 ---
 
+## v6.158.15 — verify_quotes 吃 support 记录：raw_ref 把引文绑到具体 raw 文件
+
+v6.158.12 的引文绑定只能靠 source 的 content_sha256 / content_head / title 去 raw 语料里
+认亲；source 没带 content 时绑不上 → fail-closed 的 source_unbound。v6.158.14 的 support 记录
+（claim→source→quote→span，登记时写死的 `raw_ref`）正是那把明确的钥匙。
+
+### 改了什么
+
+- verify_quotes：抽出 `_ledger_records_by_claim(ledger_dir, rectype)` 通用读法，
+  `_ledger_sources_by_claim` 复用它；新增 `_ledger_supports_by_claim`。
+- `bind_sources_to_corpus` 把 support 的 `raw_ref`（按 basename 对到 corpus 文件）并入该
+  claim 的绑定文件集——来源没 content 也能绑；support 指到别的文件则不算数。
+- 其余判据不变：有 source 却绑不上仍 fail-closed；没 source 的 claim 仍走旧全语料口径。
+
+### 测试（新增 7 项）
+
+`tests/test_v6176_verify_quotes_supports.py`：support raw_ref 绑定后 0 miss / 没 support 仍
+source_unbound / support 指到文件但没引文仍 miss / support 指到别的文件不算覆盖
+（not_in_declared_source + seen_elsewhere）/ bind_sources_to_corpus 合并 support 文件 /
+`_ledger_supports_by_claim` 读数 / raw_ref 带目录按 basename。
+
+### 没做的
+
+- support 还没进 `evidence_grade` 判据；四态模型、claim 级独立证据对、最小原子事实拆分未做。
+
+---
+
 ## v6.158.14 — claim→source→quote→span 的 support 记录（外部评审第二阶段基础数据关系）
 
 外部评审：「引文被错归到其他来源；一条 claim 有多份不同的支持证据；同一文档支持不同

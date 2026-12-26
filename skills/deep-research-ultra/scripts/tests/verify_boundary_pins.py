@@ -91,11 +91,11 @@ CLAIMED = [
     # len 簇（v6.88 存活清单里的 8 条 len）—— 阈值两侧各退一格作对照
     ("verify_quotes.py", 75, "compare", ">"),    # len(f) >= min_len
     ("verify_quotes.py", 167, "compare", ">"),   # len(_fold(p)) >= 6
-    ("verify_quotes.py", 355, "compare", "<="),  # len(frag) < min_len
-    ("verify_quotes.py", 355, "compare", "in"),  # frag not in unchecked
-    ("verify_quotes.py", 355, "compare", "<="),  # len(frag) < min_len
-    ("verify_quotes.py", 364, "compare", ">="),  # len(frag) > max_len
-    ("verify_quotes.py", 364, "compare", "in"),  # frag not in overlong
+    ("verify_quotes.py", 382, "compare", "<="),  # len(frag) < min_len
+    ("verify_quotes.py", 382, "compare", "in"),  # frag not in unchecked
+    ("verify_quotes.py", 382, "compare", "<="),  # len(frag) < min_len
+    ("verify_quotes.py", 391, "compare", ">="),  # len(frag) > max_len
+    ("verify_quotes.py", 391, "compare", "in"),  # frag not in overlong
     ("ledger.py", 156, "compare", ">="),         # len(parts) > 2
     ("ledger.py", 156, "compare", "not in"),     # parts[-1] in _LANDING_VIEWS
     ("ledger.py", 409, "compare", ">="),         # len(seg) > 1
@@ -366,8 +366,8 @@ PIN_ANCHORS = {
     ('ledger.py', 646): 'raw = _http_get(url, timeout=45, max_retries=2)',
     ('ledger.py', 1133): "if e.get('type') == 'source' and e.get('claim_id'):",
     ('verify_quotes.py', 167): 'parts = [p for p in _ELLIPSIS_RE.split(frag) if len(_fold(p)) >= 6]',
-    ('verify_quotes.py', 355): 'if len(frag) < min_len and frag not in unchecked:',
-    ('verify_quotes.py', 364): 'if len(frag) > max_len and frag not in overlong:',
+    ('verify_quotes.py', 382): 'if len(frag) < min_len and frag not in unchecked:',
+    ('verify_quotes.py', 391): 'if len(frag) > max_len and frag not in overlong:',
     ('ledger.py', 1229): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
     ('ledger.py', 1785): "if len(val) > 1 and val.startswith('-'):",
     ('research.py', 413): 'if min_relevance <= 0:',

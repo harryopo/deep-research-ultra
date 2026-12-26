@@ -353,6 +353,8 @@ PROVENANCE = {
                   SCRIPTS / "tests" / "test_v6174_unified_independence_verdict.py"],
     "v6.158.14": [SCRIPTS / "ledger.py",
                   SCRIPTS / "tests" / "test_v6175_claim_support_span.py"],
+    "v6.158.15": [SCRIPTS / "verify_quotes.py",
+                  SCRIPTS / "tests" / "test_v6176_verify_quotes_supports.py"],
     "v6.158.1": [SCRIPTS.parent / "SKILL.md",
                 SCRIPTS / "tests" / "test_v6162_skillmd_pure.py"],
     "v6.158.0": [SCRIPTS / "provenance.py", SCRIPTS / "attribution.py",

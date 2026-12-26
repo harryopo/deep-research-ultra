@@ -272,8 +272,8 @@ def _source_hints(src):
     return hints
 
 
-def _ledger_sources_by_claim(ledger_dir):
-    """读 ledger.jsonl 的 source 条目按 claim_id 分组。读不动 → None（退回旧行为）。"""
+def _ledger_records_by_claim(ledger_dir, rectype):
+    """读 ledger.jsonl 里指定 type 的记录按 claim_id 分组。读不动 → None（退回旧行为）。"""
     if not ledger_dir:
         return None
     path = os.path.join(str(ledger_dir), 'ledger.jsonl')
@@ -290,7 +290,7 @@ def _ledger_sources_by_claim(ledger_dir):
                     rec = json.loads(line)
                 except ValueError:
                     continue
-                if rec.get('type') != 'source':
+                if rec.get('type') != rectype:
                     continue
                 cid = str(rec.get('claim_id') or '')
                 if cid:
@@ -300,6 +300,16 @@ def _ledger_sources_by_claim(ledger_dir):
     return out
 
 
+def _ledger_sources_by_claim(ledger_dir):
+    """账本里的 source 记录按 claim_id 分组。"""
+    return _ledger_records_by_claim(ledger_dir, 'source')
+
+
+def _ledger_supports_by_claim(ledger_dir):
+    """账本里的 support 记录按 claim_id 分组（v6.158.15：claim→source→quote→span）。"""
+    return _ledger_records_by_claim(ledger_dir, 'support')
+
+
 def bind_sources_to_corpus(ledger_dir, corpus):
     """claim_id → 能绑定到它声明来源的 raw 文件路径集合。
 
@@ -307,6 +317,10 @@ def bind_sources_to_corpus(ledger_dir, corpus):
     - 绑上 ≥1 个文件 → 这个 claim 的引文只认这些文件；
     - 有 source 记录却一个都绑不上 → 空集（fail-closed：不能拿未关联材料补足）；
     - 账本里没这个 claim 的 source → 不在返回表里（调用方按旧行为查全语料）。
+
+    v6.158.15：support 记录（claim→source→quote→span）的 `raw_ref` 也认——
+    那是登记时写死的归档名（按 basename 对到 corpus 文件）。有了它，来源没带
+    `content`/`content_head` 的 claim 也能把引文绑到具体 raw 文件上。
     """
     by_claim = _ledger_sources_by_claim(ledger_dir)
     if not by_claim:
@@ -325,6 +339,19 @@ def bind_sources_to_corpus(ledger_dir, corpus):
                         or ('title' in hints and hints['title'] in meta['flat']):
                     paths.add(p)
         out[cid] = paths
+    by_base = {}
+    for p in index:
+        by_base.setdefault(os.path.basename(str(p).replace('\\', '/')), []).append(p)
+    for cid, sups in (_ledger_supports_by_claim(ledger_dir) or {}).items():
+        if cid not in out:
+            continue
+        for sp in sups:
+            ref = str(sp.get('raw_ref') or '').strip()
+            if not ref:
+                continue
+            base = os.path.basename(ref.replace('\\', '/'))
+            for p in by_base.get(base, []):
+                out[cid].add(p)
     return out
 
 
