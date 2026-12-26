@@ -111,11 +111,11 @@ CLAIMED = [
     ("research.py", 1988, "compare", ">"),       # craap_score['total'] >= min_score
     ("research.py", 2825, "compare", ">="),      # len(content) > 500
     ("research.py", 2825, "const", "501"),       # content[:500]
-    ("ledger.py", 1167, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
-    ("ledger.py", 1167, "boolop", "and"),         # ... or ... -> and
-    ("ledger.py", 1716, "compare", ">="),        # len(val) > 1 -> >= 1
-    ("ledger.py", 1716, "const", "2"),           # len(val) > 1 -> > 2
-    ("ledger.py", 1716, "boolop", "or"),         # and -> or
+    ("ledger.py", 1229, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
+    ("ledger.py", 1229, "boolop", "and"),         # ... or ... -> and
+    ("ledger.py", 1785, "compare", ">="),        # len(val) > 1 -> >= 1
+    ("ledger.py", 1785, "const", "2"),           # len(val) > 1 -> > 2
+    ("ledger.py", 1785, "boolop", "or"),         # and -> or
     # validate_report.py：13 个边界一次没被跑过（v6.91 掐断在 67/87，
     # 掐掉的正是这个文件）。v6.92 加 --only 才第一次跑出 50.0%。
     # 未钉住的 7 条按类型：incl 4/5、thresh 2/3、len 1/2；guard 0/3。
@@ -142,8 +142,8 @@ CLAIMED = [
     ("research.py", 1823, "compare", "in"),   # name not in explicit_sources -> in
     ("research.py", 1864, "compare", "in"),   # 同上（降级链那份拷贝）
     ("research.py", 2236, "compare", "is"),   # ledger is not None -> is None
-    ("ledger.py", 630, "const", "3"),         # max_retries=2 -> 3
-    ("ledger.py", 1071, "boolop", "or"),      # type=='source' and claim_id -> or
+    ("ledger.py", 646, "const", "3"),         # max_retries=2 -> 3
+    ("ledger.py", 1133, "boolop", "or"),      # type=='source' and claim_id -> or
 ]
 
 # 等价变异：改了但行为不变，**不该**被任何测试抓到。
@@ -363,13 +363,13 @@ PIN_ANCHORS = {
     ('ledger.py', 156): 'while len(parts) > 2 and parts[-1].lower() in _LANDING_VIEWS:',
     ('ledger.py', 262): "sub = host[:-len('.stackexchange.com')] if len(host) > len('stackexchange.com') else ''",
     ('ledger.py', 409): "if seg[0] in ('blob', 'tree', 'raw', 'resolve') and len(seg) > 1:",
-    ('ledger.py', 630): 'raw = _http_get(url, timeout=45, max_retries=2)',
-    ('ledger.py', 1071): "if e.get('type') == 'source' and e.get('claim_id'):",
+    ('ledger.py', 646): 'raw = _http_get(url, timeout=45, max_retries=2)',
+    ('ledger.py', 1133): "if e.get('type') == 'source' and e.get('claim_id'):",
     ('verify_quotes.py', 167): 'parts = [p for p in _ELLIPSIS_RE.split(frag) if len(_fold(p)) >= 6]',
     ('verify_quotes.py', 355): 'if len(frag) < min_len and frag not in unchecked:',
     ('verify_quotes.py', 364): 'if len(frag) > max_len and frag not in overlong:',
-    ('ledger.py', 1167): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
-    ('ledger.py', 1716): "if len(val) > 1 and val.startswith('-'):",
+    ('ledger.py', 1229): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
+    ('ledger.py', 1785): "if len(val) > 1 and val.startswith('-'):",
     ('research.py', 413): 'if min_relevance <= 0:',
     ('research.py', 420): 'strong = [r for r in results if _relevance(r) >= min_relevance]',
     ('research.py', 431): 'needed = max(1, min(target_count, 5))',

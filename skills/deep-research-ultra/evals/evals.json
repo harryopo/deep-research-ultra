@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.13",
+  "version": "6.158.14",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -322,6 +322,11 @@
       "summary": "独立性裁决统一：provenance.independence_verdict(sources, need) 给 {roots, confirmed_roots, sufficient}；evidence_grade._roots_stats 与 validate_report._confirmed_independent_count 共用它；_weak_verified_ids 改判 confirmed 根源（两个裸域名不再够 verified 的独立来源，--allow-single-source 不变）；bench _build_ledger 透传 evidence_root_id/declared_origin；两个旧夹具按新语义改。",
       "evidence": "tests/test_v6174_unified_independence_verdict.py 9 项；全量测试 exit 0；bench 13/13；preflight 过。",
       "not_claimed": "四态模型 / claim_support(quote→span) / 最小原子事实拆分未做；_effective_independent_count 作为兼容口径保留没删。"
+    },
+    "v6.158.14": {
+      "summary": "claim→source→quote→span 的 support 记录：ledger.add_support（只收该 claim 已 add-source 的来源；raw_file 定位 span，坐标系=冻结规范化文本+text_sha256；找不到 quote_verified=false）、supports() 读回、add-support CLI、SKILL/playbooks 签名同步。",
+      "evidence": "tests/test_v6175_claim_support_span.py 11 项；全量测试 exit 0；preflight 过。",
+      "not_claimed": "support 还没被 evidence_grade / verify_quotes 用作判据；claim 级独立证据对 / 四态模型 / 最小原子事实拆分未做。"
     }
   },
   "evals": [

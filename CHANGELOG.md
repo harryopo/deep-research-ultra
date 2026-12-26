@@ -5,6 +5,43 @@
 
 ---
 
+## v6.158.14 — claim→source→quote→span 的 support 记录（外部评审第二阶段基础数据关系）
+
+外部评审：「引文被错归到其他来源；一条 claim 有多份不同的支持证据；同一文档支持不同
+claim；独立性判定缺少具体依据；原文证据无法复算」——都需要一条可复算的
+claim→source→quote→span 关联。本版先把记录格式与写入通道建好，下一版再用它做判据。
+
+### 改了什么
+
+- ledger 新记录类型 `support`：
+  `{type:"support", id:"sp-…", claim_id, source_url, quote, raw_ref, span:[start,end]|null,
+  text_sha256, quote_verified, created_at}`。
+- `ResearchLedger.add_support(claim_id, source_url, quote, raw_file='', raw_ref='')`：
+  只能挂在该 claim **已 add-source 的来源**上（防引文跨来源借用；claim 不存在 / 来源未登记 /
+  quote 空 → ValueError，CLI 退 2）；`raw_file` 给了才定位 span——与 verify_quotes 同一套
+  规范化（HTML 去标签 + 空白折叠），`span` 的坐标系 = 冻结规范化文本，`text_sha256` 是它的
+  指纹；找不到 → `span=null`、`quote_verified=false`（如实记，仍留指纹）。
+  `_frozen_raw_text()` 复用 `verify_quotes.load_corpus`（懒 import，不另造一套规范化）。
+- `ResearchLedger.supports(claim_id=None)` 读回。
+- CLI `add-support --ledger <dir> --claim-id <id> --url <u> --quote "<片段>" [--raw-file <path>] [--raw-ref <ref>]`；
+  ledger.py 顶 docstring 用法补；SKILL.md §14.3 签名块加这行（同块合并两行注释腾一行，
+  仍 850 行）；playbooks §14.3 块重抄同步（v6171 守卫）。
+- ledger.py 锚点重定位（fix_pins_generic）。
+
+### 测试（新增 11 项）
+
+`tests/test_v6175_claim_support_span.py`：定位 span 切片 == quote 且 `text_sha256` 对上
+冻结文本 / 空白折叠 / 找不到记 quote_verified=false（仍留 sha）/ 无 raw_file / HTML raw
+去标签后定位 / 未登记来源拒收 / 不存在 claim 拒收 / 空 quote 拒收 / supports 过滤 /
+CLI 写入 / CLI 缺参退 2。
+
+### 没做的
+
+- 还没把 support 用进判据（evidence_grade / verify_quotes 仍走旧路径）；
+- claim 级独立证据对、四态模型、最小原子事实拆分未做；support 未进 export/skeleton。
+
+---
+
 ## v6.158.13 — validate 与三色分级统一到同一把独立性尺（外部评审八条不变量第 8 条）
 
 外部评审：「同一判定在账本、分级、报告顶栏和发布校验中必须保持一致」。

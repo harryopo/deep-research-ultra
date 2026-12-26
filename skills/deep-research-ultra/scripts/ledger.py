@@ -498,6 +498,22 @@ def _atomic_append(path: Path, line: str) -> None:
         f.flush()
 
 
+def _frozen_raw_text(raw_file: str) -> str:
+    """raw 文件的「冻结规范化文本」——v6.158.14 起 support 的 span 坐标系。
+
+    与 verify_quotes 同一套规范化（HTML 去标签 + 空白折叠）：span 落在这份文本上，
+    所以两边不会各算一套「原文」。读不动 / 不是文件 → ''。
+    """
+    if not raw_file or not os.path.isfile(str(raw_file)):
+        return ''
+    try:
+        from verify_quotes import load_corpus
+        corpus = load_corpus(str(raw_file))
+    except Exception:
+        return ''
+    return corpus[0][1] if corpus else ''
+
+
 def _iter_entries(path: Path):
     """按行读取 jsonl，容错跳过坏行。"""
     if not path.exists():
@@ -891,6 +907,52 @@ class ResearchLedger:
             entry['content_sha256'] = hashlib.sha256(norm.encode('utf-8')).hexdigest()
             entry['content_head'] = body[:400]
 
+        _atomic_append(self.entries_path, json.dumps(entry, ensure_ascii=False))
+        return entry
+
+    def add_support(self, claim_id: str, source_url: str, quote: str,
+                    raw_file: str = '', raw_ref: str = '') -> Dict[str, Any]:
+        """登记一条 claim→source→quote→span 原文证据关联（v6.158.14）。
+
+        外部评审第二阶段的基础数据关系：引文不是「在语料里有」，而是「**这条 claim 的
+        这条来源**的**这一段原文**」。有了它，「引文被错归到别的来源」「互补证据冒充
+        交叉印证」才有可追溯的判据。
+
+        - claim_id / source_url 必须在账本里对得上（先 add-claim、再 add-source）：
+          support 只能挂在**该 claim 已登记的来源**上（防引文跨来源借用）。
+        - raw_file 给了才定位 span（与 verify_quotes 同一套规范化：HTML 去标签 + 空白折叠）。
+          命中 → span=[start, end] 且 quote_verified=True；找不到 → span=None、
+          quote_verified=False（如实记，不抛错——「拿不到原文」与「原文里没有」是两件事）。
+        - text_sha256 = 冻结规范化文本的指纹；span 的坐标系就是这份文本。重放时指纹
+          变了要先重定位，不能拿旧 span 乱指。
+        - raw_ref 存归档里的相对位置（缺省取 raw_file 的文件名）。
+        """
+        cid = str(claim_id or '').strip()
+        url = str(source_url or '').strip()
+        if not cid or not url:
+            raise ValueError('add_support 需要 claim_id 与 source_url')
+        if cid not in {str(c.get('id') or '') for c in self.claims()}:
+            raise ValueError(f'claim {cid!r} 不在账本里——先 add-claim 再登记 support')
+        if not any(str(s.get('url') or '') == url for s in self.sources_for_claim(cid)):
+            raise ValueError(
+                f'claim {cid} 未登记来源 {url[:60]}——support 只能挂在已 add-source 的来源上'
+                '（防引文跨来源借用）')
+        q = re.sub(r'\s+', ' ', str(quote or '')).strip()
+        if not q:
+            raise ValueError('add_support 需要 quote（逐字片段）')
+        import hashlib
+        frozen = _frozen_raw_text(raw_file) if raw_file else ''
+        sha = hashlib.sha256(frozen.encode('utf-8')).hexdigest() if frozen else ''
+        i = frozen.find(q) if frozen else -1
+        entry = {
+            'type': 'support', 'id': f'sp-{uuid.uuid4().hex[:10]}',
+            'claim_id': cid, 'source_url': url, 'quote': q,
+            'raw_ref': str(raw_ref or (os.path.basename(raw_file) if raw_file else '')),
+            'span': [i, i + len(q)] if i >= 0 else None,
+            'text_sha256': sha,
+            'quote_verified': bool(i >= 0),
+            'created_at': _now(),
+        }
         _atomic_append(self.entries_path, json.dumps(entry, ensure_ascii=False))
         return entry
 
@@ -1425,6 +1487,13 @@ class ResearchLedger:
         """全部来源条目（v6.143：证据三色分级要一次性拿全，逐 claim 查会 O(n²)）。"""
         return [e for e in self._all() if e.get('type') == 'source']
 
+    def supports(self, claim_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        """全部 support 记录（可滤 claim）——claim→source→quote→span 关联（v6.158.14）。"""
+        out = [e for e in self._all() if e.get('type') == 'support'
+               and (claim_id is None or e.get('claim_id') == claim_id)]
+        out.sort(key=lambda e: e.get('created_at', ''))
+        return out
+
     def domains_by_claim(self, claim_ids: Optional[Iterable[str]] = None) -> Dict[str, List[str]]:
         """每条 claim 的**独立注册域**清单（v6.142 缺口判据的唯一口径）。
 
@@ -1760,6 +1829,10 @@ def _main(argv: Optional[List[str]] = None) -> int:
                     [--content <正文节选，≤400 字>]  # 给了才判得出根源/时效
                     # --url 只收 http(s) 绝对地址：站内相对链接、javascript:、
                     # "见前面报告"这类点不回原文的一律退 2 拒收，不占引用编号
+  python ledger.py add-support --ledger <dir> --claim-id <id> --url <u>
+                    --quote "<逐字片段>" [--raw-file <path>] [--raw-ref <ref>]
+                    # Claim→Source→Quote→Span：挂了这条 claim 已登记的来源才收；
+                    # --raw-file 给了才定位 span（引用坐标系=冻结规范化文本，带 text_sha256）
   python ledger.py status --ledger <dir> [--topic <t>]
                     # 无 --topic：{"topics": {主题: 明细}, "totals": {全局合计}}
                     # 有 --topic：只出该主题的明细；主题名打错会列出现有主题并退 2
@@ -1830,6 +1903,24 @@ def _main(argv: Optional[List[str]] = None) -> int:
                 # v6.158.7：页面自报的转载出处（可省）。给了才判得出 syndicated
                 declared_origin=_opt('--declared-origin'),
             )
+        except ValueError as e:
+            print(str(e), file=sys.stderr)
+            return 2
+        print(json.dumps(entry, ensure_ascii=False))
+        return 0
+
+    if cmd == 'add-support':
+        ledger.init()
+        cid = _opt('--claim-id')
+        url = _opt('--url')
+        quote = _opt('--quote')
+        if not cid or not url or not quote:
+            print('缺少 --claim-id / --url / --quote', file=sys.stderr)
+            return 2
+        try:
+            entry = ledger.add_support(
+                cid, url, quote,
+                raw_file=_opt('--raw-file'), raw_ref=_opt('--raw-ref'))
         except ValueError as e:
             print(str(e), file=sys.stderr)
             return 2
