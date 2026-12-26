@@ -46,7 +46,10 @@ def _grade_payload(ledger_dir: str) -> Dict[str, Any]:
     from ledger import ResearchLedger
     import evidence_grade
     led = ResearchLedger(ledger_dir)
-    return evidence_grade.grade_all(led.claims(), led.sources())
+    # v6.158.16：support 记录（claim→source→quote→span）进分级——「分别支持该事实」
+    # 要看有没有 quote_verified=True 的逐字锚定（老账本没有 support → 全是空表）
+    return evidence_grade.grade_all(led.claims(), led.sources(),
+                                    supports=led.supports())
 
 
 def _claim_diagnostics(report_path: Optional[str], ledger_dir: str) -> Dict[str, Any]:

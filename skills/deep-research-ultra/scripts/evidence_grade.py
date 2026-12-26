@@ -80,7 +80,7 @@ GRADE_ZH = {
 
 # "缺什么证据"的枚举。报告顶栏要能一句话说清补什么，而不是让人去读账本。
 MISSING = ('need_primary', 'need_second_root', 'need_arbitration', 'need_effectiveness',
-           'independence_unknown')
+           'independence_unknown', 'support_unverified')
 MISSING_ZH = {
     'need_primary': '缺一手来源（政策/财报/标准类结论必须落到原文）',
     'need_second_root': '缺第二个独立证据根源（同一原文的解读/转载不算）',
@@ -88,6 +88,8 @@ MISSING_ZH = {
     'need_effectiveness': '缺时效核验（政策/标准类必须核到发布或施行日期）',
     'independence_unknown': '独立性未确认（多个根源里有的只按出版者推定——'
                             '不同域名/不同措辞不等于独立证据，不能算交叉印证）',
+    'support_unverified': '缺 quote→span 的逐字支持记录（support）：多源独立了，但还没有'
+                          '任何来源锚定逐字支持这条结论的原文段（add-support 登记）',
 }
 
 # 一手文件即可成立的类型，出现这些来源角色才认"一手"。
@@ -130,9 +132,36 @@ def _roots_stats(srcs: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     return independence_verdict(list(srcs), need=2)
 
 
+def _anchored_urls(supports: Sequence[Dict[str, Any]]) -> set:
+    """有「逐字支持」锚定的来源 URL（v6.158.16）。
+
+    support 记录（claim→source→quote→span）里 `quote_verified=True` 的才算——
+    quote 在 raw 原文里逐字找得到、span 落在冻结文本上。quote_verified=False 的
+    只是登记了「想支持」，不是支持。
+    """
+    out = set()
+    for sp in supports or []:
+        if not isinstance(sp, dict):
+            continue
+        if not sp.get('quote_verified'):
+            continue
+        url = str(sp.get('source_url') or sp.get('url') or '').strip()
+        if url:
+            out.add(url)
+    return out
+
+
 def grade_claim(claim: Dict[str, Any],
-                srcs: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """单条 claim 的证据分级。返回 {grade, color, roots, primary, missing, why}。"""
+                srcs: Sequence[Dict[str, Any]],
+                supports: Optional[Sequence[Dict[str, Any]]] = None
+                ) -> Dict[str, Any]:
+    """单条 claim 的证据分级。返回 {grade, color, roots, primary, missing, why}。
+
+    v6.158.16：`supports` 给了（不是 None）就是「support 感知」模式：要给
+    CROSS_CORROBORATED 绿，除了 confirmed 根源 ≥2，还要求其中 ≥2 个有
+    `quote_verified=True` 的 support 锚定（「分别支持该事实」要有逐字原文段）。
+    没给（None）→ 与旧行为一字不差（老测试/老调用不被误伤）。
+    """
     cid = str(claim.get('id') or '')
     ctype = normalize_claim_type(claim.get('claim_type'))
     status = str(claim.get('status') or 'pending')
@@ -186,6 +215,23 @@ def grade_claim(claim: Dict[str, Any],
                         + ('；但还没核到发布/施行日期' if primary_needs_dating else ''))}
 
     if roots >= 2 and confirmed >= 2:
+        if supports is not None:
+            # v6.158.16：support 感知模式——「至少两份分别支持该事实」要有逐字锚定：
+            # ≥2 个 confirmed 根源的来源各自带一条 quote_verified=True 的 support。
+            anchored = _anchored_urls(supports)
+            anchored_srcs = [s for s in srcs
+                             if str(s.get('url') or '').strip() in anchored]
+            anchored_confirmed = int(
+                _roots_stats(anchored_srcs).get('confirmed_roots') or 0) \
+                if anchored_srcs else 0
+            if anchored_confirmed < 2:
+                missing.append('support_unverified')
+                return {'claim_id': cid, 'claim_type': ctype, 'grade': 'SINGLE_SOURCE',
+                        'color': COLOR['SINGLE_SOURCE'], 'roots': roots,
+                        'primary': has_primary, 'missing': missing,
+                        'why': (f'{roots} 个 confirmed 根源里只有 {anchored_confirmed} 个有'
+                                '逐字支持记录（support，quote_verified=True）——'
+                                '「分别支持该事实」还没锚定到原文段，不能算交叉印证')}
         return {'claim_id': cid, 'claim_type': ctype, 'grade': 'CROSS_CORROBORATED',
                 'color': COLOR['CROSS_CORROBORATED'], 'roots': roots,
                 'primary': has_primary, 'missing': missing,
@@ -225,13 +271,27 @@ def grade_claim(claim: Dict[str, Any],
 
 
 def grade_all(claims: Iterable[Dict[str, Any]],
-              sources: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
-    """全账本分级。产出结构同时给三处用：报告顶栏、`--support-report`、基准。"""
+              sources: Iterable[Dict[str, Any]],
+              supports: Optional[Iterable[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """全账本分级。产出结构同时给三处用：报告顶栏、`--support-report`、基准。
+
+    v6.158.16：`supports` 给了（不是 None）→ 逐 claim 传进 grade_claim 的 support
+    感知模式（按 claim_id 归组）；没给 → 与旧行为一字不差。
+    """
     claims = list(claims)
     by_claim = _group_sources(list(sources))
+    sup_by_claim: Dict[str, List[Dict[str, Any]]] = {}
+    if supports is not None:
+        for sp in supports:
+            if isinstance(sp, dict):
+                cid = str(sp.get('claim_id') or '')
+                if cid:
+                    sup_by_claim.setdefault(cid, []).append(sp)
     rows = []
     for c in claims:
-        row = grade_claim(c, by_claim.get(str(c.get('id') or ''), []))
+        cs = (sup_by_claim.get(str(c.get('id') or ''), [])
+              if supports is not None else None)
+        row = grade_claim(c, by_claim.get(str(c.get('id') or ''), []), supports=cs)
         row['text'] = str(c.get('text') or '')[:120]
         row['status'] = str(c.get('status') or '')
         rows.append(row)
@@ -285,7 +345,7 @@ def headline(payload: Dict[str, Any]) -> str:
 def _load_ledger_dir(path: str):
     from ledger import ResearchLedger
     led = ResearchLedger(path)
-    return led.claims(), led.sources()
+    return led.claims(), led.sources(), led.supports()
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -295,11 +355,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = ap.parse_args(argv)
 
     try:
-        claims, sources = _load_ledger_dir(args.ledger)
+        claims, sources, supports = _load_ledger_dir(args.ledger)
     except Exception as e:
         print(f'账本读取失败: {e}', file=sys.stderr)
         return 2
-    payload = grade_all(claims, sources)
+    payload = grade_all(claims, sources, supports=supports)
     print(headline(payload))
     for row in payload['claims']:
         mark = {'green': '🟢', 'yellow': '🟡', 'red': '🔴'}[row['color']]

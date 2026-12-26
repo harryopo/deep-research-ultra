@@ -5,6 +5,37 @@
 
 ---
 
+## v6.158.16 — evidence_grade 进 support 感知模式：「分别支持该事实」要逐字锚定
+
+外部评审 7.1：「`CROSS_CORROBORATED` | 至少存在两份分别支持该事实、且独立性具有积极依据的
+证据」。v6.158.12 只修了后半句（独立性）；前半句「分别支持」没判据。v6.158.14 落了 support
+（claim→source→quote→span），这一版把它接进分级。
+
+### 改了什么
+
+- `evidence_grade.grade_claim(claim, srcs, supports=None)`：`supports is None` → 与旧行为
+  一字不差；给了（哪怕空表）→ **support 感知模式**：`CROSS_CORROBORATED` 还要求
+  ≥2 个 confirmed 根源的来源各自带一条 `quote_verified=True` 的 support
+  （`_anchored_urls` 收 `source_url`）；不够 → 黄档 `SINGLE_SOURCE` + 新 missing 枚举
+  `support_unverified`（「缺 quote→span 的逐字支持记录：多源独立了，但还没有任何来源锚定
+  逐字支持这条结论的原文段」）。`PRIMARY_CONFIRMED` 不受影响。
+- `grade_all(claims, sources, supports=None)`：按 claim_id 归组传下去；
+  `support_report._grade_payload` 与 `evidence_grade` CLI 都把 `led.supports()` 传进来
+  （老账本没有 support → 空表 → 只掉「交叉印证」这一档，`PRIMARY_CONFIRMED` 照绿）。
+
+### 测试（新增 8 项）
+
+`tests/test_v6177_support_graded.py`：空表 → 黄 + support_unverified / `supports=None` 旧行为 /
+一条锚定仍黄 / 两条锚定 → 绿 / quote_verified=False 不算 / 别的 URL 的 support 忽略 /
+grade_all 按 claim 归组（旧/空/锚定三态）/ support_report 加 support 前黄后绿。
+
+### 没做的
+
+- 还没做「互补 vs 交叉」（一条 claim 的多个子句被不同来源分别证明）——最小原子事实拆分；
+- 四态模型、claim 级独立证据对、36 对标注集未做。
+
+---
+
 ## v6.158.15 — verify_quotes 吃 support 记录：raw_ref 把引文绑到具体 raw 文件
 
 v6.158.12 的引文绑定只能靠 source 的 content_sha256 / content_head / title 去 raw 语料里
