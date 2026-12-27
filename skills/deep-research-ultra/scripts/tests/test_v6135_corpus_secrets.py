@@ -37,10 +37,15 @@ def test_repo_is_clean_now():
     # 问错了问题。本机正是这个状态：git 在 C:\\Program Files\\Git\\cmd\\，
     # 不在 PATH，用 DRUX_GIT 指过去就能真扫。
     import shutil as _sh
-    if _sh.which(SCS._git_exe()) is None:
-        if (REPO / ".git").exists():
-            pytest.skip("有 .git 但 git 不可调（设 DRUX_GIT 指到 git 全路径可让本测试真跑）")
+    # v6.158.22：先看「是不是 git 检出」再看 git 可不可调。
+    # 打包后的包（解压目录）里没有 .git，但机器上 git 是可调的 —— 旧顺序
+    # (只判 git 可调) 在包里照跑 scan → 脚本明说「不是 git 检出、这次没检查」
+    # exit 2 → 本测试报「仓库里有够真的凭据形态」（断言假装在说仓库有凭据）。
+    # 包里没有 .git 是环境事实，不是凭据问题 → 该 skip（理由含「需要 git 检出」）。
+    if not (REPO / ".git").exists():
         pytest.skip("需要 git 检出（扫的是跟踪文件清单）；包里没有 .git")
+    if _sh.which(SCS._git_exe()) is None:
+        pytest.skip("有 .git 但 git 不可调（设 DRUX_GIT 指到 git 全路径可让本测试真跑）")
     r = subprocess.run([sys.executable, "-X", "utf8", str(SCRIPT)],
                        cwd=str(REPO), capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=600)

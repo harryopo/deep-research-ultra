@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.21",
+  "version": "6.158.22",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -362,6 +362,11 @@
       "summary": "四态接进 grade_claim：CROSS_CORROBORATED 前加一道门——必须存在一对 INDEPENDENT_SUPPORTED 的来源；否者黄 + 新 missing 枚举 no_independent_pair。",
       "evidence": "tests/test_v6182_grade_four_states.py 5 项；related 162 项通过；全量 exit 0；preflight 过。",
       "not_claimed": "没改独立根源统计口径，也没改 validate_report 的 verified 门槛；字段层六槽仍未做。"
+    },
+    "v6.158.22": {
+      "summary": "外部评审 §12 八条不变量汇总回归集 tests/test_v6183_eight_invariants.py（8 项）；dist 候选包重建暴露的两处修复：test_v6135 git 守卫顺序（先判 .git）、package_release skip 对账口径（kernel_skips_from_lines 只认内核行；0 skip 归一），tests/test_v6184_package_skip_scope.py 5 项。",
+      "evidence": "pytest 相关 36 项通过；打包 v7.18.0.candidate 复验；全量测试 exit 0；preflight 过。",
+      "not_claimed": "纯回归汇总，不改判定逻辑；字段层六槽仍未做。"
     }
   },
   "evals": [

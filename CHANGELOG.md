@@ -5,6 +5,44 @@
 
 ---
 
+## v6.158.22 — 外部评审「八条不变量」汇总回归集（§12）
+
+外部评审 2026-12-25 结尾给了一条比任何相似度公式都重要的工程原则：
+**证据资格不得在没有新增依据的情况下自行升级**，并列出八条不变量，
+要求「优先进入现有回归测试体系」。这八条此前散在 v6.158.12–21 的分项测试里，
+本版收成一个文件 `tests/test_v6183_eight_invariants.py`（一条不变量一个测试）：
+
+1. 推断不能因为写入账本就变成声明（回读 root_basis 仍是 publisher_only）
+2. 未知不能因为没有发现转载就变成独立（UNKNOWN → 黄，`independence_unknown`）
+3. 不同域名不能自动成为「有依据的」不同事实根源（assumed 2 / confirmed 0）
+4. 不同措辞不能自动成为独立证据（UNKNOWN）
+5. 同一引文不能跨未关联来源完成核验（`source_unbound`）
+6. 互补证据不能冒充交叉印证（`complementary_only`）
+7. 同一原始材料的多次传播不能提高其独立证据数量（同 declared_origin → 1 个根源）
+8. 同一判定在账本、分级、报告顶栏和发布校验中必须保持一致（`_roots_stats` /
+   `independence_verdict` / `validate_report._confirmed_independent_count` 三处同值）
+
+不改任何判定逻辑——纯回归汇总。
+
+### 附：重打 dist 候选包（v7.18.0.candidate）暴露的两处修复
+
+打 v7.18.0 候选包（内容 = v6.158.21 HEAD 512498d）时包内 run_all_tests **未全绿**：
+内核 2162 passed / 1 failed / 8 skipped。定位两处：
+
+1. `tests/test_v6135_corpus_secrets.py::test_repo_is_clean_now`：包里没有 `.git`、
+   但机器上 git 可调 → 旧顺序（只判 git 可调）照跑 scan → 脚本 exit 2 明说
+   「不是 git 检出、这次没检查」→ 断言误报「仓库里有够真的凭据形态」。
+   修：先判 `(REPO / ".git").exists()` → 没有就 skip（理由含「需要 git 检出」）。
+2. `package_release.py` skip 对账口径：pytest -rs 只跑内核测试目录，却拿
+   「全仓合计（内核 8 + 壳 2 条 mcp 版本守卫）= 10」当 claimed → 判「两处来源不一致」。
+   修：`kernel_skips_from_lines()` 只认「内核」那行的 skipped 数；内核 0 skip 时
+   reconcile 也认（摘要行无 "skipped" → 归一为 0）。
+
+测试：`tests/test_v6184_package_skip_scope.py` 5 项。
+
+
+---
+
 ## v6.158.21 — 四态证据关系接进 `grade_claim` 判定路径（外部评审 §7.1/§7.2）
 
 v6.158.18 起 `provenance.dependency_relation` 四态与 `evidence_grade.has_independent_pair`

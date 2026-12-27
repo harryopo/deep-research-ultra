@@ -133,10 +133,12 @@ def reconcile_skips(stdout: str, claimed: int) -> tuple[list[str], list[str]]:
     summary = [l for l in stdout.splitlines() if "passed" in l and "skipped" in l]
     m = re.search(r"(\d+) skipped", summary[-1]) if summary else None
     from_summary = int(m.group(1)) if m else -1
+    if from_summary == -1 and claimed == 0:
+        from_summary = 0        # 内核 0 条 skip：pytest 摘要行里不会出现 "skipped"
 
     print("      汇总行报 skipped=%s ｜ 逐条抓到 %d 条 ｜ run_all_tests 报 %d"
           % (from_summary, len(reasons), claimed))
-    if not reasons:
+    if not reasons and not (from_summary == 0 and claimed == 0):
         problems.append(
             "抓到 0 条 skip，但汇总说 %d 条、run_all_tests 说 %d 条 —— "
             "过滤器又没匹配上（pytest 印的是 SKIPPED，不是 'SKIP '）"
@@ -153,6 +155,22 @@ def reconcile_skips(stdout: str, claimed: int) -> tuple[list[str], list[str]]:
     if reasons and not unknown:
         print("      每条都对得上三个环境守卫之一 → 是环境守卫，不是缺文件")
     return reasons, problems
+
+
+def kernel_skips_from_lines(lines) -> int:
+    """从 run_all_tests.py 的输出行里取「内核」那一行的 skipped 数（v6.158.22）。
+
+    skip 对账那一步的 pytest -rs 只跑**内核测试目录**（scripts/tests），所以
+    claimed 必须拿内核的 skipped 数，不能拿「全仓合计」（内核 + 壳）：
+    实测包里壳 2 条 skipped（mcp 版本守卫）→ 内核 8 vs 合计 10 被 reconcile
+    判「两处来源不一致」，包内其实全绿（8 条 skip 逐条对得上环境守卫）。
+    内核 0 skip → 0（摘要行里没有 "skipped"）；找不到内核行 → -1（走不一致报红）。
+    """
+    for l in lines:
+        if '内核' in l:
+            m = re.search(r'(\d+) skipped', l)
+            return int(m.group(1)) if m else 0
+    return -1
 
 
 def build(version: str, dry_run: bool = False) -> int:
@@ -290,10 +308,7 @@ def build(version: str, dry_run: bool = False) -> int:
         ok, lines = step("run_all_tests.py",
                          [sys.executable, "-X", "utf8", "run_all_tests.py"], inner)
         results.append(("run_all_tests.py", ok))
-        for l in lines:
-            m = re.search(r"(\d+) skipped", l)
-            if m and "合计" in l:
-                claimed_skips = int(m.group(1))
+        claimed_skips = kernel_skips_from_lines(lines)
 
         results.append(("preflight.py", step(
             "preflight.py",
