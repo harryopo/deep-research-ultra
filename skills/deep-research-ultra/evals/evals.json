@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.19",
+  "version": "6.158.20",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -352,6 +352,11 @@
       "summary": "出处归一修复：provenance.annotate 的 attributed_origin 分支 root=_root_id([origin_decl]) （不再拼 group_urls）——同 declared_origin 的两条转载并成 1 个 confirmed 根源，不再被 grade_claim 判成 CROSS_CORROBORATED（假绿）。",
       "evidence": "tests/test_v6180_declared_origin_merge.py 6 项；全量测试 exit 0；bench 13/13；preflight 过。",
       "not_claimed": "不改 body_cluster / declared_root / publisher_only 的 root 算法；36 对标注集未做。"
+    },
+    "v6.158.20": {
+      "summary": "36 对来源关系标注集（benchmarks/provenance_pairs.json，9 场景 × 4）+ provenance_eval.py 指标（dependency_recall 0.8333 / false_independence_rate 0.0 / false_merge_rate 0.0 / unknown_rate 0.2222 / false_green_rate 0.0，误绿 0 / 绿 8）。",
+      "evidence": "tests/test_v6181_provenance_goldset.py 5 项；全量测试 exit 0；preflight 过。",
+      "not_claimed": "36 对是首版工程起始规模；四态未接进 grade_claim；「同一通稿改写版」4 对没认出（recall 的缺口，已知局限）。"
     }
   },
   "evals": [

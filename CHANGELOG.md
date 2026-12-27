@@ -5,6 +5,37 @@
 
 ---
 
+## v6.158.20 — 36 对来源关系标注集 + FalseGreenRate 指标（外部评审 Q4）
+
+外部评审 Q4：围绕「来源关系」建最小标注集（9 场景 × 4 对 = 36 对），同时衡量
+False Independence Rate / False Merge Rate / Dependency Recall / Unknown Rate，
+外加交付指标 FalseGreenRate = 误判独立数 / 判独立数（无绿时报 None，并报 green_count）。
+
+### 改了什么
+
+- `benchmarks/provenance_pairs.json`：36 对，9 场景（逐字转载 / 同一通稿的改写版本 /
+  同一政策文件的不同解读 / 同一调查数据的不同分析 / 同一事件的独立采访 /
+  相同模板但不同事实根源 / 文档整体相似但局部事实独立 / 文档整体不同但局部事实同源 /
+  信息不足、真实关系未知），每对带 claim、来源 A/B、`gold_relation`、`basis`。
+- `scripts/provenance_eval.py`：按 `provenance.dependency_relation` 逐对判，汇总指标；
+  `--json` 出机器可读。
+- 当前模型在标注集上：**dependency_recall 0.8333**（24 对同源/依赖里认出 20 对——
+  没认出的 4 对全是「同一通稿的改写版本」= 改写逃逸）；**false_independence_rate 0.0**、
+  **false_merge_rate 0.0**、unknown_rate 0.2222（8/36）、**false_green_rate 0.0**
+  （误绿 0 / 绿 8）。
+
+### 测试（新增 5 项）
+
+`tests/test_v6181_provenance_goldset.py`：形状（36 对 / 9 场景 × 4 / 字段齐 / 四态覆盖）/
+evaluate 指标快照 / 唯一没认出的是改写场景 4 对 / CLI --json。
+
+### 没做的
+
+- 首版工程起始规模（36 对），非统计充分样本；
+- 四态还没接进 grade_claim 判定路径；字段层六槽未做。
+
+---
+
 ## v6.158.19 — 同 declared_origin 的两条转载归同一个根源（出处归一）
 
 做 36 对标注集时发现的老 bug：`provenance.annotate` 的 `attributed_origin` 分支
