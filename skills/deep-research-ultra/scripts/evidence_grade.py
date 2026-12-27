@@ -225,6 +225,45 @@ def _complementary_only(claim_text: str, supports: Sequence[Dict[str, Any]],
     return True
 
 
+def has_independent_pair(claim: Dict[str, Any],
+                         srcs: Sequence[Dict[str, Any]],
+                         supports: Optional[Sequence[Dict[str, Any]]] = None
+                         ) -> Dict[str, Any]:
+    """该 claim 是否存在一对「独立性有依据」的支持材料（v6.158.18，外部评审 §7.2）。
+
+    对应外部评审给的伪代码：
+        eligible = supports_claim(...) and traceable(...) 的 sources
+        for a, b in combinations(eligible, 2):
+            if assess_dependency(claim, a, b) == "INDEPENDENT_SUPPORTED": return True
+
+    - `supports` 给了 → eligible 只取有 quote_verified=True support 锚定的来源；
+      没给（None）→ eligible = 全部 sources。
+    - 逐对走 `provenance.dependency_relation`（四态之一）；只有
+      `INDEPENDENT_SUPPORTED` 才算独立证据对（SHARED_ORIGIN / LIKELY_DEPENDENT /
+      UNKNOWN 都不算）。
+    返回 `{'found': bool, 'pair': [url_a, url_b] | None, 'relation': str}`。
+    """
+    if supports is not None:
+        anchored = _anchored_urls(supports)
+        eligible = [s for s in srcs
+                    if str(s.get('url') or '').strip() in anchored]
+    else:
+        eligible = list(srcs)
+    try:
+        from provenance import dependency_relation
+    except Exception:                                   # pragma: no cover
+        return {'found': False, 'pair': None, 'relation': 'UNKNOWN'}
+    for i in range(len(eligible)):
+        for j in range(i + 1, len(eligible)):
+            rel = dependency_relation(eligible[i], eligible[j])
+            if rel == 'INDEPENDENT_SUPPORTED':
+                return {'found': True,
+                        'pair': [str(eligible[i].get('url') or ''),
+                                 str(eligible[j].get('url') or '')],
+                        'relation': rel}
+    return {'found': False, 'pair': None, 'relation': 'UNKNOWN'}
+
+
 def grade_claim(claim: Dict[str, Any],
                 srcs: Sequence[Dict[str, Any]],
                 supports: Optional[Sequence[Dict[str, Any]]] = None

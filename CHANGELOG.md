@@ -5,6 +5,38 @@
 
 ---
 
+## v6.158.18 — 四态证据关系 + has_independent_pair（外部评审 §4.2 / §7.2）
+
+外部评审：「没有发现同源证据，不能自动升级为已经确认独立」→ 四态模型
+（SHARED_ORIGIN / LIKELY_DEPENDENT / INDEPENDENT_SUPPORTED / UNKNOWN）与 §7.2 的
+最小实现伪代码（是否存在一对独立证据）。本版做成可复用的函数。
+
+### 改了什么
+
+- `provenance.DEPENDENCY_STATES` + `provenance.dependency_relation(a, b)`：
+  - 同一 `evidence_root_id`（声明根源 / 正文聚类 / 自报出处）→ `SHARED_ORIGIN`
+  - 不同根源但任一方是派生角色（commentary / aggregator）→ `LIKELY_DEPENDENT`
+  - 不同根源且两边 `root_basis` 都不是 `publisher_only` → `INDEPENDENT_SUPPORTED`
+  - 其余（只有「不同出版者 / 不同措辞」这类弱信号）→ `UNKNOWN`（弱信号不落独立）
+- `evidence_grade.has_independent_pair(claim, srcs, supports=None)`：按外部评审 §7.2——
+  `supports` 给了时 eligible 只取有 `quote_verified=True` support 锚定的来源，否则全部
+  sources；逐对 `dependency_relation`，只有 `INDEPENDENT_SUPPORTED` 才算；
+  返回 `{'found', 'pair', 'relation'}`。
+- 不动 `grade_claim` 的判定逻辑（不改已有分级行为，避免回归）。
+
+### 测试（新增 10 项）
+
+`tests/test_v6179_dependency_states.py`：四态常量 / 声明根源 → 独立 / 裸域名 → UNKNOWN /
+同正文 → SHARED_ORIGIN / commentary → LIKELY_DEPENDENT / 同出版者 → SHARED_ORIGIN /
+has_independent_pair：声明对 → found + pair / 裸域名 False / support 锚定过滤 /
+同正文 False。
+
+### 没做的
+
+四态接进 `grade_claim` 的判定路径、36 对标注集、字段层六槽未做。
+
+---
+
 ## v6.158.17 — 互补证据不冒充交叉印证（最小原子事实拆分）
 
 外部评审 Q5：「符合申报条件的企业可以获得最高 500 万元补助，申报截止日期为 6 月 30 日」——

@@ -552,6 +552,41 @@ def independent_roots(sources: Sequence[Dict[str, Any]],
     }
 
 
+# 外部评审「四态证据关系」（v6.158.18）
+DEPENDENCY_STATES = ('SHARED_ORIGIN', 'LIKELY_DEPENDENT',
+                     'INDEPENDENT_SUPPORTED', 'UNKNOWN')
+
+
+def dependency_relation(a: Dict[str, Any], b: Dict[str, Any],
+                        threshold: float = ROOT_SIMILARITY) -> str:
+    """两条来源之间的依赖关系——四态之一（v6.158.18，外部评审 §4.2）。
+
+    - `SHARED_ORIGIN`         annotate 后同一 evidence_root_id（声明根源 / 正文聚类 /
+                              自报出处 把两条并进同一个根源组）
+    - `LIKELY_DEPENDENT`      不同根源，但任一方是派生角色（commentary / aggregator）——
+                              解读、聚合站是对同一原文的加工，不是独立观察
+    - `INDEPENDENT_SUPPORTED` 不同根源，且两边的 root_basis 都不是 publisher_only
+                              （有依据的根源，不是只按出版者推的）
+    - `UNKNOWN`               其余（只有「不同出版者 / 不同措辞」这类弱信号）
+
+    关键纪律：「没有发现同源」不等于「已确认独立」——弱信号落 UNKNOWN，不落独立。
+    """
+    ann = annotate([a, b], threshold)
+    ra = str(ann[0].get('evidence_root_id') or '')
+    rb = str(ann[1].get('evidence_root_id') or '')
+    if ra and ra == rb:
+        return 'SHARED_ORIGIN'
+    roles = {str(ann[0].get('source_role') or ''),
+             str(ann[1].get('source_role') or '')}
+    if roles & set(DERIVATIVE_ROLES):
+        return 'LIKELY_DEPENDENT'
+    ba = str(ann[0].get('root_basis') or '')
+    bb = str(ann[1].get('root_basis') or '')
+    if ba and bb and ba != 'publisher_only' and bb != 'publisher_only':
+        return 'INDEPENDENT_SUPPORTED'
+    return 'UNKNOWN'
+
+
 def independence_verdict(sources: Sequence[Dict[str, Any]],
                          need: int = 2,
                          threshold: float = ROOT_SIMILARITY) -> Dict[str, Any]:

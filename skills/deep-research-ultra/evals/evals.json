@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.17",
+  "version": "6.158.18",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -342,6 +342,11 @@
       "summary": "互补证据不冒充交叉印证：evidence_grade._claim_clauses / _support_clause_index / _complementary_only；grade_claim 的 support 感知分支在 anchored_confirmed>=2 后再查「多源 support 锚的是否同一条子句」，全对不上 → SINGLE_SOURCE + 新 missing 枚举 complementary_only；单句 / None / supports=None 不受影响。",
       "evidence": "tests/test_v6178_complementary_supports.py 9 项；全量测试 exit 0；preflight 过。",
       "not_claimed": "四态模型 / claim 级独立证据对 / 36 对标注集未做；子句切分按标点，归属靠二元组重叠系数（阈值 0.15），不做语义判定。"
+    },
+    "v6.158.18": {
+      "summary": "四态证据关系与独立证据对：provenance.dependency_relation(a,b) → SHARED_ORIGIN / LIKELY_DEPENDENT / INDEPENDENT_SUPPORTED / UNKNOWN；evidence_grade.has_independent_pair(claim, srcs, supports=None) 按评审 §7.2 （supports 锚定过滤；逐对四态；只认 INDEPENDENT_SUPPORTED）。不动 grade_claim 逻辑。",
+      "evidence": "tests/test_v6179_dependency_states.py 10 项；全量测试 exit 0；preflight 过。",
+      "not_claimed": "四态未接进 grade_claim 判定路径；36 对标注集 / 字段层六槽未做。"
     }
   },
   "evals": [
