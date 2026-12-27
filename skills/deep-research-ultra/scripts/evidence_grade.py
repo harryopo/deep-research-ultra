@@ -81,7 +81,8 @@ GRADE_ZH = {
 
 # "缺什么证据"的枚举。报告顶栏要能一句话说清补什么，而不是让人去读账本。
 MISSING = ('need_primary', 'need_second_root', 'need_arbitration', 'need_effectiveness',
-           'independence_unknown', 'support_unverified', 'complementary_only')
+           'independence_unknown', 'support_unverified', 'complementary_only',
+           'no_independent_pair')
 MISSING_ZH = {
     'need_primary': '缺一手来源（政策/财报/标准类结论必须落到原文）',
     'need_second_root': '缺第二个独立证据根源（同一原文的解读/转载不算）',
@@ -93,6 +94,8 @@ MISSING_ZH = {
                           '任何来源锚定逐字支持这条结论的原文段（add-support 登记）',
     'complementary_only': '多源各自锚定的是 claim 的不同子句（互补证据）——不是对同一事实的'
                           '相互印证；应拆成原子事实各自判（外部评审 Q5 的另一类假绿）',
+    'no_independent_pair': '没有一对「独立性有依据」的支持来源（四态逐对判定）：'
+                           '同源 / 派生依赖 / 无法判定（UNKNOWN）都不能算交叉印证',
 }
 
 # 一手文件即可成立的类型，出现这些来源角色才认"一手"。
@@ -354,6 +357,18 @@ def grade_claim(claim: Dict[str, Any],
                         'primary': has_primary, 'missing': missing,
                         'why': ('多源 support 各自锚定的是 claim 的不同子句（互补）——'
                                 '不是对同一事实的相互印证，不能算交叉印证')}
+        # v6.158.21：四态接进判定路径——confirmed 根源 ≥2 还不够，要存在一对
+        # 「独立性有依据」的支持来源（dependency_relation == INDEPENDENT_SUPPORTED）。
+        # 同源 / 派生依赖（解读、聚合）/ 无法判定（UNKNOWN）都不能算交叉印证。
+        pair = has_independent_pair(claim, srcs, supports=supports)
+        if not pair.get('found'):
+            missing.append('no_independent_pair')
+            return {'claim_id': cid, 'claim_type': ctype, 'grade': 'SINGLE_SOURCE',
+                    'color': COLOR['SINGLE_SOURCE'], 'roots': roots,
+                    'primary': has_primary, 'missing': missing,
+                    'why': (f'有 {confirmed} 个 confirmed 根源，但逐对四态判定里'
+                            '没有任何一对达到 INDEPENDENT_SUPPORTED——'
+                            '同源 / 派生依赖 / 无法判定都不能算交叉印证')}
         return {'claim_id': cid, 'claim_type': ctype, 'grade': 'CROSS_CORROBORATED',
                 'color': COLOR['CROSS_CORROBORATED'], 'roots': roots,
                 'primary': has_primary, 'missing': missing,

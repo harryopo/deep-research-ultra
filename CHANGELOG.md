@@ -5,6 +5,26 @@
 
 ---
 
+## v6.158.21 — 四态证据关系接进 `grade_claim` 判定路径（外部评审 §7.1/§7.2）
+
+v6.158.18 起 `provenance.dependency_relation` 四态与 `evidence_grade.has_independent_pair`
+已经就位，但判定路径里没人调它——confirmed 根源 ≥2 就直接给 CROSS 绿。本版接上：
+`grade_claim` 在给出 `CROSS_CORROBORATED` 之前多一道门，**必须存在一对达到
+`INDEPENDENT_SUPPORTED` 的来源**（同源 / 派生依赖 / UNKNOWN 都不算交叉印证）；
+过不了 → 黄 + 新 missing 枚举 `no_independent_pair`。
+
+- 触发场景（实测）：A、B 正文近重复（并成 1 个 confirmed 根源）+ C 声明另一个根源——
+  组级统计 roots=2 / confirmed=2，旧版直接判绿；逐对四态里 A 单独与 C 成对时没有
+  可信根源依据 → UNKNOWN → 现在降黄并点名 `no_independent_pair`。
+- 两个各自声明不同根源、各带逐字 support（同一子句）的来源 → 仍判绿（守门不是门本身）。
+
+### 测试（新增 5 项）
+
+`tests/test_v6182_grade_four_states.py`：missing 枚举注册 / declared 对子仍绿 /
+cluster+declared 被逐对门降黄 / support 模式仍能拿绿 / grade_all 汇总新 missing。
+
+---
+
 ## v6.158.20 — 36 对来源关系标注集 + FalseGreenRate 指标（外部评审 Q4）
 
 外部评审 Q4：围绕「来源关系」建最小标注集（9 场景 × 4 对 = 36 对），同时衡量

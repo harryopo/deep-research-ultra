@@ -366,6 +366,8 @@ PROVENANCE = {
     "v6.158.20": [SCRIPTS / "provenance_eval.py",
                   SCRIPTS.parent / "benchmarks" / "provenance_pairs.json",
                   SCRIPTS / "tests" / "test_v6181_provenance_goldset.py"],
+    "v6.158.21": [SCRIPTS / "evidence_grade.py",
+                  SCRIPTS / "tests" / "test_v6182_grade_four_states.py"],
     "v6.158.1": [SCRIPTS.parent / "SKILL.md",
                 SCRIPTS / "tests" / "test_v6162_skillmd_pure.py"],
     "v6.158.0": [SCRIPTS / "provenance.py", SCRIPTS / "attribution.py",

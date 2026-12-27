@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.20",
+  "version": "6.158.21",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -357,6 +357,11 @@
       "summary": "36 对来源关系标注集（benchmarks/provenance_pairs.json，9 场景 × 4）+ provenance_eval.py 指标（dependency_recall 0.8333 / false_independence_rate 0.0 / false_merge_rate 0.0 / unknown_rate 0.2222 / false_green_rate 0.0，误绿 0 / 绿 8）。",
       "evidence": "tests/test_v6181_provenance_goldset.py 5 项；全量测试 exit 0；preflight 过。",
       "not_claimed": "36 对是首版工程起始规模；四态未接进 grade_claim；「同一通稿改写版」4 对没认出（recall 的缺口，已知局限）。"
+    },
+    "v6.158.21": {
+      "summary": "四态接进 grade_claim：CROSS_CORROBORATED 前加一道门——必须存在一对 INDEPENDENT_SUPPORTED 的来源；否者黄 + 新 missing 枚举 no_independent_pair。",
+      "evidence": "tests/test_v6182_grade_four_states.py 5 项；related 162 项通过；全量 exit 0；preflight 过。",
+      "not_claimed": "没改独立根源统计口径，也没改 validate_report 的 verified 门槛；字段层六槽仍未做。"
     }
   },
   "evals": [
