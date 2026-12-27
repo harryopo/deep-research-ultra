@@ -5,6 +5,29 @@
 
 ---
 
+## v6.158.19 — 同 declared_origin 的两条转载归同一个根源（出处归一）
+
+做 36 对标注集时发现的老 bug：`provenance.annotate` 的 `attributed_origin` 分支
+`root = _root_id([origin_decl] + group_urls)` 把 url 也揉进 root id —— 两条自报
+「来源：同一出处」的转载（不同 url）算出两个 root → `independent_roots` 报 2 个
+confirmed 根源 → `grade_claim` 判 `CROSS_CORROBORATED`（两篇转载被当成交叉印证，假绿）。
+「root 用出处归一」应当是：只按出处名算。
+
+### 改了什么
+
+- `provenance.annotate` 的 `attributed_origin` 分支：`root = _root_id([origin_decl])`
+  （去掉 `+ group_urls`）。同出处的多条转载并成 1 个根源（confirmed 1）；
+  不同出处照旧分开；一条出处 + 一条裸来源照旧 2 根（confirmed 1）。
+
+### 测试（新增 6 项）
+
+`tests/test_v6180_declared_origin_merge.py`：同出处两转载 → 1 根 1 confirmed /
+不同出处 → 2 根 / 同出处 root id 相等且 basis=attributed_origin /
+两条同出处转载不再判 CROSS（roots=1 → SINGLE_SOURCE）/ 混排 2 根 confirmed 1 /
+同出处×2 + 不同出处×1 → 2 根。
+
+---
+
 ## v6.158.18 — 四态证据关系 + has_independent_pair（外部评审 §4.2 / §7.2）
 
 外部评审：「没有发现同源证据，不能自动升级为已经确认独立」→ 四态模型

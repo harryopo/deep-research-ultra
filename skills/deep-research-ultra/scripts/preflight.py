@@ -361,6 +361,8 @@ PROVENANCE = {
                   SCRIPTS / "tests" / "test_v6178_complementary_supports.py"],
     "v6.158.18": [SCRIPTS / "provenance.py", SCRIPTS / "evidence_grade.py",
                   SCRIPTS / "tests" / "test_v6179_dependency_states.py"],
+    "v6.158.19": [SCRIPTS / "provenance.py",
+                  SCRIPTS / "tests" / "test_v6180_declared_origin_merge.py"],
     "v6.158.1": [SCRIPTS.parent / "SKILL.md",
                 SCRIPTS / "tests" / "test_v6162_skillmd_pure.py"],
     "v6.158.0": [SCRIPTS / "provenance.py", SCRIPTS / "attribution.py",

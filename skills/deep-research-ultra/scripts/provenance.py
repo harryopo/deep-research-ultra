@@ -477,7 +477,11 @@ def annotate(sources: Sequence[Dict[str, Any]],
         elif body and len(group) > 1:
             root, basis = _root_id(group_urls), 'body_cluster'
         elif origin_decl:
-            root, basis = _root_id([origin_decl] + group_urls), 'attributed_origin'
+            # v6.158.19：出处归一——root 只按「出处名」算（不再拼 group_urls）。
+            # 旧写法 `_root_id([origin_decl] + group_urls)` 把 url 也揉进去了：两条
+            # 转载自同一出处的稿子（不同 url）算出两个 root ——「root 用出处归一」
+            # 成了各自为政，两篇转载被算成 2 个 confirmed 根源（假绿）。
+            root, basis = _root_id([origin_decl]), 'attributed_origin'
         else:
             root, basis = root_key_of(url) or _root_id([url]), 'publisher_only'
             if is_hosting_platform(url):

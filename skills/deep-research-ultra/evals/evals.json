@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.18",
+  "version": "6.158.19",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -347,6 +347,11 @@
       "summary": "四态证据关系与独立证据对：provenance.dependency_relation(a,b) → SHARED_ORIGIN / LIKELY_DEPENDENT / INDEPENDENT_SUPPORTED / UNKNOWN；evidence_grade.has_independent_pair(claim, srcs, supports=None) 按评审 §7.2 （supports 锚定过滤；逐对四态；只认 INDEPENDENT_SUPPORTED）。不动 grade_claim 逻辑。",
       "evidence": "tests/test_v6179_dependency_states.py 10 项；全量测试 exit 0；preflight 过。",
       "not_claimed": "四态未接进 grade_claim 判定路径；36 对标注集 / 字段层六槽未做。"
+    },
+    "v6.158.19": {
+      "summary": "出处归一修复：provenance.annotate 的 attributed_origin 分支 root=_root_id([origin_decl]) （不再拼 group_urls）——同 declared_origin 的两条转载并成 1 个 confirmed 根源，不再被 grade_claim 判成 CROSS_CORROBORATED（假绿）。",
+      "evidence": "tests/test_v6180_declared_origin_merge.py 6 项；全量测试 exit 0；bench 13/13；preflight 过。",
+      "not_claimed": "不改 body_cluster / declared_root / publisher_only 的 root 算法；36 对标注集未做。"
     }
   },
   "evals": [
