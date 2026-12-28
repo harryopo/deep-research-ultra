@@ -733,7 +733,8 @@ class ResearchLedger:
                   confidence: float = 0.5, claim_id: Optional[str] = None,
                   note: str = '', scope: str = '',
                   claim_type: str = '',
-                  leaf_id: str = '') -> Dict[str, Any]:
+                  leaf_id: str = '',
+                  slots: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
         """写入一条 claim。
 
         status ∈ {verified, conflict, supplementing, pending, completed}
@@ -774,6 +775,16 @@ class ResearchLedger:
         leaf = _one_line(leaf_id)
         if leaf:
             entry['leaf_id'] = leaf
+        # v6.158.23：政策六槽（字段层，policy profile 的扩展）。给了才落字段；
+        # 空值/空键不落（"没填"与"填了空串"要分得开，与 claim_type/leaf_id 同纪律）。
+        if slots:
+            clean_slots = {}
+            for k, v in dict(slots).items():
+                kk, vv = str(k or '').strip(), _one_line(str(v or ''))
+                if kk and vv:
+                    clean_slots[kk] = vv
+            if clean_slots:
+                entry['slots'] = clean_slots
         hits = scan_untrusted(text_line)
         if hits:
             # L3：命中注入模式只标记不删除（防 DoS-by-poisoning）；带标 claim
@@ -911,7 +922,8 @@ class ResearchLedger:
         return entry
 
     def add_support(self, claim_id: str, source_url: str, quote: str,
-                    raw_file: str = '', raw_ref: str = '') -> Dict[str, Any]:
+                    raw_file: str = '', raw_ref: str = '',
+                    slot: str = '') -> Dict[str, Any]:
         """登记一条 claim→source→quote→span 原文证据关联（v6.158.14）。
 
         外部评审第二阶段的基础数据关系：引文不是「在语料里有」，而是「**这条 claim 的
@@ -926,6 +938,9 @@ class ResearchLedger:
         - text_sha256 = 冻结规范化文本的指纹；span 的坐标系就是这份文本。重放时指纹
           变了要先重定位，不能拿旧 span 乱指。
         - raw_ref 存归档里的相对位置（缺省取 raw_file 的文件名）。
+        - slot（v6.158.23）：这条 support 锚定政策六槽里的哪一槽（doc_number / issuer / …）。
+          给了才落字段（与 claim_type 同：没标注 ≠ 标注了别的）。槽名合法性由
+          policy_slots 按 profile 判，这里不硬编码。
         """
         cid = str(claim_id or '').strip()
         url = str(source_url or '').strip()
@@ -953,6 +968,9 @@ class ResearchLedger:
             'quote_verified': bool(i >= 0),
             'created_at': _now(),
         }
+        sl = str(slot or '').strip()
+        if sl:
+            entry['slot'] = sl
         _atomic_append(self.entries_path, json.dumps(entry, ensure_ascii=False))
         return entry
 
@@ -1820,19 +1838,21 @@ def _main(argv: Optional[List[str]] = None) -> int:
   python ledger.py init --ledger <dir>          # --session <dir> 是旧名，等价
   python ledger.py add-claim --ledger <dir> --text <claim> [--topic <t>] [--status <s>]
                     [--perspective <p>] [--confidence <0-1>] [--id <id>] [--note <n>]
-                    [--claim-type <type>] [--leaf-id <L1>]
+                    [--claim-type <type>] [--leaf-id <L1>] [--slots-json '{"槽": "值"}']
                     # --claim-type：断言类型（policy_rule/general/…，缺省按 general 判证据）
                     # --leaf-id：归属的叶子问题 id —— 给了 any_claim / verified_claim* /
                     # primary_claim 四条需求判据才判得了这个叶子
+                    # --slots-json：政策六槽的取值（policy profile 扩展，槽名见 profile）
   python ledger.py add-source --ledger <dir> --claim-id <id> --url <u>
                     [--title <t>] [--tier <1-4>] [--craap <score>]
                     [--content <正文节选，≤400 字>]  # 给了才判得出根源/时效
                     # --url 只收 http(s) 绝对地址：站内相对链接、javascript:、
                     # "见前面报告"这类点不回原文的一律退 2 拒收，不占引用编号
   python ledger.py add-support --ledger <dir> --claim-id <id> --url <u>
-                    --quote "<逐字片段>" [--raw-file <path>] [--raw-ref <ref>]
+                    --quote "<逐字片段>" [--raw-file <path>] [--raw-ref <ref>] [--slot <槽名>]
                     # Claim→Source→Quote→Span：挂了这条 claim 已登记的来源才收；
                     # --raw-file 给了才定位 span（引用坐标系=冻结规范化文本，带 text_sha256）
+                    # --slot：这条引文锚定政策六槽的哪一槽（doc_number / effective_at / …）
   python ledger.py status --ledger <dir> [--topic <t>]
                     # 无 --topic：{"topics": {主题: 明细}, "totals": {全局合计}}
                     # 有 --topic：只出该主题的明细；主题名打错会列出现有主题并退 2
@@ -1871,6 +1891,17 @@ def _main(argv: Optional[List[str]] = None) -> int:
         if '--text' not in args:
             print('缺少 --text <claim>', file=sys.stderr)
             return 2
+        slots = None
+        slots_raw = _opt('--slots-json')
+        if slots_raw:
+            try:
+                slots = json.loads(slots_raw)
+            except ValueError:
+                print('--slots-json 不是合法 JSON', file=sys.stderr)
+                return 2
+            if not isinstance(slots, dict):
+                print('--slots-json 必须是对象（{"槽名": "值"}）', file=sys.stderr)
+                return 2
         entry = ledger.add_claim(
             claim=args[args.index('--text') + 1],
             topic=_opt('--topic', 'general'),
@@ -1882,6 +1913,7 @@ def _main(argv: Optional[List[str]] = None) -> int:
             scope=_opt('--scope', ''),
             claim_type=_opt('--claim-type', ''),
             leaf_id=_opt('--leaf-id', ''),
+            slots=slots,
         )
         print(json.dumps(entry, ensure_ascii=False))
         return 0
@@ -1920,7 +1952,8 @@ def _main(argv: Optional[List[str]] = None) -> int:
         try:
             entry = ledger.add_support(
                 cid, url, quote,
-                raw_file=_opt('--raw-file'), raw_ref=_opt('--raw-ref'))
+                raw_file=_opt('--raw-file'), raw_ref=_opt('--raw-ref'),
+                slot=_opt('--slot'))
         except ValueError as e:
             print(str(e), file=sys.stderr)
             return 2

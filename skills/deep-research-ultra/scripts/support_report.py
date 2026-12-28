@@ -89,6 +89,15 @@ def build(ledger_dir: str, report_path: Optional[str] = None,
     }
     if profile:
         payload['profile_checks'] = check_profile(report_path, ledger_dir, profile)
+        # v6.158.23：政策六槽字段层（opt-in；只有填过 slots / 标过 slot 的 claim 才进表）
+        try:
+            import policy_slots
+            from ledger import ResearchLedger
+            led = ResearchLedger(ledger_dir)
+            payload['slot_layer'] = policy_slots.slot_report(
+                led.claims(), led.supports(), profile)
+        except Exception:
+            pass
     return payload
 
 

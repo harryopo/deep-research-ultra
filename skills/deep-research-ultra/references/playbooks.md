@@ -621,11 +621,11 @@ python "${SKILL_DIR}/scripts/research.py" "子主题A" --ledger .research/sessio
 python "${SKILL_DIR}/scripts/ledger.py" init --session <ledger目录>
 python "${SKILL_DIR}/scripts/ledger.py" add-claim --session <dir> --text "<claim>" \
     [--topic <t>] [--status pending|verified|conflict] [--perspective <p>] \
-    [--confidence <0-1>] [--id <id>] [--note <n>] [--claim-type <type>] [--leaf-id <L1>]   # --leaf-id=归属叶子：给了 claim 级需求判据才判得了
+    [--confidence <0-1>] [--id <id>] [--note <n>] [--claim-type <type>] [--leaf-id <L1>] [--slots-json '{"槽":"值"}']   # --leaf-id=归属叶子：给了 claim 级需求判据才判得了；--slots-json=政策六槽取值
 python "${SKILL_DIR}/scripts/ledger.py" add-source --session <dir> --claim-id <id> --url <绝对URL> \
     [--title <t>] [--tier <1-4>] [--craap <分数>] [--content <正文节选，≤400字>] [--declared-origin <页面自报转载出处>]   # tier 不传则按域名自动判定；content 给了才判得出根源/时效
     # 点不回原文的一律退 2 拒收（站内相对链接 /link?url=…、javascript:、"见前面报告"）；与 merge 同一道闸门：这种字符串一旦入账就占一个引用编号，报告必须列进来源登记表
-python "${SKILL_DIR}/scripts/ledger.py" add-support --session <dir> --claim-id <id> --url <绝对URL> --quote "<逐字片段>" [--raw-file <path>] [--raw-ref <ref>]   # Claim→Source→Quote→Span：只收该 claim 已 add-source 的来源；给 --raw-file 才定位 span（坐标系=冻结规范化文本）
+python "${SKILL_DIR}/scripts/ledger.py" add-support --session <dir> --claim-id <id> --url <绝对URL> --quote "<逐字片段>" [--raw-file <path>] [--raw-ref <ref>] [--slot <槽名>]   # Claim→Source→Quote→Span：只收该 claim 已 add-source 的来源；给 --raw-file 才定位 span（坐标系=冻结规范化文本）；--slot=锚定政策六槽哪一槽
 python "${SKILL_DIR}/scripts/ledger.py" set-status --session <dir> --claim-id <id>[,<id>...] \
     [--status <s>] [--note <n>] [--text "<就地更正后的原文>"] [--scope "<成立范围>"]
     # 只给 --text/--scope 时状态不动；改错一句话不该顺手把 pending 判成 verified

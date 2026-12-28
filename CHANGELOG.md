@@ -5,6 +5,32 @@
 
 ---
 
+## v6.158.23 — 政策六槽「字段层」（policy profile 扩展；外部评审 §9.2）
+
+外部评审：完整字段层六槽是 P2；六槽应作为政策类研究协议（profiles/policy.json）
+的扩展，不污染通用证据账本。本版把六槽做成 opt-in 的字段层清单：
+
+- `profile.slot_keys()` / `required_slot_keys()`：policy 六槽 = doc_number / issuer /
+  published_at / effective_at / effectiveness / region（前五必填）。
+- `ledger.add_claim(..., slots={...})` + `add_claim --slots-json '{"槽":"值"}'`：
+  空键/空值不落（没填 ≠ 填了空串）；`ledger.add_support(..., slot=...)` +
+  `add-support --slot <槽名>`：这条 quote→span 锚定哪一槽。
+- 新增 `scripts/policy_slots.py`：`slot_report(claims, supports, profile)` →
+  逐 claim × 逐槽状态 `supported`（值非空 + 至少一条 quote_verified 的 support 锚定）/
+  `unverified`（填了但没锚到原文段）/ `missing`（必填槽缺值）/ `absent`（非必填缺值，
+  不算缺口）+ `gaps`；CLI `--ledger <dir> [--json]`。
+- `support_report.build` 给了 profile 时附带 `payload['slot_layer']`（只诊断不阻断）。
+- 不改 grade_claim / validate_report 的任何判据。
+- SKILL.md 签名块 add-claim / add-support 两行同行补旗标（仍 850 行），playbooks 同步。
+
+### 测试（新增 8 项）
+
+`tests/test_v6185_policy_slots.py`：六槽/必填 / add_claim slots 与 add_support slot 往返 /
+全槽 supported / missing 必填槽算缺口 / quote_verified=False 不算支撑 / 没填槽的 claim 不进表 /
+CLI --slots-json（非法 JSON 退 2）与 policy_slots --json / support_report 带 slot_layer。
+
+---
+
 ## v6.158.22 — 外部评审「八条不变量」汇总回归集（§12）
 
 外部评审 2026-12-25 结尾给了一条比任何相似度公式都重要的工程原则：

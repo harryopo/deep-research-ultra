@@ -128,6 +128,18 @@ def field_template(profile: Dict[str, Any]) -> List[Dict[str, Any]]:
             for f in profile.get('fields') or []]
 
 
+def slot_keys(profile: Dict[str, Any]) -> List[str]:
+    """协议六槽的键（v6.158.23：字段层；policy 是 doc_number/issuer/published_at/
+    effective_at/effectiveness/region 六个）。外部评审：六槽是政策类研究协议的扩展，
+    不污染通用证据账本。"""
+    return [r['key'] for r in field_template(profile) if r['key']]
+
+
+def required_slot_keys(profile: Dict[str, Any]) -> List[str]:
+    """协议里必填的槽（policy 为 5 个；region 非必填）。"""
+    return [r['key'] for r in field_template(profile) if r['key'] and r['required']]
+
+
 def _main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description='领域研究协议（可插拔样板）')
     ap.add_argument('--list', action='store_true', help='列出已装协议')
