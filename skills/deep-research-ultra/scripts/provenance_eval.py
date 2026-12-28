@@ -15,11 +15,13 @@ INDEPENDENT_SUPPORTED / UNKNOWN）+ basis（gold 的依据：署名/原始文件
 
 用法:
     python provenance_eval.py [--json] [--path <标注集.json>]
+    python provenance_eval.py --signals [--json]   # 三种候选文本信号（v6.158.24 离线评估）
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -82,12 +84,84 @@ def evaluate(pairs: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     }
 
 
+def _ngrams(text: str, n: int = 3) -> set:
+    s = re.sub(r'\s+', '', str(text or ''))
+    return {s[i:i + n] for i in range(max(0, len(s) - n + 1))}
+
+
+def _skeleton(text: str) -> str:
+    """掩掉数字 + 去标点空白（评审 §5.3 的「骨架」的最朴素版本）。"""
+    s = re.sub(r'\d+', '#', str(text or ''))
+    return re.sub(r'[，。、；：（）()\s%#]', '', s)
+
+
+def _numbers(text: str) -> set:
+    return set(re.findall(r'\d+(?:\.\d+)?', str(text or '')))
+
+
+def _jaccard(a: set, b: set) -> float:
+    if not a or not b:
+        return 0.0
+    return round(len(a & b) / len(a | b), 3)
+
+
+def signal_table(pairs: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """三种候选文本信号（v6.158.24 离线评估；只量不改 production 判据）。
+
+    外部评审 §5/§11：「是否真的需要支持句匹配 / 骨架指纹 / 实体新颖度 —— 这些能力
+    都必须通过已有基准证明增量价值」。在 36 对标注集上量：
+    - jaccard：正文 3-gram Jaccard（近重复）
+    - skeleton：掩掉数字后的 3-gram Jaccard（骨架）
+    - shared_numbers：两边共有的数字 token 个数（实体/数字重合的粗代理）
+    没有正文（body_of 为空）的对子三个信号都给 None（不是 0 —— 「没量到」≠「量出来是 0」）。
+    """
+    import provenance as PV
+    pairs = list(pairs) if pairs is not None else load_pairs()
+    rows: List[Dict[str, Any]] = []
+    for p in pairs:
+        a = PV.body_of(p.get('a') or {})
+        b = PV.body_of(p.get('b') or {})
+        base = {'id': p.get('id', ''), 'scene': p.get('scene', ''),
+                'gold': p.get('gold_relation', '')}
+        if not a or not b:
+            rows.append(dict(base, jaccard=None, skeleton=None, shared_numbers=None))
+            continue
+        rows.append(dict(base,
+                         jaccard=_jaccard(_ngrams(a), _ngrams(b)),
+                         skeleton=_jaccard(_ngrams(_skeleton(a)), _ngrams(_skeleton(b))),
+                         shared_numbers=len(_numbers(a) & _numbers(b))))
+    return rows
+
+
+def signal_summary(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """按场景汇总 jaccard 的 min/max/mean（无正文的场景不出现在表里）。"""
+    by: Dict[str, List[float]] = {}
+    for r in rows:
+        if r.get('jaccard') is None:
+            continue
+        by.setdefault(str(r.get('scene') or ''), []).append(float(r['jaccard']))
+    return {k: {'n': len(v), 'min': min(v), 'max': max(v),
+                'mean': round(sum(v) / len(v), 3)} for k, v in by.items()}
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description='来源关系 36 对标注集评估（离线，不联网）')
     ap.add_argument('--json', action='store_true', help='输出机器可读 JSON')
     ap.add_argument('--path', default='', help='标注集路径（缺省 benchmarks/provenance_pairs.json）')
+    ap.add_argument('--signals', action='store_true',
+                    help='量三种候选文本信号（jaccard / skeleton / shared_numbers），不改判据')
     args = ap.parse_args(argv)
-    res = evaluate(load_pairs(args.path or None))
+    pairs = load_pairs(args.path or None)
+    if args.signals:
+        rows = signal_table(pairs)
+        summ = signal_summary(rows)
+        if args.json:
+            print(json.dumps({'rows': rows, 'summary': summ}, ensure_ascii=False, indent=2))
+            return 0
+        for scene, s in summ.items():
+            print(f"  {scene:<16} n={s['n']} jaccard min={s['min']} max={s['max']} mean={s['mean']}")
+        return 0
+    res = evaluate(pairs)
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0

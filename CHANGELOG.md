@@ -5,6 +5,28 @@
 
 ---
 
+## v6.158.24 — 三种改写信号的离线评估（负结果：没有增量价值，不进判据）
+
+外部评审 §11：「是否真的需要支持句匹配 / 骨架指纹 / 实体新颖度 —— 这些能力都必须
+通过已有基准证明增量价值」。在 36 对标注集上量 `provenance_eval.py --signals`：
+
+- 正文 3-gram Jaccard、掩数字骨架 3-gram Jaccard、共有数字 token 数三信号。
+- **改写场景（gold 同源）jaccard mean 0.046，不高于独立采访 mean 0.055** → 文本相似度分不开；
+- **同模板独立（0.169–0.203）与同调查依赖（0.195–0.271）区间重叠** → 任何阈值都会把
+  独立的模板文误判成依赖，同时仍抓不到改写；
+- 能认出来的（逐字转载 1.0、整体相似 0.89+）本来就被 `body_cluster` 抓着；
+  「文档整体不同但局部事实同源」靠 `declared_origin`（相似度分不开 0.31 vs 0.20）。
+- 决定：**不改 dependency_relation / grade_claim**；三信号留在
+  `provenance_eval.py --signals` 作可复现评估工具；改写 4 对继续如实记为 recall 缺口。
+
+### 新增
+
+- `provenance_eval.py`：`signal_table` / `signal_summary` + CLI `--signals [--json]`。
+- `docs/dev/2026-12-28-第二十六轮实测-改写信号离线评估.md`。
+- `tests/test_v6186_signal_eval.py` 4 项（钉负结果）。
+
+---
+
 ## v6.158.23 — 政策六槽「字段层」（policy profile 扩展；外部评审 §9.2）
 
 外部评审：完整字段层六槽是 P2；六槽应作为政策类研究协议（profiles/policy.json）

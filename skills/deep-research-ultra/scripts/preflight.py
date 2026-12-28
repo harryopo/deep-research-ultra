@@ -371,6 +371,8 @@ PROVENANCE = {
     "v6.158.22": [SCRIPTS / "tests" / "test_v6183_eight_invariants.py"],
     "v6.158.23": [SCRIPTS / "policy_slots.py",
                   SCRIPTS / "tests" / "test_v6185_policy_slots.py"],
+    "v6.158.24": [SCRIPTS / "provenance_eval.py",
+                  SCRIPTS / "tests" / "test_v6186_signal_eval.py"],
     "v6.158.1": [SCRIPTS.parent / "SKILL.md",
                 SCRIPTS / "tests" / "test_v6162_skillmd_pure.py"],
     "v6.158.0": [SCRIPTS / "provenance.py", SCRIPTS / "attribution.py",

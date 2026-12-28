@@ -1,6 +1,6 @@
 {
   "skill": "deep-research-ultra",
-  "version": "6.158.23",
+  "version": "6.158.24",
   "description": "超级深度调研工具测试集（四阶段 + 四层数据源 + 子Agent并行 + 专家团 + 证据账本与分级 + 执行模型与引擎自检）",
   "last_updated": "2026-12-21",
   "architecture": {
@@ -372,6 +372,11 @@
       "summary": "政策六槽字段层（外部评审 §9.2，policy profile 扩展）：ledger.add_claim(slots=)/add_support(slot=) 落字段 + scripts/policy_slots.py slot_report（supported/unverified/missing/absent + gaps）+ support_report slot_layer + CLI 旗标。",
       "evidence": "tests/test_v6185_policy_slots.py 8 项；相关 142 项通过；全量测试 exit 0；preflight 过。",
       "not_claimed": "不改 grade_claim / validate_report 判据；六槽是 opt-in 的字段层清单，未接进发布门。"
+    },
+    "v6.158.24": {
+      "summary": "provenance_eval --signals 三种候选文本信号（3-gram jaccard / 掩数字骨架 / 共有数字）在 36 对标注集上的离线评估：负结果（改写场景相似度不高于独立采访；模板独立与调查依赖区间重叠）→ 不进 production 判据。",
+      "evidence": "tests/test_v6186_signal_eval.py 4 项；全量测试 exit 0；preflight 过。",
+      "not_claimed": "不改 dependency_relation / grade_claim；不改 recall（0.8333 如实保留）。"
     }
   },
   "evals": [
