@@ -68,7 +68,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
         'skills': ['oss-finder', 'agent-reach', 'last30days', 'sciverse', 'defuddle', 'context7'],
         'envs': ['TAVILY_API_KEY', 'FIRECRAWL_API_KEY', 'GITHUB_TOKEN', 'UNPAYWALL_EMAIL',
                  'CRAWL4AI_URL', 'CRAWL4AI_API_TOKEN', 'OPENALEX_MAILTO',
-                 'GITEE_TOKEN', 'SEARXNG_URL'],
+                 'GITEE_TOKEN', 'SEARXNG_URL', 'EPO_OPS_KEY', 'EPO_OPS_SECRET'],
         'net': ['github.com', 'gitee.com', 'modelscope.cn', 'arxiv.org', 'api.semanticscholar.org',
                 'api.openalex.org', 'app.tavily.com', 'www.firecrawl.dev'],
     },
@@ -79,7 +79,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
 # 出数据的引擎数 ≥3 放行，所以列进可选，别让一次正常调研被单条国内源卡死。
 OPTIONAL_ENVS = {'GITHUB_TOKEN', 'UNPAYWALL_EMAIL', 'CRAWL4AI_URL', 'CRAWL4AI_API_TOKEN',
                  'TAVILY_API_KEY', 'FIRECRAWL_API_KEY', 'OPENALEX_MAILTO',
-                 'GITEE_TOKEN', 'SEARXNG_URL'}
+                 'GITEE_TOKEN', 'SEARXNG_URL', 'EPO_OPS_KEY', 'EPO_OPS_SECRET'}
 
 # 缺失时要说清后果，否则用户只在并发撞限流后才知道有这档配置
 ENV_HINTS = {

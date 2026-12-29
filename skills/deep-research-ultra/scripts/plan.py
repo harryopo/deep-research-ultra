@@ -1006,6 +1006,11 @@ class DataSourceMatcher:
         'citation': ['sciverse', 'paper-search'],
         'arxiv': ['arxiv'],
         'pubmed': ['paper-search'],
+        # 专利（v6.158.28：EPO OPS 官方免费 API；需 EPO_OPS_KEY/SECRET，缺则计划里标明缺配置）
+        '专利': ['epo-ops'],
+        'patent': ['epo-ops'],
+        'patents': ['epo-ops'],
+        '知识产权': ['epo-ops'],
         # 社区
         '社区': ['agent-reach', 'last30days'],
         'community': ['agent-reach', 'last30days'],

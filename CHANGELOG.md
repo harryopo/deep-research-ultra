@@ -5,6 +5,45 @@
 
 ---
 
+## v6.158.28 — 接入 EPO OPS 专利检索引擎（官方免费 REST API，需自有 key）＋ 专利/知网通道实测记录
+
+用户要「连接知网、论文检索、专利检索」。论文检索本来就有多源（openalex/crossref/
+arxiv-fulltext/pubmed/europepmc/semantic-scholar/paper-search 等 8 路）；这一版补专利检索：
+
+- 新增 `engines/patent_engines.py`：`EpoOpsEngine`（引擎名 `epo-ops`，Layer 1，priority 45）
+  - OAuth2 client_credentials（`POST /3.2/auth/accesstoken`，Basic key:secret）+ Bearer 调
+    `GET /3.2/rest-services/published-data/search/biblio?q=<CQL>&Range=1-N`，Accept JSON
+    （BadgerFish：文本在 `$`、属性在 `@xxx`）；token 进程内缓存。
+  - query 可直接写 CQL（`ti=…`/`pa=…`/`ipc=H01M10`/`pd>=2020`），裸词自动包成 `ti="…"`。
+  - 结果链接指向 Google Patents 公开页（国内可打开）；`abstract`/申请人/公开日/同族进 content。
+  - 需 `EPO_OPS_KEY` + `EPO_OPS_SECRET`（https://developers.epo.org 免费注册建 App，
+    OPS 4GB/月免费；测试要求指引带绑卡自查，已写「注册前确认无需绑卡」）。
+- 注册：`research.build_registry()` + `engines/__init__.py` 导出；`probe.PROBE_QUERIES['epo-ops']='ti=battery'`；
+  `probe.CONFIG_GUIDE` 加两个 env 的指引；`env_check.py` full profile 的 envs/OPTIONAL_ENVS 加这两个；
+  `plan.py` KEYWORD_SOURCE_MAP 加 专利/patent/patents/知识产权 → ['epo-ops']。
+- 计数同步：注册表 37 → 38 个数据源（可搜索 32 → 33、probe 26 → 27）；SKILL.md 两处、
+  README 五处、index.html 的 meta 大数字/chips（L1 13 → 14，新增 `epo-ops 专利` key chip）/
+  legend（6 个需配置 / 32 个开箱即用）；README 引擎模块 14 → 15。
+- 边界锚点：research.py 加注册两行后 14 条 PIN_ANCHORS 重定位（fix_pins_generic）。
+- 测试 `tests/test_v6190_epo_ops_engine.py` 7 项：CQL 归一、BadgerFish 解析（含缺号丢弃）、
+  缺 env 不碰网络、认证+检索请求形状与 token 缓存、认证失败回 None、注册表/探针登记。
+- 既有测试同步：`test_v6165` 库存总数 37→38；`test_v66_fixes` 的「缺 TAVILY_API_KEY」用例补
+  `monkeypatch.delenv('TAVILY_API_KEY')`（本机 User 级已配真 key 时会把缺配置那半句 advice 吞掉，
+  导致环境相关的假失败）。
+
+实测记录（2026-12-29，为「知网/专利」通道摸底，不涉及 key）：
+- `ops.epo.org` 本机可达（无 key 回 403，非超时）；本机没有 EPO key，真响应待 key 后 `--probe`。
+- 免 key 的现成路子已实测：Tavily/Firecrawl 带 `include_domains=['patents.google.com']`
+  各回 5 条专利页（CN113690410A / US12249687B2 / WO2023127247A1 / JP2025142617A 等），
+  即现在就能用 `--sources tavily,firecrawl --include-domain patents.google.com` 搜专利。
+- 知网：无公开免费 API；官方是 CNKI AI Link MCP（`mcp.cnki.net/mcp/{serviceCode}`，
+  头 `X-MCP-Key`，需购买资源包或高校图书馆试用 key；公开试用 key 限本校）。本轮未接。
+  Tavily/Firecrawl 带 `include_domains=['cnki.net','cnki.com.cn']` 能回知网期刊门户页
+  （cbpt.cnki.net 期次/目录页，非精确文献检索）。
+- 中国专利公布公告站 epub.cnipa.gov.cn 首页是 2.7KB JS 挑战页（反爬），不爬。
+
+---
+
 ## v6.158.27 — Firecrawl 引擎对齐 firecrawl-mcp 3.x 参数面（借鉴 Firecrawl 端点阶梯）
 
 读 firecrawl/firecrawl 仓库与 firecrawl-build skill（2026-12-29）：它的端点设计是

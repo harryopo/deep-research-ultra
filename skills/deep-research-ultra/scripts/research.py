@@ -98,6 +98,7 @@ def build_registry():
         WebSearchEngine, WebFetchEngine,
         Crawl4aiEngine, LayeredCrawler,
         GiteeEngine, ModelScopeEngine,  # v6.1：国内开源平台
+        EpoOpsEngine,  # v6.158.28：专利检索（EPO OPS）
         DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine,
         BingAcademicHtmlEngine, SearXNGEngine,
     )
@@ -115,6 +116,8 @@ def build_registry():
         CrossrefEngine,
         # Layer 1: 学术全文+引用图谱（v5.1 新增）
         ArxivFulltextEngine, UnpaywallEngine, CitationGraphEngine,
+        # Layer 1: 专利检索（v6.158.28 新增：EPO OPS 官方免费 API，需 key）
+        EpoOpsEngine,
         # Layer 2: Skill
         AgentReachEngine, OssFinderEngine, Last30DaysEngine,
         SciverseEngine, DefuddleEngine, Context7Engine,

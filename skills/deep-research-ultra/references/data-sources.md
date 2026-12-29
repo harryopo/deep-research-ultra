@@ -1,12 +1,12 @@
-# 四层数据源架构明细（36 源；自 SKILL.md 迁出，v6.111）
+# 四层数据源架构明细（38 源；自 SKILL.md 迁出，v6.111）
 
 > 层次划分、各层引擎清单与适用场景。可用性以 `research.py --probe` 实测为准，> 本清单不构成“全部可用”的承诺。
 
-## 四、四层数据源架构（共 37 个数据源：32 个可搜索，26 个支持 --probe 自检，含 5 个 MCP）
+## 四、四层数据源架构（共 38 个数据源：33 个可搜索，27 个支持 --probe 自检，含 5 个 MCP）
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 1: MCP + 学术直连层（13 个引擎）                              │
+│  Layer 1: MCP + 学术直连层（14 个引擎）                              │
 │  ├── Tavily MCP          AI 搜索 + extract + map + crawl            │
 │  ├── Firecrawl MCP       搜索 + scrape + crawl + browser 自动化     │
 │  ├── open-websearch MCP  免费、无 Key、Bing/百度/CSDN/掘金等        │
@@ -19,7 +19,8 @@
 │  ├── Crossref            DOI 注册元数据 + 出版方落地页（无 Key）      │
 │  ├── arXiv Fulltext      检索回元数据，全文按编号另取（见 6.1）       │
 │  ├── Unpaywall           DOI→合法 OA PDF                             │
-│  └── S2 Citation Graph   引用图谱 + intents + influential            │
+│  ├── S2 Citation Graph   引用图谱 + intents + influential            │
+│  └── EPO OPS             专利检索（官方免费 API，需 EPO_OPS_KEY/SECRET）│
 ├─────────────────────────────────────────────────────────────────────┤
 │  Layer 2: 全局 Skill + GitHub 深搜 + 国内源层（16 个引擎）           │
 │  ├── agent-reach         13 平台社交（X/Reddit/HN/B站/知乎...）     │
@@ -72,6 +73,7 @@
 | 查询类型 | 关键词特征 | 推荐引擎链 |
 |---------|----------|-----------|
 | **学术论文** | paper/research/论文/arxiv/doi | arxiv, paper-search, openalex, semantic-scholar, crossref, pubmed, europepmc, **baidu-xueshu** |
+| **专利检索** | 专利/patent/知识产权 | epo-ops（需 EPO_OPS_KEY/SECRET）；免 key 替代：tavily/firecrawl 带 --include-domain patents.google.com |
 | **开源项目** | github/open source/开源/npm/**skill**/**mcp** | **github-deep-search**, **github-code-search**, **skill-market**（skills.sh/smithery 市场）, **oss-registry**（npm/crates/GitLab）, oss-finder, gitee, tavily, open-websearch |
 | **社区口碑** | reddit/评价/口碑/知乎 | agent-reach, last30days, tavily, **sogou-zhihu**, **baidu-serp** |
 | **技术文档** | docs/文档/api/tutorial | context7, defuddle, firecrawl |

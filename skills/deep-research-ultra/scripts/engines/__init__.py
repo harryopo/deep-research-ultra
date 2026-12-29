@@ -55,6 +55,7 @@ from .cn_sources import (
 from .builtin import WebSearchEngine, WebFetchEngine
 from .crawl4ai_engine import Crawl4aiEngine, LayeredCrawler
 from .platform_engines import GiteeEngine, ModelScopeEngine  # v6.1：国内开源平台
+from .patent_engines import EpoOpsEngine  # v6.158.28：专利检索（EPO OPS 官方免费 API）
 from .fallback import (DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine,
                        BingAcademicHtmlEngine, SearXNGEngine)
 
@@ -87,6 +88,8 @@ __all__ = [
     "Crawl4aiEngine", "LayeredCrawler",
     # Layer 2: 国内开源平台（v6.1 新增）
     "GiteeEngine", "ModelScopeEngine",
+    # Layer 1: 专利（v6.158.28 新增）
+    "EpoOpsEngine",
     # Layer 4: 降级
     "DuckDuckGoEngine", "BaiduHtmlEngine", "BingHtmlEngine",
     "BingAcademicHtmlEngine",   # v6.145：本机唯一尊重整条查询的免 key 通道

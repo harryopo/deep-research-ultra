@@ -723,6 +723,9 @@ class TestSourceGateSufficiency:
     def test_service_gap_advice_follows_the_actual_reason(self, monkeypatch):
         """指引按 note 说的原因给，不按层号猜：同层既有 MCP 源也有直连 HTTP 源。"""
         from probe import source_gate
+        # 这台机器可能已在用户环境里配了真实 key；本条模拟的是「缺 key」场景，
+        # 先把 TAVILY_API_KEY 摘掉，否则 _advice_for 会跳过缺配置那半句。
+        monkeypatch.delenv('TAVILY_API_KEY', raising=False)
         g = source_gate([
             _rep('open-websearch', 'failed', 1, note='依赖/服务未就绪',
                  caps=['search'], kind='mcp'),
