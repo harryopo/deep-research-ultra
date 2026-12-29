@@ -524,7 +524,7 @@ CONFIG_GUIDE: Dict[str, str] = {
     'TAVILY_API_KEY': 'https://app.tavily.com 申请（1000 次/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）',
     'FIRECRAWL_API_KEY': 'https://www.firecrawl.dev 申请（1,000 credits/月免费，无需绑卡）',
     'EPO_OPS_KEY': 'developers.epo.org 免费注册 → 建 App 拿 Consumer Key'
-                   '（EPO OPS 官方专利检索 API，4GB/月免费；注册前确认无需绑卡；配套设 EPO_OPS_SECRET）',
+                   '（EPO OPS 官方专利检索 API，非付费档 4GB/周免费；注册前确认无需绑卡；配套设 EPO_OPS_SECRET）',
     'EPO_OPS_SECRET': '同 EPO_OPS_KEY：developers.epo.org 建 App 时生成的 Consumer Secret',
     'CRAWL4AI_URL': '本地起服务后设为 http://localhost:11235',
     'CRAWL4AI_API_TOKEN': '仅当自建 Crawl4AI 服务设了鉴权时才需要（Docker 部署时自定义的 '

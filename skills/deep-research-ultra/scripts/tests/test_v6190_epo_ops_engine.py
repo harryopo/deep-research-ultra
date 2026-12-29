@@ -69,6 +69,12 @@ def test_normalize_cql_wraps_keywords_and_keeps_cql():
     assert normalize_cql("ti=battery") == "ti=battery"
     assert normalize_cql("ipc=H01M10 and pd>=2020") == "ipc=H01M10 and pd>=2020"
     assert normalize_cql('  pa="Siemens AG" ') == 'pa="Siemens AG"'
+    # 带括号 / 前置布尔 / ta 等索引字段也是合法 CQL，不能被包成标题短语
+    assert normalize_cql("(ti=battery) and pa=Siemens") == "(ti=battery) and pa=Siemens"
+    assert normalize_cql("not ti=battery") == "not ti=battery"
+    assert normalize_cql("ta=battery") == "ta=battery"
+    # 普通英文短语里出现 and 不算 CQL
+    assert normalize_cql("research and development") == 'ti="research and development"'
 
 
 def test_parse_ops_search_extracts_fields():
@@ -157,3 +163,10 @@ def test_registered_and_probeable():
     eng = reg.get("epo-ops")
     assert eng is not None and "search" in eng.metadata.capabilities
     assert probe.PROBE_QUERIES.get("epo-ops") == "ti=battery"
+
+
+def test_setup_engines_script_lists_epo_keys():
+    """一键体检脚本不能让新引擎的必需配置在清单里缺席（v6.158.29 修补）。"""
+    ps1 = (SCRIPTS / "setup-engines.ps1").read_text(encoding="utf-8")
+    assert "EPO_OPS_KEY" in ps1 and "EPO_OPS_SECRET" in ps1
+    assert "4GB/周" in ps1 and "4GB/月" not in ps1

@@ -9,8 +9,8 @@ EpoOpsEngine: 欧洲专利局 OPS 官方免费 REST API（全球专利著录项�
         POST https://ops.epo.org/3.2/auth/accesstoken  (grant_type=client_credentials)
 - 检索：GET  https://ops.epo.org/3.2/rest-services/published-data/search/biblio
         ?q=<CQL>&Range=1-N    Accept: application/json（BadgerFish 约定）
-- CQL 示例：ti=solid state battery / pa=Siemens / ipc=H01M10 / pd>=2020
-- 配额：OPS 公平使用 4GB/月（免费）
+- CQL 示例：ti="solid state battery" / pa=Siemens / ipc=H01M10 / pd>=2020
+- 配额：OPS 非付费档公平使用 4GB/周（免费，官方页面口径）
 - 实测（2026-12-29）：ops.epo.org 本机可达（无 key 回 403）；本机没有 EPO key，
   响应解析用离线样例 + 假传输层钉住，真响应待用户拿到 key 后 --probe 实测。
 
@@ -45,11 +45,11 @@ OPS_SEARCH_URL = "https://ops.epo.org/3.2/rest-services/published-data/search/bi
 # (key, secret) -> (access_token, expires_at_epoch)
 _TOKEN_CACHE: Dict[Tuple[str, str], Tuple[str, float]] = {}
 
-# 认得出来的 CQL 字段前缀（有这些就别再包 ti="…"）
-_CQL_PREFIX = re.compile(
-    r"^\s*(?:ti|ab|cl|pa|in|pn|ap|pr|pd|ipc|cpc|ct|ctr|ag|ec|ic|st|ti\.|ab\.)\b\s*(?:=|>=|<=|>|<)",
-    re.IGNORECASE,
-)
+# 认得出的 CQL 字段前缀（任意位置出现「字段 比较符」即视为 CQL：
+# 行首、带括号/布尔前置的 `(ti=battery) and pa=Siemens`、`not ti=battery` 都算）
+_CQL_FIELDS = (r"(?:ti|ab|ta|cl|pa|in|pn|an|ap|pr|pd|ad|ipc|cpc|"
+               r"ct|ctr|ag|ec|ic|st)")
+_CQL_EXPR = re.compile(r"\b" + _CQL_FIELDS + r"\b\s*(?:=|>=|<=|>|<)", re.IGNORECASE)
 
 
 def _as_list(v: Any) -> List[Any]:
@@ -88,11 +88,16 @@ def _node_text(node: Any) -> str:
 
 
 def normalize_cql(query: str) -> str:
-    """自然语言/关键词 → OPS CQL：已是 CQL 的原样用，否则包成 ti="…"。"""
+    """自然语言/关键词 → OPS CQL：已是 CQL 的原样用，否则包成 ti="…"。
+
+    判定看**整条查询**里有没有「字段 比较符」：行首 `ti=…`、带括号前置的
+    `(ti=battery) and pa=Siemens`、`not ti=battery` 都原样透传；纯关键词
+    （含带 and 的普通英文短语）仍包成标题短语查询。
+    """
     q = str(query or "").strip()
     if not q:
         return ""
-    if _CQL_PREFIX.match(q):
+    if _CQL_EXPR.search(q):
         return q
     return 'ti="%s"' % q.replace('"', " ")
 
@@ -244,8 +249,8 @@ class EpoOpsEngine(SearchEngine):
     能力：search, patent
     需要：EPO_OPS_KEY + EPO_OPS_SECRET（https://developers.epo.org 免费注册建 App）
     国内可用：端点可达（2026-12-29 无 key 实测 403，非超时）；需自有 key
-    配额：OPS 公平使用 4GB/月
-    用法提示：query 可直接写 CQL（如 ti=solid battery and pa=Samsung、ipc=H01M10），
+    配额：OPS 非付费档公平使用 4GB/周（官方页面口径）
+    用法提示：query 可直接写 CQL（如 ti="solid state battery" and pa=Samsung、ipc=H01M10），
               也可写关键词（自动包成 ti="…"）。结果链接指向 Google Patents 公开页。
     """
 

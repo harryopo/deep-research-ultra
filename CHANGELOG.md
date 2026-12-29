@@ -5,6 +5,20 @@
 
 ---
 
+## v6.158.29 — 专家视角复核 v6.158.28：修 3 个 P3（一键体检漏 key / CQL 归一过窄 / 配额与示例口径）
+
+- `setup-engines.ps1`：`$keySpecs` 补 `EPO_OPS_KEY` / `EPO_OPS_SECRET`（可选档，developers.epo.org、
+  非付费档 4GB/周、无需绑卡）+ 手工清单补注册提示；否则一键体检对新引擎的必需配置完全失明。
+- `patent_engines.normalize_cql`：CQL 判定从「行首白名单 index」放宽到「整条查询任意位置出现
+  字段+比较符」，覆盖 `(ti=battery) and pa=Siemens`、`not ti=battery`、`ta=…` 等合法 CQL
+  （旧判定会把它们误包成 `ti="…"` 导致 0 命中）；纯关键词（含带 and 的普通英文短语）仍包标题短语。
+- 口径修正：OPS 非付费档配额 4GB/月 → **4GB/周**（官方 epo.org 页面口径；docstring / CONFIG_GUIDE /
+  CHANGELOG v6.158.28 同步改）；CQL 示例多词加引号 `ti="solid state battery"`。
+- `tests/test_v6190_epo_ops_engine.py` 7 → 8 项：normalize_cql 补括号/布尔/ta/普通短语断言；
+  新增 setup-engines 脚本含 EPO 两 key + 4GB/周 的回归守卫。
+
+---
+
 ## v6.158.28 — 接入 EPO OPS 专利检索引擎（官方免费 REST API，需自有 key）＋ 专利/知网通道实测记录
 
 用户要「连接知网、论文检索、专利检索」。论文检索本来就有多源（openalex/crossref/
@@ -17,7 +31,7 @@ arxiv-fulltext/pubmed/europepmc/semantic-scholar/paper-search 等 8 路）；这
   - query 可直接写 CQL（`ti=…`/`pa=…`/`ipc=H01M10`/`pd>=2020`），裸词自动包成 `ti="…"`。
   - 结果链接指向 Google Patents 公开页（国内可打开）；`abstract`/申请人/公开日/同族进 content。
   - 需 `EPO_OPS_KEY` + `EPO_OPS_SECRET`（https://developers.epo.org 免费注册建 App，
-    OPS 4GB/月免费；测试要求指引带绑卡自查，已写「注册前确认无需绑卡」）。
+    OPS 4GB/周免费；测试要求指引带绑卡自查，已写「注册前确认无需绑卡」）。
 - 注册：`research.build_registry()` + `engines/__init__.py` 导出；`probe.PROBE_QUERIES['epo-ops']='ti=battery'`；
   `probe.CONFIG_GUIDE` 加两个 env 的指引；`env_check.py` full profile 的 envs/OPTIONAL_ENVS 加这两个；
   `plan.py` KEYWORD_SOURCE_MAP 加 专利/patent/patents/知识产权 → ['epo-ops']。

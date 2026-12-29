@@ -137,6 +137,8 @@ Write-Host '[2/5] API key（只看有没有设置，不打印值）' -Foreground
 $keySpecs = @(
     @{Name = 'TAVILY_API_KEY'; Req = $false; Why = 'Tavily 搜索（免费 1,000 credits/月，无需绑卡）'; Where = 'https://app.tavily.com'},
     @{Name = 'FIRECRAWL_API_KEY'; Req = $false; Why = 'Firecrawl 搜索+抓取（免费 1,000 credits/月，无需绑卡）'; Where = 'https://www.firecrawl.dev'},
+    @{Name = 'EPO_OPS_KEY'; Req = $false; Why = 'EPO OPS 专利检索（免费非付费档 4GB/周，无需绑卡）'; Where = 'https://developers.epo.org'},
+    @{Name = 'EPO_OPS_SECRET'; Req = $false; Why = 'EPO OPS 专利检索（建 App 时的 Consumer Secret）'; Where = 'https://developers.epo.org'},
     @{Name = 'SCIVERSE_API_TOKEN'; Req = $false; Why = 'sciverse 学术检索 token'; Where = 'https://sciverse.space'},
     @{Name = 'S2_API_KEY'; Req = $false; Why = 'Semantic Scholar key（消 429 限流）'; Where = 'https://www.semanticscholar.org/product/api'},
     @{Name = 'GITHUB_TOKEN'; Req = $true; Why = 'GitHub 深搜/代码搜索（匿名 60 次/时）'; Where = 'https://github.com/settings/tokens'},
@@ -267,6 +269,7 @@ $manual = New-Object System.Collections.Generic.List[string]
 if ($missingKeys -contains 'GITHUB_TOKEN') { $manual.Add('设 GITHUB_TOKEN（必需，https://github.com/settings/tokens）') }
 if (-not (Have-Key 'TAVILY_API_KEY')) { $manual.Add('注册 Tavily：https://app.tavily.com（免费 1,000 credits/月，无需绑卡），设 TAVILY_API_KEY') }
 if (-not (Have-Key 'FIRECRAWL_API_KEY')) { $manual.Add('注册 Firecrawl：https://www.firecrawl.dev（免费 1,000 credits/月，无需绑卡），设 FIRECRAWL_API_KEY') }
+if (-not (Have-Key 'EPO_OPS_KEY')) { $manual.Add('注册 EPO OPS 专利检索：https://developers.epo.org（免费非付费档 4GB/周，无需绑卡；需人工审批），建 App 后设 EPO_OPS_KEY 与 EPO_OPS_SECRET') }
 if (-not (Have-Key 'SCIVERSE_API_TOKEN')) { $manual.Add('拿 SCIVERSE_API_TOKEN（https://sciverse.space）——sciverse skill 才可用') }
 if ($missingSkills.Count) { $manual.Add('缺 skill：' + ($missingSkills -join '、') + '（当前未发现，需另行安装）') }
 
