@@ -5,6 +5,25 @@
 
 ---
 
+## v6.158.25 — 启动前把 Agent 侧 skill 引擎「装没装」查清楚（--probe 盘点 + plan-only 分因）
+
+实测缺陷（2026-12-29）：`--probe` 只列 28 个脚本层能探的引擎，6 个 skill 引擎
+（context7/oss-finder/sciverse/agent-reach/defuddle/last30days，实际全装在
+`~/.agents/skills`，属其它 agent 共享目录）与 websearch/webfetch 根本不出现；
+`--plan-only` 又把被摘掉的它们和真缺 key 的 tavily 统称「这些引擎配置没就绪」
+——把「已安装、只是脚本派不了」误报成「没就绪」。
+
+- `probe.agent_engine_inventory(engines)`：逐个核查 Agent 侧引擎——skill 引擎按
+  `skill_install_path()` 磁盘事实给 installed + 路径；宿主内置工具如实标 None（不猜）。
+- `--probe` 尾部新增「🤖 Agent 侧引擎」清单：6 个 skill 的安装路径逐条列出，
+  未配置的非探针引擎（crawl4ai 缺 CRAWL4AI_URL）也点名。
+- `probe_engine()` 的 agent_only note 对 skill 引擎带「已安装（路径）/ 未安装」。
+- `--plan-only` 摘掉提示改为逐条分因：缺配置（点名变量）/ skill 已安装（路径，
+  只能 Agent 亲自调）/ skill 未安装 / 宿主内置。
+- `tests/test_v6187_skill_inventory.py` 6 项。
+
+---
+
 ## v6.158.24 — 三种改写信号的离线评估（负结果：没有增量价值，不进判据）
 
 外部评审 §11：「是否真的需要支持句匹配 / 骨架指纹 / 实体新颖度 —— 这些能力都必须

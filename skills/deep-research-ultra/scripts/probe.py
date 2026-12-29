@@ -186,6 +186,46 @@ def agent_invoked(engine) -> bool:
     return any(m in (type(engine).__module__ or '') for m in AGENT_ONLY_MODULES)
 
 
+def agent_engine_inventory(engines: List[Any]) -> List[Dict[str, Any]]:
+    """把「只有 Agent 亲自调才拿得到数据」的引擎逐个对盘：装了没有、装在哪。
+
+    v6.158.25：旧行为里 --probe 只列 probeable_engines（脚本层能出数据那批），
+    skill 引擎（context7/oss-finder/sciverse/agent-reach/defuddle/last30days）与
+    内置 WebSearch/WebFetch 根本不出现；--plan-only 又把被摘掉的它们统称
+    「配置没就绪」。实测 6 个 skill 全装在 ~/.agents/skills（其它 agent 的共享
+    skill 目录），却被一句「配置没就绪」误报成没装。
+
+    这里只做磁盘事实核查（skill_install_path 找到 SKILL.md 才算装），不猜、不断言：
+      - skill 引擎：installed True/False + path
+      - 宿主内置引擎：installed None（脚本层没有可查的安装物，取决于宿主）
+    """
+    rows: List[Dict[str, Any]] = []
+    for engine in engines:
+        if not agent_invoked(engine):
+            continue
+        name = engine.get_name()
+        module = type(engine).__module__ or ''
+        row: Dict[str, Any] = {'engine': name, 'kind': 'builtin', 'installed': None,
+                               'path': '', 'note': ''}
+        if 'skill_engines' in module:
+            row['kind'] = 'skill'
+            try:
+                from engines.skill_engines import skill_install_path
+                path = skill_install_path(name)
+            except Exception:
+                path = None
+            row['installed'] = path is not None
+            row['path'] = str(path) if path else ''
+            row['note'] = (
+                f'skill 已安装：{path}（脚本层探不到，需 Agent 亲自调用）' if path
+                else 'skill 未安装（.agents/.claude/.trae-cn/.qoder 等 skill 目录都没找到）')
+        else:
+            row['note'] = ('宿主内置工具（如 WebSearch/WebFetch）：脚本层探不到，'
+                           '是否有此工具取决于宿主')
+        rows.append(row)
+    return rows
+
+
 def _reset_http_error() -> None:
     """每个引擎开探前清台：LAST_HTTP_ERROR 是模块全局，不清就会把上一个引擎的
     429/406 安到下一个（实测 oss-finder 被报成 HTTP 429 rate limited）。"""
@@ -217,9 +257,17 @@ def probe_engine(engine, query: str = '', max_results: int = 3) -> Dict[str, Any
                 **_meta_fields(engine)}
 
     if agent_invoked(engine):
+        note = '脚本层取不到数据：只有 Agent 亲自调用对应工具才有结果'
+        if 'skill_engines' in (type(engine).__module__ or ''):
+            try:
+                from engines.skill_engines import skill_install_path
+                _p = skill_install_path(name)
+            except Exception:
+                _p = None
+            note = (f'skill 已安装（{_p}）→ 只能由 Agent 亲自调用，脚本层不出数据' if _p
+                    else 'skill 未安装（.agents/.claude 等 skill 目录未找到）→ 先装 skill')
         return {'engine': name, 'status': STATUS_AGENT_ONLY, 'count': 0,
-                'note': '脚本层取不到数据：只有 Agent 亲自调用对应工具才有结果',
-                **_meta_fields(engine)}
+                'note': note, **_meta_fields(engine)}
 
     missing = missing_required_config(meta)
     if missing:

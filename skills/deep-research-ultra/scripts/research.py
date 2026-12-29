@@ -544,6 +544,32 @@ def cmd_probe(registry, args):
     print(f"功能正常 {counts.get(STATUS_OK, 0)} ｜ 0 结果 {counts.get(STATUS_EMPTY, 0)} ｜ "
           f"不可用 {counts.get(STATUS_FAILED, 0)} ｜ 跳过 {counts.get(STATUS_SKIPPED, 0)}"
           f" ｜ 🤖 需 Agent 调用 {counts.get(STATUS_AGENT_ONLY, 0)}")
+
+    # v6.158.25：Agent 侧引擎（skill 封装 / 宿主内置）也要在启动前查一遍「装没装」。
+    # 旧版 --probe 只列脚本层能探的那批，--plan-only 又把被摘掉的 skill 引擎统称
+    # 「配置没就绪」——实测 6 个 skill 全装在 ~/.agents/skills（其它 agent 共享目录）
+    # 却被误报成没装。这里只念磁盘事实（skill_install_path 找到 SKILL.md 才算装）。
+    from probe import agent_engine_inventory
+    from engines.base import missing_required_config
+    _inv = agent_engine_inventory(registry.get_all())
+    if _inv:
+        print("-" * 72)
+        print("🤖 Agent 侧引擎（脚本层探不到；这里只查「装没装」，不等于「今天能出数据」）：")
+        for _row in _inv:
+            if _row['kind'] == 'skill':
+                _mark = '✅' if _row['installed'] else '❌'
+                print(f"  {_mark} {_row['engine']:<16} {_row['note']}")
+            else:
+                print(f"  🤖 {_row['engine']:<16} {_row['note']}")
+    _inv_names = {r['engine'] for r in _inv}
+    _probeable_names = {e.get_name() for e in probeable_engines(registry.get_all())}
+    for _e in registry.get_all():
+        if _e.get_name() in _probeable_names or _e.get_name() in _inv_names:
+            continue
+        _miss = missing_required_config(_e.metadata)
+        _why = (f"未配置：缺 {'、'.join(_miss)}" if _miss
+                else '未进探针（非搜索类或未登记探针）')
+        print(f"  ⏭  {_e.get_name():<16} {_why}")
     judged = [r for r in reports
               if r['status'] not in (STATUS_AGENT_ONLY, STATUS_SKIPPED)]
     if not counts.get(STATUS_OK) and not judged:
@@ -598,6 +624,44 @@ def cmd_probe(registry, args):
 # 命令：--plan-only
 # ============================================================
 
+def _explain_dropped(registry, dropped):
+    """逐条说清「为什么被摘掉」——别再一句「配置没就绪」把 skill 已装/缺 key 混成同一个。
+
+    v6.158.25：实测 --plan-only 把 context7/oss-finder/sciverse（已装在
+    ~/.agents/skills、只是脚本层派不了）与 tavily（真缺 TAVILY_API_KEY）统称
+    「这些引擎配置没就绪」。两种原因要分开说，且 skill 引擎要先查磁盘再下结论。
+    """
+    from engines.base import missing_required_config
+    from probe import agent_invoked as _agent_invoked
+    lines = []
+    for name in dropped:
+        eng = registry.get(name)
+        if eng is None:
+            lines.append(f'      - {name}: 不在注册表里')
+            continue
+        mod = type(eng).__module__ or ''
+        if _agent_invoked(eng):
+            if 'skill_engines' in mod:
+                try:
+                    from engines.skill_engines import skill_install_path
+                    path = skill_install_path(name)
+                except Exception:
+                    path = None
+                if path:
+                    lines.append(f'      - {name}: skill 已安装（{path}）→ 只能由 Agent 亲自调用，脚本派不了')
+                else:
+                    lines.append(f'      - {name}: skill 未安装（.agents/.claude/.trae-cn/.qoder 等 skill 目录都没找到）→ 装好才能由 Agent 亲自调用')
+            else:
+                lines.append(f'      - {name}: 宿主内置工具（脚本层探不到）→ 只能由 Agent 亲自调用')
+            continue
+        miss = missing_required_config(eng.metadata)
+        if miss:
+            lines.append(f'      - {name}: 缺配置 {"、".join(miss)}（跑 --probe 看申请指引）')
+        else:
+            lines.append(f'      - {name}: 脚本侧目前不可用（--probe 有具体原因）')
+    return lines
+
+
 def cmd_plan_only(args, registry):
     """仅生成 MECE 计划（v6.0：含多视角 + 待确认清单）"""
     from plan import PlanGenerator, IssueTree
@@ -628,9 +692,11 @@ def cmd_plan_only(args, registry):
     _cfg -= {e.get_name() for e in registry.get_all() if _agent_invoked(e)}
     dropped, emptied = prune_unconfigured_sources(plan, _cfg)
     if dropped:
-        print(f"   ⛔ 计划里已摘掉 {', '.join(dropped)}：这些引擎配置没就绪，"
-              f"照原样派子 Agent 会一路回 0 条（缺的变量 --probe 按引擎逐条打印去哪申请）",
+        print(f"   ⛔ 计划里已摘掉 {len(dropped)} 个脚本侧不能直接派发的数据源："
+              f"{', '.join(dropped)}（脚本派单 ≠ Agent 亲自调，原因逐条看）",
               file=sys.stderr)
+        for _ln in _explain_dropped(registry, dropped):
+            print(_ln, file=sys.stderr)
     if emptied:
         print(f"   ⚠️ 摘完之后没有数据源剩下的子问题：{', '.join(emptied)}——"
               f"派单前先给它们改配引擎或补 key，别空着派出去", file=sys.stderr)

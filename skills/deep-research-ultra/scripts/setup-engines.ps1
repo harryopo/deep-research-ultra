@@ -57,7 +57,17 @@ function Resolve-PythonExe {
 }
 
 function Have-Key([string]$name) {
-    return -not [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))
+    if (-not [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) { return $true }
+    if (-not [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name, 'User'))) { return $true }
+    return -not [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name, 'Machine'))
+}
+
+function Import-UserEnv([string]$name) {
+    # 把 User 级环境变量搬进当前进程——setx 之后新开的终端才有，当前进程读不到。
+    if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) {
+        $u = [Environment]::GetEnvironmentVariable($name, 'User')
+        if (-not [string]::IsNullOrWhiteSpace($u)) { Set-Item -Path "Env:$name" -Value $u }
+    }
 }
 
 function Find-Skill([string]$name) {
@@ -125,6 +135,7 @@ $keySpecs = @(
     @{Name = 'UNPAYWALL_EMAIL'; Req = $false; Why = 'Unpaywall 开放获取全文'; Where = '填你的邮箱'}
 )
 $missingKeys = @()
+foreach ($k in $keySpecs) { Import-UserEnv $k.Name }
 foreach ($k in $keySpecs) {
     $ok = Have-Key $k.Name
     if ($ok) {
