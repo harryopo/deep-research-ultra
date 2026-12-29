@@ -311,9 +311,15 @@ class FirecrawlMcpEngine(SearchEngine):
     """
     Firecrawl MCP 引擎
 
-    能力：search / scrape / crawl / map / browser
-    需要：FIRECRAWL_API_KEY（500 credits/月免费）
+    能力：search / scrape / crawl / map / domain_filter
+    需要：FIRECRAWL_API_KEY（免费 1,000 credits/月，无需绑卡；无 key 的 keyless 模式也有限额）
     国内可用：✅（远程服务）
+
+    v6.158.27：对齐 firecrawl-mcp 3.x 参数面（2026-12-29 实测 schema）——
+    search 支持 includeDomains/excludeDomains/tbs/sources/categories/highlights/scrapeOptions；
+    scrape 支持 onlyMainContent/waitFor/actions/maxAge；crawl 支持 includePaths/
+    excludePaths/maxDiscoveryDepth/sitemap；新增 map()（站点 URL 发现，可带 search 词
+    按相关性排序——借鉴 Firecrawl「按需升一级端点」的用法）。
     """
 
     TOOL_SEARCH = "firecrawl_search"
@@ -329,13 +335,13 @@ class FirecrawlMcpEngine(SearchEngine):
         return EngineMetadata(
             name="firecrawl",
             layer=1,
-            description="Firecrawl 搜索 + 抓取 + 浏览器自动化（500 credits/月免费）",
+            description="Firecrawl 搜索 + 抓取 + 浏览器自动化（1,000 credits/月免费，无需绑卡）",
             requires_config=True,
             config_keys=["FIRECRAWL_API_KEY"],
             is_async_supported=True,
             is_china_friendly=True,
             priority=20,
-            capabilities=["search", "extract", "crawl"],
+            capabilities=["search", "extract", "crawl", "map", "domain_filter"],
         )
 
     def is_available(self) -> bool:
@@ -349,12 +355,24 @@ class FirecrawlMcpEngine(SearchEngine):
             query: 搜索关键词
             max_results: 最大结果数
             **kwargs:
-                search_options: 搜索选项字典
+                include_domains / exclude_domains: 域名黑白名单（→ includeDomains/excludeDomains）
+                tbs: 时间过滤（如 'qdr:d' / 'qdr:w' / 'qdr:m'）
+                sources: 搜索源列表（如 ['web']）
+                categories: 类别（如 ['research'] / ['developer']）
+                highlights: 每条结果只要相关段落（省 token）
+                scrape_options: 同调用抓全文（scrapeOptions，按 scrape 计费）
+                search_options: 旧参数兼容（searchOptions）
         """
-        arguments = {
-            "query": query,
-            "limit": max_results,
-        }
+        arguments: Dict[str, Any] = {"query": query, "limit": max_results}
+        if kwargs.get("include_domains"):
+            arguments["includeDomains"] = list(kwargs["include_domains"])
+        if kwargs.get("exclude_domains"):
+            arguments["excludeDomains"] = list(kwargs["exclude_domains"])
+        for key in ("tbs", "sources", "categories", "highlights", "filter", "location"):
+            if kwargs.get(key) not in (None, "", [], {}):
+                arguments[key] = kwargs[key]
+        if kwargs.get("scrape_options"):
+            arguments["scrapeOptions"] = kwargs["scrape_options"]
         if "search_options" in kwargs:
             arguments["searchOptions"] = kwargs["search_options"]
 
@@ -366,11 +384,20 @@ class FirecrawlMcpEngine(SearchEngine):
         return [_build_search_result(item, "firecrawl", "firecrawl") for item in items if item.get('url') or item.get('title')]
 
     def extract(self, url: str, **kwargs) -> Optional[str]:
-        """Firecrawl 单页抓取"""
-        result = _call_mcp_tool_compat(self._client, self.TOOL_SCRAPE, {
+        """Firecrawl 单页抓取（scrape）"""
+        arguments: Dict[str, Any] = {
             "url": url,
             "formats": kwargs.get("formats", ["markdown"]),
-        })
+        }
+        for src_key, dst_key in (("only_main_content", "onlyMainContent"),
+                                 ("wait_for", "waitFor"),
+                                 ("actions", "actions"),
+                                 ("max_age", "maxAge"),
+                                 ("include_tags", "includeTags"),
+                                 ("exclude_tags", "excludeTags")):
+            if kwargs.get(src_key) is not None:
+                arguments[dst_key] = kwargs[src_key]
+        result = _call_mcp_tool_compat(self._client, self.TOOL_SCRAPE, arguments)
         items = _parse_mcp_result(result)
         if not items:
             return None
@@ -380,13 +407,47 @@ class FirecrawlMcpEngine(SearchEngine):
                 return content
         return None
 
+    def map(self, url: str, search: str = '', limit: int = 100, **kwargs) -> Optional[List[str]]:
+        """Firecrawl 站点地图：返回去重 URL 列表（search 参数按相关性排序）。"""
+        arguments: Dict[str, Any] = {"url": url, "limit": limit}
+        if search:
+            arguments["search"] = search
+        for src_key, dst_key in (("include_subdomains", "includeSubdomains"),
+                                 ("ignore_query_parameters", "ignoreQueryParameters"),
+                                 ("sitemap", "sitemap")):
+            if kwargs.get(src_key) is not None:
+                arguments[dst_key] = kwargs[src_key]
+        result = _call_mcp_tool_compat(self._client, self.TOOL_MAP, arguments)
+        if result is None:
+            return None
+        raw = []
+        for it in _parse_mcp_result(result):
+            links = it.get("links")
+            if isinstance(links, list):
+                for x in links:                     # 实测 links 是 [{url,title,description}]
+                    if isinstance(x, str):
+                        raw.append(x)
+                    elif isinstance(x, dict) and x.get("url"):
+                        raw.append(str(x["url"]))
+            if it.get("url"):
+                raw.append(str(it["url"]))
+        seen: set = set()
+        return [u for u in raw if not (u in seen or seen.add(u))]
+
     def crawl(self, url: str, max_pages: int = 10, **kwargs) -> Optional[List[SearchResult]]:
         """Firecrawl 网站爬取"""
-        result = _call_mcp_tool_compat(self._client, self.TOOL_CRAWL, {
-            "url": url,
-            "limit": max_pages,
-            "crawlerOptions": kwargs.get("crawler_options", {}),
-        })
+        arguments: Dict[str, Any] = {"url": url, "limit": max_pages}
+        if kwargs.get("include_paths"):
+            arguments["includePaths"] = list(kwargs["include_paths"])
+        if kwargs.get("exclude_paths"):
+            arguments["excludePaths"] = list(kwargs["exclude_paths"])
+        if kwargs.get("max_depth") is not None:
+            arguments["maxDiscoveryDepth"] = kwargs["max_depth"]
+        if kwargs.get("sitemap") is not None:
+            arguments["sitemap"] = kwargs["sitemap"]
+        if kwargs.get("crawler_options"):
+            arguments["crawlerOptions"] = kwargs["crawler_options"]
+        result = _call_mcp_tool_compat(self._client, self.TOOL_CRAWL, arguments)
         items = _parse_mcp_result(result)
         return [_build_search_result(item, "firecrawl", "firecrawl-crawl") for item in items if item.get('url')]
 

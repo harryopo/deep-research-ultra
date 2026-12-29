@@ -5,6 +5,26 @@
 
 ---
 
+## v6.158.27 — Firecrawl 引擎对齐 firecrawl-mcp 3.x 参数面（借鉴 Firecrawl 端点阶梯）
+
+读 firecrawl/firecrawl 仓库与 firecrawl-build skill（2026-12-29）：它的端点设计是
+「/scrape（已有 URL）→ /search（从查询发现源）→ /map（站点结构）→ /crawl → /interact
+→ /agent → /research」，按需升一级、能用窄端点不用宽端点。对照我们 Firecrawl 引擎
+（只传 query+limit、没有 map()），补齐可用参数面（schema 来自实测 list_tools）：
+
+- `FirecrawlMcpEngine.search`：新增 includeDomains/excludeDomains（并把 capability 加上
+  `domain_filter`，`--include-domain/--exclude-domain` 现在也作用于 firecrawl）、
+  tbs / sources / categories / highlights / filter / location / scrapeOptions。
+- `FirecrawlMcpEngine.extract`：透传 onlyMainContent / waitFor / actions / maxAge /
+  includeTags / excludeTags。
+- `FirecrawlMcpEngine.crawl`：透传 includePaths / excludePaths / maxDiscoveryDepth / sitemap。
+- 新增 `FirecrawlMcpEngine.map(url, search='', limit=100)`（/map 的 search 词按相关性排序，
+  实测返回 5 条；links 是 [{url,title,description}]，解析兼容纯字符串），capabilities 加 `map`。
+- probe.py 的 FIRECRAWL 文案：500 credits → 1,000 credits/月、无需绑卡（与官网一致）。
+- `tests/test_v6189_firecrawl_params.py` 6 项；实测 includeDomains+tbs 搜索 3 条、map 5 条。
+
+---
+
 ## v6.158.26 — 接上真 key 后打通 tavily-mcp 0.2.x / firecrawl-mcp 3.x 的工具名与返回格式
 
 实测（2026-12-29 配好 key + MCP 后 `--probe --sources tavily,firecrawl`）：

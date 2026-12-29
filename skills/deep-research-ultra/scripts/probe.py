@@ -521,7 +521,7 @@ CONFIG_GUIDE: Dict[str, str] = {
     'UNPAYWALL_EMAIL': '填任意常用邮箱即可（解锁 OA 全文定位）',
     'OPENALEX_MAILTO': '填邮箱进 polite pool；不配也能查，但并发时极易 429',
     'TAVILY_API_KEY': 'https://app.tavily.com 申请（1000 次/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）',
-    'FIRECRAWL_API_KEY': 'https://www.firecrawl.dev 申请（500 credits/月；注册前确认免绑卡——要绑银行卡就放弃这个源）',
+    'FIRECRAWL_API_KEY': 'https://www.firecrawl.dev 申请（1,000 credits/月免费，无需绑卡）',
     'CRAWL4AI_URL': '本地起服务后设为 http://localhost:11235',
     'CRAWL4AI_API_TOKEN': '仅当自建 Crawl4AI 服务设了鉴权时才需要（Docker 部署时自定义的 '
                           'Bearer token）；本地默认起的服务不配也能用',

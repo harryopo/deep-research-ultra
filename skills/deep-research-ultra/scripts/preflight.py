@@ -375,6 +375,8 @@ PROVENANCE = {
                   SCRIPTS / "tests" / "test_v6186_signal_eval.py"],
     "v6.158.26": [SCRIPTS / "engines" / "mcp_engines.py",
                   SCRIPTS / "tests" / "test_v6188_mcp_tool_parse.py"],
+    "v6.158.27": [SCRIPTS / "engines" / "mcp_engines.py",
+                  SCRIPTS / "tests" / "test_v6189_firecrawl_params.py"],
     "v6.158.1": [SCRIPTS.parent / "SKILL.md",
                 SCRIPTS / "tests" / "test_v6162_skillmd_pure.py"],
     "v6.158.0": [SCRIPTS / "provenance.py", SCRIPTS / "attribution.py",
