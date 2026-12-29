@@ -70,6 +70,16 @@ function Import-UserEnv([string]$name) {
     }
 }
 
+function Find-NpmExe {
+    # 优先系统自带的 nodejs npm（全局前缀是持久化的 %APPDATA%\npm）；
+    # PATH 里豆包沙箱的 npm.ps1 前缀在 sandbox_runtime 里，重装 runtime 就丢。
+    $sys = Join-Path $env:ProgramFiles 'nodejs\npm.cmd'
+    if (Test-Path $sys) { return $sys }
+    $c = Get-Command npm -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($c) { return $c.Source }
+    throw '找不到 npm，无法安装 defuddle CLI'
+}
+
 function Find-Skill([string]$name) {
     $roots = @(
         (Join-Path $env:USERPROFILE '.agents\skills'),
@@ -295,7 +305,7 @@ else {
                 }
                 'defuddle' {
                     Write-Host '  -> 安装 defuddle CLI（npm install -g defuddle）...'
-                    & npm install -g defuddle
+                    & (Find-NpmExe) install -g defuddle
                     if ($LASTEXITCODE -ne 0) { throw '安装 defuddle 失败' }
                 }
             }

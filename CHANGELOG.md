@@ -5,6 +5,25 @@
 
 ---
 
+## v6.158.26 — 接上真 key 后打通 tavily-mcp 0.2.x / firecrawl-mcp 3.x 的工具名与返回格式
+
+实测（2026-12-29 配好 key + MCP 后 `--probe --sources tavily,firecrawl`）：
+
+- **tavily-mcp 0.2.22 工具名是 `tavily_search`（下划线）**，旧常量 `tavily-search`
+  → `MCP error -32601: Unknown tool` → 整个 Tavily 引擎被判「不可用」。
+  改：`TavilyMcpEngine.TOOL_*` 改下划线 + 新增 `_call_mcp_tool_compat()`——先看服务端
+  tools 清单，名字不在时自动换 `_↔-` 再调（旧版服务端仍兼容）。
+- **tavily_search 返回不再是 JSON 而是 `Detailed Results:` 文本**
+  （`Title:/ID:/URL:/Content:` 分块）→ 旧解析只吃 JSON → 假「0 结果」。
+  改：新增 `_parse_tavily_detailed()`，`_parse_mcp_result` 在 JSON 解析不出条目时回落它。
+- **firecrawl-mcp 3.47.0 的 firecrawl_search 返回 `{"success":true,"data":{"web":[...]}}`**，
+  条目字段 `description` 不是 `content` → 旧 `_items_from_parsed` 只认 `results` → 假「0 结果」。
+  改：`_items_from_parsed` 展开 `data.web/results/news/images`、`data` 列表、
+  `_build_search_result` 的 content 加 `description` 兜底。
+- 实测复探：tavily ✅ 5 条、firecrawl ✅ 5 条；`tests/test_v6188_mcp_tool_parse.py` 6 项。
+
+---
+
 ## v6.158.25 — 启动前把 Agent 侧 skill 引擎「装没装」查清楚（--probe 盘点 + plan-only 分因）
 
 实测缺陷（2026-12-29）：`--probe` 只列 28 个脚本层能探的引擎，6 个 skill 引擎

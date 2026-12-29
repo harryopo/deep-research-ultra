@@ -16,6 +16,7 @@ Deep Research Ultra v4.0 — Layer 1: MCP 服务器引擎封装
 """
 
 import json
+import re
 from typing import Dict, List, Optional, Any
 
 from .base import SearchEngine, SearchResult, EngineMetadata
@@ -55,15 +56,64 @@ def _loads_loose(text: str) -> Any:
 
 
 def _items_from_parsed(parsed: Any) -> List[Dict]:
-    """把解析出来的 JSON 归一成条目列表（数组直接用，单对象或带 results 的展开）。"""
+    """把解析出来的 JSON 归一成条目列表（数组直接用，单对象或带 results 的展开）。
+
+    v6.158.26：firecrawl-mcp 3.x 的 firecrawl_search 返回
+    `{"success": true, "data": {"web": [{url,title,description,...}]}}`——
+    旧实现只认 `results`，整包被当成单条 dict → 没有 url/title → 误报「0 结果」。
+    """
     if isinstance(parsed, list):
         return [x for x in parsed if isinstance(x, dict)]
     if isinstance(parsed, dict):
         inner = parsed.get("results")
         if isinstance(inner, list):
             return [x for x in inner if isinstance(x, dict)]
+        data = parsed.get("data")
+        if isinstance(data, dict):
+            for key in ("web", "results", "news", "images"):
+                v = data.get(key)
+                if isinstance(v, list):
+                    return [x for x in v if isinstance(x, dict)]
+        if isinstance(data, list):
+            return [x for x in data if isinstance(x, dict)]
+        for key in ("web", "items"):
+            v = parsed.get(key)
+            if isinstance(v, list):
+                return [x for x in v if isinstance(x, dict)]
         return [parsed]
     return []
+
+
+def _parse_tavily_detailed(text: str) -> List[Dict]:
+    """拆 tavily-mcp 0.2.x 的「Detailed Results」文本（v6.158.26）。
+
+    实测 tavily-mcp 0.2.22：tavily_search 返回的不是 JSON，而是一段文本：
+        Detailed Results:\\n\\nTitle: ...\\nID: ...\\nURL: ...\\nContent: ...\\n\\nTitle: ...
+    旧解析只吃 JSON → 整段被当单条 {"text": ...} → 无 url/title → 判「0 结果」。
+    """
+    if not text or "Title:" not in text or "URL:" not in text:
+        return []
+    body = text
+    if body.lstrip().startswith("Detailed Results"):
+        body = body.split("\n\n", 1)[1] if "\n\n" in body else body
+    out: List[Dict] = []
+    for part in re.split(r"(?m)^(?=Title: )", body):
+        part = part.strip()
+        if not part.startswith("Title: "):
+            continue
+        m = re.match(r"^Title: (.*?)\r?\nID: (.*?)\r?\nURL: (.*?)\r?\nContent: ?(.*)$",
+                     part, re.S)
+        if m:
+            title, rid, url, content = m.groups()
+            out.append({"title": title.strip(), "url": url.strip(),
+                        "content": content.strip(), "id": rid.strip()})
+            continue
+        d = {}
+        for fm in re.finditer(r"(?m)^(Title|ID|URL|Content):\s*(.*)$", part):
+            d.setdefault(fm.group(1).lower(), fm.group(2))
+        if d.get("url") or d.get("title"):
+            out.append(d)
+    return out
 
 
 def _parse_mcp_result(result: Optional[Dict]) -> List[Dict]:
@@ -99,6 +149,8 @@ def _parse_mcp_result(result: Optional[Dict]) -> List[Dict]:
             if not text:
                 continue
             items = _items_from_parsed(_loads_loose(text))
+            if not items:
+                items = _parse_tavily_detailed(text)
             # 一条都没解析出来才退回纯文本，不拿它冒充结果条目
             parsed_items.extend(items) if items else parsed_items.append({"text": text})
         return parsed_items
@@ -113,7 +165,7 @@ def _build_search_result(item: Dict, source: str, engine: str) -> SearchResult:
     return SearchResult(
         title=item.get('title', '') or item.get('name', ''),
         url=item.get('url', '') or item.get('link', ''),
-        content=item.get('content', '') or item.get('snippet', '') or item.get('summary', '') or item.get('text', ''),
+        content=item.get('content', '') or item.get('snippet', '') or item.get('summary', '') or item.get('description', '') or item.get('text', ''),
         source=source,
         score=float(item.get('score', 0.0) or 0.0),
         published_date=item.get('published_date', '') or item.get('published', '') or item.get('date', ''),
@@ -121,6 +173,27 @@ def _build_search_result(item: Dict, source: str, engine: str) -> SearchResult:
         engine=engine,
         raw=item,
     )
+
+
+def _call_mcp_tool_compat(client, tool: str, arguments: Dict, timeout: Optional[float] = None):
+    """调 MCP 工具；服务端工具名在连字符/下划线两种风格间漂移时自动认一下。
+
+    v6.158.26：实测 tavily-mcp 0.2.22 把工具名改成 `tavily_search`（下划线），
+    旧常量写的是 `tavily-search` → MCP error -32601 Unknown tool → 整个 Tavily 判坏。
+    这里先看服务端 tools 清单，发现没有原名字就换另一种分隔符再调（旧版本仍兼容）。
+    """
+    name = tool
+    try:
+        lister = getattr(client, "list_tools", None)
+        tools = lister() if callable(lister) else None
+        names = {t.get("name") for t in (tools or []) if isinstance(t, dict)}
+        if names and tool not in names:
+            alt = tool.replace("_", "-") if "_" in tool else tool.replace("-", "_")
+            if alt in names:
+                name = alt
+    except Exception:
+        pass
+    return client.call_tool(name, arguments, timeout=timeout)
 
 
 # ============================================================
@@ -136,11 +209,11 @@ class TavilyMcpEngine(SearchEngine):
     国内可用：✅
     """
 
-    # 工具名常量
-    TOOL_SEARCH = "tavily-search"
-    TOOL_EXTRACT = "tavily-extract"
-    TOOL_MAP = "tavily-map"
-    TOOL_CRAWL = "tavily-crawl"
+    # 工具名常量（v6.158.26：tavily-mcp 0.2.x 是下划线；连字符旧版由 compat 兜底）
+    TOOL_SEARCH = "tavily_search"
+    TOOL_EXTRACT = "tavily_extract"
+    TOOL_MAP = "tavily_map"
+    TOOL_CRAWL = "tavily_crawl"
 
     def __init__(self):
         self._client = McpClient("tavily")
@@ -196,8 +269,8 @@ class TavilyMcpEngine(SearchEngine):
         if "exclude_domains" in kwargs:
             arguments["exclude_domains"] = kwargs["exclude_domains"]
 
-        result = self._client.call_tool(self.TOOL_SEARCH, arguments,
-                                  timeout=kwargs.get('mcp_timeout'))
+        result = _call_mcp_tool_compat(self._client, self.TOOL_SEARCH, arguments,
+                                       timeout=kwargs.get('mcp_timeout'))
         if result is None:      # 会话没跑通＝这个源今天没有，不能报成"0 结果"
             return None
         items = _parse_mcp_result(result)
@@ -205,7 +278,7 @@ class TavilyMcpEngine(SearchEngine):
 
     def extract(self, url: str, **kwargs) -> Optional[str]:
         """Tavily 内容提取"""
-        result = self._client.call_tool(self.TOOL_EXTRACT, {
+        result = _call_mcp_tool_compat(self._client, self.TOOL_EXTRACT, {
             "urls": url if isinstance(url, list) else [url],
         })
         items = _parse_mcp_result(result)
@@ -221,7 +294,7 @@ class TavilyMcpEngine(SearchEngine):
 
     def crawl(self, url: str, max_pages: int = 10, **kwargs) -> Optional[List[SearchResult]]:
         """Tavily 网站爬取"""
-        result = self._client.call_tool(self.TOOL_CRAWL, {
+        result = _call_mcp_tool_compat(self._client, self.TOOL_CRAWL, {
             "url": url,
             "max_depth": kwargs.get("max_depth", 2),
             "limit": max_pages,
@@ -285,8 +358,8 @@ class FirecrawlMcpEngine(SearchEngine):
         if "search_options" in kwargs:
             arguments["searchOptions"] = kwargs["search_options"]
 
-        result = self._client.call_tool(self.TOOL_SEARCH, arguments,
-                                  timeout=kwargs.get('mcp_timeout'))
+        result = _call_mcp_tool_compat(self._client, self.TOOL_SEARCH, arguments,
+                                       timeout=kwargs.get('mcp_timeout'))
         if result is None:      # 会话没跑通＝这个源今天没有，不能报成"0 结果"
             return None
         items = _parse_mcp_result(result)
@@ -294,7 +367,7 @@ class FirecrawlMcpEngine(SearchEngine):
 
     def extract(self, url: str, **kwargs) -> Optional[str]:
         """Firecrawl 单页抓取"""
-        result = self._client.call_tool(self.TOOL_SCRAPE, {
+        result = _call_mcp_tool_compat(self._client, self.TOOL_SCRAPE, {
             "url": url,
             "formats": kwargs.get("formats", ["markdown"]),
         })
@@ -309,7 +382,7 @@ class FirecrawlMcpEngine(SearchEngine):
 
     def crawl(self, url: str, max_pages: int = 10, **kwargs) -> Optional[List[SearchResult]]:
         """Firecrawl 网站爬取"""
-        result = self._client.call_tool(self.TOOL_CRAWL, {
+        result = _call_mcp_tool_compat(self._client, self.TOOL_CRAWL, {
             "url": url,
             "limit": max_pages,
             "crawlerOptions": kwargs.get("crawler_options", {}),
