@@ -1011,6 +1011,9 @@ class DataSourceMatcher:
         'patent': ['epo-ops'],
         'patents': ['epo-ops'],
         '知识产权': ['epo-ops'],
+        # 元宝搜索（v6.158.31：腾讯云 WSA 全网搜索；需 TENCENTCLOUD_WSA_APIKEY）
+        '元宝': ['yuanbao'],
+        'yuanbao': ['yuanbao'],
         # 社区
         '社区': ['agent-reach', 'last30days'],
         'community': ['agent-reach', 'last30days'],

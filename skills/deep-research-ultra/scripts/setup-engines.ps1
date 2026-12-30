@@ -137,6 +137,7 @@ Write-Host '[2/5] API key（只看有没有设置，不打印值）' -Foreground
 $keySpecs = @(
     @{Name = 'TAVILY_API_KEY'; Req = $false; Why = 'Tavily 搜索（免费 1,000 credits/月，无需绑卡）'; Where = 'https://app.tavily.com'},
     @{Name = 'FIRECRAWL_API_KEY'; Req = $false; Why = 'Firecrawl 搜索+抓取（免费 1,000 credits/月，无需绑卡）'; Where = 'https://www.firecrawl.dev'},
+    @{Name = 'TENCENTCLOUD_WSA_APIKEY'; Req = $false; Why = '元宝搜索（腾讯云 WSA，免费额度见活动页）'; Where = 'https://console.cloud.tencent.com/wsapi/index?tab=apikey'},
     @{Name = 'EPO_OPS_KEY'; Req = $false; Why = 'EPO OPS 专利检索（免费非付费档 4GB/周，无需绑卡）'; Where = 'https://developers.epo.org'},
     @{Name = 'EPO_OPS_SECRET'; Req = $false; Why = 'EPO OPS 专利检索（建 App 时的 Consumer Secret）'; Where = 'https://developers.epo.org'},
     @{Name = 'SCIVERSE_API_TOKEN'; Req = $false; Why = 'sciverse 学术检索 token'; Where = 'https://sciverse.space'},

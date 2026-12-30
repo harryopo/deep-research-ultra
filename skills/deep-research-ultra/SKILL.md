@@ -2,7 +2,7 @@
 name: deep-research-ultra
 version: 6.88.0
 description: |
-  超级深度调研工具，基于 Plan-Execute-Synthesize-Reflect 四阶段范式，由主 Agent 担任 Lead 编排子 Agent 并行检索（Orchestrator-Worker），配合深度调研专家团（多视角对抗/审稿人闭环）、证据账本（claim→source 溯源）、来源 Tier 分级与发布前校验门；智能路由（三级级联）匹配 38 个数据源（四层：MCP+学术直连 / Skill+GitHub+国内平台深搜 / 内置+浏览器 / 降级+反爬），引擎真实可用性由 --probe 自检把关。
+  超级深度调研工具，基于 Plan-Execute-Synthesize-Reflect 四阶段范式，由主 Agent 担任 Lead 编排子 Agent 并行检索（Orchestrator-Worker），配合深度调研专家团（多视角对抗/审稿人闭环）、证据账本（claim→source 溯源）、来源 Tier 分级与发布前校验门；智能路由（三级级联）匹配 39 个数据源（四层：MCP+学术直连 / Skill+GitHub+国内平台深搜 / 内置+浏览器 / 降级+反爬），引擎真实可用性由 --probe 自检把关。
   当用户说"深度调研"、"deep research"、"帮我研究"、"全面分析"、"调研报告"时调用。
 allowed-tools: Read Write Bash Glob Grep AskUserQuestion Agent WebSearch WebFetch
 ---
@@ -675,9 +675,9 @@ python "${SKILL_DIR}/scripts/validate_report.py" --report report.md --ledger .re
 
 ---
 
-## 四、四层数据源架构（共 38 个数据源：33 个可搜索，27 个支持 --probe 自检，含 5 个 MCP）
+## 四、四层数据源架构（共 39 个数据源：34 个可搜索，28 个支持 --probe 自检，含 5 个 MCP）
 
-四层划分与每层引擎清单见 `references/data-sources.md`（Layer 1（14 个引擎）→ Layer 2（16 个引擎）→ Layer 3（3 个引擎）→ Layer 4（5 个引擎））；可用性由 `--probe` 实测把关，Phase 0 探测为准。
+四层划分与每层引擎清单见 `references/data-sources.md`（Layer 1（15 个引擎）→ Layer 2（16 个引擎）→ Layer 3（3 个引擎）→ Layer 4（5 个引擎））；可用性由 `--probe` 实测把关，Phase 0 探测为准。
 
 ## 五、反爬与浏览器自动化
 

@@ -89,7 +89,8 @@ class TestInventoryUnchanged:
         # v6.101：+2（skill-market 市场、oss-registry 注册表）34 -> 36
         # v6.145：+1（bing-academic 学术通道，补上"整句检索"）36 -> 37
         # v6.158.28：+1（epo-ops 专利检索，EPO OPS 官方免费 API）37 -> 38
-        assert len(reg.get_all()) == 38
+        # v6.158.31：+1（yuanbao 元宝搜索，腾讯云 WSA 全网搜索）38 -> 39
+        assert len(reg.get_all()) == 39
         # v6.16：不锁 `get_configured()` 的**个数**。它数的是"当前机器上配置就绪
         # 的引擎"，而配置就绪取决于运行环境的 .mcp.json / 环境变量——实测在
         # 本机 `setup-mcp.sh --core` 配了 3 个 MCP 后，这个数从 29 变成 30，

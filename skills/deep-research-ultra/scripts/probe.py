@@ -47,6 +47,7 @@ PROBE_QUERIES: Dict[str, str] = {
     'arxiv-fulltext': 'cat:cs.CL',   # 宽查询（如 transformer）实测被 arXiv 判 406，探针用分类查询
     's2-citation-graph': 'retrieval augmented generation',  # search() 委托 S2，实测匿名被 429 限流
     'epo-ops': 'ti=battery',   # v6.158.28：OPS 用 CQL，裸词会当全文查；ti= 是它认的字段写法
+    'yuanbao': '人工智能 最新进展',   # v6.158.31：元宝搜索（腾讯云 WSA，需 TENCENTCLOUD_WSA_APIKEY）
     # Layer 1 MCP（要连 server；单次预算见 MCP_PROBE_BUDGET）
     'tavily': 'retrieval augmented generation production',
     'firecrawl': 'python web scraping framework',
@@ -524,6 +525,8 @@ CONFIG_GUIDE: Dict[str, str] = {
     'CROSSREF_MAILTO': '填邮箱进 Crossref polite pool（公共池 5 请求/秒并发 1，polite 10 请求/秒并发 3）',
     'TAVILY_API_KEY': 'https://app.tavily.com 申请（1000 次/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）',
     'FIRECRAWL_API_KEY': 'https://www.firecrawl.dev 申请（1,000 credits/月免费，无需绑卡）',
+    'TENCENTCLOUD_WSA_APIKEY': 'https://console.cloud.tencent.com/wsapi/index?tab=apikey 开通元宝搜索并创建 API Key'
+                              '（免费额度以 https://console.cloud.tencent.com/wsapi/activity 为准；注册前确认免绑卡——要绑卡就放弃这个源）',
     'EPO_OPS_KEY': 'developers.epo.org 免费注册 → 建 App 拿 Consumer Key'
                    '（EPO OPS 官方专利检索 API，非付费档 4GB/周免费；注册前确认无需绑卡；配套设 EPO_OPS_SECRET）',
     'EPO_OPS_SECRET': '同 EPO_OPS_KEY：developers.epo.org 建 App 时生成的 Consumer Secret',

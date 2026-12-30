@@ -1,12 +1,12 @@
-# 四层数据源架构明细（38 源；自 SKILL.md 迁出，v6.111）
+# 四层数据源架构明细（39 源；自 SKILL.md 迁出，v6.111）
 
 > 层次划分、各层引擎清单与适用场景。可用性以 `research.py --probe` 实测为准，> 本清单不构成“全部可用”的承诺。
 
-## 四、四层数据源架构（共 38 个数据源：33 个可搜索，27 个支持 --probe 自检，含 5 个 MCP）
+## 四、四层数据源架构（共 39 个数据源：34 个可搜索，28 个支持 --probe 自检，含 5 个 MCP）
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 1: MCP + 学术直连层（14 个引擎）                              │
+│  Layer 1: MCP + 学术直连层（15 个引擎）                              │
 │  ├── Tavily MCP          AI 搜索 + extract + map + crawl            │
 │  ├── Firecrawl MCP       搜索 + scrape + crawl + browser 自动化     │
 │  ├── open-websearch MCP  免费、无 Key、Bing/百度/CSDN/掘金等        │
@@ -20,7 +20,8 @@
 │  ├── arXiv Fulltext      检索回元数据，全文按编号另取（见 6.1）       │
 │  ├── Unpaywall           DOI→合法 OA PDF                             │
 │  ├── S2 Citation Graph   引用图谱 + intents + influential            │
-│  └── EPO OPS             专利检索（官方免费 API，需 EPO_OPS_KEY/SECRET）│
+│  ├── EPO OPS             专利检索（官方免费 API，需 EPO_OPS_KEY/SECRET）│
+│  └── Yuanbao 元宝搜索    腾讯云 WSA 全网搜索（需 TENCENTCLOUD_WSA_APIKEY）│
 ├─────────────────────────────────────────────────────────────────────┤
 │  Layer 2: 全局 Skill + GitHub 深搜 + 国内源层（16 个引擎）           │
 │  ├── agent-reach         13 平台社交（X/Reddit/HN/B站/知乎...）     │
@@ -78,7 +79,7 @@
 | **社区口碑** | reddit/评价/口碑/知乎 | agent-reach, last30days, tavily, **sogou-zhihu**, **baidu-serp** |
 | **技术文档** | docs/文档/api/tutorial | context7, defuddle, firecrawl |
 | **时效新闻** | 最新/今天/近期/2025 | last30days, tavily, websearch, **baidu-serp** |
-| **通用搜索** | （默认兜底） | tavily, open-websearch, websearch, **baidu-serp** |
+| **通用搜索** | （默认兜底） | **yuanbao**, tavily, open-websearch, websearch, **baidu-serp** |
 | **定义解释** | 什么是/what is/定义 | tavily, websearch, defuddle, **baidu-serp** |
 | **操作指南** | how to/怎么做/教程 | tavily, context7, defuddle |
 | **对比分析** | vs/对比/比较 | tavily, agent-reach, arxiv, **sogou-weixin** |

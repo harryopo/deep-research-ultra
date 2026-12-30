@@ -5,6 +5,31 @@
 
 ---
 
+## v6.158.31 — 接入元宝搜索（腾讯云 WSA SearchPro，Layer 1，需 TENCENTCLOUD_WSA_APIKEY）
+
+用户建议接入腾讯开源客户端 [Tencent/TencentYuanbaoSearch](https://github.com/Tencent/TencentYuanbaoSearch)
+（Apache-2.0，底层为商业 API「腾讯云元宝搜索 WSA」，免费额度以腾讯云活动页为准）。
+
+- 新增 `engines/yuanbao_engine.py` 的 `YuanbaoSearchEngine`：直连 `POST https://api.wsa.cloud.tencent.com/SearchPro`，
+  `Authorization: Bearer $TENCENTCLOUD_WSA_APIKEY`；契约按官方 `websearch.py` 对齐——
+  - 请求：`Query` / `Cnt`（10/20/30/40/50 档，`max_results` 向上取档后截断）/ `Site` / `Mode` /
+    `Industry` / `Freshness` / `Switch` / `NeedContent` / `Deeplinks`；
+  - 解析：`Response.Pages` 是 JSON 字符串数组（二次 `json.loads`，也兼容 dict）；常规结果取
+    title/url/passage/content/date/site/score/deeplinks；`vr=true` 垂直信源取 `display` 的标题/URL；
+  - 失败语义：HTTP 失败/畸形 JSON/`Response.Error` 一律返回 `None`（通道故障，不当 0 命中），
+    合法空 `Pages` 返回 `[]`。
+- 注册：registry / `\-\-probe`（PROBE_QUERIES 加 `yuanbao: 人工智能 最新进展`）/ plan 关键词
+  `元宝`、`yuanbao` / env_check full profile + OPTIONAL_ENVS + ENV_HINTS / probe.CONFIG_GUIDE /
+  setup-engines.ps1 可选 key 清单（含免绑卡自查提示）。
+- 文档计数同步：数据源 38 → **39**（Layer 1 14 → 15；可搜索 34；probe 自检 28；需配 key 7 个、
+  开箱即用 32 个）；README / SKILL.md 两处 / index.html（chips+分层计数+meta）/ data-sources / playbooks。
+- `tests/test_v6192_yuanbao_engine.py` 12 项（字段映射、Bearer 头、Cnt 五档、Pages 字符串/字典、
+  垂直 vr、Error→None≠[]、截断、配置指引）；本机无 Key 实测端点可达：HTTP 200 +
+  `Response.Error.UnauthorizedOperation`（被正确判为 None）；真 Key 待用户申请后 `--probe` 实测。
+- 更新 `test_v6165` 总数 38→39、PROVENANCE 登记 v6.158.31；锚点重定位 + sync_test_counts 同步。
+
+---
+
 ## v6.158.30 — 依据知网/论文检索调研收敛 paper-search：对齐真实 schema、恢复多源、禁用 Sci-Hub/Google Scholar
 
 - `PaperSearchMcpEngine` 对齐 `paper-search-mcp-nodejs` 实测 schema：参数改为 `query` + `maxResults` + `year`
