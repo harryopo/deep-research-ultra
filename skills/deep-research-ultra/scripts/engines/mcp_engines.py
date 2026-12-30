@@ -6,7 +6,7 @@ Deep Research Ultra v4.0 — Layer 1: MCP 服务器引擎封装
 - FirecrawlMcpEngine: 搜索 + 抓取 + 浏览器自动化（500 credits/月免费）
 - OpenWebsearchMcpEngine: 完全免费、无 Key、Bing/百度/CSDN/掘金多引擎
 - ArxivMcpEngine: arXiv 论文搜索与下载（完全免费）
-- PaperSearchMcpEngine: 14 学术平台聚合（arXiv/PubMed/bioRxiv/Semantic Scholar 等）
+- PaperSearchMcpEngine: 7 个公开学术源聚合（默认 arXiv/Semantic Scholar/Crossref；禁用 Sci-Hub/Google Scholar）
 
 每个引擎通过 McpClient 与 MCP 服务器通信，支持：
 - 配置检测（is_available）
@@ -17,6 +17,7 @@ Deep Research Ultra v4.0 — Layer 1: MCP 服务器引擎封装
 
 import json
 import re
+import sys
 from typing import Dict, List, Optional, Any
 
 from .base import SearchEngine, SearchResult, EngineMetadata
@@ -598,25 +599,31 @@ class PaperSearchMcpEngine(SearchEngine):
     """
     paper-search MCP 引擎
 
-    能力：search（聚合 arXiv/PubMed/bioRxiv/medRxiv/Semantic Scholar/Crossref/OpenAlex 等 14 个学术源）
+    能力：search（只走 7 个公开学术平台：arXiv/PubMed/bioRxiv/medRxiv/
+          Semantic Scholar/Crossref/IACR；默认并查 arXiv + Semantic Scholar + Crossref）
+    合规：Sci-Hub（含镜像检查）与 Google Scholar 抓取不接入（不调用、不候补）
     需要：无（完全免费，需 Node.js）
     国内可用：✅
     """
 
-    # 不同数据源的工具名（部分 MCP 实现按数据源分工具）
-    TOOL_GENERIC = "search_papers"
-    TOOL_ARXIV = "search_arxiv"
-    TOOL_PUBMED = "search_pubmed"
-    TOOL_BIORXIV = "search_biorxiv"
-    TOOL_SEMANTIC_SCHOLAR = "search_semantic_scholar"
-    TOOL_CROSSREF = "search_crossref"
-    TOOL_OPENALEX = "search_openalex"
-
-    # 支持的数据源
+    # 公开且无订阅/授权门槛的平台（显式 source 可查）
     SUPPORTED_SOURCES = [
         "arxiv", "pubmed", "biorxiv", "medrxiv",
-        "semantic_scholar", "crossref", "openalex",
+        "semantic_scholar", "crossref", "iacr",
     ]
+    # 默认并查三源：只查 Crossref 会把"多源聚合"退化成单库
+    DEFAULT_SOURCES = ["arxiv", "semantic_scholar", "crossref"]
+    # 合规红线：Sci-Hub 镜像与 Google Scholar 抓取不接（见 2026-12-30 调研报告）
+    BLOCKED_SOURCES = frozenset({"scihub", "google_scholar"})
+    _SOURCE_ALIASES = {
+        "semantic": "semantic_scholar",
+        "semantic-scholar": "semantic_scholar",
+        "googlescholar": "google_scholar",
+        "google-scholar": "google_scholar",
+        "scholar": "google_scholar",
+        "sci-hub": "scihub",
+        "sci_hub": "scihub",
+    }
 
     def __init__(self):
         self._client = McpClient("paper-search")
@@ -626,7 +633,7 @@ class PaperSearchMcpEngine(SearchEngine):
         return EngineMetadata(
             name="paper-search",
             layer=1,
-            description="paper-search 学术平台聚合（14 个源：arXiv/PubMed/bioRxiv/Semantic Scholar 等）",
+            description="paper-search 学术聚合（7 个公开源；默认 arXiv/Semantic Scholar/Crossref；禁用 Sci-Hub/Google Scholar）",
             requires_config=False,
             config_keys=[],
             is_async_supported=True,
@@ -638,40 +645,196 @@ class PaperSearchMcpEngine(SearchEngine):
     def is_available(self) -> bool:
         return self._client.is_available()
 
+    @classmethod
+    def _norm_source(cls, raw: str) -> str:
+        s = str(raw or "").strip().lower()
+        if not s:
+            return ""
+        s = cls._SOURCE_ALIASES.get(s, s)
+        return s.replace("-", "_").replace(" ", "_")
+
+    def _selected_sources(self, raw_source: Any) -> Optional[List[str]]:
+        """解析 source（支持逗号分隔）；红线源/未知源跳过并写 stderr，全被拒返 None。"""
+        if isinstance(raw_source, (list, tuple)):
+            parts = [str(x) for x in raw_source]
+        else:
+            parts = str(raw_source or "").split(",")
+        requested = [self._norm_source(p) for p in parts if str(p).strip()]
+        if not requested:
+            return list(self.DEFAULT_SOURCES)
+        out: List[str] = []
+        for s in requested:
+            if s in self.BLOCKED_SOURCES:
+                print(f"⚠️ paper-search 已禁用 {s}（合规红线：不接 Sci-Hub / Google Scholar 抓取）",
+                      file=sys.stderr)
+                continue
+            if s not in self.SUPPORTED_SOURCES:
+                print(f"⚠️ paper-search 不支持 source={s!r}（可选：{', '.join(self.SUPPORTED_SOURCES)}）",
+                      file=sys.stderr)
+                continue
+            if s not in out:
+                out.append(s)
+        return out or None
+
+    @staticmethod
+    def _build_arguments(platform: str, query: str, max_results: int,
+                         kwargs: Dict[str, Any]) -> Dict[str, Any]:
+        """对齐 paper-search-mcp-nodejs 真实 schema：query + maxResults。
+
+        旧实现传 limit/source/year_from/year_to，服务端没有这些参数——被静默丢弃后
+        永远只回默认 10 条 Crossref。这里按实际 schema 组装，年份合成 year 串。
+        """
+        args: Dict[str, Any] = {
+            "query": query,
+            "maxResults": max(1, min(int(max_results or 10), 100)),
+        }
+        year = kwargs.get("year")
+        if year:
+            args["year"] = str(year)
+        else:
+            yf, yt = kwargs.get("year_from"), kwargs.get("year_to")
+            if yf and yt:
+                args["year"] = f"{yf}-{yt}"
+            elif yf:
+                args["year"] = f"{yf}-"
+        if platform == "arxiv":
+            for key in ("category", "sortBy"):
+                if kwargs.get(key):
+                    args[key] = kwargs[key]
+        if platform == "semantic_scholar":
+            for key in ("fieldsOfStudy", "sortBy"):
+                if kwargs.get(key):
+                    args[key] = kwargs[key]
+        return args
+
+    def _call_platforms(self, calls: List[tuple], timeout: Optional[float]) -> Dict[str, Optional[List[Dict]]]:
+        """一次会话内顺序调用多平台工具（npx 冷启动只付一次；单平台失败不拖垮其它源）。"""
+        results: Dict[str, Optional[List[Dict]]] = {p: None for p, _, _ in calls}
+        name = getattr(self._client, "server_name", "paper-search")
+        open_session = getattr(self._client, "open_session", None)
+        if not callable(open_session):
+            # 只暴露 call_tool 的客户端/测试替身：逐平台调，语义相同
+            for platform, tool, args in calls:
+                result = self._client.call_tool(tool, args, timeout=timeout)
+                results[platform] = None if result is None else _parse_mcp_result(result)
+            return results
+        session = open_session(timeout)
+        if session is None:
+            return results
+        try:
+            for platform, tool, args in calls:
+                response = session.request("tools/call", {"name": tool, "arguments": args})
+                if not response:
+                    self._client.last_error = (
+                        f"{name}: {getattr(session, 'error', '') or 'tools/call 无响应'}")
+                    results[platform] = None
+                    continue
+                if "error" in response:
+                    self._client.last_error = f"{name}: {response.get('error')}"
+                    results[platform] = None
+                    continue
+                result = response.get("result") or {}
+                if result.get("isError"):
+                    text = " ".join(
+                        str(x.get("text") or "") for x in (result.get("content") or [])
+                        if isinstance(x, dict))
+                    self._client.last_error = f"{name}: {text[:300] or 'tool error'}"
+                    results[platform] = None
+                    continue
+                results[platform] = _parse_mcp_result(result)
+                self._client.last_error = ""
+        finally:
+            session.close()
+        return results
+
+    @staticmethod
+    def _paper_to_result(item: Dict[str, Any], platform: str) -> Optional[SearchResult]:
+        """paper-search 条目（authors/abstract/published_date）→ SearchResult。"""
+        title = str(item.get("title") or item.get("name") or "").strip()
+        url = str(item.get("url") or item.get("link") or "").strip()
+        doi = str(item.get("doi") or "").strip()
+        if not url and doi:
+            url = f"https://doi.org/{doi}"
+        if not title and not url:
+            return None
+        authors = item.get("authors") if item.get("authors") is not None else item.get("author", "")
+        if isinstance(authors, list):
+            authors = "; ".join(str(a) for a in authors if a)
+        content = (item.get("abstract") or item.get("summary") or item.get("content")
+                   or item.get("snippet") or item.get("description") or "")
+        return SearchResult(
+            title=title,
+            url=url,
+            content=str(content or ""),
+            source="paper-search",
+            score=0.0,
+            published_date=str(item.get("published_date") or item.get("published")
+                               or item.get("date") or ""),
+            author=str(authors or ""),
+            engine=f"paper-search-{platform}",
+            raw=item,
+        )
+
+    @staticmethod
+    def _dedup_key(res: SearchResult) -> str:
+        raw = res.raw if isinstance(res.raw, dict) else {}
+        doi = str(raw.get("doi") or "").strip().lower()
+        if doi:
+            doi = doi.removeprefix("https://doi.org/").removeprefix("http://doi.org/")
+            doi = doi.removeprefix("doi:").strip()
+            if doi:
+                return "doi:" + doi
+        url = re.sub(r"^https?://", "", (res.url or "").strip().lower()).rstrip("/")
+        if url:
+            return "url:" + url
+        return "title:" + re.sub(r"\s+", " ", (res.title or "").strip().lower())
+
     def search(self, query: str, max_results: int = 10, **kwargs) -> Optional[List[SearchResult]]:
         """
         paper-search 学术搜索
 
         Args:
             query: 搜索关键词
-            max_results: 最大结果数
+            max_results: 最大结果数（写到服务端 maxResults，合并后再截断）
             **kwargs:
-                source: 指定数据源（arxiv/pubmed/biorxiv/semantic_scholar/crossref/openalex）
-                year_from: 起始年份
-                year_to: 截止年份
+                source: 指定源（逗号分隔；arxiv/pubmed/biorxiv/medrxiv/
+                        semantic_scholar/crossref/iacr；不传＝默认并查三源）
+                year / year_from / year_to: 年份过滤
+                category / sortBy / fieldsOfStudy: 传给对应平台的过滤项
         """
-        source = kwargs.get("source", "")
-        # 优先调用特定源的工具，回退到通用搜索
-        tool_name = self.TOOL_GENERIC
-        if source and source in self.SUPPORTED_SOURCES:
-            tool_name = f"search_{source}"
-
-        arguments = {
-            "query": query,
-            "limit": max_results,
-        }
-        if source:
-            arguments["source"] = source
-        if "year_from" in kwargs:
-            arguments["year_from"] = kwargs["year_from"]
-        if "year_to" in kwargs:
-            arguments["year_to"] = kwargs["year_to"]
-
-        result = self._client.call_tool(tool_name, arguments,
-                                  timeout=kwargs.get('mcp_timeout'))
-        if result is None:      # 会话没跑通＝这个源今天没有，不能报成"0 结果"
+        sources = self._selected_sources(kwargs.get("source"))
+        if sources is None:
             return None
-        items = _parse_mcp_result(result)
-        source_label = source or "multi-source"
-        return [_build_search_result(item, "paper-search", f"paper-search-{source_label}")
-                for item in items if item.get('url') or item.get('title')]
+        limit = max(1, int(max_results or 10))
+        calls = [(p, f"search_{p}", self._build_arguments(p, query, limit, kwargs))
+                 for p in sources]
+        by_platform = self._call_platforms(calls, kwargs.get("mcp_timeout"))
+
+        per: List[List[SearchResult]] = []
+        any_ok = False
+        for p in sources:
+            items = by_platform.get(p)
+            if items is None:
+                continue
+            any_ok = True
+            built = [self._paper_to_result(it, p) for it in items if isinstance(it, dict)]
+            per.append([b for b in built if b is not None][:limit])
+        if not any_ok:
+            return None      # 所有平台都没跑通＝通道故障，不能报成"0 结果"
+
+        # 平台间轮转合并（各源先出第 1 条再出第 2 条），按 DOI/URL/标题去重
+        merged: List[SearchResult] = []
+        seen = set()
+        idx = 0
+        while len(merged) < limit and any(idx < len(lst) for lst in per):
+            for lst in per:
+                if idx >= len(lst) or len(merged) >= limit:
+                    continue
+                res = lst[idx]
+                key = self._dedup_key(res)
+                if key in seen:
+                    continue
+                seen.add(key)
+                merged.append(res)
+            idx += 1
+        return merged

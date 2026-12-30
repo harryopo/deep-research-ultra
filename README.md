@@ -142,7 +142,7 @@ Layer 1: MCP 服务器层（首选，结构化、稳定）
   Firecrawl MCP     搜索 + scrape + crawl + browser 自动化
   open-websearch    免费、无 Key、Bing / 百度 / CSDN / 掘金等
   arxiv MCP         arXiv 论文
-  paper-search MCP  14 个学术平台聚合
+  paper-search MCP  7 个公开学术源（默认 arXiv/Semantic Scholar/Crossref；禁 Sci-Hub/Google Scholar）
 
 Layer 2: 全局 Skill 层（已存在，直接复用）
   agent-reach       13 个平台社交（X / Reddit / HN / B站 / 知乎 等）
@@ -421,7 +421,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 216 个测试文件 / 2239 个用例
+        └── tests/                    # 217 个测试文件 / 2252 个用例
 ```
 
 ## 测试
@@ -437,7 +437,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2289 项**（内核 2239 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2302 项**（内核 2252 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 

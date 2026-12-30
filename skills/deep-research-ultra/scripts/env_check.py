@@ -58,7 +58,8 @@ PROFILES: Dict[str, Dict[str, Any]] = {
         'commands': ['python'],
         'modules': ['engines', 'curl_cffi'],
         'skills': ['sciverse', 'defuddle'],
-        'envs': ['UNPAYWALL_EMAIL', 'GITHUB_TOKEN', 'OPENALEX_MAILTO'],
+        'envs': ['UNPAYWALL_EMAIL', 'GITHUB_TOKEN', 'OPENALEX_MAILTO',
+                 'S2_API_KEY', 'CROSSREF_MAILTO'],
         'net': ['arxiv.org', 'api.semanticscholar.org', 'api.openalex.org', 'doi.org'],
     },
     'full': {
@@ -68,6 +69,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
         'skills': ['oss-finder', 'agent-reach', 'last30days', 'sciverse', 'defuddle', 'context7'],
         'envs': ['TAVILY_API_KEY', 'FIRECRAWL_API_KEY', 'GITHUB_TOKEN', 'UNPAYWALL_EMAIL',
                  'CRAWL4AI_URL', 'CRAWL4AI_API_TOKEN', 'OPENALEX_MAILTO',
+                 'S2_API_KEY', 'CROSSREF_MAILTO',
                  'GITEE_TOKEN', 'SEARXNG_URL', 'EPO_OPS_KEY', 'EPO_OPS_SECRET'],
         'net': ['github.com', 'gitee.com', 'modelscope.cn', 'arxiv.org', 'api.semanticscholar.org',
                 'api.openalex.org', 'app.tavily.com', 'www.firecrawl.dev'],
@@ -79,12 +81,17 @@ PROFILES: Dict[str, Dict[str, Any]] = {
 # 出数据的引擎数 ≥3 放行，所以列进可选，别让一次正常调研被单条国内源卡死。
 OPTIONAL_ENVS = {'GITHUB_TOKEN', 'UNPAYWALL_EMAIL', 'CRAWL4AI_URL', 'CRAWL4AI_API_TOKEN',
                  'TAVILY_API_KEY', 'FIRECRAWL_API_KEY', 'OPENALEX_MAILTO',
+                 'S2_API_KEY', 'CROSSREF_MAILTO',
                  'GITEE_TOKEN', 'SEARXNG_URL', 'EPO_OPS_KEY', 'EPO_OPS_SECRET'}
 
 # 缺失时要说清后果，否则用户只在并发撞限流后才知道有这档配置
 ENV_HINTS = {
     'OPENALEX_MAILTO': ('OpenAlex 匿名请求不进 polite pool，多子 Agent 并发时极易 429；'
                         '设为你的邮箱即可显著提升配额'),
+    'S2_API_KEY': ('Semantic Scholar 匿名共享限流常直接拒绝（实测工具报 429/失败）；'
+                   '有免费 key 后更稳，设为 S2_API_KEY'),
+    'CROSSREF_MAILTO': ('Crossref 公共池 5 请求/秒、并发 1；填邮箱进 Polite 池可到 '
+                        '10 请求/秒、并发 3'),
 }
 
 # Python 模块同理：只报"import 失败"等于没报——Lead 看不出这会污染哪些源的判据

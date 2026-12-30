@@ -5,6 +5,25 @@
 
 ---
 
+## v6.158.30 — 依据知网/论文检索调研收敛 paper-search：对齐真实 schema、恢复多源、禁用 Sci-Hub/Google Scholar
+
+- `PaperSearchMcpEngine` 对齐 `paper-search-mcp-nodejs` 实测 schema：参数改为 `query` + `maxResults` + `year`
+  （旧实现传 `limit`/`source`/`year_from`/`year_to` 被服务端静默丢弃 → 默认只回 Crossref 10 条、
+  `max_results` 形同虚设、`source=openalex` 指向不存在的工具）。
+- 默认并查 arXiv + Semantic Scholar + Crossref（同一 MCP 会话内顺序调用，npx 冷启动只付一次），
+  按 DOI/URL/标题去重后截到 `max_results`；单平台失败不拖其它源，全部失败返 `None`（通道故障≠0 命中）。
+- 合规收敛：`SUPPORTED_SOURCES` 固定为 7 个公开源（arxiv/pubmed/biorxiv/medrxiv/semantic_scholar/
+  crossref/iacr）；Sci-Hub（含 `sci-hub`/`sci_hub` 别名）与 Google Scholar（含 `scholar`/`googlescholar`）
+  显式拒绝并写 stderr、不启动会话；未知源不再静默回退 Crossref；付费订阅源不进默认链路。
+- 条目映射补齐 `authors`（列表合并）、`abstract` → content、`doi` → `https://doi.org/...` 兜底 URL。
+- 配置指引：`CROSSREF_MAILTO`、`S2_API_KEY` 进 `env_check`（academic/full profile + OPTIONAL_ENVS +
+  ENV_HINTS）、`probe.CONFIG_GUIDE` 与 `setup-engines.ps1` 可选 key 清单（Crossref polite 10 请求/秒、并发 3）。
+- 文档同步：README / data-sources / mcp-config 去掉「14 学术平台」，写明 7 公开源、`maxResults` 契约与合规红线。
+- `tests/test_v6191_paper_search_alignment.py` 13 项；本机真 MCP 实测：默认三源单会话 10.8s（arXiv/Crossref 有结果、
+  Semantic 失败时仍返回合并结果），`source=scihub` 0.0s 拒绝且零会话，arXiv + 年份过滤 10.6s 2 条。
+
+---
+
 ## v6.158.29 — 专家视角复核 v6.158.28：修 3 个 P3（一键体检漏 key / CQL 归一过窄 / 配额与示例口径）
 
 - `setup-engines.ps1`：`$keySpecs` 补 `EPO_OPS_KEY` / `EPO_OPS_SECRET`（可选档，developers.epo.org、

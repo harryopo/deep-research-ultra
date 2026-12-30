@@ -36,7 +36,7 @@ v4.0 改用 MCP 服务器作为首选数据源：
 | **open-websearch** | 完全免费、无需 Key | 4 | ✅ | Bing/百度/CSDN/DuckDuckGo/Exa/Brave/掘金多引擎 | ⭐⭐⭐⭐⭐ |
 | **Tavily MCP** | 1000 次/月 | 4+ | ✅ | AI 搜索 + 内容提取 + 网站地图 + 爬取 | ⭐⭐⭐⭐⭐ |
 | **arxiv-mcp-server** | 完全免费 | 4 | ✅ | arXiv 论文搜索与下载 | ⭐⭐⭐⭐⭐ |
-| **paper-search-mcp** | 完全免费 | 多个 | ✅ | 聚合 14 学术平台（arXiv/PubMed/bioRxiv/Semantic Scholar/Crossref/OpenAlex 等） | ⭐⭐⭐⭐⭐ |
+| **paper-search-mcp** | 完全免费 | 多个 | ✅ | 本引擎只用 7 个公开源（arXiv/PubMed/bioRxiv/medRxiv/Semantic Scholar/Crossref/IACR；默认并查 arXiv+Semantic Scholar+Crossref）；已禁用 Sci-Hub/Google Scholar | ⭐⭐⭐⭐⭐ |
 | **Firecrawl MCP** | 500 credits/月 | 13 | ✅ | 搜索+抓取+爬取+地图+浏览器交互+自主研究 agent | ⭐⭐⭐⭐ |
 
 ### 2.2 增强 MCP（可选）
@@ -158,12 +158,15 @@ claude mcp add arxiv -- uvx arxiv-mcp-server
 claude mcp add paper-search -- npx -y paper-search-mcp-nodejs
 ```
 
-**支持平台（14 个）：**
+**本引擎支持平台（7 个公开源）：**
 - arXiv / PubMed / bioRxiv / medRxiv
-- Semantic Scholar / Google Scholar
-- OpenAlex / Crossref / CORE
-- Europe PMC / PMC / DOAJ
-- Microsoft Academic / Unpaywall
+- Semantic Scholar / Crossref / IACR
+
+**参数与合规（2026-12-30 实测对齐 Node 版 schema）：**
+- 平台工具参数是 `query` + `maxResults` + `year`（不是旧代码的 `limit`/`source`/`year_from`）
+- 默认并查 arXiv + Semantic Scholar + Crossref，按 DOI/URL/标题去重后截到 `max_results`；单平台失败不影响其它源
+- **不接入** Sci-Hub（含镜像检查）与 Google Scholar：`source=scihub/google_scholar` 直接拒绝并发 stderr，不启动会话；仅显式传 `source=` 才查其它公开源
+- 需要订阅凭据的 Web of Science / Scopus / ScienceDirect / Springer 不列入 `SUPPORTED_SOURCES`（保持默认链路零 Key、可复现）
 
 ### 4.5 Firecrawl MCP
 

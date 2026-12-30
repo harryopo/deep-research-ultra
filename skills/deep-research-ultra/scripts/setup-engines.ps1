@@ -144,6 +144,7 @@ $keySpecs = @(
     @{Name = 'GITHUB_TOKEN'; Req = $true; Why = 'GitHub 深搜/代码搜索（匿名 60 次/时）'; Where = 'https://github.com/settings/tokens'},
     @{Name = 'GITEE_TOKEN'; Req = $false; Why = 'Gitee 搜索'; Where = 'https://gitee.com/profile/personal_access_tokens'},
     @{Name = 'OPENALEX_MAILTO'; Req = $false; Why = 'OpenAlex polite pool（少 429）'; Where = '填你的邮箱'},
+    @{Name = 'CROSSREF_MAILTO'; Req = $false; Why = 'Crossref polite pool（10 请求/秒、并发 3）'; Where = '填你的邮箱'},
     @{Name = 'UNPAYWALL_EMAIL'; Req = $false; Why = 'Unpaywall 开放获取全文'; Where = '填你的邮箱'}
 )
 $missingKeys = @()

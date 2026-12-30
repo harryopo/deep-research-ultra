@@ -521,6 +521,7 @@ CONFIG_GUIDE: Dict[str, str] = {
                     '（匿名可用但限 3 次/秒，多子 Agent 并发会掉结果）',
     'UNPAYWALL_EMAIL': '填任意常用邮箱即可（解锁 OA 全文定位）',
     'OPENALEX_MAILTO': '填邮箱进 polite pool；不配也能查，但并发时极易 429',
+    'CROSSREF_MAILTO': '填邮箱进 Crossref polite pool（公共池 5 请求/秒并发 1，polite 10 请求/秒并发 3）',
     'TAVILY_API_KEY': 'https://app.tavily.com 申请（1000 次/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）',
     'FIRECRAWL_API_KEY': 'https://www.firecrawl.dev 申请（1,000 credits/月免费，无需绑卡）',
     'EPO_OPS_KEY': 'developers.epo.org 免费注册 → 建 App 拿 Consumer Key'

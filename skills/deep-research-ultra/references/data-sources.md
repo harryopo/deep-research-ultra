@@ -11,7 +11,7 @@
 │  ├── Firecrawl MCP       搜索 + scrape + crawl + browser 自动化     │
 │  ├── open-websearch MCP  免费、无 Key、Bing/百度/CSDN/掘金等        │
 │  ├── arxiv MCP           arXiv 论文                                  │
-│  ├── paper-search MCP    14 学术平台聚合                             │
+│  ├── paper-search MCP    7 公开源（默认 arXiv/S2/Crossref）           │
 │  ├── OpenAlex            474M+ 作品，直连无需 MCP                    │
 │  ├── Semantic Scholar    200M+ 论文 + AI 引用上下文                  │
 │  ├── PubMed              36M+ 医学论文                               │
