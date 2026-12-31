@@ -71,7 +71,7 @@
 降级层：ddgs / baidu-html / bing-html / searxng
 ```
 
-> 月度额度台账：`python scripts/quota_guard.py`（默认库 `~/.deep-research-ultra/quota_usage.sqlite3`，可用 `DRUX_QUOTA_DB` 重定向）。每次调用**发请求前**预扣，到上限返回拦截、不发网络；`--probe` 也计 1 次起步（Bing MCP 每次 10 credits）。默认上限 1900/2000、950/1000、950/1000、950/1000 留 5% 安全垫，可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` / `HASDATA_BING_MONTHLY_LIMIT` 覆盖；跨自然月自动从 0 起算。
+> 月度额度台账：`python scripts/quota_guard.py`（默认库 `~/.deep-research-ultra/quota_usage.sqlite3`，可用 `DRUX_QUOTA_DB` 重定向）。每次调用**发请求前**预扣，到上限返回拦截、不发网络；`--probe` 也计 1 次起步（Bing MCP 每次 10 credits）。默认上限 1900/2000、950/1000、950/1000、950/1000 留 5% 安全垫，可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` / `HASDATA_MONTHLY_LIMIT`（兼容旧名 `HASDATA_BING_MONTHLY_LIMIT`）覆盖；跨自然月自动从 0 起算。`bing-hasdata` 与 `hasdata_scrape.py` 共用 HasData 桶：Bing MCP 10 credits/次，网页抓取默认 JS 渲染 10、`--no-js` 1、residential 5/15。
 
 ---
 

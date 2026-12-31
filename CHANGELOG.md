@@ -5,6 +5,21 @@
 
 ---
 
+## v6.158.35 — HasData 共享月度额度池 + 网页抓取工具 + 架构与调研范式对标
+
+用户要求再审查测试一遍、把 HasData 网页抓取限额管住、梳理架构与调研范式。架构对标报告：`docs/架构与调研范式对标报告.md`。
+
+- **HasData 共享额度池（防超支）**：HasData 免费计划只有一个 1,000 credits/月 池（免绑卡）；原先 `bing-hasdata` 单独按 950 上限预扣，若网页抓取另建一份 950 上限，合计可达 1,900 credits。`quota_guard.py` 引入共享 `bucket="bing-hasdata"`：`bing-hasdata`（Bing MCP）与 `hasdata-scrape`（网页抓取）读写同一行月度用量、共享同一上限；`HASDATA_MONTHLY_LIMIT` 为首选覆盖变量，兼容旧名 `HASDATA_BING_MONTHLY_LIMIT`；`report()` 按池去重展示一次。
+- **新增 HasData Web Scraping 工具** `scripts/hasdata_scrape.py`：显式调用 `POST https://api.hasdata.com/scrape/web`（`x-api-key: $HASDATA_API_KEY`，只从环境变量读取、只发该主机）；支持 `--format`、`--extract-rules`、`--ai-extract-rules`、`--wait-for`、`--no-js`、`--screenshot`、`--output`。不接入 `body_fetch` 自动链路，避免批量调研隐式消耗额度。收费口径按官方表（2026-12 核查）：datacenter + `jsRendering=false` 1 credit、默认 true 10 credits；residential 5/15 credits；调用前按估算预扣，失败也保守计入。请求统一经共享传输层 `engines/fallback._http_post`（`allow_redirects=False` 禁 3xx、`max_retries=1` 只发一次）发送；`engines/fallback.py` 出口白名单只放行 `api.hasdata.com`（不放行 hasdata.com 全域）。
+- **全量审查发现并修复**：新脚本第一版直接使用 `urllib.request` 发请求，被 `test_v6151_transport.py` 拦下（绕过带 TLS 指纹/状态记录的共享传输层）；已改用 `engines/fallback._http_post` 并保留 `allow_redirects=False`，同时在出口白名单补 `api.hasdata.com`。全量复跑时该测试由红转绿。
+- **已发生的验证调用补记台账**：2026-12-31 对 `api.hasdata.com/scrape/web` 的单次验证（默认 JS 渲染，官方 10 credits）补记为 `hasdata-scrape` 预扣 10，真实台账显示 HasData 共享池 10/950；不再重复发起联网验证。
+- **审查修复**：`quota_guard.py` 输出中的 `ℹ` 信息符号改为 `[INFO]`；HasData 共享池及 `hasdata-scrape` 写入 README/SKILL 单行规则/data-sources/playbooks/新用户密钥清单；`mcp-config.md` 补 HasData 网页抓取说明；`SKILL.md` 保持 850 行。
+- **新增测试** `tests/test_v6196_hasdata_scrape_quota.py`（10 项）：共享 bucket 扣减与超限拦截、环境变量新名优先/旧名兼容、四档计费估算、payload/非法 URL、缺 key 零网络零扣费、零额度零网络、成功调用只打 api.hasdata.com 且 x-api-key 正确、HTTP 错误保守计入、3xx 重定向硬拒、CLI 输出。
+- **架构文档**：`docs/架构与调研范式对标报告.md`：系统分层与流程、与 OpenAI Deep Research / Anthropic Multi-Agent Research / DeepResearch Bench（RACE+FACT）等范式映射、HasData 共享池架构图、可验证指标与下一步路线；明确不宣称未经外部基准验证的“全面超越”。
+- **验证**：新增测试与 quota/Bing/Docs/playbook/签名/锚点/禁 emoji 回归通过；`sync_test_counts --write` 更新计数（内核 2305 + 壳 50 = 2355 收集，222 个测试文件）；preflight 通过；全量 `run_all_tests.py` 实测 **2,333 passed / 0 failed / 4 skipped**（内核 2,285 passed + 2 skipped，壳 48 passed + 2 skipped）。
+
+---
+
 ## v6.158.34 — 代码检查与工程规范整改：产品全量清除 emoji + 禁 emoji 门禁 + 测试/文档口径修复
 
 用户要求做深入代码检查，明确反感代码里的 emoji（AI 味重、影响输出），并要求遵循大厂前后端工程规范。整改报告：`docs/dev/2026-12-31-代码检查与工程规范整改报告.md`。

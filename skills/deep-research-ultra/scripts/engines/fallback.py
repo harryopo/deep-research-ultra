@@ -236,6 +236,10 @@ _EGRESS_ALLOW = frozenset({
     # v6.158.32：元宝搜索（腾讯云 WSA SearchPro，固定端点 api.wsa.cloud.tencent.com）。
     # 只放行该服务域，不放行 cloud.tencent.com 全域。
     'wsa.cloud.tencent.com',
+    # v6.158.35：HasData Web Scraping API（固定端点 api.hasdata.com/scrape/web）。
+    # 只放行 API 主机，不放行 hasdata.com 全域；请求由显式 hasdata_scrape.py 触发，
+    # 并在调用 _http_post 时关闭重定向，避免 x-api-key 被带往其他主机。
+    'api.hasdata.com',
 })
 _EGRESS_LOCAL = {'localhost', '127.0.0.1', '::1'}
 
@@ -412,6 +416,7 @@ def _http_post(
     max_retries: int = 3,
     proxy: Optional[str] = None,
     impersonate: str = "chrome",
+    allow_redirects: bool = True,
 ) -> Optional[bytes]:
     """
     带重试的 HTTP POST 请求（优先使用 curl_cffi 进行 TLS 指纹伪装）
@@ -425,6 +430,8 @@ def _http_post(
         max_retries: 最大重试次数
         proxy: HTTP 代理地址
         impersonate: curl_cffi TLS 指纹伪装目标（默认 chrome，自动跟随最新版本）
+        allow_redirects: 是否允许跟随 3xx；携带 API key 的请求应设为 False，
+            防止密钥被重定向到其他主机（v6.158.35）
 
     Returns:
         响应内容（bytes），失败返回 None
@@ -454,6 +461,7 @@ def _http_post(
                     timeout=timeout,
                     proxies={"http": proxy, "https": proxy} if proxy else None,
                     impersonate=impersonate,
+                    allow_redirects=allow_redirects,
                 )
                 if r.status_code in (200, 201):
                     return r.content
@@ -470,11 +478,18 @@ def _http_post(
         _note_transport_degraded()  # curl_cffi 未安装，退回 urllib（说一次）
 
     # 降级到 urllib 实现
+    handlers = []
     if proxy:
-        proxy_handler = urllib.request.ProxyHandler({'http': proxy, 'https': proxy})
-        opener = urllib.request.build_opener(proxy_handler)
-    else:
-        opener = urllib.request.build_opener()
+        handlers.append(urllib.request.ProxyHandler({'http': proxy, 'https': proxy}))
+    if not allow_redirects:
+        class _RejectRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                raise urllib.error.HTTPError(
+                    req.full_url, code, 'redirect blocked for credentialed request',
+                    headers, fp,
+                )
+        handlers.append(_RejectRedirect())
+    opener = urllib.request.build_opener(*handlers)
 
     for attempt in range(max_retries):
         try:

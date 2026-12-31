@@ -13,7 +13,11 @@
 - 默认上限在官方免费额度上留 5% 安全垫（1900/2000、950/1000、950/1000）：
   用于覆盖本闸门上线前已发生的未记账调用、供应商口径差异与重试；
   可用环境变量 `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` /
-  `YUANBAO_MONTHLY_LIMIT` 显式覆盖（填你确认过的可用余量）。
+  `YUANBAO_MONTHLY_LIMIT` / `HASDATA_MONTHLY_LIMIT` 显式覆盖（填你确认过的可用余量）。
+- 共享额度池：HasData 的 Bing MCP（10 credits/成功调用）与网页抓取 API（按渲染/代理
+  1/5/10/15 credits/成功调用）共用同一个 1,000 credits/月 免费池；两者走同一 bucket
+  预扣，总用量不会各自按 950 上限重复计算导致超支（v6.158.35）。
+  `HASDATA_MONTHLY_LIMIT` 为首选覆盖变量，兼容旧名 `HASDATA_BING_MONTHLY_LIMIT`。
 - 数据库路径默认 `~/.deep-research-ultra/quota_usage.sqlite3`；
   用 `DRUX_QUOTA_DB` 可改（测试用临时文件隔离，绝不碰真实额度账）。
 
@@ -42,6 +46,9 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 #            scrape/crawl 1 credit/页，map 1 credit/次
 #   bing-hasdata  HasData Bing MCP：1000 credits/月（≈100 次，无需绑卡），
 #            10 credits / 成功调用（见 github.com/HasData/bing-mcp）
+#   hasdata-scrape HasData 网页抓取 API：与 bing-hasdata 共享同一个 1000 credits/月 池；
+#            datacenter 代理：jsRendering=false 1 credit / true（API 默认）10 credits；
+#            residential 代理：5 credits（no JS）/ 15 credits（JS）
 SPECS: Dict[str, Dict[str, Any]] = {
     "yuanbao": {
         "label": "元宝搜索",
@@ -68,15 +75,40 @@ SPECS: Dict[str, Dict[str, Any]] = {
         "console": "www.firecrawl.dev",
     },
     # HasData Bing MCP：10 credits/成功调用；免费 1,000 credits/月（≈100 次，无需绑卡）
+    # 与 hasdata-scrape 共用同一个 bucket="bing-hasdata" 的月度池。
     "bing-hasdata": {
         "label": "Bing MCP",
         "free_monthly": 1000,
         "default_limit": 950,
         "unit": "credits",
-        "env": "HASDATA_BING_MONTHLY_LIMIT",
+        "env": "HASDATA_MONTHLY_LIMIT",
+        "env_aliases": ["HASDATA_BING_MONTHLY_LIMIT"],
         "console": "app.hasdata.com",
+        "bucket": "bing-hasdata",
+    },
+    # HasData 网页抓取 API（api.hasdata.com/scrape/web）：共享上条 1,000 credits/月 免费池
+    "hasdata-scrape": {
+        "label": "HasData 网页抓取",
+        "free_monthly": 1000,
+        "default_limit": 950,
+        "unit": "credits",
+        "env": "HASDATA_MONTHLY_LIMIT",
+        "env_aliases": ["HASDATA_BING_MONTHLY_LIMIT"],
+        "console": "app.hasdata.com",
+        "bucket": "bing-hasdata",
     },
 }
+
+
+def _bucket(engine: str) -> str:
+    """额度计数桶：共享池的引擎共用一个 bucket，避免各自计费导致总用量超限。"""
+    return str(SPECS[engine].get("bucket") or engine)
+
+
+def _env_candidates(engine: str) -> List[str]:
+    spec = SPECS[engine]
+    names = [spec.get("env", "")] + list(spec.get("env_aliases") or [])
+    return [n for n in names if n]
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS monthly_usage (
@@ -129,11 +161,17 @@ def current_month(now: Optional[datetime] = None) -> str:
 
 
 def get_limit(engine: str) -> int:
-    """当前生效的月度硬上限（环境变量覆盖 > 默认安全垫）。"""
+    """当前生效的月度硬上限（环境变量覆盖 > 默认安全垫）。
+
+    共享池的别名引擎读取同一组环境变量：首选 HASDATA_MONTHLY_LIMIT，
+    兼容旧名 HASDATA_BING_MONTHLY_LIMIT。
+    """
     if engine not in SPECS:
         raise KeyError(f"未配置月度额度的引擎：{engine}")
-    raw = (os.environ.get(SPECS[engine]["env"]) or "").strip()
-    if raw:
+    for env_name in _env_candidates(engine):
+        raw = (os.environ.get(env_name) or "").strip()
+        if not raw:
+            continue
         try:
             v = int(raw)
             if v >= 0:
@@ -175,13 +213,14 @@ def reserve(engine: str, units: int = 1, action: str = "search",
         units = 1
     month = month or current_month(now)
     limit = get_limit(engine)
+    bucket = _bucket(engine)
     ts = (now or datetime.now()).isoformat(timespec="seconds")
     conn = _connect()
     try:
         conn.execute("BEGIN IMMEDIATE")
         row = conn.execute(
             "SELECT used FROM monthly_usage WHERE engine=? AND month=?",
-            (engine, month),
+            (bucket, month),
         ).fetchone()
         used = int(row[0]) if row else 0
         if used + units > limit:
@@ -191,12 +230,12 @@ def reserve(engine: str, units: int = 1, action: str = "search",
         if row:
             conn.execute(
                 "UPDATE monthly_usage SET used=?, updated_at=? WHERE engine=? AND month=?",
-                (new_used, ts, engine, month),
+                (new_used, ts, bucket, month),
             )
         else:
             conn.execute(
                 "INSERT INTO monthly_usage(engine, month, used, updated_at) VALUES(?,?,?,?)",
-                (engine, month, new_used, ts),
+                (bucket, month, new_used, ts),
             )
         conn.execute(
             "INSERT INTO usage_events(ts, engine, month, units, action, status, note) "
@@ -206,6 +245,7 @@ def reserve(engine: str, units: int = 1, action: str = "search",
         conn.execute("COMMIT")
         return {
             "engine": engine,
+            "bucket": bucket,
             "month": month,
             "used": new_used,
             "units": units,
@@ -285,20 +325,39 @@ def estimate_units(engine: str, action: str = "search", **kwargs: Any) -> int:
     if engine == "bing-hasdata":
         return 10           # HasData Bing MCP：10 credits / 成功调用
 
+    if engine == "hasdata-scrape":
+        # HasData Web Scraping API 官方计费口径（2026-12 核查）：
+        #   datacenter: jsRendering=false 1 / true 10（API 默认渲染开）
+        #   residential: no-JS 5 / JS 15
+        js_raw = kwargs.get("js_rendering", kwargs.get("jsRendering", True))
+        if isinstance(js_raw, str):
+            js = js_raw.strip().lower() not in {"0", "false", "no", "off", ""}
+        else:
+            js = bool(js_raw)
+        proxy = str(kwargs.get("proxy") or kwargs.get("proxy_type")
+                    or kwargs.get("proxyType") or "").strip().lower()
+        residential = bool(proxy) and proxy not in {
+            "datacenter", "datacenter_proxy", "datacenter-proxy", "none", "false",
+        }
+        if residential:
+            return 15 if js else 5
+        return 10 if js else 1
+
     return 1
 
 
 def get_status(engine: str, month: Optional[str] = None) -> Dict[str, Any]:
-    """某引擎某月的额度快照（只读；库不存在会建空库）。"""
+    """某引擎某月的额度快照（只读；库不存在会建空库；共享池引擎读同一个 bucket）。"""
     if engine not in SPECS:
         raise KeyError(f"未配置月度额度的引擎：{engine}")
     month = month or current_month()
     limit = get_limit(engine)
+    bucket = _bucket(engine)
     conn = _connect()
     try:
         row = conn.execute(
             "SELECT used FROM monthly_usage WHERE engine=? AND month=?",
-            (engine, month),
+            (bucket, month),
         ).fetchone()
     finally:
         conn.close()
@@ -307,6 +366,7 @@ def get_status(engine: str, month: Optional[str] = None) -> Dict[str, Any]:
     spec = SPECS[engine]
     return {
         "engine": engine,
+        "bucket": bucket,
         "label": spec["label"],
         "month": month,
         "used": used,
@@ -347,8 +407,17 @@ def history(limit: int = 20, month: Optional[str] = None) -> List[Dict[str, Any]
 
 
 def report(month: Optional[str] = None) -> List[Dict[str, Any]]:
+    """按额度池汇总（共享池只出一行，避免把同一份已用量重复计数展示）。"""
     month = month or current_month()
-    return [get_status(name, month) for name in SPECS]
+    seen = set()
+    out: List[Dict[str, Any]] = []
+    for name in SPECS:
+        bucket = _bucket(name)
+        if bucket in seen:
+            continue
+        seen.add(bucket)
+        out.append(get_status(name, month))
+    return out
 
 
 def format_report(month: Optional[str] = None) -> str:
@@ -359,14 +428,18 @@ def format_report(month: Optional[str] = None) -> str:
         f"  库：{db_path()}",
     ]
     for r in rows:
+        shared = ""
+        if r["bucket"] != r["engine"] or r["engine"] == "bing-hasdata":
+            shared = "  ｜共享池：Bing MCP + HasData 网页抓取"
         lines.append(
             f"  {r['label']:<8} {r['engine']:<10} 已用 {r['used']:>4}/{r['limit']:<4} "
             f"（剩 {r['remaining']:>4} {r['unit']}）  官方免费 {r['free_monthly']} "
-            f"｜覆盖上限：{r['env']}"
+            f"｜覆盖上限：{r['env']}{shared}"
         )
-    lines.append("  ℹ 预扣=发请求前计入（失败的调用也保守计入）；默认留 5% 安全垫，")
-    lines.append("     可用环境变量把上限改成你确认过的余量；跨月自动从 0 起算。")
-    lines.append("  ℹ --probe 也会发真实请求，同样消耗额度（每条 1 次起步；Bing MCP 10 credits/次）。")
+    lines.append("  [INFO] 预扣=发请求前计入（失败的调用也保守计入）；默认留 5% 安全垫，")
+    lines.append("         可用环境变量把上限改成你确认过的余量；跨月自动从 0 起算。")
+    lines.append("  [INFO] --probe 也会发真实请求，同样消耗额度（每条 1 次起步；Bing MCP 10 credits/次）。")
+    lines.append("  [INFO] HasData 共享池：Bing MCP 10 credits/次；网页抓取默认（JS 渲染）10、--no-js 1、residential 5/15。")
     return "\n".join(lines)
 
 

@@ -769,7 +769,8 @@ scripts/
 ├── report.py                # 报告生成（元信息 + 账本附录 D + Tier 分布）
 ├── progress.py              # 进度跟踪 + ETA
 ├── cache.py                 # LRU 缓存
-├── quota_guard.py           # 月度免费额度闸门（元宝/Tavily/Firecrawl 调用前预扣、超额硬拦截、按自然月 SQLite 台账）
+├── quota_guard.py           # 月度免费额度闸门（元宝/Tavily/Firecrawl/HasData 调用前预扣、超额硬拦截、按自然月 SQLite 台账；HasData 共享池）
+├── hasdata_scrape.py        # HasData Web Scraping API（显式调用；与 bing-hasdata 共用额度桶）
 └── tests/
     ├── test_core.py         # 核心模块单元测试
     ├── test_console.py      # GBK 控制台冒烟（CLI 不崩 + 中文以 UTF-8 落管道）
@@ -830,7 +831,7 @@ python "${SKILL_DIR}/scripts/research.py" "<主题>" --plan-only --effort standa
   --dimensions "现状与主要玩家,技术路线,生态与成熟度,风险与局限,落地成本"   # 子问题数应等于维度数
 ```
 
-### 月度免费额度闸门（v6.158.32 / v6.158.33）
+### 月度免费额度闸门（v6.158.32 / v6.158.33 / v6.158.35）
 
 ```bash
 python "${SKILL_DIR}/scripts/quota_guard.py"              # 本月台账（yuanbao/tavily/firecrawl/bing-hasdata）
@@ -839,10 +840,11 @@ python "${SKILL_DIR}/scripts/quota_guard.py" --history 20 # 最近 20 条调用�
 ```
 
 - 调用前原子预扣，超额硬拦截不发请求；失败的调用也保守计入；跨月自动从 0 起算。
-- 默认上限 1900/2000（元宝，次）、950/1000（Tavily credits）、950/1000（Firecrawl credits）、950/1000（Bing MCP HasData credits，每次 10 credits）留 5% 安全垫；用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` / `HASDATA_BING_MONTHLY_LIMIT` 覆盖，`DRUX_QUOTA_DB` 可换库路径。
+- 默认上限 1900/2000（元宝，次）、950/1000（Tavily credits）、950/1000（Firecrawl credits）、950/1000（HasData 共享池 credits；Bing MCP 每次 10 credits，网页抓取默认 10、`--no-js` 1、residential 5/15）留 5% 安全垫；用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` / `HASDATA_MONTHLY_LIMIT`（兼容旧名 `HASDATA_BING_MONTHLY_LIMIT`）覆盖，`DRUX_QUOTA_DB` 可换库路径。HasData 的 `bing-hasdata` 与 `hasdata_scrape.py` 共用同一个 bucket，不会各自按上限重复计算。
 - 调度：不限次数的源优先；限额源只做深度/广度补充，排在链尾，耗尽自动跳过（显式 `--sources` 仍尊重用户指定但会先提示）。
 - `--probe` 也发真实请求，同样消耗额度（每条 1 次起步，Bing MCP 10 credits）；pytest conftest 自动隔离到临时额度库。
 - **Bing MCP（v6.158.33）**：`open-websearch@2.2.0` 工具 schema 是 `query/limit/engines`（旧 `num`/`engine` 已被静默忽略，本版修正）；`open-websearch` 默认引擎即 Bing，是免 key 的 Bing MCP 通道。`bing-hasdata`（`npx -y @hasdata/bing-mcp`，需 `HASDATA_API_KEY`，免费 1,000 credits/月≈100 次，无需绑卡）提供结构化 SERP/Copilot/地域；先 `setup-engines.ps1 -Apply` 在 key 就绪后注册。`bing-cn-mcp` 与 open-websearch 同为必应结果页抓取、实测同源结果相同，不重复注册（已合并进 open-websearch 通道）。
+- **HasData 网页抓取（v6.158.35）**：`scripts/hasdata_scrape.py --url <URL> [--no-js] [--format markdown,text] [--extract-rules JSON] [--output FILE]`，POST `https://api.hasdata.com/scrape/web`（`x-api-key: $HASDATA_API_KEY`）。只显式调用；与 `bing-hasdata` 共享 1,000 credits/月 免费池并经 `quota_guard` 同一桶预扣；拒 3xx 重定向，密钥只发往 api.hasdata.com；默认 JS 渲染 10 credits，`--no-js` 1 credit，residential 5/15。
 
 ---
 

@@ -205,6 +205,20 @@ claude mcp add bing-hasdata \
 - 免 key 的 Bing MCP：`open-websearch@2.x`（默认 `engines=["bing"]`，本插件已内置；schema 为 `query/limit/engines`，`limit` 1..50）
 - 额度优先级：`open-websearch`（不限次数）→ `bing-academic`（免 key 兜底）→ `bing-hasdata`（月度限额，链尾补充）
 
+### 4.7 HasData Web Scraping（v6.158.35）
+
+```bash
+# 与 bing-hasdata 共用同一个 1,000 credits/月 HasData 免费池（quota_guard 共享 bucket）
+python scripts/hasdata_scrape.py --url https://example.com --format markdown          # 默认 JS 渲染 10 credits
+python scripts/hasdata_scrape.py --url https://example.com --no-js --format markdown  # 静态页 1 credit
+python scripts/hasdata_scrape.py --url https://example.com --no-js \
+    --extract-rules '{"title":"h1"}' --output result.json
+```
+
+- 鉴权：`HASDATA_API_KEY` 环境变量（`x-api-key`），只请求 `https://api.hasdata.com/scrape/web`；拒绝 3xx 重定向；不被自动正文补全隐式调用。
+- 月度闸门：`quota_guard.py` 的 `hasdata-scrape` 与 `bing-hasdata` 共用一个 bucket，超过 `HASDATA_MONTHLY_LIMIT`（兼容 `HASDATA_BING_MONTHLY_LIMIT`）即拦截不发请求。
+- 计费口径：datacenter 代理 `jsRendering=false` 1 credit、默认 true 10 credits；residential 代理 5/15 credits；失败也按预扣保守计入台账。
+
 ---
 
 ## 五、降级策略
