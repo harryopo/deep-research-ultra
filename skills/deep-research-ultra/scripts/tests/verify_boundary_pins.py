@@ -103,14 +103,14 @@ CLAIMED = [
     # research.py filter_by_relevance 的四道门（嵌套门槛：外层不够数就整体放回）
     ("research.py", 421, "compare", "<"),        # min_relevance <= 0
     ("research.py", 428, "compare", ">"),        # _relevance(r) >= min_relevance
-    ("research.py", 439, "const", "6"),          # min(target_count, 5)
+    ("research.py", 438, "const", "6"),          # min(target_count, 5)
     ("research.py", 439, "compare", ">"),        # len(strong) >= needed
-    ("research.py", 1006, "not", ""),             # elif not auto_claim
+    ("research.py", 1020, "not", ""),             # elif not auto_claim
     # cmd_search 里的两道门：要真跑一遍检索流程才观察得到（夹具见测试文件）
-    ("research.py", 2091, "compare", ">="),       # args.min_score > 0
-    ("research.py", 2091, "compare", ">"),       # craap_score['total'] >= min_score
-    ("research.py", 2928, "compare", ">="),      # len(content) > 500
-    ("research.py", 2928, "const", "501"),       # content[:500]
+    ("research.py", 2103, "compare", ">="),       # args.min_score > 0
+    ("research.py", 2105, "compare", ">"),       # craap_score['total'] >= min_score
+    ("research.py", 2942, "compare", ">="),      # len(content) > 500
+    ("research.py", 2942, "const", "501"),       # content[:500]
     ("ledger.py", 1247, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
     ("ledger.py", 1247, "boolop", "and"),         # ... or ... -> and
     ("ledger.py", 1803, "compare", ">="),        # len(val) > 1 -> >= 1
@@ -124,8 +124,8 @@ CLAIMED = [
     ("validate_report.py", 231, "const", "3"),       # level > 2
     ("validate_report.py", 251, "compare", ">"),     # chars >= MIN_OWN_SECTION_CHARS
     ("validate_report.py", 257, "compare", "!="),    # key == 'bluf'
-    ("validate_report.py", 813, "const", "2"),       # sum(1 for ...)
-    ("validate_report.py", 816, "compare", ">"),     # low_ratio >= 0.3
+    ("validate_report.py", 819, "const", "2"),       # sum(1 for ...)
+    ("validate_report.py", 822, "compare", ">"),     # low_ratio >= 0.3
     # tier.py：全量实跑 87 个变异跑完后剩下的 5 条未钉，其中 4 条在这里。
     # 逐条实测之后：L133 与 L250 是真缺口，L135 两条是等价变异。
     ("tier.py", 133, "compare", ">"),        # len(parts) >= 3
@@ -139,9 +139,9 @@ CLAIMED = [
     # 也就是说：**边界清单有分母，随机抽样没有；两者互补，不是替代。**
     # 逐条实测过的可观察差异见 test_v688_boundary_pins.py 第十七节。
     ("research.py", 686, "boolop", "and"),    # goal=args.goal or ''  -> and
-    ("research.py", 1926, "compare", "in"),   # name not in explicit_sources -> in
-    ("research.py", 1967, "compare", "in"),   # 同上（降级链那份拷贝）
-    ("research.py", 2339, "compare", "is"),   # ledger is not None -> is None
+    ("research.py", 1940, "compare", "in"),   # name not in explicit_sources -> in
+    ("research.py", 1981, "compare", "in"),   # 同上（降级链那份拷贝）
+    ("research.py", 2353, "compare", "is"),   # ledger is not None -> is None
     ("ledger.py", 646, "const", "3"),         # max_retries=2 -> 3
     ("ledger.py", 1151, "boolop", "or"),      # type=='source' and claim_id -> or
 ]
@@ -173,7 +173,7 @@ EQUIVALENT = [
     # 而 `Reflector(max_rounds=0)` 构造本身没有副作用（实测可构造）。
     # 跑三次 cmd_search（rr=0/1/2）归一化时间戳后逐字节比对：**全部相同**。
     # 那一圈唯一的输出差异是报告里的「生成时间」，那是墙钟不是行为。
-    ("research.py", 2324, "compare", ">=",
+    ("research.py", 2338, "compare", ">=",
      "`args.reflect_rounds > 0` → `>= 0`：进分支但 range(1,1) 空转，"
      "Reflector(max_rounds=0) 无副作用；rr=0/1/2 三次实跑归一化时间戳后逐字节相同。"),
     # tier.py L135 `if len(parts) >= 2` 的两条：扫 13 个主机全部不变。
@@ -194,7 +194,7 @@ EQUIVALENT = [
     # **两版都会 mkdir**。副本上实测：PARENT_EXISTS/FILE_EXISTS 两边都是 True。
     # 这一条长得极像缺口 —— 它就是为了补目录才写的那半句 —— 但补目录这半个意图
     # 在两版里都实现了。
-    ("research.py", 850, "boolop", "or",
+    ("research.py", 864, "boolop", "or",
      "`p.parent and not p.parent.exists()` → `or`：Path 没有 __bool__/__len__，"
      "`bool(p.parent)` 恒为 True，`or` 短路在第一个操作数，"
      "`p.parent.exists()` 根本不求值 —— 两版都会 mkdir。副本实测输出目录与文件两侧都建成。"),
@@ -372,23 +372,23 @@ PIN_ANCHORS = {
     ('ledger.py', 1803): "if len(val) > 1 and val.startswith('-'):",
     ('research.py', 421): 'if min_relevance <= 0:',
     ('research.py', 428): 'strong = [r for r in results if _relevance(r) >= min_relevance]',
-    ('research.py', 439): 'needed = max(1, min(target_count, 5))',
+    ('research.py', 438): 'needed = max(1, min(target_count, 5))',
     ('research.py', 439): 'if len(strong) >= needed:',
     ('research.py', 686): "goal=args.goal or '',",
-    ('research.py', 850): 'if p.parent and not p.parent.exists():',
-    ('research.py', 1006): 'elif not auto_claim:',
+    ('research.py', 864): 'if p.parent and not p.parent.exists():',
+    ('research.py', 1020): 'elif not auto_claim:',
     # [WARN] 1084 与 1114 是**同一行代码的两份拷贝**，指纹必然相同。
     #   `test_anchors_are_actually_distinctive_enough` 判的是
     #   「命中多行且不含自己」才报错，两行都在 hits 里所以放过 —— 这是对的：
     #   锚点在这里的作用是「别漂到别的算子上」，而这两行本来就该一起动。
     #   （v6.110 并入 dr-016 后整体 +6；尾段函数体另有 +53）
-    ('research.py', 1926): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 1967): "if not engine.has_capability('search') and name not in explicit_sources:",
-    ('research.py', 2091): 'if args.min_score > 0:',
-    ('research.py', 2091): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
-    ('research.py', 2324): 'if args.reflect_rounds > 0 and plan:',
-    ('research.py', 2339): 'if ledger is not None:',
-    ('research.py', 2928): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
+    ('research.py', 1940): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 1981): "if not engine.has_capability('search') and name not in explicit_sources:",
+    ('research.py', 2103): 'if args.min_score > 0:',
+    ('research.py', 2105): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
+    ('research.py', 2338): 'if args.reflect_rounds > 0 and plan:',
+    ('research.py', 2353): 'if ledger is not None:',
+    ('research.py', 2942): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
     ('score.py', 458): 'if years_ago <= 0:',
     ('score.py', 460): 'elif years_ago == 1:',
     ('score.py', 456): 'elif years_ago == 2:',
@@ -416,8 +416,8 @@ PIN_ANCHORS = {
     ('validate_report.py', 231): 'if level > 2:',
     ('validate_report.py', 251): 'if chars >= MIN_OWN_SECTION_CHARS and cites == 0:',
     ('validate_report.py', 257): "if key == 'bluf' and chars >= MIN_OWN_SECTION_CHARS:",
-    ('validate_report.py', 813): "low = sum(1 for s in sources if s.get('tier') == 4)",
-    ('validate_report.py', 816): 'if low_ratio >= 0.3:',
+    ('validate_report.py', 819): "low = sum(1 for s in sources if s.get('tier') == 4)",
+    ('validate_report.py', 822): 'if low_ratio >= 0.3:',
     ('verify_quotes.py', 61): 'def quoted_spans(text, floor=2):',
     ('verify_quotes.py', 69): 'if frag and frag not in out:',
     ('verify_quotes.py', 75): 'return [f for f in quoted_spans(text) if len(f) >= min_len]',

@@ -50,7 +50,7 @@
 ### 前置条件
 
 - Python 3.10+，且 `python` 在 PATH 上（插件模式下宿主会直接 spawn 它）
-- 第三方依赖只有一个：`ddgs`；插件模式额外需要 `mcp>=2.1,<3`
+- 必需 Python 依赖：`ddgs>=6.0.0`（搜索降级引擎）、`curl_cffi>=0.7.0`（TLS 指纹传输层）；插件模式另需 `mcp>=2.1,<3`（完整清单见 `skills/deep-research-ultra/requirements.txt`）
 - 任一 Agent 宿主（Qoder / Claude Code / TRAE / Codex CLI 等）
 
 ### 方式一：解包即用（默认，零注册、零重启）
@@ -436,8 +436,8 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
 ├── docs/{specs,plans,dev}/           # 设计文档、实现计划、体检与决策记录
 └── skills/deep-research-ultra/       # ← 解包即用的 skill 本体
     ├── SKILL.md                      # 接口文档：命令照抄即可，签名表见 §14.3
-    ├── requirements.txt              # 唯一第三方依赖 ddgs
-    ├── evals/evals.json              # 评测集（40 个场景）
+    ├── requirements.txt              # 依赖清单（必需：ddgs / curl_cffi / mcp；可选依赖见注释）
+    ├── evals/evals.json              # 评测集（53 个场景）
     ├── references/                   # 10 份操作手册与配置指南
     └── scripts/
         ├── research.py               # 主入口（--probe / --env-check / --plan-only / --source-query…）
@@ -461,7 +461,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 222 个测试文件 / 2305 个用例
+        └── tests/                    # 223 个测试文件 / 2319 个用例
 ```
 
 ## 测试
@@ -477,7 +477,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2355 项**（内核 2305 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2369 项**（内核 2319 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
@@ -503,7 +503,7 @@ python -m pytest tests/ -v
 | MCP 集成 | 支持：6 个 MCP | 不支持 | 不支持 | 不支持 |
 | Skill 复用 | 支持：6 个 skill | 不支持 | 不支持 | 不支持 |
 | 中文优化 | 支持：多引擎 | 有限 | 有限 | 不支持 |
-| 费用 | 完全免费 | 付费 | 付费 | 开源 |
+| 费用 | 免费开源（外部数据源按其自身规则，部分需自备免费 Key） | 付费 | 付费 | 开源 |
 | 报告格式 | HTML / Markdown / JSON / CSV | 文本 | 文本 | 文本 |
 | Mermaid 可视化 | 支持 | 不支持 | 不支持 | 不支持 |
 

@@ -1902,10 +1902,19 @@ def _main(argv: Optional[List[str]] = None) -> int:
             if not isinstance(slots, dict):
                 print('--slots-json 必须是对象（{"槽名": "值"}）', file=sys.stderr)
                 return 2
+        # v6.159.0（自评 P1）：创建时不许直接写 verified——verified 必须走
+        # set-status / verify-primary 的护栏（独立来源、逐字对账等），
+        # 否则 add-claim 就是一条绕过验证的旁路（探针 C4）。
+        _status = _opt('--status', 'pending')
+        if str(_status).strip().lower() == 'verified':
+            print('[ERROR] add-claim 不接受 --status verified：'
+                  '请先用 pending 建 claim、挂来源，再用 set-status / verify-primary '
+                  '通过校验护栏后转 verified', file=sys.stderr)
+            return 2
         entry = ledger.add_claim(
             claim=args[args.index('--text') + 1],
             topic=_opt('--topic', 'general'),
-            status=_opt('--status', 'pending'),
+            status=_status,
             perspective=_opt('--perspective', 'general'),
             confidence=float(_opt('--confidence', '0.5')),
             claim_id=_opt('--id', '') or None,

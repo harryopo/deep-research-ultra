@@ -39,9 +39,49 @@ SUITES = [
 # 正常一轮 13–16 分钟（780–960s）；给 25 分钟，慢机器也不误杀。
 WALL_LIMIT = float(os.environ.get('DRUX_TEST_WALL', '1500'))
 
+# 每套的完整输出与失败清单落盘目录（.research/ 已被 .gitignore 忽略）。
+# 2027-01 自评实测：全量只打印了三行汇总，首跑 4 failed 里有两个连测试名都
+# 没留下来，无法复盘。从这版起：每次运行都留日志，有失败时把 FAILED 行打出来。
+FAILURE_LOG_DIR = REPO / '.research' / 'test-failures'
+
 # pytest -q 的最后一句摘要：「1954 passed, 7 failed, 3 skipped in 812.40s」。
 # 认到它就等于拿到了结论——后面只剩退出动作，退出挂住与结论无关。
 _SUMMARY_RE = re.compile(r'\d+ (?:passed|failed|skipped)(?:[,\s].*?)? in [\d.]+s')
+
+
+def failure_lines(out: str):
+    """从 pytest 输出里取逐条失败测试名（需配合 -rf 才会打印 FAILED 行）。"""
+    hits = []
+    for line in (out or '').splitlines():
+        s = line.strip()
+        if s.startswith('FAILED ') or s.startswith('ERROR '):
+            hits.append(s)
+    return hits
+
+
+def _slug(label: str) -> str:
+    slug = re.sub(r'[^A-Za-z0-9\u4e00-\u9fff]+', '-', label).strip('-')
+    return slug or 'suite'
+
+
+def save_failure_log(label: str, out: str, log_dir: Path = None,
+                     ts: str = None) -> Path:
+    """把一套测试的完整输出落盘，返回日志路径。
+
+    文件名带时间戳（保留历史），同时留一份 `<slug>-latest.log` 方便直接打开。
+    """
+    d = Path(log_dir) if log_dir is not None else FAILURE_LOG_DIR
+    d.mkdir(parents=True, exist_ok=True)
+    slug = _slug(label)
+    stamp = ts or time.strftime('%Y%m%d-%H%M%S')
+    path = d / f'{stamp}-{slug}.log'
+    path.write_text(out or '', encoding='utf-8', errors='replace')
+    try:
+        (d / f'{slug}-latest.log').write_text(out or '', encoding='utf-8',
+                                              errors='replace')
+    except OSError:
+        pass
+    return path
 
 
 def parse_summary(out: str):
@@ -69,7 +109,7 @@ def run_suite(cwd: Path):
     with tempfile.TemporaryFile() as fh:
         proc = subprocess.Popen(
             # -u：不缓冲。挂住那一刻要能从文件里读出已经跑到第几个测试。
-            [sys.executable, '-u', '-m', 'pytest', '-q', '--tb=line',
+            [sys.executable, '-u', '-m', 'pytest', '-q', '--tb=line', '-rf',
              '-m', 'not slow'],
             cwd=str(cwd), stdin=subprocess.DEVNULL, stdout=fh,
             stderr=subprocess.STDOUT)
@@ -109,12 +149,15 @@ def main() -> int:
     parsed_all = True
     for label, cwd in SUITES:
         code, out, timed_out, finished = run_suite(cwd)
+        log_path = save_failure_log(label, out)
+        log_note = f'   日志：{log_path}'
         if timed_out:
             # 不计 passed/failed：pytest 没给出摘要，任何数字都是编的。
             # 但必须让整轮红 —— 挂住的验收等于没验收。
             total_failed += 1
             print(f'!! {label}: 超过 {WALL_LIMIT:.0f}s 仍未结束 —— 挂住了，'
                   f'这不是通过（也不是失败：没有摘要）')
+            print(log_note)
             tail = out[-2000:]
             if tail.strip():
                 print('   已捕获输出的最后 2000 字：')
@@ -132,6 +175,7 @@ def main() -> int:
         if passed == 0 and failed == 0 and skipped == 0:
             parsed_all = False
             print(f'!! {label}: 解析不到 pytest 摘要（退出码 {code}）')
+            print(log_note)
             print(out[-600:])
             continue
         total_passed += passed
@@ -141,6 +185,17 @@ def main() -> int:
         mark = 'OK' if failed == 0 else '!!'
         tail = f', {skipped} skipped' if skipped else ''
         print(f'{mark} {label}: {passed} passed, {failed} failed{tail}{note}')
+        print(log_note)
+        if failed:
+            fails = failure_lines(out)
+            if fails:
+                print(f'   失败清单（{len(fails)} 条）：')
+                for ln in fails[:30]:
+                    print('   - ' + ln)
+                if len(fails) > 30:
+                    print(f'   …… 其余 {len(fails) - 30} 条见日志')
+            else:
+                print('   （输出里没有 FAILED 行，见日志末尾）')
     tail = f', {total_skipped} skipped' if total_skipped else ''
     print(f'—— 全仓合计：{total_passed} passed, {total_failed} failed{tail} ——')
     return 0 if parsed_all and total_failed == 0 else 1

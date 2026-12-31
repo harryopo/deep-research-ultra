@@ -155,12 +155,18 @@ def test_ledger_drift_after_stamping_is_detected(env, capsys):
     assert '账本' in capsys.readouterr().out
 
 
-def test_verify_without_ledger_only_checks_the_body(env):
-    """没带 --ledger 时不许假装查过账本：正文通过就返回通过，但账本那半没查。"""
+def test_verify_without_ledger_refuses_when_stamp_has_ledger(env, capsys):
+    """v6.159.0：戳里有账本指纹却没传 --ledger → 非零，不许当作验过了。
+
+    旧行为只查正文就返回通过（探针 B4）：戳里明明记着 ledger=<sha>，
+    验戳方却可能没传账本目录，账本指纹与戳内声明完全没比对。
+    """
     report, led = env
     assert _stamp(str(report), led) == 0
     ResearchLedger(led).add_claim('事后塞进来的结论', '主题A', 'pending', 'general', 0.3)
-    assert _verify(str(report)) == 0
+    assert _verify(str(report)) != 0
+    out = capsys.readouterr().out
+    assert '--ledger' in out and '账本' in out
 
 
 # ---------------------------------------------------------------------------

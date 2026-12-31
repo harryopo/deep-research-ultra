@@ -5,6 +5,31 @@
 
 ---
 
+## v6.159.0 — 自评整改：全量测试转绿 + 规划语言/意图路由 + 门禁独立性口径对齐
+
+依据 `docs/非官方自评与多视角评审报告.md` 的 P0/P1 清单实施；过程记录见 `docs/dev/2027-01-01-自评修复实施记录.md`。本次未改 `docs/dev/` 既有归档、`benchmarks/` 冻结基准与 `SKILL.md`（保持 850 行）。
+
+- **P0 测试与工程门转绿**：
+  - `tests/test_core.py` 时效夹具 `published_date='2025-06-01'` 随日历漂移导致 `test_score_currency_recent` 失败，改为动态当前年份并补注释。
+  - `docs/官方测评对标与实测报告.md` PowerShell 命令块的本机绝对路径改为相对命令，隐私门 `test_v6163_privacy_paths.py` 恢复通过。
+  - 根 `run_all_tests.py` 落盘逐条失败日志：每套 pytest 加 `-rf`，输出保存到 `.research/test-failures/<时间戳>-<套名>.log` 与 `<套名>-latest.log`，运行后打印日志绝对路径；有失败时打印最多 30 条 `FAILED`/`ERROR` 测试名（含日志路径），超时/无摘要同样打印日志路径。自评首跑中 2 个确定性失败已修；另 2 个当时未留存用例名的首跑失败无法追溯，后续若复现会被新日志逐条记录。
+- **P0 规划范式（`plan.py` / `research.py`）**：
+  - 新增语言检测（中/英）、英文实体抽取（专名/缩写/实词）与中文问句实体抽取；`compose_query`、分面查询、维度模板按语言选择，英文题不再退化 `Research` 或混入中文模板词。
+  - 意图/主题路由补齐 `legal`/`investment`/`tech_compare` 的中英主题词、维度模板、标签检索短语与分面表（中文 `QUERY_FACETS_BY_THEME` 增补 legal/investment，英文新增 `QUERY_FACETS_BY_THEME_EN` 等）；`clarify_topic` 输出 `language`、`detected_entities`、`template_confidence`、`needs_dimensions`；低置信时 `ambiguity_points` 明确要求 Lead 补 `--dimensions`，`ResearchPlan.planning_meta` 与 `--plan-only` 输出打印语言/模板/置信度/实体与提示。
+  - 官方 DRB 6 题 plan-only 回归内嵌进 `tests/test_v6159_selfeval_fixes.py`（模板、语言、实体、英文查询无中文、长度上限）。
+  - `validate_mece` 明确标注 `coverage_score` 为结构代理（`coverage_basis='structural_proxy'`、`coverage_is_proxy=True`、`coverage_definition` 与 docstring 声明不检查语义覆盖）；`--plan-only` 输出同步注明，数值口径未变。
+- **P0 门禁口径统一（`validate_report.py`）**：`_weak_verified_ids` 在原有 confirmed roots 门槛之外复用 `evidence_grade` 的 `_anchored_urls`/`_complementary_only`/`has_independent_pair`，按 claim support 判定成对独立；互补证据（各证不同子句）不再冒充交叉印证，主流程与验戳声明重算均传入 supports。
+- **P1 门禁与文档**：
+  - `verify_stamp`：戳内含 `ledger=` 指纹但未传 `--ledger` 时返回非零并提示需比对账本指纹；`test_validation_stamp.py` 更新对应断言。
+  - `ledger.py` CLI `add-claim --status verified` 拒收（exit 2），库内 `add_claim(status='verified')` 保持兼容；提示改用 `pending` + `set-status`/`verify-primary`。
+  - 修正事实口径：README 依赖（`ddgs`+`curl_cffi`，插件模式另需 `mcp`）、评测集 53 条、费用行；`index.html` 描述与依赖数；`docs/新用户密钥与配置清单.md` 适用版本；`docs/官方测评对标与实测报告.md`、`docs/架构与调研范式对标报告.md` 更新复测数字与已修复缺口说明。
+  - 计数同步：`sync_test_counts.py --write` 更新 README/index.html/.ai/HANDOFF（内核 2319 + 壳 50 = 2369，223 个测试文件）。
+  - `verify_boundary_pins.py` 随核心文件行号平移更新锚点（含手工修正重复旧行号覆盖问题）。
+- **新增测试** `tests/test_v6159_selfeval_fixes.py`（14 项）：失败日志提取与落盘、DRB 6 题规划回归、低置信要求 `--dimensions` 与显式维度放行、英文低置信兜底、MECE 结构代理字段、互补/同句/未核 support 的门禁与 `evidence_grade` 一致性、`add-claim --status verified` 拒收与 `pending` 正常。
+- **验证**：相关单测 137 passed、规划相关 133 passed、锚点/边界 pin 80 passed；`preflight.py` 通过；全量 `run_all_tests.py` 实测 **2,347 passed / 0 failed / 4 skipped**（内核 2,299 passed + 2 skipped + 18 条 slow 未跑；壳 48 passed + 2 skipped；耗时内核约 504 秒），失败日志落盘到 `.research/test-failures/`。
+
+---
+
 ## v6.158.35 — HasData 共享月度额度池 + 网页抓取工具 + 架构与调研范式对标
 
 用户要求再审查测试一遍、把 HasData 网页抓取限额管住、梳理架构与调研范式。架构对标报告：`docs/架构与调研范式对标报告.md`。

@@ -30,6 +30,7 @@ Deep Research Ultra v4.0 — Phase 1: Plan（MECE 问题树）
 """
 
 import json
+import re
 import sys
 import uuid
 from dataclasses import dataclass, field, asdict
@@ -127,6 +128,163 @@ def _refine_query(text: str) -> str:
     return ' '.join(out.split())
 
 
+# ---------------------------------------------------------------------------
+# v6.159.0：语言感知 + 实体抽取（官方 DRB 6 题 plan-only 回归暴露）
+#
+# 修前实测：英文题（Obsidian/Notion 插件对比）规划出的查询词是
+#   「Which Obsidian 龙头厂商 市场份额 定义」——英文题带中文维度词，且主题锚
+#   被 compose_query 裁成前两词 "Which Obsidian"（问句开头的疑问词当成了实体）。
+# 修法：先判语言，再从题面抽实体作主题锚：英文取专名/缩写 + 少量实词，
+# 中文长题先去掉疑问/指令套话与虚词，再按高频双字词切出候选词。
+# 短中文题保持旧锚（_refine_query 原文）不变——不破坏既有回归。
+# ---------------------------------------------------------------------------
+
+def detect_language(text: str) -> str:
+    """粗判 zh / en。2 个及以上汉字（或 1 个汉字配极短英文）→ zh，否则 en。"""
+    s = str(text or '')
+    cjk = len(re.findall(r'[\u4e00-\u9fff]', s))
+    latin = len(re.findall(r'[A-Za-z]', s))
+    if cjk >= 2 or (cjk >= 1 and latin <= 8):
+        return 'zh'
+    return 'en'
+
+
+def _refine_en_query(text: str) -> str:
+    """英文查询轻精炼：压缩空白、去掉所有格 's 造成的噪声。"""
+    s = re.sub(r"\s+", " ", str(text or '')).strip()
+    s = re.sub(r"['\u2019]s\b", '', s)
+    return ' '.join(s.split())
+
+
+# 英文疑问词/指令词/虚词：不算实体
+_EN_STOPWORDS = set("""
+a an the of for in on at to from by with and or but if then than that this these those
+it its their your our his her my we you they there here is are was were be been being am
+do does did done can could should would will shall may might must have has had having
+which what how why when where who whom whose
+please provide provides analyze analyse analysis compare comparison compare explain discuss
+describe give list include including included detailed detail report reports study studies
+research overview best top good great strengths weaknesses weak strong issue issues
+complex existing relevant proposed operating shared context systematically examine
+integrate technical principles guidelines recommendations between boundaries responsibility
+conclude proposed regarding toward towards via using used use ensure based also more most
+effectively replicate
+""".split())
+
+
+def _en_entities(text: str) -> List[str]:
+    """英文主题实体：去括号补充语 → 专名/缩写优先 → 不足时补前 2 个实词。"""
+    s = re.sub(r'\([^)]*\)', ' ', str(text or ''))
+    tokens = re.findall(r"[A-Za-z][A-Za-z0-9\.\-']*", s)
+    proper: List[str] = []
+    seen = set()
+    for tok in tokens:
+        clean = re.sub(r"['\u2019]s$", '', tok).strip('.-')
+        if len(clean) < 2:
+            continue
+        low = clean.lower()
+        if clean[0].isupper() and low not in _EN_STOPWORDS:
+            if low not in seen:
+                seen.add(low)
+                proper.append(clean)
+    out = list(proper)
+    # 专名够 2 个就不补实词；只有 1 个（如只有 ADAS 缩写）补 2 个；一个都没有补 3 个
+    need = 2 if len(proper) == 1 else (3 if not proper else 0)
+    for tok in tokens:
+        if need <= 0 or len(out) >= len(proper) + need:
+            break
+        clean = re.sub(r"['\u2019]s$", '', tok).strip('.-')
+        low = clean.lower()
+        if len(clean) < 4 or low in _EN_STOPWORDS or low in seen:
+            continue
+        if not clean.isalpha():
+            continue
+        seen.add(low)
+        out.append(clean)
+    return out
+
+
+_ZH_QUESTION_WORDS = (
+    '能否给我提供一份详尽的报告', '能否', '请你', '请', '给我', '提供一份', '提供',
+    '一份', '详尽的', '详尽', '报告', '详细分析', '详细', '分析', '收集整理', '整理',
+    '目前', '评估', '包括', '结合', '进一步', '关于', '有哪些', '是什么', '如何',
+    '怎么', '哪些', '哪个', '为什么', '是否', '最后', '可能', '具体', '还有多远',
+    '什么时候', '这份', '相关资料', '最有可能', '实现', '进行', '通过', '基于',
+    '彻底', '你', '我', '或者', '或', '以及', '并且', '并', '和', '与', '及', '的',
+    '方面',
+)
+
+
+def _zh_entities(text: str) -> List[str]:
+    """中文主题实体：去疑问/指令套话 → 标点切分 → 长片段按高频双字词拆。"""
+    s = str(text or '')
+    for w in sorted(_ZH_QUESTION_WORDS, key=len, reverse=True):
+        s = s.replace(w, ' ')
+    grams: Dict[str, int] = {}
+    for run in re.findall(r'[\u4e00-\u9fff]+', s):
+        for i in range(len(run) - 1):
+            g = run[i:i + 2]
+            grams[g] = grams.get(g, 0) + 1
+    raw = re.split(r'[\s，,。；;：:、？！?!（）()\[\]“”"\'—\-/]+', s)
+    tokens: List[str] = []
+    for t in raw:
+        t = t.strip()
+        if len(t) > 2 and t.endswith('中'):
+            t = t[:-1]          # "刑罚体系中" 的方位词尾
+        if len(t) < 2:
+            continue
+        if len(t) > 6:
+            kept, i = [], 0
+            while i < len(t) - 1:
+                g = t[i:i + 2]
+                if re.fullmatch(r'[\u4e00-\u9fff]{2}', g) and grams.get(g, 0) >= 2:
+                    kept.append(g)
+                    i += 2
+                else:
+                    i += 1
+            if kept:
+                tokens.extend(kept)
+                continue
+            tokens.append(t[:6])
+        else:
+            tokens.append(t)
+    out: List[str] = []
+    for t in tokens:
+        if any(t in e or e in t for e in out):
+            continue
+        out.append(t)
+    return out
+
+
+def extract_entities(topic: str, language: Optional[str] = None) -> List[str]:
+    """从主题/题面抽实体词（供主题锚、计划展示与回归测试用）。"""
+    lang = language or detect_language(topic)
+    if not str(topic or '').strip():
+        return []
+    return _en_entities(topic) if lang == 'en' else _zh_entities(topic)
+
+
+def _topic_anchor(topic: str, language: str) -> str:
+    """子问题查询用的主题锚：短中文题沿用 _refine_query 旧形态，长题/英文题用实体。"""
+    refined = _refine_query(topic)
+    if language == 'zh' and len(refined) <= QUERY_MAX_CHARS:
+        return refined
+    ents = extract_entities(topic, language)
+    if not ents:
+        return refined
+    if language == 'zh':
+        cap = 36
+    else:
+        cap = 56
+    out: List[str] = []
+    for e in ents:
+        cand = ' '.join(out + [e])
+        if out and len(cand) > cap:
+            break
+        out.append(e)
+    return ' '.join(out) or refined
+
+
 QUERY_FACETS = {
     'fact':    {'suffix': '原理 机制',                           'cures': '基础面'},   # v6.132："是什么"是口语填充（精炼实证）
     'data':    {'suffix': '占比 排名 数据',                     'cures': '缺量化'},   # v6.132："基准测试"与 evaluation 的"基准"重叠
@@ -179,6 +337,53 @@ QUERY_FACETS_BY_THEME = {
         'fresh':   {'suffix': '2026 最新 公告',           'cures': '引用过期'},
         'primary': {'suffix': 'filetype:pdf 年报 招股书', 'cures': '二手转述污染'},
     },
+    # v6.159.0：法律/刑罚/责任认定（官方 DRB 法律题套技术口吻搜回来的是产品文档）
+    'legal': {
+        'fact':    {'suffix': '法律依据 适用条件',       'cures': '基础面'},
+        'data':    {'suffix': '数量 比例 统计数据',       'cures': '缺量化'},
+        'counter': {'suffix': '争议 例外 抗辩',           'cures': '只搜到一面'},
+        'evaluation': {'suffix': '判例 裁判规则 司法解释', 'cures': '缺裁判口径'},
+        'fresh':   {'suffix': '2026 最新 修订',           'cures': '引用过期'},
+        'primary': {'suffix': 'filetype:pdf 法条 判决书', 'cures': '二手转述污染'},
+    },
+    # v6.159.0：投资哲学/投资方法（DRB 英文投资题曾落通用技术骨架）
+    'investment': {
+        'fact':    {'suffix': '投资理念 核心原则',       'cures': '基础面'},
+        'data':    {'suffix': '收益 业绩 数据',           'cures': '缺量化'},
+        'counter': {'suffix': '批评 风险 局限',           'cures': '只搜到吹的'},
+        'evaluation': {'suffix': '案例 复盘 估值框架',    'cures': '缺检验口径'},
+        'fresh':   {'suffix': '2026 最新 观点',           'cures': '引用过期'},
+        'primary': {'suffix': 'filetype:pdf 股东信 访谈', 'cures': '二手转述污染'},
+    },
+}
+
+# v6.159.0：英文主题的 facet 后缀（英文题不许带中文后缀"原理 机制"）。
+QUERY_FACETS_EN = {
+    'fact':       {'suffix': 'how it works overview',        'cures': 'basics'},
+    'data':       {'suffix': 'statistics market share',      'cures': 'missing numbers'},
+    'counter':    {'suffix': 'limitations failures criticism', 'cures': 'one-sided results'},
+    'evaluation': {'suffix': 'benchmark evaluation methodology', 'cures': 'missing evaluation'},
+    'fresh':      {'suffix': 'latest release update',        'cures': 'stale sources'},
+    'primary':    {'suffix': 'official documentation filetype:pdf', 'cures': 'second-hand distortion'},
+}
+
+QUERY_FACETS_BY_THEME_EN = {
+    'legal': {
+        'fact':       {'suffix': 'legal framework key provisions', 'cures': 'basics'},
+        'data':       {'suffix': 'statistics enforcement data', 'cures': 'missing numbers'},
+        'counter':    {'suffix': 'criticism exceptions defenses', 'cures': 'one-sided results'},
+        'evaluation': {'suffix': 'case law court rulings', 'cures': 'missing precedent'},
+        'fresh':      {'suffix': 'latest amendments update', 'cures': 'stale sources'},
+        'primary':    {'suffix': 'statute case law filetype:pdf', 'cures': 'second-hand distortion'},
+    },
+    'investment': {
+        'fact':       {'suffix': 'investment philosophy principles', 'cures': 'basics'},
+        'data':       {'suffix': 'returns performance data', 'cures': 'missing numbers'},
+        'counter':    {'suffix': 'criticism risks limitations', 'cures': 'one-sided results'},
+        'evaluation': {'suffix': 'case studies examples', 'cures': 'missing evaluation'},
+        'fresh':      {'suffix': 'latest views interviews', 'cures': 'stale sources'},
+        'primary':    {'suffix': 'shareholder letters filetype:pdf', 'cures': 'second-hand distortion'},
+    },
 }
 
 # 主题类型关键词。clarify_topic 与 generate_query_facets 共用同一张表，
@@ -187,10 +392,28 @@ THEME_KEYWORDS = {
     'policy': ('政策', '补贴', '补助', '奖补', '奖励', '资助', '申报', '认定',
                '资质', '税收', '优惠', '减免', '专项', '扶持', '办法', '条例',
                '通知', '文号', '备案', '入库', '门槛', '条件', '标准'),
+    # v6.159.0：法律/刑罚/责任题不再落通用技术骨架（DRB 死刑题、ADAS 责任题）
+    'legal': ('法律', '法规', '刑罚', '死刑', '量刑', '罪名', '犯罪', '违法',
+              '侵权', '判例', '裁判', '司法', '诉讼', '仲裁', '合规', '刑法',
+              '民法', '法条', '责任认定', '归责', '法律框架',
+              'legal', 'liability', 'case law', 'precedent', 'statute', 'court',
+              'tort', 'criminal', 'litigation', 'jurisdiction', 'regulatory',
+              'regulation', 'compliance'),
+    # v6.159.0：投资哲学/投资方法题（DRB 段永平/巴菲特/芒格题）
+    'investment': ('投资', '价值投资', '选股', '炒股', '持仓', '巴菲特', '芒格',
+                   '段永平', '投资哲学', '资产配置',
+                   'investment', 'investing', 'investor', 'portfolio',
+                   'buffett', 'munger', 'value investing', 'stock picking'),
     'company': ('公司', '企业', '尽调', '财报', '营收', '毛利', '融资',
                 '估值', '团队', '股权'),
     'market': ('市场', '行业', '产业', '赛道', '规模', '份额', '格局',
                '竞争', '供应链', '上下游', '需求', '渗透率'),
+}
+
+# 非主题型意图关键词（明确技术/软件意图时优先于通用 comparison）
+INTENT_KEYWORDS = {
+    'tech_compare': ('plugin', 'plugins', 'extension', 'extensions', 'add-on',
+                     'add-ons', 'addon', 'addons', '插件', '扩展程序', 'sdk'),
 }
 
 
@@ -230,21 +453,103 @@ LABEL_SEARCH_PHRASES = {
     '生态与成熟度': '生态 集成 成熟度',
     '风险与局限': '风险 局限 挑战',
     '落地成本与路径': '实施成本 落地案例',
+    # v6.159.0：法律 / 投资 / 软件插件对比（新模板的结构标签 → 检索措辞）
+    '法律依据与适用范围': '法律依据 适用范围',
+    '责任认定与归责原则': '责任认定 归责原则',
+    '典型案例与裁判规则': '典型案例 裁判规则',
+    '监管要求与合规义务': '监管要求 合规义务',
+    '争议焦点与抗辩空间': '争议焦点 抗辩',
+    '投资理念与原则': '投资理念 投资原则',
+    '决策方法与估值框架': '决策方法 估值框架',
+    '代表案例复盘': '代表案例 复盘',
+    '能力圈与边界': '能力圈 边界',
+    '批评与局限性': '批评 局限性',
+    '功能与特性对比': '功能 特性 对比',
+    '性能与稳定性': '性能 稳定性',
+    '插件生态与扩展性': '插件生态 扩展',
+    '使用体验与学习曲线': '使用体验 学习曲线',
+    '局限与迁移成本': '局限 迁移成本',
+}
+
+# v6.159.0：英文维度模板标签 → 英文检索措辞（避免英文题里混入中文维度词）
+LABEL_SEARCH_PHRASES_EN = {
+    'Performance': 'performance benchmark',
+    'Ecosystem': 'ecosystem integrations',
+    'Learning curve': 'learning curve',
+    'Production use cases': 'production use cases',
+    'Community activity': 'community activity',
+    'Documentation quality': 'documentation quality',
+    'Feature comparison': 'features comparison',
+    'Performance benchmarks': 'performance benchmarks',
+    'Applicable scenarios': 'use cases scenarios',
+    'Ecosystem maturity': 'ecosystem maturity',
+    'Migration cost': 'migration cost',
+    'Current state': 'current state adoption',
+    'Technology evolution': 'technology evolution',
+    'Future directions': 'future roadmap',
+    'Potential risks': 'risks challenges',
+    'Core principles': 'core principles',
+    'Common patterns': 'common patterns',
+    'Anti-patterns': 'anti-patterns pitfalls',
+    'Toolchain': 'toolchain',
+    'Case studies': 'case studies',
+    'Theoretical foundations': 'theoretical foundations',
+    'Key papers': 'key papers',
+    'Experimental methods': 'experimental methods',
+    'Datasets': 'datasets benchmarks',
+    'Evaluation metrics': 'evaluation metrics',
+    'Open-source implementations': 'open source implementations',
+    'Applicability and eligibility': 'eligibility requirements',
+    'Support amounts and standards': 'funding amounts standards',
+    'Application process and materials': 'application process materials',
+    'Deadlines and timelines': 'deadlines timeline',
+    'Legal basis and issuing authority': 'legal basis issuing authority',
+    'Market size and growth': 'market size growth',
+    'Competitive landscape and share': 'competitive landscape market share',
+    'Value chain and profit pools': 'value chain profit pools',
+    'Drivers and constraints': 'drivers constraints',
+    'Regional differences': 'regional differences',
+    'Business mix and revenue': 'business mix revenue',
+    'Financial quality': 'financial performance quality',
+    'Management and governance': 'management governance',
+    'Litigation and risks': 'litigation risks',
+    'Comparable valuation': 'comparable valuation multiples',
+    'Legal framework and scope': 'legal framework scope',
+    'Liability allocation and standards': 'liability allocation standards',
+    'Case law and precedents': 'case law precedents',
+    'Regulatory requirements and compliance': 'regulatory compliance requirements',
+    'Open disputes and defenses': 'disputes defenses arguments',
+    'Investment philosophy and principles': 'investment philosophy principles',
+    'Decision process and valuation framework': 'valuation framework decision process',
+    'Representative case studies': 'case studies examples',
+    'Circle of competence and boundaries': 'circle of competence limits',
+    'Criticism and limitations': 'criticism limitations risks',
+    'Performance and stability': 'performance stability',
+    'Plugin ecosystem and extensibility': 'plugins ecosystem extensions',
+    'Usability and learning curve': 'usability learning curve',
+    'Limitations and switching costs': 'limitations switching cost',
+    'Current state and key players': 'current state key players',
+    'Technology approaches and implementation': 'approaches implementation',
+    'Ecosystem and maturity': 'ecosystem maturity',
+    'Risks and limitations': 'risks limitations',
+    'Adoption cost and path': 'adoption cost use cases',
 }
 
 
 def search_phrases(label: str) -> list:
-    """标签对应的真实用词（已拆成词，供 keywords 用）。"""
-    s = LABEL_SEARCH_PHRASES.get(str(label or '').strip(), '')
+    """标签对应的真实用词（已拆成词，供 keywords 用；中英表都查）。"""
+    key = str(label or '').strip()
+    s = LABEL_SEARCH_PHRASES.get(key) or LABEL_SEARCH_PHRASES_EN.get(key, '')
     return [w for w in str(s).split() if len(w) >= 2]
 
 
 def swap_label_for_phrase(text: str) -> str:
     """把文本里的结构标签换成检索措辞。长标签优先，避免短标签截胡。"""
     s = str(text or '')
-    for label in sorted(LABEL_SEARCH_PHRASES, key=len, reverse=True):
+    pairs = list(LABEL_SEARCH_PHRASES.items()) + list(LABEL_SEARCH_PHRASES_EN.items())
+    for label, phrase in sorted(pairs, key=lambda kv: len(kv[0]), reverse=True):
         if label in s:
-            s = s.replace(label, LABEL_SEARCH_PHRASES[label])
+            s = s.replace(label, phrase)
     return s
 
 
@@ -252,33 +557,47 @@ def detect_theme(text: str) -> str:
     """按关键词判主题类型，命中不了返回 ''（表示沿用通用技术口吻）。
 
     顺序即优先级：政策最具体（"补贴标准对比"仍是政策问题，不是技术选型），
-    企业次之（"某公司市场份额"是尽调，不是行业研究），市场最宽。
+    法律/投资次之，企业再次（"某公司市场份额"是尽调，不是行业研究），市场最宽。
+    "产业化/大规模"是过程/程度修饰词，先抹掉再判市场——否则材料研究题会被
+    "产业化""大规模应用"误判成市场题（2026-12 DRB id=8 实测）。
     """
     low = str(text or '').lower()
-    for theme in ('policy', 'company', 'market'):
+    for mod in ('产业化', '大规模'):
+        low = low.replace(mod, ' ')
+    for theme in ('policy', 'legal', 'investment', 'company', 'market'):
         if any(kw in low for kw in THEME_KEYWORDS[theme]):
             return theme
     return ''
 
 
-def facets_for_theme(theme: str) -> dict:
-    """取该主题的 facet 后缀表；没有专属表就用通用技术表。"""
+def facets_for_theme(theme: str, language: str = 'zh') -> dict:
+    """取该主题的 facet 后缀表；英文走英文表，没有专属表就退回同语言通用表。"""
+    if language == 'en':
+        return QUERY_FACETS_BY_THEME_EN.get(theme) or QUERY_FACETS_EN
     return QUERY_FACETS_BY_THEME.get(theme) or QUERY_FACETS
 
 
 # v6.154.0：R6/R7 实证的 28 字上限。这条规则一直只写在 `_refine_query` 的
 # 注释里，实现从未落地——真跑 20 条查询全在 37~38 字。
 QUERY_MAX_CHARS = 28
+# v6.159.0：英文按字符数算，28 字符连一个实体名都放不下（中文 1 字≈1 词，
+# 英文 1 词≈5-10 字符）。80 字符≈英文 10~12 词，与中文 28 字信息量相当。
+QUERY_MAX_CHARS_EN = 80
 
 
 def compose_query(topic_part: str, phrase_part: str, suffix: str,
-                  limit: int = QUERY_MAX_CHARS) -> str:
+                  limit: int = QUERY_MAX_CHARS,
+                  topic_word_cap: int = 2,
+                  topic_word_floor: int = 1) -> str:
     """三段拼一条查询，超长时按"后缀 → 主题 → 维度"的顺序裁。
 
     裁的顺序就是破坏力从小到大的顺序：
     - facet 后缀是**类型区分符**（适用条件/金额/未通过/审核），4 词留 1 词仍能区分
     - 主题段是**实体锚**，v6.129 的教训是"查询丢了主题词就全跑题"，所以留 2 词起步
     - 维度措辞是**叶子的区分依据**，最后才动
+
+    topic_word_cap / topic_word_floor 是主题段两次截断的词数上限（默认 2→1，
+    中文既有行为）。英文调用传更大的值，让专名实体（2~3 词）留得住。
     """
     t = _refine_query(str(topic_part or '')).split()
     p = _refine_query(str(phrase_part or '')).split()
@@ -289,10 +608,10 @@ def compose_query(topic_part: str, phrase_part: str, suffix: str,
 
     if len(build()) > limit and len(s) > 1:
         s = s[:1]
-    if len(build()) > limit and len(t) > 2:
-        t = t[:2]
-    if len(build()) > limit and len(t) > 1:
-        t = t[:1]
+    if len(build()) > limit and len(t) > topic_word_cap:
+        t = t[:topic_word_cap]
+    if len(build()) > limit and len(t) > topic_word_floor:
+        t = t[:topic_word_floor]
     if len(build()) > limit and len(p) > 1:
         p = p[:1]
     return build()
@@ -310,16 +629,20 @@ def generate_query_facets(question: str, preset_key: str = 'standard',
     v6.123：内置维度关键词裁剪——按 question 内容自动跳过不适用的 facet
     （趋势判断不需要 counter、论文盘点不需要 fresh、落地不需要 evaluation），
     调用方也可通过 skip_facets 显式追加。
+    v6.159.0：按问句语言选后缀表与长度上限（英文题不再拼中文后缀/中文维度）。
     """
+    raw_q = (question or '').strip()
+    q_lang = detect_language(raw_q)
     # v6.153.0：先换措辞再 refine —— 反过来会让 `_refine_query` 先把标签里的
     # 连接词（"与"）删掉，标签就匹配不上了。
-    q = _refine_query(swap_label_for_phrase((question or '').strip()))
+    swapped = swap_label_for_phrase(raw_q)
+    q = _refine_query(swapped) if q_lang == 'zh' else _refine_en_query(swapped)
     count = FACET_COUNT_BY_PRESET.get(preset_key, 4)
     skip = set(skip_facets or set())
     # v6.150.0：按主题换后缀。自己判，不让调用方传——两边判主题用同一张词表，
     # 才不会出现"维度按政策选、查询词按技术拼"的错位。
     _theme = detect_theme(q)
-    _specs = facets_for_theme(_theme)
+    _specs = facets_for_theme(_theme, q_lang)
     # v6.123 内置裁剪：按 question 内容自动判断不适用的 facet
     _q_lower = q.lower()
     if any(w in _q_lower for w in ('趋势', 'trend', '预测', 'future', '2027', '2028')):
@@ -342,9 +665,16 @@ def generate_query_facets(question: str, preset_key: str = 'standard',
             break
         if topic_part is not None or phrase_part is not None:
             # v6.154.0：知道分段就真按 28 字裁（旧行为是全 37~38 字）
-            _q = compose_query(swap_label_for_phrase(topic_part or ''),
-                               swap_label_for_phrase(phrase_part or ''),
-                               spec['suffix'])
+            # v6.159.0：英文用 80 字符上限，主题段不按 2 词硬裁（保住专名实体）
+            if q_lang == 'en':
+                _q = compose_query(swap_label_for_phrase(topic_part or ''),
+                                   swap_label_for_phrase(phrase_part or ''),
+                                   spec['suffix'], limit=QUERY_MAX_CHARS_EN,
+                                   topic_word_cap=99, topic_word_floor=99)
+            else:
+                _q = compose_query(swap_label_for_phrase(topic_part or ''),
+                                   swap_label_for_phrase(phrase_part or ''),
+                                   spec['suffix'])
         else:
             _q = f'{q} {spec["suffix"]}'.strip()
         facets.append({'facet': name, 'query': _q, 'cures': spec['cures']})
@@ -649,6 +979,8 @@ class ResearchPlan:
     unanswered_questions: List[str] = field(default_factory=list)
     # v6.6：因超出档位上限而被丢弃的维度（截断必须留痕，不得静默）
     dropped_dimensions: List[str] = field(default_factory=list)
+    # v6.159.0：规划元信息（语言/识别模板/置信度/抽取实体/维度来源/是否要求 Lead 补维度）
+    planning_meta: Dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.created_at:
@@ -670,6 +1002,7 @@ class ResearchPlan:
             'estimated_sources': self.estimated_sources,
             'unanswered_questions': self.unanswered_questions,
             'dropped_dimensions': self.dropped_dimensions,
+            'planning_meta': self.planning_meta,
         }
 
     def save(self, path: str) -> None:
@@ -731,6 +1064,7 @@ class ResearchPlan:
             estimated_sources=data.get('estimated_sources', 0),
             unanswered_questions=data.get('unanswered_questions', []),
             dropped_dimensions=data.get('dropped_dimensions', []),
+            planning_meta=data.get('planning_meta', {}) or {},
         )
 
     def get_all_questions(self) -> List[SubQuestion]:
@@ -817,9 +1151,17 @@ class IssueTree:
                 'is_mece': bool,           # 是否满足 MECE
                 'overlap_score': float,    # 重叠度（0=无重叠，越低越好）
                 'coverage_score': float,   # 覆盖度（1=完全覆盖，越高越好）
+                'coverage_basis': 'structural_proxy',  # 覆盖度只是结构代理（见下）
+                'coverage_is_proxy': True,
+                'coverage_definition': str,
                 'issues': List[str],       # 发现的问题
                 'suggestions': List[str],  # 改进建议
             }
+
+        v6.159.0 边界声明：`coverage_score` 是**结构代理**——「子节点数落在 3–7 的
+        父节点占比」。它**不是语义覆盖**：不检查子问题是否覆盖了主题的所有面向，
+        叶子全写着无效内容也能拿 1.00。语义覆盖要靠证据账本（叶子有没有被证据
+        回答，见 reflect/EvidenceRequirement），别拿这个数当"覆盖全了"的证明。
         """
         issues = []
         suggestions = []
@@ -897,6 +1239,12 @@ class IssueTree:
             'is_mece': is_mece,
             'overlap_score': overlap_score,
             'coverage_score': coverage_score,
+            # v6.159.0：明说这个分数是什么——结构代理，不是语义覆盖
+            'coverage_basis': 'structural_proxy',
+            'coverage_is_proxy': True,
+            'coverage_definition': (
+                'coverage_score = 子节点数在 3–7 的父节点占比（结构代理，'
+                '不检查语义覆盖；语义覆盖看证据账本/EvidenceRequirement）'),
             'issues': issues,
             'suggestions': suggestions,
             'total_questions': len(all_questions),
@@ -1182,6 +1530,54 @@ class PlanGenerator:
         # v6.150.0：企业/项目尽调类。
         'company': ['业务结构与收入构成', '财务与经营质量', '团队与治理',
                     '风险与诉讼', '可比公司与估值'],
+        # v6.159.0：法律/刑罚/责任认定（官方 DRB 死刑题、ADAS 责任题）
+        'legal': ['法律依据与适用范围', '责任认定与归责原则', '典型案例与裁判规则',
+                  '监管要求与合规义务', '争议焦点与抗辩空间'],
+        # v6.159.0：投资哲学/投资方法
+        'investment': ['投资理念与原则', '决策方法与估值框架', '代表案例复盘',
+                       '能力圈与边界', '批评与局限性'],
+        # v6.159.0：软件插件/扩展对比（在通用 comparison 之前的更具体意图）
+        'tech_compare': ['功能与特性对比', '性能与稳定性', '插件生态与扩展性',
+                         '使用体验与学习曲线', '局限与迁移成本'],
+    }
+
+    # v6.159.0：英文主题的维度模板——英文题不允许出现中文维度词。
+    DIMENSION_TEMPLATES_EN = {
+        'tech_select': ['Performance', 'Ecosystem', 'Learning curve',
+                        'Production use cases', 'Community activity',
+                        'Documentation quality'],
+        'comparison': ['Feature comparison', 'Performance benchmarks',
+                       'Applicable scenarios', 'Ecosystem maturity',
+                       'Migration cost'],
+        'trend': ['Current state', 'Technology evolution', 'Community activity',
+                  'Future directions', 'Potential risks'],
+        'best_practice': ['Core principles', 'Common patterns', 'Anti-patterns',
+                          'Toolchain', 'Case studies'],
+        'academic': ['Theoretical foundations', 'Key papers',
+                     'Experimental methods', 'Datasets', 'Evaluation metrics',
+                     'Open-source implementations'],
+        'policy': ['Applicability and eligibility', 'Support amounts and standards',
+                   'Application process and materials', 'Deadlines and timelines',
+                   'Legal basis and issuing authority'],
+        'market': ['Market size and growth', 'Competitive landscape and share',
+                   'Value chain and profit pools', 'Drivers and constraints',
+                   'Regional differences'],
+        'company': ['Business mix and revenue', 'Financial quality',
+                    'Management and governance', 'Litigation and risks',
+                    'Comparable valuation'],
+        'legal': ['Legal framework and scope', 'Liability allocation and standards',
+                  'Case law and precedents',
+                  'Regulatory requirements and compliance',
+                  'Open disputes and defenses'],
+        'investment': ['Investment philosophy and principles',
+                       'Decision process and valuation framework',
+                       'Representative case studies',
+                       'Circle of competence and boundaries',
+                       'Criticism and limitations'],
+        'tech_compare': ['Feature comparison', 'Performance and stability',
+                         'Plugin ecosystem and extensibility',
+                         'Usability and learning curve',
+                         'Limitations and switching costs'],
     }
 
     # 通用 MECE 骨架：主题未命中 DIMENSION_TEMPLATES 时的兜底。
@@ -1198,6 +1594,37 @@ class PlanGenerator:
         '风险与局限', '落地成本与路径',
     ]
 
+    # v6.159.0：英文题的兜底骨架（英文题不许落中文维度词）
+    GENERIC_DIMENSIONS_EN = [
+        'Current state and key players', 'Technology approaches and implementation',
+        'Ecosystem and maturity', 'Risks and limitations', 'Adoption cost and path',
+    ]
+
+    @staticmethod
+    def _detect_intent(topic_lower: str, lang: str) -> tuple:
+        """主题类型/意图检测，返回 (detected_dimension, template_confidence)。
+
+        - 主题型（政策/法律/投资/企业/市场）先判；
+        - 软件插件对比（tech_compare）先于通用对比（仅在话题含 plugin 等词时命中）；
+        - 命中任一模板 → high；一个都不命中 → '' / low（由调用方要求 Lead 补 --dimensions）。
+        """
+        theme = detect_theme(topic_lower)
+        if theme:
+            return theme, 'high'
+        if any(kw in topic_lower for kw in INTENT_KEYWORDS['tech_compare']):
+            return 'tech_compare', 'high'
+        if any(kw in topic_lower for kw in ['vs', '对比', 'compare', '比较']):
+            return 'comparison', 'high'
+        if any(kw in topic_lower for kw in ['趋势', 'trend', '未来', 'future', '演进']):
+            return 'trend', 'high'
+        if any(kw in topic_lower for kw in ['最佳实践', 'best practice', '实践', 'practice']):
+            return 'best_practice', 'high'
+        if any(kw in topic_lower for kw in ['论文', 'paper', '学术', 'academic', '研究', 'research']):
+            return 'academic', 'high'
+        if any(kw in topic_lower for kw in ['选型', '选择', '哪个', 'best', '推荐']):
+            return 'tech_select', 'high'
+        return '', 'low'
+
     def clarify_topic(self, topic: str) -> Dict[str, Any]:
         """
         分析主题，判断是否需要澄清
@@ -1209,39 +1636,40 @@ class PlanGenerator:
                 'suggested_dimensions': List[str],
                 'suggested_depth': str,
                 'ambiguity_points': List[str],  # 模糊点
+                # v6.159.0：
+                'language': 'zh' | 'en',
+                'detected_entities': List[str],
+                'template_confidence': 'high' | 'low',
+                'needs_dimensions': bool,   # True=未识别意图，要求 Lead 补 --dimensions
             }
         """
-        topic_lower = topic.lower()
+        topic_text = str(topic or '')
+        topic_lower = topic_text.lower()
+        lang = detect_language(topic_text)
+        entities = extract_entities(topic_text, lang)
+        templates = (self.DIMENSION_TEMPLATES_EN if lang == 'en'
+                     else self.DIMENSION_TEMPLATES)
 
-        # 检测维度模板
-        #
         # v6.150.0：政策与市场两类必须**排在技术类之前**判。理由是同一条问句里
         # "标准""认定""奖励"这些词出现得更频繁，而技术类关键词（对比/趋势/选型）
         # 在政策问句里通常不出现；顺序只在两者同时命中时才起作用，这时政策语境
         # 更具体（"补贴标准对比"仍是政策问题，不是技术选型）。
-        detected_dimension = detect_theme(topic_lower)
-        if not detected_dimension:
-            if any(kw in topic_lower for kw in ['vs', '对比', 'compare', '比较']):
-                detected_dimension = 'comparison'
-            elif any(kw in topic_lower for kw in ['趋势', 'trend', '未来', 'future', '演进']):
-                detected_dimension = 'trend'
-            elif any(kw in topic_lower for kw in ['最佳实践', 'best practice', '实践', 'practice']):
-                detected_dimension = 'best_practice'
-            elif any(kw in topic_lower for kw in ['论文', 'paper', '学术', 'academic', '研究', 'research']):
-                detected_dimension = 'academic'
-            elif any(kw in topic_lower for kw in ['选型', '选择', '哪个', 'best', '推荐']):
-                detected_dimension = 'tech_select'
-
-        suggested_dimensions = self.DIMENSION_TEMPLATES.get(detected_dimension, [])
+        # v6.159.0：主题按语言选模板（英文题用英文维度），低置信不装懂。
+        detected_dimension, confidence = self._detect_intent(topic_lower, lang)
+        suggested_dimensions = list(templates.get(detected_dimension, []))
+        needs_dimensions = not detected_dimension
 
         # 判断是否需要澄清
         # 短主题、无明确方向 → 需要澄清
         ambiguity_points = []
-        if len(topic) < 10:
+        if len(topic_text) < 10:
             ambiguity_points.append('主题过短，建议明确具体方向')
         if not detected_dimension:
-            ambiguity_points.append('未识别调研类型，建议选择维度')
-        if not any(kw in topic_lower for kw in ['2024', '2025', '2026', '最新', 'recent']):
+            ambiguity_points.append(
+                '未识别调研类型（低置信）：请由 Lead 显式传 --dimensions（英文逗号分隔）'
+                '指定维度；当前计划只使用通用兜底骨架')
+        if not any(kw in topic_lower for kw in ['2024', '2025', '2026', '2027',
+                                                '最新', 'recent', 'latest']):
             ambiguity_points.append('未指定时间范围')
 
         needs_clarification = len(ambiguity_points) > 0 or not detected_dimension
@@ -1249,8 +1677,9 @@ class PlanGenerator:
         # 建议深度
         if detected_dimension == 'academic':
             suggested_depth = 'deep'
-        elif detected_dimension in ['comparison', 'trend',
-                                    'policy', 'market', 'company']:
+        elif detected_dimension in ['comparison', 'trend', 'policy', 'market',
+                                    'company', 'legal', 'investment',
+                                    'tech_compare']:
             suggested_depth = 'standard'
         else:
             suggested_depth = 'standard'
@@ -1261,6 +1690,10 @@ class PlanGenerator:
             'suggested_dimensions': suggested_dimensions,
             'suggested_depth': suggested_depth,
             'ambiguity_points': ambiguity_points,
+            'language': lang,
+            'detected_entities': entities,
+            'template_confidence': confidence,
+            'needs_dimensions': needs_dimensions,
         }
 
     def match_data_sources(self, question: str, keywords: Optional[List[str]] = None) -> List[str]:
@@ -1317,11 +1750,26 @@ class PlanGenerator:
         if perspectives is None:
             perspectives = DEFAULT_PERSPECTIVES
 
-        # 如果未提供维度，先按主题类型套模板，再兜底通用 MECE 骨架
+        # v6.159.0：无论是否显式给维度，都做一次意图/语言/实体识别：
+        # 语言决定维度语言与查询口吻；实体决定查询主题锚。
+        clarification = self.clarify_topic(topic)
+        detected_lang = clarification['language']
+        eff_lang = (detected_lang if str(language or 'auto') in ('', 'auto')
+                    else str(language))
+
+        # 如果未提供维度：按意图模板选；低置信时记 needs_lead_dimensions（不装懂），
+        # 兜底骨架跟随语言（中文 GENERIC_DIMENSIONS / 英文 GENERIC_DIMENSIONS_EN）。
         if not dimensions:
-            clarification = self.clarify_topic(topic)
-            dimensions = (clarification['suggested_dimensions']
-                          or self.GENERIC_DIMENSIONS)
+            dimensions = list(clarification['suggested_dimensions'])
+            if dimensions:
+                dimension_source = 'template'
+            else:
+                dimension_source = 'fallback_generic'
+                dimensions = list(self.GENERIC_DIMENSIONS if eff_lang == 'zh'
+                                  else self.GENERIC_DIMENSIONS_EN)
+        else:
+            dimensions = list(dimensions)
+            dimension_source = 'user'
 
         # 按档位上限截取维度数量（保持 dimensions 与 issue_tree 数量一致）
         max_questions = preset['max_sub_questions']
@@ -1343,11 +1791,17 @@ class PlanGenerator:
                 issue_tree.append(q)
         else:
             # 如果未提供问题树数据，根据维度生成骨架
+            # v6.159.0：主题锚改用 _topic_anchor（短中文题保持旧行为，长题/英文题用实体）
+            topic_anchor = _topic_anchor(str(topic or ''), eff_lang)
             for dim in dimensions:
+                if eff_lang == 'en':
+                    hyp = f"Hypothesis: there are findings worth checking under '{dim}'"
+                else:
+                    hyp = f"假设：{dim} 维度存在值得关注的发现"
                 q = SubQuestion(
                     id=IssueTree._gen_id(),
                     question=f"{topic} — {dim}",
-                    hypothesis=f"假设：{dim} 维度存在值得关注的发现",
+                    hypothesis=hyp,
                     data_sources=self.match_data_sources(dim),
                     depth=0,
                     # v6.153.0：结构标签 + 检索措辞都要进锚词。检索已经换成人话，
@@ -1358,8 +1812,9 @@ class PlanGenerator:
                     # （纯维度名），检索词丢主题词全跑题（"现状与主要玩家 原理"搜出
                     # 游戏 ELO/生态环境）；--export-commands 照抄执行即失焦。
                     # v6.154.0：把主题段与维度段分开传，才能在超长时按优先级裁。
+                    # v6.159.0：主题段用 topic_anchor（英文题不再被裁成 "Which X"）。
                     query_facets=generate_query_facets(f'{topic} {dim}', preset_key,
-                                                       topic_part=topic,
+                                                       topic_part=topic_anchor,
                                                        phrase_part=dim),
                 )
                 issue_tree.append(q)
@@ -1372,6 +1827,16 @@ class PlanGenerator:
         for q in issue_tree:
             self._inject_perspectives(q, perspectives)
 
+        needs_lead_dimensions = bool(
+            clarification.get('needs_dimensions') and dimension_source != 'user')
+        planning_meta = {
+            'language': eff_lang,
+            'detected_template': clarification.get('detected_dimension', ''),
+            'template_confidence': clarification.get('template_confidence', 'low'),
+            'detected_entities': clarification.get('detected_entities', []),
+            'dimension_source': dimension_source,
+            'needs_lead_dimensions': needs_lead_dimensions,
+        }
         plan = ResearchPlan(
             topic=topic,
             goal=goal,
@@ -1379,11 +1844,12 @@ class PlanGenerator:
             dimensions=dimensions,
             dropped_dimensions=dropped_dimensions,
             time_range=time_range,
-            language=language,
+            language=eff_lang,
             region=region,
             issue_tree=issue_tree,
             estimated_duration=preset['estimated_duration'],
             estimated_sources=estimated_sources,
+            planning_meta=planning_meta,
         )
         # 初始待确认清单 = 全部叶子子问题（计划确认门输入）
         plan.unanswered_questions = [q.question for q in plan.get_leaf_questions()]

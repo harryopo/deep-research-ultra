@@ -460,6 +460,10 @@ def validate_report(report_md: str,
     claims = data['claims']
     sources = data['sources']
     stats = data['stats']
+    try:
+        supports = rep.supports()
+    except Exception:
+        supports = []
 
     # ---------- 校验 1：引用一致性（v6.3 强契约）----------
     refs = extract_citations(report_md)
@@ -653,7 +657,9 @@ def validate_report(report_md: str,
     # （人会以为已经放弃交叉验证了）。现在只有收紧有效；要真放宽，走
     # --allow-single-source，并且这个决定会进 warnings、stats 与防伪戳。
     # v6.71：计算抽到 _weak_verified_ids，验戳要用同一份规则重算。
-    weak_verified = _weak_verified_ids(claims, sources, min_sources_per_claim)
+    # v6.159.0：传 supports，与 evidence_grade 的成对独立/互补判定对齐。
+    weak_verified = _weak_verified_ids(claims, sources, min_sources_per_claim,
+                                       supports=supports)
     report.stats['weak_verified_claims'] = len(weak_verified)
     if total_claims and weak_verified:
         msg = (f'{len(weak_verified)} 条 verified claim 独立来源不足（<2）：'
@@ -1221,23 +1227,72 @@ def _confirmed_independent_count(srcs) -> int:
          for s in srcs])
 
 
-def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCES):
+def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCES,
+                       supports=None):
     """verified 但独立来源不足的 claim id 列表。
 
     v6.71 抽出来给两处共用：盖戳前算 weak_allowed、验戳时重算。
     两处各写一份的话，改了门槛只改一处，验戳就会拿旧规则去质疑新戳——
     那比不查还糟（假阳性会让人以为戳失效了，就去重新盖）。
+
+    v6.159.0（自评 P0-3 门禁对齐）：在 confirmed 根源数之外，复用
+    `evidence_grade` 的成对独立/互补判定——发布门与三色分级必须同一把尺：
+    - 该 claim 有 support 记录 → 走 support 感知：≥2 个 confirmed 根源要有
+      quote_verified 的逐字支持；`_complementary_only` 为 True（各锚各的子句，
+      不是对同一事实互证）→ 不算交叉印证；`has_independent_pair` 找不到
+      INDEPENDENT_SUPPORTED 的支持对 → 不算；
+    - 该 claim 没有 support 记录 → 与 grade_claim(supports=None) 旧行为一致：
+      只加做一次 `has_independent_pair(..., supports=None)`（confirmed 根源 ≥2
+      但逐对都是 SHARED_ORIGIN / LIKELY_DEPENDENT / UNKNOWN 时拦）。
     """
+    try:
+        from evidence_grade import (_anchored_urls, _complementary_only,
+                                    has_independent_pair)
+    except Exception:                          # 分级模块不可用时保持旧口径
+        _anchored_urls = _complementary_only = has_independent_pair = None
+
+    sup_by_claim = {}
+    if supports:
+        for sp in supports:
+            if isinstance(sp, dict):
+                cid = str(sp.get('claim_id') or '')
+                if cid:
+                    sup_by_claim.setdefault(cid, []).append(sp)
+
     out = []
     for c in claims:
         if c.get('status') != 'verified':
             continue
         if c.get('evidence_tier') == 'B' and str(c.get('verify_method', '')).strip():
             continue
+        cid = str(c.get('id', ''))
         claim_srcs = [s for s in sources
-                      if str(s.get('claim_id', '')) == str(c.get('id', ''))]
+                      if str(s.get('claim_id', '')) == cid]
         if _confirmed_independent_count(claim_srcs) < max(2, min_sources_per_claim):
             out.append(c.get('id'))
+            continue
+        if has_independent_pair is None:
+            continue
+        cs = sup_by_claim.get(cid) or []
+        try:
+            if cs:
+                anchored = _anchored_urls(cs)
+                anchored_srcs = [s for s in claim_srcs
+                                 if str(s.get('url') or '').strip() in anchored]
+                if _confirmed_independent_count(anchored_srcs) < 2:
+                    out.append(c.get('id'))
+                    continue
+                if _complementary_only(str(c.get('text') or ''), cs, anchored):
+                    out.append(c.get('id'))
+                    continue
+                pair = has_independent_pair(c, claim_srcs, supports=cs)
+            else:
+                pair = has_independent_pair(c, claim_srcs, supports=None)
+            if not pair.get('found'):
+                out.append(c.get('id'))
+        except Exception:
+            # 判不出来时按旧口径（已过 confirmed roots 门槛）放行，不误杀
+            continue
     return out
 
 
@@ -1255,7 +1310,12 @@ def _verify_stamp_declarations(stamp: dict, ledger_dir: str) -> tuple:
     那就是被人删了。不存在漏判：当初没放宽就意味着 weak_verified 本来是 0。
     """
     try:
-        data = ResearchLedger(ledger_dir).export_json()
+        _led = ResearchLedger(ledger_dir)
+        data = _led.export_json()
+        try:
+            supports = _led.supports()
+        except Exception:
+            supports = []
     except Exception as exc:                      # 账本读不动就只报事实，不猜
         return True, f'（账本无法重算声明数字：{exc}）'
     claims = data.get('claims') or []
@@ -1270,7 +1330,8 @@ def _verify_stamp_declarations(stamp: dict, ledger_dir: str) -> tuple:
                 f'戳里的 {key}={said} 与账本现状（{live}）不符：'
                 f'盖戳之后被人手改过，或这行戳是手抄的，请重新 --stamp')
 
-    weak = _weak_verified_ids(claims, sources)
+    # v6.159.0：与主流程同参（supports 传给成对独立/互补判定），验戳口径不再紧跟旧规则
+    weak = _weak_verified_ids(claims, sources, supports=supports)
     if weak and not stamp.get('weak_allowed'):
         return False, (
             f'账本里有 {len(weak)} 条 verified claim 独立来源不足（<2），'
@@ -1294,6 +1355,12 @@ def verify_stamp(md: str, ledger_dir: Optional[str]) -> tuple:
     if stamp.get('ledger') in (None, 'none'):
         return False, ('戳里没有账本指纹（ledger=none）：这份报告没被溯源验证过，'
                        '拿它交付等于没跑校验门。带上 --ledger 重新过门并盖戳')
+    # v6.159.0（自评 P1）：戳里记了账本指纹却没传 --ledger —— 账本那半没比对。
+    # 旧行为直接返回 [OK]，验戳者会以为账本也验过了（探针 B4 实证）。
+    if not ledger_dir:
+        return False, ('戳里有账本指纹（ledger=' + str(stamp.get('ledger')) + '），'
+                       '但本次没传 --ledger：账本指纹与戳内声明都没比对，'
+                       '不能算验过。请带上 --ledger <ledger_dir> 再验')
     if ledger_dir:
         want = stamp.get('ledger')
         if want != _ledger_fingerprint(ledger_dir):

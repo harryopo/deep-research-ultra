@@ -423,14 +423,21 @@ class TestCraapScorer:
         assert score['authority'] >= 90  # arxiv 是权威源
 
     def test_score_currency_recent(self):
+        """时效评分用「当前年份」作基准，夹具日期不能写死年份。
+
+        曾写死 published_date='2025-06-01'：2025 年跑是当年 100 分，2027 年跑
+        变成两年前 75 分，断言 >=90 随日历漂移而红（与产品逻辑无关）。
+        """
+        from datetime import datetime
         from score import CraapScorer
         scorer = CraapScorer()
         result = {
             'title': '测试', 'url': 'https://example.com',
-            'content': '内容', 'published_date': '2025-06-01',
+            'content': '内容',
+            'published_date': f'{datetime.now().year}-06-01',
         }
         score = scorer.score(result)
-        assert score['currency'] >= 90  # 2025 年是近期
+        assert score['currency'] >= 90  # 当年发布属于近期
 
     def test_score_chinese_query(self):
         """测试中文查询（修复 v3 的 split() 失效问题）"""

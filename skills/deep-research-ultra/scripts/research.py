@@ -721,6 +721,17 @@ def cmd_plan_only(args, registry):
     print(f"目标: {plan.goal or '(未指定)'}")
     print(f"深度: {plan.depth}")
     print(f"维度: {', '.join(plan.dimensions) if plan.dimensions else '(自动)'}")
+    # v6.159.0：把规划依据摊开——语言/识别模板/置信度/抽取实体/是否要求补 --dimensions
+    _meta = plan.planning_meta or {}
+    if _meta:
+        print(f"语言: {_meta.get('language', plan.language or '(未知)')}")
+        _tpl = _meta.get('detected_template') or '(未识别)'
+        print(f"识别模板: {_tpl}（置信度: {_meta.get('template_confidence', 'low')}）")
+        _ents = _meta.get('detected_entities') or []
+        print(f"抽取实体: {', '.join(_ents) if _ents else '(无)'}")
+        if _meta.get('needs_lead_dimensions'):
+            print("  [WARN] 未识别调研类型（低置信），当前维度只是通用兜底骨架："
+                  "请 Lead 用 --dimensions 显式指定维度后再派单")
     print(f"预计耗时: {plan.estimated_duration}")
     print(f"预计来源数: {plan.estimated_sources}")
     print()
@@ -755,7 +766,10 @@ def cmd_plan_only(args, registry):
     print("─" * 60)
     print(f"  是否满足 MECE: {'[OK] 是' if validation.get('is_mece') else '[WARN] 否'}")
     print(f"  重叠度评分: {validation.get('overlap_score', 0):.2f}")
-    print(f"  覆盖度评分: {validation.get('coverage_score', 0):.2f}")
+    print(f"  覆盖度评分: {validation.get('coverage_score', 0):.2f} "
+          f"（结构代理：子节点数 3–7 的父节点占比，非语义覆盖）")
+    if validation.get('coverage_definition'):
+        print(f"  覆盖度口径: {validation['coverage_definition']}")
     print(f"  总问题数: {validation.get('total_questions', 0)}")
     print(f"  叶子问题: {validation.get('leaf_questions', 0)}")
     print(f"  最大深度: {validation.get('max_depth', 0)}")
