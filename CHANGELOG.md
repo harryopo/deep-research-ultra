@@ -17,7 +17,7 @@
   2. 页面与文档把 `github-code-search`（需 `GITHUB_TOKEN`）漏标为开箱源，导致“需 key/开箱”口径少算 1 个 → 首页 `GitHub Code` 加 `key` 标记；修正为 **40 源 / 9 个需配置 / 31 个开箱**，README 与 CHANGELOG 口径同步纠正。
   3. legacy `search.py` 3 处裸 `except:` → 改为 `except Exception:`，全库裸 `except:` 归零。
 - **检查报告中的 P2 建议（本轮不做高风险重构）**：主脚本单体过大（`research.py` 3,359 行、`ledger.py` 2,137 行、`evals/run_evals.py` 1,984 行、`search.py` 1,918 行、`report.py` 1,679 行）、1,073 处 `print()` 建议迁移 logging、约 50 处宽泛 `except ... pass` 建议收窄、补 ruff/pyright CI 配置、HTML 渲染集中转义与模板抽离、全量测试 fast/slow 并行化。
-- 文档：README 增补“工程规范基线”章节；测试文件/用例数由 `sync_test_counts` 同步（内核 2,295 + 壳 50 = 2,345）；PROVENANCE 登记 v6.158.34；preflight 通过；全量 `run_all_tests.py` 实测 **2,323 passed / 0 failed / 4 skipped**（内核 2,275 passed + 2 skipped，壳 48 passed + 2 skipped）。
+- 文档：README 增补“工程规范基线”章节；新增 `docs/新用户密钥与配置清单.md`（40 源 / 9 需配置 / 31 开箱，含全部密钥、邮箱项、自建服务、免费额度、月度闸门、环境变量模板与验证命令，README 已链接）；`setup-engines.ps1` 补 `NCBI_API_KEY` 体检项；测试文件/用例数由 `sync_test_counts` 同步（内核 2,295 + 壳 50 = 2,345）；PROVENANCE 登记 v6.158.34；preflight 通过；全量 `run_all_tests.py` 实测 **2,323 passed / 0 failed / 4 skipped**（内核 2,275 passed + 2 skipped，壳 48 passed + 2 skipped）。
 
 ---
 

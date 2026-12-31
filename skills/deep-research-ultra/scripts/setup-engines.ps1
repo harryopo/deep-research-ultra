@@ -144,6 +144,7 @@ $keySpecs = @(
     @{Name = 'EPO_OPS_SECRET'; Req = $false; Why = 'EPO OPS 专利检索（建 App 时的 Consumer Secret）'; Where = 'https://developers.epo.org'},
     @{Name = 'SCIVERSE_API_TOKEN'; Req = $false; Why = 'sciverse 学术检索 token'; Where = 'https://sciverse.space'},
     @{Name = 'S2_API_KEY'; Req = $false; Why = 'Semantic Scholar key（消 429 限流）'; Where = 'https://www.semanticscholar.org/product/api'},
+    @{Name = 'NCBI_API_KEY'; Req = $false; Why = 'PubMed key（提高请求速率，减少并发掉结果）'; Where = 'https://www.ncbi.nlm.nih.gov/account/settings/'},
     @{Name = 'GITHUB_TOKEN'; Req = $true; Why = 'GitHub 深搜/代码搜索（匿名 60 次/时）'; Where = 'https://github.com/settings/tokens'},
     @{Name = 'GITEE_TOKEN'; Req = $false; Why = 'Gitee 搜索'; Where = 'https://gitee.com/profile/personal_access_tokens'},
     @{Name = 'OPENALEX_MAILTO'; Req = $false; Why = 'OpenAlex polite pool（少 429）'; Where = '填你的邮箱'},
