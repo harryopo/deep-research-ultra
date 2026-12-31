@@ -200,7 +200,7 @@ footer{border-top:1px solid var(--rule);padding:38px 0 46px;margin-top:40px}
   <div class="meta rise" style="animation-delay:.6s">
     <div><strong>40</strong><span>数据源 · 四层</span></div>
     <div><strong>4</strong><span>阶段范式 PESR</span></div>
-    <div><strong>2343</strong><span>项测试，解包后实测</span></div>
+    <div><strong>2345</strong><span>项测试，解包后实测</span></div>
     <div><strong>1</strong><span>个第三方依赖（ddgs）</span></div>
     <div><strong>3.10+</strong><span>Python 版本要求</span></div>
   </div>
@@ -251,7 +251,7 @@ footer{border-top:1px solid var(--rule);padding:38px 0 46px;margin-top:40px}
       <h3>Skill 层 + GitHub 深挖 + 国内平台<span class="cnt">16 个</span></h3>
       <div class="sub">分桶搜索覆盖到 &lt;10 star 的项目；skill/MCP 市场与 npm/crates/GitLab 注册表补 GitHub 之外的生态；本土平台交给百度与搜狗</div>
       <div class="chips">
-        <span class="chip">GitHub 深度搜索</span><span class="chip">GitHub Code</span><span class="chip">oss-finder</span>
+        <span class="chip">GitHub 深度搜索</span><span class="chip key">GitHub Code</span><span class="chip">oss-finder</span>
         <span class="chip">last30days</span><span class="chip">sciverse</span><span class="chip">defuddle</span><span class="chip">Context7</span>
         <span class="chip">百度 SERP</span><span class="chip">搜狗微信</span><span class="chip">搜狗知乎</span><span class="chip">百度学术</span>
         <span class="chip">魔搭模型卡</span><span class="chip key">Gitee</span><span class="chip">agent-reach</span>
@@ -269,7 +269,7 @@ footer{border-top:1px solid var(--rule);padding:38px 0 46px;margin-top:40px}
       <div class="chips"><span class="chip">DuckDuckGo (ddgs)</span><span class="chip">Bing 学术</span><span class="chip key">SearXNG</span><span class="chip">百度 HTML</span><span class="chip">Bing HTML</span></div>
     </div></div>
   </div>
-  <p class="legend" data-rv>40 个源里 <b>8 个</b>要先配 key 或服务，其余 <b>32 个</b>开箱即用——这个分配只取决于配置，用 <span class="mono">--list</span> 查一次就是定数。至于某个源此刻到底还出不出数据，那是 <span class="mono">--probe</span> 的实测范围，别拿静态数字当结论。</p>
+  <p class="legend" data-rv>40 个源里 <b>9 个</b>要先配 key 或服务，其余 <b>31 个</b>开箱即用——这个分配只取决于配置，用 <span class="mono">--list</span> 查一次就是定数。至于某个源此刻到底还出不出数据，那是 <span class="mono">--probe</span> 的实测范围，别拿静态数字当结论。</p>
 </div></section>
 
 <section id="gates"><div class="wrap">
@@ -316,7 +316,7 @@ footer{border-top:1px solid var(--rule);padding:38px 0 46px;margin-top:40px}
   </div></div>
   <div class="bes" data-rv>
     <div class="be"><h4>不接入需绑卡的免费额度</h4><p>每月有免费量但要求绑定银行卡的数据源，一概不接入、不推荐、不在引导里出现。</p></div>
-    <div class="be"><h4>不把「宿主专属」报成可用</h4><p>只能在 Agent 进程里生效的通道标 🤖，不计进脚本侧可用数，也不进建议的 <span class="mono">--sources</span>。</p></div>
+    <div class="be"><h4>不把「宿主专属」报成可用</h4><p>只能在 Agent 进程里生效的通道标 [AGENT]，不计进脚本侧可用数，也不进建议的 <span class="mono">--sources</span>。</p></div>
     <div class="be"><h4>不把限流当高风险</h4><p>仓库健康度扫描分五态，429 / 403 判 UNKNOWN 并提示配 <span class="mono">GITHUB_TOKEN</span>，不冒充仓库本身有问题。</p></div>
     <div class="be"><h4>不把下载成功当读到内容</h4><p>PDF / LaTeX 先验魔数、篇幅、完整性与论文 ID；被网络层换成报错页不算下载成功。</p></div>
   </div>

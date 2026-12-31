@@ -1,8 +1,8 @@
 """v6.16.3 回归：--probe 不许把"连通性超时"报成"缺配置"。
 
 缺陷原貌（本机 2026-09-23 实测）：
-  ❌ semantic-scholar   0 条  缺少配置: S2_API_KEY     ← 那个 key 是可选的，真因是连通性探测超时
-  ❌ openalex           0 条  依赖/服务未就绪          ← 功能探针根本没跑，被 is_available() 短路
+  [FAIL] semantic-scholar   0 条  缺少配置: S2_API_KEY     ← 那个 key 是可选的，真因是连通性探测超时
+  [FAIL] openalex           0 条  依赖/服务未就绪          ← 功能探针根本没跑，被 is_available() 短路
 
 根因：probe_engine 用 is_available() 当闸门，而免配置引擎的 is_available() 发的是
 连通性请求；一超时就被当成"引擎不行"，于是（1）真正的功能探针没机会跑，

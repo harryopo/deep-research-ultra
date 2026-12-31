@@ -139,13 +139,13 @@ def main(argv: List[str]) -> int:
 
     if mode == 'remove':
         if remove_server(out, server or ''):
-            print(f'✅ 已从 {out} 移除 {server}')
+            print(f'[OK] 已从 {out} 移除 {server}')
             return 0
-        print(f'❌ {out} 里没有 {server}，未改动', file=sys.stderr)
+        print(f'[FAIL] {out} 里没有 {server}，未改动', file=sys.stderr)
         return 1
 
     merge_server(out, server or '', env, cmd)
-    print(f'✅ 已写入 {out} → mcpServers.{server} = {" ".join(cmd)}')
+    print(f'[OK] 已写入 {out} → mcpServers.{server} = {" ".join(cmd)}')
     return 0
 
 

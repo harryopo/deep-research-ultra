@@ -2,7 +2,7 @@
 
 起因（另一次 effort=deep 实跑，4 session / 23 子问题）：
 - `research.py --ledger` 给每条搜索结果建一条 claim，文本就是页面标题，
-  于是 `shbnq422/cv (⭐5)` 这种空仓库、搜狗微信的培训班广告都成了"论断"；
+  于是 `shbnq422/cv ([STAR]5)` 这种空仓库、搜狗微信的培训班广告都成了"论断"；
 - 站内相对链接（`/link?url=...`）成了"来源"，根本点不回原文；
 - 子 Agent 自报 claim 合计约 391 条，merge 后变 602 条——差额几乎全是上面两类噪声，
   而它们进了覆盖率与报告引用统计。
@@ -44,7 +44,7 @@ def _write(L, results, query='主题', **kw):
 def test_search_results_land_as_evidence_not_claims(tmp_path):
     L = ResearchLedger(str(tmp_path / 'led')).init()
     _write(L, [_R('LangChain 入门 - 某某培训班', 'https://x.dev/a'),
-               _R('shbnq422/cv (⭐5)', 'https://github.com/shbnq422/cv')])
+               _R('shbnq422/cv ([STAR]5)', 'https://github.com/shbnq422/cv')])
     assert L.claims() == [], '引擎抓回的页面标题不是论断，不能自动进 claim 表'
     ev = list(_lines(tmp_path / 'led' / 'evidence.jsonl'))
     assert [e['url'] for e in ev] == ['https://x.dev/a', 'https://github.com/shbnq422/cv']

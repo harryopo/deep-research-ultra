@@ -306,7 +306,7 @@ def render_md(payload: Dict[str, Any]) -> str:
     for p in payload.get("proposals", []):
         lines.append(f"- 候选 `{p['question']}`（查：`{p['query']}`）——{p['why']}")
     for w in payload.get("warnings", []):
-        lines.append(f"- ⚠ {w}")
+        lines.append(f"- [WARN] {w}")
     return "\n".join(lines)
 
 

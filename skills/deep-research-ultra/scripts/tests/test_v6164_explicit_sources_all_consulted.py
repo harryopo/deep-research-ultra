@@ -3,7 +3,7 @@
 真实故障（2026-09-23 实测）：
   research.py "AI 编码 Agent 的证据溯源做法…" --effort quick \
       --sources openalex,arxiv-fulltext,pubmed,github-deep-search,github-code-search,sogou-weixin
-  → 🔍 只搜了 arxiv-fulltext 一个引擎，"数据源数：1"，交叉验证 0 已验证 / 12 单源，验证率 0%。
+  → [SEARCH] 只搜了 arxiv-fulltext 一个引擎，"数据源数：1"，交叉验证 0 已验证 / 12 单源，验证率 0%。
 
 原因不在引擎可用性（六个引擎 is_available() 当时全 True），而在降级链搜索的
 `if len(all_results) >= args.limit: break`——第一个引擎就填满 limit，剩下五个

@@ -5537,7 +5537,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "learnk8s/kubernetes-production-best-practices (⭐1248)",
+  "title": "learnk8s/kubernetes-production-best-practices ([STAR]1248)",
   "url": "https://github.com/learnk8s/kubernetes-production-best-practices",
   "snippet": "A checklist of Kubernetes best practices to help you release to production\n[Stars] 1248\n[Forks] 230\n[License] MIT\n[Topics] best-practices, kubernetes\n[Pushed] 2026-05-12",
   "scores": {
@@ -5571,7 +5571,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "hexops-graveyard/dockerfile (⭐4077)",
+  "title": "hexops-graveyard/dockerfile ([STAR]4077)",
   "url": "https://github.com/hexops-graveyard/dockerfile",
   "snippet": "Dockerfile best-practices for writing production-worthy Docker images.\n[Stars] 4077\n[Forks] 154\n[Language] Dockerfile\n[License] NOASSERTION\n[Topics] containers, dockerfile, kubernetes, oci, uids\n[Pushed] 2021-08-08",
   "scores": {
@@ -5599,7 +5599,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "HariSekhon/Kubernetes-configs (⭐539)",
+  "title": "HariSekhon/Kubernetes-configs ([STAR]539)",
   "url": "https://github.com/HariSekhon/Kubernetes-configs",
   "snippet": "Advanced Kubernetes YAML configs - Best Practices, Tips & Tricks, Production-Ready Checklist - experience from several production environments. AWS, GCP, Azure, ArgoCD, GKE, EKS, AKS, Nginx, Traefik, Kong, Cert Manager, CI/CD, Jenkins, Artifactory, TeamCity, GitHub Actions, Cloud SQL, FluxCD, Spinnaker, Selenium Grid, Moon, Helm + Kustomize\n[Stars] 539\n[Forks] 158\n[Language] Shell\n[License] MIT\n[T",
   "scores": {
@@ -5631,7 +5631,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "PacktPublishing/Kubernetes-in-Production-Best-Practices (⭐97)",
+  "title": "PacktPublishing/Kubernetes-in-Production-Best-Practices ([STAR]97)",
   "url": "https://github.com/PacktPublishing/Kubernetes-in-Production-Best-Practices",
   "snippet": "Kubernetes Production Best Practices, published by Packt\n[Stars] 97\n[Forks] 111\n[Language] HCL\n[License] MIT\n[Pushed] 2023-02-18",
   "scores": {
@@ -5664,7 +5664,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "isrealei/eks-production-infra (⭐11)",
+  "title": "isrealei/eks-production-infra ([STAR]11)",
   "url": "https://github.com/isrealei/eks-production-infra",
   "snippet": "This repo is collection of reusable modules for infrastructures This repository contains a comprehensive DevOps project designed to automate the deployment of a production-grade Kubernetes (EKS) cluster on AWS using Infrastructure as Code (IaC) best practices.\n[Stars] 11\n[Forks] 9\n[Language] HCL\n[Pushed] 2026-02-01",
   "scores": {
@@ -5697,7 +5697,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "shubham-gayke/linguistai-devops (⭐16)",
+  "title": "shubham-gayke/linguistai-devops ([STAR]16)",
   "url": "https://github.com/shubham-gayke/linguistai-devops",
   "snippet": "Production-grade DevOps implementation of LinguistAI using Docker, Terraform, Ansible, Kubernetes (kubeadm), GitHub Actions, AWS, Prometheus, Grafana, Loki, ELK, and security best practices.\n[Stars] 16\n[Forks] 1\n[Language] TypeScript\n[License] NOASSERTION\n[Pushed] 2026-07-03",
   "scores": {
@@ -5725,7 +5725,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "Govcraft/acton-service (⭐27)",
+  "title": "Govcraft/acton-service ([STAR]27)",
   "url": "https://github.com/Govcraft/acton-service",
   "snippet": "Production-grade Rust microservice framework with enforced best practices, dual HTTP+gRPC support, and comprehensive observability\n[Stars] 27\n[Forks] 0\n[Language] Rust\n[License] MIT\n[Topics] api-versioning, authorization, axum, circuit-breaker, framework\n[Pushed] 2026-10-07",
   "scores": {
@@ -5753,7 +5753,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "md-abu-kayser/docker-ultimate-notebook (⭐16)",
+  "title": "md-abu-kayser/docker-ultimate-notebook ([STAR]16)",
   "url": "https://github.com/md-abu-kayser/docker-ultimate-notebook",
   "snippet": "A practical Docker notebook covering fundamentals, images, Compose, networking, storage, security, CI/CD, Swarm, monitoring, and production best practices.\n[Stars] 16\n[Forks] 0\n[Language] Dockerfile\n[License] MIT\n[Topics] ci-cd, containerization, devops, devtools, docker\n[Pushed] 2026-05-28",
   "scores": {
@@ -5781,7 +5781,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "NeverEverFelix/terraform-aws-devops-infra (⭐8)",
+  "title": "NeverEverFelix/terraform-aws-devops-infra ([STAR]8)",
   "url": "https://github.com/NeverEverFelix/terraform-aws-devops-infra",
   "snippet": "Production-ready infrastructure for scalable Kubernetes workloads, fully automated with CI/CD, TLS, and best-practice IAM roles.\n[Stars] 8\n[Forks] 6\n[Language] HCL\n[Pushed] 2025-06-20",
   "scores": {
@@ -5809,7 +5809,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "boeboe/docker-bench-security-kubernetes (⭐6)",
+  "title": "boeboe/docker-bench-security-kubernetes ([STAR]6)",
   "url": "https://github.com/boeboe/docker-bench-security-kubernetes",
   "snippet": "Docker Bench for Security: checks best-practices for deploying Docker containers in production.\n[Stars] 6\n[Forks] 3\n[Language] Makefile\n[Pushed] 2017-10-18",
   "scores": {
@@ -5839,7 +5839,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "CodeWithPraveen/ps-implementing-gitops (⭐1)",
+  "title": "CodeWithPraveen/ps-implementing-gitops ([STAR]1)",
   "url": "https://github.com/CodeWithPraveen/ps-implementing-gitops",
   "snippet": "Complete GitOps implementation for Kubernetes applications with ArgoCD, FluxCD, and Terraform. Includes multi-environment deployment patterns, infrastructure as code, and GitOps best practices for production-ready Kubernetes workflows.\n[Stars] 1\n[Forks] 13\n[Language] HCL\n[Pushed] 2025-08-12",
   "scores": {
@@ -5867,7 +5867,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "techwithdiwana/jenkins-ci-cd-mastery (⭐5)",
+  "title": "techwithdiwana/jenkins-ci-cd-mastery ([STAR]5)",
   "url": "https://github.com/techwithdiwana/jenkins-ci-cd-mastery",
   "snippet": "Production-ready Jenkins CI/CD mastery covering DevOps fundamentals, pipelines, Git integration, Docker, Kubernetes, DevSecOps, and end-to-end enterprise workflows with real-world best practices.\n[Stars] 5\n[Forks] 3\n[Pushed] 2026-01-23",
   "scores": {
@@ -5895,9 +5895,9 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "devsagarm/devops-practice-projects (⭐4)",
+  "title": "devsagarm/devops-practice-projects ([STAR]4)",
   "url": "https://github.com/devsagarm/devops-practice-projects",
-  "snippet": "🚀 DevOps Portfolio – A collection of 5 production-ready projects showcasing end-to-end CI/CD, Infrastructure as Code, Kubernetes, GitOps, and monitoring with best practices. Perfect for demonstrating real-world DevOps skills and pipelines.\n[Stars] 4\n[Forks] 3\n[Language] HCL\n[License] MIT\n[Pushed] 2026-03-17",
+  "snippet": "[LAUNCH] DevOps Portfolio – A collection of 5 production-ready projects showcasing end-to-end CI/CD, Infrastructure as Code, Kubernetes, GitOps, and monitoring with best practices. Perfect for demonstrating real-world DevOps skills and pipelines.\n[Stars] 4\n[Forks] 3\n[Language] HCL\n[License] MIT\n[Pushed] 2026-03-17",
   "scores": {
    "relevance": 62.5,
    "relevance_capped": false,
@@ -5923,7 +5923,7 @@
   ],
   "engine": "github-deep-search",
   "query": "kubernetes production best practice",
-  "title": "Salwan-Mohamed/kubernetes-production-journey (⭐3)",
+  "title": "Salwan-Mohamed/kubernetes-production-journey ([STAR]3)",
   "url": "https://github.com/Salwan-Mohamed/kubernetes-production-journey",
   "snippet": "Complete Day 0, Day 1, and Day 2 Kubernetes Production Guide - From Planning to Operations. Code examples, configurations, and best practices from the Medium article series.\n[Stars] 3\n[Forks] 1\n[Language] Shell\n[Pushed] 2025-11-08",
   "scores": {
@@ -5956,7 +5956,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "zilliztech/VectorDBBench (⭐1190)",
+  "title": "zilliztech/VectorDBBench ([STAR]1190)",
   "url": "https://github.com/zilliztech/VectorDBBench",
   "snippet": "Benchmark for vector databases.\n[Stars] 1190\n[Forks] 448\n[Language] Python\n[License] MIT\n[Topics] benchmark, cost-effectiveness, performance, vector-database, vector-search\n[Pushed] 2026-10-08",
   "scores": {
@@ -5986,7 +5986,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "milvus-io/milvus (⭐46362)",
+  "title": "milvus-io/milvus ([STAR]46362)",
   "url": "https://github.com/milvus-io/milvus",
   "snippet": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search\n[Stars] 46362\n[Forks] 4289\n[Language] Go\n[License] Apache-2.0\n[Topics] anns, cloud-native, diskann, distributed, embedding-database\n[Pushed] 2026-10-12",
   "scores": {
@@ -6016,9 +6016,9 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "Mintplex-Labs/vector-admin (⭐2242)",
+  "title": "Mintplex-Labs/vector-admin ([STAR]2242)",
   "url": "https://github.com/Mintplex-Labs/vector-admin",
-  "snippet": "The universal tool suite for vector database management. Manage Pinecone, Chroma, Qdrant, Weaviate and more vector databases with ease.\n[Stars] 2242\n[Forks] 367\n[Language] TypeScript\n[License] MIT\n[Topics] ai, ai-agents, aitools, chroma, database-management\n[Pushed] 2025-04-15\n[Archived] ⚠️ 此仓库已归档",
+  "snippet": "The universal tool suite for vector database management. Manage Pinecone, Chroma, Qdrant, Weaviate and more vector databases with ease.\n[Stars] 2242\n[Forks] 367\n[Language] TypeScript\n[License] MIT\n[Topics] ai, ai-agents, aitools, chroma, database-management\n[Pushed] 2025-04-15\n[Archived] [WARN] 此仓库已归档",
   "scores": {
    "relevance": 75.0,
    "relevance_capped": false,
@@ -6046,7 +6046,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "alibaba/zvec (⭐16099)",
+  "title": "alibaba/zvec ([STAR]16099)",
   "url": "https://github.com/alibaba/zvec",
   "snippet": "A lightweight, lightning-fast, in-process vector database\n[Stars] 16099\n[Forks] 1011\n[Language] C++\n[License] Apache-2.0\n[Topics] agent-skills, db, embedded, faiss, fts\n[Pushed] 2026-10-12",
   "scores": {
@@ -6074,7 +6074,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "milvus-io/pymilvus (⭐1417)",
+  "title": "milvus-io/pymilvus ([STAR]1417)",
   "url": "https://github.com/milvus-io/pymilvus",
   "snippet": "Python SDK for Milvus Vector Database\n[Stars] 1417\n[Forks] 479\n[Language] Python\n[License] Apache-2.0\n[Topics] anns, faiss, faiss-vector-database, milvus, milvus-lite\n[Pushed] 2026-10-12",
   "scores": {
@@ -6104,7 +6104,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "weaviate/weaviate (⭐16875)",
+  "title": "weaviate/weaviate ([STAR]16875)",
   "url": "https://github.com/weaviate/weaviate",
   "snippet": "Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.\n[Stars] 16875\n[Forks] 1421\n[Language] Go\n[License] NOASSERTION\n[Topics] approximate-nearest-neighbor-search, generative-search, grpc, hnsw, hybrid-search\n[Pushed] 2026-10-12",
   "scores": {
@@ -6134,7 +6134,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "dangkhoasdc/awesome-vector-database (⭐362)",
+  "title": "dangkhoasdc/awesome-vector-database ([STAR]362)",
   "url": "https://github.com/dangkhoasdc/awesome-vector-database",
   "snippet": "A curated list of awesome works related to high dimensional structure/vector search & database\n[Stars] 362\n[Forks] 40\n[License] CC0-1.0\n[Topics] approximate-nearest-neighbor-search, embedding-similarity, embeddings-similarity, nearest-neighbor-search, search-engine\n[Pushed] 2026-09-26",
   "scores": {
@@ -6165,7 +6165,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "weaviate/weaviate-examples (⭐331)",
+  "title": "weaviate/weaviate-examples ([STAR]331)",
   "url": "https://github.com/weaviate/weaviate-examples",
   "snippet": "Weaviate vector database – examples\n[Stars] 331\n[Forks] 86\n[Language] HTML\n[License] MIT\n[Topics] deep-learning, examples, vector-database, vector-search, vector-search-engine\n[Pushed] 2025-08-07",
   "scores": {
@@ -6195,7 +6195,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "epsilla-cloud/vectordb (⭐874)",
+  "title": "epsilla-cloud/vectordb ([STAR]874)",
   "url": "https://github.com/epsilla-cloud/vectordb",
   "snippet": "A high performance Vector Database leveraging parallel graph computing\n[Stars] 874\n[Forks] 45\n[Language] C++\n[License] Apache-2.0\n[Topics] ai, chatgpt, data, data-science, database\n[Pushed] 2026-10-04",
   "scores": {
@@ -6225,7 +6225,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "jina-ai/vectordb (⭐653)",
+  "title": "jina-ai/vectordb ([STAR]653)",
   "url": "https://github.com/jina-ai/vectordb",
   "snippet": "A Python vector database you just need - no more, no less.\n[Stars] 653\n[Forks] 50\n[Language] Python\n[License] Apache-2.0\n[Topics] embedding-similarity, neural-search, sentence-embeddings, vector-database, vector-database-embedding\n[Pushed] 2024-03-04",
   "scores": {
@@ -6255,7 +6255,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "codediodeio/rektor-db (⭐681)",
+  "title": "codediodeio/rektor-db ([STAR]681)",
   "url": "https://github.com/codediodeio/rektor-db",
   "snippet": "Rektor Vector Database\n[Stars] 681\n[Forks] 23\n[Pushed] 2023-05-09",
   "scores": {
@@ -6283,7 +6283,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "milvus-io/milvus-docs (⭐101)",
+  "title": "milvus-io/milvus-docs ([STAR]101)",
   "url": "https://github.com/milvus-io/milvus-docs",
   "snippet": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search\n[Stars] 101\n[Forks] 371\n[Language] JavaScript\n[License] Apache-2.0\n[Topics] documentation, milvus\n[Pushed] 2026-10-09",
   "scores": {
@@ -6313,7 +6313,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "pdichone/vector-databases-course (⭐77)",
+  "title": "pdichone/vector-databases-course ([STAR]77)",
   "url": "https://github.com/pdichone/vector-databases-course",
   "snippet": "[Stars] 77\n[Forks] 94\n[Language] Python\n[Pushed] 2026-04-15",
   "scores": {
@@ -6344,7 +6344,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "weaviate/weaviate-io (⭐88)",
+  "title": "weaviate/weaviate-io ([STAR]88)",
   "url": "https://github.com/weaviate/weaviate-io",
   "snippet": "Website for the Weaviate vector database\n[Stars] 88\n[Forks] 144\n[Language] MDX\n[Topics] generative-search, hybrid-search, vector-database, vector-search, vector-search-engine\n[Pushed] 2026-10-12",
   "scores": {
@@ -6374,7 +6374,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "DataExpert-io/vector-database-example (⭐33)",
+  "title": "DataExpert-io/vector-database-example ([STAR]33)",
   "url": "https://github.com/DataExpert-io/vector-database-example",
   "snippet": "[Stars] 33\n[Forks] 34\n[Language] Python\n[Pushed] 2024-06-21",
   "scores": {
@@ -6405,7 +6405,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "LinkedInLearning/vector-databases-in-practice-deep-dive-4513162 (⭐30)",
+  "title": "LinkedInLearning/vector-databases-in-practice-deep-dive-4513162 ([STAR]30)",
   "url": "https://github.com/LinkedInLearning/vector-databases-in-practice-deep-dive-4513162",
   "snippet": "This is a repository for the LinkedIn Learning course Vector Databases in Practice: Deep Dive\n[Stars] 30\n[Forks] 72\n[Language] Python\n[License] NOASSERTION\n[Pushed] 2024-04-20",
   "scores": {
@@ -6436,7 +6436,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "LinkedInLearning/introduction-to-ai-native-vector-databases-4470531 (⭐35)",
+  "title": "LinkedInLearning/introduction-to-ai-native-vector-databases-4470531 ([STAR]35)",
   "url": "https://github.com/LinkedInLearning/introduction-to-ai-native-vector-databases-4470531",
   "snippet": "This repo is for the Linkedin Learning course: Introduction to AI-Native Vector Databases\n[Stars] 35\n[Forks] 58\n[Language] Jupyter Notebook\n[License] NOASSERTION\n[Pushed] 2023-12-15",
   "scores": {
@@ -6467,7 +6467,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "LinkedInLearning/advanced-rag-applications-with-vector-databases-3886256 (⭐36)",
+  "title": "LinkedInLearning/advanced-rag-applications-with-vector-databases-3886256 ([STAR]36)",
   "url": "https://github.com/LinkedInLearning/advanced-rag-applications-with-vector-databases-3886256",
   "snippet": "This repo is for LinkedIn Learning course: Advanced RAG Applications with Vector Databases\n[Stars] 36\n[Forks] 48\n[Language] Jupyter Notebook\n[License] NOASSERTION\n[Pushed] 2024-10-17",
   "scores": {
@@ -6498,7 +6498,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "ksm26/Building-Applications-with-Vector-Databases (⭐8)",
+  "title": "ksm26/Building-Applications-with-Vector-Databases ([STAR]8)",
   "url": "https://github.com/ksm26/Building-Applications-with-Vector-Databases",
   "snippet": "Leverage vector databases to swiftly construct a diverse range of applications through \"Building Applications with Vector Databases\" course! \n[Stars] 8\n[Forks] 13\n[Language] Jupyter Notebook\n[Topics] anomaly-detection, application-development, deeplearning-ai, facial-similarity, hybrid-system\n[Pushed] 2024-02-08",
   "scores": {
@@ -6529,7 +6529,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "ksm26/vector-databases-embeddings-applications (⭐6)",
+  "title": "ksm26/vector-databases-embeddings-applications ([STAR]6)",
   "url": "https://github.com/ksm26/vector-databases-embeddings-applications",
   "snippet": "Unlock the power of vector databases with the \"Vector Databases: from Embeddings to Applications\" course! A journey that will equip you with essential skills to leverage vector databases for various applications.\n[Stars] 6\n[Forks] 10\n[Language] Jupyter Notebook\n[Topics] embeddings, generative-ai, hybrid-search, image-recognition, knn\n[Pushed] 2024-01-29",
   "scores": {
@@ -6561,7 +6561,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "PacktPublishing/Essential-Concepts-of-Vector-Databases (⭐9)",
+  "title": "PacktPublishing/Essential-Concepts-of-Vector-Databases ([STAR]9)",
   "url": "https://github.com/PacktPublishing/Essential-Concepts-of-Vector-Databases",
   "snippet": "[Stars] 9\n[Forks] 8\n[Language] Python\n[License] MIT\n[Pushed] 2024-08-07",
   "scores": {
@@ -6592,7 +6592,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "dacadeorg/vector-database-boilerplate (⭐6)",
+  "title": "dacadeorg/vector-database-boilerplate ([STAR]6)",
   "url": "https://github.com/dacadeorg/vector-database-boilerplate",
   "snippet": "[Stars] 6\n[Forks] 7\n[Language] JavaScript\n[Pushed] 2024-08-19",
   "scores": {
@@ -6623,9 +6623,9 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "VictorF13/dio-vectorial-databases (⭐5)",
+  "title": "VictorF13/dio-vectorial-databases ([STAR]5)",
   "url": "https://github.com/VictorF13/dio-vectorial-databases",
-  "snippet": "[Stars] 5\n[Forks] 7\n[Language] Jupyter Notebook\n[Pushed] 2025-07-21\n[Archived] ⚠️ 此仓库已归档",
+  "snippet": "[Stars] 5\n[Forks] 7\n[Language] Jupyter Notebook\n[Pushed] 2025-07-21\n[Archived] [WARN] 此仓库已归档",
   "scores": {
    "relevance": 70.0,
    "relevance_capped": false,
@@ -6654,7 +6654,7 @@
   ],
   "engine": "github-deep-search",
   "query": "vector database",
-  "title": "lightspeed-core/rag-content (⭐6)",
+  "title": "lightspeed-core/rag-content ([STAR]6)",
   "url": "https://github.com/lightspeed-core/rag-content",
   "snippet": "Shared codebase for generating Retrieval-Augmented Generation (RAG) vector databases\n[Stars] 6\n[Forks] 27\n[Language] Python\n[License] Apache-2.0\n[Pushed] 2026-10-10",
   "scores": {

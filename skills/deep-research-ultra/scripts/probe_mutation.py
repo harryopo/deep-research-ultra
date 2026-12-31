@@ -324,7 +324,7 @@ def anchors_ok(scr: Path = None) -> int:
     dead = [f"{m.file}: {m.find[:50]!r}" for m in MUTATIONS
             if m.find not in (S / m.file).read_text(encoding="utf-8")]
     if dead:
-        print(f"✗ {len(dead)}/{len(MUTATIONS)} 个变异锚点已失效：")
+        print(f"[FAIL] {len(dead)}/{len(MUTATIONS)} 个变异锚点已失效：")
         for d in dead:
             print(f"    {d}")
         print("\n  记录在案的检测率不再描述当前代码 —— 要么重跑 --report，")
@@ -332,7 +332,7 @@ def anchors_ok(scr: Path = None) -> int:
         return 1
     same = [m for m in MUTATIONS
             if m.find != m.rep and len(m.find) == len(m.rep)]
-    print(f"✓ {len(MUTATIONS)} 个变异锚点全部有效，记录的检测率仍适用")
+    print(f"[OK] {len(MUTATIONS)} 个变异锚点全部有效，记录的检测率仍适用")
     print(f"  （{len(same)} 个等长改动，已由 PYTHONDONTWRITEBYTECODE + "
           f"装上后验证 双重防着）")
     return 0
@@ -357,7 +357,7 @@ def report():
         # 否则一次 CPU 竞争就超时，基线自己被判"挂死"，整轮白跑。
         base = run_suite(scr, [scr / "tests"], timeout=BASELINE_TIMEOUT)
         print(f"  基线：{base}"
-              + ("  —— 副本跑不通，先修副本" if base != "green" else " ✓"))
+              + ("  —— 副本跑不通，先修副本" if base != "green" else " [OK]"))
         if base != "green":
             print("  副本自检没过，后续结果一律不作数。")
             return 1
@@ -407,12 +407,12 @@ def report():
         print()
         print(f"校准组 {ok}/{len(calib)} 抓到。"
               + ("尺子是准的，下面的数字有意义。" if ok == len(calib)
-                 else "★ 尺子不准，下面的数字不作数。"))
+                 else "[NOTE] 尺子不准，下面的数字不作数。"))
         if surv:
             print()
             print("存活者（要逐条分清是等价变异还是真缺口）：")
             for r in surv:
-                tag = "等价" if r["expect"] == "equivalent" else "★待查"
+                tag = "等价" if r["expect"] == "equivalent" else "[NOTE]待查"
                 print(f"  [{tag}] {r['file']}  {r['why']}")
         out = S / ".research" / "mutation.json"
         out.write_text(json.dumps(results, ensure_ascii=False, indent=1),
@@ -475,7 +475,7 @@ def systematic(cap: int = 8, validate: int = 4, files=("score.py",
         if base != "green":
             print(f"  副本自检没过（{base}），后续结果一律不作数。")
             return 1
-        print("  基线 green ✓")
+        print("  基线 green [OK]")
         print()
 
         mutants, dropped = [], 0
@@ -536,7 +536,7 @@ def systematic(cap: int = 8, validate: int = 4, files=("score.py",
                    + [k for k in now_all if k not in real_fingerprint])
         if touched:
             print()
-            print(f'ℹ️ 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
+            print(f'ℹ 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
                   f'{touched[:6]}')
 
         # --- 收窄是否可信：对存活者抽样跑全量 ---
@@ -596,7 +596,7 @@ def systematic(cap: int = 8, validate: int = 4, files=("score.py",
         print(f"**检测率 {rate:.1f}%**"
               f"；只算断言抓到的 {len(caught) / max(n_res, 1) * 100:.1f}%")
 
-        # ⚠️ 复核结果必须**同向**修正，不是反向 —— v6.94 修的就是这个方向错误。
+        # [WARN] 复核结果必须**同向**修正，不是反向 —— v6.94 修的就是这个方向错误。
         #
         # 「假存活」的定义是：收窄说 SURVIVED、而**全量说抓到**。
         # 也就是说收窄**漏掉**了跨路径的失败。而上面那个检测率用的是**收窄**结果，
@@ -612,11 +612,11 @@ def systematic(cap: int = 8, validate: int = 4, files=("score.py",
                 sampled = min(validate, len(surv))
                 est, exact = _recheck_correction(n_caught, n_res, fl, sampled, len(surv))
                 print()
-                print(f"⚠️ 收窄**漏掉**了 {fl}/{sampled} 个跨路径失败，"
+                print(f"[WARN] 收窄**漏掉**了 {fl}/{sampled} 个跨路径失败，"
                       f"所以上面 {rate:.1f}% 是**偏低**的"
                       f"（{'存活者全跑了，修正值是准的' if exact else '抽样估的，比例外推'}）："
                       f"全量口径 ≈ {est / max(n_res, 1) * 100:.1f}%。")
-                print("  ⚠️ 但「全量抓到」不等于「有行为断言钉住」："
+                print("  [WARN] 但「全量抓到」不等于「有行为断言钉住」："
                       "只要被改的那一行在 `PIN_ANCHORS` 里，"
                       "`test_v692_pin_anchors.py` 就会报红 —— 那是**行号漂移守卫**，"
                       "抓的是「这行被改了」，不是「行为变了」。"
@@ -745,7 +745,7 @@ def boundary_run(cap_per_kind: int = 0, validate: int = 6,
     没有收窄开关的话，想补一次就得从第 1 条重跑 90 分钟，
     而时间越多被掐断的概率越大。**收窄让「补跑剩下的」变成一次 20 分钟的活。**
 
-    ⚠️ 收窄会改变**分母**：报出来的检测率只对 `only`/`skip` 之后的集合成立。
+    [WARN] 收窄会改变**分母**：报出来的检测率只对 `only`/`skip` 之后的集合成立。
     所以输出里必须把实际参与的模块与边界数一起打出来，
     不能让人拿一个 20 条的检测率当 87 条的去用。
     """
@@ -807,12 +807,12 @@ def boundary_run(cap_per_kind: int = 0, validate: int = 6,
         if base != "green":
             print(f"  副本自检没过（{base}），后续结果一律不作数。")
             return 1
-        print("  基线 green ✓")
+        print("  基线 green [OK]")
         print()
 
         # --- 清单 → 变异 ---
         #
-        # ⚠️⚠️ **变异必须从副本取**（`scr / f`，不是 `S / f`）。
+        # [WARN][WARN] **变异必须从副本取**（`scr / f`，不是 `S / f`）。
         #
         # 第一版这里写的是 `S / f`，于是 `Mutant.path` 指向**真文件**，
         # 后面 `p.write_bytes(m.apply(data))` 把变异直接写进了真实工作区 ——
@@ -844,7 +844,7 @@ def boundary_run(cap_per_kind: int = 0, validate: int = 6,
             p = S / f
             if not p.exists():
                 continue
-            # ★ 从**副本**取变异。`Mutant.path` 会跟着走，所以这一行
+            # [NOTE] 从**副本**取变异。`Mutant.path` 会跟着走，所以这一行
             #   决定了后面写到哪儿 —— 写 `S / f` 就是往真工作区写。
             cp = scr / f
             if not cp.exists():
@@ -884,7 +884,7 @@ def boundary_run(cap_per_kind: int = 0, validate: int = 6,
             print(f"  {k:<8} 生成变异 {len(bykind[k])}")
         print(f"  合计 {len(uniq)} 个边界变异")
         if skipped:
-            print(f"  ⚠️ {len(skipped)} 个边界**无法生成变异**（该行没有可翻转的算子/常量）")
+            print(f"  [WARN] {len(skipped)} 个边界**无法生成变异**（该行没有可翻转的算子/常量）")
             print("     它们仍是分母的一部分，但没有变异能探测 —— 如实列出，不静默丢弃：")
             for b in skipped[:14]:
                 print(f"     · {b.file}:{b.line} [{b.kind}] {b.code}")
@@ -939,7 +939,7 @@ def boundary_run(cap_per_kind: int = 0, validate: int = 6,
                    + [k for k in now if k not in real_fingerprint])
         if touched:
             print()
-            print(f'ℹ️ 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
+            print(f'ℹ 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
                   f'{touched[:6]}')
             print('   被测模块（BD.MODULES）逐字节未变 —— 那一项才是硬门。')
 

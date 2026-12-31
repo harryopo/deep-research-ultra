@@ -593,7 +593,7 @@ def _print_table(results: list) -> None:
     print(f"{'ID':<4}{'结论':<6}{'能力':<22}{'修复版本':<12}说明")
     print("-" * 100)
     for r in results:
-        mark = "✅" if r["verdict"] == "pass" else "❌"
+        mark = "[OK]" if r["verdict"] == "pass" else "[FAIL]"
         print(f"{r['id']:<4}{mark:<5}{r['capability']:<22}"
               f"{r['fix_version'] or '-':<12}{r['detail']}")
     n = sum(1 for r in results if r["verdict"] == "pass")
@@ -649,11 +649,11 @@ def main(argv=None) -> int:
         for cid in new_cases:
             print(f"+ 新案例 {cid}（基线里没有，不计回归）")
         if regressions:
-            print(f"\n✗ 质量回归 {len(regressions)} 项：", file=sys.stderr)
+            print(f"\n[FAIL] 质量回归 {len(regressions)} 项：", file=sys.stderr)
             for line in regressions:
                 print(f"  - {line}", file=sys.stderr)
             return 1
-        print(f"✓ 无回归（{len(results)} 个案例，改进 {len(improvements)} 项）")
+        print(f"[OK] 无回归（{len(results)} 个案例，改进 {len(improvements)} 项）")
     return 0
 
 

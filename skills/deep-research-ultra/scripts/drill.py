@@ -394,9 +394,9 @@ def regressions(before: Dict[str, int], after: Dict[str, int]) -> List[str]:
 def summary_line(res: Dict[str, Any]) -> str:
     """一行复算：给 stderr 与 run_state 摘要共用。"""
     if not res.get('enabled'):
-        return f'🕳 缺口回填未启用（{res.get("stopped_what") or res.get("stopped") or "未开"}）'
+        return f'[NOTE] 缺口回填未启用（{res.get("stopped_what") or res.get("stopped") or "未开"}）'
     before, after = res.get('gaps_before') or {}, res.get('gaps_after') or {}
     fmt = lambda d: '/'.join(str(d.get(k, 0)) for k in GAP_KINDS)  # noqa: E731
-    return (f'🕳 缺口回填 {res["rounds"]}/{res["max_rounds"]} 轮：'
+    return (f'[NOTE] 缺口回填 {res["rounds"]}/{res["max_rounds"]} 轮：'
             f'缺口 A/B/C {fmt(before)} → {fmt(after)}，补掉 {len(res.get("filled") or [])} 项，'
             f'停因 {res["stopped"]}（{res.get("stopped_what") or ""}）')

@@ -231,7 +231,7 @@ def reserve_or_warn(engine: str, units: int = 1, action: str = "search",
         reserve(engine, units=units, action=action, note=note)
         return True
     except QuotaExceeded as exc:
-        print(f"⛔ 月度额度闸门拦截：{exc}", file=sys.stderr)
+        print(f"[ERROR] 月度额度闸门拦截：{exc}", file=sys.stderr)
         return False
 
 
@@ -355,7 +355,7 @@ def format_report(month: Optional[str] = None) -> str:
     month = month or current_month()
     rows = report(month)
     lines = [
-        f"📅 月度免费额度台账（{month}）｜调用前预扣，超额硬拦截（不发网络请求）",
+        f"[DATE] 月度免费额度台账（{month}）｜调用前预扣，超额硬拦截（不发网络请求）",
         f"  库：{db_path()}",
     ]
     for r in rows:
@@ -364,9 +364,9 @@ def format_report(month: Optional[str] = None) -> str:
             f"（剩 {r['remaining']:>4} {r['unit']}）  官方免费 {r['free_monthly']} "
             f"｜覆盖上限：{r['env']}"
         )
-    lines.append("  ℹ️ 预扣=发请求前计入（失败的调用也保守计入）；默认留 5% 安全垫，")
+    lines.append("  ℹ 预扣=发请求前计入（失败的调用也保守计入）；默认留 5% 安全垫，")
     lines.append("     可用环境变量把上限改成你确认过的余量；跨月自动从 0 起算。")
-    lines.append("  ℹ️ --probe 也会发真实请求，同样消耗额度（每条 1 次起步；Bing MCP 10 credits/次）。")
+    lines.append("  ℹ --probe 也会发真实请求，同样消耗额度（每条 1 次起步；Bing MCP 10 credits/次）。")
     return "\n".join(lines)
 
 

@@ -38,7 +38,7 @@ def test_s2_engines_are_NOT_paired_as_one_family():
 
     实测（2026-10-11）：
       · 单发 `semantic-scholar`（前面零调用）→ 429
-      · 30 秒后单发 `s2-citation-graph`  → ✅ 5 条
+      · 30 秒后单发 `s2-citation-graph`  → [OK] 5 条
     既不是同族连发，也不是共享配额耗尽（配额 30 秒后就恢复了）。
     真相是**端点不同、限流桶不同**：`SemanticScholarEngine.SEARCH_URL` 打
     `graph/v1/paper/search`（S2 限流最严的端点，匿名单发即拒），

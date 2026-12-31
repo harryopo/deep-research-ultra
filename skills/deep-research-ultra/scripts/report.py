@@ -98,9 +98,9 @@ class MermaidGenerator:
             # 根据状态选择样式
             status = getattr(q, 'status', 'pending')
             if status == 'completed':
-                lines.append(f'    {q.id}["✅ {text}"]:::completed')
+                lines.append(f'    {q.id}["[OK] {text}"]:::completed')
             elif status == 'searching':
-                lines.append(f'    {q.id}["🔍 {text}"]:::searching')
+                lines.append(f'    {q.id}["[SEARCH] {text}"]:::searching')
             else:
                 lines.append(f'    {q.id}["{text}"]')
             for child in getattr(q, 'children', []):
@@ -614,13 +614,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </style>
 </head>
 <body>
-    <h1>📊 {title}</h1>
+    <h1>[STATS] {title}</h1>
     <div class="metadata">
-        <p>📅 生成时间：{generated_at}</p>
-        <p>🎯 调研目标：{goal}</p>
-        <p>🔍 调研深度：{depth}</p>
-        <p>⏱️ 预估时长：{duration}</p>
-        <p>📚 数据源数：{source_count}</p>
+        <p>[DATE] 生成时间：{generated_at}</p>
+        <p>[TARGET] 调研目标：{goal}</p>
+        <p>[SEARCH] 调研深度：{depth}</p>
+        <p>[TIME] 预估时长：{duration}</p>
+        <p>[SOURCES] 数据源数：{source_count}</p>
     </div>
 
     {toc}
@@ -764,14 +764,14 @@ class ReportGenerator:
     def _html_toc(self) -> str:
         """生成目录。
 
-        ⚠️ 目录里的编号**必须与正文 h2 一致**。v6.95 之前它们差一号：
+        [WARN] 目录里的编号**必须与正文 h2 一致**。v6.95 之前它们差一号：
         目录写「8. 调研质量自评 / 9. 证据账本」，正文 h2 却是「7. 调研质量自评」，
         而附录只以一个 h4「附录 D」的形式挂在别处 —— **三处编号各说各的**。
         `test_v696_report_sections.py` 现在会核对「目录每一项的锚点在正文里
         存在，且编号序列不重复」。
         """
         return """<div class="toc">
-        <h3>📑 目录</h3>
+        <h3>[TOC] 目录</h3>
         <ul>
             <li><a href="#summary">1. 执行摘要</a></li>
             <li><a href="#issue-tree">2. MECE 问题树</a></li>
@@ -794,7 +794,7 @@ class ReportGenerator:
         """调研元信息卡（effort/breadth/专家团/校验）+ 账本概览。无输入时返回空。"""
         if not options and ledger is None:
             return ''
-        parts = [f'<div class="card" id="v6-ledger"><h4>⚙️ 调研配置（v6.0）</h4><table>']
+        parts = [f'<div class="card" id="v6-ledger"><h4>[CONFIG] 调研配置（v6.0）</h4><table>']
         if options:
             fields = [
                 ('effort', '努力程度'), ('breadth', '并行子主题数'),
@@ -831,11 +831,11 @@ class ReportGenerator:
         if not stats or not stats['topic_stats']:
             out.append('<p>证据账本为空，无可列的摘要。</p>')
             return '\n'.join(out)
-        out += ['<div class="card" id="v6-ledger-detail"><h4>📒 证据账本摘要</h4>',
+        out += ['<div class="card" id="v6-ledger-detail"><h4>[LEDGER] 证据账本摘要</h4>',
                 '<table><tr><th>子主题</th><th>claims</th><th>verified</th>'
                 '<th>conflict</th><th>独立来源</th><th>覆盖</th><th>充分</th></tr>']
         for t, s in sorted(stats['topic_stats'].items()):
-            mark = '✅' if s.get('sufficient') else '⚠️'
+            mark = '[OK]' if s.get('sufficient') else '[WARN]'
             out.append(f'<tr><td>{html.escape(t)}</td><td>{s["claims"]}</td>'
                        f'<td>{s["verified"]}</td><td>{s["conflict"]}</td>'
                        f'<td>{s["independent_sources"]}</td><td>{s["coverage"]:.0%}</td>'
@@ -844,7 +844,7 @@ class ReportGenerator:
         if stats['tier_dist']:
             # 「附录 D」是 v6.0 留下的**悬空编号** —— 报告里从来没有附录 A/B/C，
             # 它孤零零挂着一个 D。现在它就是本节，去掉那个后缀。
-            out += ['<h4>📍 来源 Tier 分布</h4>',
+            out += ['<h4>[LOC] 来源 Tier 分布</h4>',
                     '<table><tr><th>Tier</th><th>含义</th><th>数量</th></tr>']
             for tier in sorted(stats['tier_dist']):
                 label = {1: '官方/学术', 2: '权威/官方文档', 3: '一般', 4: '社区/低质'}.get(tier, str(tier))
@@ -867,7 +867,7 @@ class ReportGenerator:
         vc = getattr(verification, 'verified_claims', None) if verification else None
         rows, verified, single = [], 0, 0
         for c in (vc or []):
-            # ⚠️ **两种 claim 形状**（v6.106 实测出来的真缺陷）：
+            # [WARN] **两种 claim 形状**（v6.106 实测出来的真缺陷）：
             #   · 账本 claim：dict，字段是 `text` + `sources`
             #   · verify.Claim：对象，字段是 `statement` + `evidence`
             # 旧代码只认前一种 → research.py 传进来的 VerificationResult
@@ -891,10 +891,10 @@ class ReportGenerator:
             n = len(srcs or [])
             if n >= 2:
                 verified += 1
-                rows.append(('✅', '已交叉验证', str(txt or '')))
+                rows.append(('[OK]', '已交叉验证', str(txt or '')))
             else:
                 single += 1
-                rows.append(('⚠️', '单源待确认', str(txt or '')))
+                rows.append(('[WARN]', '单源待确认', str(txt or '')))
         head = '<h2 id="conclusion">8. 结论</h2>'
         if not rows:
             return (f'{head}<p>本次共纳入 <strong>{len(results)}</strong> 条来源，'
@@ -996,7 +996,7 @@ class ReportGenerator:
 
         # 已验证结论
         if verification.verified_claims:
-            sections.append('<h3>✅ 已验证结论</h3>')
+            sections.append('<h3>[OK] 已验证结论</h3>')
             for claim in verification.verified_claims[:10]:
                 sources_html = ', '.join(
                     f'<a href="{ev.source_url}" target="_blank">{ev.source_domain}</a>'
@@ -1012,7 +1012,7 @@ class ReportGenerator:
 
         # 单源结论
         if verification.single_source_claims:
-            sections.append('<h3>⚠️ 单源结论（待确认）</h3>')
+            sections.append('<h3>[WARN] 单源结论（待确认）</h3>')
             for claim in verification.single_source_claims[:5]:
                 sources_html = ', '.join(
                     f'<a href="{ev.source_url}" target="_blank">{ev.source_domain}</a>'
@@ -1028,7 +1028,7 @@ class ReportGenerator:
     def _html_contradictions(self, verification: Optional[Any]) -> str:
         """矛盾点标注"""
         if not verification or not verification.contradictions:
-            return '<h2 id="contradictions">4. 矛盾点标注</h2><p>✅ 未发现明显矛盾。</p>'
+            return '<h2 id="contradictions">4. 矛盾点标注</h2><p>[OK] 未发现明显矛盾。</p>'
 
         sections = ['<h2 id="contradictions">4. 矛盾点标注</h2>']
         for con in verification.contradictions:
@@ -1130,7 +1130,7 @@ class ReportGenerator:
 
         sections = [
             '<h2 id="recommendations">7. 推荐度评分与排序（v5.2）</h2>',
-            f'<blockquote><p>🎯 查询意图：<strong>{html.escape(intent)}</strong>'
+            f'<blockquote><p>[TARGET] 查询意图：<strong>{html.escape(intent)}</strong>'
             f' | 推荐度评分基于多维度加权（人气/活跃/维护/社区/文档/依赖/相关/生态）</p></blockquote>',
         ]
 
@@ -1166,14 +1166,14 @@ class ReportGenerator:
                 group_counts[group] += 1
 
         group_labels = {
-            'flagship': ('旗舰项目', '⭐ ≥ 1000', 'group-flagship'),
-            'mainstream': ('主流项目', '⭐ 100-1000', 'group-mainstream'),
-            'niche': ('小众项目', '⭐ < 100（可借鉴）', 'group-niche'),
+            'flagship': ('旗舰项目', '[STAR] ≥ 1000', 'group-flagship'),
+            'mainstream': ('主流项目', '[STAR] 100-1000', 'group-mainstream'),
+            'niche': ('小众项目', '[STAR] < 100（可借鉴）', 'group-niche'),
             'unknown': ('元数据未取到', '这一路没返回 star，不做星级判断', 'group-niche'),
         }
 
         parts = [
-            '<h3>📦 GitHub 项目推荐度</h3>',
+            '<h3>[DONE] GitHub 项目推荐度</h3>',
             f'<div class="stats-grid">',
             f'<div class="stat-card"><div class="stat-value">{group_counts["flagship"]}</div>'
             f'<div class="stat-label">旗舰项目</div></div>',
@@ -1211,7 +1211,7 @@ class ReportGenerator:
                 parts.append(
                     '<table class="recommendation-table">'
                     '<thead><tr>'
-                    '<th>#</th><th>项目</th><th>⭐ Stars</th>'
+                    '<th>#</th><th>项目</th><th>[STAR] Stars</th>'
                     '<th>推荐度</th><th>等级</th>'
                     '<th>人气</th><th>活跃</th><th>维护</th><th>社区</th>'
                     '<th>文档</th><th>依赖</th><th>相关</th><th>生态</th>'
@@ -1225,7 +1225,7 @@ class ReportGenerator:
             name = repo_data.get('full_name', repo_data.get('name', result.title if hasattr(result, 'title') else ''))
             url = result.url if hasattr(result, 'url') else result.get('url', '')
             # 「这一路没取到 star」印 0 会被读成"这个仓库没人标"；真实的 0 才印 0
-            stars_cell = '未取到' if stars is None else f'{"⭐" if stars >= 1000 else ""}{stars}'
+            stars_cell = '未取到' if stars is None else f'{"[STAR]" if stars >= 1000 else ""}{stars}'
 
             dims = rec.dimensions
             # 评分条颜色（根据分数）
@@ -1291,7 +1291,7 @@ class ReportGenerator:
                 max_items=5,
                 size=450,
             )
-            parts.append('<h4>📊 推荐度雷达图（前 5 项目对比）</h4>')
+            parts.append('<h4>[STATS] 推荐度雷达图（前 5 项目对比）</h4>')
             parts.append(f'<div class="radar-container">{radar_svg}</div>')
 
         return '\n'.join(parts)
@@ -1380,7 +1380,7 @@ class ReportGenerator:
                 max_items=5,
                 size=400,
             )
-            parts.append('<h4>📊 论文推荐度雷达图（前 5 篇对比）</h4>')
+            parts.append('<h4>[STATS] 论文推荐度雷达图（前 5 篇对比）</h4>')
             parts.append(f'<div class="radar-container">{radar_svg}</div>')
 
         return '\n'.join(parts)
@@ -1427,7 +1427,7 @@ class ReportGenerator:
             </div>
         </div>
         <blockquote>
-            <p>📊 <strong>质量评估说明</strong></p>
+            <p>[STATS] <strong>质量评估说明</strong></p>
             <p>覆盖率：调研维度被结果覆盖的比例</p>
             <p>验证率：已验证结论（≥2 独立来源）占总结论的比例</p>
             <p>反思轮次：深度调研中执行的 Plan-Execute-Reflect 循环次数</p>
@@ -1490,7 +1490,7 @@ class ReportGenerator:
         if verification and verification.verified_claims:
             lines.extend(["", "## 3. 已验证结论", ""])
             for claim in verification.verified_claims:
-                lines.append(f"### ✅ {claim.statement}")
+                lines.append(f"### [OK] {claim.statement}")
                 lines.append(f"- 置信度：{claim.confidence:.0%}")
                 lines.append(f"- 独立来源：{claim.get_independent_source_count()} 个")
                 lines.append("")
@@ -1513,7 +1513,7 @@ class ReportGenerator:
                 "|--------|--------|----------|----------|----------|------|------|",
             ])
             for t, s in sorted(stats['topic_stats'].items()):
-                mark = '✅' if s.get('sufficient') else '⚠️'
+                mark = '[OK]' if s.get('sufficient') else '[WARN]'
                 lines.append(f"| {t} | {s['claims']} | {s['verified']} | {s['conflict']} "
                              f"| {s['independent_sources']} | {s['coverage']:.0%} | {mark} |")
             if stats['tier_dist']:

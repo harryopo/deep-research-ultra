@@ -160,7 +160,7 @@ def _main(argv: Optional[List[str]] = None) -> int:
         return 0
     if args.validate:
         p = load_profile(args.validate)
-        print(f'✅ 协议 {p["name"]} 结构合规：'
+        print(f'[OK] 协议 {p["name"]} 结构合规：'
               f'{len(p["fields"])} 个字段 / {len(p["required_checks"])} 项必查')
         return 0
     if args.check:

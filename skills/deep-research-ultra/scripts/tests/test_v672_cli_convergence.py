@@ -17,7 +17,7 @@
 ## 最误导的一条
 
     $ python skeleton.py --ledger /path -o out.md
-    ❌ 账本不存在: --ledger\\ledger.jsonl（--session 应指向 ledger 目录；先执行 init...）
+    [FAIL] 账本不存在: --ledger\\ledger.jsonl（--session 应指向 ledger 目录；先执行 init...）
 
 ① `--ledger` 被当成**目录名**拼进路径，看着像"账本文件丢了"，真实原因只是参数形式不对；
 ② 它建议去用 `--session` —— 而 **skeleton.py 根本不收 `--session`**，照做只会再错一次。

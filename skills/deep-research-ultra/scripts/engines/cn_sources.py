@@ -94,7 +94,7 @@ class BaiduSerpEngine(SearchEngine):
     能力：search, cn_source
     数据量：百度索引的全网中文内容
     API Key：无需
-    国内可用：✅（国内主力搜索）
+    国内可用：[OK]（国内主力搜索）
     功能：通用搜索 + 知乎/CSDN/掘金等国内站点内容
 
     与 fallback.py 的 BaiduHtmlEngine 区别：
@@ -231,7 +231,7 @@ class SogouWeixinEngine(SearchEngine):
     能力：search, cn_source, weixin
     数据量：微信公众号文章索引
     API Key：无需
-    国内可用：✅
+    国内可用：[OK]
     功能：搜索微信公众号文章（搜狗是微信公众号唯一官方搜索代理）
 
     注意：搜狗微信搜索可能需要验证码，遇到验证码时降级到百度搜索 site:weixin.qq.com
@@ -368,7 +368,7 @@ class SogouZhihuEngine(SearchEngine):
     能力：search, cn_source, zhihu
     数据量：知乎问答内容索引
     API Key：无需
-    国内可用：✅
+    国内可用：[OK]
     功能：搜索知乎问答（搜狗是知乎搜索代理）
 
     注意：**搜狗这条路 2026-12-13 起已经不通了** —— `zhihu.sogou.com` 无 DNS 记录，
@@ -525,7 +525,7 @@ class BaiduXueshuEngine(SearchEngine):
     能力：search, academic, cn_academic
     数据量：百度学术索引的中英文学术论文
     API Key：无需
-    国内可用：✅
+    国内可用：[OK]
     功能：搜索学术论文（补充 OpenAlex/S2 等国际学术源的中文论文覆盖）
 
     注意：百度学术无公开 API，通过 HTML 解析获取结果。

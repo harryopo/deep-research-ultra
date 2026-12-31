@@ -10,7 +10,7 @@
 于是已验证那一行的编号会替未验证的那条 claim"立论"，报告里根本没有对应的句子。
 
 这个方向的误拦比误放更坏：Lead 拿什么改动正文都消不掉它（除非把已验证 claim 的引用
-也删掉，或给 verified 的行错加 ⚠️），最后只能靠删证据或绕开门来过——正是本工具要防的。
+也删掉，或给 verified 的行错加 [WARN]），最后只能靠删证据或绕开门来过——正是本工具要防的。
 """
 
 import sys
@@ -33,17 +33,17 @@ CLAIMS = [
 
 
 def test_verified_claims_line_does_not_put_a_sibling_on_trial():
-    """cA 那行引用 [1][2]，不应当成"cB 也被正文引用且未标 ⚠️"。"""
+    """cA 那行引用 [1][2]，不应当成"cB 也被正文引用且未标 [WARN]"。"""
     report = (
         "## 引用对齐与一致性校验\n\n"
         "- 对齐校验的最小正确形态是两个方向的集合差，不是查编号有没有重复 [1][2]\n"
-        "- ⚠️ 仅作线索：校验时机和报错定位是这套门能不能落地的关键，必须排在渲染收敛之后 [3]"
+        "- [WARN] 仅作线索：校验时机和报错定位是这套门能不能落地的关键，必须排在渲染收敛之后 [3]"
         "（状态 pending，未达 verified 判据）\n"
     )
     unmarked, marked = cited_claim_ids(report, SOURCES, CLAIMS)
     assert 'cA' in unmarked, '已验证 claim 自己的行应当照常归因给它'
     assert 'cB' not in unmarked, 'cA 那行的编号把未验证的 cB 也算成了"正文引用"'
-    assert 'cB' in marked, 'cB 自己那行带了 ⚠️，应记为已明示降级'
+    assert 'cB' in marked, 'cB 自己那行带了 [WARN]，应记为已明示降级'
 
 
 def test_prose_outside_claim_lines_still_attributes_by_number():

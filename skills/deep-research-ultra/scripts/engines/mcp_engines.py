@@ -209,7 +209,7 @@ class TavilyMcpEngine(SearchEngine):
 
     能力：search / extract / map / crawl
     需要：TAVILY_API_KEY（1000 次/月免费）
-    国内可用：✅
+    国内可用：[OK]
     """
 
     # 工具名常量（v6.158.26：tavily-mcp 0.2.x 是下划线；连字符旧版由 compat 兜底）
@@ -335,7 +335,7 @@ class FirecrawlMcpEngine(SearchEngine):
 
     能力：search / scrape / crawl / map / domain_filter
     需要：FIRECRAWL_API_KEY（免费 1,000 credits/月，无需绑卡；无 key 的 keyless 模式也有限额）
-    国内可用：✅（远程服务）
+    国内可用：[OK]（远程服务）
 
     v6.158.27：对齐 firecrawl-mcp 3.x 参数面（2026-12-29 实测 schema）——
     search 支持 includeDomains/excludeDomains/tbs/sources/categories/highlights/scrapeOptions；
@@ -503,7 +503,7 @@ class OpenWebsearchMcpEngine(SearchEngine):
 
     能力：search（Bing/百度/CSDN/DuckDuckGo/Exa/Brave/掘金多引擎）
     需要：无（完全免费）
-    国内可用：✅
+    国内可用：[OK]
     实测 schema（open-websearch@2.2.0 tools/list）：
         search(query, limit=1..50, engines=[...] 默认 ["bing"])
     旧实现传的 `num` / `engine` 被服务端静默忽略（limit 永远默认 10、引擎选择失效）。
@@ -743,7 +743,7 @@ class ArxivMcpEngine(SearchEngine):
 
     能力：search / download / list / read（学术论文）
     需要：无（完全免费，需 uvx）
-    国内可用：✅
+    国内可用：[OK]
     """
 
     TOOL_SEARCH = "search_papers"
@@ -820,7 +820,7 @@ class PaperSearchMcpEngine(SearchEngine):
           Semantic Scholar/Crossref/IACR；默认并查 arXiv + Semantic Scholar + Crossref）
     合规：Sci-Hub（含镜像检查）与 Google Scholar 抓取不接入（不调用、不候补）
     需要：无（完全免费，需 Node.js）
-    国内可用：✅
+    国内可用：[OK]
     """
 
     # 公开且无订阅/授权门槛的平台（显式 source 可查）
@@ -882,11 +882,11 @@ class PaperSearchMcpEngine(SearchEngine):
         out: List[str] = []
         for s in requested:
             if s in self.BLOCKED_SOURCES:
-                print(f"⚠️ paper-search 已禁用 {s}（合规红线：不接 Sci-Hub / Google Scholar 抓取）",
+                print(f"[WARN] paper-search 已禁用 {s}（合规红线：不接 Sci-Hub / Google Scholar 抓取）",
                       file=sys.stderr)
                 continue
             if s not in self.SUPPORTED_SOURCES:
-                print(f"⚠️ paper-search 不支持 source={s!r}（可选：{', '.join(self.SUPPORTED_SOURCES)}）",
+                print(f"[WARN] paper-search 不支持 source={s!r}（可选：{', '.join(self.SUPPORTED_SOURCES)}）",
                       file=sys.stderr)
                 continue
             if s not in out:

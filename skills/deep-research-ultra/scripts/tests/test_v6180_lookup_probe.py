@@ -2,7 +2,7 @@
 
 实测盲区（2026-09-24 量过，不是猜的）：32 个源里探针登记 21 个，剩下 11 个中
 1 个（crawl4ai）本来就要先配 key，8 个是"只有 Agent 亲自调工具才取到数据"的封装源
-（`agent_invoked()` 判 True，探针如实标 🤖）——**真正的盲区只有 2 个**：
+（`agent_invoked()` 判 True，探针如实标 [AGENT]）——**真正的盲区只有 2 个**：
 `unpaywall`（DOI→OA 解析）与 `modelscope`（模型卡详情）。它们没有 `search` 能力，
 `probe_engine` 一律回 SKIPPED，于是 --probe 报"跳过 2"，这两个源今天到底出不导出数据，
 闸门一个字都不知道。

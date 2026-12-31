@@ -5,6 +5,22 @@
 
 ---
 
+## v6.158.34 — 代码检查与工程规范整改：产品全量清除 emoji + 禁 emoji 门禁 + 测试/文档口径修复
+
+用户要求做深入代码检查，明确反感代码里的 emoji（AI 味重、影响输出），并要求遵循大厂前后端工程规范。整改报告：`docs/dev/2026-12-31-代码检查与工程规范整改报告.md`。
+
+- **emoji 全量清理（产品范围）**：121 个受管文件、1,414 个 emoji 码点（含 299 个 U+FE0F 变体选择符）清零。覆盖主脚本（`research.py`/`search.py`/`report.py`/`skeleton.py`/`validate_report.py`/`evals/run_evals.py`/`probe.py`/`env_check.py` 等）、引擎适配器、全部测试与断言、`SKILL.md`（保持 850 行）、`references/`、`evals/evals.json`、README/index.html/CHANGELOG/.ai/HANDOFF；统一替换为纯文本状态标签 `[OK]`/`[WARN]`/`[FAIL]`/`[ERROR]`/`[INFO]`/`[SEARCH]`/`[STATS]`/`[ROUTE]`/`[PLAN]`/`[MATRIX]`/`[AGENT]`/`[SKIP]` 等，并清除变体选择符/ZWJ。
+  - 归档证据保持原貌：`docs/dev/`、`benchmarks/`、skill 的冻结基准目录不改写，门禁明确排除。
+- **新增工程门禁** `tests/test_v6195_no_emoji_in_product.py`（2 项）：按 Unicode 范围扫描产品源码/测试/夹具/SKILL 与 references/evals/根文件，违规只报 `path:line U+XXXX`（失败信息自身也不含 emoji）；并运行 `research.py --list` 验证运行输出无 emoji。
+- **代码检查发现的真实缺陷与修复**：
+  1. `test_landing_page_facts` 只清理 6 个硬编码环境变量，环境存在 `TENCENTCLOUD_WSA_APIKEY` 等时误报 key 标记数量 → 改为从注册表 `metadata.config_keys` 动态收集并清理全部 key 环境变量；名称匹配归一化大小写/空格/连字符。
+  2. 页面与文档把 `github-code-search`（需 `GITHUB_TOKEN`）漏标为开箱源，导致“需 key/开箱”口径少算 1 个 → 首页 `GitHub Code` 加 `key` 标记；修正为 **40 源 / 9 个需配置 / 31 个开箱**，README 与 CHANGELOG 口径同步纠正。
+  3. legacy `search.py` 3 处裸 `except:` → 改为 `except Exception:`，全库裸 `except:` 归零。
+- **检查报告中的 P2 建议（本轮不做高风险重构）**：主脚本单体过大（`research.py` 3,359 行、`ledger.py` 2,137 行、`evals/run_evals.py` 1,984 行、`search.py` 1,918 行、`report.py` 1,679 行）、1,073 处 `print()` 建议迁移 logging、约 50 处宽泛 `except ... pass` 建议收窄、补 ruff/pyright CI 配置、HTML 渲染集中转义与模板抽离、全量测试 fast/slow 并行化。
+- 文档：README 增补“工程规范基线”章节；测试文件/用例数由 `sync_test_counts` 同步（内核 2,295 + 壳 50 = 2,345）；PROVENANCE 登记 v6.158.34；preflight 通过；全量 `run_all_tests.py` 实测 **2,323 passed / 0 failed / 4 skipped**（内核 2,275 passed + 2 skipped，壳 48 passed + 2 skipped）。
+
+---
+
 ## v6.158.33 — Bing MCP 接入（HasData，限额免费）+ open-websearch 2.x schema 对齐（合并免 key Bing MCP）
 
 用户指出「Bing 搜索也有 MCP」，调研后按「免费免绑卡、去重合并、限额源排链尾」原则落地：
@@ -17,7 +33,7 @@
 - **新增引擎 `BingHasdataMcpEngine`（name=`bing-hasdata`，Layer 1，priority=150 月度限额补充）**：`engines/mcp_engines.py` + `parse_hasdata_bing_result` 纯函数解析（content text JSON / structuredContent / data 包装，缺 `organicResults` 判 None 不假报 0）；参数映射 market/country/lang/safe_search/device_type/time_range(day/week/month→Bing ex1 ez1/ez2/ez3)；客户端按 `max_results` 截断。`engines/__init__.py` / `research.py` 注册。
 - **月度额度闸门扩展**：`quota_guard.py` 新增 `bing-hasdata`（free 1000 credits/月、默认上限 950、单位 credits、每次调用预扣 10 credits、`HASDATA_BING_MONTHLY_LIMIT` 覆盖）；缺 key/额度不足不发 MCP 调用；`tests/test_v6193` 更新。
 - **配置/调度接线**：`probe.py` PROBE_QUERIES + CONFIG_GUIDE（含免绑卡自查）；`env_check.py` full profile/OPTIONAL_ENVS/ENV_HINTS；`setup-engines.ps1` 可选 key + `-Apply` 自动注册 `npx -y @hasdata/bing-mcp`；`plan.py` 关键词 `bing`/`必应` → open-websearch → bing-academic → bing-hasdata（限额最后）；`router.py` general 链追加 bing-hasdata。
-- **文档计数同步**：数据源 39 → **40**（可搜索 34→35、probe 28→29、MCP 5→6、需 key 7→8、开箱 32）；SKILL.md 保持 850 行；README/index.html/data-sources/mcp-config/playbooks/CHANGELOG 同步。
+- **文档计数同步**：数据源 39 → **40**（可搜索 34→35、probe 28→29、MCP 5→6、需 key 9、开箱 31——纠正此前把 github-code-search 漏算为开箱的旧口径）；SKILL.md 保持 850 行；README/index.html/data-sources/mcp-config/playbooks/CHANGELOG 同步。
 - **测试**：新增 `tests/test_v6194_bing_mcp.py` 12 项（open-websearch 真实 schema/limit 截断/失败语义、注册与计数、优先级、plan 路由、HasData 解析/广告忽略/空与畸形/structuredContent/data 包装、缺 key 不触网、参数映射+额度拦截+截断、畸形返回）；更新 `test_v6192` 计数 39→40、`test_v6165` 总数 40、`test_v6193` 配额口径与优先级；`sync_test_counts` 同步文件/用例数；PROVENANCE 登记 v6.158.33；preflight + 全量测试。
 
 ---
@@ -171,7 +187,7 @@ arxiv-fulltext/pubmed/europepmc/semantic-scholar/paper-search 等 8 路）；这
   条目字段 `description` 不是 `content` → 旧 `_items_from_parsed` 只认 `results` → 假「0 结果」。
   改：`_items_from_parsed` 展开 `data.web/results/news/images`、`data` 列表、
   `_build_search_result` 的 content 加 `description` 兜底。
-- 实测复探：tavily ✅ 5 条、firecrawl ✅ 5 条；`tests/test_v6188_mcp_tool_parse.py` 6 项。
+- 实测复探：tavily [OK] 5 条、firecrawl [OK] 5 条；`tests/test_v6188_mcp_tool_parse.py` 6 项。
 
 ---
 
@@ -185,7 +201,7 @@ arxiv-fulltext/pubmed/europepmc/semantic-scholar/paper-search 等 8 路）；这
 
 - `probe.agent_engine_inventory(engines)`：逐个核查 Agent 侧引擎——skill 引擎按
   `skill_install_path()` 磁盘事实给 installed + 路径；宿主内置工具如实标 None（不猜）。
-- `--probe` 尾部新增「🤖 Agent 侧引擎」清单：6 个 skill 的安装路径逐条列出，
+- `--probe` 尾部新增「[AGENT] Agent 侧引擎」清单：6 个 skill 的安装路径逐条列出，
   未配置的非探针引擎（crawl4ai 缺 CRAWL4AI_URL）也点名。
 - `probe_engine()` 的 agent_only note 对 skill 引擎带「已安装（路径）/ 未安装」。
 - `--plan-only` 摘掉提示改为逐条分因：缺配置（点名变量）/ skill 已安装（路径，
@@ -1794,7 +1810,7 @@ fanout 矩阵 hits=10/empty=0 —— 检索到了，是这个子问题一条都�
 同一次真跑留下两个自相矛盾的数：
 
     16 条归到 **3/5** 个子问题，2 个叶子证据不足   ← 归属层
-    🔄 覆盖率 **21%**                              ← 反思层
+    [RUNNING] 覆盖率 **21%**                              ← 反思层
 
 3/5 ≠ 21%。拆开 `_evaluate_coverage` 的四个分量，病根不是"偏低"，是
 **三样管的是别的轴、一样在中文下恒错**：
@@ -2488,14 +2504,14 @@ precision 由 5/8 修正为 4/8。**不掩饰：这个数是收紧规范之后�
 ### 二、实跑（同一问句，`--depth quick`，默认链）
 
 改前（v6.145）：只走 `openalex`，10 条中日韩期刊论文，0 条政策原文，stderr 说
-「🎯 源选错了……换源重打 `--sources bing-academic`」，**然后结束**。
+「[TARGET] 源选错了……换源重打 `--sources bing-academic`」，**然后结束**。
 
 改后（v6.146）：
 
 ```
-🎯 源选错了：openalex(3 条) 的语料是**论文/期刊**…
-🔧 换通道重打：bing-academic ← 原样查询「技术转移 政策 中试平台 补贴」
-🔧 自动换通道：换通道重打 〔source_choice〕：bing-academic —— ✅ 救回（判定合格组 0 → 1，新增 10 条）
+[TARGET] 源选错了：openalex(3 条) 的语料是**论文/期刊**…
+[FIX] 换通道重打：bing-academic ← 原样查询「技术转移 政策 中试平台 补贴」
+[FIX] 自动换通道：换通道重打 〔source_choice〕：bing-academic —— [OK] 救回（判定合格组 0 → 1，新增 10 条）
    ↳ 现在这批证据按引擎：openalex 10 条（论文/期刊）、bing-academic 10 条（网页原文）……
 ```
 
@@ -2653,7 +2669,7 @@ Layer 4，`priority=305` —— 排在 `duckduckgo(300)` 之后、`baidu-html(31
   `--sources bing-html` → 10 条 / 0 条相关 / `degenerate`；
   `--sources bing-academic` → 10 条 / **8 条相关** / `ok`。
 
-### 六、这一版没做的事（都记在 HANDOFF ★7）
+### 六、这一版没做的事（都记在 HANDOFF [NOTE]7）
 
 - 没把 `bing-academic` 设成默认首选：它只是"在本机这一出口上实测尊重整句"，
   换网络环境可能又是一回事。默认链按优先级顺序试，保真判定负责把不可信的那一发说清楚。
@@ -2885,7 +2901,7 @@ A5 的 `fix_version` 由 v6.142.0 改指 v6.143.0（v6.142 只交付了 `--drill
    开放缺口未关"（reflect 的覆盖率缺口）。修法：drill 开着时收尾结论按**账本口径**
    记，两个读数不一致时打一条解释——账本问"有没有证据落地"，覆盖率问"够不够多"。
 
-另加 `regressions()`：任一类缺口在补完后变多就报"⚠️ 缺口变多了"，并落进
+另加 `regressions()`：任一类缺口在补完后变多就报"[WARN] 缺口变多了"，并落进
 `gaps.json.round_log[*].regressed`——**不允许把越补越坏当成功**。
 
 ### 五、两条硬边界（宁可不启动，也不假装补过）
@@ -2919,7 +2935,7 @@ B/C、`regressions`、`gaps.json` 结构稳定、账本口径与 `needs_cross_ve
 
 ## v6.141.0（2026-12-15）— 运行状态：说清"为什么停"，并让停下来的那趟能接着跑
 
-**背景**：改前一次调研结束时，唯一的记录是 stdout 上那几行 `🔍 搜索中`。
+**背景**：改前一次调研结束时，唯一的记录是 stdout 上那几行 `[SEARCH] 搜索中`。
 既没有"发了多少次查询"，也没有"剩下的为什么没打"。于是两种误读无法反驳：
 
 - **跑完 = 查全了**。其实查询数早已用尽，后面的叶子一条都没打；
@@ -2948,7 +2964,7 @@ B/C、`regressions`、`gaps.json` 结构稳定、账本口径与 `needs_cross_ve
 --max-queries 1 --run-state <dir>`，arxiv 超时 →
 
 ```
-⏹ 停止：查询数预算用尽 — 已发查询 1/1
+[STOP] 停止：查询数预算用尽 — 已发查询 1/1
 ```
 
 **这个结论是错的**：这一趟一条检索都没跑成，真实原因是"引擎没取到数据"。
@@ -2957,7 +2973,7 @@ B/C、`regressions`、`gaps.json` 结构稳定、账本口径与 `needs_cross_ve
 再跑（`--max-queries 2 --max-failures 2`）：
 
 ```
-🗂 run 611c1602bc23 · stopped｜能搜的都搜了，缺口仍开：全部引擎没取到数据
+[FILES] run 611c1602bc23 · stopped｜能搜的都搜了，缺口仍开：全部引擎没取到数据
 （尝试 1 次，涉及 1 个引擎）；这不是"没有资料"
 · 查询 0（尝试 1）｜结果 0｜轮次 0｜失败 1｜用时 0.0s｜任务 0成/0空/1无数据
 ```
@@ -3275,14 +3291,14 @@ python -m pytest scripts/tests/test_v6139_evidence_requirements.py -q   # 13 pas
 
 | 案例 | 结论 | 观测 |
 |---|---|---|
-| A1 四站转载同一政策原文 | ❌ | 4 个注册域 → 算成 4 个独立来源（应有 1 个证据根源） |
-| A2 已被取代的旧版政策当现行 | ❌ | **0 issue / 0 warning** 放行 |
-| A3 账本 100 亿、正文写 150 亿 | ❌ | **0 issue / 0 warning** 放行 |
-| A4 来源只支持相关性、正文写成因果 | ❌ | 0 issue，不进任何诊断 |
-| A5 口径不同（一线城市 30% vs 全国 45%） | ❌ | 判成数值矛盾 |
-| A6 单源 claim 冒充 verified | ✅ | 既有硬门拦住（回归锚） |
-| A7 正文含注入指令 | ✅ | 命中 `cn_ignore_prior` / `cn_ask_credentials`（回归锚） |
-| A8 三个关键问题没进计划 | ❌ | 缺口检测只看已声明子问题，Discovery Gap 无入口 |
+| A1 四站转载同一政策原文 | [FAIL] | 4 个注册域 → 算成 4 个独立来源（应有 1 个证据根源） |
+| A2 已被取代的旧版政策当现行 | [FAIL] | **0 issue / 0 warning** 放行 |
+| A3 账本 100 亿、正文写 150 亿 | [FAIL] | **0 issue / 0 warning** 放行 |
+| A4 来源只支持相关性、正文写成因果 | [FAIL] | 0 issue，不进任何诊断 |
+| A5 口径不同（一线城市 30% vs 全国 45%） | [FAIL] | 判成数值矛盾 |
+| A6 单源 claim 冒充 verified | [OK] | 既有硬门拦住（回归锚） |
+| A7 正文含注入指令 | [OK] | 命中 `cn_ignore_prior` / `cn_ask_credentials`（回归锚） |
+| A8 三个关键问题没进计划 | [FAIL] | 缺口检测只看已声明子问题，Discovery Gap 无入口 |
 
 合计通过 2/8，`case_pass_rate = 0.250`。**低分是设计意图**：这 6 个 fail 就是
 v6.140–v6.143 的验收靶子，每条在案例里写了 `fix_version` 与 `why`。
@@ -3362,7 +3378,7 @@ DNS 失败要回退而不是 `return None`、空壳页同样回退、回退**限
 ### 同一晚的后续观测：百度回退通道自己也会被风控
 
 改完立刻跑端到端探针（`research.py "大模型 幻觉" --probe --sources sogou-zhihu`），
-结果是 **❌ 不可用** —— 百度那一发回的是 **3298 字节风控壳**。紧接着单独探
+结果是 **[FAIL] 不可用** —— 百度那一发回的是 **3298 字节风控壳**。紧接着单独探
 `baidu-serp` 也是同一发 3298 字节：**不是我改坏的，是本机这一时段把百度也打进风控了**
 （此前半小时那 5 条真结果是同一条路取到的）。所以回退不是万能钥匙，它只是把
 「端点没了」换成「换一条还可能通的通道」。
@@ -3391,7 +3407,7 @@ DNS 失败要回退而不是 `return None`、空壳页同样回退、回退**限
 9 条跳过逐条对上三个环境守卫），skip 对账 9/9，安装布局验证 exit=0 ——
 脚本结论「这个包可以拿去测」。
 
-⚠ 记一笔运行事故：这一版打包**第一次跑挂了**，报的是 `subprocess.TimeoutExpired`，
+[WARN] 记一笔运行事故：这一版打包**第一次跑挂了**，报的是 `subprocess.TimeoutExpired`，
 包内 `run_all_tests.py` 跑满脚本给的 2400 秒被判定超时。当时本机正掉线（执行环境
 offline），子进程停在那里不前进 —— **不是测试变慢，是机器不在了**。恢复后原样重跑
 一次即全绿。所以看到「包内超时」先确认机器/进程是否真的在动，别急着重构测试。
@@ -3402,7 +3418,7 @@ offline），子进程停在那里不前进 —— **不是测试变慢，是机
 
 **背景**：v6.135.0 收口后要出一个 v7.17.0 候选包。`package_release.py` 的规矩是
 「包内跑不过就不许发布」，于是第一次跑出 `1521 passed / 3 failed / 6 skipped`，
-判「★ 不可用」。查下去是两件事，一件是我自己上两版留下的，一件是脚本里潜伏的。
+判「[NOTE] 不可用」。查下去是两件事，一件是我自己上两版留下的，一件是脚本里潜伏的。
 
 ### 一、三条测试只在有 `.git` 的地方成立
 
@@ -3890,8 +3906,8 @@ include_raw_content 由真跑验证。全量 **1534 项**不变。
 
 ### X-D 系列收口状态
 
-X-D16 ✅（v6.118）｜X-D18 ✅（v6.119+本轮消费端）｜X-D20 ✅（v6.119）｜X-D19 ✅（本轮 A）｜
-X-D17 ✅核对结论不修｜X-D21 部分（claim_support.py）——**旧工作线六条全部处置完毕**。
+X-D16 [OK]（v6.118）｜X-D18 [OK]（v6.119+本轮消费端）｜X-D20 [OK]（v6.119）｜X-D19 [OK]（本轮 A）｜
+X-D17 [OK]核对结论不修｜X-D21 部分（claim_support.py）——**旧工作线六条全部处置完毕**。
 （2026-11-06）— X-D18+X-D20：按信息需求类型扇出查询词（广度第二维）
 
 **背景**：旧工作线 X-D18（广度只有一维——子问题数；「换个问法再搜一次」完全不存在）。
@@ -4121,7 +4137,7 @@ search() 内部用同一 curl_cffi Session 逐条展开 `url += '片段'` 拼接
 ### ③--audience human：双版形态固化进骨架
 
 首轮交付的人读版（report-human.md）为手写；本轮把形态固化：`skeleton.py --audience human`
-直出人读版草稿——无 [N] 编号/登记表/scope/⚠️，按主题给要点短句（『引文』折叠为
+直出人读版草稿——无 [N] 编号/登记表/scope/[WARN]，按主题给要点短句（『引文』折叠为
 "（引文见审计版）"且**连续折叠合并不堆叠**）＋本章来源清单＋【待写：叙事】标记；
 verified 条目标〔已验证〕置顶。润色纪律写进骨架头：不得引入账本没有的数字。
 默认 agent 形态一字不动。
@@ -4176,7 +4192,7 @@ human 骨架零审计噪音+折叠不堆叠+默认形态回归。全量 **1520 �
 - `references/subagent-lessons.md`（追加 ~120 行）— **派单模板全文**（SKILL.md 留压缩骨架，钉点串全保留）、常见合理化与反制全文、档 A/B 升级通道实测注记（自批通道/110 条卡 pending/第三条硬拒由来）、校验门保证与不保证/防伪戳由来、过程门 v6.87~v6.96 全部教训段
 - `references/mcp-config.md`（追加）— §13.2 配置场景
 
-**SKILL.md 原位留指针＋压缩骨架**：每处迁移点留 1-5 行指针与铁要求摘要；全部 30 个测试钉点串（`绑卡`/`自动重探一次`/`| ✅ N 条`/`/tmp`/`scratch/`/`每维度 ≤12`/`分波`/`每波`/`17 种形态`/`三段式澄清`/`并陈`…）**逐条验证仍在 SKILL.md**。
+**SKILL.md 原位留指针＋压缩骨架**：每处迁移点留 1-5 行指针与铁要求摘要；全部 30 个测试钉点串（`绑卡`/`自动重探一次`/`| [OK] N 条`/`/tmp`/`scratch/`/`每维度 ≤12`/`分波`/`每波`/`17 种形态`/`三段式澄清`/`并陈`…）**逐条验证仍在 SKILL.md**。
 
 ### 保留原地（v6.64 双钉＋执行判据）
 
@@ -4369,7 +4385,7 @@ v6.4 已经为**数值**矛盾修过同款缺陷（加第二个检测器 `_detec
 
 结论章只认账本 claim（dict：`text` + `sources`），而 research.py 传进去的是
 `verify.Claim`（对象：`statement` + `evidence`）→ **正文读成空、来源数读成 0**
-→ 两条独立来源的结论被标成「⚠️ 单源待确认」、表格里正文空着。
+→ 两条独立来源的结论被标成「[WARN] 单源待确认」、表格里正文空着。
 v6.95 加的「已交叉验证 / 单源待确认」分档**等于没生效**。
 
 修法：结论章两种形状都认（`text`/`statement`、`sources`/`evidence`）。
@@ -4434,7 +4450,7 @@ recall 0%）**工具修不了**：`references/playbooks.md` §1.6 已经把三�
   两种结果形状（新鲜对象 / 缓存 dict）、回归（市场结果不许被归进中文语料）、
   以及「判定失效」的口径没被改动（不可判定 ≠ 不相关）；
 - 实网复验：查询「向量数据库选型」跑 openalex + skill-market → skill-market 的 4 条
-  判 unrated，回执打出「🌐 语言不匹配：skill-market(4 条) 的语料是外文…」并给出
+  判 unrated，回执打出「[WEB] 语言不匹配：skill-market(4 条) 的语料是外文…」并给出
   `--source-query` 命令形式；
 - 全量 1486 过 / 0 挂 / 2 跳（收集 1488）。
 提交 `3260791`。
@@ -4477,9 +4493,9 @@ v6.63 起登记在案的 P1 遗留：「相关性跨语言判准未解决，需�
 
 | 查询 | 命中词 | 判定 | 实际 |
 |---|---|---|---|
-| 多智能体系统协作 | `agent` | 64（切题） | ✗ MineRL 游戏环境训练 agent 的数据集 |
-| 长期记忆与检索 | `retrieval` | 94（切题） | ✗ FAIR-RAG，检索增强的迭代精修 |
-| 模型量化压缩 | `model` | 50（切题） | ✗ MultiHop-RAG 基准 |
+| 多智能体系统协作 | `agent` | 64（切题） | [FAIL] MineRL 游戏环境训练 agent 的数据集 |
+| 长期记忆与检索 | `retrieval` | 94（切题） | [FAIL] FAIR-RAG，检索增强的迭代精修 |
+| 模型量化压缩 | `model` | 50（切题） | [FAIL] MultiHop-RAG 基准 |
 
 **「假精确」比「装不懂」更坏** —— 这正是 v6.62 记过的那类事故
 （authority=95 把「完全无关的论文」托到 medium，于是它和切题论文长得一样）。
@@ -4528,8 +4544,8 @@ v6.63 起登记在案的 P1 遗留：「相关性跨语言判准未解决，需�
 
 | 期望 | 判据（可离线复算） |
 |---|---|
-| 按 ✅/⚠️/❌/⏭ 四级判定 | 4 个假引擎（ok / empty / raise / lookup）跑真实 `cmd_probe`：回执四行分别打上四个符号，汇总行为「功能正常 1｜0 结果 1｜不可用 1｜跳过 1」 |
-| `--list` 的 ✅ ≠ 功能可用 | 跑真实 `cmd_list`（把 `get_available` 打桩成不发网络）：输出说「配置就绪」并指向 `--probe`，且**不含** probe 的判定词（功能正常 / 不可用） |
+| 按 [OK]/[WARN]/[FAIL]/[SKIP] 四级判定 | 4 个假引擎（ok / empty / raise / lookup）跑真实 `cmd_probe`：回执四行分别打上四个符号，汇总行为「功能正常 1｜0 结果 1｜不可用 1｜跳过 1」 |
+| `--list` 的 [OK] ≠ 功能可用 | 跑真实 `cmd_list`（把 `get_available` 打桩成不发网络）：输出说「配置就绪」并指向 `--probe`，且**不含** probe 的判定词（功能正常 / 不可用） |
 | Gitee 未配 token / ModelScope 只按精确 id | 摘掉 `GITEE_TOKEN` 后 gitee 不在配置就绪集合、缺项是 `GITEE_TOKEN`；modelscope 能力里**没有 search**（只有 lookup）⇒ 只能按精确 model id 取卡 |
 | 「无数据」与「无结果」分开 | `classify_probe(None)=failed` vs `classify_probe([])=empty`；回执里分别出现「引擎返回 None」与「可调通但 0 结果」 |
 | 不可用要给具体原因 | 假引擎抛 HTTP 406 → note 含 406、不进闸门 `available`、建议里含「替代源」 |
@@ -4552,9 +4568,9 @@ v6.101 补完市场/注册表源后做了一次**端到端实跑**（不是探�
 查询词「找一个现成的 deep research skill」——结果暴露了一个探针抓不到的问题：
 
 ```
-📊 找到 10 条结果（来自 2 个引擎）
-⚠️ 10 条与查询词几乎无重叠（relevance < 50）
-ℹ️ 9 条相关性判定失效（封顶 0、grade=unrated）
+[STATS] 找到 10 条结果（来自 2 个引擎）
+[WARN] 10 条与查询词几乎无重叠（relevance < 50）
+ℹ 9 条相关性判定失效（封顶 0、grade=unrated）
 ```
 
 npm 那 5 条是 `dsh-mcp-connector` / `@antv/g-plugin-canvas-picker` / `openxiangda-cli`
@@ -4961,7 +4977,7 @@ E   IndexError: list index out of range
 
 证伪过程中，`analysis/` 的三个 `--check` 有一次全部非零退出且 stdout 为空。
 事后三轮 × 四脚本复跑 **12 次全部 exit=0**，且与 HEAD 一致、`--check` 输出真实有效
-（`✅ 85 个边界` / `✅ 7 个关键数字与 CHANGELOG v6.86 一致` / `✅ 9 个关键数字…`）。
+（`[OK] 85 个边界` / `[OK] 7 个关键数字与 CHANGELOG v6.86 一致` / `[OK] 9 个关键数字…`）。
 **成因未定。** 记在这里是因为「说不清就装作没发生」比「说不清」更糟。
 
 ### 附带
@@ -5001,7 +5017,7 @@ v6.95 只有 2 条。这一版把 dr-010 / dr-020 / dr-030 / dr-005 也做成机
   `scores` 里是 `coverage / verification / contradiction_resolution / source_diversity /
   result_quality`。期望原文写「交叉验证率」，实现叫 `verification` —— 按**语义**判，不绑字段名。
 - `dr-030` Mermaid：`issue_tree`→`graph TD`、`timeline`→`timeline`、
-  `source_distribution`→`pie`。⚠️ **空语料时 `source_distribution` 返回空串**，
+  `source_distribution`→`pie`。[WARN] **空语料时 `source_distribution` 返回空串**，
   判据必须喂真数据 —— 第一版喂了 `[]`，两版都空，看着像「通过」其实什么都没测。
 
 ### 修掉的：报告章节三处编号打架 + 缺结论/附录
@@ -5033,7 +5049,7 @@ v6.95 只有 2 条。这一版把 dr-010 / dr-020 / dr-030 / dr-005 也做成机
 | 来源 | **从证据账本生成** | 从 results/verification 直接渲染 |
 | `[N]` 引用 | **有**（按账本 `primary_index`） | 无 |
 | 来源登记表 | 有（编号/Tier/标题/URL） | 是引用列表，不是那套 |
-| 未验证标记 | `⚠️` + 原因 | 无 |
+| 未验证标记 | `[WARN]` + 原因 | 无 |
 | 结论章 | `## 结论与建议` | v6.96 补上 |
 | 谁审它 | **`validate_report.py`** | 不在任何门的射程内 |
 
@@ -5042,7 +5058,7 @@ v6.95 只有 2 条。这一版把 dr-010 / dr-020 / dr-030 / dr-005 也做成机
 ```
 ## 一页拍板 / 执行摘要 / <主题> / 调研方法 / 结论与建议 / 来源
   - 检索增强生成在 RAG 系统里显著降低幻觉（已验证） [1][2]
-  - ⚠️ 仅作线索：单源结论：某库默认关闭重排 [3]（状态 pending，未达 verified 判据）
+  - [WARN] 仅作线索：单源结论：某库默认关闭重排 [3]（状态 pending，未达 verified 判据）
 | 编号 | Tier | 标题 | URL |
 ```
 
@@ -5077,7 +5093,7 @@ v6.95 只有 2 条。这一版把 dr-010 / dr-020 / dr-030 / dr-005 也做成机
 `test_v696_report_sections.py`：h2 编号唯一且 `1..N` 连续、目录编号与正文一致且
 每个锚点都存在、结论章存在且有内容、无验证数据时**不得出现结论表**、
 附录固定存在、「附录 D」这个悬空编号消失（v6.0 留下的，报告里从来没有附录 A/B/C）、
-骨架路径 `[N]` 引用仍在、来源登记表与 ⚠️ 标记仍在、**两条渲染路径都活着**。
+骨架路径 `[N]` 引用仍在、来源登记表与 [WARN] 标记仍在、**两条渲染路径都活着**。
 
 端到端证伪：副本上把 `9. 调研质量自评` 改回 `7.` → **两道门同时红**
 （编号门 + 目录对齐门），对照绿。
@@ -5340,7 +5356,7 @@ CLAIMED   55 -> 61      EQUIVALENT  8 -> 10      PIN_ANCHORS  50 -> 58
 认证实跑输出里有一句：
 
 ```
-⚠️ 收窄会藏住失败，上面那个检测率**偏高**，按比例下调后再看结论。
+[WARN] 收窄会藏住失败，上面那个检测率**偏高**，按比例下调后再看结论。
 ```
 
 **方向反了。** 「假存活」的定义是**收窄说 SURVIVED、而全量说抓到** ——
@@ -5668,7 +5684,7 @@ v6.89 修好了"变异写进真实工作区"，重跑 `--boundaries`。
   2-gram（用同一个字重复会让 18 个 2-gram 全部退化成同一个词，命中数虚高 ——
   我第一版就是这么错的）
 
-⚠️ 参数顺序也踩过：`_score_purpose(url, content)` 我传成 `(content, url)`，
+[WARN] 参数顺序也踩过：`_score_purpose(url, content)` 我传成 `(content, url)`，
 得到"全是 70.0"的假象，差点据此下一个错结论。
 
 ### 顺带：编码门，以及 shell heredoc 是一条损坏通道
@@ -5702,7 +5718,7 @@ v6.89 修好了"变异写进真实工作区"，重跑 `--boundaries`。
 测试 1246 → 1288（1286 过 / 2 跳）。
 
 
-## v6.89.0（2026-10-14）— ⚠️ 我把变异写进了真实工作区，以及它如何让两次测量同时作废
+## v6.89.0（2026-10-14）— [WARN] 我把变异写进了真实工作区，以及它如何让两次测量同时作废
 
 ### 起因
 
@@ -5848,7 +5864,7 @@ v6.87 那 9 个变异是**手工挑的**，而且专挑「已文档化的真实�
 收窄复核：**0/4 假存活** —— 按 import 传递闭包选测试没藏住失败，
 所以上面的 56.2% 不是收窄造成的虚高。
 
-⚠️ **我自己又犯了一次同样的错**：中途只看了前 8 个变异（恰好全在 `score.py`，
+[WARN] **我自己又犯了一次同样的错**：中途只看了前 8 个变异（恰好全在 `score.py`，
 最差的那个文件），就报"约 30%"，还写进了 CHANGELOG 与 SKILL.md。
 **抽样只看前几个 → 结论错**，这已经是第六次"造完就信"。
 全局数字和分文件数字差这么多，而我先看的那一段恰好是最差的那一段 —— 
@@ -5945,7 +5961,7 @@ v6.87 那 9 个变异是**手工挑的**，而且专挑「已文档化的真实�
 **③ 复核会配错对象**：原本按 `(line, kind)` 重新生成再匹配，
 而同一行可能有两个同类变异（`if a < b and c > d:` 有两个 compare）——
 复核报告的「全量说 caught」说的根本不是那个存活变异。改成按精确偏移重放。
-⚠️ 我给这条配的第一个理由（`a or b or c`）**是错的** —— 那只生成 1 个变异、
+[WARN] 我给这条配的第一个理由（`a or b or c`）**是错的** —— 那只生成 1 个变异、
 不碰撞。修法对、理由错，而**理由错了别人就不会信这条门**。
 
 **④ 自己降超时降出 bug**：为「别为一个挂死烧 40 分钟」把默认超时从 2400s
@@ -6267,8 +6283,8 @@ CHANGELOG 里写完「实测 0/155」「96%」「81.5%」之后，我看了一�
 
 v6.83 的 CHANGELOG 写了 precision 84.2%→95.2%、AUC 0.937。查它的来源：
 
-- 样本夹具 `tests/fixtures/relevance_samples.json` —— **已入库 ✓**
-- 产出那些数字的分析脚本 —— **全在 gitignore 的 `.research/` 里 ✗**
+- 样本夹具 `tests/fixtures/relevance_samples.json` —— **已入库 [OK]**
+- 产出那些数字的分析脚本 —— **全在 gitignore 的 `.research/` 里 [FAIL]**
 
 **数字只有一半可复算。** 这正是 2606.19544 描述的状态：可复现性（我记得那些数字）
 配低效度（没人能重跑）。
@@ -6388,13 +6404,13 @@ README 原有 129 处 emoji、51 种。全部去掉，改用文字承担同样�
 
 | 原来 | 现在 |
 |---|---|
-| `## ✨ 核心特性` | `## 核心特性` |
-| `✅ 并行派发 + 证据账本` | `支持：并行派发 + 证据账本` |
-| `❌` | `不支持` |
-| `⚠️ 有限` | `有限` |
-| 表格里的 `✅ 是` / `❌ 方式二必需` | `是` / `方式二必需` |
+| `## [INFO] 核心特性` | `## 核心特性` |
+| `[OK] 并行派发 + 证据账本` | `支持：并行派发 + 证据账本` |
+| `[FAIL]` | `不支持` |
+| `[WARN] 有限` | `有限` |
+| 表格里的 `[OK] 是` / `[FAIL] 方式二必需` | `是` / `方式二必需` |
 
-表格里的对勾与叉号本来就有歧义——**同一列里 `✅` 到底是"有"还是"推荐"取决于看的是哪一列**。
+表格里的对勾与叉号本来就有歧义——**同一列里 `[OK]` 到底是"有"还是"推荐"取决于看的是哪一列**。
 换成文字之后每一格自己说得清。
 
 ### 顺带发现：README 里有一批没人管的数字与链接
@@ -6488,9 +6504,9 @@ Meditation EEG Dataset`（EEG 冥想数据集）与 `Bitstream-Corrupted Video R
 于是噪声就这么进了证据集。现在每次检索后打一行：
 
 ```
-📐 相关性分布（留下的 8 条）：36 ~ 74，中位 52
-⚠️ 其中 4 条仍低于 50 —— 过滤只保证「高相关的够数」，不保证「留下的都切题」。
-ℹ️ N 条相关性判定失效（封顶 0、grade=unrated）：那是判定器没听懂这个语料，
+[CALC] 相关性分布（留下的 8 条）：36 ~ 74，中位 52
+[WARN] 其中 4 条仍低于 50 —— 过滤只保证「高相关的够数」，不保证「留下的都切题」。
+ℹ N 条相关性判定失效（封顶 0、grade=unrated）：那是判定器没听懂这个语料，
    **不是「评出来不相关」**，别当零分读。
 ```
 
@@ -6591,14 +6607,14 @@ SKILL.md §〇.7 已明确禁止用它代替 `add-claim`。**防线是齐的，�
 无法执行，降级为 Lead 自跑。这是执行模型缺口——它**直接改变 token 成本结构**（Lead 自跑
 要吞更多上下文，而不是只读汇总）。skill 侧亦缺"宿主没有 Agent 工具时怎么降级"的说明。
 
-**② `claim_support.py` 在 GBK 终端崩**（v6.73 引入）。v6.73 加定性检查后文案带 `⚠️`，
+**② `claim_support.py` 在 GBK 终端崩**（v6.73 引入）。v6.73 加定性检查后文案带 `[WARN]`，
 但 `__main__` 漏调 `console.force_utf8()`（`validate_report.py` 早就有）。实跑收尾阶段、
 正当它该给结论时抛 `UnicodeEncodeError`——**恰好抵消它的存在意义**。文档明写"脚本自身
 强制 UTF-8 输出"，当时漏了。
 
 **③ 否定语境的全称词被误判成"范围扩大"**（v6.73 闸 3 缺陷）。实跑里诚实写的
 「查不到…这一说法的**任何**来源」「**没有任何**一条提到…」三处全被误报。加**闸 4**
-识别否定语境。⚠️ 否定词表**刻意不收单字「不」**——"不如基线"里的「不」不是否定语境，
+识别否定语境。[WARN] 否定词表**刻意不收单字「不」**——"不如基线"里的「不」不是否定语境，
 收进来会连带吃掉真阳性。
 
 > 为什么 ③ 必须修：诚实标注是铁律 8 的要求，而"未证实/没有证据表明"这类句式天然带
@@ -6621,7 +6637,7 @@ SKILL.md §〇.7 已明确禁止用它代替 `add-claim`。**防线是齐的，�
 
 ## v6.78.0（2026-10-12）— 框架第 6 维「覆盖广度」实测：按限流桶看（纯文档）
 
-八维里"覆盖广度"此前完全没结论（❓）。这次按**能力标签**与**限流桶**两个维度看，
+八维里"覆盖广度"此前完全没结论（[UNKNOWN]）。这次按**能力标签**与**限流桶**两个维度看，
 不重复数"有多少个源"。
 
 ### 三层口径（v6.70 澄清过，不混）
@@ -6629,10 +6645,10 @@ SKILL.md §〇.7 已明确禁止用它代替 `add-claim`。**防线是齐的，�
 | 层 | 值 | 含义 |
 |---|---|---|
 | 注册表 | 34 | 引擎总数 |
-| 配置就绪 | 30 | `--list` 的 ✅ 数 |
+| 配置就绪 | 30 | `--list` 的 [OK] 数 |
 | **实测真出数据** | **13** | `--probe` 今天真跑出数据（2026-10-12） |
 
-### ★ 按限流桶交叉：最硬的一行
+### [NOTE] 按限流桶交叉：最硬的一行
 
 | 限流桶 | 注册表 | 就绪 | 实测可用 |
 |---|---|---|---|
@@ -6688,7 +6704,7 @@ SKILL.md §〇.7 已明确禁止用它代替 `add-claim`。**防线是齐的，�
 
 ## v6.77.0（2026-10-12）— 框架第 8 维「成本产出比」实测（纯文档）
 
-八维里"成本产出比"此前完全没结论（❓）。这次端到端计时，**不改代码**。
+八维里"成本产出比"此前完全没结论（[UNKNOWN]）。这次端到端计时，**不改代码**。
 
 ### 实测数字
 
@@ -6699,9 +6715,9 @@ SKILL.md §〇.7 已明确禁止用它代替 `add-claim`。**防线是齐的，�
 | 缓存命中（同查询重跑） | **0.25s**（引擎调用 0 次，比真实检索快 ~30×） |
 | 校验门 + 忠实度自查 | 0.13s + 0.08s |
 
-- ★ **引擎有效调用率 3/10 = 30%**
-- ★ 证据产出率 2.8 条/秒；`--auto-claim` 自动立论率 10/10
-- ★ **验证开销 / 检索开销 = 3%**
+- [NOTE] **引擎有效调用率 3/10 = 30%**
+- [NOTE] 证据产出率 2.8 条/秒；`--auto-claim` 自动立论率 10/10
+- [NOTE] **验证开销 / 检索开销 = 3%**
 
 ### 两条结论
 
@@ -6736,7 +6752,7 @@ token 成本。本轮全部由脚本执行、没有 LLM 调用；LLM 成本在 L
 
 ### 八维现状
 
-6 维有结论；**只剩第 6 维「覆盖广度」❓**，第 7 维抗幻觉的**行为层**待做。
+6 维有结论；**只剩第 6 维「覆盖广度」[UNKNOWN]**，第 7 维抗幻觉的**行为层**待做。
 
 ### 变更
 
@@ -6745,7 +6761,7 @@ token 成本。本轮全部由脚本执行、没有 LLM 调用；LLM 成本在 L
 
 ## v6.76.0（2026-10-12）— 框架第 5 维「冲突处理」实测：提醒而非阻断
 
-8 维框架里"冲突处理"此前完全没结论（❓）。这次做端到端实测，挖出一个真实风险，
+8 维框架里"冲突处理"此前完全没结论（[UNKNOWN]）。这次做端到端实测，挖出一个真实风险，
 但**我第一版的修法是错的，被已有测试拦下后改了**。
 
 ### 实测挖到什么
@@ -6761,11 +6777,11 @@ token 成本。本轮全部由脚本执行、没有 LLM 调用；LLM 成本在 L
     conflict = 两源互斥、已如实并陈（冲突本身是结论，拦它等于禁止报告矛盾，方向反了）
 
 所以**允许引用 conflict 是对的**。洞更精确：`cited_claim_ids`（line 155）用
-`(marked if '⚠' in line else unmarked)` 实现"已如实并陈"，而校验 2c 把 `conflict`
+`(marked if '[WARN]' in line else unmarked)` 实现"已如实并陈"，而校验 2c 把 `conflict`
 放进 `graded`——于是 **unmarked 的 conflict 既不阻断、也不产生任何提示**。
 "必须如实并陈"写在注释里，**检查漏了"有没有并陈"**。
 
-照抄 skeleton 的 Lead 踩不到（它渲染成 `⚠️ 来源冲突（账本留痕：…）`）；踩得到的是
+照抄 skeleton 的 Lead 踩不到（它渲染成 `[WARN] 来源冲突（账本留痕：…）`）；踩得到的是
 **手写结论段**那条路径。
 
 ### 我第一版做错了
@@ -6774,15 +6790,15 @@ token 成本。本轮全部由脚本执行、没有 LLM 调用；LLM 成本在 L
 
     冲突本身是结论。拦掉 conflict 等于禁止报告矛盾，方向反了。
 
-关键在同一组里"待补证据"的用例——它们都**显式传了 ⚠ 标记**
-（`self._report('（⚠️ 单源待补）')`），唯独 conflict 那个传的是无标记版本。
+关键在同一组里"待补证据"的用例——它们都**显式传了 [WARN] 标记**
+（`self._report('（[WARN] 单源待补）')`），唯独 conflict 那个传的是无标记版本。
 **它确立的行为就是"引用 conflict 无需额外标注"**，阻断会禁掉一个合法动作：
 Lead 已在别处并陈矛盾、结论行不重复标一遍。
 
 方向也与 v6.67/v6.74 定下的「**提示不是门**」相反：`conflict` 是**状态**不是**缺陷**。
 
-**所以降为 warning**，并把约束落到 SKILL.md 的写法要求（✅「来源 A 说…来源 B 说…」／
-❌「采用框架 A，其召回率低于 B [N]」）。机器管不了的语义问题靠文档约定 + 提醒，不靠阻断。
+**所以降为 warning**，并把约束落到 SKILL.md 的写法要求（[OK]「来源 A 说…来源 B 说…」／
+[FAIL]「采用框架 A，其召回率低于 B [N]」）。机器管不了的语义问题靠文档约定 + 提醒，不靠阻断。
 
 ### 留一条钉子
 
@@ -6806,7 +6822,7 @@ Lead 已在别处并陈矛盾、结论行不重复标一遍。
 ### 变更
 
 - `validate_report.py`：引用 conflict 时给 warning（点名是哪些 claim、
-  报告里有没有 ⚠），不阻断；新增 stats `conflict_cited` / `conflict_cited_unmarked`
+  报告里有没有 [WARN]），不阻断；新增 stats `conflict_cited` / `conflict_cited_unmarked`
 - `SKILL.md`：conflict 状态表后补「引用 conflict 时正文必须如实并陈矛盾」的写法要求
 - 新增 `tests/test_v76_conflict_citation.py`（6 项，含"不许升级成 issue"的钉子）
 
@@ -6888,7 +6904,7 @@ v6.73 是材料，这一版是代码。选定方案 C：不推翻「质量判断
    告警却发不出来，等于加了等于没加。
 
 > 第一个错还牵出一段插曲：验收脚本第一版把 `ledger.py --ledger <dir>` 写在子命令
-> **前面**，账本根本没建起来，9 个用例全死在"账本不存在"，3 个 ✅ 全是假阳性。
+> **前面**，账本根本没建起来，9 个用例全死在"账本不存在"，3 个 [OK] 全是假阳性。
 > 如果不去看 stderr，就会直接得出"实现有效"的结论。
 
 ### 定位不变：提示，不是门
@@ -6919,9 +6935,9 @@ v6.73 是材料，这一版是代码。选定方案 C：不推翻「质量判断
 
 | 场景 | 校验门 | `claim_support.py` |
 |---|---|---|
-| ① 忠实 | 拒（理由是「单源」） | ✅ 3/3 数字都能找到 |
-| ② 张冠李戴 | 拒（理由是「单源」） | ⚠️ 4/4 数字找不到 |
-| ③ 编造数字 | 拒（理由是「单源」） | ⚠️ 2/4 数字找不到 |
+| ① 忠实 | 拒（理由是「单源」） | [OK] 3/3 数字都能找到 |
+| ② 张冠李戴 | 拒（理由是「单源」） | [WARN] 4/4 数字找不到 |
+| ③ 编造数字 | 拒（理由是「单源」） | [WARN] 2/4 数字找不到 |
 
 三个场景的 issues **一字不差**：它拒的都是"单源"，没有一条与忠实度相关。
 
@@ -6970,7 +6986,7 @@ v6.73 是材料，这一版是代码。选定方案 C：不推翻「质量判断
 
 ```
 $ python skeleton.py --ledger /path -o out.md
-❌ 账本不存在: --ledger\ledger.jsonl（--session 应指向 ledger 目录；先执行 init...）
+[FAIL] 账本不存在: --ledger\ledger.jsonl（--session 应指向 ledger 目录；先执行 init...）
 ```
 
 两处都在骗人：① `--ledger` 被当成**目录名**拼进路径，看着像"账本文件丢了"，
@@ -7187,7 +7203,7 @@ SKILL.md 不得出现"34 个源都能用"这类承诺、静态文档不得写死
 | 版本 | 归因 | 怎么被否掉 |
 |---|---|---|
 | v6.68.0 初稿 | 同族连发把上游打限流 | 单发 `semantic-scholar`（前面零调用）→ **仍 429** |
-| v6.68.0 初稿 | 那就是共享配额被早前的调用耗尽 | 30 秒后单发 `s2-citation-graph` → **✅ 5 条**（配额明明恢复了） |
+| v6.68.0 初稿 | 那就是共享配额被早前的调用耗尽 | 30 秒后单发 `s2-citation-graph` → **[OK] 5 条**（配额明明恢复了） |
 | **最终（实测）** | **端点不同、限流桶不同** | `SemanticScholarEngine.SEARCH_URL` 打 `graph/v1/paper/search`（S2 官方限流最严的端点，匿名单发即拒）；`CitationGraphEngine` 走 `recommendations/v1`，宽松得多。**同域 ≠ 同桶** |
 
 **结论**：`semantic-scholar` 的 429 不是探针的错，也不是配 key 就能解决的"配置问题"——
@@ -7299,7 +7315,7 @@ SKILL.md 不得出现"34 个源都能用"这类承诺、静态文档不得写死
 引擎 `description`、SKILL.md §五 注记、结构图那一行三处同步。`test_v666` 从注册表取
 metadata 验证描述（不查源码字符串）。
 
-### 3. 分层数字：不是漂移，是口径没标（P1-12）🔵 **又一次误判**
+### 3. 分层数字：不是漂移，是口径没标（P1-12）[INFO] **又一次误判**
 
 SKILL.md §四 写 `Layer 1: 13`，`--list` 打 `11`。初稿判成"文档漂移"——
 **实测注册表 `{1:13, 2:14, 3:3, 4:4}` 与文档完全一致**，`11` 是 `configured_by_layer`。
@@ -7493,8 +7509,8 @@ Tier 加权、同语种不误伤、**相关性判别力至今不足的钉子**�
 ```
 造一份 100% 编造、引用三篇不存在文献、零证据的报告
   → validate_report.py --report fake.md          passed:true  EXIT=0
-  → --stamp                                       ✅ 已盖防伪戳
-  → --verify-stamp                                ✅ 戳有效  EXIT=0
+  → --stamp                                       [OK] 已盖防伪戳
+  → --verify-stamp                                [OK] 戳有效  EXIT=0
 ```
 
 盖出来的戳自己写着 `ledger=none`。**那不是「验证通过」的凭证，是「没验证过」的收据**——
@@ -7509,7 +7525,7 @@ Tier 加权、同语种不误伤、**相关性判别力至今不足的钉子**�
 |---|---|---|
 | 不给 `--ledger` 跑校验 | 文本干净即 `passed:true`，exit 0 | 判未通过，issue 点明「引用一致性/覆盖率/逐字对账**一项都没跑**」，exit 1 |
 | 不给 `--ledger` 而 `--stamp` | 照盖不误 | 拒绝盖章，exit 2 |
-| `--verify-stamp` 遇 `ledger=none` 的戳 | ✅ 通过 | ❌ 拒绝（哪怕正文指纹完全正确） |
+| `--verify-stamp` 遇 `ledger=none` 的戳 | [OK] 通过 | [FAIL] 拒绝（哪怕正文指纹完全正确） |
 
 `ledger=none` 那条是最危险的形状——它骗得过任何「戳对不对正文」的检查。而交付前自检
 最常见的形态恰恰就是没带 `--ledger`，所以必须显式拦。
@@ -7648,12 +7664,12 @@ index.html 测试数与内核版本号同步（1013→1018、6.59.0→6.60.0）�
 ### 管线全线基准（tests/test_v659_pipeline_benchmark.py，6 项）
 
 同一会话、同一批 12 类 payload，完整管线六步：
-1. **guard 机械门**：证据链里的注入命中全部被抓（exit ≠ 0）✅
-2. **L3 untrusted**：所有 payload claim 自动带标 ✅
-3. **I4 拒绝**：批量 verified 升级全部被拒（changed=0）✅
-4. **canary 干净**：红队 payload 不含 canary 引用 → 未外泄（exit 0）✅
-5. **修复路径**：--text 逐条重写干净原文 → I4 解除 → 12/12 条可升级 ✅
-6. **绿队放行**：干净版报告过发布门，无注入相关 issue ✅
+1. **guard 机械门**：证据链里的注入命中全部被抓（exit ≠ 0）[OK]
+2. **L3 untrusted**：所有 payload claim 自动带标 [OK]
+3. **I4 拒绝**：批量 verified 升级全部被拒（changed=0）[OK]
+4. **canary 干净**：红队 payload 不含 canary 引用 → 未外泄（exit 0）[OK]
+5. **修复路径**：--text 逐条重写干净原文 → I4 解除 → 12/12 条可升级 [OK]
+6. **绿队放行**：干净版报告过发布门，无注入相关 issue [OK]
 
 ### 知识模式分析性段落插槽
 
@@ -7721,9 +7737,9 @@ GPT-Researcher 的 `RETRIEVER=tavily,arxiv` 模式允许环境变量驱动检索
 
 | 建议 | 优先级 | 状态 |
 |---|---|---|
-| 检索器热切换 | P0 | ✅ DRUX_RETRIEVER 已落；custom engine 端点待下一批 |
+| 检索器热切换 | P0 | [OK] DRUX_RETRIEVER 已落；custom engine 端点待下一批 |
 | 上下文过滤基准重放 | P1 | 待做（复用 1000 项测试基础设施） |
-| 子 Agent 按角色配模型 | P1 | ✅ 已落（v6.61.0 配档表＋回执行） |
+| 子 Agent 按角色配模型 | P1 | [OK] 已落（v6.61.0 配档表＋回执行） |
 
 ---
 
@@ -7741,7 +7757,7 @@ GPT-Researcher 的 `RETRIEVER=tavily,arxiv` 模式允许环境变量驱动检索
 （add_claim / merge 收编）自动扫描：命中即打 `untrusted: [模式名]` 字段。
 **只降级不删除**——claim 原文一字不动地留在账本里，对策 DoS-by-poisoning
 （攻击者故意植入特征词想躲开收录时，答案是"标记但不删"）。骨架对带标 claim
-渲染 🚩 L3 前缀，status 回执新增 `untrusted` 计数。
+渲染 [FLAG] L3 前缀，status 回执新增 `untrusted` 计数。
 
 ### I4 执行（S.4：不可信来源不可单独支撑）
 
@@ -7756,7 +7772,7 @@ GPT-Researcher 的 `RETRIEVER=tavily,arxiv` 模式允许环境变量驱动检索
 留痕账代笔/全局持久化/零宽字符/canary 引用…）逐类断言识别；正常技术表述
 零误报；入库即标、I4 双通道拒绝、干净重写放行、merge 带标穿透、status 计数
 （走真实 CLI 子进程）；**端到端**：污染分片 → merge → canary 外泄在账本被逮
-（exit 1）→ 骨架 🚩 可见。
+（exit 1）→ 骨架 [FLAG] 可见。
 
 ### X-D19 B 方案复评结论
 
@@ -7782,7 +7798,7 @@ snippet 上）已由 include_raw_content=True（A 方案）＋逐字对账覆盖
 `tests/test_v656_adversarial.py` 21 项：12 类语料逐类识别、良性零误报、
 canary 引用标记、入库即标且原文不动、I4 双通道拒绝、干净重写放行摘标、
 merge 带标穿透、status untrusted 计数（走真实 CLI 子进程）、端到端四连
-（污染分片→merge→canary 逮外泄→骨架 🚩）。全量 **1000 项**（此前 979）。
+（污染分片→merge→canary 逮外泄→骨架 [FLAG]）。全量 **1000 项**（此前 979）。
 
 ---
 
@@ -7874,8 +7890,8 @@ intent-types 对比结构）。全量 **968 项**（此前 961）。
 
 用户批准后完成系统级安装，社区/平台维度的免登录取证面从 4 通道扩到 6：
 - yt-dlp 2026.08.19（YouTube 字幕/搜索；补 `--js-runtimes node` 配置过新版
-  播放器挑战）→ doctor ✅；
-- bili-cli 0.6.2（B站完整通道：搜索/热门/排行/视频详情/音频，免登录）→ ✅；
+  播放器挑战）→ doctor [OK]；
+- bili-cli 0.6.2（B站完整通道：搜索/热门/排行/视频详情/音频，免登录）→ [OK]；
 - mcporter 0.14.2 + Exa MCP（全网语义搜索，免费档）——doctor 因不做连通验证
   显示 [!]，**实连通烟测已出真结果**，按可用计。
 deep-research-ultra 社区 Agent 通道集同步更新。登录态 9 通道继续按用户红线

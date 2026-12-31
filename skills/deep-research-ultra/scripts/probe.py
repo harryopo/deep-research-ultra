@@ -35,7 +35,7 @@ STATUS_AGENT_ONLY = 'agent_only'  # 脚本层根本取不到数据，只有 Agen
 # 但 skill 封装类（last30days/oss-finder/agent-reach/sciverse/context7/defuddle）
 # 与内置类（websearch/webfetch）**不能登记**：它们的 search() 在脚本层恒返回 None
 # （数据只有 Lead 调 Skill/内置工具才拿得到），探它们＝往闸门里灌假失败。
-# 这类引擎由 agent_invoked() 单独认档（🤖），--sources 点名它们也不判"坏了"——
+# 这类引擎由 agent_invoked() 单独认档（[AGENT]），--sources 点名它们也不判"坏了"——
 # 实测未分档前，--probe --sources websearch,oss-finder 回的是 rc=1「不要开始调研」。
 PROBE_QUERIES: Dict[str, str] = {
     # Layer 1 学术直连
@@ -82,7 +82,7 @@ PROBE_QUERIES: Dict[str, str] = {
 # v6.68.0 第一版按域名配对（s2/arxiv/baidu/bing/github），并归因成"探针自己把上游打
 # 限流"。**那个归因是错的，实测否掉了**：
 #   · 单发 `semantic-scholar`（前面零调用）→ 429
-#   · 30 秒后单发 `s2-citation-graph`      → ✅ 5 条
+#   · 30 秒后单发 `s2-citation-graph`      → [OK] 5 条
 # 既不是同族连发，也不是"共享配额耗尽"（配额 30 秒后就恢复了）。真相是**端点不同、
 # 限流桶不同**：`SemanticScholarEngine.SEARCH_URL` 打 `graph/v1/paper/search`
 # （S2 官方限流最严的端点，匿名单发即拒），而 `CitationGraphEngine` 走
@@ -119,7 +119,7 @@ MCP_PROBE_BUDGET = 45
 
 # 查详情类引擎的功能探针：{引擎名: (方法名, 已知 id)}。
 # 它们没有 search 能力，走上面那张表会被一律判 SKIPPED——实测 32 个源里真盲区就是这 2 个
-# （另有 8 个是 agent_invoked() 认档的 🤖 封装源，1 个要先配 key，都不算盲区）。
+# （另有 8 个是 agent_invoked() 认档的 [AGENT] 封装源，1 个要先配 key，都不算盲区）。
 # 不登记就等于闸门对"这两个源今天出不导出数据"完全没有观测；登记了就得真发一次请求，
 # 所以参数用的是查得到、且不会随时间失效的固定 id。
 LOOKUP_PROBES: Dict[str, Tuple[str, str]] = {
@@ -317,10 +317,10 @@ UNPROBED_CAPS = ('fulltext', 'latex', 'extract', 'citation_graph')
 
 
 def _unprobed_caps_hint(engine) -> str:
-    """声明了"检索之外"的能力时，回执要点名本次没测它——✅ 不等于全文通道今天可用。
+    """声明了"检索之外"的能力时，回执要点名本次没测它——[OK] 不等于全文通道今天可用。
 
     实测缺陷清单 A3：arxiv-fulltext 的 search() 只回元数据，正文要 download_pdf/fetch_latex
-    另发；探针 ✅ 被读成"连正文都拿到了"，Lead 于是把逐字引用的活派给一条只出元数据的通道。
+    另发；探针 [OK] 被读成"连正文都拿到了"，Lead 于是把逐字引用的活派给一条只出元数据的通道。
     """
     caps = [c for c in UNPROBED_CAPS if engine.has_capability(c)]
     if not caps:
@@ -329,9 +329,9 @@ def _unprobed_caps_hint(engine) -> str:
 
 
 def _body_hint(results) -> str:
-    """把"出得来条目"与"出得来正文"分开印——✅ 不等于能取到逐字引文。
+    """把"出得来条目"与"出得来正文"分开印——[OK] 不等于能取到逐字引文。
 
-    实测缺陷清单 A1：open-websearch 探针 ✅ 而每条只有标题（content 全空），
+    实测缺陷清单 A1：open-websearch 探针 [OK] 而每条只有标题（content 全空），
     Lead 据此派下"取原文逐字引文"的活，一整轮白跑。
     闸门仍按"出得出数据"计数（只有标题的源确实出了数据），这里只补一句事实。
     """
@@ -385,9 +385,9 @@ THEME_BLOCKED = 'blocked'    # 每条都没取到数据（被拦 / 服务挂 / �
 THEME_SKIPPED = 'skipped'    # 非搜索类引擎，不进预演
 THEME_AGENT_ONLY = 'agent_only'  # 脚本层取不到数据，预演判不了它
 
-THEME_MARKS = {THEME_USABLE: '✅', THEME_NO_HIT: '⚠️',
-               THEME_BLOCKED: '❌', THEME_SKIPPED: '⏭ ',
-               THEME_AGENT_ONLY: '🤖'}
+THEME_MARKS = {THEME_USABLE: '[OK]', THEME_NO_HIT: '[WARN]',
+               THEME_BLOCKED: '[FAIL]', THEME_SKIPPED: '[SKIP] ',
+               THEME_AGENT_ONLY: '[AGENT]'}
 
 THEME_HEADLINES = {
     THEME_USABLE: '本主题到得了数据',
@@ -402,7 +402,7 @@ def theme_probe(engines: List[Any], queries: List[str],
                 max_results: int = 3) -> List[Dict[str, Any]]:
     """拿 Lead 派给子 Agent 的实际查询词逐条打一次。
 
-    探针词是登记死的通用词（'cat:cs.CL' / 'python'），它 ✅ 不代表那条长英文查询
+    探针词是登记死的通用词（'cat:cs.CL' / 'python'），它 [OK] 不代表那条长英文查询
     打得进去——实测同一引擎探针通过、实跑每个查询都 HTTP 406，5 个子研究员里 4 个
     被迫改道。这里把两种"没数据"分开：调通但 0 命中（词的问题）／根本没取到（通道的问题）。
     """

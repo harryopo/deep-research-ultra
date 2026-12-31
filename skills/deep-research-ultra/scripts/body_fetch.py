@@ -899,23 +899,23 @@ def tally(results: Sequence[Any]) -> Dict[str, int]:
 def summary_line(stats: Dict[str, Any]) -> str:
     """一行给人看的话。抓到了几条、几条是壳、为什么没抓到，都要说。"""
     if not stats.get('enabled'):
-        return '📄 正文补全：已关闭（--fetch-bodies off），判定只用引擎摘要'
+        return '[FILE] 正文补全：已关闭（--fetch-bodies off），判定只用引擎摘要'
     if not stats.get('targets'):
         if stats.get('egress_predicted'):
             _h = stats.get('egress_hosts') or {}
             _w = ','.join(list(_h)[:3])
             _tail = (f"（{'、'.join(f'{k}×{v}' for k, v in _h.items())}；"
                      f"要抓就加 --allow-host {_w}）") if _w else "（要抓就 --allow-host <域名>）"
-            return (f"📄 正文补全：{stats['egress_predicted']} 条候选全在出口白名单之外，"
+            return (f"[FILE] 正文补全：{stats['egress_predicted']} 条候选全在出口白名单之外，"
                     f"一条都没抓{_tail}")
-        return '📄 正文补全：没有可抓的网页候选'
+        return '[FILE] 正文补全：没有可抓的网页候选'
     # 口径要说准：PDF 抽成的也算"正文到手"，但必须点出来，
     # 否则"抓成 4/10"会被读成"网页抓成 4 条"（实测 4 条里有 3 条来自 PDF）。
     if stats.get('pdf_ok'):
-        parts = [f"📄 正文补全：正文到手 {stats['ok']}/{stats['targets']}"
+        parts = [f"[FILE] 正文补全：正文到手 {stats['ok']}/{stats['targets']}"
                  f"（其中 {stats['pdf_ok']} 条来自附件 PDF）"]
     else:
-        parts = [f"📄 正文补全：抓成 {stats['ok']}/{stats['targets']}"]
+        parts = [f"[FILE] 正文补全：抓成 {stats['ok']}/{stats['targets']}"]
     if stats.get('median_chars'):
         parts.append(f"中位 {stats['median_chars']} 字")
     if stats.get('code_residue_median'):

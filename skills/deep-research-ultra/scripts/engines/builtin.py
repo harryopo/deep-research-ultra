@@ -35,7 +35,7 @@ class WebSearchEngine(SearchEngine):
     Claude 内置 WebSearch 引擎
 
     能力：实时网络搜索
-    国内可用：✅（Claude 内置工具，由 Claude 处理网络访问）
+    国内可用：[OK]（Claude 内置工具，由 Claude 处理网络访问）
     """
 
     @property
@@ -95,7 +95,7 @@ class WebFetchEngine(SearchEngine):
     Claude 内置 WebFetch 引擎
 
     能力：网页内容抓取（转 Markdown）
-    国内可用：✅（Claude 内置工具）
+    国内可用：[OK]（Claude 内置工具）
     限制：对认证页面/私域无效
     """
 

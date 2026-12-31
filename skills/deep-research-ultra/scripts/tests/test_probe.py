@@ -60,10 +60,10 @@ class _Item:
 
 
 def test_probe_reports_body_completeness():
-    """✅ 只证明"出得来条目"，不证明"出得来正文"——逐字引用要的是后者。
+    """[OK] 只证明"出得来条目"，不证明"出得来正文"——逐字引用要的是后者。
 
-    实测缺陷清单 A1（2026-09-28，内核 6.34.5）：open-websearch 探针打 ✅，
-    实际每条只有标题、content 全空。Lead 照 ✅ 派"取原文逐字引文"的活，
+    实测缺陷清单 A1（2026-09-28，内核 6.34.5）：open-websearch 探针打 [OK]，
+    实际每条只有标题、content 全空。Lead 照 [OK] 派"取原文逐字引文"的活，
     一整轮白跑。回执要把这两件事分开印。
     """
     eng = _FakeEngine(results=[_Item(content=''), _Item(content='   ')])
@@ -156,7 +156,7 @@ def test_probe_names_the_capabilities_it_did_not_exercise():
     """声明了全文/引用图谱能力、这次却只打了检索一发 → 回执要写清"未测"。
 
     实测缺陷清单 A3：`arxiv-fulltext` 的 search() 只回元数据（标题/摘要），
-    全文要另一发 download_pdf/fetch_latex。探针 ✅ 会被读成"正文也拿到了"。
+    全文要另一发 download_pdf/fetch_latex。探针 [OK] 会被读成"正文也拿到了"。
     """
     eng = _FakeEngine(name='arxiv-fulltext', results=[_Item(content='摘要')],
                       capabilities=('search', 'academic', 'fulltext', 'latex'))
@@ -179,18 +179,18 @@ def test_skill_md_documents_the_cold_start_reprobe_and_unprobed_caps():
     md = SKILL_MD.read_text(encoding='utf-8')
 
     assert '自动重探一次' in md, 'MCP 超时会自动重探，文档没写就会有人以为探一次定生死'
-    row = next((l for l in md.splitlines() if l.startswith('| ✅ N 条')), '')
-    assert '未测' in row, f'✅ 那一行没写"未测哪些能力"：{row!r}'
+    row = next((l for l in md.splitlines() if l.startswith('| [OK] N 条')), '')
+    assert '未测' in row, f'[OK] 那一行没写"未测哪些能力"：{row!r}'
 
 
 SKILL_MD = Path(__file__).resolve().parents[2] / 'SKILL.md'
 
 
 def test_skill_md_documents_the_body_completeness_criterion():
-    """回执加了新判据，SKILL.md 的判定表必须同步——否则 Lead 仍按"✅＝能取正文"派活。"""
+    """回执加了新判据，SKILL.md 的判定表必须同步——否则 Lead 仍按"[OK]＝能取正文"派活。"""
     md = SKILL_MD.read_text(encoding='utf-8')
-    row = next((l for l in md.splitlines() if l.startswith('| ✅ N 条')), '')
-    assert '正文' in row and '逐字' in row, f'✅ 那一行没写正文完整度：{row!r}'
+    row = next((l for l in md.splitlines() if l.startswith('| [OK] N 条')), '')
+    assert '正文' in row and '逐字' in row, f'[OK] 那一行没写正文完整度：{row!r}'
 
 
 def test_skill_md_bans_helper_scripts_outside_the_session_dir():

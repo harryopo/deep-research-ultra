@@ -41,7 +41,7 @@ def test_new_reference_files_exist_and_skill_md_points_at_them():
 
 PIN_STRINGS = (
     # 探针与判定表（test_probe）
-    '自动重探一次', '| ✅ N 条', '预算内没等到响应', 'scratch/', '/tmp',
+    '自动重探一次', '| [OK] N 条', '预算内没等到响应', 'scratch/', '/tmp',
     # 环境指引（test_env_guidance_no_card）
     '绑卡',
     # 骨架（test_skeleton）

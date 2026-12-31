@@ -43,7 +43,7 @@ def normalize_work_title(title: str) -> str:
 
     实测同一篇综述在 OpenAlex 里有两条记录，标题只差在弯引号与前置表情符号：
       "Siren's Song in the AI Ocean: A Survey on Hallucination..."
-      "🧜Siren’s Song in the AI Ocean: A Survey on Hallucination..."
+      "[NOTE]Siren’s Song in the AI Ocean: A Survey on Hallucination..."
     所以折叠大小写与标点、去掉非字母数字与中日韩字符后再比。
     """
     if not title:

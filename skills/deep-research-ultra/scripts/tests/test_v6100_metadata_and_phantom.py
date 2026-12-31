@@ -183,7 +183,7 @@ def test_metadata_goes_red_on_broken_json(tmp_path, capsys):
 # ---------------------------------------------------------------- 关键：第三条不判红
 
 def test_metadata_does_NOT_red_on_a_large_version_gap(tmp_path, capsys):
-    """⚠️ 这条钉的是「故意不设门」的那个决定。
+    """[WARN] 这条钉的是「故意不设门」的那个决定。
 
     `evals.json` 声明 version=6.5.0 而 CHANGELOG 已到 v6.99.0，差 94 个中版本 ——
     但**规格内容确实没变过**（这 94 个版本改的是代码，不是这份规格）。
@@ -238,7 +238,7 @@ def test_d009_hit_check_rejects_a_cache_that_does_not_count_hits(monkeypatch):
     """把 hits 计数器打坏 —— 「第二次取记为命中」那条必须红。"""
     import cache as cache_mod
 
-    # ⚠️ 两处都是第一版栽的坑：
+    # [WARN] 两处都是第一版栽的坑：
     #  (a) 补丁里写 `cache_mod.LRUCache.get(self, key)` —— 那已经是补丁自己，
     #      直接 RecursionError。**打补丁必须先抓住原函数。**
     #  (b) 第一版包了 `get` 当作「破坏命中计数」，但真方法**照样累加 hits** ——

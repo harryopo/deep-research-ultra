@@ -3,11 +3,11 @@
 实测（本机真命令行，v6.15.7）：
 
     research.py "测试" --probe --sources websearch,webfetch,oss-finder
-      ❌ oss-finder   0 条  引擎返回 None（依赖/服务未就绪）
-      ❌ websearch     0 条  引擎返回 None（依赖/服务未就绪）
-      ❌ 没有任何引擎通过功能自检 —— 不要开始调研      rc=1
+      [FAIL] oss-finder   0 条  引擎返回 None（依赖/服务未就绪）
+      [FAIL] websearch     0 条  引擎返回 None（依赖/服务未就绪）
+      [FAIL] 没有任何引擎通过功能自检 —— 不要开始调研      rc=1
     research.py "开源向量数据库选型" --route
-      1. ✅ oss-finder …（推荐链第一位），给的命令是 --sources oss-finder,github-deep-search,…
+      1. [OK] oss-finder …（推荐链第一位），给的命令是 --sources oss-finder,github-deep-search,…
 
 同一批结果让子 Agent 另起进程跑，逐项一致——所以缺陷不是"lead / 子 Agent 两档"，
 是"脚本进程 vs Agent 进程"这一档没被建模：这些引擎的数据只有 Agent 亲自调工具才拿得到
@@ -131,7 +131,7 @@ def test_route_does_not_mark_agent_only_engine_available():
     r = _run('开源向量数据库选型', '--route')
     lines = [ln for ln in r.stdout.splitlines() if 'oss-finder' in ln]
     assert lines, f'路由输出里没有 oss-finder：\n{r.stdout}'
-    assert not any('✅' in ln for ln in lines), f'仍报成可用：{lines}'
+    assert not any('[OK]' in ln for ln in lines), f'仍报成可用：{lines}'
     assert any('Agent' in ln for ln in lines), f'没说明它要怎么才拿得到数据：{lines}'
 
 

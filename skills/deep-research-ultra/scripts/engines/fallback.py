@@ -182,7 +182,7 @@ def _note_transport_degraded() -> None:
     if _TRANSPORT_NOTICE_SHOWN:
         return
     _TRANSPORT_NOTICE_SHOWN = True
-    print('⚠️ curl_cffi 未安装：本次运行所有 HTTP 请求退回 urllib，没有 TLS 指纹伪装。'
+    print('[WARN] curl_cffi 未安装：本次运行所有 HTTP 请求退回 urllib，没有 TLS 指纹伪装。'
           'arXiv / 国内平台的 406、403 很可能由此起（同一 URL 浏览器打得开、这里打不开）。'
           '补装一次即可，全部引擎共用：pip install curl_cffi', file=sys.stderr)
 
@@ -539,7 +539,7 @@ class DuckDuckGoEngine(SearchEngine):
 
     能力：search
     需要：ddgs 库（pip install ddgs）
-    国内可用：✅（DuckDuckGo 在国内部分网络环境下可用）
+    国内可用：[OK]（DuckDuckGo 在国内部分网络环境下可用）
     """
 
     @property
@@ -630,7 +630,7 @@ class BaiduHtmlEngine(SearchEngine):
     百度搜索 HTML 解析引擎（最后手段）
 
     能力：search
-    国内可用：✅
+    国内可用：[OK]
     警告：HTML 解析容易因百度改版失效，仅作最后手段
     """
 
@@ -769,7 +769,7 @@ class BingHtmlEngine(SearchEngine):
     Bing 搜索 HTML 解析引擎（最后手段）
 
     能力：search
-    国内可用：✅（cn.bing.com）
+    国内可用：[OK]（cn.bing.com）
     警告：HTML 解析容易因 Bing 改版失效，仅作最后手段
     """
 
@@ -987,7 +987,7 @@ class SearXNGEngine(SearchEngine):
 
     能力：search
     需要：自建 SearXNG 实例（Docker 部署）
-    国内可用：✅（自建后无限制）
+    国内可用：[OK]（自建后无限制）
     配置：环境变量 SEARXNG_URL（如 http://localhost:8080）
     """
 

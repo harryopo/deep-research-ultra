@@ -28,7 +28,7 @@
 
 40 个数据源分四层：MCP 服务器、全局 Skill、内置工具、降级引擎。
 
-**40 是注册表里的口径，不是"今天能用 32 个"。** 它等于 `--list` 报的总数。可用性分三层看，
+**40 是注册表里的口径，不是"今天能用 31 个"。** 它等于 `--list` 报的总数。可用性分三层看，
 层层收紧：
 
 | 命令 | 回答的问题 |
@@ -37,7 +37,7 @@
 | `--probe` | 这个引擎今天真出不出得来数据 |
 | `--probe --sources a,b --theme-query "<本维度真要用的词>"` | 这个引擎对你这个主题到不到数据 |
 
-**别拿 32 当可用数**，也别把某次 probe 的数字写进文档当定数：它取决于网络、凭据与上游状态，
+**别拿 31 当可用数**，也别把某次 probe 的数字写进文档当定数：它取决于网络、凭据与上游状态，
 每次都不一样。静态文档只承诺可复算的东西（注册表口径），动态的交给 `--probe`。
 
 ## 安装
@@ -458,7 +458,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 220 个测试文件 / 2293 个用例
+        └── tests/                    # 221 个测试文件 / 2295 个用例
 ```
 
 ## 测试
@@ -474,9 +474,16 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2343 项**（内核 2293 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2345 项**（内核 2295 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
+
+## 工程规范基线（v6.158.34）
+
+- 产品代码、CLI/日志/报告模板、注释、测试断言与代码块禁止 emoji；状态统一用 ASCII 标签 `[OK]` / `[WARN]` / `[FAIL]` / `[ERROR]` / `[INFO]` 等。
+- 机器可读输出（如 `--format json`）保持纯 stdout；进度与诊断信息写 stderr。
+- 门禁：`skills/deep-research-ultra/scripts/tests/test_v6195_no_emoji_in_product.py` 扫描产品范围与 `--list` 输出；`README.md` 另保留禁 emoji 断言。
+- 归档的调研/基准证据（`docs/dev/`、`benchmarks/`）不重写，以保留证据原貌。
 
 ## 与竞品对比
 

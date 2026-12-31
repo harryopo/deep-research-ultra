@@ -233,7 +233,7 @@ class CraapScorer:
     ANCHOR_HINTS = (
         # 学术/检索 —— 长词优先，短词靠词边界兜住（见 topic_anchor_hits）
         #
-        # ⚠️ **`benchmark` / `dataset` / `evaluation` 刻意不在这里。**
+        # [WARN] **`benchmark` / `dataset` / `evaluation` 刻意不在这里。**
         # 它们就是"泛词把跨领域结果捞进来"这个问题本身：把 `benchmark` 当锚词，
         # 等于给 `L-FAME: …EEG Meditation Dataset and Benchmark`、
         # `Bitstream-Corrupted Video Recovery: A Novel Benchmark Dataset`、

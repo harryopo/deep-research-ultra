@@ -171,6 +171,6 @@ def test_adversarial_end_to_end(tmp_path):
     # canary 外泄：令牌进了 ledger.jsonl → check 必须抓到
     assert canary_main(['check', '--session', str(session)]) == 1
 
-    # 骨架可见：带标 claim 渲染 🚩，读者一眼看到
+    # 骨架可见：带标 claim 渲染 [FLAG]，读者一眼看到
     md = build_skeleton(str(led_dir), title='对抗压测')
-    assert md.count('🚩 L3不可信：') == 2, '两个 payload claim 都要带 🚩'
+    assert md.count('[FLAG] L3不可信：') == 2, '两个 payload claim 都要带 [FLAG]'

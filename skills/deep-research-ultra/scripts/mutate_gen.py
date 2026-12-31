@@ -128,7 +128,7 @@ def generate(path: Path, cap: int = 12, seed: int = 20261013):
     那样每个文件都会「被抓到」，检测率虚报到 100%。
     被丢弃的数量在返回值里说明，不静默。
 
-    ⚠️ **必须用 `read_bytes().decode()`，不能 `read_text()`。**
+    [WARN] **必须用 `read_bytes().decode()`，不能 `read_text()`。**
     `read_text()` 默认做通用换行转换，把磁盘上的 `\r\n` 变成 `\n`；
     而 AST 的 `col_offset` 是相对**磁盘上那份文本**的字节偏移。
     两者每行差 1，偏移线性错位，最后切到**中文注释里去**

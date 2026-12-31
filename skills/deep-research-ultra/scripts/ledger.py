@@ -1474,7 +1474,7 @@ class ResearchLedger:
             print(f'拒收 {fname}: {reason}{tail}', file=sys.stderr)
         for fname, n in sorted(per_file.items()):
             if n > cap:
-                print(f'⚠️ {fname} 收到 {n} 条 claim，超每维度上限 '
+                print(f'[WARN] {fname} 收到 {n} 条 claim，超每维度上限 '
                       f'{cap} 条：条数本身不进 verified 分子，只会把覆盖率'
                       '分母撑大。挑最硬的 '
                       f'{cap} 条留下（要带逐字引文），其余删除或按子主题拆维度'
@@ -1691,7 +1691,7 @@ class ResearchLedger:
                   '|--------|--------|----------|----------|----------|------|------|']
         for t, s in sorted(st.items()):
             lines.append(f"| {t} | {s['claims']} | {s['verified']} | {s['conflict']} "
-                         f"| {s['independent_sources']} | {s['coverage']} | {'✅' if s['sufficient'] else '⚠️'} |")
+                         f"| {s['independent_sources']} | {s['coverage']} | {'[OK]' if s['sufficient'] else '[WARN]'} |")
         lines.append('')
         for topic in sorted(set(c['topic'] for c in self.claims())):
             lines += [f"## {topic}", '']
@@ -1773,7 +1773,7 @@ def _normalize_raw_after_merge(ledger):
             f.write_text(text, encoding='utf-8')
             n_normalized += 1
     if n_normalized:
-        print(f'📄 raw 规范化：{n_normalized} 个文件去标签写回（原始存 .bak）',
+        print(f'[FILE] raw 规范化：{n_normalized} 个文件去标签写回（原始存 .bak）',
               file=sys.stderr)
 
 

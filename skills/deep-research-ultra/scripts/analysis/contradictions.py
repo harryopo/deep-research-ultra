@@ -177,7 +177,7 @@ def check(got):
         if not ok:
             bad.append(f"{k}: CHANGELOG 记 {want}，实算 {have}")
     if bad:
-        print("❌ 与 CHANGELOG 对不上：")
+        print("[FAIL] 与 CHANGELOG 对不上：")
         for b in bad:
             print("   " + b)
         print("\n   数字变了可能是三件事之一，**别直接改 CHANGELOG**：")
@@ -185,7 +185,7 @@ def check(got):
         print("   ② 报告结论章读的 claim 字段变了 → 同样要重看")
         print("   ③ 本脚本的语料变了 → 先看上面三组常量有没有被动过")
         return 1
-    print(f"✅ {len(EXPECTED)} 个关键数字与 CHANGELOG v6.106 一致"
+    print(f"[OK] {len(EXPECTED)} 个关键数字与 CHANGELOG v6.106 一致"
           f"（容差 ±{TOLERANCE}，只容忍浮点，不容忍结论退化）")
     return 0
 

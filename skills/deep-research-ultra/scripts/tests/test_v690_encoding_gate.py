@@ -34,7 +34,7 @@ import subprocess
 from pathlib import Path
 
 # parents 链：file → tests → scripts → <skill> → skills → <repo root>
-# ⚠️ 我第一版写的是 parents[3]（= skills/），于是 `git ls-files` 在子目录里跑，
+# [WARN] 我第一版写的是 parents[3]（= skills/），于是 `git ls-files` 在子目录里跑，
 # 只列出 skills/** —— 主门那条测试就"扫了子集然后全绿"。
 # 是 test_tracked_file_list_is_real_and_actually_scanned 抓出来的：
 # 关键文件不在列表里。**静默的部分失效比报错更坏。**

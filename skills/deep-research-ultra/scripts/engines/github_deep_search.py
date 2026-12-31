@@ -73,7 +73,7 @@ class GitHubDeepSearchEngine(SearchEngine):
     能力：search, opensource, deep_search, dependency_graph, awesome_mining
     数据量：100M+ 仓库
     API Key：可选（GITHUB_TOKEN，无认证有严格速率限制）
-    国内可用：✅（api.github.com 国内可达）
+    国内可用：[OK]（api.github.com 国内可达）
     速率限制：无认证 10 req/min，有认证 30 req/min（搜索端点）
     功能：分桶搜索 + 多维度组合 + 依赖图挖掘 + awesome 列表挖掘
 
@@ -355,7 +355,7 @@ class GitHubDeepSearchEngine(SearchEngine):
         description = item.get('description', '') or ''
         # 「这条通道没返回这个字段」与「这个仓库 star 是 0」是两件事。
         # 实测：code search 的 items[].repository 是瘦身对象（没有 stargazers_count 等），
-        # 旧写法 .get(..., 0) 把不知道写成了 0 —— app-builder 被报成 ⭐0，真实 586。
+        # 旧写法 .get(..., 0) 把不知道写成了 0 —— app-builder 被报成 [STAR]0，真实 586。
         # 所以这些字段一律取「缺失即 None」，None 的字段不进标题、不进摘要、不进 raw。
         stars = item.get('stargazers_count')
         forks = item.get('forks_count')
@@ -397,7 +397,7 @@ class GitHubDeepSearchEngine(SearchEngine):
                 content_parts.append(
                     f"[Updated] {updated_at}（元数据更新时间，不代表有提交）")
         if archived:
-            content_parts.append("[Archived] ⚠️ 此仓库已归档")
+            content_parts.append("[Archived] [WARN] 此仓库已归档")
         content = '\n'.join(content_parts)
 
         raw = {
@@ -422,7 +422,7 @@ class GitHubDeepSearchEngine(SearchEngine):
             raw['metadata_missing'] = True
 
         return SearchResult(
-            title=f"{full_name} (⭐{stars})" if stars is not None else full_name,
+            title=f"{full_name} ([STAR]{stars})" if stars is not None else full_name,
             url=html_url,
             content=content,
             source='github-deep-search',
@@ -677,7 +677,7 @@ class GitHubCodeSearchEngine(SearchEngine):
             file_path = item.get('path', '')
             html_url = item.get('html_url', '')
             # 实测（gh api search/code）items[].repository 是瘦身对象：有 stargazers_url，
-            # 没有 stargazers_count。旧写法 .get(..., 0) 把"不知道"写成 ⭐0 并一路进报告。
+            # 没有 stargazers_count。旧写法 .get(..., 0) 把"不知道"写成 [STAR]0 并一路进报告。
             stars = repo.get('stargazers_count')
             raw = {
                 'full_name': full_name,

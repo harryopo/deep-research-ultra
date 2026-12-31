@@ -501,7 +501,7 @@ class RunState:
 
     def summary_line(self) -> str:
         s = self.summary()
-        head = (f'🗂 run {s["run_id"]} · {s["status"]}'
+        head = (f'[FILES] run {s["run_id"]} · {s["status"]}'
                 f'{("｜" + s["stop_reason_label"] + "：" + s["stop_detail"]) if s["stop_reason"] else ""}')
         return (f'{head} · 查询 {s["queries_issued"]}（尝试 {s["attempts_total"]}）'
                 f'｜结果 {s["results_collected"]}'

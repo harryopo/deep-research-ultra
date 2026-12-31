@@ -155,7 +155,7 @@ def main(argv=None):
             for l in bad[:6]:
                 print("  + " + l[:120])
             return 1
-        print("cli-reference.md 参数总表与 --help 一致 ✓")
+        print("cli-reference.md 参数总表与 --help 一致 [OK]")
         return 0
     if doc.strip() == want.strip():
         print("无需改动：参数总表已是最新。")

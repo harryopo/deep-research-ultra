@@ -42,7 +42,7 @@ class Crawl4aiEngine(SearchEngine):
 
     能力：extract / crawl
     需要：Docker 部署 Crawl4AI 容器（默认端口 11235）
-    国内可用：✅（本地部署，无网络限制）
+    国内可用：[OK]（本地部署，无网络限制）
     优先级：P200（作为 curl_cffi 的 JS 渲染 fallback）
 
     环境变量：

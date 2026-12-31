@@ -147,7 +147,7 @@ def build_registry():
         try:
             registry.register(cls())
         except Exception as e:
-            print(f"⚠️ 引擎 {cls.__name__} 注册失败: {e}", file=sys.stderr)
+            print(f"[WARN] 引擎 {cls.__name__} 注册失败: {e}", file=sys.stderr)
     return registry
 
 
@@ -167,7 +167,7 @@ def cmd_mcp_check(registry):
     mcp_engines = [e for e in registry.get_by_layer(1, only_available=False)
                    if engine_kind(e) == 'mcp']
     if not mcp_engines:
-        print("⚠️ 未注册任何 MCP 引擎")
+        print("[WARN] 未注册任何 MCP 引擎")
         return
 
     available_count = 0
@@ -177,29 +177,29 @@ def cmd_mcp_check(registry):
             missing = [k for k in m.config_keys if not os.environ.get(k)]
             reason = f"缺少环境变量: {', '.join(missing)}" if missing \
                 else "配置文件里没有这个 server，或 command 不可执行"
-            print(f"  ❌ 未配置    {m.name:<20} {reason}")
+            print(f"  [FAIL] 未配置    {m.name:<20} {reason}")
             continue
         client = getattr(engine, '_client', None)
         tools = client.list_tools(timeout=MCP_PROBE_BUDGET) if client else []
         if tools:
             available_count += 1
-            print(f"  ✅ 已连接    {m.name:<20} {len(tools)} 个工具")
+            print(f"  [OK] 已连接    {m.name:<20} {len(tools)} 个工具")
         else:
             reason = str(getattr(client, 'last_error', '') or '握手无响应')
-            print(f"  ❌ 连不上    {m.name:<20} {reason}")
+            print(f"  [FAIL] 连不上    {m.name:<20} {reason}")
 
     print()
     print(f"总计: {available_count}/{len(mcp_engines)} 个 MCP 真连得通")
 
     if available_count == 0:
         print()
-        print("💡 建议运行一键配置脚本（免费 MCP）：")
+        print("[HINT] 建议运行一键配置脚本（免费 MCP）：")
         print("   bash scripts/setup-mcp.sh --core")
         print("   无 bash/Windows：python scripts/mcp_config_writer.py --out ./.mcp.json 逐条注册（§13.1）")
         print("   首次跑要下载包，配好后先 --mcp-check 预热再 --probe")
     elif available_count < len(mcp_engines):
         print()
-        print("💡 如需解锁全部 MCP，运行：")
+        print("[HINT] 如需解锁全部 MCP，运行：")
         print("   bash scripts/setup-mcp.sh --all")
         print("   无 bash/Windows：python scripts/mcp_config_writer.py --out ./.mcp.json 逐条注册（§13.1）")
 
@@ -214,7 +214,7 @@ def cmd_env_check(args):
 
     profile = getattr(args, 'env_profile', 'full')
     if profile not in PROFILES:
-        print(f"❌ 未知 profile: {profile}（可选: {', '.join(PROFILES)}）", file=sys.stderr)
+        print(f"[FAIL] 未知 profile: {profile}（可选: {', '.join(PROFILES)}）", file=sys.stderr)
         sys.exit(2)
 
     include_net = not getattr(args, 'no_net', False)
@@ -226,7 +226,7 @@ def cmd_env_check(args):
 
     if not report.ready:
         print()
-        print("💡 尚未就绪：请先完成上述缺失项配置，再重跑 --env-check 验证通过后开始调研。")
+        print("[HINT] 尚未就绪：请先完成上述缺失项配置，再重跑 --env-check 验证通过后开始调研。")
         sys.exit(1)
     sys.exit(0)
 
@@ -254,78 +254,78 @@ def cmd_route(args, registry):
         'definition': '定义解释', 'guide': '操作指南', 'comparison': '对比分析',
     }
     type_label = type_labels.get(decision.query_type, decision.query_type)
-    print(f"📋 查询: {args.query}")
-    print(f"🏷️  类型: {decision.query_type}（{type_label}）")
+    print(f"[PLAN] 查询: {args.query}")
+    print(f"[TAG]  类型: {decision.query_type}（{type_label}）")
     if decision.secondary_types:
         secondary_labels = [type_labels.get(t, t) for t in decision.secondary_types]
         print(f"     次要类型: {', '.join(secondary_labels)}")
-    print(f"📊 置信度: {decision.confidence:.0%}")
-    print(f"⏰ 时间敏感度: {decision.time_sensitivity}")
-    print(f"🏛️ 权威性需求: {decision.authority_need}")
+    print(f"[STATS] 置信度: {decision.confidence:.0%}")
+    print(f"[TIME] 时间敏感度: {decision.time_sensitivity}")
+    print(f"[ORG] 权威性需求: {decision.authority_need}")
     print()
 
     # 多语言变体
     if decision.query_variants:
-        print("🌍 多语言查询变体:")
+        print("[GLOBAL] 多语言查询变体:")
         for v in decision.query_variants:
             print(f"   [{v.get('lang', '?')}] {v.get('q', '')}")
         print()
 
     # 推荐引擎链
-    print("🔗 推荐引擎链（按优先级）:")
+    print("[LINK] 推荐引擎链（按优先级）:")
     from probe import agent_invoked
-    # ✅/❌ 只回答"要不要先配 key、配齐了没有"（只看 env，可复现）。
+    # [OK]/[FAIL] 只回答"要不要先配 key、配齐了没有"（只看 env，可复现）。
     # 判据与 --list 共用 v6.16.2 定下的那条：拿 is_available() 的实时探测打这个标记，
-    # 会把"此刻探测超时"印成 ❌，Lead 读成"这源坏了"就从 --sources 里划掉
+    # 会把"此刻探测超时"印成 [FAIL]，Lead 读成"这源坏了"就从 --sources 里划掉
     configured_names = {e.get_name() for e in registry.get_configured()}
     # skill 封装与宿主内置的 is_available() 恒 True，但脚本层 search() 恒返 None：
-    # 光看可用性会给它们打 ✅，照建议命令跑就是白跑一路（实测 oss-finder 排第一）。
+    # 光看可用性会给它们打 [OK]，照建议命令跑就是白跑一路（实测 oss-finder 排第一）。
     agent_only = {e.get_name() for e in registry.get_all() if agent_invoked(e)}
     for i, eng_name in enumerate(decision.engine_chain, 1):
         if eng_name in agent_only:
-            status = "🤖"
+            status = "[AGENT]"
         else:
-            status = "✅" if eng_name in configured_names else "❌"
+            status = "[OK]" if eng_name in configured_names else "[FAIL]"
         engine = registry.get(eng_name)
         desc = engine.metadata.description[:50] if engine else "(未注册)"
         print(f"   {i}. {status} {eng_name:<20} {desc}")
     if agent_only & set(decision.engine_chain):
-        print("   🤖 ＝数据只有 Agent 亲自调用对应工具才拿得到，"
+        print("   [AGENT] ＝数据只有 Agent 亲自调用对应工具才拿得到，"
               "research.py（脚本层）跑它必返 0 条")
-    print("   ℹ️  ✅/❌ ＝配置就绪与否，不代表此刻出得出数据；后者用 --probe 实测")
+    print("   ℹ  [OK]/[FAIL] ＝配置就绪与否，不代表此刻出得出数据；后者用 --probe 实测")
     print()
 
     # 断路器过滤后的可用引擎链
     filtered = router.filter_engines_by_breaker(decision.engine_chain)
     removed = set(decision.engine_chain) - set(filtered)
     if removed:
-        print(f"⚡ 断路器过滤: {', '.join(removed)}（暂时不可用，已跳过）")
+        print(f"[BREAKER] 断路器过滤: {', '.join(removed)}（暂时不可用，已跳过）")
         print()
 
     # 路由推理
     if decision.reasoning:
-        print("📝 路由推理:")
+        print("[NOTE] 路由推理:")
         print(f"   {decision.reasoning}")
         print()
 
     runnable = [n for n in filtered if n not in agent_only and n in configured_names]
-    print("💡 使用以下命令执行调研:")
+    print("[HINT] 使用以下命令执行调研:")
     if runnable:
         print(f"   python research.py \"{args.query}\" --sources {','.join(runnable[:5])}")
     else:
-        print("   （没有可写进 --sources 的引擎：先按上面的 ❌ 把配置补齐，再重跑 --route）")
+        print("   （没有可写进 --sources 的引擎：先按上面的 [FAIL] 把配置补齐，再重跑 --route）")
     print(f"   或直接运行（自动路由）:")
     print(f"   python research.py \"{args.query}\" --auto-route")
     dropped = sorted(agent_only & set(filtered))
     if dropped:
-        print(f"   🤖 {', '.join(dropped)} 不写进 --sources：脚本层取不到，"
+        print(f"   [AGENT] {', '.join(dropped)} 不写进 --sources：脚本层取不到，"
               f"要由 Lead/子 Agent 直接调用对应 skill 或内置工具")
-    # 同一条回执不能自相矛盾：上面刚给某个引擎打了 ❌（配置没就绪），
+    # 同一条回执不能自相矛盾：上面刚给某个引擎打了 [FAIL]（配置没就绪），
     # 下面就不能再把它写进建议命令——实测 --route "什么是 RAG" 就是这样把 tavily
     # 推荐给没配 TAVILY_API_KEY 的人，照抄的人第一步就打在一条死通道上。
     unconfigured = sorted(set(filtered) - configured_names - agent_only)
     if unconfigured:
-        print(f"   ⛔ {', '.join(unconfigured)} 未写进 --sources：配置没就绪（见上面的 ❌），"
+        print(f"   [ERROR] {', '.join(unconfigured)} 未写进 --sources：配置没就绪（见上面的 [FAIL]），"
               f"缺的变量 --probe 会按引擎逐条打印去哪申请")
 
 
@@ -354,7 +354,7 @@ def cmd_list(registry):
         print(f"┌─ {layer_names[layer]}")
         for engine in engines:
             m = engine.metadata
-            status = "✅" if engine.is_configured() else "❌"
+            status = "[OK]" if engine.is_configured() else "[FAIL]"
             caps = ", ".join(m.capabilities) if m.capabilities else "-"
             config_hint = ""
             if m.requires_config:
@@ -390,9 +390,9 @@ def cmd_list(registry):
     print(f"  全量分层      {_fmt(all_layers)}")
     print(f"  配置就绪分层  {_fmt(layers)}")
     print()
-    print("ℹ️  ✅ ＝配置就绪（免配置，或所需 key 已给），与本机能连上吗无关；"
+    print("ℹ  [OK] ＝配置就绪（免配置，或所需 key 已给），与本机能连上吗无关；"
           "某源此刻出不出数据请用 --probe 实测")
-    print("ℹ️  两行分层口径不同：「全量」＝注册表里有的（与 SKILL.md §四 结构图同源），"
+    print("ℹ  两行分层口径不同：「全量」＝注册表里有的（与 SKILL.md §四 结构图同源），"
           "「配置就绪」＝此刻不需要额外配置就能调用的")
 
 
@@ -444,14 +444,14 @@ def filter_by_relevance(results, min_relevance: float, target_count: int,
 def _cmd_theme_preflight(registry, args):
     """主题级预演：拿 Lead 派给子 Agent 的实际查询词逐条打一次。
 
-    --probe 用的是登记死的通用词，它 ✅ 只说明引擎今天活着。实测探针 ✅ 的
+    --probe 用的是登记死的通用词，它 [OK] 只说明引擎今天活着。实测探针 [OK] 的
     arxiv-fulltext 对每一条真实查询都 HTTP 406 —— 于是"指定引擎没结果"被读成
     "这个主题没资料"。本命令在派单前先量一次到得到数据吗，并拒绝把 0 命中当结论。
     """
     from probe import THEME_USABLE, format_theme_rows, theme_probe
 
     if not args.sources:
-        print("❌ 主题预演必须配 --sources：它按实际查询词逐条打真请求，"
+        print("[FAIL] 主题预演必须配 --sources：它按实际查询词逐条打真请求，"
               "不限引擎范围＝全部源×全部词，白烧额度", file=sys.stderr)
         print('   用法：research.py --probe --sources arxiv-fulltext,github-code-search '
               '--theme-query "本维度要用的查询词"（可重复给多条）', file=sys.stderr)
@@ -459,7 +459,7 @@ def _cmd_theme_preflight(registry, args):
 
     queries = [q.strip() for q in args.theme_query if q and q.strip()]
     if not queries:
-        print("❌ --theme-query 给了空值：要预演的是 Lead 真正要派出去的那句查询",
+        print("[FAIL] --theme-query 给了空值：要预演的是 Lead 真正要派出去的那句查询",
               file=sys.stderr)
         sys.exit(2)
 
@@ -467,7 +467,7 @@ def _cmd_theme_preflight(registry, args):
     engines = [e for e in registry.get_all() if e.get_name() in wanted]
     unknown = sorted(wanted - {e.get_name() for e in engines})
     if unknown:
-        print(f"❌ --sources 里有引擎不存在：{', '.join(unknown)}"
+        print(f"[FAIL] --sources 里有引擎不存在：{', '.join(unknown)}"
               f"（--list 看可用引擎名；少跑一个源会被读成\"本主题到不了\"）", file=sys.stderr)
         sys.exit(2)
 
@@ -481,10 +481,10 @@ def _cmd_theme_preflight(registry, args):
     usable = [r for r in rows if r['verdict'] == THEME_USABLE]
     print("-" * 72)
     if usable:
-        print(f"✅ 可派单：{len(usable)}/{len(rows)} 个引擎对本主题到得了数据"
+        print(f"[OK] 可派单：{len(usable)}/{len(rows)} 个引擎对本主题到得了数据"
               f"（{'、'.join(r['engine'] for r in usable)}）")
         return
-    print("⛔ 没有任何引擎对本主题到得了数据 —— 这不等于主题没资料：")
+    print("[ERROR] 没有任何引擎对本主题到得了数据 —— 这不等于主题没资料：")
     print("   · 先换查询词形态（整句长查询拆成 2-3 个短词组／分类式查询）重跑预演")
     print("   · 或补同层替代源（--list --caps academic,fulltext 看候选）")
     print("   · 仍要开跑时：报告里写明本主题仅由哪几个源支撑，0 命中不得写成\"无相关文献\"")
@@ -494,7 +494,7 @@ def _cmd_theme_preflight(registry, args):
 def cmd_probe(registry, args):
     """引擎功能自检 + 环境充分性硬门（Phase 0）。
 
-    --list 的 ✅ 只代表配置就绪；本命令才代表"这个引擎今天真的能用"。
+    --list 的 [OK] 只代表配置就绪；本命令才代表"这个引擎今天真的能用"。
     环境不足时退出码非 0（3）——Lead 看到 0 就会直接进 Phase 1 开跑。
     """
     import time
@@ -521,8 +521,8 @@ def cmd_probe(registry, args):
     print(f"Deep Research Ultra v{skill_version()} — 引擎功能自检（{scope}）")
     print("=" * 72)
 
-    marks = {STATUS_OK: '✅', STATUS_EMPTY: '⚠️', STATUS_FAILED: '❌',
-             STATUS_SKIPPED: '⏭ ', STATUS_AGENT_ONLY: '🤖'}
+    marks = {STATUS_OK: '[OK]', STATUS_EMPTY: '[WARN]', STATUS_FAILED: '[FAIL]',
+             STATUS_SKIPPED: '[SKIP] ', STATUS_AGENT_ONLY: '[AGENT]'}
     reports = []
     # 同族引擎之间让一拍：共用同一个上游时背靠背连发会互相限流，而限流的表现
     # （429）在回执里很像"这个源没配好"——自检制造它本该检测的故障（体检 P1-11 实测：
@@ -551,7 +551,7 @@ def cmd_probe(registry, args):
     print("-" * 72)
     print(f"功能正常 {counts.get(STATUS_OK, 0)} ｜ 0 结果 {counts.get(STATUS_EMPTY, 0)} ｜ "
           f"不可用 {counts.get(STATUS_FAILED, 0)} ｜ 跳过 {counts.get(STATUS_SKIPPED, 0)}"
-          f" ｜ 🤖 需 Agent 调用 {counts.get(STATUS_AGENT_ONLY, 0)}")
+          f" ｜ [AGENT] 需 Agent 调用 {counts.get(STATUS_AGENT_ONLY, 0)}")
 
     # v6.158.25：Agent 侧引擎（skill 封装 / 宿主内置）也要在启动前查一遍「装没装」。
     # 旧版 --probe 只列脚本层能探的那批，--plan-only 又把被摘掉的 skill 引擎统称
@@ -562,13 +562,13 @@ def cmd_probe(registry, args):
     _inv = agent_engine_inventory(registry.get_all())
     if _inv:
         print("-" * 72)
-        print("🤖 Agent 侧引擎（脚本层探不到；这里只查「装没装」，不等于「今天能出数据」）：")
+        print("[AGENT] Agent 侧引擎（脚本层探不到；这里只查「装没装」，不等于「今天能出数据」）：")
         for _row in _inv:
             if _row['kind'] == 'skill':
-                _mark = '✅' if _row['installed'] else '❌'
+                _mark = '[OK]' if _row['installed'] else '[FAIL]'
                 print(f"  {_mark} {_row['engine']:<16} {_row['note']}")
             else:
-                print(f"  🤖 {_row['engine']:<16} {_row['note']}")
+                print(f"  [AGENT] {_row['engine']:<16} {_row['note']}")
     _inv_names = {r['engine'] for r in _inv}
     _probeable_names = {e.get_name() for e in probeable_engines(registry.get_all())}
     for _e in registry.get_all():
@@ -577,50 +577,50 @@ def cmd_probe(registry, args):
         _miss = missing_required_config(_e.metadata)
         _why = (f"未配置：缺 {'、'.join(_miss)}" if _miss
                 else '未进探针（非搜索类或未登记探针）')
-        print(f"  ⏭  {_e.get_name():<16} {_why}")
+        print(f"  [SKIP]  {_e.get_name():<16} {_why}")
     judged = [r for r in reports
               if r['status'] not in (STATUS_AGENT_ONLY, STATUS_SKIPPED)]
     if not counts.get(STATUS_OK) and not judged:
         # --sources 只点了脚本层取不到数据的引擎：这是"看不见"，不是"坏了"。
         # 判成 rc=1「不要开始调研」会把一轮正常调研拦停在假红上（实测）。
-        print("🤖 这一轮点的引擎都得由 Agent 亲自调工具才有数据，脚本层探不了它们。")
+        print("[AGENT] 这一轮点的引擎都得由 Agent 亲自调工具才有数据，脚本层探不了它们。")
         print("   别据此说引擎坏了，也别用 --probe 判它们；要探的是脚本层那批源。")
         return
     if not counts.get(STATUS_OK):
-        print("❌ 没有任何引擎通过功能自检 —— 不要开始调研，先按上面的缺项修环境", file=sys.stderr)
+        print("[FAIL] 没有任何引擎通过功能自检 —— 不要开始调研，先按上面的缺项修环境", file=sys.stderr)
         sys.exit(1)
 
     gate = source_gate(reports)
     if scoped:
-        print("ℹ️  局部自检（--sources 指定了引擎范围）：只验证这几个引擎出不出数据，"
+        print("ℹ  局部自检（--sources 指定了引擎范围）：只验证这几个引擎出不出数据，"
               "不判定全局环境充分性")
         for line in gate['guidance']:
             print(f"  · {line}")
         return
 
     print("-" * 72)
-    print(f"🚦 环境闸门：真出数据 {len(gate['available'])} 个"
+    print(f"[STATUS] 环境闸门：真出数据 {len(gate['available'])} 个"
           f" ｜ 覆盖层 {gate['layers']}"
           f" ｜ 一手通道 {gate['primary_channels'] or '无'}")
     if gate['ok']:
-        print("✅ 环境可开工")
+        print("[OK] 环境可开工")
         if gate['guidance']:
-            print(f"⚠️ 有 {len(gate['guidance'])} 个源没配好。先与用户确认"
+            print(f"[WARN] 有 {len(gate['guidance'])} 个源没配好。先与用户确认"
                   f"「现在配 / 就这样开跑」，不要默认降级：")
             for line in gate['guidance']:
                 print(f"  · {line}")
         return
 
     if getattr(args, 'allow_degraded', False):
-        print(f"⚠️ 环境不足 —— 已按 --allow-degraded 放行：{'；'.join(gate['blockers'])}")
+        print(f"[WARN] 环境不足 —— 已按 --allow-degraded 放行：{'；'.join(gate['blockers'])}")
         print("   报告里必须写明数据源受限，未验证的结论不得当作定论")
         return
 
-    print("⛔ 环境不足 —— 停下，先配置再调研：")
+    print("[ERROR] 环境不足 —— 停下，先配置再调研：")
     for b in gate['blockers']:
         print(f"   · {b}")
     if gate['guidance']:
-        print("📋 怎么配（配好后重跑 --probe，直到闸门放行）：")
+        print("[PLAN] 怎么配（配好后重跑 --probe，直到闸门放行）：")
         for line in gate['guidance']:
             print(f"   - {line}")
     print("→ 把这些缺项转述给用户，等他配好环境再开跑（退出码 3）；"
@@ -700,13 +700,13 @@ def cmd_plan_only(args, registry):
     _cfg -= {e.get_name() for e in registry.get_all() if _agent_invoked(e)}
     dropped, emptied = prune_unconfigured_sources(plan, _cfg)
     if dropped:
-        print(f"   ⛔ 计划里已摘掉 {len(dropped)} 个脚本侧不能直接派发的数据源："
+        print(f"   [ERROR] 计划里已摘掉 {len(dropped)} 个脚本侧不能直接派发的数据源："
               f"{', '.join(dropped)}（脚本派单 ≠ Agent 亲自调，原因逐条看）",
               file=sys.stderr)
         for _ln in _explain_dropped(registry, dropped):
             print(_ln, file=sys.stderr)
     if emptied:
-        print(f"   ⚠️ 摘完之后没有数据源剩下的子问题：{', '.join(emptied)}——"
+        print(f"   [WARN] 摘完之后没有数据源剩下的子问题：{', '.join(emptied)}——"
               f"派单前先给它们改配引擎或补 key，别空着派出去", file=sys.stderr)
 
     # 构建 IssueTree 对象以便验证和可视化
@@ -753,7 +753,7 @@ def cmd_plan_only(args, registry):
     print("─" * 60)
     print("MECE 验证：")
     print("─" * 60)
-    print(f"  是否满足 MECE: {'✅ 是' if validation.get('is_mece') else '⚠️ 否'}")
+    print(f"  是否满足 MECE: {'[OK] 是' if validation.get('is_mece') else '[WARN] 否'}")
     print(f"  重叠度评分: {validation.get('overlap_score', 0):.2f}")
     print(f"  覆盖度评分: {validation.get('coverage_score', 0):.2f}")
     print(f"  总问题数: {validation.get('total_questions', 0)}")
@@ -784,7 +784,7 @@ def cmd_plan_only(args, registry):
     effort = DEPTH_TO_EFFORT[preset_key]
     breadth = args.breadth or EFFORT_BREADTH.get(effort, 4)
     print("─" * 60)
-    print("📋 待确认清单（计划确认门）：")
+    print("[PLAN] 待确认清单（计划确认门）：")
     print("─" * 60)
     print(f"  建议 effort: {effort}{'（--effort 指定）' if args.effort else f'（{args.depth} 深度）'}")
     print(f"  建议 breadth（并行子主题数）: {breadth} ｜ 分波派发：每波 ≤{WAVE_MAX}，"
@@ -815,7 +815,7 @@ def cmd_plan_only(args, registry):
             for f in leaf.query_facets:
                 print(f"       [{f['facet']}] {f['query']}"
                       f"  （治：{f['cures']}）")
-            print(f"       📋 可执行命令（Lead 复制到派单任务书，子 Agent 逐条执行）：")
+            print(f"       [PLAN] 可执行命令（Lead 复制到派单任务书，子 Agent 逐条执行）：")
             for f in leaf.query_facets:
                 engs = 'duckduckgo,baidu-serp'  # 默认推荐引擎；Lead 按维度替换
                 print(f'       python "${{SKILL_DIR}}/scripts/research.py" "{f["query"]}"'
@@ -825,7 +825,7 @@ def cmd_plan_only(args, registry):
                       f' --source-query "baidu-serp={f["query"]}"')
     if plan.dropped_dimensions:
         # 丢弃告警原先只在 stderr：Lead 只看 stdout（或 `| tail`）就会以为维度齐了
-        print(f"  ⚠️ 被档位上限丢弃的维度（{len(plan.dropped_dimensions)} 个）："
+        print(f"  [WARN] 被档位上限丢弃的维度（{len(plan.dropped_dimensions)} 个）："
               f"{'、'.join(plan.dropped_dimensions)} —— 需要它们就提高 --effort/--depth")
     print("  提示: 可增删子问题、调整 --depth/--effort/--breadth/--perspectives，批准后再执行搜索。")
 
@@ -836,13 +836,13 @@ def cmd_plan_only(args, registry):
         _sc = _disc.discover(plan)
         _props = _sc.get('proposals') or []
         if _props:
-            print(f"🧭 盲区扫描（清单内 {len(_props)} 个面没问过，要查就加进计划）：")
+            print(f"[ROUTE] 盲区扫描（清单内 {len(_props)} 个面没问过，要查就加进计划）：")
             for _p in _props:
                 print(f"   · {_p['question']}  （查：{_p['query']}）")
         else:
-            print("🧭 盲区扫描：清单八项都有着落")
+            print("[ROUTE] 盲区扫描：清单八项都有着落")
     except Exception as _exc:
-        print(f"   ⚠️ 盲区扫描跳过：{type(_exc).__name__}: {_exc}")
+        print(f"   [WARN] 盲区扫描跳过：{type(_exc).__name__}: {_exc}")
 
     # 保存计划（v6.62：先补父目录，--plan-only -o 到不存在的目录不再崩）
     if args.output:
@@ -850,7 +850,7 @@ def cmd_plan_only(args, registry):
         if p.parent and not p.parent.exists():
             p.parent.mkdir(parents=True, exist_ok=True)
         plan.save(args.output)
-        print(f"💾 计划已保存到: {args.output}")
+        print(f"[PACKAGE] 计划已保存到: {args.output}")
 
     # v6.128（X-D18 派单命令自动化）：导出每个子问题的 facets 命令清单为 JSON
     if getattr(args, 'export_commands', False):
@@ -864,7 +864,7 @@ def cmd_plan_only(args, registry):
                     # 跑题（完整主题+完整维度名+后缀），精炼形态 ≤25 字命中正常
                     if len(f['query']) > 28:
                         long_warned += 1
-                        print(f"⚠️ 查询词过长（{len(f['query'])} 字 > 28）："
+                        print(f"[WARN] 查询词过长（{len(f['query'])} 字 > 28）："
                               f"{f['query'][:40]}…——搜索引擎可能关键词稀释跑题"
                               f"（R6 实证），建议 Lead 精炼为 ≤25 字核心词后再派单",
                               file=sys.stderr)
@@ -889,9 +889,9 @@ def cmd_plan_only(args, registry):
         cmds_path = out_path.parent / 'plan_commands.json'
         _write_out(json.dumps(export_cmds, ensure_ascii=False, indent=2),
                    str(cmds_path))
-        print(f"📦 派单命令清单已导出: {cmds_path}")
+        print(f"[DONE] 派单命令清单已导出: {cmds_path}")
         if long_warned:
-            print(f"⚠️ 共 {long_warned} 条查询词超长（已附 refined 机械精炼形态）——"
+            print(f"[WARN] 共 {long_warned} 条查询词超长（已附 refined 机械精炼形态）——"
                   f"语义精炼仍需 Lead 完成（R6/R7 基准实证教训）",
                   file=sys.stderr)
 
@@ -1032,7 +1032,7 @@ def _write_ledger(ledger, results, verification, query, auto_claim: bool = False
                     declared_origin=str(decl))
             written['claims'] += 1
         except Exception as e:
-            print(f"⚠️ 账本写入失败: {e}", file=sys.stderr)
+            print(f"[WARN] 账本写入失败: {e}", file=sys.stderr)
     return written
 
 
@@ -1050,16 +1050,16 @@ def _parse_source_queries(items, lead_query=''):
     lead_fold = ' '.join((lead_query or '').split())
     for it in items or []:
         if '=' not in it:
-            print(f"⚠️ --source-query 写法应为 引擎名=查询词，已忽略：{it!r}",
+            print(f"[WARN] --source-query 写法应为 引擎名=查询词，已忽略：{it!r}",
                   file=sys.stderr)
             continue
         name, q = it.split('=', 1)
         name, q = name.strip(), q.strip()
         if not name or not q:
-            print(f"⚠️ --source-query 引擎名或查询词为空，已忽略：{it!r}", file=sys.stderr)
+            print(f"[WARN] --source-query 引擎名或查询词为空，已忽略：{it!r}", file=sys.stderr)
             continue
         if lead_fold and ' '.join(q.split()) == lead_fold:
-            print(f"ℹ️ --source-query {name} 的查询词与主查询相同，已忽略"
+            print(f"ℹ --source-query {name} 的查询词与主查询相同，已忽略"
                   f"（该引擎直接用主查询；同值条目会让\"只改主查询\"的调整静默失效）",
                   file=sys.stderr)
             continue
@@ -1129,16 +1129,16 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
     if max_rounds <= 0:
         return None
     if ledger is None:
-        print('❌ --drill 需要 --ledger：没有证据账本就判不出缺口'
+        print('[FAIL] --drill 需要 --ledger：没有证据账本就判不出缺口'
               '（不许用 findings_count 假装有判据）', file=sys.stderr)
         raise SystemExit(2)
     if not getattr(args, 'auto_claim', False):
-        print('❌ --drill 需要 --auto-claim：账本里没有 claim 时 B/C 判不出来、'
+        print('[FAIL] --drill 需要 --auto-claim：账本里没有 claim 时 B/C 判不出来、'
               'A 永远关不上，每一轮都会重打同一批发散查询并把"补不动"报成"补过了"。'
               '加上 --auto-claim 再试', file=sys.stderr)
         raise SystemExit(2)
     if plan is None:
-        print('❌ --drill 需要计划（叶子由 plan 给出）：不能与 --no-plan 同用',
+        print('[FAIL] --drill 需要计划（叶子由 plan 给出）：不能与 --no-plan 同用',
               file=sys.stderr)
         raise SystemExit(2)
 
@@ -1182,10 +1182,10 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
     auto_only = bool(snap_before) and all(c.get('auto') for c in snap_before)
     gaps_before = detect_gaps(leaves, snap_before, all_results)
     gaps_now = gaps_before
-    print(f'🕳 缺口清单（A 未探索 / B 单源 / C 矛盾）：{_counts(gaps_before)}'
+    print(f'[NOTE] 缺口清单（A 未探索 / B 单源 / C 矛盾）：{_counts(gaps_before)}'
           f'，共 {len(gaps_before)} 项；上限 {max_rounds} 轮', file=sys.stderr)
     if auto_only:
-        print('   ℹ️ 账本里只有 --auto-claim 自动落的 claim（搜索结果标题，每条天然'
+        print('   ℹ 账本里只有 --auto-claim 自动落的 claim（搜索结果标题，每条天然'
               '一个来源）：B/C 两类判据对它不适用，本轮只补 A 类（叶子无证据落地）。'
               '要让 B/C 生效，得用 ledger.py add-claim 写真正的论断', file=sys.stderr)
 
@@ -1210,7 +1210,7 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
                 if rs is None or rs.should_run(s.engine, s.query, s.facet, s.leaf_id)]
         if not todo:
             stopped = 'budget_stop'
-            print('   ⏸ 运行状态判停：本轮定向查询一条都不许再打', file=sys.stderr)
+            print('   [PAUSE] 运行状态判停：本轮定向查询一条都不许再打', file=sys.stderr)
             break
         print(f'   ▸ 轮 {round_no}：{len(todo)} 条定向查询（'
               + '；'.join(f'{s.gap["kind"].split("_")[0]}→{s.engine}：「{s.query[:28]}」'
@@ -1298,7 +1298,7 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
                 break
             tries_left -= 1
             if backoff:
-                print(f'   ⏳ 轮 {round_no}：{len(failed)} 条没取到数据，退避 {backoff:.0f}s 后'
+                print(f'   [PENDING] 轮 {round_no}：{len(failed)} 条没取到数据，退避 {backoff:.0f}s 后'
                       f'重试（引擎频控冷却，不是"没资料"）', file=sys.stderr)
                 time.sleep(backoff)
             recs = _run_once(failed)
@@ -1311,7 +1311,7 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
         # 下一轮就只能靠猜。取前两条，多了刷屏。
         errs = [rec.error for rec in recs if rec.state == 'unavailable' and rec.error]
         for msg in errs[:2]:
-            print(f'   ⚠️ 定向查询失败原因：{msg}', file=sys.stderr)
+            print(f'   [WARN] 定向查询失败原因：{msg}', file=sys.stderr)
 
         fresh = []
         for s in ran:
@@ -1329,7 +1329,7 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
             verification = verifier.verify(fresh, query=args.query)
             written = _write_ledger(ledger, fresh, verification, args.query,
                                     auto_claim=args.auto_claim)
-            print(f'   📒 增量落盘：{_ledger_summary(written)}', file=sys.stderr)
+            print(f'   [LEDGER] 增量落盘：{_ledger_summary(written)}', file=sys.stderr)
             new_units = int(written.get('claims', 0)) + int(written.get('evidence', 0))
         else:
             new_units = 0
@@ -1340,7 +1340,7 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
         regress = regressions(prev_counts, now_counts)
         prev_counts = now_counts
         if regress:
-            print(f'   ⚠️ 缺口变多了：{"/".join(regress)} 越补越多——判据多半把"补充动作本身"'
+            print(f'   [WARN] 缺口变多了：{"/".join(regress)} 越补越多——判据多半把"补充动作本身"'
                   f'也算成了缺口，这份账要当心读（不是补成功了）', file=sys.stderr)
         stop_now, reason = round_decision(round_no, max_rounds, len(gaps_now),
                                           new_units, len(todo), states=states)
@@ -1371,9 +1371,9 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
             fh.flush()
             os.fsync(fh.fileno())
         os.replace(tmp, target)
-        print(f'   📝 缺口账已落盘：{target}', file=sys.stderr)
+        print(f'   [NOTE] 缺口账已落盘：{target}', file=sys.stderr)
     except Exception as e:
-        print(f'⚠️ gaps.json 写入失败: {e}', file=sys.stderr)
+        print(f'[WARN] gaps.json 写入失败: {e}', file=sys.stderr)
     return res
 
 
@@ -1409,12 +1409,12 @@ def cmd_search(args, registry):
     # 这里必须**报错退出**而不是静默退化成"跑一次主题查询"：静默降级会让人
     # 以为扇出跑过了，实际只搜了一个词，比直接失败更坏。
     if getattr(args, 'auto_facets', False) and getattr(args, 'no_plan', False):
-        print('❌ --auto-facets / --sparse-tasks 需要计划（facet 来自计划的叶子问题），'
+        print('[FAIL] --auto-facets / --sparse-tasks 需要计划（facet 来自计划的叶子问题），'
               '不能与 --no-plan 同用；要么去掉 --no-plan，要么直接跑一次主题查询',
               file=sys.stderr)
         sys.exit(2)
     if getattr(args, 'auto_facets', False) and getattr(args, 'export_commands', False):
-        print('⚠️ --auto-facets 与 --export-commands 同开：前者会真的发请求，'
+        print('[WARN] --auto-facets 与 --export-commands 同开：前者会真的发请求，'
               '后者只是导出命令清单——两者都跑等于同一批查询花两次额度', file=sys.stderr)
     """v4 搜索模式"""
     from cache import LRUCache
@@ -1457,7 +1457,7 @@ def cmd_search(args, registry):
     if not args.no_cache:
         cached = cache.get(cache_key)
         if cached:
-            print(f"✅ 缓存命中（key: {cache_key[:8]}...）", file=sys.stderr)
+            print(f"[OK] 缓存命中（key: {cache_key[:8]}...）", file=sys.stderr)
             # v6.3：缓存命中也落盘（此前直接 return 导致 --ledger 二跑账本为空）
             ledger = None
             if args.ledger:
@@ -1466,7 +1466,7 @@ def cmd_search(args, registry):
                 n = _write_ledger(ledger, cached.get('results', []),
                                   cached.get('verification'), args.query,
                                   auto_claim=args.auto_claim)
-                print(f"📒 落盘（缓存结果）：{_ledger_summary(n)}", file=sys.stderr)
+                print(f"[LEDGER] 落盘（缓存结果）：{_ledger_summary(n)}", file=sys.stderr)
             # v6.81：缓存命中同样要报相关性分布。这条分支直接 return，
             # 漏了它就等于「越常用缓存越看不到这个信号」——而缓存命中恰恰是常见路径。
             _report_relevance_spread(cached.get('results', []), args.min_relevance)
@@ -1501,7 +1501,7 @@ def cmd_search(args, registry):
             region=getattr(args, 'region', '') or '',
             perspectives=_persp,
         )
-        print(f"📋 MECE 计划已生成（{len(plan.issue_tree)} 个子问题）",
+        print(f"[PLAN] MECE 计划已生成（{len(plan.issue_tree)} 个子问题）",
               file=sys.stderr)
 
     # v6.141：运行状态（可选，--run-state）。建在账本**之前**：账本初始化失败属于
@@ -1519,15 +1519,15 @@ def cmd_search(args, registry):
             if rs is not None:
                 rs.finish('fatal_error', f'账本初始化失败：{e}')
             raise
-        print(f"📒 证据账本已初始化: {args.ledger}", file=sys.stderr)
+        print(f"[LEDGER] 证据账本已初始化: {args.ledger}", file=sys.stderr)
 
     # 3. 执行搜索（按降级链）    #    候选集取"配置就绪"而不是"实时探测可用"：后者对每个引擎现发一次网络请求，
     #    探测一失败该源就从链里消失——实测 --sources openalex 两跑之间就这样变成
-    #    "❌ 未找到结果"，把"你的源此刻探测失败"说成了"这个主题没资料"。
+    #    "[FAIL] 未找到结果"，把"你的源此刻探测失败"说成了"这个主题没资料"。
     #    真出不出数据由下面那次 search() 如实报（None→没取到数据，[]→调通但 0 结果）
     chain = registry.get_configured_chain()
     if not chain:
-        print("❌ 没有配置就绪的引擎！请运行 --probe 检查配置", file=sys.stderr)
+        print("[FAIL] 没有配置就绪的引擎！请运行 --probe 检查配置", file=sys.stderr)
         sys.exit(1)
     # v6.108：整条链都在 Layer 3/4 时**明说**这一轮跑的是降级链
     # （dr-016「明确告知用户当前使用降级模式」；此前 --list 里看得见降级链，
@@ -1558,8 +1558,8 @@ def cmd_search(args, registry):
             mapped = [v3_to_v4.get(s, s) for s in source_names]
             chain = [e for e in registry.get_configured_chain() if e.get_name() in mapped]
             if chain:
-                print(f"⚠️ v3 引擎名自动映射到 v4 Layer 4（建议配置 MCP）", file=sys.stderr)
-                print("💡 运行 setup-mcp.sh --core 配置免费 MCP（无 bash/Windows："
+                print(f"[WARN] v3 引擎名自动映射到 v4 Layer 4（建议配置 MCP）", file=sys.stderr)
+                print("[HINT] 运行 setup-mcp.sh --core 配置免费 MCP（无 bash/Windows："
                   "scripts/mcp_config_writer.py 逐条注册，见 SKILL.md §13.1）", file=sys.stderr)
     elif getattr(args, 'auto_route', False):
         # v5.0 智能路由：自动根据查询意图选择引擎链
@@ -1575,7 +1575,7 @@ def cmd_search(args, registry):
                 'docs': '技术文档', 'news': '时效新闻', 'general': '通用搜索',
                 'definition': '定义解释', 'guide': '操作指南', 'comparison': '对比分析',
             }
-            print(f"🧭 智能路由: {decision.query_type}（{type_labels.get(decision.query_type, '')}）"
+            print(f"[ROUTE] 智能路由: {decision.query_type}（{type_labels.get(decision.query_type, '')}）"
                   f" 置信度={decision.confidence:.0%}", file=sys.stderr)
             print(f"   引擎链: {', '.join(decision.engine_chain)}", file=sys.stderr)
             # 过滤出可用引擎
@@ -1584,11 +1584,11 @@ def cmd_search(args, registry):
                 chain = routed_chain
             else:
                 # 路由推荐的引擎都不可用，降级到默认链
-                print(f"⚠️ 路由推荐引擎均不可用，降级到默认降级链", file=sys.stderr)
+                print(f"[WARN] 路由推荐引擎均不可用，降级到默认降级链", file=sys.stderr)
         except ImportError:
-            print(f"⚠️ 智能路由模块未找到（router.py），使用默认降级链", file=sys.stderr)
+            print(f"[WARN] 智能路由模块未找到（router.py），使用默认降级链", file=sys.stderr)
         except Exception as e:
-            print(f"⚠️ 智能路由失败: {e}，使用默认降级链", file=sys.stderr)
+            print(f"[WARN] 智能路由失败: {e}，使用默认降级链", file=sys.stderr)
 
     # v6.158.32：免费月度额度分配——不限次数的源优先；限额免费源只做补充。
     # 用户显式 --sources 点名时尊重他指定的链（不重排、不剔除），但提前告知已耗尽；
@@ -1603,7 +1603,7 @@ def cmd_search(args, registry):
                           if _quota.is_quota_limited(e.get_name())
                           and _quota.is_exhausted(e.get_name())]
             if _exhausted:
-                print(f"⛔ 你点名的这些引擎本月免费额度已用尽，调用会被闸门拦截: "
+                print(f"[ERROR] 你点名的这些引擎本月免费额度已用尽，调用会被闸门拦截: "
                       f"{', '.join(_exhausted)}", file=sys.stderr)
         else:
             _skip_quota = {e.get_name() for e in chain
@@ -1611,11 +1611,11 @@ def cmd_search(args, registry):
                            and _quota.is_exhausted(e.get_name())}
             if _skip_quota:
                 chain = [e for e in chain if e.get_name() not in _skip_quota]
-                print(f"⛔ 本月免费额度已用尽的引擎已跳过: {', '.join(sorted(_skip_quota))}"
+                print(f"[ERROR] 本月免费额度已用尽的引擎已跳过: {', '.join(sorted(_skip_quota))}"
                       f"（python quota_guard.py 查看台账）", file=sys.stderr)
             chain = _quota.prioritize_engines(chain)
             if not chain:
-                print("❌ 本月免费额度已用尽，且没有不限次数的可用引擎；"
+                print("[FAIL] 本月免费额度已用尽，且没有不限次数的可用引擎；"
                       "运行 python quota_guard.py 查看台账", file=sys.stderr)
                 sys.exit(1)
 
@@ -1644,7 +1644,7 @@ def cmd_search(args, registry):
         """续跑时跳过已完成任务；返回 True 表示这条不用打。"""
         if rs is None or rs.should_run(name, q, facet):
             return False
-        print(f'⏭ 跳过已完成任务: {name} · {q}', file=sys.stderr)
+        print(f'[SKIP] 跳过已完成任务: {name} · {q}', file=sys.stderr)
         return True
 
     def _rs_record(name, q, hits: int, ok: bool, facet: str = '') -> bool:
@@ -1666,7 +1666,7 @@ def cmd_search(args, registry):
             from run_state import stop_reason_label
             mid_stop = hit
             rs.save()
-            print(f'⏹ 停止：{stop_reason_label(hit[0])} — {hit[1]}', file=sys.stderr)
+            print(f'[STOP] 停止：{stop_reason_label(hit[0])} — {hit[1]}', file=sys.stderr)
             return True
         return False
 
@@ -1674,7 +1674,7 @@ def cmd_search(args, registry):
     # 收主题查询，看上去"搜过了"，实际换词没生效
     chain_names = {e.get_name() for e in chain}
     for bogus in sorted(set(source_queries) - chain_names):
-        print(f"⚠️ --source-query 点名的引擎 {bogus!r} 不在本次检索链里，"
+        print(f"[WARN] --source-query 点名的引擎 {bogus!r} 不在本次检索链里，"
               f"该查询词不会生效（引擎名对不对？有没有被 --sources 排除？）",
               file=sys.stderr)
 
@@ -1698,10 +1698,10 @@ def cmd_search(args, registry):
         _props = discovery_payload.get('proposals') or []
         if _props:
             _names = '、'.join(p['name'] for p in _props[:4]) + ('…' if len(_props) > 4 else '')
-            print(f"🧭 盲区扫描：清单里还有 {len(_props)} 个面没问过（{_names}）；"
+            print(f"[ROUTE] 盲区扫描：清单里还有 {len(_props)} 个面没问过（{_names}）；"
                   f"要真查它们用 --discovery-apply {len(_props)}", file=sys.stderr)
         else:
-            print("🧭 盲区扫描：清单八项都有着落", file=sys.stderr)
+            print("[ROUTE] 盲区扫描：清单八项都有着落", file=sys.stderr)
         _n_apply = int(getattr(args, 'discovery_apply', 0) or 0)
         if _n_apply > 0 and _props:
             from plan import (SubQuestion, derive_requirements as _dr,
@@ -1720,10 +1720,10 @@ def cmd_search(args, registry):
                 plan.issue_tree.append(_node)
                 _added.append(f"{_p['name']}")
             discovery_payload['applied'] = _added
-            print(f"   ➕ 已并入 {len(_added)} 条盲区子问题：{'、'.join(_added)}",
+            print(f"   [+] 已并入 {len(_added)} 条盲区子问题：{'、'.join(_added)}",
                   file=sys.stderr)
     except Exception as _exc:
-        print(f"   ⚠️ 盲区扫描跳过：{type(_exc).__name__}: {_exc}", file=sys.stderr)
+        print(f"   [WARN] 盲区扫描跳过：{type(_exc).__name__}: {_exc}", file=sys.stderr)
 
     if getattr(args, 'expand_queries', False):
         try:
@@ -1759,17 +1759,17 @@ def cmd_search(args, registry):
                 if not int(getattr(args, 'max_queries', 0) or 0):
                     _leaves = max(1, len(plan.get_all_questions()))
                     args.max_queries = _leaves * 4 + _total
-                    print(f"🔎 查询扩展：+{_total} 条（{_detail}），额度随之上调到 "
+                    print(f"[SEARCH] 查询扩展：+{_total} 条（{_detail}），额度随之上调到 "
                           f"{args.max_queries}（默认 {_leaves * 4} 已被原 facet 占满，"
                           f"不调则扩出来的永远打不到）", file=sys.stderr)
                 else:
-                    print(f"🔎 查询扩展：+{_total} 条（{_detail}）；"
+                    print(f"[SEARCH] 查询扩展：+{_total} 条（{_detail}）；"
                           f"--max-queries 已显式指定，额度不动", file=sys.stderr)
             else:
-                print("🔎 查询扩展：没有可加的变体（词典未覆盖 / 账本无标识符 / "
+                print("[SEARCH] 查询扩展：没有可加的变体（词典未覆盖 / 账本无标识符 / "
                       "主题锚拦下）", file=sys.stderr)
         except Exception as _exc:
-            print(f"   ⚠️ 查询扩展跳过：{type(_exc).__name__}: {_exc}", file=sys.stderr)
+            print(f"   [WARN] 查询扩展跳过：{type(_exc).__name__}: {_exc}", file=sys.stderr)
 
     if getattr(args, 'auto_facets', False):
         from fanout import (build_tasks, coverage_matrix, dedupe, facet_insensitivity,
@@ -1779,20 +1779,20 @@ def cmd_search(args, registry):
             tp = schedule_tasks(plan, engine_names,
                                 max_queries=getattr(args, 'max_queries', 0),
                                 explicit_engines=explicit_sources)
-            print(f"🧮 稀疏任务表：{len(tp.tasks)} 条（保底 {len(tp.guarantee)} / "
+            print(f"[CALC] 稀疏任务表：{len(tp.tasks)} 条（保底 {len(tp.guarantee)} / "
                   f"补缺口 {len(tp.tasks) - len(tp.guarantee)}；"
                   f"叶子 {len(tp.leaves)} × facet × 引擎 全量本可有 {tp.available} 条）"
                   f"｜本次额度 {tp.limit}（默认 {tp.budget}，硬上限 {tp.hard_cap}）",
                   file=sys.stderr)
             if tp.exhausted:
-                print(f"   🧯 已试满上限仍无进展：{len(tp.exhausted)} 项"
+                print(f"   [FIX] 已试满上限仍无进展：{len(tp.exhausted)} 项"
                       f"（例：{tp.exhausted[0]['leaf_id']} {tp.exhausted[0]['facet']} — "
                       f"{tp.exhausted[0]['reason']}）", file=sys.stderr)
         else:
             tp = build_tasks(plan, engine_names,
                              max_queries=getattr(args, 'max_queries', 0),
                              explicit_engines=explicit_sources)
-            print(f"🧭 扇出任务表：{len(tp.tasks)} 条"
+            print(f"[ROUTE] 扇出任务表：{len(tp.tasks)} 条"
                   f"（叶子 {len(tp.leaves)} × 引擎 {len(engine_names)}）"
                   f"｜本次额度 {tp.limit}（默认 {tp.budget}＝叶子数×4，硬上限 {tp.hard_cap}）",
                   file=sys.stderr)
@@ -1801,11 +1801,11 @@ def cmd_search(args, registry):
             print(f"   按查询词语言跳过 {len(tp.skipped_language)} 条跨语言组合"
                   f"（例：{tp.skipped_language[0]['why']}）", file=sys.stderr)
         if tp.cross_language_by_source:
-            print(f"   ⚠️ --sources 点名后仍派 {len(tp.cross_language_by_source)} 条"
+            print(f"   [WARN] --sources 点名后仍派 {len(tp.cross_language_by_source)} 条"
                   f"跨语言组合，这些多半是白花额度"
                   f"（例：{tp.cross_language_by_source[0]['why']}）", file=sys.stderr)
         if tp.truncated:
-            print(f"   ✂️ 额度截断：本计划可跑 {tp.available} 条，按额度 {tp.limit} 只执行前 "
+            print(f"   [CUT] 额度截断：本计划可跑 {tp.available} 条，按额度 {tp.limit} 只执行前 "
                   f"{len(tp.tasks)} 条，剩 {tp.truncated} 条未执行"
                   f"（默认额度 {tp.budget}＝叶子数×4，硬上限 {tp.hard_cap}）",
                   file=sys.stderr)
@@ -1813,7 +1813,7 @@ def cmd_search(args, registry):
         todo = [t for t in tp.tasks
                 if rs is None or rs.should_run(t.engine, t.query, t.facet, t.leaf_id)]
         if len(todo) < len(tp.tasks):
-            print(f"   ⏭ 续跑：{len(tp.tasks) - len(todo)} 条已完成任务不再重打",
+            print(f"   [SKIP] 续跑：{len(tp.tasks) - len(todo)} 条已完成任务不再重打",
                   file=sys.stderr)
 
         engines_by_name = {e.get_name(): e for e in chain}
@@ -1874,7 +1874,7 @@ def cmd_search(args, registry):
         kept, dropped = dedupe(pairs, get_url=lambda p: getattr(p[0], 'url', '') or '',
                                get_title=lambda p: getattr(p[0], 'title', '') or '')
         if dropped:
-            print(f"🧹 扇出去重：URL/标题指纹重复 {len(dropped)} 条已丢弃"
+            print(f"[CLEAN] 扇出去重：URL/标题指纹重复 {len(dropped)} 条已丢弃"
                   f"（同一份内容被多个查询词命中很正常，数成多条就成了假多源）",
                   file=sys.stderr)
         all_results = [p[0] for p in kept]
@@ -1883,7 +1883,7 @@ def cmd_search(args, registry):
         # 否则"三个叶子命中同一批 URL"会被读成"两个叶子没有证据"（真跑踩过）
         merged_leaf_ids = merge_leaf_ids(all_results, [p[0] for p in dropped])
         if merged_leaf_ids:
-            print(f"🧩 叶子归属合并：{merged_leaf_ids} 个重复副本的叶子归属并入保留项"
+            print(f"[PART] 叶子归属合并：{merged_leaf_ids} 个重复副本的叶子归属并入保留项"
                   f"（条数不变，只是别把'搜过但结果重复'读成'没搜'）", file=sys.stderr)
         matrix = coverage_matrix(records, leaves=tp.leaves)
         # facet 敏感性：哪个 (叶子, 引擎) 上不同 facet 拿回同一批 URL。
@@ -1900,7 +1900,7 @@ def cmd_search(args, registry):
         states = {'done': 0, 'empty': 0, 'unavailable': 0, 'skipped': 0}
         for r in records:
             states[r.state] = states.get(r.state, 0) + 1
-        print(f"🗺 覆盖率矩阵（叶子 × facet 命中数，**去重前、按查询计**；空返回/无数据分列）：",
+        print(f"[MATRIX] 覆盖率矩阵（叶子 × facet 命中数，**去重前、按查询计**；空返回/无数据分列）：",
               file=sys.stderr)
         for line in summarize_matrix(matrix, questions=tp.leaf_questions):
             print(line, file=sys.stderr)
@@ -1912,7 +1912,7 @@ def cmd_search(args, registry):
         print(f"   ↳ 去重后唯一结果 {len(all_results)} 条"
               f"（矩阵按查询计，不等于唯一文档数）", file=sys.stderr)
         if insensitive:
-            print(f"   🪞 facet 不敏感：{len(insensitive)} 个(叶子, 引擎)组合上不同 facet 拿到"
+            print(f"   [REFLECT] facet 不敏感：{len(insensitive)} 个(叶子, 引擎)组合上不同 facet 拿到"
                   f"同一批结果 —— 这些查询没换来新信息"
                   f"（例：{insensitive[0]['why']}）", file=sys.stderr)
         fanout_report.update({'matrix': matrix, 'states': states,
@@ -1926,9 +1926,9 @@ def cmd_search(args, registry):
             if not engine.has_capability('search') and name not in explicit_sources:
                 continue
             if not _breaker_ok(name):
-                print(f"⚡ 断路器 OPEN，跳过: {name}", file=sys.stderr)
+                print(f"[BREAKER] 断路器 OPEN，跳过: {name}", file=sys.stderr)
                 continue
-            print(f"🔍 搜索中: {name}...", file=sys.stderr)
+            print(f"[SEARCH] 搜索中: {name}...", file=sys.stderr)
             q = source_queries.get(name) or args.query
             if _rs_skip(name, q, facet=getattr(args, 'facet', '') or ''):
                 continue
@@ -1956,7 +1956,7 @@ def cmd_search(args, registry):
             except Exception as e:
                 _breaker_record(name, False)
                 unavailable.append(name)
-                print(f"⚠️ {name} 搜索失败: {e}", file=sys.stderr)
+                print(f"[WARN] {name} 搜索失败: {e}", file=sys.stderr)
                 stop_now = _rs_record(name, q, 0, ok=False, facet=getattr(args, 'facet', '') or '')
             if stop_now:
                 break
@@ -1967,9 +1967,9 @@ def cmd_search(args, registry):
             if not engine.has_capability('search') and name not in explicit_sources:
                 continue
             if not _breaker_ok(name):
-                print(f"⚡ 断路器 OPEN，跳过: {name}", file=sys.stderr)
+                print(f"[BREAKER] 断路器 OPEN，跳过: {name}", file=sys.stderr)
                 continue
-            print(f"🔍 搜索中: {name}...", file=sys.stderr)
+            print(f"[SEARCH] 搜索中: {name}...", file=sys.stderr)
             q = source_queries.get(name) or args.query
             if _rs_skip(name, q, facet=getattr(args, 'facet', '') or ''):
                 continue
@@ -2004,26 +2004,26 @@ def cmd_search(args, registry):
             except Exception as e:
                 _breaker_record(name, False)
                 unavailable.append(name)
-                print(f"⚠️ {name} 搜索失败: {e}", file=sys.stderr)
+                print(f"[WARN] {name} 搜索失败: {e}", file=sys.stderr)
                 if _rs_record(name, q, 0, ok=False, facet=getattr(args, 'facet', '') or ''):
                     break
 
     # v6.141 W5：域名限定只有声明 domain_filter 的源能兑现。**必须报一次**——
     # 用户给了 --include-domain 却什么也没发生，他会把全网结果当成站内结果读。
     if domain_unsupported:
-        print(f"⚠️ 这些源不支持域名限定（参数对它们无效）: "
+        print(f"[WARN] 这些源不支持域名限定（参数对它们无效）: "
               f"{', '.join(sorted(domain_unsupported))}", file=sys.stderr)
 
     if not all_results:
         # v6.5：如实区分「调通了但 0 结果」与「引擎没取到数据」，
         # 不再把两者的失败统一甩锅成"所有引擎都不可用，请运行 --mcp-check"
-        print("❌ 未找到结果", file=sys.stderr)
+        print("[FAIL] 未找到结果", file=sys.stderr)
         if empty_engines:
-            print(f"⚠️ 已调通但 0 结果: {', '.join(empty_engines)}"
+            print(f"[WARN] 已调通但 0 结果: {', '.join(empty_engines)}"
                   f"（查询词过窄 / 端点契约变更）", file=sys.stderr)
         if unavailable:
-            print(f"❌ 未取到数据: {', '.join(unavailable)}", file=sys.stderr)
-        print("💡 先跑 --probe 看哪些引擎今天真的出得来数据，再调整 --sources 或查询词",
+            print(f"[FAIL] 未取到数据: {', '.join(unavailable)}", file=sys.stderr)
+        print("[HINT] 先跑 --probe 看哪些引擎今天真的出得来数据，再调整 --sources 或查询词",
               file=sys.stderr)
         if rs is not None:
             # 一条都没捞到时，别把上一条预算原因顶掉：预算停的就说预算；
@@ -2042,7 +2042,7 @@ def cmd_search(args, registry):
             print(rs.summary_line(), file=sys.stderr)
         sys.exit(1)
 
-    print(f"📊 找到 {len(all_results)} 条结果（来自 {len(used_engines)} 个引擎）", file=sys.stderr)
+    print(f"[STATS] 找到 {len(all_results)} 条结果（来自 {len(used_engines)} 个引擎）", file=sys.stderr)
 
     # 3d. v6.148 正文补全：**判定之前**先把候选的正文抓回来。
     #     事故实测（2026-12-15「技术转移 政策 中试平台 补贴」）：20 条候选的 content
@@ -2074,7 +2074,7 @@ def cmd_search(args, registry):
                 enabled=True)
             print(_bf_line(_bf), file=sys.stderr)
     except Exception as _e:      # 补全失败不许拖垮整轮调研，但也必须说出来
-        print(f"⚠️ 正文补全失败（判定将只用引擎摘要）: {_e}", file=sys.stderr)
+        print(f"[WARN] 正文补全失败（判定将只用引擎摘要）: {_e}", file=sys.stderr)
 
     # 4. CRAAP 评分：按**各家自己的检索词**判相关性。相关性打分是字面词覆盖，
     #    用中文主题去判英文库的命中必然判成噪声（实测同一篇切题论文 28.0 vs 76.7）
@@ -2083,13 +2083,13 @@ def cmd_search(args, registry):
         try:
             r.craap_score = scorer.score(r, query=rq, enable_llm=args.llm_score)
         except Exception as e:
-            print(f"⚠️ CRAAP 评分失败: {e}", file=sys.stderr)
+            print(f"[WARN] CRAAP 评分失败: {e}", file=sys.stderr)
 
     # 5. 过滤低分
     if args.min_score > 0:
         before = len(all_results)
         all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]
-        print(f"🎯 过滤后: {len(all_results)}/{before} 条（min_score={args.min_score}）", file=sys.stderr)
+        print(f"[TARGET] 过滤后: {len(all_results)}/{before} 条（min_score={args.min_score}）", file=sys.stderr)
 
     # 5b. 相关性过滤（v6.5）：无关结果不得静默混进报告
     #     （实测：中文查询 "向量数据库 开源" 曾带回土地覆盖/图像质量论文，
@@ -2098,10 +2098,10 @@ def cmd_search(args, registry):
         all_results, args.min_relevance, args.limit,
         strict_anchor=getattr(args, 'strict_anchor', False))
     if dropped:
-        print(f"🎯 相关性过滤：丢弃 {dropped} 条（relevance < {args.min_relevance}）",
+        print(f"[TARGET] 相关性过滤：丢弃 {dropped} 条（relevance < {args.min_relevance}）",
               file=sys.stderr)
     elif weak:
-        print(f"⚠️ {weak} 条与查询词几乎无重叠（relevance < {args.min_relevance}），"
+        print(f"[WARN] {weak} 条与查询词几乎无重叠（relevance < {args.min_relevance}），"
               f"因高相关结果不足而保留 —— 结论不得只靠它们，建议换查询词或补 --sources",
               file=sys.stderr)
 
@@ -2126,12 +2126,12 @@ def cmd_search(args, registry):
                 print(line, file=sys.stderr)
             elif query_fidelity.get('n_groups'):
                 bv = query_fidelity.get('by_verdict') or {}
-                print(f"🔬 检索保真：{query_fidelity['n_groups']} 组（引擎×查询）判定 "
+                print(f"[CHECK] 检索保真：{query_fidelity['n_groups']} 组（引擎×查询）判定 "
                       f"ok {bv.get('ok', 0)} / 部分 {bv.get('partial', 0)} / "
                       f"只搜首项 {bv.get('degenerate', 0)} / 判不了 {bv.get('untestable', 0)}",
                       file=sys.stderr)
         except Exception as _exc:
-            print(f'   ⚠️ 检索保真判定跳过：{type(_exc).__name__}: {_exc}', file=sys.stderr)
+            print(f'   [WARN] 检索保真判定跳过：{type(_exc).__name__}: {_exc}', file=sys.stderr)
 
     # 5c-2. v6.105：语言不匹配的诊断（中文查询 × 英文语料 → 判定器判不了）。
     #     工具不自动翻词（playbooks §1.6 已实测否决三条自动取词的路子），
@@ -2178,7 +2178,7 @@ def cmd_search(args, registry):
                     _plan['skipped'].append({'engine': _name, 'why': '断路器 OPEN'})
                     continue
                 _tried += 1
-                print(f'🔧 换通道重打：{_name} ← 原样查询「{args.query}」', file=sys.stderr)
+                print(f'[FIX] 换通道重打：{_name} ← 原样查询「{args.query}」', file=sys.stderr)
                 try:
                     _got = _eng.search(
                         args.query, max_results=args.limit,
@@ -2186,7 +2186,7 @@ def cmd_search(args, registry):
                         time_range=getattr(args, 'time_range', '') or None,
                         **_domain_kwargs(_eng, args, domain_unsupported))
                 except Exception as _exc:
-                    print(f'   ⚠️ {_name} 重打失败: {type(_exc).__name__}: {_exc}',
+                    print(f'   [WARN] {_name} 重打失败: {type(_exc).__name__}: {_exc}',
                           file=sys.stderr)
                     _got = None
                 if _got is None:
@@ -2268,7 +2268,7 @@ def cmd_search(args, registry):
                 'detail': (_judge or {}).get('detail', ''),
             }
         except Exception as _exc:
-            print(f'   ⚠️ 自动换通道跳过：{type(_exc).__name__}: {_exc}', file=sys.stderr)
+            print(f'   [WARN] 自动换通道跳过：{type(_exc).__name__}: {_exc}', file=sys.stderr)
 
     # 5d. v6.83：主题锚词命中情况——**默认只报数不过滤**。详见 _report_anchor_hits。
     _report_anchor_hits(all_results, getattr(args, 'strict_anchor', False))
@@ -2276,7 +2276,7 @@ def cmd_search(args, registry):
     # 6. 交叉验证
     verifier = CrossVerifier()
     verification = verifier.verify(all_results, query=args.query)
-    print(f"✓ 交叉验证: {len(verification.verified_claims)} 已验证, "
+    print(f"[OK] 交叉验证: {len(verification.verified_claims)} 已验证, "
           f"{len(verification.single_source_claims)} 单源, "
           f"{len(verification.contradictions)} 矛盾",
           file=sys.stderr)
@@ -2286,7 +2286,7 @@ def cmd_search(args, registry):
     if ledger:
         written = _write_ledger(ledger, all_results, verification, args.query,
                                 auto_claim=args.auto_claim)
-        print(f"📒 落盘：{_ledger_summary(written)}", file=sys.stderr)
+        print(f"[LEDGER] 落盘：{_ledger_summary(written)}", file=sys.stderr)
 
     # 6.55 v6.142：缺口回填（--drill N，默认 0＝不启用）。
     #     放在归属与反思**之前**：补进来的证据要参与后面的归属计数与反思判据，
@@ -2310,14 +2310,14 @@ def cmd_search(args, registry):
             from attribution import attribute, apply_counts
             attribution = attribute(plan, all_results, args.min_relevance)
             gap_leaves = apply_counts(plan, attribution)
-            print(f'🧭 归属：{attribution.summary_line()}', file=sys.stderr)
+            print(f'[ROUTE] 归属：{attribution.summary_line()}', file=sys.stderr)
             if gap_leaves:
                 print(f'  相关证据仍不足的叶子 {len(gap_leaves)} 个'
                       f'（共 {len(attribution.per_leaf)} 个）：'
                       f'{", ".join(gap_leaves[:5])}', file=sys.stderr)
         except Exception as e:
             # 归属失败不该让整次检索白跑：证据集照出，只是缺口信号退回未知
-            print(f'⚠️ 结果归属失败（缺口信号将不可用）: {e}', file=sys.stderr)
+            print(f'[WARN] 结果归属失败（缺口信号将不可用）: {e}', file=sys.stderr)
 
     # 7. 反思循环（如果 --reflect-rounds > 0；账本已就绪，证据充分性停止生效）
     reflections = []
@@ -2331,7 +2331,7 @@ def cmd_search(args, registry):
             reflections.append(reflection)
             if rs is not None:
                 rs.note_round()
-            print(f"🔄 反思轮 {round_num}: 覆盖率 {reflection.coverage_score:.0%}, "
+            print(f"[RUNNING] 反思轮 {round_num}: 覆盖率 {reflection.coverage_score:.0%}, "
                   f"{'需 Drill-down' if reflection.should_drill_down else '停止: ' + (reflection.stop_reason or '')}",
                   file=sys.stderr)
             if not reflection.should_drill_down:
@@ -2358,7 +2358,7 @@ def cmd_search(args, registry):
             ledger_gaps = len(drill_report.get('still_open') or [])
             gaps_open = ledger_gaps
             if reflect_gaps and reflect_gaps != ledger_gaps:
-                print(f'ℹ️ 两个缺口口径不一致：账本缺口 {ledger_gaps} 项（drill 判据）、'
+                print(f'ℹ 两个缺口口径不一致：账本缺口 {ledger_gaps} 项（drill 判据）、'
                       f'覆盖率缺口 {reflect_gaps} 项（reflect 判据）。收尾结论按账本口径记，'
                       f'两者量的是不同东西——账本问"有没有证据落地"，覆盖率问"够不够多"',
                       file=sys.stderr)
@@ -2398,11 +2398,11 @@ def cmd_search(args, registry):
             out_dir = Path(args.output).parent if args.output else Path('.')
             target = out_dir / 'support_report.md'
             target.write_text(md, encoding='utf-8')
-            print(f'🩺 证据诊断：{support_payload["headline"]} → {target}', file=sys.stderr)
+            print(f'[HEALTH] 证据诊断：{support_payload["headline"]} → {target}', file=sys.stderr)
             for line in support_payload['missing_lines'][:3]:
                 print(f'   · {line}', file=sys.stderr)
         except Exception as exc:              # 诊断失败不该拖垮调研
-            print(f'⚠️ 证据诊断未生成：{type(exc).__name__}: {exc}', file=sys.stderr)
+            print(f'[WARN] 证据诊断未生成：{type(exc).__name__}: {exc}', file=sys.stderr)
 
     output_data = {
         'query': args.query,
@@ -2440,7 +2440,7 @@ def cmd_search(args, registry):
     # 9. 缓存
     if not args.no_cache:
         cache.set(cache_key, output_data)
-        print(f"💾 已缓存（key: {cache_key[:8]}...）", file=sys.stderr)
+        print(f"[PACKAGE] 已缓存（key: {cache_key[:8]}...）", file=sys.stderr)
 
     # v6.0：组装调研元信息（报告头显示）
     options = None
@@ -2598,7 +2598,7 @@ def _report_language_mismatch(results, query: str, fidelity: dict = None) -> dic
 
     if foreign:
         engines = ', '.join(f'{e}({n} 条)' for e, n in out['foreign_corpus'])
-        print(f"🌐 语言不匹配：{engines} 的语料是外文（标题是外文），"
+        print(f"[WEB] 语言不匹配：{engines} 的语料是外文（标题是外文），"
               f"而这次查询是中文 —— 判定器**判不了**（{out['unrated']} 条 unrated，"
               f"不是「不相关」）。", file=sys.stderr)
         print("   实测：中文整句主题发给英文学术库，切题 0/5（references/playbooks.md §1.6）。"
@@ -2619,7 +2619,7 @@ def _report_language_mismatch(results, query: str, fidelity: dict = None) -> dic
         _same_engines = {e for e, _ in out['same_script_corpus']}
         _degenerate_here = (bool(_deg_engines) and bool(_deg_engines & _same_engines))
         if _degenerate_here:
-            print(f"🔍 相关性判不了：{engines} 的语料是中文，却一个查询词都没命中 —— "
+            print(f"[SEARCH] 相关性判不了：{engines} 的语料是中文，却一个查询词都没命中 —— "
                   f"但**这次不是词的问题**：检索保真那一段已经认定这一发只搜了首项。"
                   f"换通道（--sources bing-academic）重打，而不是换说法。",
                   file=sys.stderr)
@@ -2627,13 +2627,13 @@ def _report_language_mismatch(results, query: str, fidelity: dict = None) -> dic
                  for e, _ in out['same_script_corpus']):
             # 第三个病因（v6.145）：库是论文/期刊，问句要的是政策原文与地方文件。
             out['source_choice'] = True
-            print(f"🎯 源选错了：{engines} 的语料是**论文/期刊**，"
+            print(f"[TARGET] 源选错了：{engines} 的语料是**论文/期刊**，"
                   f"而这类问句要的是政策原文与地方文件 —— 库里本来就没有，"
                   f"不是词的问题。换源重打：--sources bing-academic（直出 gov.cn 落地页）"
                   f"或 --sources baidu-serp；只有确实要论文时才留在学术库。",
                   file=sys.stderr)
         else:
-            print(f"🔍 查询词太窄：{engines} 的语料是中文（或看不出语种），"
+            print(f"[SEARCH] 查询词太窄：{engines} 的语料是中文（或看不出语种），"
                   f"却一个查询词都没命中（unrated）—— 换更具体的说法，或补 --sources。",
                   file=sys.stderr)
     return out
@@ -2681,7 +2681,7 @@ def _degrade_notice(chain) -> str:
     if not known or len(known) != len(layers) or min(known) < 3:
         return ''
     names = ', '.join(sorted(_name(e) for e in engines))
-    return (f"⚠️ 本轮用的是**降级链**（Layer {min(known)}+：{names}）—— "
+    return (f"[WARN] 本轮用的是**降级链**（Layer {min(known)}+：{names}）—— "
             "MCP / 学术直连层没就绪，覆盖面比配好 MCP 时窄；"
             "想要那部分资料就跑 setup-mcp.sh --core"
             "（无 bash/Windows：scripts/mcp_config_writer.py 逐条注册，见 SKILL.md §13.1）。")
@@ -2705,16 +2705,16 @@ def _report_relevance_spread(results, threshold) -> None:
                   if isinstance(v, (int, float)))
     if rels:
         mid = rels[len(rels) // 2]
-        print(f"📐 相关性分布（留下的 {len(rels)} 条）：{rels[0]:.0f} ~ {rels[-1]:.0f}，"
+        print(f"[CALC] 相关性分布（留下的 {len(rels)} 条）：{rels[0]:.0f} ~ {rels[-1]:.0f}，"
               f"中位 {mid:.0f}", file=sys.stderr)
         below = sum(1 for v in rels if v < threshold)
         if below:
-            print(f"⚠️ 其中 {below} 条仍低于 {threshold} —— 过滤只保证"
+            print(f"[WARN] 其中 {below} 条仍低于 {threshold} —— 过滤只保证"
                   f"「高相关的够数」，不保证「留下的都切题」。读证据时优先看分布上半段。",
                   file=sys.stderr)
     capped = sum(1 for r in (results or []) if (_craap_of_any(r) or {}).get('relevance_capped'))
     if capped:
-        print(f"ℹ️ {capped} 条相关性判定失效（封顶 0、grade=unrated）："
+        print(f"ℹ {capped} 条相关性判定失效（封顶 0、grade=unrated）："
               f"那是判定器没听懂这个语料，**不是「评出来不相关」**，别当零分读。",
               file=sys.stderr)
 
@@ -2759,13 +2759,13 @@ def _report_anchor_hits(results, strict: bool = False) -> None:
             if not _CS.topic_anchor_hits(getattr(r, 'title', '') or '')]
     hit = len(results) - len(miss)
     ratio = hit / len(results)
-    print(f"📎 主题锚词：{hit}/{len(results)} 条标题命中锚词", file=sys.stderr)
+    print(f"[ATTACH] 主题锚词：{hit}/{len(results)} 条标题命中锚词", file=sys.stderr)
 
     if ratio < 0.25 and miss:
         # 命中率这么低，几乎不是「结果都不切题」，而是「这张表不覆盖你这个主题」。
         # 这条**加在**原有的未命中说明之上，不是替换它 —— 两层意思都要在，
         # 原句说的是「个别条目会漏」，这条说的是「整批都可能判据不适用」。
-        print(f"   ⚠️ 命中率只有 {ratio * 100:.0f}%——**这张锚词表很可能不覆盖你这个"
+        print(f"   [WARN] 命中率只有 {ratio * 100:.0f}%——**这张锚词表很可能不覆盖你这个"
               f"主题**。实测它在金融/医学/法律三个领域是 0/155（对照的 RAG 主题 "
               f"96%），所以低命中通常说明判据不适用，不是检索没跑出东西。"
               f"别把这当成「结果都不相关」，也别为此开 --strict-anchor："
@@ -2786,7 +2786,7 @@ def _output_results(data, args, plan=None, results=None, verification=None, refl
         """文本产物一律认 -o：以前只有 html 认，`--format json -o x.json` 会静默不落盘。"""
         if args.output:
             _write_out(text, args.output)
-            print(f'💾 {format} 输出已保存: {args.output}', file=sys.stderr)
+            print(f'[PACKAGE] {format} 输出已保存: {args.output}', file=sys.stderr)
         else:
             print(text)
 
@@ -2858,7 +2858,7 @@ def _output_results(data, args, plan=None, results=None, verification=None, refl
 
         if args.output:
             _write_out(html, args.output)
-            print(f"💾 HTML 报告已保存: {args.output}", file=sys.stderr)
+            print(f"[PACKAGE] HTML 报告已保存: {args.output}", file=sys.stderr)
         else:
             print(html)
         return
@@ -2894,8 +2894,8 @@ def _generate_simple_html(data, results, verification=None):
         "</style>",
         "</head>",
         "<body>",
-        f"<h1>🔍 {html_lib.escape(query)}</h1>",
-        f"<div class='engines'>📊 使用引擎: {', '.join(used_engines)} | 结果数: {len(results)}</div>",
+        f"<h1>[SEARCH] {html_lib.escape(query)}</h1>",
+        f"<div class='engines'>[STATS] 使用引擎: {', '.join(used_engines)} | 结果数: {len(results)}</div>",
     ]
 
     if verification:
@@ -2903,7 +2903,7 @@ def _generate_simple_html(data, results, verification=None):
         single = len(getattr(verification, 'single_source_claims', []) or [])
         contra = len(getattr(verification, 'contradictions', []) or [])
         html_parts.append(
-            f"<div class='engines'>✓ 交叉验证: {verified} 已验证, {single} 单源, {contra} 矛盾</div>"
+            f"<div class='engines'>[OK] 交叉验证: {verified} 已验证, {single} 单源, {contra} 矛盾</div>"
         )
 
     for i, r in enumerate(results, 1):
@@ -2918,8 +2918,8 @@ def _generate_simple_html(data, results, verification=None):
         html_parts.append(f"<div class='result'>")
         html_parts.append(f"<h3>{i}. {html_lib.escape(title)}</h3>")
         html_parts.append(f"<div class='meta'>")
-        html_parts.append(f"🔗 <a href='{html_lib.escape(url)}' target='_blank'>{html_lib.escape(url)}</a><br>")
-        html_parts.append(f"📡 来源: {html_lib.escape(source)}")
+        html_parts.append(f"[LINK] <a href='{html_lib.escape(url)}' target='_blank'>{html_lib.escape(url)}</a><br>")
+        html_parts.append(f"[NET] 来源: {html_lib.escape(source)}")
         if craap_total:
             html_parts.append(f" | <span class='craap'>CRAAP: {craap_total}/100 ({craap_grade})</span>")
         html_parts.append(f"</div>")
@@ -2969,12 +2969,12 @@ def _start_run_state(args, query: str):
         if prev_reason:
             tail = (f'；上一次停在「{stop_reason_label(prev_reason)}」'
                     f'（{"可续跑" if is_resumable(prev_reason) else "不可续跑"}）')
-        print(f'🗂 续跑 run {resumed_id}（{st.path}）{tail}', file=sys.stderr)
+        print(f'[FILES] 续跑 run {resumed_id}（{st.path}）{tail}', file=sys.stderr)
         done = sum(1 for t in st.tasks if t.state in ('done', 'empty', 'skipped'))
         if done:
             print(f'   已完成任务 {done} 条将跳过；未取到数据的任务会重打', file=sys.stderr)
     else:
-        print(f'🗂 新建 run {st.run_id}（{st.path}）', file=sys.stderr)
+        print(f'[FILES] 新建 run {st.run_id}（{st.path}）', file=sys.stderr)
     limits = st.budget.limits()
     print(f'   预算：{limits or "未设（不限）"}', file=sys.stderr)
     return st
@@ -3017,7 +3017,7 @@ def _apply_allow_hosts(raw_hosts) -> list:
             continue
         (good if _is_declarable_host(h) else bad).append(h.lower().lstrip('.'))
     if bad:
-        print(f"⚠️ 忽略这些 --allow-host（不是公网域名，或指向内网/IP 字面量）: "
+        print(f"[WARN] 忽略这些 --allow-host（不是公网域名，或指向内网/IP 字面量）: "
               f"{', '.join(bad)}", file=sys.stderr)
     if good:
         cur = os.environ.get('DRUX_EGRESS_ALLOW', '')
@@ -3284,7 +3284,7 @@ v3 兼容（自动降级到 Layer 4）:
     # 只认命令行/环境变量给出的域名，绝不从候选 URL 反推。
     _grant = _apply_allow_hosts(getattr(args, 'allow_host', None))
     if _grant:
-        print(f"🔓 出口白名单：本轮显式放行 {', '.join(_grant)}"
+        print(f"[OPEN] 出口白名单：本轮显式放行 {', '.join(_grant)}"
               f"（--allow-host，启动时固定；只影响能不能抓正文，不改任何判定）",
               file=sys.stderr)
     # v6.57 P0：DRUX_RETRIEVER 环境变量作为 --sources 的回退默认值——
@@ -3297,7 +3297,7 @@ v3 兼容（自动降级到 Layer 4）:
     if args.proxy:
         os.environ['HTTP_PROXY'] = args.proxy
         os.environ['HTTPS_PROXY'] = args.proxy
-        print(f"🌐 使用代理: {args.proxy}", file=sys.stderr)
+        print(f"[WEB] 使用代理: {args.proxy}", file=sys.stderr)
 
     # 构建引擎注册表
     registry = build_registry()
@@ -3321,14 +3321,14 @@ v3 兼容（自动降级到 Layer 4）:
 
     if args.route:
         if not args.query:
-            print("❌ --route 需要指定查询", file=sys.stderr)
+            print("[FAIL] --route 需要指定查询", file=sys.stderr)
             sys.exit(1)
         cmd_route(args, registry)
         return
 
     if args.plan_only:
         if not args.query:
-            print("❌ --plan-only 需要指定调研主题", file=sys.stderr)
+            print("[FAIL] --plan-only 需要指定调研主题", file=sys.stderr)
             sys.exit(1)
         cmd_plan_only(args, registry)
         return

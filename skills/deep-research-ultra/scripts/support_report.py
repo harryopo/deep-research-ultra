@@ -39,7 +39,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 SCHEMA_VERSION = 1
-_MARK = {'green': '🟢', 'yellow': '🟡', 'red': '🔴'}
+_MARK = {'green': '[OK]', 'yellow': '[WARN]', 'red': '[HIGH]'}
 
 
 def _grade_payload(ledger_dir: str) -> Dict[str, Any]:

@@ -4,8 +4,8 @@
 
     造一份 100% 编造、引用三篇不存在文献、零证据的报告
       → validate_report.py --report fake.md          passed:true  EXIT=0
-      → --stamp                                       ✅ 已盖防伪戳
-      → --verify-stamp                                ✅ 戳有效  EXIT=0
+      → --stamp                                       [OK] 已盖防伪戳
+      → --verify-stamp                                [OK] 戳有效  EXIT=0
 
 而盖出来的戳自己写着 `ledger=none`——它不是"验证通过"的凭证，是"没验证过"的收据。
 机理在 validate_report.py 的 text-only 分支：没有账本时，引用一致性（报告里的 [N]

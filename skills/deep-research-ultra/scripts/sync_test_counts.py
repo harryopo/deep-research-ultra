@@ -95,7 +95,7 @@ def main() -> int:
         for pat, tmpl in pairs:
             t2, n = re.subn(pat, tmpl.format(**m), t)
             if n != 1:
-                print("  ★ %s: %s 命中 %d 次（要 1 次）—— 锚点变了，先看一眼"
+                print("  [NOTE] %s: %s 命中 %d 次（要 1 次）—— 锚点变了，先看一眼"
                       % (rel, pat[:40], n))
                 return 2
             if t2 != t and n:

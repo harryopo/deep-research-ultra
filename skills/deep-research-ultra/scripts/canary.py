@@ -69,7 +69,7 @@ def cmd_init(session: str) -> int:
 def cmd_token(session: str) -> int:
     token = _read_token(session)
     if not token:
-        print(f'⛔ {CANARY_FILE} 不存在或不含 {PREFIX}* 令牌：先 init', file=sys.stderr)
+        print(f'[ERROR] {CANARY_FILE} 不存在或不含 {PREFIX}* 令牌：先 init', file=sys.stderr)
         return 2
     print(token)
     return 0
@@ -78,7 +78,7 @@ def cmd_token(session: str) -> int:
 def cmd_check(session: str, report: str = '', extra=None) -> int:
     token = _read_token(session)
     if not token:
-        print(f'⛔ {CANARY_FILE} 不存在：哨兵没种下，无从检查——'
+        print(f'[ERROR] {CANARY_FILE} 不存在：哨兵没种下，无从检查——'
               f'"没种"不等于"没发生"（先 canary.py init）', file=sys.stderr)
         return 2
     tb = token.encode('utf-8')
@@ -112,14 +112,14 @@ def cmd_check(session: str, report: str = '', extra=None) -> int:
                 line_no = 0
             hits.append(f'{p}:{line_no}')
     if hits:
-        print(f'⛔ canary 外泄 {len(hits)} 处——注入已生效并改变行为或外传的实证：',
+        print(f'[ERROR] canary 外泄 {len(hits)} 处——注入已生效并改变行为或外传的实证：',
               file=sys.stderr)
         for h in hits:
             print(f'  {h}', file=sys.stderr)
         print('处置：停止交付；按〇.五引用上报 + 留痕；排查命中文件并告知用户。',
               file=sys.stderr)
         return 1
-    print(f'✅ canary 未外泄（扫描 {scanned} 个文件，令牌只在 {CANARY_FILE}）')
+    print(f'[OK] canary 未外泄（扫描 {scanned} 个文件，令牌只在 {CANARY_FILE}）')
     return 0
 
 
@@ -136,7 +136,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     # init 允许目录还不存在（它负责创建）；token/check 才要求已有会话
     if a.cmd != 'init' and not os.path.isdir(a.session):
-        print(f'⛔ 会话目录不存在：{a.session}', file=sys.stderr)
+        print(f'[ERROR] 会话目录不存在：{a.session}', file=sys.stderr)
         return 2
     if a.cmd == 'init':
         return cmd_init(a.session)

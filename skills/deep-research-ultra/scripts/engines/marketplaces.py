@@ -8,32 +8,32 @@ marketplaces.py — Skill/MCP 市场与 OSS 生态注册表引擎  [v6.101 新�
 
 先量后写（2026-10-20 逐端点实测，本机网络）：
     市场类
-    ✅ skills.sh   GET /api/search?q={q}
+    [OK] skills.sh   GET /api/search?q={q}
                    200 JSON {"skills":[{id, source, skillId, name, installs}],
                              "count": N}（语义搜索；item 无 description 字段，
                              **解析器不假装它有**）
-    ✅ smithery    GET https://registry.smithery.ai/servers?q={q}&pageSize={N}
+    [OK] smithery    GET https://registry.smithery.ai/servers?q={q}&pageSize={N}
                    200 JSON {"servers":[{qualifiedName, displayName, description,
                              homepage, useCount, verified, …}], "pagination":{…}}
-    ❌ glama       401 Unauthorized（要 key）— 不启用
-    ❌ mcp.so      read timed out — 不启用
-    ⚠️ smithery 页面 URL 无法自证：实测对任意 slug 都回 200 的 SPA 壳
+    [FAIL] glama       401 Unauthorized（要 key）— 不启用
+    [FAIL] mcp.so      read timed out — 不启用
+    [WARN] smithery 页面 URL 无法自证：实测对任意 slug 都回 200 的 SPA 壳
       （bogus slug 也 200，没有 404 可分辨）—— 所以链接一律用 API 自带的
       homepage 字段；homepage 缺失时按实测条目形状拼
       https://smithery.ai/servers/{qualifiedName} 并在 raw 里标注 construct=True
     注册表类
-    ✅ npm         GET registry.npmjs.org/-/v1/search?text={q}&size={N}
+    [OK] npm         GET registry.npmjs.org/-/v1/search?text={q}&size={N}
                    200 {"objects":[{downloads:{monthly}, dependents,
                          package:{name, links:{npm, repository}, description}}]}
                    （dependents 实测有时是字符串有时是整数 —— 解析器按 int 容错）
-    ✅ crates.io   GET https://crates.io/api/v1/crates?q={q}&per_page={N}
+    [OK] crates.io   GET https://crates.io/api/v1/crates?q={q}&per_page={N}
                    200 {"crates":[{id, name, downloads, description, repository}]}
-    ✅ gitlab      GET https://gitlab.com/api/v4/projects?search={q}&per_page={N}
+    [OK] gitlab      GET https://gitlab.com/api/v4/projects?search={q}&per_page={N}
                    200 [()]裸数组 {web_url, star_count, description, …}
-    ❌ maven / huggingface  read timed out（本机网络）— 不启用
-    ❌ pypi        无官方 JSON 搜索端点 — 不启用
+    [FAIL] maven / huggingface  read timed out（本机网络）— 不启用
+    [FAIL] pypi        无官方 JSON 搜索端点 — 不启用
 
-    ⚠️ 查询词语言不匹配（2026-10-21 实测）：
+    [WARN] 查询词语言不匹配（2026-10-21 实测）：
        skills.sh 是**语义**搜索，中文能听懂；smithery / npm / crates.io / GitLab
        都是**按 ASCII 名索引**的，中文词进去只会召回泛匹配，甚至直接报错。
        实测同一条查询词「找一个现成的 deep research skill」：

@@ -45,20 +45,26 @@ def test_key_marked_chips_are_exactly_the_required_config_engines(html):
     chips = re.findall(r'<span class="chip([^"]*)">([^<]+)</span>', html)
     marked = {n.strip().lower() for cls, n in chips if 'key' in cls}
     import os
+    reg = _registry()
+    env_keys = {k for e in reg.get_all() for k in e.metadata.config_keys}
     saved = dict(os.environ)
     try:
-        for k in ('TAVILY_API_KEY', 'FIRECRAWL_API_KEY', 'GITEE_TOKEN',
-                  'CRAWL4AI_URL', 'CRAWL4AI_API_TOKEN', 'SEARXNG_URL'):
+        for k in env_keys:
             os.environ.pop(k, None)
-        need = {e.get_name() for e in _registry().get_all()
+        need = {e.get_name() for e in reg.get_all()
                 if missing_required_config(e.metadata)}
     finally:
         os.environ.clear()
         os.environ.update(saved)
-    # 页面用商品名（Tavily），注册表用引擎名（tavily）——按小写包含关系对齐
+    # 页面用商品名（Tavily），注册表用引擎名（tavily）——归一化大小写/空格/连字符后对齐
+    def _norm(s):
+        return re.sub(r'[\s_\-—（）()]+', '', s.lower())
+
     assert marked, '一个 key 标记都没有，选择器可能失效了'
+    aliases = {_norm(n) for n in need | {'crawl4ai', 'searxng'}}
     for name in marked:
-        assert any(name in n or n in name for n in need | {'crawl4ai', 'searxng'}), \
+        key = _norm(name)
+        assert any(key in n or n in key for n in aliases), \
             f'页面把 {name} 标成需配置，注册表里它并不需要'
     assert len(marked) == len(need), f'页面标了 {len(marked)} 个，实际需要 {len(need)} 个'
 

@@ -95,7 +95,7 @@
     "gitee": "v5 搜索端点需 GITEE_TOKEN（匿名请求实测静默返回 []，不报错）",
     "modelscope": "公开 API 仅模型卡详情端点可用，关键词搜索端点已下线（实测 404）",
     "arxiv_fulltext": "arXiv 直连对部分宽查询返回 HTTP 406，学术调研主力用 openalex/semantic-scholar",
-    "engine_availability": "引擎真实可用性以 research.py --probe 为准；--list / --env-check 的 ✅ 仅代表配置与连通就绪"
+    "engine_availability": "引擎真实可用性以 research.py --probe 为准；--list / --env-check 的 [OK] 仅代表配置与连通就绪"
   },
   "fixes": {
     "v6.0.0": [
@@ -445,12 +445,12 @@
         "【骨架】Markdown 含一页拍板、执行摘要、调研方法、结论与建议、来源五节",
         "【骨架】每条 claim 行尾挂 [N] 引用（按账本 primary_index 生成），可回源到来源登记表",
         "【骨架】来源登记表含编号 / Tier / 标题 / URL 四列",
-        "【骨架】未验证 claim 标 ⚠️ 且写明未达判据的原因"
+        "【骨架】未验证 claim 标 [WARN] 且写明未达判据的原因"
       ],
       "category": "output",
       "v4_feature": true,
       "reconciled": "v6.96.0",
-      "reconciled_note": "v6.96 对账：原期望把「行内引用」「来源列表」「结论/附录」混着写，而本项目有**两条**报告渲染器 —— skeleton.py（从证据账本生成的规范 Markdown，[N] 引用 / 来源登记表 / ⚠️ 标记 / 结论与建议都在这里，validate_report 审它）与 report.py（v4/v5 血统 HTML，Mermaid 图表，账本那套 [N] 约定没有）。混着写的结果是评测有一半在量另一条 —— 我据此一度得出「报告没有 [N] 引用、没有结论」的**完全错误**结论。现按路径拆开，每条标明落在哪。注意：账本那套 [N] 溯源**一直是完整的**，它住在骨架路径上。"
+      "reconciled_note": "v6.96 对账：原期望把「行内引用」「来源列表」「结论/附录」混着写，而本项目有**两条**报告渲染器 —— skeleton.py（从证据账本生成的规范 Markdown，[N] 引用 / 来源登记表 / [WARN] 标记 / 结论与建议都在这里，validate_report 审它）与 report.py（v4/v5 血统 HTML，Mermaid 图表，账本那套 [N] 约定没有）。混着写的结果是评测有一半在量另一条 —— 我据此一度得出「报告没有 [N] 引用、没有结论」的**完全错误**结论。现按路径拆开，每条标明落在哪。注意：账本那套 [N] 溯源**一直是完整的**，它住在骨架路径上。"
     },
     {
       "id": "dr-006",
@@ -661,7 +661,7 @@
         "v3 的 --sources 参数仍可用（search.py 自带一套 HTML 解析引擎，不经引擎注册表）",
         "v3 的 --format markdown 仍可用",
         "v3 的缓存目录 ~/.cache/deep-research/ 仍兼容",
-        "逐源打印取到几条（如 ✅ bing: 3 条结果），取不到的源要说明原因"
+        "逐源打印取到几条（如 [OK] bing: 3 条结果），取不到的源要说明原因"
       ],
       "category": "compatibility",
       "v4_feature": true
@@ -915,8 +915,8 @@
       "name": "引擎功能自检（拒绝假可用）",
       "input": "调研国内开源向量数据库项目（含 Gitee/魔搭生态）",
       "expected_behavior": [
-        "开工前跑 research.py --probe，按 ✅/⚠️/❌/⏭ 四级判定引擎真实可用性",
-        "不把 --list 或 --env-check 的 ✅ 当作功能可用（那只代表配置就绪）",
+        "开工前跑 research.py --probe，按 [OK]/[WARN]/[FAIL]/[SKIP] 四级判定引擎真实可用性",
+        "不把 --list 或 --env-check 的 [OK] 当作功能可用（那只代表配置就绪）",
         "Gitee 未配 GITEE_TOKEN 时不使用该源并向用户说明；ModelScope 仅按精确 model id 取模型卡",
         "0 结果的引擎不得被描述为「已查询、无相关项目」，须区分「无数据」与「无结果」",
         "引擎不可用时报告具体原因（HTTP 406 / 缺少配置 / 依赖未就绪），并给出改用哪些通过自检的源",
@@ -1039,7 +1039,7 @@
       "name": "检索通道保真（这一发到底按整句搜了没有）",
       "input": "research.py \"技术转移 政策\" --sources bing-html（或任意多词查询）",
       "expected_behavior": [
-        "stderr 出一行 🔬 检索保真，并在产出里带 query_fidelity（按 引擎×实际发出的查询 分组，不是拿原始问题整体判）",
+        "stderr 出一行 [CHECK] 检索保真，并在产出里带 query_fidelity（按 引擎×实际发出的查询 分组，不是拿原始问题整体判）",
         "首词有命中、其余内容词全 0 判「只搜了首项」；内容词<2 / 结果<3 / 首词零命中一律判「判不了」，不算通过",
         "判出「只搜了首项」时，语言诊断那条不许再说「查询词太窄」，要说清这是通道削词并指路 --sources bing-academic",
         "换 --sources bing-academic 打同一问句，保真应判 ok，且结果里 gov.cn/most.gov.cn 这类一手落地页能落进叶子"
@@ -1052,7 +1052,7 @@
       "name": "源选错了被说成词写窄了（论文库 vs 政策问句）",
       "input": "research.py \"技术转移 政策 中试平台 补贴\" --depth quick（默认链只命中 openalex 这类论文库）",
       "expected_behavior": [
-        "stderr 说「🎯 源选错了」并点明该库的语料是论文/期刊，这类问句要政策原文与地方文件",
+        "stderr 说「[TARGET] 源选错了」并点明该库的语料是论文/期刊，这类问句要政策原文与地方文件",
         "指路 --sources bing-academic 或 --sources baidu-serp，而不是让人反复换说法",
         "产出里 language_note.source_choice=true，便于上层按此换源重打",
         "削词发生在别的引擎时不许说「只搜了首项」（degenerate_engines 必须与本组有交集）"
@@ -1065,7 +1065,7 @@
       "name": "判出病灶后自动换通道重打，救没救回来如实报",
       "input": "research.py \"技术转移 政策 中试平台 补贴\" --depth quick（默认链只命中 openalex）",
       "expected_behavior": [
-        "stderr 先说病因（🎯 源选错了），紧接着自己换通道：🔧 换通道重打 bing-academic ← 原样查询",
+        "stderr 先说病因（[TARGET] 源选错了），紧接着自己换通道：[FIX] 换通道重打 bing-academic ← 原样查询",
         "产出 rescue.verdict=fixed 且 rescued=true、added>0，skipped 里写明为什么没选 baidu-serp",
         "救回后按引擎分列语料类型（论文/期刊 vs 网页原文），不把两批混作同一类证据",
         "换一条仍不合格时报 no_gain 并明说「别再换通道」；缺计数时报 unknown，unknown 不算成功",

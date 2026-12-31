@@ -292,7 +292,7 @@ PROVENANCE = {
                  SCRIPTS / "expand.py"],
     # v6.145：通道保真。判定本体是 q_fidelity.py（纯函数、离线），新通道在
     # engines/fallback.py。复核方式：q_fidelity.assess() 喂结果集即可，或整跑一次看
-    # stderr 的「🔬 检索保真」与产出里的 query_fidelity。
+    # stderr 的「[CHECK] 检索保真」与产出里的 query_fidelity。
     "v6.145.0": [SCRIPTS / "q_fidelity.py", SCRIPTS / "engines" / "fallback.py",
                    SCRIPTS / "bench_metrics.py"],
 "v6.146.0": [SCRIPTS / "rescue.py", SCRIPTS / "research.py",
@@ -388,6 +388,9 @@ PROVENANCE = {
                   SCRIPTS / "probe.py",
                   SCRIPTS / "setup-engines.ps1",
                   SCRIPTS / "tests" / "test_v6191_paper_search_alignment.py"],
+    "v6.158.34": [SCRIPTS / "tests" / "test_v6195_no_emoji_in_product.py",
+                  SCRIPTS / "tests" / "test_landing_page_facts.py",
+                  SCRIPTS / "tests" / "test_v682_readme_facts.py"],
     "v6.158.33": [SCRIPTS / "quota_guard.py",
                   SCRIPTS / "engines" / "mcp_engines.py",
                   SCRIPTS / "engines" / "__init__.py",
@@ -885,7 +888,7 @@ def check_evals() -> bool:
         print("  " + _last_line(r.stdout,
                                 f"退出码 {r.returncode}，无输出；"
                                 f"stderr: {_last_line(r.stderr, '空')}"))
-        print("  ★ 这是一阶检查：测出来的不是「测试够不够强」，是「产出对不对」")
+        print("  [NOTE] 这是一阶检查：测出来的不是「测试够不够强」，是「产出对不对」")
     return _out(r.returncode == 0,
                 "evals 机械判定子集通过" if not lines else "", "")
 
@@ -933,7 +936,7 @@ def check_metadata() -> bool:
     in_checkout = (REPO / ".git").exists()
     bare = sk_ver.lstrip("v")
 
-    # ⚠️⚠️ **这一段我第一版写错了，写法与 v6.97 修掉的 provenance 缺陷一模一样。**
+    # [WARN][WARN] **这一段我第一版写错了，写法与 v6.97 修掉的 provenance 缺陷一模一样。**
     #   「CHANGELOG 不存在」我只当了一种情况（文件被删了）→ 判红。
     #   实际有两种，而**用户安装的位置正落在第二种**：
     #     仓库检出里 CHANGELOG 不见了 → 文件被删了 → 红
@@ -954,7 +957,7 @@ def check_metadata() -> bool:
                    % (sk_ver or "?"),
                    "找不到 `## v%s` —— 包里印的版本号在变更日志里查不到" % bare
                    if bare and not has_section else
-                   ("没读到 SKILL.md 的 version" if not bare else "## v%s ✓" % bare))
+                   ("没读到 SKILL.md 的 version" if not bare else "## v%s [OK]" % bare))
     elif in_checkout:
         ok &= _out(False, "仓库检出里有 CHANGELOG.md",
                    "文件不见了 —— 元数据核对无从进行")
@@ -995,7 +998,7 @@ def check_metadata() -> bool:
     ok &= _out(not bad_ids and not bad_shape,
                "evals.json 每条评测结构完整且 id 唯一",
                ("%d 条；%s" % (len(spec.get("evals") or []),
-                               "、".join(bad_shape + bad_ids) or "全部完整 ✓")))
+                               "、".join(bad_shape + bad_ids) or "全部完整 [OK]")))
 
     # --- 3) 版本差距：只打印，不判红 ---
     heads = re.findall(r"^## (v[\d.]+)", cl_text, re.M) if changelog.exists() else []

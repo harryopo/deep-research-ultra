@@ -119,7 +119,7 @@ def test_checkout_with_unlisted_skill_version_goes_red(tmp_path, capsys):
 # ---------------------------------------------------------------- 安装布局
 
 def test_install_layout_without_changelog_is_not_a_failure(tmp_path, capsys):
-    """⚠️ 这条钉的就是 v6.100.0 的那个真事故。
+    """[WARN] 这条钉的就是 v6.100.0 的那个真事故。
 
     安装布局：没有 CHANGELOG、没有 `.git`。这道门必须**不适用**，而不是红。
     一个永远红的门等于没有门，还会教 agent 学会忽略红色。

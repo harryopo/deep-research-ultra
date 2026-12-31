@@ -349,18 +349,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     checked, unsup = check(md, claims, reg)
 
     if not checked and not unsup:
-        print(f'ℹ️ 作者手写段里没有"带引用 + 带数字"的句子——本工具无事可查。'
+        print(f'ℹ 作者手写段里没有"带引用 + 带数字"的句子——本工具无事可查。'
               f'（没挂引用的句子由 validate_report 的结论引用检查负责）')
         return 0
     if not unsup:
-        print(f'✅ {checked} 个数字都能在它引用的 claim 里找到')
+        print(f'[OK] {checked} 个数字都能在它引用的 claim 里找到')
         return 0
     # v6.73：数字与定性是两类问题，措辞必须分开。
     # 尤其 `if not checked` 那条旧逻辑会把**只有定性告警**的情况整个吞掉——
     # 那正是 v6.73 新加的能力最常单独出现的地方（"所有场景都优于基线"没有数字）。
     numeric = [u for u in unsup if not u.get('kind')]
     qual = [u for u in unsup if u.get('kind')]
-    print(f'⚠️ 查出 {len(unsup)} 处可疑：'
+    print(f'[WARN] 查出 {len(unsup)} 处可疑：'
           + (f'数字 {len(numeric)}/{checked}，' if checked else '')
           + f'定性 {len(qual)}\n')
     for u in unsup:
@@ -376,7 +376,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 if __name__ == '__main__':
-    # v6.79：Windows GBK 终端下，本脚本的定性告警文案里的 `⚠️`/`→` 会让 print 抛
+    # v6.79：Windows GBK 终端下，本脚本的定性告警文案里的 `[WARN]`/`→` 会让 print 抛
     # UnicodeEncodeError——**在真正吐出告警的那一刻崩掉**。v6.73 加定性检查时引入的
     # （旧版只输出数字与纯中文，GBK 扛得住）。实测场景：端到端实跑收尾阶段跑
     # `claim_support.py`，正是它该给结论的时候崩，等于把它的存在意义抵消了。

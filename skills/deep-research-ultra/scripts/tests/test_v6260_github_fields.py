@@ -5,7 +5,7 @@
 1. **编造零值**：`_search_dependents` 走的是 code search 端点，它的 `items[].repository`
    是**瘦身对象**——没有 stargazers_count / forks_count / pushed_at / license / topics。
    旧代码用 `.get(..., 0)` 兜底，于是把"不知道"写成了"0"：
-   实测 `baidubce/app-builder` 报 ⭐0（真实 586）、`prompt-security/ps-fuzz` 报 ⭐0（真实 713），
+   实测 `baidubce/app-builder` 报 [STAR]0（真实 586）、`prompt-security/ps-fuzz` 报 [STAR]0（真实 713），
    而 `[Stars] 0` 与 `[Updated] ` 会一路进报告。
 2. **深度挖掘必然被截光**：`search(deep=True)` 先跑 4 个分桶填满配额，挖掘结果排在后面，
    最后 `all_results[:max_results]` 一刀切。实测 deep=True 在 max_results=8 与 20 下
@@ -86,11 +86,11 @@ def engine(monkeypatch):
 
 
 def test_不知道的字段不许写成零(engine):
-    """code search 的瘦身响应里没 stargazers_count → 不许输出 ⭐0 与 [Stars] 0。"""
+    """code search 的瘦身响应里没 stargazers_count → 不许输出 [STAR]0 与 [Stars] 0。"""
     eng = engine(_Api())
     r = eng._parse_repo({'full_name': 'corp/app-builder',
                          'html_url': 'https://github.com/corp/app-builder'})
-    assert '⭐' not in r.title, r.title
+    assert '[STAR]' not in r.title, r.title
     assert '[Stars]' not in r.content, r.content
     assert 'stars' not in r.raw, r.raw
     assert r.raw.get('metadata_missing') is True, r.raw
@@ -100,7 +100,7 @@ def test_依赖挖掘不编造元数据(engine):
     eng = engine(_Api())
     got = eng._search_dependents(['nl/seed'], per_bucket=5)
     assert got, '依赖挖掘应至少出一条'
-    assert '⭐' not in got[0].title, got[0].title
+    assert '[STAR]' not in got[0].title, got[0].title
     assert got[0].raw.get('metadata_missing') is True, got[0].raw
 
 
@@ -131,7 +131,7 @@ def test_挖掘条目会补全元数据(engine):
     two = next((r for r in rs if r.raw.get('full_name') == 'nl/two'), None)
     assert two, [r.raw.get('full_name') for r in rs]
     assert any(u.endswith('/repos/nl/two') for u in api.calls), '没去补详情'
-    assert '⭐5323' in two.title, two.title
+    assert '[STAR]5323' in two.title, two.title
     assert two.raw['stars'] == 5323 and two.raw['pushed_at'] == '2026-09-20', two.raw
     assert two.raw.get('metadata_missing') is not True, two.raw
     assert '[License] Apache-2.0' in two.content, two.content
@@ -143,7 +143,7 @@ def test_补不到详情就照实标注(engine):
     rs = eng.search('vector database', max_results=8, deep=True) or []
     two = next((r for r in rs if r.raw.get('full_name') == 'nl/two'), None)
     assert two, [r.raw.get('full_name') for r in rs]
-    assert '⭐' not in two.title and '5323' not in two.content, two.title
+    assert '[STAR]' not in two.title and '5323' not in two.content, two.title
     assert two.raw.get('metadata_missing') is True, two.raw
 
 

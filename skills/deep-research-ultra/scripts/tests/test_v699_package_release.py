@@ -74,7 +74,7 @@ def test_prefix_is_stripped_so_the_reason_is_readable():
 # ---------------------------------------------------------------- 三条硬规则
 
 def test_empty_match_is_a_problem_not_a_pass():
-    """⚠️ 这条就是那个假绿灯本身。
+    """[WARN] 这条就是那个假绿灯本身。
 
     汇总行说 3 条 skipped，但输出里**一条都匹配不到** ——
     必须判有问题。曾经它被判成「没有异常 skip」而 exit 0。
@@ -152,7 +152,7 @@ def test_help_exits_zero():
 def test_must_have_lists_files_that_actually_exist():
     """MUST_HAVE 里写错路径 = 每次打包都报一个假「缺失」。
 
-    ⚠️ 基准是**仓库根**不是 skill 目录：第一版我用 `PR.SKILL` 当基准，
+    [WARN] 基准是**仓库根**不是 skill 目录：第一版我用 `PR.SKILL` 当基准，
     于是 11 条全部报「不存在」——测试自己红，还报得一本正经。
     """
     missing = [f for f in PR.MUST_HAVE if not (PR.REPO / f).exists()]

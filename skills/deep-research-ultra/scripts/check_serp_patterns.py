@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SERP 改版预警：真抓一次页面，把「0 结果」的三种成因分开报。
 
-为什么要有这个：HTML 抓取类引擎失效时，在 `--probe` 里只表现为"⚠️ 可调通但 0 结果"，
+为什么要有这个：HTML 抓取类引擎失效时，在 `--probe` 里只表现为"[WARN] 可调通但 0 结果"，
 和"这个查询真没结果"长得一模一样。实测 Bing 那次就是这样静默失效的——结果块能切出 10 个，
 标题模式 0 命中，于是整页有结果也回 0 条，没人发现，直到手工分层去查。
 
@@ -168,8 +168,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     print(f'SERP 改版预警 ｜ 查询词 {args.query!r} ｜ {len(specs)} 个引擎')
     print('-' * 78)
-    marks = {OK: '✅', CHANNEL_FAILED: '❌', REDESIGN_SUSPECT: '🔴',
-             NO_HIT: '⚠️', UNKNOWN_SHAPE: '❓'}
+    marks = {OK: '[OK]', CHANNEL_FAILED: '[FAIL]', REDESIGN_SUSPECT: '[HIGH]',
+             NO_HIT: '[WARN]', UNKNOWN_SHAPE: '[UNKNOWN]'}
     suspects = 0
     for i, spec in enumerate(specs):
         rep = check_one(spec, args.query)
@@ -186,7 +186,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     print('-' * 78)
     if suspects:
-        print(f'🔴 {suspects} 个引擎"块切得出、条大量丢失"——先改它们的标题/链接子模式，'
+        print(f'[HIGH] {suspects} 个引擎"块切得出、条大量丢失"——先改它们的标题/链接子模式，'
               f'不要当成"这个主题没结果"')
         return 2
     print('没有改版嫌疑的引擎')

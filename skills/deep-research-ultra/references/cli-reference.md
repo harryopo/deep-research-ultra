@@ -156,10 +156,10 @@ python "${SKILL_DIR}/scripts/research.py" "最新 LLM 论文" --auto-route
 python "${SKILL_DIR}/scripts/research.py" "深度调研大语言模型微调" --depth deep --auto-route
 ```
 
-> **建议 `--sources` 已经剔掉配置没就绪的引擎**（回执用 ⛔ 单独点名，不会不吭声少一个源）。
+> **建议 `--sources` 已经剔掉配置没就绪的引擎**（回执用 [ERROR] 单独点名，不会不吭声少一个源）。
 > 所以可以直接照抄那条命令——但"此刻出不出数据"仍然只有 `--probe` 说得准：
 > 路由链是静态表，tavily 配了 key 也可能当天 429。实测过一版自相矛盾的回执：
-> 上面刚给 `tavily` 打 ❌（没配 key），下面就把 tavily 写进建议 `--sources`。
+> 上面刚给 `tavily` 打 [FAIL]（没配 key），下面就把 tavily 写进建议 `--sources`。
 
 ---
 
@@ -167,7 +167,7 @@ python "${SKILL_DIR}/scripts/research.py" "深度调研大语言模型微调" --
 
 ```bash
 # 1. 配置 MCP（推荐 --core 免费模式）
-#    ⚠️ 这一步在有 bash 的机器上才是一条命令；Windows / 无 bash 环境走下面的
+#    [WARN] 这一步在有 bash 的机器上才是一条命令；Windows / 无 bash 环境走下面的
 #       Python 等价路径——它直接写 .mcp.json，不依赖任何宿主 CLI，
 #       这也是 mcp_config_writer.py 存在的理由（本机实测：Windows 上没有
 #       Claude Code CLI，setup-mcp.sh 那条指引是死路）。

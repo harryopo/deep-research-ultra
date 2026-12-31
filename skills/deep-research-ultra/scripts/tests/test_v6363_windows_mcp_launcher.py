@@ -2,9 +2,9 @@
 
 实测（2026-09-28，插件安装位真跑 `--probe --sources open-websearch,arxiv,paper-search`）：
 
-    ❌ open-websearch  引擎返回 None（open-websearch: 进程起不来：[WinError 2] 系统找不到指定的文件。）
-    ❌ paper-search    引擎返回 None（paper-search: 进程起不来：[WinError 2] 系统找不到指定的文件。）
-    ❌ arxiv           引擎返回 None（arxiv: arXiv API HTTP error (HTTP 406)）   ← 这条起得来，是上游问题
+    [FAIL] open-websearch  引擎返回 None（open-websearch: 进程起不来：[WinError 2] 系统找不到指定的文件。）
+    [FAIL] paper-search    引擎返回 None（paper-search: 进程起不来：[WinError 2] 系统找不到指定的文件。）
+    [FAIL] arxiv           引擎返回 None（arxiv: arXiv API HTTP error (HTTP 406)）   ← 这条起得来，是上游问题
 
 前两条不是没装：`C:\\Program Files\\nodejs` 里同时有 `npx`（bash 脚本）、`npx.cmd`、`npx.ps1`。
 `setup-mcp.sh` 与宿主配置写的都是裸名 `npx`，Python 的 CreateProcess 只会找可执行文件，

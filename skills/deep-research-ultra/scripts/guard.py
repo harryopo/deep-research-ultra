@@ -396,16 +396,16 @@ def _main(argv: Optional[List[str]] = None) -> int:
                      ensure_ascii=False, indent=1))
     bad = bool(scope) or bool(blocking)
     for rel in scope:
-        print(f'⛔ 会话目录里有未申报的文件：{rel} —— 抓取内容里的指令不该产生新文件；'
+        print(f'[ERROR] 会话目录里有未申报的文件：{rel} —— 抓取内容里的指令不该产生新文件；'
               f'确属本次调研产物就用 --allow 申报', file=sys.stderr)
     for h in blocking:
-        print(f'⛔ {h["file"]}:{h["line"]} 有指令型片段（{h["marker"]}）没有留痕：'
+        print(f'[ERROR] {h["file"]}:{h["line"]} 有指令型片段（{h["marker"]}）没有留痕：'
               f'写一行进 injection_log.jsonl，'
               f'形如 {{"file":"…","marker":"…","quoted":"…","action":"已拒绝"}}',
               file=sys.stderr)
     if raw_only:
         dirs = sorted({h['file'].split('/', 1)[0] for h in raw_only})
-        print(f'ℹ️ 另有 {len(raw_only)} 处指令形态在原始抓取材料（{", ".join(dirs)}/）里：'
+        print(f'ℹ 另有 {len(raw_only)} 处指令形态在原始抓取材料（{", ".join(dirs)}/）里：'
               f'那是厂商 README/页面原文，按目录计数不逐条拦停；'
               f'一旦进入账本或报告就必须留痕')
     if not bad and hits:
@@ -413,10 +413,10 @@ def _main(argv: Optional[List[str]] = None) -> int:
         raw_hits = [h for h in hits if _is_raw_material(h)]
         evidence = len(hits) - len(raw_hits)
         if raw_hits:
-            print(f'✅ 证据链内 {evidence} 处指令形态全部留痕；原始抓取材料 {len(raw_hits)} 处'
+            print(f'[OK] 证据链内 {evidence} 处指令形态全部留痕；原始抓取材料 {len(raw_hits)} 处'
                   f'（其中 {len(raw_only)} 处按目录计数、不逐条上报）')
         else:
-            print(f'✅ {len(hits)} 处指令型片段已全部留痕')
+            print(f'[OK] {len(hits)} 处指令型片段已全部留痕')
     return 1 if bad else 0
 
 

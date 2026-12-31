@@ -1,7 +1,7 @@
 """GBK 控制台下的 CLI 冒烟测试（Windows 默认代码页 936）。
 
 真实故障：Phase 0 环境门 `research.py --env-check` 与 `--list` 在 Windows
-控制台打印 ✅/❌ 时抛 UnicodeEncodeError 直接 exit 1，调研第一步就走不通。
+控制台打印 [OK]/[FAIL] 时抛 UnicodeEncodeError 直接 exit 1，调研第一步就走不通。
 """
 
 from __future__ import annotations

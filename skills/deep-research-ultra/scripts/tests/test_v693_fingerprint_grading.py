@@ -200,7 +200,7 @@ def _src_of(name):
 @pytest.mark.parametrize("mode", MODES)
 def test_every_mode_asserts_the_mutation_target_is_under_the_copy(mode):
     """每个模式在写盘前都要断言目标在副本下。"""
-    # ⚠️ **必须按代码行判定，不能用 `src.index(...)`**。
+    # [WARN] **必须按代码行判定，不能用 `src.index(...)`**。
     # 我第一版用 index() 比位置，而 `p.write_bytes(m.apply(data))` 这段文本
     # 在 boundary_run 的**文档串注释里也出现过** —— index() 命中的是那句注释，
     # 于是我得出「断言排在写盘之后」的**错结论**，并据此又插了一条重复断言。

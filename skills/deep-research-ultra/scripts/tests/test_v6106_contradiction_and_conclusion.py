@@ -144,7 +144,7 @@ def test_one_source_claim_is_marked_single_source_with_its_text():
 def test_ledger_style_claim_still_works_in_the_conclusion_section():
     """账本形状（dict：text + sources）在**结论章**里也要读对。
 
-    ⚠️ 只测结论章：HTML 报告的「子问题分析」章要求的是 verify.Claim 形状
+    [WARN] 只测结论章：HTML 报告的「子问题分析」章要求的是 verify.Claim 形状
     （`evidence` / `statement` / `confidence`）—— research.py 传进报告的
     正是它。结论章原先只认账本形状、现在两种都认；分析章的形状要求没动。
     """

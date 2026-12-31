@@ -229,7 +229,7 @@ def test_one_line_says_not_fixed_and_do_not_retry():
 def test_one_line_silent_targets_explains_why(capsys=None):
     p = rs.plan('narrow', used_engines=['bing-html'], available_engines=AVAILABLE)
     line = rs.one_line(p, None)
-    assert line.startswith('   ⚠️ 未自动换通道')
+    assert line.startswith('   [WARN] 未自动换通道')
 
 
 def test_one_line_empty_for_no_plan():

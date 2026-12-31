@@ -59,12 +59,12 @@ Agent 自治处理 routine（detect→diagnose→remediate），人保留 critic
 
 | 实践 | 说明 | deep-research-ultra 现状 |
 |---|---|---|
-| **Task-specific rubrics**（任务级评分细则） | 不依赖单一 binary pass/fail，逐任务定义成功标准 | ✅ 校验门的校验项表 = 逐项判定 |
-| **Trace-based evaluation**（轨迹级评测） | 评测 Agent 的每步（工具调用/推理链），不只看最终结果 | ⚠️ 校验门只看最终报告——可增加"过程轨迹"审计（子 Agent 留痕账已保存但未接入校验门） |
-| **LLM-as-a-judge + human review** | LLM 评与人工审结合 | ⚠️ 专家团评审（Phase 3.5）= LLM 评；人工 = 计划确认门。但评审维度未覆盖"轨迹质量" |
-| **Failure root-cause analysis**（失败根因分析作为评测正式阶段） | 评测不只是打分，还要**分析失败原因** | ⚠️ 子 Agent 回报有 0 结果引擎/冲突，但缺少"失败模式分类"（哪类查询失败/为什么/下次怎么避免） |
-| **Continuous production monitoring** | 离线基准 + 在线生产监控结合 | ✅ INDEX.md 基准对比 = 离线监控；但缺在线生产监控 |
-| **Multi-dimensional scoring**（多维度打分） | 正确性/忠实度/相关性/安全性分别打分 | ✅ CRAAP/Tier/引文对账已多维；可增加"扇出覆盖度"维度（每子问题的 facet 命中率） |
+| **Task-specific rubrics**（任务级评分细则） | 不依赖单一 binary pass/fail，逐任务定义成功标准 | [OK] 校验门的校验项表 = 逐项判定 |
+| **Trace-based evaluation**（轨迹级评测） | 评测 Agent 的每步（工具调用/推理链），不只看最终结果 | [WARN] 校验门只看最终报告——可增加"过程轨迹"审计（子 Agent 留痕账已保存但未接入校验门） |
+| **LLM-as-a-judge + human review** | LLM 评与人工审结合 | [WARN] 专家团评审（Phase 3.5）= LLM 评；人工 = 计划确认门。但评审维度未覆盖"轨迹质量" |
+| **Failure root-cause analysis**（失败根因分析作为评测正式阶段） | 评测不只是打分，还要**分析失败原因** | [WARN] 子 Agent 回报有 0 结果引擎/冲突，但缺少"失败模式分类"（哪类查询失败/为什么/下次怎么避免） |
+| **Continuous production monitoring** | 离线基准 + 在线生产监控结合 | [OK] INDEX.md 基准对比 = 离线监控；但缺在线生产监控 |
+| **Multi-dimensional scoring**（多维度打分） | 正确性/忠实度/相关性/安全性分别打分 | [OK] CRAAP/Tier/引文对账已多维；可增加"扇出覆盖度"维度（每子问题的 facet 命中率） |
 
 ## 四、对 deep-research-ultra 的改进建议（优先级排序）
 

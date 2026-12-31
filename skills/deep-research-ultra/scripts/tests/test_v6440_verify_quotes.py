@@ -107,7 +107,7 @@ def test_validate_report_带raw时把MISS列为issue(tmp_path):
         '## 结论与建议', '结论若干字。', '',
         '## 来源', '', '| 编号 | Tier | 标题 | URL |', '|---|---|---|---|',
         '| [1] | 1 | 文 | https://europepmc.org/articles/PMC1 |', '',
-        '证据行 原文『Reference Hallucination Scale (0-3): score 0 = fully accurate』 ⚠️',
+        '证据行 原文『Reference Hallucination Scale (0-3): score 0 = fully accurate』 [WARN]',
     ]))
     with io.open(led / 'ledger.jsonl', 'a', encoding='utf-8') as f:
         f.write(json.dumps({'type': 'source', 'claim_id': 'c-8',

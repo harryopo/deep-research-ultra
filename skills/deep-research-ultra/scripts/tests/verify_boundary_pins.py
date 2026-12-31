@@ -47,7 +47,7 @@ PINS = "test_v688_boundary_pins.py"
 # 同时生成 `10→11` 和 `80→81` 两个 const，只用 (line, kind) 会撞车
 # （第二版验证脚本就踩了这个，只跑到了其中一个）。
 #
-# ⚠️ 这份清单被验证脚本抓出过的错，全部留着不删：
+# [WARN] 这份清单被验证脚本抓出过的错，全部留着不删：
 #   · `score.py:426` 我以为是 `_score_relevance` 的 `if not query:`，
 #     实际是 `_relevance_is_reliable` 的 —— **而且那个变异是等价的**。
 #     已移到 EQUIVALENT。
@@ -78,7 +78,7 @@ CLAIMED = [
     # v6.88 边界实跑后补的簇
     ("score.py", 534, "const", "11"),   # 标题长度下界 10
     ("score.py", 534, "const", "81"),   # 标题长度上界 80
-    # ⚠️ 426 曾被我错放进 EQUIVALENT，用「纯英文查询扫一遍没变化」下的结论。
+    # [WARN] 426 曾被我错放进 EQUIVALENT，用「纯英文查询扫一遍没变化」下的结论。
     # 错的：英文查询在 L428 `if not re.search(CJK, query)` 就 return 了，
     # 压根到不了 L426。换成中文查询后，命中 1 个 2-gram 的输入
     # 原 False、变异后 True —— 它是真边界，改列 CLAIMED。
@@ -207,7 +207,7 @@ EQUIVALENT = [
     # 早一个前缀+后一个全文 / 空语料 / 无关语料），逐个比对返回值：**差异 0**。
     # 与 `score.py:493`（被前序分支遮蔽）、`score.py:604/615/625`（min(N,0)=0）
     # 同族：常量看起来像阈值，实际被下游更严的检查吞掉了。
-    # ⚠️ 下面这条**曾经**被我当成等价变异放错在这里，留着当反面教材。
+    # [WARN] 下面这条**曾经**被我当成等价变异放错在这里，留着当反面教材。
     #   它现在的正确归属是 CLAIMED（见上），教训写在这里免得我再犯：
     #   「扫了一批输入没变化」不等于等价 —— 那批输入必须真的能走到被测的行。
     #   我当时喂的是纯英文查询，而 L428 `if not re.search(CJK, query)` 会直接
@@ -287,17 +287,17 @@ def main():
         if not ok:
             problems.append((f, line, f"装上 {op} 变异后测试仍 {st} —— 没钉住", "CLAIMED"))
         print(f"{f + ':' + str(line):<34} "
-              f"{op + '（' + m.repl[:8] + '）':<12} {'红 ✓' if ok else st + ' ✗':<10}")
+              f"{op + '（' + m.repl[:8] + '）':<12} {'红 [OK]' if ok else st + ' [FAIL]':<10}")
 
     now = PM._fingerprint(S)
     touched = ([k for k in before if before[k] != now.get(k)]
                + [k for k in now if k not in before])
     print()
     if touched:
-        print(f"★ 真实工作区被改动了：{touched[:5]} —— 这就是 v6.89 那个事故")
+        print(f"[NOTE] 真实工作区被改动了：{touched[:5]} —— 这就是 v6.89 那个事故")
         problems.append(("<real-tree>", 0, f"真实工作区被改动: {touched[:3]}", "TREE"))
     else:
-        print("真实工作区：一个字节都没动 ✓")
+        print("真实工作区：一个字节都没动 [OK]")
 
     # --- 等价变异：必须**不**被任何测试抓到 ---
     print()
@@ -318,7 +318,7 @@ def main():
         finally:
             p.write_bytes(data)
             PM.clear_pycache(scr)
-        mark = "green ✓（符合预期）" if st == "green" else f"{st} ✗（等价变异却被抓到了）"
+        mark = "green [OK]（符合预期）" if st == "green" else f"{st} [FAIL]（等价变异却被抓到了）"
         print(f"  {f}:{line} [{op}] → {mark}")
         if st != "green":
             problems.append((f, line, "等价变异被测试抓到了 —— 也许它其实不等价", "EQUIVALENT"))
@@ -377,7 +377,7 @@ PIN_ANCHORS = {
     ('research.py', 686): "goal=args.goal or '',",
     ('research.py', 850): 'if p.parent and not p.parent.exists():',
     ('research.py', 1006): 'elif not auto_claim:',
-    # ⚠️ 1084 与 1114 是**同一行代码的两份拷贝**，指纹必然相同。
+    # [WARN] 1084 与 1114 是**同一行代码的两份拷贝**，指纹必然相同。
     #   `test_anchors_are_actually_distinctive_enough` 判的是
     #   「命中多行且不含自己」才报错，两行都在 hits 里所以放过 —— 这是对的：
     #   锚点在这里的作用是「别漂到别的算子上」，而这两行本来就该一起动。

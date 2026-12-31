@@ -22,9 +22,9 @@
 
 ## emoji 为什么也要钉
 
-用户明确要求 README 不用 emoji。这条留着是因为表格里的 `✅`/`❌` 有真实歧义：
-**同一列里 `✅` 到底是「有」还是「推荐」，取决于看的是哪一列**。换成文字后每格自明。
-钉住它不是管审美，是防下一次有人顺手把 `✅` 加回来——那一加，歧义就跟着回来。
+用户明确要求 README 不用 emoji。这条留着是因为表格里的 `[OK]`/`[FAIL]` 有真实歧义：
+**同一列里 `[OK]` 到底是「有」还是「推荐」，取决于看的是哪一列**。换成文字后每格自明。
+钉住它不是管审美，是防下一次有人顺手把 `[OK]` 加回来——那一加，歧义就跟着回来。
 """
 from __future__ import annotations
 
@@ -180,15 +180,15 @@ def test_no_emoji():
     """README 不用 emoji（用户明确要求）。
 
     判据把范围写死在一段区间里，避免 emoji 的代理对分类不全而漏判。
-    真正的理由不是审美：表格里的 `✅` 与 `❌` 有歧义——同一列里 `✅` 到底是
+    真正的理由不是审美：表格里的 `[OK]` 与 `[FAIL]` 有歧义——同一列里 `[OK]` 到底是
     「有」还是「推荐」，取决于看的是哪一列。文字没有这个问题。
     """
     txt = _readme()
-    hits = re.findall(r'[\U0001F300-\U0001FAFF☀-➿⬀-⯿️]', txt)
+    hits = re.findall(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]', txt)
     assert not hits, f'README 里还有 {len(hits)} 处 emoji：{sorted(set(hits))[:10]}'
     # 顺手钉住竞品表那几列必须用文字
     assert '| 子 Agent 并行 | 支持：' in txt, '竞品表该用「支持：」而不是对勾'
-    assert '❌' not in txt and '✅' not in txt, '对勾/叉号回来了'
+    assert '\u274c' not in txt and '\u2705' not in txt, '对勾/叉号回来了'
 
 
 def test_table_rows_are_not_ambiguous_about_support():

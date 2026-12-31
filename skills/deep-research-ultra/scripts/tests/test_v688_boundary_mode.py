@@ -204,7 +204,7 @@ def test_mutant_exposes_file_as_a_string_like_the_handpicked_mut():
 
 
 # ---------------------------------------------------------------------------
-# 八、⚠️ 本项目最贵的一个 bug：变异写进了真实工作区
+# 八、[WARN] 本项目最贵的一个 bug：变异写进了真实工作区
 # ---------------------------------------------------------------------------
 # `boundary_run` 里 `mutate_gen.generate(p)` 原本传的是 `S / f`（真路径），
 # 于是 `Mutant.path` 指向真文件，后面的 `p.write_bytes(m.apply(data))`
@@ -318,7 +318,7 @@ def test_real_tree_is_untouched_after_a_fingerprint_roundtrip():
 # 于是那 13 个边界至今一次没跑过。没有收窄开关，补一次就得重跑 90 分钟，
 # 而时间越多被掐断的概率越大。
 #
-# ⚠️ **收窄会改变分母。** 检测率只对 `only`/`skip` 之后的集合成立，
+# [WARN] **收窄会改变分母。** 检测率只对 `only`/`skip` 之后的集合成立，
 # 拿 13 条的检测率当 87 条的去用，比值直接错。所以下面把三件事都钉住：
 # 选得对、报出来的分母是收窄后的、以及静默收窄（什么都没跑却显示通过）不可能发生。
 
@@ -394,7 +394,7 @@ def test_pick_modules_unknown_name_yields_empty_not_a_silent_full_run():
 def test_boundary_run_refuses_to_continue_with_an_empty_module_set():
     """空集合必须**退出 1**，且守卫要排在建副本与跑基线**之前**。
 
-    ⚠️ 第一版我把守卫写在 make_copy 之后，于是「模块名打错」这条路会先
+    [WARN] 第一版我把守卫写在 make_copy 之后，于是「模块名打错」这条路会先
     白建一份副本、白跑一遍 4 分钟的基线，才告诉你名字错了。
     这条测试就是为抓这个而写的。"""
     import inspect

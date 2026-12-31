@@ -192,7 +192,7 @@ def test_d036_checks_go_red_when_depth_wins_over_effort(monkeypatch):
     """
     import plan
 
-    # ⚠️ 证伪要打在**期望点名的那个行为**上。
+    # [WARN] 证伪要打在**期望点名的那个行为**上。
     #    第一版我去改 EFFORT_TO_DEPTH（让 exhaustive 消失），结果
     #    resolve_preset_key 直接抛 ValueError —— 崩的是判据，不是「判红」，
     #    而我的循环没接异常，整个测试 error 而不是给出可读结论。

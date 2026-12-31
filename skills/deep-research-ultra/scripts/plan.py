@@ -58,12 +58,12 @@ STATUS_FLOW = {
 
 # 节点状态标注 emoji（对齐秘塔颜色：灰/蓝/绿/红/橙）
 STATUS_EMOJI = {
-    'pending':       '⏳',  # 灰：待处理
-    'searching':     '🔄',  # 蓝：搜索中
-    'verified':      '✅',  # 绿：结论明确
-    'conflict':      '❌',  # 红：矛盾
-    'supplementing': '⚠️',  # 橙：信息待补充
-    'completed':     '📦',  # 归档
+    'pending':       '[PENDING]',  # 灰：待处理
+    'searching':     '[RUNNING]',  # 蓝：搜索中
+    'verified':      '[OK]',  # 绿：结论明确
+    'conflict':      '[FAIL]',  # 红：矛盾
+    'supplementing': '[WARN]',  # 橙：信息待补充
+    'completed':     '[DONE]',  # 归档
 }
 
 
@@ -1328,7 +1328,7 @@ class PlanGenerator:
         dropped_dimensions = dimensions[max_questions:]
         dimensions = dimensions[:max_questions]
         if dropped_dimensions:
-            print(f"⚠️ 档位 {preset_key} 上限 {max_questions} 个子问题，"
+            print(f"[WARN] 档位 {preset_key} 上限 {max_questions} 个子问题，"
                   f"已丢弃 {len(dropped_dimensions)} 个维度：{'、'.join(dropped_dimensions)}"
                   f"（提高 --effort/--depth 或减少 --dimensions）", file=sys.stderr)
 

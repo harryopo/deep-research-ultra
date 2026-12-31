@@ -104,7 +104,7 @@ def _git(*args, cwd=None):
 def reconcile_skips(stdout: str, claimed: int) -> tuple[list[str], list[str]]:
     """把 `pytest -rs` 的输出拆成 (逐条理由, 问题)。
 
-    ⚠️⚠️ 这一段被写错过三次，每次都造出一个假绿灯：
+    [WARN][WARN] 这一段被写错过三次，每次都造出一个假绿灯：
       * 按 `"SKIP "`（带空格）匹配，而 pytest 印的是 `SKIPPED [1] …` → 抓到 0 条
       * 抓到 0 条时**继续判通过** —— 「没抓到」被当成了「没有问题」
       * 只看自己抓到几条，不与 `run_all_tests.py` 报的数对账
@@ -182,7 +182,7 @@ def build(version: str, dry_run: bool = False) -> int:
     print("=" * 78)
     rc, head, _ = _git("rev-parse", "HEAD")
     if rc != 0:
-        print("  ★ 这里不是 git 检出，打不了包（git archive 需要 HEAD）")
+        print("  [NOTE] 这里不是 git 检出，打不了包（git archive 需要 HEAD）")
         return 1
     _, dirty, _ = _git("status", "--porcelain")
     tracked_dirty = [l for l in dirty.splitlines()
@@ -249,7 +249,7 @@ def build(version: str, dry_run: bool = False) -> int:
                                  % (what, rel.split("/")[-1], needle))
     problems.extend("包内缺关键修复：%s" % m for m in missing_marks)
     print("  关键修复在包里：%s"
-          % ("%d/%d 全部在 ✓" % (len(NEED_MARKS), len(NEED_MARKS))
+          % ("%d/%d 全部在 [OK]" % (len(NEED_MARKS), len(NEED_MARKS))
              if not missing_marks else "缺：%s" % missing_marks))
 
     md = blobs[PREFIX + "skills/deep-research-ultra/SKILL.md"].decode("utf-8", "replace")
@@ -266,13 +266,13 @@ def build(version: str, dry_run: bool = False) -> int:
             problems.append("release-notes.md 与包里对不上：notes=%s 包=%s/%s"
                             % (m.groups() if m else None, sk_ver, shell_v))
         else:
-            print("  release-notes 与包一致：内核 %s / 插件壳 %s ✓" % (sk_ver, shell_v))
+            print("  release-notes 与包一致：内核 %s / 插件壳 %s [OK]" % (sk_ver, shell_v))
 
     if dry_run:
         for n in notes:
-            print("\n⚠ %s" % n)
+            print("\n[WARN] %s" % n)
         if problems:
-            print("\n★ 不可用：")
+            print("\n[NOTE] 不可用：")
             for p in problems:
                 print("  - %s" % p)
             return 1
@@ -390,9 +390,9 @@ def build(version: str, dry_run: bool = False) -> int:
     print("SHA256  %s" % hashlib.sha256(out.read_bytes()).hexdigest().upper())
     print("=" * 78)
     for n in notes:
-        print("\n⚠ %s" % n)
+        print("\n[WARN] %s" % n)
     if problems:
-        print("\n★ 不可用：")
+        print("\n[NOTE] 不可用：")
         for p in problems:
             print("  - %s" % p)
         return 1

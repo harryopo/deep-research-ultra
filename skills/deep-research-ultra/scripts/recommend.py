@@ -174,8 +174,8 @@ class GitHubRecommender:
 
         # 分组
         if stars is None:
-            # 「这一路没取到 star」不是「这个仓库 ⭐<100」：归进 niche 会给它套上
-            # 「小众项目（⭐ < 100，可借鉴）」这句没有依据的断言
+            # 「这一路没取到 star」不是「这个仓库 [STAR]<100」：归进 niche 会给它套上
+            # 「小众项目（[STAR] < 100，可借鉴）」这句没有依据的断言
             group = 'unknown'
         elif stars >= self.FLAGSHIP_THRESHOLD:
             group = 'flagship'
@@ -314,25 +314,25 @@ class GitHubRecommender:
 
         if repo_data.get('metadata_missing'):
             # 没取到 star 与推送时间，就不能说人家"零星、不活跃"——实测这条路上站着真实 586 星的仓库
-            return (f"{name}: ⚠️ 未取到 star/更新等元数据（GitHub 详情接口没回），"
+            return (f"{name}: [WARN] 未取到 star/更新等元数据（GitHub 详情接口没回），"
                     '分数按缺项计，不代表这个项目没人用')
 
         reasons = []
         if group == 'flagship':
-            reasons.append(f"高星项目（⭐{stars}），社区认可度高")
+            reasons.append(f"高星项目（[STAR]{stars}），社区认可度高")
         elif group == 'niche':
-            reasons.append(f"小众项目（⭐{stars}），但具有参考价值")
+            reasons.append(f"小众项目（[STAR]{stars}），但具有参考价值")
 
         if dims.get('activity', 0) >= 50:
             reasons.append("活跃维护中")
         elif dims.get('activity', 0) < 20:
-            reasons.append("⚠️ 活跃度较低")
+            reasons.append("[WARN] 活跃度较低")
 
         if dims.get('relevance', 0) >= 60:
             reasons.append("与查询高度相关")
 
         if repo_data.get('archived'):
-            reasons.append("⚠️ 已归档，不再维护")
+            reasons.append("[WARN] 已归档，不再维护")
 
         if repo_data.get('discovery_method') == 'awesome_list':
             reasons.append("被 awesome 列表收录")

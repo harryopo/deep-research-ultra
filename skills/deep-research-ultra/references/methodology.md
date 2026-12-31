@@ -99,7 +99,7 @@ pending → searching → verified | conflict | supplementing → completed
 | `pending` | 待搜索 |
 | `searching` | 搜索中 |
 | `verified` | 已验证（≥2 独立来源） |
-| `conflict` | 矛盾（来源冲突）——骨架把这条印成 `⚠️ 来源冲突（账本留痕：<note>）`：留痕写过就显示取舍内容，没写过就显示 `（未裁决）`。**别把状态留着不改写而只在正文里说"已裁决"**，读者看的是标签；反过来给了取舍也不等于消解，缺跨域复现就继续留 `conflict` |
+| `conflict` | 矛盾（来源冲突）——骨架把这条印成 `[WARN] 来源冲突（账本留痕：<note>）`：留痕写过就显示取舍内容，没写过就显示 `（未裁决）`。**别把状态留着不改写而只在正文里说"已裁决"**，读者看的是标签；反过来给了取舍也不等于消解，缺跨域复现就继续留 `conflict` |
 
 > **引用 `conflict` 时，正文必须如实并陈矛盾（v6.76 实测补的写法要求）**
 >
@@ -107,8 +107,8 @@ pending → searching → verified | conflict | supplementing → completed
 > 矛盾（方向反了，这条由 `test_cited_conflict_claim_is_allowed` 立着）。但它也**不会**
 > 提醒"你有没有把矛盾写成定论"，所以约束落在写法上：
 >
-> - ✅ 写「来源 A 说召回率高于 B、来源 B 说低于 B [N]，两者未裁决」
-> - ❌ 写「采用框架 A，其召回率低于 B [N]」——对立面消失了，读者不查账本看不出来
+> - [OK] 写「来源 A 说召回率高于 B、来源 B 说低于 B [N]，两者未裁决」
+> - [FAIL] 写「采用框架 A，其召回率低于 B [N]」——对立面消失了，读者不查账本看不出来
 >
 > 校验门会给一条 **warning** 点名引用了哪些 conflict claim（不阻断），看到就检查
 > 结论段有没有如实并陈两说。这是"提示不是门"的一例：机器管不了的语义问题，
@@ -160,6 +160,6 @@ Lead（主 Agent）
 
 ### 六状态状态机与 conflict 引用写法（自 SKILL.md Phase 1 迁入，v6.111）
 
-每个子问题 6 状态：`pending`（待搜索）→ `searching`（搜索中）→ `verified`（≥2 独立来源）｜ `conflict`（来源冲突）｜ `supplementing`（补充中，Drill-down）→ `completed`。conflict 由骨架印成 `⚠️ 来源冲突（账本留痕：<note>）`——别把状态留着不改写而只在正文说"已裁决"，读者看的是标签；给了取舍也不等于消解，缺跨域复现就继续留 `conflict`。
+每个子问题 6 状态：`pending`（待搜索）→ `searching`（搜索中）→ `verified`（≥2 独立来源）｜ `conflict`（来源冲突）｜ `supplementing`（补充中，Drill-down）→ `completed`。conflict 由骨架印成 `[WARN] 来源冲突（账本留痕：<note>）`——别把状态留着不改写而只在正文说"已裁决"，读者看的是标签；给了取舍也不等于消解，缺跨域复现就继续留 `conflict`。
 
-**引用 `conflict` 时，正文必须如实并陈矛盾（v6.76）**：校验门不拦引用 conflict（矛盾本身是结论），但也不提醒"有没有把矛盾写成定论"，约束落在写法上——✅ 写「来源 A 说 X 高于 Y、来源 B 说低于 Y [N]，两者未裁决」；❌ 写「采用 A，其召回率低于 B [N]」（对立面消失）。校验门给 warning 点名引用了哪些 conflict claim（不阻断），看到就检查结论段。
+**引用 `conflict` 时，正文必须如实并陈矛盾（v6.76）**：校验门不拦引用 conflict（矛盾本身是结论），但也不提醒"有没有把矛盾写成定论"，约束落在写法上——[OK] 写「来源 A 说 X 高于 Y、来源 B 说低于 Y [N]，两者未裁决」；[FAIL] 写「采用 A，其召回率低于 B [N]」（对立面消失）。校验门给 warning 点名引用了哪些 conflict claim（不阻断），看到就检查结论段。

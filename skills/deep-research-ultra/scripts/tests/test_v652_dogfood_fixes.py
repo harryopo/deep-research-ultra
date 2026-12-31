@@ -255,7 +255,7 @@ def test_skeleton_merge_from_preserves_lead_sections(tmp_path):
     assert '方法：本轮 2 个维度' in v2, '调研方法必须保留'
     assert '结论：证据支持间隔重复' in v2, '结论与建议必须保留'
     assert '【待写】' not in v2, '裁决段落保留后不应残留待写'
-    assert '⚠️ 来源冲突' not in v2, 'claim 行要按账本新状态渲染'
+    assert '[WARN] 来源冲突' not in v2, 'claim 行要按账本新状态渲染'
     assert 'verified 2' in v2, '保留段里的账本事实行要刷新成新计数'
 
 

@@ -108,7 +108,7 @@ def mask(s: str) -> str:
 def main() -> int:
     root, files = tracked_files()
     if files is None:
-        print("★ 这里不是 git 检出：拿不到跟踪文件清单 —— **这次没检查**，"
+        print("[NOTE] 这里不是 git 检出：拿不到跟踪文件清单 —— **这次没检查**，"
               "不要当成通过。")
         return 2
     scanned = skipped = 0
@@ -130,7 +130,7 @@ def main() -> int:
     if not found:
         print("0 处 —— 没有够真的凭据形态。")
         return 0
-    print("\n★ 命中 %d 处（提交前先脱敏，别等 push 被拦再重写历史）：" % len(found))
+    print("\n[NOTE] 命中 %d 处（提交前先脱敏，别等 push 被拦再重写历史）：" % len(found))
     for name, p, lineno, hit in found:
         try:
             rel = p.relative_to(root)

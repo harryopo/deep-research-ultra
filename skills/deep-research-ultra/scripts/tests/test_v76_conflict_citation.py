@@ -10,7 +10,7 @@
     conflict = 两源互斥、已如实并陈（冲突本身是结论，拦它等于禁止报告矛盾，方向反了）
 
 所以允许引用 conflict 是对的。真正的洞更精确：`cited_claim_ids` 用
-`(marked if '⚠' in line else unmarked)` 实现"已如实并陈"，而校验 2c 把 `conflict`
+`(marked if '[WARN]' in line else unmarked)` 实现"已如实并陈"，而校验 2c 把 `conflict`
 放进 `graded` —— 于是 **unmarked 的 conflict 既不阻断、也不产生任何提示**。
 要求"如实并陈"写在注释里，**检查却漏了"有没有并陈"**。
 
@@ -21,7 +21,7 @@
 
     冲突本身是结论。拦掉 conflict 等于禁止报告矛盾，方向反了。
 
-同一组里"待补证据"的用例都**显式传了 ⚠ 标记**，唯独 conflict 那个传无标记版本——
+同一组里"待补证据"的用例都**显式传了 [WARN] 标记**，唯独 conflict 那个传无标记版本——
 **它确立的行为就是"引用 conflict 无需额外标注"**。阻断会禁掉一个合法动作：
 Lead 已在别处并陈矛盾、结论行不重复标一遍。
 
@@ -131,10 +131,10 @@ def test_citing_conflict_with_marker_still_warns(tmp_path):
     """如实并陈也要提醒一次——提醒的是"账本里还没裁决"，不是"你没标"。"""
     L, num, _ = _fixture(tmp_path)
     p = _report(tmp_path, num,
-                f'⚠️ 来源冲突，未裁决：一说 A 高于 B [1]，一说 A 低于 B [{num}]。', 'a')
+                f'[WARN] 来源冲突，未裁决：一说 A 高于 B [1]，一说 A 低于 B [{num}]。', 'a')
     d, real, warns = _validate(p, L)
     assert any('冲突' in w for w in warns), warns
-    assert d['stats'].get('conflict_cited_unmarked') == 0, '带 ⚠ 的那行不该算未标注'
+    assert d['stats'].get('conflict_cited_unmarked') == 0, '带 [WARN] 的那行不该算未标注'
 
 
 def test_not_citing_conflict_leaves_it_quiet(tmp_path):
@@ -155,7 +155,7 @@ def test_it_must_never_become_a_gate(tmp_path):
 
     第一版就是把它做成 issue，拦红了 `test_cited_conflict_claim_is_allowed`——
     它的 docstring 写着"冲突本身是结论，拦掉 conflict 等于禁止报告矛盾，方向反了"，
-    而且同组里"待补证据"的用例都显式传了 ⚠ 标记，唯独 conflict 那个传无标记版本。
+    而且同组里"待补证据"的用例都显式传了 [WARN] 标记，唯独 conflict 那个传无标记版本。
 
     阻断会禁掉一个合法动作：Lead 已在别处并陈矛盾、结论行不重复标一遍。
     下一手看到"引用 conflict 竟能过门"很可能想把它补成 issue——那等于把

@@ -123,7 +123,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(f"政策六槽字段层（{rep['profile']}）：{rep['summary']['claims']} 条 claim，"
           f"全槽通过 {rep['summary']['ok']} 条")
     for c in rep['claims']:
-        flag = '✅' if c['ok'] else '⚠️'
+        flag = '[OK]' if c['ok'] else '[WARN]'
         print(f"  {flag} {c['claim_id']} 缺口: {','.join(c['gaps']) or '无'}")
         for key, row in c['slots'].items():
             print(f"      {key:<14} [{row['status']:<10}] {row['value'][:40]}")

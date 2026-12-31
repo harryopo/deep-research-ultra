@@ -187,7 +187,7 @@ def check(got):
         if abs(have - float(want)) > TOLERANCE:
             bad.append(f"{k}: CHANGELOG 记 {want}，实算 {have:.3f}")
     if bad:
-        print("❌ 与 CHANGELOG 对不上：")
+        print("[FAIL] 与 CHANGELOG 对不上：")
         for b in bad:
             print(f"   {b}")
         print("\n   数字变了可能是三件事之一，**别直接改 CHANGELOG**：")
@@ -195,7 +195,7 @@ def check(got):
         print("   ②锚词表 score.py 变了（那 0% 可能是表坏了，不是设计缺陷）")
         print("   ③判定逻辑变了（先确认是哪个，再改 CHANGELOG 并说明理由）")
         return 1
-    print(f"✅ {len(EXPECTED)} 个关键数字与 CHANGELOG v6.86 一致"
+    print(f"[OK] {len(EXPECTED)} 个关键数字与 CHANGELOG v6.86 一致"
           f"（容差 ±{TOLERANCE}，只容忍浮点，不容忍结论退化）")
     return 0
 

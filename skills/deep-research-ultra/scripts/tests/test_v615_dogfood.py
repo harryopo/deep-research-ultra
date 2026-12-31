@@ -274,7 +274,7 @@ def test_unverified_claims_do_not_become_placeholders(tmp_path):
     L.add_source(c['id'], 'https://example.org/x')
     md = build_skeleton(str(L.root))
     assert sum(1 for ln in md.splitlines()
-               if ln.startswith('- ⚠️ 仅作线索')) == 30
+               if ln.startswith('- [WARN] 仅作线索')) == 30
     # v6.58：每维度新增 1 个分析性段落插槽（per-section 不 per-claim），
     # 待写总数 = 拍板+摘要+分析slot+冲突裁决+方法+结论 = 6
     assert md.count(PLACEHOLDER) <= 8, \
@@ -553,7 +553,7 @@ def test_requirements_no_longer_claims_curl_cffi_is_optional():
 
 # ---------------------------------------------------------------------------
 # 反馈 #3：--probe 放行的是"今天有引擎出数据"，不是"本主题有引擎到得了数据"
-# 判据来自用户原话：探针 ✅，实跑时 arxiv-fulltext 对每一个查询都 HTTP 406，
+# 判据来自用户原话：探针 [OK]，实跑时 arxiv-fulltext 对每一个查询都 HTTP 406，
 # 5 个子研究员里 4 个被迫改道。闸门对此毫无感知（第 5 条翻案后更是如此）。
 # ---------------------------------------------------------------------------
 

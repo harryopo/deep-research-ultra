@@ -7,7 +7,7 @@ Lead 只写机器写不了的东西——摘要、判断、连接与落地建议
 
 骨架里 Lead 必须写掉的段落带【待写】标记，validate_report.py 把该标记判为硬失败，
 因此骨架不可能被当成报告交付；要出门必须先把标记写没。未验证的 claim 不占标记——
-它们渲染成"⚠️ 仅作线索"，几十条 pending 不至于逼出几十处待写。
+它们渲染成"[WARN] 仅作线索"，几十条 pending 不至于逼出几十处待写。
 """
 
 from __future__ import annotations
@@ -102,7 +102,7 @@ def _build_human_skeleton(data: dict, title: str) -> str:
     """--audience human：直出人读版草稿（v6.113，2026-10-31 双版形态固化）。
 
     与审计版的分工：人读版给"结论与逻辑"，零审计噪音——无 [N] 编号、无登记表、
-    无 scope/状态标记/⚠️；每主题给要点短句（引文折叠）＋本章来源清单，叙事段
+    无 scope/状态标记/[WARN]；每主题给要点短句（引文折叠）＋本章来源清单，叙事段
     留【待写】由 Lead 润色。润色纪律：不得引入账本没有的数字。
     """
     claims, sources = data['claims'], data['sources']
@@ -239,7 +239,7 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
             # 成立范围（样本/数据源/年份/是否同行评议）跟着结论走：缺了它，一个百分比
             # 就会被当成普适结论引用（2026-09-29 外部清单问题 3/4 的实形）
             scope = f"（成立范围：{_one_line(c.get('scope'))}）" if c.get('scope') else ''
-            flag = '🚩 L3不可信：' if c.get('untrusted') else ''
+            flag = '[FLAG] L3不可信：' if c.get('untrusted') else ''
             if c['status'] == 'verified':
                 out.append(f"- {flag}{_one_line(c['text'])} {cite}{scope}")
             elif c['status'] == 'conflict':
@@ -248,7 +248,7 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
                 # 这个标签就成了对过程状态的谎报——读者以为还没给结论，账本里每条都记着取舍。
                 note = _one_line(c.get('note'))
                 tag = f'（账本留痕：{note}）' if note else '（未裁决）'
-                out.append(f"- ⚠️ 来源冲突{tag}：{flag}{_one_line(c['text'])} {cite}{scope}")
+                out.append(f"- [WARN] 来源冲突{tag}：{flag}{_one_line(c['text'])} {cite}{scope}")
                 v = verdicts.get(c['id'])
                 out.append(v if v else
                            f'  {PLACEHOLDER} 写清两方证据、分歧根源与本报告的取舍')
@@ -256,8 +256,8 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
                 # 未验证项渲染成"仅作线索"，不逐条留【待写】：标准档一次 60 条 claim
                 # 会逼出几十处待写标记，逐条处置超出单轮产能，结果反而是拿模板句把标记
                 # 刷没（2026-09-22 实跑撞上：骨架 40 处【待写】）。未验证的可见性由
-                # ⚠️ 承担，validate_report 的"引用未验证 claim 必须带 ⚠️"照旧把关。
-                out.append(f"- ⚠️ 仅作线索：{flag}{_one_line(c['text'])} {cite}{scope}"
+                # [WARN] 承担，validate_report 的"引用未验证 claim 必须带 [WARN]"照旧把关。
+                out.append(f"- [WARN] 仅作线索：{flag}{_one_line(c['text'])} {cite}{scope}"
                            f"（状态 {c['status']}，未达 verified 判据）")
         return out
 
@@ -294,7 +294,7 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
             lines.append(f'| {d} | {PLACEHOLDER} |' + f' {PLACEHOLDER} |' * len(cands))
         lines.append('')
         if not baseline:
-            lines += ['> ⚠️ 账本里没有「本项目现状」主题——对比缺基线。先做主体画像'
+            lines += ['> [WARN] 账本里没有「本项目现状」主题——对比缺基线。先做主体画像'
                       '（SKILL.md Phase 1.2b），否则矩阵的本项目列只能填空。', '']
         lines += ['## 对比维度证据', '']
         for d in dims:
@@ -363,7 +363,7 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
               '> 本文件由 `skeleton.py` 从证据账本生成，引用编号与来源登记表不可手改。'
               '标了"待写"的段落（摘要 / 调研方法 / 结论建议 / 每条冲突的裁决）必须由 Lead 写掉——'
               '标记不删净就过不了校验门，骨架也就永远不会被当成报告交付。'
-              '未验证的 claim 已就地渲染为 ⚠️ 仅作线索，不必逐条改写；'
+              '未验证的 claim 已就地渲染为 [WARN] 仅作线索，不必逐条改写；'
               '但正文引用它们时不得写成结论，校验门会查这处标注。']
     return '\n'.join(lines) + '\n'
 
@@ -497,21 +497,21 @@ def _main(argv: Optional[List[str]] = None) -> int:
         picked = guess_intent(seed)
         for name, why in AUTO_EXCLUDED.items():
             if name in seed.lower():
-                print(f'ℹ️ 主题里出现「{name}」相关说法，但 {why}', file=sys.stderr)
+                print(f'ℹ 主题里出现「{name}」相关说法，但 {why}', file=sys.stderr)
         intent = picked['intent']
-        print(f'🧭 --intent auto → {intent}（{"判出来了" if picked["decided"] else "没判出来，走默认"}）：'
+        print(f'[ROUTE] --intent auto → {intent}（{"判出来了" if picked["decided"] else "没判出来，走默认"}）：'
               f'{picked["reason"]}', file=sys.stderr)
 
     try:
         md = build_skeleton(ledger_dir, title, merge_from=merge_from, intent=intent,
                             audience=audience)
     except FileNotFoundError as exc:
-        print(f'❌ {exc}', file=sys.stderr)
+        print(f'[FAIL] {exc}', file=sys.stderr)
         return 2
     if out:
         Path(out).write_text(md, encoding='utf-8')
         kept = sum(1 for ln in md.split('\n') if ln.strip().startswith('**裁决**'))
-        print(f'✅ 骨架已生成: {out}（{md.count(PLACEHOLDER)} 处 {PLACEHOLDER} 待 Lead 写完'
+        print(f'[OK] 骨架已生成: {out}（{md.count(PLACEHOLDER)} 处 {PLACEHOLDER} 待 Lead 写完'
               + (f'；--merge-from 保留了裁决 {kept} 条' if merge_from else '') + '）')
     else:
         print(md)

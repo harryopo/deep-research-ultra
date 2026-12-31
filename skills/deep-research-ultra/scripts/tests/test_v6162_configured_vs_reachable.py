@@ -149,7 +149,7 @@ class TestListIsDeterministic:
         # 先立住前提：实时判据此刻确实是 False（网络不通）
         assert registry.get('openalex').is_available() is False
         out = capture(capsys, registry)
-        assert '✅' in _line_for(out, 'openalex'), \
+        assert '[OK]' in _line_for(out, 'openalex'), \
             '免配置源因为网络超时被标成不可用：%r' % _line_for(out, 'openalex')
 
     def test_says_what_the_number_means_and_where_to_measure_liveness(

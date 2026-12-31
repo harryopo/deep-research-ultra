@@ -25,7 +25,7 @@
 |---|---|---|---|
 | 空正文准确性 → 30 | 40 | **30** | 第一次是在**被污染的**工作区上量的 |
 | 空查询相关性 → 60 | 50 | **60** | 同上 |
-| 正文含 `2024年` 能抠出年份 | 40 | **40** ✓ | 正则要求年月同时出现 |
+| 正文含 `2024年` 能抠出年份 | 40 | **40** [OK] | 正则要求年月同时出现 |
 
 中间那次污染来自 v6.89 那个事故：变异探针把 `if not content:` 改成了
 `if content:` 留在工作区，我照着那份代码"实测"出了
@@ -172,7 +172,7 @@ def test_empty_content_falls_to_the_30_floor():
     和"内容很充实但没引用的条目"拿到同一个分，而前者应该是底线。
 
     实测（干净状态）：空 30 ｜ 普通 50 ｜ 内容充分 100。
-    ⚠️ 我一度以为这里有反向 bug（"空正文比非空正文高"）——
+    [WARN] 我一度以为这里有反向 bug（"空正文比非空正文高"）——
     那是 v6.89 事故期间在被污染的 `if content:` 上量出来的假象。
     """
     sc = CraapScorer()
@@ -226,7 +226,7 @@ def test_min_score_zero_means_do_not_filter():
 
     把 `> 0` 改成 `>= 0`，低分条目会被真的滤掉，而调用方本意是"全部返回"。
 
-    ⚠️ `score_results` 是**模块级**函数，不是 `CraapScorer` 的方法
+    [WARN] `score_results` 是**模块级**函数，不是 `CraapScorer` 的方法
     （我第一版写成 `CraapScorer.score_results`，直接 AttributeError）。
     而且它会先跑 `score_batch`，**覆盖**结果对象上的 `craap_score` ——
     所以想控制分数得控制**输入**，伪造 `craap_score` 是没用的。
@@ -461,7 +461,7 @@ def test_strip_landing_views_strips_repeatedly():
 def test_github_key_does_not_treat_a_dangling_blob_as_a_ref():
     """`len(seg) > 1` —— `.../repo/blob` 没有 ref，不能按 ref 解析。
 
-    ⚠️ **我第一版的这条测试是空转的**：喂的是 `github.com:owner/repo/blob`，
+    [WARN] **我第一版的这条测试是空转的**：喂的是 `github.com:owner/repo/blob`，
     而 `_github_key` 的正则要求 `https?://` 开头 —— 匹配不上就直接走
     兜底 `return f'github:{u.lower()}'`，断言恒真、装上变异照样全绿。
     是验证脚本抓出来的。改用真 https URL。
@@ -598,7 +598,7 @@ def test_check_quotes_dedupes_overlong_spans(tmp_path):
 # ===========================================================================
 # 十一、_relevance_is_reliable 的两道门（L426 / L440）
 # ===========================================================================
-# ⚠️ **L426 我判错过一次。** 我先用纯英文查询扫了一遍，看不出任何变化，
+# [WARN] **L426 我判错过一次。** 我先用纯英文查询扫了一遍，看不出任何变化，
 # 就写进 EQUIVALENT 断言「空查询走原逻辑也返回 True，那个早退是冗余的」。
 # 错的：纯英文查询在 **L428** 就 return 了 —— `if not re.search(CJK, query): return True`
 # 压根到不了 L426 的效果。那组输入测的是 L428，不是 L426。
@@ -611,7 +611,7 @@ def test_check_quotes_dedupes_overlong_spans(tmp_path):
 # 这是本项目「先解释后验证」的第三个变体：前两次是量错和期望错，这次是量到了别的分支。
 
 # 19 个互不相同的汉字 -> 18 个互不相同的 2-gram；再配 2 个英文词凑成 20 个词。
-# ⚠️ 不能用同一个字重复 —— 那 18 个 2-gram 会全部退化成同一个词，命中数虚高。
+# [WARN] 不能用同一个字重复 —— 那 18 个 2-gram 会全部退化成同一个词，命中数虚高。
 _CJK = [chr(c) for c in (0x4E00, 0x4E8C, 0x4E09, 0x56DB, 0x4E94, 0x516D,
                         0x4E03, 0x516B, 0x4E5D, 0x5341, 0x7532, 0x4E59,
                         0x4E19, 0x4E01, 0x620A, 0x5DF1, 0x5E9A, 0x8F9B, 0x58EC)]
@@ -955,7 +955,7 @@ def test_no_plan_short_circuits_reflection_regardless_of_rounds(tmp_path):
 # ===========================================================================
 # `if len(val) > 1 and val.startswith('-')` —— 长度门槛把**单个连字符**排除在外。
 #
-# ⚠️ **可观察量是报错文案，不是退出码。** 实测三种值都 exit 2：
+# [WARN] **可观察量是报错文案，不是退出码。** 实测三种值都 exit 2：
 #   '-'         守卫不触发，被下游拒（"来源 - 点不回原文"）
 #   'sub-dir/a' 守卫不触发，被下游拒
 #   '--text'    守卫触发（"那看起来是下一个选项"）
@@ -1088,7 +1088,7 @@ def test_html_report_truncates_to_exactly_500(tmp_path):
 # `len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY`
 # MIN_IDENTITY_BODY = 400（任一侧正文不足 400 字按空壳拒：404 / 风控页 / JS 壳）
 #
-# ⚠️ **门槛量的是 `_norm_body()` 之后的长度，不是原始长度。**
+# [WARN] **门槛量的是 `_norm_body()` 之后的长度，不是原始长度。**
 # `_norm_body` 会把连续空白压成一个空格并 strip —— 我第一版用
 # `("nav " * 20) + FRAG + ...` 构造，原始 256 字、归一化只有 236，
 # 于是「400 字」那个用例其实只有 236 字，被拒得莫名其妙。
@@ -1195,7 +1195,7 @@ def _vr_cci_run(text_c2, line_body):
 def test_claim_prefix_registered_at_exactly_16_chars():
     """**恰好 16 字要登记**（`len(text) >= 16` 是闭区间）。
 
-    ⚠️ **我第一版这条又是空转的**：我用了 21 字和 15 字当样本 ——
+    [WARN] **我第一版这条又是空转的**：我用了 21 字和 15 字当样本 ——
     21 > 16 照样登记、15 < 16 照样不登记，**两个样本都不在边界上**，
     于是装上 `>= 16` → `> 16` 与 `[:16]` → `[:17]` 全都照样绿。
     是验证脚本抓出来的。**又一次「只喂正常值」。**
@@ -1554,7 +1554,7 @@ def test_tier_cli_never_writes_into_the_scripts_directory(tmp_path):
 # ===========================================================================
 # `10 <= title_len <= 80` → 1.0 ｜ `< 10` → 0.5 ｜ `> 80` → 0.7
 #
-# ⚠️ 隔离技巧：query = "aa"、标题与内容同长且都是同一串字符 ——
+# [WARN] 隔离技巧：query = "aa"、标题与内容同长且都是同一串字符 ——
 # 于是两个 coverage 恒为 1.0（除了 len<2 那种 "aa" 装不进 "a" 的情况），
 # **分数里唯一在动的就是 length_score**，分档值因此是干净可读的。
 #

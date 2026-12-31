@@ -178,7 +178,7 @@ def _d035_export():
     led.add_source(cid, "https://arxiv.org/abs/2401.00001", title="A", tier=1)
     md = led.export_md()
     js = led.export_json()
-    # ⚠️ export_json 返回的是 **dict**，不是字符串。
+    # [WARN] export_json 返回的是 **dict**，不是字符串。
     #    第一版我写 `isinstance(js, str)`，于是判据报 FAIL 而代码是对的 ——
     #    **没量就写判据**，与本项目此前那些次一模一样。
     #    教训固化在这里：判据里出现类型断言，先跑一次把类型打出来。
@@ -230,7 +230,7 @@ def _d010_sorted_desc():
     _plan, res = _fixture()
     out = sc.CraapScorer().score_batch(list(res), query=_QUERY)
     tot = [round(r.craap_score["total"], 2) for r in out]
-    # ⚠️ **score_batch 会就地改写入参**（实测 out is res）——
+    # [WARN] **score_batch 会就地改写入参**（实测 out is res）——
     #    所以判据必须用返回值，不能回头看 res 的顺序。
     return tot == sorted(tot, reverse=True), "score_batch 返回顺序 total=%s（降序=%s）" % (
         tot, tot == sorted(tot, reverse=True))
@@ -320,7 +320,7 @@ def _d030_pie():
     from report import MermaidGenerator
     _plan, res = _fixture()
     out = MermaidGenerator.source_distribution(res)
-    # ⚠️ 空语料时返回**空串**（实测 len=0）。所以这条判据必须喂真数据 ——
+    # [WARN] 空语料时返回**空串**（实测 len=0）。所以这条判据必须喂真数据 ——
     #    第一版喂了 []，两版都返回空串，看着像「通过」其实什么都没测。
     return out.lstrip().startswith("pie"), "source_distribution 首行=%r（%d 字符）" % (
         out.split("\n")[0][:40] if out else "", len(out))
@@ -385,12 +385,12 @@ def _d005_numbering_unique():
 
 
 # ---------------------------------------------------------------- dr-005 的骨架路径
-# ⚠️⚠️ **本项目有两条报告渲染路径，能力差别极大，别再混着量。**
+# [WARN][WARN] **本项目有两条报告渲染路径，能力差别极大，别再混着量。**
 #
 # `skeleton.py` —— 规范路径，**从证据账本生成** Markdown：
 #     ## 一页拍板 / 执行摘要 / <主题> / 调研方法 / 结论与建议 / 来源
 #     每条 claim 行尾挂 [N]（账本 primary_index），来源登记表带 Tier/标题/URL，
-#     未验证 claim 标 ⚠️ 并写明原因。`validate_report.py` 审的正是这一套。
+#     未验证 claim 标 [WARN] 并写明原因。`validate_report.py` 审的正是这一套。
 #
 # `report.py` —— v4/v5 血统的 HTML 路径（Mermaid 图表），**账本那套 [N] 约定没有**。
 #
@@ -442,11 +442,11 @@ def _d005_skeleton_source_table():
 
 
 def _d005_skeleton_marks_unverified():
-    """骨架路径：未验证 claim 带 ⚠️ 且写明原因。"""
+    """骨架路径：未验证 claim 带 [WARN] 且写明原因。"""
     import skeleton as sk
     md = sk.build_skeleton(_skeleton_ledger(), title="RAG 调研")
-    return ("⚠️" in md and "pending" in md), (
-        "⚠️ 出现 %d 次，含未达判据的说明=%s" % (md.count("⚠️"), "pending" in md))
+    return ("[WARN]" in md and "pending" in md), (
+        "[WARN] 出现 %d 次，含未达判据的说明=%s" % (md.count("[WARN]"), "pending" in md))
 
 
 def _d005_skeleton_sections():
@@ -553,7 +553,7 @@ def _d025_excludes_unavailable():
 #   score(...) 的签名要带 .url 的结果对象，不是 (query,title,content) ——
 #   按期望原文直接调会抛 AttributeError。判据一律走 `_score_relevance`。
 #
-# ⚠️ exp1 与 exp3 在期望原文里高度重叠（一个说机制、一个说结果）。
+# [WARN] exp1 与 exp3 在期望原文里高度重叠（一个说机制、一个说结果）。
 #    这里**不把两条合并成一条**：exp1 判的是「机制上不依赖空格分词」
 #    ——所以额外断言「按空格切出的那个整串**不是**标题的子串」，
 #    这样正分只能来自更细粒度的匹配；exp3 判的是用户可见的结果（分数 > 0）。
@@ -571,7 +571,7 @@ def _d028_no_space_dependency():
     # ——**整串不是子串**，所以 v3 的覆盖度必然是 0。
     whole_is_sub = q.lower() in title.lower()
     ok = v > 0 and not whole_is_sub
-    # ⚠️ 标签写成「整串**不是**标题子串=True」而不是「整串是子串=False」。
+    # [WARN] 标签写成「整串**不是**标题子串=True」而不是「整串是子串=False」。
     #    两种写法都能表达同一件事，但前者的 True 读起来是「符合预期」。
     #    **第一版我把 `whole_not_sub` 印成「整串是标题子串=True」——判据对、文字反了**，
     #    读的人会得出与事实相反的结论。量出来的细节文本误导人，比数字错更坏。
@@ -596,7 +596,7 @@ def _d028_char_ngram():
 
 
 def _d028_relevance_positive():
-    # ⚠️ 标题**故意不含查询整串**（`推理成本优化` vs `大模型推理的成本优化路径`，
+    # [WARN] 标题**故意不含查询整串**（`推理成本优化` vs `大模型推理的成本优化路径`，
     #    中间隔了个「的」）。第一版我把标题写成 `大模型推理成本测算` ——
     #    整串正好是子串，于是**连 v3 的 split() 都能命中**，
     #    把相关性退回 v3 实现时这条判据照样绿 ⇒ **一条没有区分力的判据**。
@@ -624,7 +624,7 @@ def _d028_mixed_query():
 #   resolve_preset_key(effort='quick', depth='extreme')     = 'quick'
 #   resolve_preset_key(effort='exhaustive', depth='quick') = 'extreme'
 #
-# ⚠️ 期望原文里的「跳过专家团 / 单 Agent 串行 / red-team 对抗评审 / 多轮修订 /
+# [WARN] 期望原文里的「跳过专家团 / 单 Agent 串行 / red-team 对抗评审 / 多轮修订 /
 #    计划确认门待确认清单」**不是代码，是 SKILL.md 里的工作流散文**：
 #    搜遍 scripts/*.py 与 scripts/engines/*.py 没有任何按 effort 分级的
 #    专家团/红队/修订轮常量；`待确认`/`确认门`/`计划确认` 只在 SKILL.md 出现
@@ -688,7 +688,7 @@ def _d009_hit_counted():
     before = c.stats()["hits"]
     c.get("k1")
     after = c.stats()["hits"]
-    # ⚠️ 这里**真的要查一次不存在的键**。
+    # [WARN] 这里**真的要查一次不存在的键**。
     #    第一版的 detail 印「查不存在的键 misses=0」来佐证「命中与未命中是两个计数器」，
     #    可那次查询根本没发生 —— misses=0 只是因为压根没查。
     #    **detail 里出现一个我没量过的数字，读的人会以为量过了**（v6.98 已经栽过一次）。
@@ -889,7 +889,7 @@ def _d040_run_probe(engines):
 
 
 def _d040_four_levels():
-    """四级判定：✅ 功能正常 / ⚠️ 0 结果 / ❌ 不可用 / ⏭ 跳过。"""
+    """四级判定：[OK] 功能正常 / [WARN] 0 结果 / [FAIL] 不可用 / [SKIP] 跳过。"""
     engines = [
         _d040_fake_engine('fake-ok', 'ok'),
         _d040_fake_engine('fake-empty', 'empty'),
@@ -897,8 +897,8 @@ def _d040_four_levels():
         _d040_fake_engine('fake-lookup', 'none', caps=('lookup',)),
     ]
     out, _err, _exc = _d040_run_probe(engines)
-    marks = ('✅ fake-ok' in out and '⚠️ fake-empty' in out and
-             '❌ fake-fail' in out and '⏭  fake-lookup' in out)
+    marks = ('[OK] fake-ok' in out and '[WARN] fake-empty' in out and
+             '[FAIL] fake-fail' in out and '[SKIP]  fake-lookup' in out)
     summary = ('功能正常 1' in out and '0 结果 1' in out and
                '不可用 1' in out and '跳过 1' in out)
     ok = marks and summary
@@ -908,7 +908,7 @@ def _d040_four_levels():
 
 
 def _d040_list_is_config_only():
-    """--list 的 ✅ 只代表「配置就绪」，功能可用性只由 --probe 判。"""
+    """--list 的 [OK] 只代表「配置就绪」，功能可用性只由 --probe 判。"""
     import io
     from contextlib import redirect_stdout
     import research
@@ -1128,7 +1128,7 @@ def _d027_eta_shape():
 def _d027_duration_format():
     """elapsed_formatted 的**实际**格式被钉住。
 
-    ⚠️ 规格（dr-027）写的是 'MM:SS' / 'HH:MM:SS'，**实现是 '2m5s' / '1h2m'**
+    [WARN] 规格（dr-027）写的是 'MM:SS' / 'HH:MM:SS'，**实现是 '2m5s' / '1h2m'**
     （人写的短格式）。规格与实现不一致 —— 判断留给人（见 PARTIAL_NOTES），
     这里钉的是**实现当前的行为**，这样哪天有人改了格式会当场变红。
     """
@@ -1190,7 +1190,7 @@ def _d014_two_independent_sources():
 def _d014_single_source_marked():
     """单源结论在报告里标成「单源待确认」（不是当结论用）。
 
-    ⚠️ 这里用**真实的 verify.Claim**（字段是 statement + evidence），
+    [WARN] 这里用**真实的 verify.Claim**（字段是 statement + evidence），
     因为 research.py 传进报告的就是它 —— v6.106 实测：报告的结论章原先
     只认账本 claim 的 `text` + `sources`，于是 verify.Claim 的正文读成空、
     来源数读成 0 → 每条都被判成「单源待确认」。
@@ -1601,12 +1601,12 @@ def _d021_cache_dir_ttl():
 def _d021_per_source_report():
     """逐源打印取到几条，取不到的要说原因。
 
-    ⚠️ 打印语句在 `search_all()` 函数体内，真调它要发网络请求 ——
+    [WARN] 打印语句在 `search_all()` 函数体内，真调它要发网络请求 ——
     所以这里核对**三行打印是否存在**（源码断言），不是行为断言。
     """
     src = (SCRIPTS / 'search.py').read_text(encoding='utf-8')
-    pats = ('✅ {source}: {count} 个结果', '⚠️  {source}: 无结果',
-            '❌ {source}: {e}')
+    pats = ('[OK] {source}: {count} 个结果', '[WARN]  {source}: 无结果',
+            '[FAIL] {source}: {e}')
     missing = [p for p in pats if p not in src]
     ok = not missing
     return ok, ("三行打印齐全=%s%s" % (ok, ("；缺 %s" % missing) if missing else ""))
@@ -1616,7 +1616,7 @@ def _d021_per_source_report():
 def _d032_own_engine_classes():
     """v3 引擎名由 search.py 自己的解析类承接（注册表不加载这个入口）。
 
-    ⚠️ 精确地说：**`baidu` / `bing` 这两个名字在注册表里不存在**（v4 用的是
+    [WARN] 精确地说：**`baidu` / `bing` 这两个名字在注册表里不存在**（v4 用的是
     `baidu-html` / `bing-html`）；但 `duckduckgo` **在注册表里也有** ——
     那是 v4 的 Layer 4 降级引擎（另一个实现）。所以判据是**实现归谁**：
     v3 用的类都定义在 search.py 里，不是从 engines.* 导入的。
@@ -1700,7 +1700,7 @@ CHECKS = {
         ("骨架 Markdown 含一页拍板/执行摘要/调研方法/结论与建议/来源", _d005_skeleton_sections),
         ("骨架 Markdown 每条 claim 行尾挂 [N] 可回源", _d005_skeleton_citations),
         ("骨架 Markdown 来源登记表含编号/Tier/标题/URL", _d005_skeleton_source_table),
-        ("骨架 Markdown 未验证 claim 带 ⚠️ 且写明原因", _d005_skeleton_marks_unverified),
+        ("骨架 Markdown 未验证 claim 带 [WARN] 且写明原因", _d005_skeleton_marks_unverified),
     ],
     "dr-025": [
         ("降级链按 (layer, priority) 升序排列", _d025_ordering),
@@ -1747,9 +1747,9 @@ CHECKS = {
          _d042_query_provenance),
     ],
     "dr-040": [
-        ("按 ✅/⚠️/❌/⏭ 四级判定引擎真实可用性（功能自检）",
+        ("按 [OK]/[WARN]/[FAIL]/[SKIP] 四级判定引擎真实可用性（功能自检）",
          _d040_four_levels),
-        ("不把 --list / --route 的 ✅ 当作功能可用（那只代表配置就绪）",
+        ("不把 --list / --route 的 [OK] 当作功能可用（那只代表配置就绪）",
          _d040_list_is_config_only),
         ("Gitee 未配 token 不进配置就绪集合；ModelScope 无 search 能力"
          "（只能按精确 model id 取卡）", _d040_config_gated_sources),
@@ -1908,7 +1908,7 @@ def main() -> int:
         meta = by_id.get(eid)
         print("-" * 78)
         print(f"[{eid}] {meta.get('name') if meta else '（评测文件里没有这一条！）'}")
-        # ⚠️ 判一个 evals.json 里**不存在**的条目，必须判失败。
+        # [WARN] 判一个 evals.json 里**不存在**的条目，必须判失败。
         #    第一版只在标题里印一句「（评测文件里没有这一条！）」然后照跑判据、
         #    照常计入「机械判定 N/M」—— 也就是说：**删掉评测文件里的一条，
         #    判定器会继续判它、并且把它算成通过**。
@@ -1923,7 +1923,7 @@ def main() -> int:
             continue
         print(f"       原始期望 {len(meta.get('expected_behavior') or [])} 条，"
               f"本版机械判定 {len(checks)} 条")
-        # ⚠️ 每个判据**只跑一次**。第一版为了算「整条过没过」又调了一遍，
+        # [WARN] 每个判据**只跑一次**。第一版为了算「整条过没过」又调了一遍，
         # 于是 TTL 那条白睡 1.4 秒，而且判据里的临时目录被建了两遍 ——
         # 判据自己有副作用时，重复执行不是「多花点时间」，是**结论不可信**。
         ev_ok = True

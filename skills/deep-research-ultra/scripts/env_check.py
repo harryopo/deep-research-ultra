@@ -201,7 +201,7 @@ def _check_skill(name: str) -> Tuple[bool, str]:
         return True, str(found)
     searched = '、'.join(str(p) for p in _get_skill_directories())
     return False, (f'全局 skill 未找到 {name}；找过：{searched or "（本机没有 skill 安装根）"}。'
-                   f'没装不影响开工（🤖 那一档改用宿主内置 WebSearch/WebFetch），'
+                   f'没装不影响开工（[AGENT] 那一档改用宿主内置 WebSearch/WebFetch），'
                    f'要装就按 README 的方式二装到上面任一目录')
 
 
@@ -279,7 +279,7 @@ def _degrade_lines(report: EnvReport) -> List[str]:
     rest = [c for c in report.warnings if c.category != 'net']
     lines: List[str] = []
     if dead:
-        lines.append(f'  ⚠️ 直连探测失败 {len(dead)} 个主机：'
+        lines.append(f'  [WARN] 直连探测失败 {len(dead)} 个主机：'
                      + '、'.join(c.name for c in dead))
         lines.append('     → 这只是"直连 443 这条路径"不通，**不代表对应引擎取不到数据**'
                      '（实测反例：env_check 报 github.com 不通的同时，--probe 里 '
@@ -287,7 +287,7 @@ def _degrade_lines(report: EnvReport) -> List[str]:
         lines.append('     → **以 `research.py --probe` 为准**：它真发一次查询，'
                      '这才是"今天出不出得来数据"的唯一判据')
     if rest:
-        lines.append(f'  ⚠️ 缺增强 {len(rest)} 项（每少一项就少一块能力）：')
+        lines.append(f'  [WARN] 缺增强 {len(rest)} 项（每少一项就少一块能力）：')
         for c in rest:
             detail = c.detail
             if c.category == 'env' and detail == f'缺少环境变量 {c.name}':
@@ -305,7 +305,7 @@ def format_report(report: EnvReport, verbose: bool = False) -> str:
         lines.append(f'   {PROFILES[report.profile]["desc"]}')
     lines.append('')
     for c in report.checks:
-        mark = '✅' if c.ok else ('⚠️' if c.optional else '❌')
+        mark = '[OK]' if c.ok else ('[WARN]' if c.optional else '[FAIL]')
         tag = {'command': '命令', 'env': '环境变量', 'skill': '全局skill',
                'module': '模块', 'net': '网络'}.get(c.category, c.category)
         line = f'  {mark} [{tag}] {c.name}'
@@ -314,21 +314,21 @@ def format_report(report: EnvReport, verbose: bool = False) -> str:
         lines.append(line)
     lines.append('')
     if report.missing:
-        lines.append(f'❌ 缺失 {len(report.missing)} 项，尚未就绪：')
+        lines.append(f'[FAIL] 缺失 {len(report.missing)} 项，尚未就绪：')
         for c in report.missing:
             lines.append(f'    - {c.name}: {c.detail}')
         lines.append('   修复：运行 setup 或安装对应依赖后重跑 --env-check')
     else:
         if report.net_skipped:
-            lines.append('ℹ️ 本次 --no-net 跳过了网络探测，数据源连通性未验证')
+            lines.append('ℹ 本次 --no-net 跳过了网络探测，数据源连通性未验证')
         degrade = _degrade_lines(report)
         if degrade:
-            lines.append('⚠️ 就绪（核心项全过），但下面这些不是零代价：')
+            lines.append('[WARN] 就绪（核心项全过），但下面这些不是零代价：')
             lines.extend(degrade)
         elif report.net_skipped:
-            lines.append('✅ 就绪（核心项全过；连通性未验证）')
+            lines.append('[OK] 就绪（核心项全过；连通性未验证）')
         else:
-            lines.append('✅ 环境完全就绪')
+            lines.append('[OK] 环境完全就绪')
     return '\n'.join(lines)
 
 

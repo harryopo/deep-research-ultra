@@ -357,14 +357,14 @@ class TestGateCitationEvidenceAlignment:
 
     def test_cited_unverified_claim_with_warning_marker_passes(self, tmp_path):
         from validate_report import validate_report
-        r = validate_report(self._report('（⚠️ 单源待补）'), ledger=self._led(tmp_path))
+        r = validate_report(self._report('（[WARN] 单源待补）'), ledger=self._led(tmp_path))
         assert r.passed is True, r.issues
         assert r.stats['cited_pending_marked'] == 1
-        assert any('已标 ⚠️' in w for w in r.warnings), r.warnings
+        assert any('已标 [WARN]' in w for w in r.warnings), r.warnings
 
     def test_low_full_coverage_alone_only_warns(self, tmp_path):
         from validate_report import validate_report
-        r = validate_report(self._report('（⚠️ 单源待补）'), ledger=self._led(tmp_path),
+        r = validate_report(self._report('（[WARN] 单源待补）'), ledger=self._led(tmp_path),
                             min_coverage=0.6)
         assert r.stats['coverage'] < 0.6
         assert any('覆盖率' in w for w in r.warnings), r.warnings
@@ -660,7 +660,7 @@ _OK_ITEM = SimpleNamespace(title='NL2Bash: A Dataset and Semantic Parsing Models
 
 
 class TestSourceGateSufficiency:
-    """判据是"真的出得来数据"的源数 + 层数 + 一手制品通道，不是 --list 的 ✅ 数。
+    """判据是"真的出得来数据"的源数 + 层数 + 一手制品通道，不是 --list 的 [OK] 数。
 
     实测一次调研：5 个源可用却全集中在检索层，arXiv 全文 406、GitHub code/Gitee
     缺 key、MCP 全没连——数量看着够，独立性和一手溯源都不够。
@@ -1089,5 +1089,5 @@ class TestMcpCheckReallyConnects:
     def test_handshake_failure_shows_the_reason(self, capsys):
         mcp, _ = self._mcp('firecrawl', tools=[], error='firecrawl: 超时（25s）')
         out = self._run([mcp], capsys)
-        assert '✅' not in out, '连不上的 server 不能报"可用"'
+        assert '[OK]' not in out, '连不上的 server 不能报"可用"'
         assert '超时' in out and '0/1' in out

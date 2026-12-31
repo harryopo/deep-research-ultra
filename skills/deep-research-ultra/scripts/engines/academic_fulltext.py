@@ -107,7 +107,7 @@ class ArxivFulltextEngine(SearchEngine):
     能力：search, academic, fulltext, latex
     数据量：2.4M+ 预印本
     API Key：无需
-    国内可用：✅
+    国内可用：[OK]
     速率限制：3 秒/请求（官方建议）
     功能：元数据搜索 + PDF/HTML/LaTeX 全文获取
 
@@ -354,7 +354,7 @@ class ArxivFulltextEngine(SearchEngine):
         check = verify_pdf_artifact(raw or b'', clean_id)
         self.last_download = check
         if not check['ok']:
-            print(f'❌ arXiv PDF 制品校验未过（{clean_id}）：{check["reason"]}', file=sys.stderr)
+            print(f'[FAIL] arXiv PDF 制品校验未过（{clean_id}）：{check["reason"]}', file=sys.stderr)
             return None
         try:
             with open(save_path, 'wb') as f:
@@ -381,7 +381,7 @@ class ArxivFulltextEngine(SearchEngine):
         self._rate_limit()
         raw = _http_get(url, timeout=60, proxy=kwargs.get('proxy')) or b''
         if not raw.startswith(b'\x1f\x8b'):
-            print(f'❌ arXiv LaTeX 不是 gzip 包（{clean_id}）：拿到 {len(raw)} 字节，'
+            print(f'[FAIL] arXiv LaTeX 不是 gzip 包（{clean_id}）：拿到 {len(raw)} 字节，'
                   f'前缀 {raw[:16]!r}——多半是报错页或源码不存在', file=sys.stderr)
             return None
         return {'tar_gz': raw, 'paper_id': clean_id}
@@ -398,7 +398,7 @@ class UnpaywallEngine(SearchEngine):
     能力：search, academic, fulltext, oa
     数据量：1000 万+ OA 文章索引
     API Key：无需（**必需 email 参数**）
-    国内可用：✅
+    国内可用：[OK]
     速率限制：100,000 calls/day
     功能：DOI → OA PDF URL 解析（标题搜索端点已由官方下线，见 search()）
 
@@ -746,7 +746,7 @@ class CitationGraphEngine(SearchEngine):
     能力：search, academic, citation_graph, intents, influential
     数据量：214M 论文 / 2.49B 引用 / 79M 作者
     API Key：可选（S2_API_KEY，有 Key 1 RPS，无 Key 1000 RPS 共享）
-    国内可用：✅
+    国内可用：[OK]
     独有能力：citation intents（methodology/background/result）+ influential citations
     功能：引用图谱构建（Inciteful 风格）+ 批量查询 + 相似论文推荐
 

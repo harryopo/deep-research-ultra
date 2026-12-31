@@ -462,7 +462,7 @@ def build_markdown(h: RepoHealth) -> str:
              f'> 检测时间：{h.detected_at}（数据源：{"GitHub REST API" if h.host == "github" else "Gitee v5 API"}；OSV 官方）',
              '']
     if h.verdict in UNVERIFIED:
-        lines.append(f'### ⚠️ 未核实（verdict={h.verdict}，HTTP {h.http_status or "—"}）')
+        lines.append(f'### [WARN] 未核实（verdict={h.verdict}，HTTP {h.http_status or "—"}）')
         lines.append('- 本次一条官方事实都没拿到，因此**不能**据此判该仓库有风险或无风险')
         lines.append(f'- 原因与对策：{unverified_fix(h)}')
         lines.append('- 综合结论：**UNKNOWN（未核实）**，不是 LOW 也不是 HIGH')
@@ -473,7 +473,7 @@ def build_markdown(h: RepoHealth) -> str:
     f = h.facts
     lines.append(f'| 描述 | {f.get("description") or "-"} |')
     if f.get('rename_note'):
-        lines.append(f'| 路径核对 | 🔴 {f.get("rename_note")} |')
+        lines.append(f'| 路径核对 | [HIGH] {f.get("rename_note")} |')
     lines.append(f'| 语言 | {f.get("language") or "-"} |')
     lines.append(f'| Star | {f.get("stars") if f.get("stars") is not None else "-"} |')
     lines.append(f'| Fork | {f.get("forks") if f.get("forks") is not None else "-"} |')
@@ -494,16 +494,16 @@ def build_markdown(h: RepoHealth) -> str:
     lines.append('')
     lines.append('### 风险清单')
     if not h.risks:
-        lines.append('- ✅ 未检出明显风险（仍需按六维质量门人工复核）')
+        lines.append('- [OK] 未检出明显风险（仍需按六维质量门人工复核）')
     for r in h.risks:
-        icon = {'high': '🔴', 'medium': '🟠', 'low': '🟡'}.get(r['level'], '⚪')
+        icon = {'high': '[HIGH]', 'medium': '[WARN]', 'low': '[WARN]'}.get(r['level'], '[N/A]')
         lines.append(f'- {icon} [{r["level"].upper()}] {r["category"]}：{r["detail"]}')
     if h.risks:
         lines.append(f'\n**综合风险等级：{h.overall().upper()}**')
     lines.append('')
     if h.cve_status == 'unknown':
         lines.append('## 已知安全漏洞（OSV）')
-        lines.append(f'- ⚠️ **CVE 未取到（不是 0 个）**：{h.cve_note or "OSV 回执不可判定"}')
+        lines.append(f'- [WARN] **CVE 未取到（不是 0 个）**：{h.cve_note or "OSV 回执不可判定"}')
         lines.append('- 需要 CVE 数字时：直接打 `api.osv.dev/v1/query` 或 GitHub Advisory，'
                      '把请求体与返回条数一起记进证据，别引用本节的空结果')
         lines.append('')

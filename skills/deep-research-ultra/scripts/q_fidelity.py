@@ -317,7 +317,7 @@ def one_line(payload: Dict[str, Any]) -> str:
     first = deg[0]
     example = first.get('query') or ''
     missing = '、'.join(first.get('missing') or [])
-    return (f'🔬 检索保真：{len(deg)} 组（引擎×查询）被削成了首项 —— '
+    return (f'[CHECK] 检索保真：{len(deg)} 组（引擎×查询）被削成了首项 —— '
             f'{engines} 收到「{example}」，'
             f'其余内容词（{missing}）在结果里 0 命中。'
             f'这不是「没资料」，是这个通道只搜了第一个词；'

@@ -75,7 +75,7 @@ latex = e.fetch_latex("2404.19756")
 - 数据量：2.4M+ 预印本
 - API Key：无需
 - 速率限制：3 秒/请求（官方建议）
-- 国内可用：✅
+- 国内可用：[OK]
 
 **这个引擎的两条实情**（别照名字理解）：
 
@@ -86,7 +86,7 @@ latex = e.fetch_latex("2404.19756")
   而 `all:electron` / `ti:electron` / `abs:...` / 多词 AND **单发也恒回 406**；
   连发 4 发以上（间隔 ≤6s）时连分类式都被打成 406。所以 406 有两因：查询形态、请求频率。
   处置顺序：① 隔 ≥90 秒单发重跑；② arXiv 查询改分类式（`cat:cs.CL`），别用裸关键词整句；
-  ③ 两条都试过再换 OpenAlex / Semantic Scholar / paper-search。**探针 ✅ 只代表分类式那一刻能通，
+  ③ 两条都试过再换 OpenAlex / Semantic Scholar / paper-search。**探针 [OK] 只代表分类式那一刻能通，
   不代表本主题的关键词查询到得了**。
 
 ### 6.2 Unpaywall 开放获取
@@ -102,7 +102,7 @@ result = e.search_by_doi("10.1038/nature12373")
 - 数据量：1000 万+ OA 文章
 - 必需参数：email（`UNPAYWALL_EMAIL` 环境变量）
 - 速率限制：100,000 calls/day
-- 国内可用：✅
+- 国内可用：[OK]
 
 ### 6.3 Semantic Scholar 引用图谱
 
@@ -121,7 +121,7 @@ influential = e.get_influential_citations(paper_id="2404.19756")
 - 数据量：214M 论文
 - 功能：引用图谱 + 引用意图（methodology/background/result）+ influential citations
 - API Key：可选（无 Key 有速率限制）
-- 国内可用：✅
+- 国内可用：[OK]
 
 ---
 
@@ -149,7 +149,7 @@ influential = e.get_influential_citations(paper_id="2404.19756")
 **命令示例**：
 
 ```bash
-# 一键执行开源调研（引擎清单以 Phase 0 --probe 的 ✅ 结果为准，下例为默认可用的组合）
+# 一键执行开源调研（引擎清单以 Phase 0 --probe 的 [OK] 结果为准，下例为默认可用的组合）
 python "${SKILL_DIR}/scripts/research.py" "RAG 开源实现" --auto-route \
   --sources oss-finder,github-deep-search,openalex,baidu-serp --ledger .research/s1/ledger
 
@@ -192,7 +192,7 @@ python "${SKILL_DIR}/scripts/repo_health.py" "https://gitee.com/oschina/xx" --js
 > 未核实就只有两条路：配好 `GITHUB_TOKEN` 重跑，或在报告里如实标"该仓库事实未核实"。
 
 **输出要求**：
-- 结论前置"风险标签"：🔴 高风险（停更/强传染许可证/CVE 未修复）/ 🟠 中风险 / 🟢 低风险；无官方 API 数据支撑的指标一律标注"未核实"
+- 结论前置"风险标签"：[HIGH] 高风险（停更/强传染许可证/CVE 未修复）/ [WARN] 中风险 / [OK] 低风险；无官方 API 数据支撑的指标一律标注"未核实"
 - 推荐清单表格增加列：`风险标签 | 许可证 | 最近提交 | 适配性 | 落地成本(高/中/低) | 量化指标`
 - 六维任一缺失 → 校验门拦截（写入账本后重跑 `validate_report.py`）
 
@@ -235,7 +235,7 @@ results = e.search("from langchain.chains import RetrievalQA", max_results=10)
 ```
 
 - 配置：`GITHUB_TOKEN` 环境变量（可选，无 Token 有速率限制 60/h）
-- 国内可用：✅（GitHub API 国内可直连）
+- 国内可用：[OK]（GitHub API 国内可直连）
 - 速率限制：有 Token 5000/h，无 Token 60/h
 
 ---
@@ -429,7 +429,7 @@ python "${SKILL_DIR}/scripts/research.py" "AI 编码 Agent 的证据溯源做法
 所以按账本重跑能复现出同一批命中。`--source-query` 里写错引擎名会直接告警——
 不吭声的话那个引擎照旧收中文主题词，看起来搜过了，实际换词没生效。
 
-⚠️ 换词只保证"命中随词变"，不保证你换到的是切题的词。拿"AI 编码 Agent 的证据溯源"这个主题
+[WARN] 换词只保证"命中随词变"，不保证你换到的是切题的词。拿"AI 编码 Agent 的证据溯源"这个主题
 在 OpenAlex 上做了 6 种给法 × 2 种端点的对照实验，量出来的东西直接决定怎么写词：
 
 | 给法 | 全文端点带回什么 | 字段限定端点（只搜标题+摘要） |
@@ -455,7 +455,7 @@ python "${SKILL_DIR}/scripts/research.py" "AI 编码 Agent 的证据溯源做法
 相关度分数只当过滤器：实验里分数升高的那次（短短语 42.1）命中反而更偏，
 **不许拿 relevance 升高当证据质量达标的凭据**。
 
-🚫 **三条"让工具自动取词"的路子已实测否决，别再重做**（同一主题，逐条人工判切题）：
+[NO] **三条"让工具自动取词"的路子已实测否决，别再重做**（同一主题，逐条人工判切题）：
 
 | 路子 | 做法 | 实测结果 |
 |------|------|----------|
@@ -505,7 +505,7 @@ against sources`）至少把种子论文与 `Citationchaser` 这类近邻工具�
    29 条，两张名次只有 1/29 逐位重合（`Evaluation Methodology` 的 total 83.2 看着体面，
    relevance 只有 30）。账本现已同时存 `relevance` 与 `relevance_capped`，按前者读；
    `relevance_capped=True` 表示判定器没听懂这个语料，**不是"评出来不相关"**。
-   `research.py` 每次检索后也会打一行「📐 相关性分布」，明说"留下的里还有多少低于阈值"。
+   `research.py` 每次检索后也会打一行「[CALC] 相关性分布」，明说"留下的里还有多少低于阈值"。
 
 
 ##### 主题锚词表：什么时候能开 `--strict-anchor`，什么时候**绝对不能**（v6.83 / v6.86）
@@ -514,7 +514,7 @@ against sources`）至少把种子论文与 `Citationchaser` 这类近邻工具�
 **方向**是对的，v6.83 把它做实了：`score.py` 有一张**主题锚词表**
 （`retrieval` / `augmented` / `generation` / `RAG` / `kubernetes` / `vector` …），
 `topic_anchor_hits()` 数标题命中了几个。每次检索后 `research.py` 报一行
-「📎 主题锚词：N/M 条标题命中锚词」，**默认只报数不过滤**；
+「[ATTACH] 主题锚词：N/M 条标题命中锚词」，**默认只报数不过滤**；
 要它真的过滤得显式加 `--strict-anchor`。
 
 **在技术域（RAG / K8s / 向量库）它是有力的**，实测（211 条标注样本，同一口径）：
@@ -539,7 +539,7 @@ against sources`）至少把种子论文与 `Citationchaser` 这类近邻工具�
 **全部明显切题**（`Pricing Convertible Bonds…` rel=100、`Early Detection of Lung Cancer…`
 rel=100、`Statutory Interpretation…` rel=100），只是表里全是技术词。
 
-🚫 **所以：非技术主题下开 `--strict-anchor` 会让全军覆没。** 噪声是多了几条错材料，
+[NO] **所以：非技术主题下开 `--strict-anchor` 会让全军覆没。** 噪声是多了几条错材料，
 全军覆没是**一份报告都产不出**——后者严重得多。金融 / 医学 / 法律 / 教育 / 农业……
 各有几百个专业术语，补不完，而任何用户主题都可能落在表外。**这不是「表不够大」**，
 是拿一张固定技术词表当全局过滤器，判据的适用域比它要解决的问题窄。
@@ -547,7 +547,7 @@ rel=100、`Statutory Interpretation…` rel=100），只是表里全是技术词
 检索后若看到这行警告：
 
 ```
-⚠️ 命中率只有 0%——这张锚词表很可能不覆盖你这个主题
+[WARN] 命中率只有 0%——这张锚词表很可能不覆盖你这个主题
 ```
 
 意思是**判据不适用于你这次的主题**，不是检索没跑出东西、也不是结果都不相关。
@@ -659,7 +659,7 @@ python "${SKILL_DIR}/scripts/panel.py" review-draft --input <file|text> --role <
 python "${SKILL_DIR}/scripts/tier.py" "https://www.gov.cn/x"                          # → Tier 1
 
 # 6. 报告骨架：引用编号 + 来源登记表由账本直出，Lead 只补带【待写】标记的段落
-#    （未验证 claim 渲染成 ⚠️ 仅作线索，不再逐条留待写标记）
+#    （未验证 claim 渲染成 [WARN] 仅作线索，不再逐条留待写标记）
 python "${SKILL_DIR}/scripts/skeleton.py" --ledger .research/session/ledger -o report.md --title "报告标题"
 
 # 6b. 引文逐字对账：账本每段『…』与报告每段「…」都必须在存档的原始材料里逐字命中

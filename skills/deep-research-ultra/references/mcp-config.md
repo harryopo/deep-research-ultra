@@ -33,31 +33,31 @@ v4.0 改用 MCP 服务器作为首选数据源：
 
 | MCP 服务器 | 免费额度 | 工具数 | 国内可用 | 用途 | 推荐度 |
 |-----------|----------|--------|----------|------|--------|
-| **open-websearch** | 完全免费、无需 Key | 4 | ✅ | Bing/百度/CSDN/DuckDuckGo/Exa/Brave/掘金多引擎 | ⭐⭐⭐⭐⭐ |
-| **Tavily MCP** | 1000 次/月 | 4+ | ✅ | AI 搜索 + 内容提取 + 网站地图 + 爬取 | ⭐⭐⭐⭐⭐ |
-| **arxiv-mcp-server** | 完全免费 | 4 | ✅ | arXiv 论文搜索与下载 | ⭐⭐⭐⭐⭐ |
-| **paper-search-mcp** | 完全免费 | 多个 | ✅ | 本引擎只用 7 个公开源（arXiv/PubMed/bioRxiv/medRxiv/Semantic Scholar/Crossref/IACR；默认并查 arXiv+Semantic Scholar+Crossref）；已禁用 Sci-Hub/Google Scholar | ⭐⭐⭐⭐⭐ |
-| **Firecrawl MCP** | 500 credits/月 | 13 | ✅ | 搜索+抓取+爬取+地图+浏览器交互+自主研究 agent | ⭐⭐⭐⭐ |
+| **open-websearch** | 完全免费、无需 Key | 4 | [OK] | Bing/百度/CSDN/DuckDuckGo/Exa/Brave/掘金多引擎 | [STAR][STAR][STAR][STAR][STAR] |
+| **Tavily MCP** | 1000 次/月 | 4+ | [OK] | AI 搜索 + 内容提取 + 网站地图 + 爬取 | [STAR][STAR][STAR][STAR][STAR] |
+| **arxiv-mcp-server** | 完全免费 | 4 | [OK] | arXiv 论文搜索与下载 | [STAR][STAR][STAR][STAR][STAR] |
+| **paper-search-mcp** | 完全免费 | 多个 | [OK] | 本引擎只用 7 个公开源（arXiv/PubMed/bioRxiv/medRxiv/Semantic Scholar/Crossref/IACR；默认并查 arXiv+Semantic Scholar+Crossref）；已禁用 Sci-Hub/Google Scholar | [STAR][STAR][STAR][STAR][STAR] |
+| **Firecrawl MCP** | 500 credits/月 | 13 | [OK] | 搜索+抓取+爬取+地图+浏览器交互+自主研究 agent | [STAR][STAR][STAR][STAR] |
 
 ### 2.2 增强 MCP（可选）
 
 | MCP 服务器 | 免费额度 | 工具数 | 国内可用 | 用途 |
 |-----------|----------|--------|----------|------|
-| **Brave Search MCP** | 1000 次/月 | 5+ | ❌ 需代理 | 独立索引、隐私保护、强筛选 |
-| **Exa MCP** | 1000 次/月 | 4 | ❌ 需代理 | 神经网络搜索、AI 增强 |
-| **Semantic Scholar MCP** | 完全免费 | 4+ | ✅ | 200M+ 论文 + AI 引用上下文 |
-| **Scientific-Papers-MCP** | 完全免费 | 5 | ✅ | arXiv/OpenAlex/PMC/bioRxiv/CORE + 引用分析 |
+| **Brave Search MCP** | 1000 次/月 | 5+ | [FAIL] 需代理 | 独立索引、隐私保护、强筛选 |
+| **Exa MCP** | 1000 次/月 | 4 | [FAIL] 需代理 | 神经网络搜索、AI 增强 |
+| **Semantic Scholar MCP** | 完全免费 | 4+ | [OK] | 200M+ 论文 + AI 引用上下文 |
+| **Scientific-Papers-MCP** | 完全免费 | 5 | [OK] | arXiv/OpenAlex/PMC/bioRxiv/CORE + 引用分析 |
 | **mcp-omnisearch** | 取决子 provider | 4 | 取决配置 | 聚合 Tavily/Brave/Kagi/Exa/GitHub/Linkup/Firecrawl |
-| **Sequential Thinking MCP** | 免费 | 1 | ✅ | 强制分步推理（深度调研反思） |
+| **Sequential Thinking MCP** | 免费 | 1 | [OK] | 强制分步推理（深度调研反思） |
 
 ### 2.3 弃用方案
 
 | 工具 | 处置 | 理由 |
 |------|------|------|
-| Jina Reader | ❌ 弃用 | 用 defuddle skill 或 Firecrawl MCP 替代，无需 VPN |
-| Brave（HTML 解析） | ❌ 弃用 | 用 Brave Search MCP 替代（如需代理可用） |
-| Ecosia/Startpage | ❌ 弃用 | 国内不可达，市场份额极低 |
-| 360/神马 | ❌ 弃用 | 市场份额 < 5%，结果重复度高 |
+| Jina Reader | [FAIL] 弃用 | 用 defuddle skill 或 Firecrawl MCP 替代，无需 VPN |
+| Brave（HTML 解析） | [FAIL] 弃用 | 用 Brave Search MCP 替代（如需代理可用） |
+| Ecosia/Startpage | [FAIL] 弃用 | 国内不可达，市场份额极低 |
+| 360/神马 | [FAIL] 弃用 | 市场份额 < 5%，结果重复度高 |
 
 ---
 
@@ -270,7 +270,7 @@ Claude 内置 WebSearch（兜底）
 }
 ```
 
-> ⚠️ **注意**：`.mcp.json` 中的 `${VAR}` 语法会从环境变量读取，避免硬编码 Key。
+> [WARN] **注意**：`.mcp.json` 中的 `${VAR}` 语法会从环境变量读取，避免硬编码 Key。
 
 ---
 

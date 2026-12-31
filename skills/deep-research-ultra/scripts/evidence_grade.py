@@ -499,7 +499,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     payload = grade_all(claims, sources, supports=supports)
     print(headline(payload))
     for row in payload['claims']:
-        mark = {'green': '🟢', 'yellow': '🟡', 'red': '🔴'}[row['color']]
+        mark = {'green': '[OK]', 'yellow': '[WARN]', 'red': '[HIGH]'}[row['color']]
         print(f'  {mark} {row["claim_id"]} [{GRADE_ZH[row["grade"]]}] '
               f'根源 {row["roots"]} · {row["text"][:50]}')
     for line in missing_lines(payload):

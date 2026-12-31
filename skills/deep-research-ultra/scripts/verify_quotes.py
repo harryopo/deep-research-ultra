@@ -480,7 +480,7 @@ def _demote_misses(ledger_dir, report_path, misses):
 
 
 def main(argv=None):
-    # Windows GBK 控制台直跑必崩（审计 R2 实测 UnicodeEncodeError: ✅）——
+    # Windows GBK 控制台直跑必崩（审计 R2 实测 UnicodeEncodeError: [OK]）——
     # 与 skeleton.py 的 force_utf8 同理，本脚本自带 UTF-8 再配置
     for _s in (sys.stdout, sys.stderr):
         if hasattr(_s, 'reconfigure'):
@@ -531,7 +531,7 @@ def main(argv=None):
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         if res['error']:
-            print('⛔ ' + res['error'], file=sys.stderr)
+            print('[ERROR] ' + res['error'], file=sys.stderr)
             return 2
         print('语料 %d 份，待查文本 %d 处，对账引文 %d 段'
               % (res['corpus_files'], res['sources'], res['checked']))
@@ -551,7 +551,7 @@ def main(argv=None):
                   '（『「“ 是逐字标记）' % len(res['misses']), file=sys.stderr)
             return 1
         if res.get('overlong'):
-            print(f'⚠️ {len(res["overlong"])} 段引文超过 {args.max_len} 字'
+            print(f'[WARN] {len(res["overlong"])} 段引文超过 {args.max_len} 字'
                   f'（L2 结构化隔离建议 ≤1200 字）：整页原文整段进账本只会扩大注入面——'
                   '截取最关键的部分，全文留在 raw 存档', file=sys.stderr)
         if res['unchecked']:
@@ -559,9 +559,9 @@ def main(argv=None):
                   '但这对括号承诺的就是逐字——自造口径请改写为〔〕'
                   % (len(res['unchecked']), args.min_len))
             print('      例：%s' % '、'.join('『%s』' % f[:20] for f in res['unchecked'][:6]))
-            print('✅ 已对账的 %d 段逐字命中（短段未判，不算已核）' % res['checked'])
+            print('[OK] 已对账的 %d 段逐字命中（短段未判，不算已核）' % res['checked'])
         else:
-            print('✅ 全部逐字命中')
+            print('[OK] 全部逐字命中')
     return 1 if res['misses'] else 0
 
 

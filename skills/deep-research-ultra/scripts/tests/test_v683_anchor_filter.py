@@ -186,7 +186,7 @@ def test_authority_and_accuracy_carry_no_topic_signal():
 def test_anchor_beats_threshold_tuning_on_the_tradeoff():
     """判据是**性价比**：涨的比掉的多。
 
-    ⚠️ 第一版这条断言写错了：我写成"precision 增益必须大于调阈值"，而实测
+    [WARN] 第一版这条断言写错了：我写成"precision 增益必须大于调阈值"，而实测
     调阈值（>=65）precision 增益确实更大（+14.6 vs 锚词的 +11 左右）。
     **那条断言在要求一个假结论**——它等于说"锚词不该存在"，可锚词是实测出来的
     唯一不掉 recall 的做法。真正该比的是「每牺牲 1 点 recall 换回几点 precision」：
@@ -220,7 +220,7 @@ def test_anchor_beats_threshold_tuning_on_the_tradeoff():
     assert ratio_anchor > ratio_threshold * 3, (
         f'性价比 {ratio_anchor:.1f} : {ratio_threshold:.1f} 差距不到 3 倍')
 
-    # 具体量级也别退化。⚠️ 这两个数换过两次，每次都因为发现"之前算的不是真实行为"：
+    # 具体量级也别退化。[WARN] 这两个数换过两次，每次都因为发现"之前算的不是真实行为"：
     # ① 第一轮 +16.5 / -1.0 —— 建立在 8 条错标上（明确切题的 K8s 仓库被判噪声）
     # ② 第二轮 +11.1 / -0.8 —— 分析脚本**自己写了一份更大的锚词表**，
     #    而真实生效的是 score.py 那份。两份表看起来都合理，直到把同一个测试

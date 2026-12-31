@@ -110,13 +110,13 @@ def _guard_issues(ledger_dir: str) -> List[str]:
                    + '）但没有留痕：写一行进 injection_log.jsonl 再盖戳')
     if raw_only:
         import sys as _sys
-        print(f'ℹ️ 原始抓取材料里另有 {len(raw_only)} 处指令形态（不拦盖戳，进了账本才拦）',
+        print(f'ℹ 原始抓取材料里另有 {len(raw_only)} 处指令形态（不拦盖戳，进了账本才拦）',
               file=_sys.stderr)
     return out
 
 def cited_claim_ids(report_md: str, sources: List[Dict[str, Any]],
                     claims: Optional[List[Dict[str, Any]]] = None) -> tuple:
-    """把正文引用映射回 claim，返回 (未标注集合, 带 ⚠️ 标注集合)。
+    """把正文引用映射回 claim，返回 (未标注集合, 带 [WARN] 标注集合)。
 
     来源登记表不算立论：附录里的 `[N] https://...` 行是在列证据，
     把它当引用会让"列全了来源"反而触发拦截。同理，「## 来源」整节跳过。
@@ -126,7 +126,7 @@ def cited_claim_ids(report_md: str, sources: List[Dict[str, Any]],
     会让已验证 claim 的那行替共享同一来源的未验证 claim 立论（实跑误拦 2 条：
     c-d2-01 与 c-d2-03 共用 tex.stackexchange 那条、c-d3-03 与 c-d3-02 共用 ALCE 那篇）。
     这种误拦 Lead 无论怎么改正文都消不掉——只能删已验证 claim 的引用，或给 verified
-    的行错加 ⚠️，两条都是往账本里灌假信息，正是本工具要防的方向。
+    的行错加 [WARN]，两条都是往账本里灌假信息，正是本工具要防的方向。
     不属于任何 claim 行的段落仍按全局牵连归因：那才是"拿未验证证据下结论"的真形态。
     """
     idx_to_claim = {s.get('primary_index'): s.get('claim_id') for s in sources}
@@ -152,7 +152,7 @@ def cited_claim_ids(report_md: str, sources: List[Dict[str, Any]],
         owner = next((cid for pref, cid in prefixes.items() if pref in line), None)
         if owner:
             ids = {i for i in ids if i == owner}
-        (marked if '⚠' in line else unmarked).update(ids)
+        (marked if '[WARN]' in line else unmarked).update(ids)
     return unmarked, marked
 
 
@@ -524,7 +524,7 @@ def validate_report(report_md: str,
     # 凡报告正文引用其来源以支撑结论的 claim，必须已完成证据评估：
     #   verified = 通过验证；conflict = 两源互斥、已如实并陈（冲突本身是结论，
     #   拦它等于禁止报告矛盾，方向反了）。
-    # pending/supplementing 才是"还没评估完"，必须补验证或在引用处标 ⚠️ 降级，
+    # pending/supplementing 才是"还没评估完"，必须补验证或在引用处标 [WARN] 降级，
     # 标注数量单独计数供复核——想省事只能少写结论，不能少写证据。
     unmarked, marked = cited_claim_ids(report_md, sources, claims)
     status_by_id = {c.get('id'): c.get('status') for c in claims}
@@ -542,12 +542,12 @@ def validate_report(report_md: str,
             f'{len(unverified_cited)} 条 claim 被报告引用但没有验证：'
             f'{"、".join(map(str, unverified_cited[:5]))}'
             f'——补交叉验证（set-status）或一手反查（verify-primary），'
-            f'或在正文该引用处标 ⚠️ 明确降级为待补证据')
+            f'或在正文该引用处标 [WARN] 明确降级为待补证据')
     marked_pending = sorted(
         cid for cid in marked if status_by_id.get(cid) not in graded)
     if marked_pending:
         report.warnings.append(
-            f'{len(marked_pending)} 处引用已标 ⚠️ 明示待补证据：'
+            f'{len(marked_pending)} 处引用已标 [WARN] 明示待补证据：'
             f'{"、".join(map(str, marked_pending[:5]))}（不阻断交付，需后续补验证）')
 
     # ---------- 校验 2c-补（v6.76）：conflict 被引用的提醒（warning，不阻断） ----------
@@ -556,7 +556,7 @@ def validate_report(report_md: str,
     #
     # **但第一版把它做成 issue 是错的，已撤回。** 依据是已有测试
     # `test_cited_conflict_claim_is_allowed` 的立场："冲突本身是结论，拦掉 conflict
-    # 等于禁止报告矛盾，方向反了"——同一组里"待补证据"的用例都显式传了 ⚠ 标记，
+    # 等于禁止报告矛盾，方向反了"——同一组里"待补证据"的用例都显式传了 [WARN] 标记，
     # 唯独 conflict 那个传无标记版本，确立的行为就是"引用 conflict 无需额外标注"。
     # 阻断会禁掉一个合法动作：Lead 已在别处并陈矛盾、结论行不重复标一遍。
     # 方向也与 v6.67/v6.74 定下的「提示不是门」相反：conflict 是**状态**不是**缺陷**。
@@ -570,7 +570,7 @@ def validate_report(report_md: str,
     report.stats['conflict_cited_unmarked'] = len(conflict_unmarked)
     report.stats['conflict_cited'] = len(conflict_cited)
     if conflict_cited:
-        tail = (f'其中 {len(conflict_unmarked)} 处的引用行没带 ⚠️——'
+        tail = (f'其中 {len(conflict_unmarked)} 处的引用行没带 [WARN]——'
                 if conflict_unmarked else '')
         report.warnings.append(
             f'{len(conflict_cited)} 处引用了来源冲突的 claim'
@@ -792,7 +792,7 @@ def validate_report(report_md: str,
         else:
             report.stats['opensource_gate'] = 'six-dims'
             required_dims = {
-                '风险标签': ('🔴', '高风险', '🟠', '中风险', '🟢', '低风险', '风险'),
+                '风险标签': ('[HIGH]', '高风险', '[WARN]', '中风险', '[OK]', '低风险', '风险'),
                 '许可证': ('许可证', 'License', 'MIT', 'GPL', 'Apache'),
                 '维护/最近提交': ('最近提交', '维护', '停更', 'pushed', '活跃'),
                 '适配性': ('适配', '兼容', '技术栈', '改造'),
@@ -1290,7 +1290,7 @@ def verify_stamp(md: str, ledger_dir: Optional[str]) -> tuple:
         return False, '正文与戳不符：盖戳之后正文又被改过（或这行戳是手抄的），请重新 --stamp'
     # v6.62：ledger=none 的戳是「没查过账本」的收据，不是通过凭证。
     # 交付前自检最常见的形态恰恰是没带 --ledger，所以这里必须拦——
-    # 否则「验戳 ✅」会让人以为溯源链验过了。
+    # 否则「验戳 [OK]」会让人以为溯源链验过了。
     if stamp.get('ledger') in (None, 'none'):
         return False, ('戳里没有账本指纹（ledger=none）：这份报告没被溯源验证过，'
                        '拿它交付等于没跑校验门。带上 --ledger 重新过门并盖戳')
@@ -1352,7 +1352,7 @@ v6.62 起 --ledger 是硬要求：不给账本时引用一致性、覆盖率、�
 
     if '--verify-stamp' in args:
         ok, reason = verify_stamp(md, ledger_path)
-        print(('✅ ' if ok else '❌ ') + reason)
+        print(('[OK] ' if ok else '[FAIL] ') + reason)
         return 0 if ok else 1
 
     result = validate_report(
@@ -1375,18 +1375,18 @@ v6.62 起 --ledger 是硬要求：不给账本时引用一致性、覆盖率、�
     }, ensure_ascii=False, indent=2))
     if '--stamp' in args:
         if not ledger_path:
-            print('❌ --stamp 需要 --ledger：没有账本就没有溯源，'
+            print('[FAIL] --stamp 需要 --ledger：没有账本就没有溯源，'
                   '防伪戳不得盖在未验证的报告上（v6.62）。', file=sys.stderr)
             return 2
         if not result.passed:
-            print('❌ 未过门，不盖戳。修完 issues 再跑一次。')
+            print('[FAIL] 未过门，不盖戳。修完 issues 再跑一次。')
             return 1
         try:
             line = write_stamp(report_path, ledger_path, result.stats)
         except ValueError as e:
-            print('❌ ' + str(e), file=sys.stderr)
+            print('[FAIL] ' + str(e), file=sys.stderr)
             return 2
-        print('✅ 已盖防伪戳: ' + line)
+        print('[OK] 已盖防伪戳: ' + line)
     return 0 if result.passed else 1
 
 

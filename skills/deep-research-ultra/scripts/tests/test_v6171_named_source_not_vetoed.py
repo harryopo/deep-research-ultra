@@ -4,7 +4,7 @@
 
   research.py "AI 编码 Agent 的证据溯源做法…" --sources openalex --limit 6
     → 第 1 次 rc=0，正常出 5 条
-    → 第 2 次（两分钟后，换了 --source-query）rc=1，"❌ 未找到结果"
+    → 第 2 次（两分钟后，换了 --source-query）rc=1，"[FAIL] 未找到结果"
 
 两次之间 openalex 端点没变，变的是 `registry.get_fallback_chain()`：它对每个引擎现调一次
 `is_available()`（真发网络请求），那一刻探测失败，openalex 就整个从链里消失。

@@ -193,7 +193,7 @@ def _reachable(url: str, headers: Optional[Dict] = None, timeout: int = 5,
         return True
     except Exception as e:
         if not quiet:
-            print(f'   ⚠️  {urllib.parse.urlparse(url).netloc} 不可达：{e}', file=sys.stderr)
+            print(f'   [WARN]  {urllib.parse.urlparse(url).netloc} 不可达：{e}', file=sys.stderr)
         return False
 
 
@@ -309,7 +309,7 @@ def _get_history(days: int = 7) -> List[Dict]:
             for line in history_file.read_text(encoding='utf-8').strip().split('\n'):
                 if line:
                     entries.append(json.loads(line))
-        except:
+        except Exception:
             continue
 
     # 按时间倒序
@@ -320,7 +320,7 @@ def _get_history(days: int = 7) -> List[Dict]:
 def format_history(entries: List[Dict]) -> str:
     """格式化搜索历史"""
     if not entries:
-        return "📭 暂无搜索历史"
+        return "[MAIL] 暂无搜索历史"
 
     lines = ["# 搜索历史", ""]
     lines.append("| # | 时间 | 查询 | 结果 | 质量分 | 耗时 |")
@@ -377,7 +377,7 @@ def _get_similar_feedback(query: str) -> Optional[Dict]:
                 if overlap > best_score:
                     best_score = overlap
                     best_match = fb
-        except:
+        except Exception:
             continue
 
     # 至少 2 个词重叠才认为相似
@@ -447,7 +447,7 @@ class DuckDuckGoSearch:
             timelimit: 时间限制（d=天, w=周, m=月, y=年）
         """
         if not self.is_available():
-            print("⚠️  ddgs 未安装，请运行: pip install ddgs", file=sys.stderr)
+            print("[WARN]  ddgs 未安装，请运行: pip install ddgs", file=sys.stderr)
             return None
 
         # 自动检测区域
@@ -485,7 +485,7 @@ class DuckDuckGoSearch:
             return formatted
 
         except Exception as e:
-            print(f"⚠️  DuckDuckGo 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  DuckDuckGo 搜索失败: {e}", file=sys.stderr)
             return None
 
     def news(self, query: str, max_results: int = 10,
@@ -529,7 +529,7 @@ class DuckDuckGoSearch:
             return formatted
 
         except Exception as e:
-            print(f"⚠️  DuckDuckGo 新闻搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  DuckDuckGo 新闻搜索失败: {e}", file=sys.stderr)
             return None
 
 
@@ -553,7 +553,7 @@ class TavilySearch:
                topic: str = "general") -> Optional[Dict]:
         """搜索网页"""
         if not self.is_available():
-            print("⚠️  Tavily API Key 未设置", file=sys.stderr)
+            print("[WARN]  Tavily API Key 未设置", file=sys.stderr)
             print("   获取 Key: https://app.tavily.com", file=sys.stderr)
             print("   设置环境变量: export TAVILY_API_KEY=tvly-xxxxx", file=sys.stderr)
             return None
@@ -597,10 +597,10 @@ class TavilySearch:
             return formatted
 
         except urllib.error.HTTPError as e:
-            print(f"❌ Tavily API 错误: {e.code} {e.reason}", file=sys.stderr)
+            print(f"[FAIL] Tavily API 错误: {e.code} {e.reason}", file=sys.stderr)
             return None
         except Exception as e:
-            print(f"❌ Tavily 搜索失败: {e}", file=sys.stderr)
+            print(f"[FAIL] Tavily 搜索失败: {e}", file=sys.stderr)
             return None
 
 
@@ -624,7 +624,7 @@ class JinaReader:
     def search(self, query: str, max_results: int = 10) -> Optional[Dict]:
         """使用 Jina 搜索"""
         if not self.is_available():
-            print("⚠️  Jina 服务不可用（可能需要 VPN）", file=sys.stderr)
+            print("[WARN]  Jina 服务不可用（可能需要 VPN）", file=sys.stderr)
             return None
 
         try:
@@ -656,13 +656,13 @@ class JinaReader:
             return formatted
 
         except Exception as e:
-            print(f"⚠️  Jina 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  Jina 搜索失败: {e}", file=sys.stderr)
             return None
 
     def read(self, url: str) -> Optional[str]:
         """提取网页内容为 Markdown"""
         if not self.is_available():
-            print("⚠️  Jina 服务不可用（可能需要 VPN）", file=sys.stderr)
+            print("[WARN]  Jina 服务不可用（可能需要 VPN）", file=sys.stderr)
             return None
 
         try:
@@ -676,7 +676,7 @@ class JinaReader:
             return _http_get(api_url, headers=headers, timeout=30).decode('utf-8')
 
         except Exception as e:
-            print(f"⚠️  Jina 读取失败: {e}", file=sys.stderr)
+            print(f"[WARN]  Jina 读取失败: {e}", file=sys.stderr)
             return None
 
 
@@ -698,7 +698,7 @@ class SearXNGSearch:
                language: str = "auto") -> Optional[Dict]:
         """搜索"""
         if not self.is_available():
-            print("⚠️  SearXNG 不可用，请先部署实例", file=sys.stderr)
+            print("[WARN]  SearXNG 不可用，请先部署实例", file=sys.stderr)
             print(f"   当前配置: {self.instance_url}", file=sys.stderr)
             print("   部署命令: docker run -d -p 8080:8080 searxng/searxng", file=sys.stderr)
             return None
@@ -734,7 +734,7 @@ class SearXNGSearch:
             return formatted
 
         except Exception as e:
-            print(f"⚠️  SearXNG 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  SearXNG 搜索失败: {e}", file=sys.stderr)
             return None
 
 
@@ -777,7 +777,7 @@ class BingSearch:
                 'results': results
             }
         except Exception as e:
-            print(f"⚠️  Bing 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  Bing 搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -880,7 +880,7 @@ class BaiduSearch:
                 'results': results
             }
         except Exception as e:
-            print(f"⚠️  百度搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  百度搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -951,7 +951,7 @@ class SoSearch:
             results = self._parse_html(html, max_results)
             return {'source': '360', 'query': query, 'answer': '', 'results': results}
         except Exception as e:
-            print(f"⚠️  360 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  360 搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -996,7 +996,7 @@ class SogouSearch:
             results = self._parse_html(html, max_results)
             return {'source': 'sogou', 'query': query, 'answer': '', 'results': results}
         except Exception as e:
-            print(f"⚠️  搜狗搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  搜狗搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -1040,7 +1040,7 @@ class WechatSearch:
             results = self._parse_html(html, max_results)
             return {'source': 'wechat', 'query': query, 'answer': '', 'results': results}
         except Exception as e:
-            print(f"⚠️  微信搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  微信搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -1088,7 +1088,7 @@ class SmSearch:
             results = self._parse_html(html, max_results)
             return {'source': 'sm', 'query': query, 'answer': '', 'results': results}
         except Exception as e:
-            print(f"⚠️  神马搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  神马搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -1132,7 +1132,7 @@ class BraveSearch:
             results = self._parse_html(html, max_results)
             return {'source': 'brave', 'query': query, 'answer': '', 'results': results}
         except Exception as e:
-            print(f"⚠️  Brave 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  Brave 搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -1176,7 +1176,7 @@ class EcosiaSearch:
             results = self._parse_html(html, max_results)
             return {'source': 'ecosia', 'query': query, 'answer': '', 'results': results}
         except Exception as e:
-            print(f"⚠️  Ecosia 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  Ecosia 搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -1220,7 +1220,7 @@ class StartpageSearch:
             results = self._parse_html(html, max_results)
             return {'source': 'startpage', 'query': query, 'answer': '', 'results': results}
         except Exception as e:
-            print(f"⚠️  Startpage 搜索失败: {e}", file=sys.stderr)
+            print(f"[WARN]  Startpage 搜索失败: {e}", file=sys.stderr)
             return None
 
     def _parse_html(self, html: str, max_results: int) -> List[Dict]:
@@ -1270,7 +1270,7 @@ def deep_read(url: str, max_length: int = 5000) -> Optional[str]:
 
         return text[:max_length]
     except Exception as e:
-        print(f"⚠️  深度阅读失败: {e}", file=sys.stderr)
+        print(f"[WARN]  深度阅读失败: {e}", file=sys.stderr)
         return None
 
 
@@ -1304,14 +1304,14 @@ def multi_search(query: str, max_results: int = 10,
     if sources is None:
         sources = _select_engines(query)
         lang = _detect_language(query)
-        print(f"🌐 检测到{'中文' if lang == 'zh' else '英文'}查询，自动选择引擎组", file=sys.stderr)
+        print(f"[WEB] 检测到{'中文' if lang == 'zh' else '英文'}查询，自动选择引擎组", file=sys.stderr)
 
     # 检查缓存
     if use_cache:
         cache_key = _cache_key(query, sources, depth=search_depth)
         cached = _cache_get(cache_key)
         if cached:
-            print(f"💾 缓存命中: {query}", file=sys.stderr)
+            print(f"[PACKAGE] 缓存命中: {query}", file=sys.stderr)
             return cached
 
     # 初始化搜索引擎（16 个）
@@ -1346,19 +1346,19 @@ def multi_search(query: str, max_results: int = 10,
             else:
                 unavailable.append(source)
                 if source == 'jina':
-                    print(f"⚠️  {source}: 不可用（可能需要 VPN）", file=sys.stderr)
+                    print(f"[WARN]  {source}: 不可用（可能需要 VPN）", file=sys.stderr)
                 elif source == 'tavily':
-                    print(f"⚠️  {source}: 不可用（需要 API Key）", file=sys.stderr)
+                    print(f"[WARN]  {source}: 不可用（需要 API Key）", file=sys.stderr)
                 elif source == 'searxng':
-                    print(f"⚠️  {source}: 不可用（需要自建实例）", file=sys.stderr)
+                    print(f"[WARN]  {source}: 不可用（需要自建实例）", file=sys.stderr)
                 else:
-                    print(f"⚠️  {source}: 不可用", file=sys.stderr)
+                    print(f"[WARN]  {source}: 不可用", file=sys.stderr)
     else:
         available = sources
 
     if not available:
-        print("❌ 没有可用的搜索引擎", file=sys.stderr)
-        print("\n💡 建议：", file=sys.stderr)
+        print("[FAIL] 没有可用的搜索引擎", file=sys.stderr)
+        print("\n[HINT] 建议：", file=sys.stderr)
         print("   1. 安装 ddgs: pip install ddgs", file=sys.stderr)
         print("   2. 设置 Tavily API Key: export TAVILY_API_KEY=tvly-xxxxx", file=sys.stderr)
         print("   3. 使用 VPN 访问 Jina 服务", file=sys.stderr)
@@ -1369,7 +1369,7 @@ def multi_search(query: str, max_results: int = 10,
     answers = []
     used_sources = []
 
-    print(f"🔍 搜索: {query}", file=sys.stderr)
+    print(f"[SEARCH] 搜索: {query}", file=sys.stderr)
     print(f"   数据源: {', '.join(available)}", file=sys.stderr)
 
     with ThreadPoolExecutor(max_workers=len(available)) as executor:
@@ -1394,15 +1394,15 @@ def multi_search(query: str, max_results: int = 10,
                 result = future.result()
                 if result and result.get('results'):
                     count = len(result['results'])
-                    print(f"   ✅ {source}: {count} 个结果", file=sys.stderr)
+                    print(f"   [OK] {source}: {count} 个结果", file=sys.stderr)
                     all_results.extend(result['results'])
                     used_sources.append(source)
                     if result.get('answer'):
                         answers.append(f"[{source}] {result['answer']}")
                 else:
-                    print(f"   ⚠️  {source}: 无结果", file=sys.stderr)
+                    print(f"   [WARN]  {source}: 无结果", file=sys.stderr)
             except Exception as e:
-                print(f"   ❌ {source}: {e}", file=sys.stderr)
+                print(f"   [FAIL] {source}: {e}", file=sys.stderr)
 
     # 智能去重（按 URL 和标题）
     seen_urls = set()
@@ -1439,12 +1439,12 @@ def multi_search(query: str, max_results: int = 10,
 
     # 迭代搜索：结果不足时，用变体关键词重搜
     if enable_iterative and len(deduped) < max_results // 2:
-        print(f"   🔄 结果不足，启动迭代搜索...", file=sys.stderr)
+        print(f"   [RUNNING] 结果不足，启动迭代搜索...", file=sys.stderr)
         variant_queries = _generate_variants(query)
         for vq in variant_queries[:2]:  # 最多 2 轮变体
             if len(deduped) >= max_results:
                 break
-            print(f"   🔍 变体搜索: {vq}", file=sys.stderr)
+            print(f"   [SEARCH] 变体搜索: {vq}", file=sys.stderr)
             for source in available[:2]:  # 只用前 2 个源
                 engine = engines.get(source)
                 if engine:
@@ -1457,7 +1457,7 @@ def multi_search(query: str, max_results: int = 10,
                                 if url not in seen_urls:
                                     seen_urls.add(url)
                                     deduped.append(item)
-                    except:
+                    except Exception:
                         pass
 
         deduped.sort(key=lambda x: x.get('quality_score', 0), reverse=True)
@@ -1465,7 +1465,7 @@ def multi_search(query: str, max_results: int = 10,
     # 检查历史反馈
     feedback = _get_similar_feedback(query)
     if feedback:
-        print(f"   📊 历史反馈: 此类查询评分 {feedback['rating']}/5", file=sys.stderr)
+        print(f"   [STATS] 历史反馈: 此类查询评分 {feedback['rating']}/5", file=sys.stderr)
 
     result = {
         'query': query,
@@ -1578,11 +1578,11 @@ def format_report(data: Dict) -> str:
         lines.append(f"- 高质量结果（≥50 分）：**{len(high_quality)}** 条")
         lines.append(f"- 数据源覆盖：**{len(sources)}** 个平台")
         if avg_quality >= 50:
-            lines.append("- 整体质量：**优秀** ✅")
+            lines.append("- 整体质量：**优秀** [OK]")
         elif avg_quality >= 30:
-            lines.append("- 整体质量：**良好** ⚠️")
+            lines.append("- 整体质量：**良好** [WARN]")
         else:
-            lines.append("- 整体质量：**一般** ❌（建议增加数据源或优化关键词）")
+            lines.append("- 整体质量：**一般** [FAIL]（建议增加数据源或优化关键词）")
     else:
         lines.append("- 未获取到搜索结果")
     lines.append("")
@@ -1623,16 +1623,16 @@ def format_report(data: Dict) -> str:
     lines.append("## 建议")
     lines.append("")
     if avg_quality < 30:
-        lines.append("- ⚠️ 平均质量分较低，建议：")
+        lines.append("- [WARN] 平均质量分较低，建议：")
         lines.append("  - 使用更精确的关键词")
         lines.append("  - 添加更多数据源（--sources duckduckgo,bing,baidu,tavily）")
         lines.append("  - 启用迭代搜索（--iterative）")
     elif avg_quality < 50:
-        lines.append("- 💡 质量中等，可以：")
+        lines.append("- [HINT] 质量中等，可以：")
         lines.append("  - 使用 --min-score 50 过滤低质量结果")
         lines.append("  - 尝试不同的关键词组合")
     else:
-        lines.append("- ✅ 质量良好，结果可信度较高")
+        lines.append("- [OK] 质量良好，结果可信度较高")
     lines.append("")
 
     lines.append("---")
@@ -1783,7 +1783,7 @@ def main():
     # 设置代理
     if args.proxy:
         set_proxy(args.proxy)
-        print(f"🌐 使用代理: {args.proxy}", file=sys.stderr)
+        print(f"[WEB] 使用代理: {args.proxy}", file=sys.stderr)
 
     # 查看搜索历史
     if args.history:
@@ -1844,12 +1844,12 @@ def main():
                 return
 
         # Jina 不可用时，使用内置深度阅读
-        print(f"📖 深度阅读: {args.read}", file=sys.stderr)
+        print(f"[DOC] 深度阅读: {args.read}", file=sys.stderr)
         content = deep_read(args.read)
         if content:
             print(content)
         else:
-            print("❌ 读取失败", file=sys.stderr)
+            print("[FAIL] 读取失败", file=sys.stderr)
             sys.exit(1)
         return
 
@@ -1861,7 +1861,7 @@ def main():
         sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
         sources = [s.strip() for s in args.sources.split(',')] if args.sources else ['unknown']
         _save_feedback(args.feedback, args.rating, 0, sources)
-        print(f"✅ 反馈已保存: '{args.feedback}' → {args.rating}/5 星")
+        print(f"[OK] 反馈已保存: '{args.feedback}' → {args.rating}/5 星")
         return
 
     # 搜索模式需要 query

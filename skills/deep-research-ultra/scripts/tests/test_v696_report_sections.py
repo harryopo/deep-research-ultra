@@ -26,7 +26,7 @@ v6.95 把 evals.json 变成可执行评测后，`dr-005` 报出两处红：
 | 来源 | **从证据账本生成** | 从 results/verification 直接渲染 |
 | `[N]` 引用 | **有**（按账本 `primary_index`） | 无 |
 | 来源登记表 | 有（编号/Tier/标题/URL） | 有引用列表但不是那套 |
-| 未验证标记 | `⚠️` + 原因 | 无 |
+| 未验证标记 | `[WARN]` + 原因 | 无 |
 | 结论章 | `## 结论与建议` | v6.96 补上 |
 | 谁审它 | **`validate_report.py`** | 不在任何门的射程内 |
 
@@ -74,7 +74,7 @@ def _h2_numbers(html: str) -> list[str]:
 def _toc_entries(html: str) -> list[tuple[str, str]]:
     """目录里每一项 -> (编号, 锚点)。
 
-    ⚠️ 正则的分组顺序是 **(锚点, 编号)**。第一版按 `(编号, 锚点)` 解包，
+    [WARN] 正则的分组顺序是 **(锚点, 编号)**。第一版按 `(编号, 锚点)` 解包，
     于是「编号」那一列拿到的是锚点名 —— 断言 `toc_nums == body_nums`
     拿 `['summary','issue-tree',...]` 去比 `['1','2',...]`，必然红。
     而**红的原因不在报告上**。量错东西的时候，先确认被量的那个是不是你以为的那个。
@@ -208,7 +208,7 @@ def test_skeleton_path_still_emits_n_citations():
 def test_skeleton_path_keeps_source_registry_and_unverified_marks():
     md = _skeleton_md()
     assert "| 编号 | Tier | 标题 | URL |" in md, "来源登记表表头没了"
-    assert "⚠️" in md and "pending" in md, "未验证 claim 的 ⚠️ 与原因标注没了"
+    assert "[WARN]" in md and "pending" in md, "未验证 claim 的 [WARN] 与原因标注没了"
 
 
 def test_the_two_renderers_are_both_alive():

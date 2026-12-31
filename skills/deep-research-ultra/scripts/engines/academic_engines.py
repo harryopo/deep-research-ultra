@@ -108,7 +108,7 @@ class OpenAlexEngine(SearchEngine):
     能力：search, academic
     数据量：474M+ 作品
     API Key：无需（可选邮箱参数用于 polite pool）
-    国内可用：✅
+    国内可用：[OK]
     功能：元数据搜索 + 引用分析 + 概念标签
 
     API 文档：https://docs.openalex.org/
@@ -264,7 +264,7 @@ class SemanticScholarEngine(SearchEngine):
     能力：search, academic
     数据量：200M+ 论文
     API Key：可选（S2_API_KEY，无 Key 时限 100 次/5分钟）
-    国内可用：✅
+    国内可用：[OK]
     功能：AI 引用上下文 + TLDR + influential citations
 
     API 文档：https://api.semanticscholar.org/api-docs/
@@ -435,7 +435,7 @@ class PubmedEngine(SearchEngine):
     能力：search, academic
     数据量：36M+ 医学文献
     API Key：无需（可选 NCBI_API_KEY 提高速率）
-    国内可用：✅
+    国内可用：[OK]
     功能：医学文献搜索 + MeSH 词表
 
     API 文档：https://www.ncbi.nlm.nih.gov/books/NBK25501/
@@ -648,7 +648,7 @@ class EuropePmcEngine(SearchEngine):
     能力：search, academic
     覆盖：MEDLINE 摘要 + PMC/PPR 等开放获取全文（真件里 hitCount 量级 2 万+）
     API Key：无需（公开接口，直接 GET）
-    国内可用：✅（但实测本机出口对整条 /europepmc/webservices/rest 前缀回 HTTP 503，
+    国内可用：[OK]（但实测本机出口对整条 /europepmc/webservices/rest 前缀回 HTTP 503，
               换网络出口正常——是通道限制，不是查询写错）
     独有优势：fullTextUrlList 会给出**开放获取全文的直链**（html/pdf），
               PubMed 只回摘要页，这块补齐的是"能不能真读到正文"。
@@ -853,7 +853,7 @@ class CrossrefEngine(SearchEngine):
     能力：search, academic
     覆盖：2 亿+ DOI 元数据，跨出版方（含会议/期刊/数据集），带 is-referenced-by-count
     API Key：无需（公开 REST；可选 CROSSREF_MAILTO 进 polite pool，不配也能查——实测 200）
-    国内可用：✅（2026-09-29 本机直发 HTTP 200）
+    国内可用：[OK]（2026-09-29 本机直发 HTTP 200）
     独特价值：它是 DOI 的**注册方**，OpenAlex/S2/Europe PMC 的 DOI 最终都指向这里；
               同一条论文在 Europe PMC 拿到的是 europepmc/DOI 页，这里能拿到
               `resource.primary.URL`（出版方落地页）——档 B 反查要的正是"同一制品的另一条通道"。

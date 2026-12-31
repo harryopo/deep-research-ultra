@@ -4,10 +4,10 @@ v6.26.0/v6.27.0 把引擎层与打分层的编造零值收住了，但下游两�
 
 1. `GitHubCodeSearchEngine.search` 的 `items[].repository` 是瘦身对象——本机
    `gh api search/code` 实测回 50 个键，里面**没有 stargazers_count**（有 stargazers_url
-   但没有计数）。旧写法 `repo.get('stargazers_count', 0)` 把每条代码命中都写成 ⭐0，
-   并带着这个 0 进推荐度表、进 niche 分组（表头写着「⭐ < 100」）。
+   但没有计数）。旧写法 `repo.get('stargazers_count', 0)` 把每条代码命中都写成 [STAR]0，
+   并带着这个 0 进推荐度表、进 niche 分组（表头写着「[STAR] < 100」）。
 2. `recommend.GitHubRecommender.score` 用 `repo_data.get('stars', 0)` 分组，
-   于是「star 未知」被判成 niche＝「小众项目（⭐ < 100，可借鉴）」——一句没有依据的话。
+   于是「star 未知」被判成 niche＝「小众项目（[STAR] < 100，可借鉴）」——一句没有依据的话。
 3. `report.py` 推荐度表把 stars 与引用数直接印进单元格：缺项时印 "0"，
    读者读到的是「这个项目 0 star / 这篇论文 0 引用」。
 
@@ -85,13 +85,13 @@ def test_code_search_仍标成_github_仓库(code_results):
 
 
 # ---------------------------------------------------------------------------
-# ② 打分侧：star 未知不许归入「小众项目 ⭐ < 100」
+# ② 打分侧：star 未知不许归入「小众项目 [STAR] < 100」
 # ---------------------------------------------------------------------------
 
 def test_未知_star_不落入_niche_分组():
     rec = GitHubRecommender().score(
         {'full_name': 'corp/app-builder', 'repo_type': 'github', 'metadata_missing': True})
-    assert rec.group != 'niche', '把"没取到"归进"⭐<100（可借鉴）"是没有依据的判断'
+    assert rec.group != 'niche', '把"没取到"归进"[STAR]<100（可借鉴）"是没有依据的判断'
     assert rec.group == 'unknown'
 
 
@@ -142,8 +142,8 @@ def test_报告_star_缺项不印_zero():
              'metadata_missing': True})]
     out = _github_html(rows)
     assert '<td>未取到</td>' in out
-    assert '⭐0' not in out and '<td>0</td>' not in out
-    assert '⭐ < 100（可借鉴）' not in out, '不许给未知行套上"小众项目"的星级断言'
+    assert '[STAR]0' not in out and '<td>0</td>' not in out
+    assert '[STAR] < 100（可借鉴）' not in out, '不许给未知行套上"小众项目"的星级断言'
 
 
 def test_报告_star_真实_zero_照印():

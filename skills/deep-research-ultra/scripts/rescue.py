@@ -180,17 +180,17 @@ def one_line(plan_result: dict, judge_result: dict = None,
         return ''
     note = plan_result.get('note') or ''
     if not plan_result.get('targets'):
-        return f'   ⚠️ 未自动换通道：{note}' if note else ''
-    head = f'🔧 自动换通道：{note}'
+        return f'   [WARN] 未自动换通道：{note}' if note else ''
+    head = f'[FIX] 自动换通道：{note}'
     if judge_result:
         verdict = judge_result.get('verdict')
         if verdict == 'fixed':
-            return f'{head} —— ✅ 救回（{judge_result.get("detail")}，新增 {added} 条）'
+            return f'{head} —— [OK] 救回（{judge_result.get("detail")}，新增 {added} 条）'
         if verdict == 'no_gain':
-            return (f'{head} —— ⚠️ 没救回：{judge_result.get("detail")}，新增 {added} 条；'
+            return (f'{head} —— [WARN] 没救回：{judge_result.get("detail")}，新增 {added} 条；'
                     f'这条问句在本机通道上就是缺，别再换通道，改词或换一批源')
         if verdict == 'partial':
-            return (f'{head} —— ⚠️ 部分改善：{judge_result.get("detail")}，新增 {added} 条；'
+            return (f'{head} —— [WARN] 部分改善：{judge_result.get("detail")}，新增 {added} 条；'
                     f'**这是通道对了、判定只认了一部分，不是通道没用** —— 别再换通道，'
                     f'留在这条上把词补全')
         if verdict == 'unknown':

@@ -2,11 +2,11 @@
 
 起因（X-D12）。实测 academic 档把自己 profile 声明的四个数据源主机全掐断：
 
-    ⚠️ [网络] arxiv.org — arxiv.org:443 不可达
-    ⚠️ [网络] api.semanticscholar.org — ...
-    ⚠️ [网络] api.openalex.org — ...
-    ⚠️ [网络] doi.org — ...
-    ✅ 就绪（可选增强项缺失 5 项，不影响核心调研）          ← 论文调研的源全断了
+    [WARN] [网络] arxiv.org — arxiv.org:443 不可达
+    [WARN] [网络] api.semanticscholar.org — ...
+    [WARN] [网络] api.openalex.org — ...
+    [WARN] [网络] doi.org — ...
+    [OK] 就绪（可选增强项缺失 5 项，不影响核心调研）          ← 论文调研的源全断了
     rc=0
 
 网络探测在 run_env_check 里一律 optional=True（v6.3 为了"降级链兜底、不阻断启动"），
@@ -105,7 +105,7 @@ def test_hard_missing_still_fails_loudly(monkeypatch):
                         lambda m: (False, f'import {m} 失败：模拟未安装'))
     text, rep = _text('minimal', net=ALIVE)
     assert not rep.ready
-    assert '尚未就绪' in text and '❌ 缺失' in text
+    assert '尚未就绪' in text and '[FAIL] 缺失' in text
 
 
 def test_no_net_is_not_reported_as_fully_verified():

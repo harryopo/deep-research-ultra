@@ -195,7 +195,7 @@ def check():
             continue
         rows.extend(extract(p))
     if not rows:
-        print("❌ 一个边界都没提取到 —— 提取器坏了，"
+        print("[FAIL] 一个边界都没提取到 —— 提取器坏了，"
               "而边界清单的分母会变成 0，看着像「没有边界」")
         return 1
 
@@ -214,15 +214,15 @@ def check():
         if not (1 <= b.line <= n):
             bad.append(f"行号越界（文件共 {n} 行）：{b.bid}")
     if bad:
-        print("❌ 清单有问题：")
+        print("[FAIL] 清单有问题：")
         for x in bad[:10]:
             print(f"   {x}")
         return 1
 
     kinds = sorted({b.kind for b in rows})
-    print(f"✅ {len(rows)} 个边界，{len(kinds)} 类 {kinds}，ID 唯一、上下文齐全")
+    print(f"[OK] {len(rows)} 个边界，{len(kinds)} 类 {kinds}，ID 唯一、上下文齐全")
     if "incl" not in kinds or "guard" not in kinds:
-        print("   ⚠️ 缺 incl 或 guard —— 那是最容易漏的两类，检查提取条件")
+        print("   [WARN] 缺 incl 或 guard —— 那是最容易漏的两类，检查提取条件")
     return 0
 
 

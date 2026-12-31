@@ -71,7 +71,7 @@ def test_local_crawl4ai_without_token_is_not_called_misconfigured(monkeypatch):
 
     顺带抓到的同类（A4 的假不可用形态）：Crawl4aiEngine 把 CRAWL4AI_API_TOKEN 和
     CRAWL4AI_URL 一起列进必需项，于是本地起了服务、URL 已配、当天能爬的机器上，
-    `--probe` 仍回 ❌「缺少配置: CRAWL4AI_API_TOKEN」——这条源被闸门当成不存在。
+    `--probe` 仍回 [FAIL]「缺少配置: CRAWL4AI_API_TOKEN」——这条源被闸门当成不存在。
     """
     from engines import crawl4ai_engine
     from engines.base import missing_required_config

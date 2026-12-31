@@ -120,7 +120,7 @@ def test_spread_reports_low_survivors():
     对那 17 条一声不吭。
     """
     out = _capture([_R({'relevance': r}) for r in (74, 58, 58, 52, 42, 42, 42, 36)])
-    assert '📐' in out and '36' in out and '74' in out, out
+    assert '[CALC]' in out and '36' in out and '74' in out, out
     assert '其中 4 条仍低于 50' in out, out
     assert '不保证' in out, '要说清过滤保证的是什么、不保证什么'
 
@@ -133,7 +133,7 @@ def test_spread_reads_dicts_too():
     """
     dicts = [{'craap_score': {'relevance': 74}}, {'craap_score': {'relevance': 30}}]
     out = _capture(dicts)
-    assert '📐' in out, 'dict 形状读不到分数'
+    assert '[CALC]' in out, 'dict 形状读不到分数'
     assert '其中 1 条仍低于 50' in out, out
 
 
@@ -141,7 +141,7 @@ def test_capped_items_announced_separately():
     """判定失效要单独说，不能混在低相关里当零分。"""
     out = _capture([_R({'relevance': 0.0, 'relevance_capped': True}),
                     _R({'relevance': 70.0})])
-    assert 'ℹ️' in out and '判定失效' in out, out
+    assert 'ℹ' in out and '判定失效' in out, out
     assert '别当零分读' in out, '必须明说它不是零分'
 
 

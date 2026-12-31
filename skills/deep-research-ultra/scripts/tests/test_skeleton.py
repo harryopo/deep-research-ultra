@@ -71,7 +71,7 @@ def test_every_claim_lands_in_the_skeleton(led):
 def test_unverified_claim_is_flagged_instead_of_settled(led):
     md = build_skeleton(str(led.root))
     line = next(l for l in md.splitlines() if '拆分过细会推高运维成本' in l)
-    assert '⚠️' in line, f'pending claim 没标待核，读起来像已定论：{line}'
+    assert '[WARN]' in line, f'pending claim 没标待核，读起来像已定论：{line}'
 
 
 def test_skeleton_is_marked_as_unfinished(led):

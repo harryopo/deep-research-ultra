@@ -7,7 +7,7 @@
 
 ### bug 1｜GBK 终端下 `claim_support.py` 崩（v6.73 引入）
 
-v6.73 给 `claim_support.py` 加了定性检查，文案里带 `⚠️`/`→`。但该脚本的
+v6.73 给 `claim_support.py` 加了定性检查，文案里带 `[WARN]`/`→`。但该脚本的
 `__main__` 没有调 `console.force_utf8()`（`validate_report.py` 早就有），
 在 Windows GBK 终端下 print 抛 UnicodeEncodeError——**恰好在吐出告警的那一刻崩**，
 等于把它唯一的存在意义抵消了。文档明写"脚本自身强制 UTF-8 输出"，当时漏了。
