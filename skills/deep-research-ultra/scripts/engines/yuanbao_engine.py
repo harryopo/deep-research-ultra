@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional
 
 from .base import SearchEngine, SearchResult, EngineMetadata
 from .fallback import _http_post
+import quota_guard  # v6.158.32：月度免费额度闸门（调用前预扣）
 
 YUANBAO_URL = "https://api.wsa.cloud.tencent.com/SearchPro"
 _ALLOWED_CNTS = (10, 20, 30, 40, 50)
@@ -133,7 +134,7 @@ class YuanbaoSearchEngine(SearchEngine):
             config_keys=["TENCENTCLOUD_WSA_APIKEY"],
             is_async_supported=False,
             is_china_friendly=True,
-            priority=25,
+            priority=120,  # v6.158.32：限额免费引擎只做补充，排在不限次数的源之后
             capabilities=["search", "cn_source"],
         )
 
@@ -178,6 +179,10 @@ class YuanbaoSearchEngine(SearchEngine):
             body["NeedContent"] = True
         if kwargs.get("deeplinks"):
             body["Deeplinks"] = True
+
+        # 月度额度闸门：发请求前原子预扣，超额直接返回 None（不打网络）
+        if not quota_guard.reserve_or_warn("yuanbao", 1, "search", note=str(query)[:80]):
+            return None
 
         raw = _http_post(
             YUANBAO_URL,

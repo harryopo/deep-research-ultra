@@ -5,7 +5,10 @@ scripts/*.py 各自强制了 UTF-8 输出，但 `python -m pytest tests/`（READ
 没有失败信息。这里补齐最后一道未强制的输出通道。
 """
 
+import os
 import sys
+
+import pytest
 
 
 def pytest_configure(config):
@@ -18,3 +21,22 @@ def pytest_configure(config):
             stream.reconfigure(encoding='utf-8')
         except (AttributeError, ValueError):
             pass
+
+
+@pytest.fixture(scope='session', autouse=True)
+def _isolate_quota_ledger(tmp_path_factory):
+    """v6.158.32：测试期间额度库一律指向临时文件，绝不消耗/污染真实月度额度账。
+
+    引擎的额度闸门在 reserve 时读 DRUX_QUOTA_DB；子进程（subprocess 测试）继承同一
+    环境变量。session 级临时目录 pytest 自动清理。
+    """
+    old = os.environ.get('DRUX_QUOTA_DB')
+    qdir = tmp_path_factory.mktemp('quota_ledger')
+    os.environ['DRUX_QUOTA_DB'] = str(qdir / 'quota_usage.sqlite3')
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop('DRUX_QUOTA_DB', None)
+        else:
+            os.environ['DRUX_QUOTA_DB'] = old

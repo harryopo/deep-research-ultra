@@ -1048,8 +1048,8 @@ class DataSourceMatcher:
         'docs': ['context7', 'defuddle'],
         'documentation': ['context7', 'defuddle'],
         'api': ['context7', 'defuddle', 'tavily'],
-        '教程': ['context7', 'tavily', 'defuddle'],
-        'tutorial': ['context7', 'tavily', 'defuddle'],
+        '教程': ['context7', 'defuddle', 'tavily'],
+        'tutorial': ['context7', 'defuddle', 'tavily'],
         # 时效性
         '最新': ['last30days', 'tavily'],
         'latest': ['last30days', 'tavily'],
@@ -1059,15 +1059,15 @@ class DataSourceMatcher:
         'trend': ['last30days', 'tavily'],
         '2025': ['last30days', 'tavily'],
         '2026': ['last30days', 'tavily'],
-        # 对比
-        '对比': ['tavily', 'firecrawl', 'websearch'],
-        'compare': ['tavily', 'firecrawl', 'websearch'],
-        'vs': ['tavily', 'firecrawl', 'websearch'],
+        # 对比（v6.158.32：不限次数的 websearch 优先；tavily/firecrawl 限额源只做补充）
+        '对比': ['websearch', 'tavily', 'firecrawl'],
+        'compare': ['websearch', 'tavily', 'firecrawl'],
+        'vs': ['websearch', 'tavily', 'firecrawl'],
         # 性能
-        '性能': ['tavily', 'websearch', 'oss-finder'],
-        'performance': ['tavily', 'websearch', 'oss-finder'],
-        '基准': ['tavily', 'websearch'],
-        'benchmark': ['tavily', 'websearch'],
+        '性能': ['websearch', 'oss-finder', 'tavily'],
+        'performance': ['websearch', 'oss-finder', 'tavily'],
+        '基准': ['websearch', 'tavily'],
+        'benchmark': ['websearch', 'tavily'],
     }
 
     @classmethod
@@ -1096,8 +1096,12 @@ class DataSourceMatcher:
 
     @classmethod
     def get_default_sources(cls) -> List[str]:
-        """获取默认数据源（综合搜索）"""
-        return ['tavily', 'open-websearch', 'websearch']
+        """获取默认数据源（综合搜索）；不限次数的源优先，限额免费源排最后做补充。
+
+        保留 tavily 在默认列表里（调用方/计划可把它当补充源），但顺序必须排在
+        open-websearch / websearch 之后——v6.158.32 免费额度策略。
+        """
+        return ['open-websearch', 'websearch', 'tavily']
 
 
 # ============================================================

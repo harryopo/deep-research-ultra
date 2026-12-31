@@ -3,7 +3,7 @@ Deep Research Ultra v4.0 — Layer 1: MCP 服务器引擎封装
 
 五个 MCP 引擎：
 - TavilyMcpEngine: AI 搜索 + 内容提取 + 爬取（1000 次/月免费）
-- FirecrawlMcpEngine: 搜索 + 抓取 + 浏览器自动化（500 credits/月免费）
+- FirecrawlMcpEngine: 搜索 + 抓取 + 浏览器自动化（1,000 credits/月免费）
 - OpenWebsearchMcpEngine: 完全免费、无 Key、Bing/百度/CSDN/掘金多引擎
 - ArxivMcpEngine: arXiv 论文搜索与下载（完全免费）
 - PaperSearchMcpEngine: 7 个公开学术源聚合（默认 arXiv/Semantic Scholar/Crossref；禁用 Sci-Hub/Google Scholar）
@@ -22,6 +22,7 @@ from typing import Dict, List, Optional, Any
 
 from .base import SearchEngine, SearchResult, EngineMetadata
 from .mcp_client import McpClient
+import quota_guard  # v6.158.32：月度免费额度闸门（调用前预扣，超额硬拦截）
 
 
 # ============================================================
@@ -229,7 +230,7 @@ class TavilyMcpEngine(SearchEngine):
             config_keys=["TAVILY_API_KEY"],
             is_async_supported=True,
             is_china_friendly=True,
-            priority=10,
+            priority=130,  # v6.158.32：限额免费引擎只做补充，排在不限次数的源之后
             # domain_filter：只有 Tavily 的 tavily-search 接受 include_domains /
             # exclude_domains（见本类 search()）；其它源没这个入参，声明了就得兑现。
             capabilities=["search", "extract", "crawl", "domain_filter"],
@@ -270,6 +271,12 @@ class TavilyMcpEngine(SearchEngine):
         if "exclude_domains" in kwargs:
             arguments["exclude_domains"] = kwargs["exclude_domains"]
 
+        if not quota_guard.reserve_or_warn(
+                "tavily",
+                quota_guard.estimate_units("tavily", "search",
+                                           search_depth=arguments["search_depth"]),
+                "search", note=str(query)[:80]):
+            return None
         result = _call_mcp_tool_compat(self._client, self.TOOL_SEARCH, arguments,
                                        timeout=kwargs.get('mcp_timeout'))
         if result is None:      # 会话没跑通＝这个源今天没有，不能报成"0 结果"
@@ -279,8 +286,15 @@ class TavilyMcpEngine(SearchEngine):
 
     def extract(self, url: str, **kwargs) -> Optional[str]:
         """Tavily 内容提取"""
+        urls = url if isinstance(url, list) else [url]
+        units = quota_guard.estimate_units(
+            "tavily", "extract", urls=urls,
+            extract_depth=kwargs.get("extract_depth", "basic"))
+        if not quota_guard.reserve_or_warn("tavily", units, "extract",
+                                           note=str(urls[:1])[:80]):
+            return None
         result = _call_mcp_tool_compat(self._client, self.TOOL_EXTRACT, {
-            "urls": url if isinstance(url, list) else [url],
+            "urls": urls,
         })
         items = _parse_mcp_result(result)
         if not items:
@@ -295,6 +309,12 @@ class TavilyMcpEngine(SearchEngine):
 
     def crawl(self, url: str, max_pages: int = 10, **kwargs) -> Optional[List[SearchResult]]:
         """Tavily 网站爬取"""
+        units = quota_guard.estimate_units(
+            "tavily", "crawl", max_pages=max_pages,
+            extract_depth=kwargs.get("extract_depth", "basic"))
+        if not quota_guard.reserve_or_warn("tavily", units, "crawl",
+                                           note=str(url)[:80]):
+            return None
         result = _call_mcp_tool_compat(self._client, self.TOOL_CRAWL, {
             "url": url,
             "max_depth": kwargs.get("max_depth", 2),
@@ -341,7 +361,7 @@ class FirecrawlMcpEngine(SearchEngine):
             config_keys=["FIRECRAWL_API_KEY"],
             is_async_supported=True,
             is_china_friendly=True,
-            priority=20,
+            priority=140,  # v6.158.32：限额免费引擎只做补充，排在不限次数的源之后
             capabilities=["search", "extract", "crawl", "map", "domain_filter"],
         )
 
@@ -377,6 +397,12 @@ class FirecrawlMcpEngine(SearchEngine):
         if "search_options" in kwargs:
             arguments["searchOptions"] = kwargs["search_options"]
 
+        units = quota_guard.estimate_units(
+            "firecrawl", "search", max_results=max_results,
+            scrape_options=kwargs.get("scrape_options"))
+        if not quota_guard.reserve_or_warn("firecrawl", units, "search",
+                                           note=str(query)[:80]):
+            return None
         result = _call_mcp_tool_compat(self._client, self.TOOL_SEARCH, arguments,
                                        timeout=kwargs.get('mcp_timeout'))
         if result is None:      # 会话没跑通＝这个源今天没有，不能报成"0 结果"
@@ -398,6 +424,11 @@ class FirecrawlMcpEngine(SearchEngine):
                                  ("exclude_tags", "excludeTags")):
             if kwargs.get(src_key) is not None:
                 arguments[dst_key] = kwargs[src_key]
+        units = quota_guard.estimate_units(
+            "firecrawl", "extract", formats=arguments.get("formats"))
+        if not quota_guard.reserve_or_warn("firecrawl", units, "extract",
+                                           note=str(url)[:80]):
+            return None
         result = _call_mcp_tool_compat(self._client, self.TOOL_SCRAPE, arguments)
         items = _parse_mcp_result(result)
         if not items:
@@ -418,6 +449,10 @@ class FirecrawlMcpEngine(SearchEngine):
                                  ("sitemap", "sitemap")):
             if kwargs.get(src_key) is not None:
                 arguments[dst_key] = kwargs[src_key]
+        if not quota_guard.reserve_or_warn(
+                "firecrawl", quota_guard.estimate_units("firecrawl", "map"),
+                "map", note=str(url)[:80]):
+            return None
         result = _call_mcp_tool_compat(self._client, self.TOOL_MAP, arguments)
         if result is None:
             return None
@@ -448,6 +483,10 @@ class FirecrawlMcpEngine(SearchEngine):
             arguments["sitemap"] = kwargs["sitemap"]
         if kwargs.get("crawler_options"):
             arguments["crawlerOptions"] = kwargs["crawler_options"]
+        units = quota_guard.estimate_units("firecrawl", "crawl", max_pages=max_pages)
+        if not quota_guard.reserve_or_warn("firecrawl", units, "crawl",
+                                           note=str(url)[:80]):
+            return None
         result = _call_mcp_tool_compat(self._client, self.TOOL_CRAWL, arguments)
         items = _parse_mcp_result(result)
         return [_build_search_result(item, "firecrawl", "firecrawl-crawl") for item in items if item.get('url')]

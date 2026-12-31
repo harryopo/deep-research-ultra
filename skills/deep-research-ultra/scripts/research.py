@@ -1588,6 +1588,35 @@ def cmd_search(args, registry):
         except Exception as e:
             print(f"⚠️ 智能路由失败: {e}，使用默认降级链", file=sys.stderr)
 
+    # v6.158.32：免费月度额度分配——不限次数的源优先；限额免费源只做补充。
+    # 用户显式 --sources 点名时尊重他指定的链（不重排、不剔除），但提前告知已耗尽；
+    # 其余情况：①把本月额度已耗尽的限额引擎摘下并明说；②把限额引擎整体排到链尾。
+    try:
+        import quota_guard as _quota
+    except Exception:
+        _quota = None
+    if _quota is not None:
+        if args.sources:
+            _exhausted = [e.get_name() for e in chain
+                          if _quota.is_quota_limited(e.get_name())
+                          and _quota.is_exhausted(e.get_name())]
+            if _exhausted:
+                print(f"⛔ 你点名的这些引擎本月免费额度已用尽，调用会被闸门拦截: "
+                      f"{', '.join(_exhausted)}", file=sys.stderr)
+        else:
+            _skip_quota = {e.get_name() for e in chain
+                           if _quota.is_quota_limited(e.get_name())
+                           and _quota.is_exhausted(e.get_name())}
+            if _skip_quota:
+                chain = [e for e in chain if e.get_name() not in _skip_quota]
+                print(f"⛔ 本月免费额度已用尽的引擎已跳过: {', '.join(sorted(_skip_quota))}"
+                      f"（python quota_guard.py 查看台账）", file=sys.stderr)
+            chain = _quota.prioritize_engines(chain)
+            if not chain:
+                print("❌ 本月免费额度已用尽，且没有不限次数的可用引擎；"
+                      "运行 python quota_guard.py 查看台账", file=sys.stderr)
+                sys.exit(1)
+
     # 搜索（取第一个可用引擎或聚合多个；v6.3：断路器接线——
     #     OPEN 的引擎跳过，成功/失败记账，恢复走 HALF_OPEN 试探）
     def _breaker_ok(name):

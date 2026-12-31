@@ -184,9 +184,17 @@ Layer 4: 自建 / 降级层（仅当上面都不可用时）
 # 获取地址：https://app.tavily.com
 export TAVILY_API_KEY=tvly-xxxxxxxxxxxxxxxxxxxxx
 
-# Firecrawl 搜索 + 抓取（500 credits/月；注册前确认免绑卡——要绑银行卡就放弃这个源）
-# 获取地址：https://firecrawl.dev
+# Firecrawl 搜索 + 抓取（1,000 credits/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）
+# 获取地址：https://www.firecrawl.dev
 export FIRECRAWL_API_KEY=fc-xxxxxxxxxxxxxxxxxxxxx
+
+# 元宝搜索（腾讯云 WSA，每月约 2000 次免费，额度以腾讯云活动页为准；开通前确认免绑卡——要绑银行卡就放弃这个源）
+export TENCENTCLOUD_WSA_APIKEY=sk-xxxxxxxxxxxxxxxxxxxxx
+
+# 月度免费额度上限覆盖（可选）：默认在官方免费额度上留 5% 安全垫
+# export TAVILY_MONTHLY_LIMIT=950
+# export FIRECRAWL_MONTHLY_LIMIT=950
+# export YUANBAO_MONTHLY_LIMIT=1900
 
 # Layer 4: 降级层（可选）
 
@@ -197,6 +205,24 @@ export SEARXNG_URL=http://localhost:8080
 export HTTP_PROXY=http://127.0.0.1:7890
 export HTTPS_PROXY=http://127.0.0.1:7890
 ```
+
+### 月度免费额度闸门（v6.158.32，严格防超额扣费）
+
+所有「按月限量免费」的引擎（元宝搜索 / Tavily / Firecrawl；三家均已确认无需绑卡）在**发网络请求前**先过 `scripts/quota_guard.py` 原子预扣：
+
+- **硬拦截**：本月剩余额度不足时直接拦截、不发请求；`--probe` 同样计费（每条 1 次起步）。
+- **严格台账**：SQLite 按 `(引擎, 自然月)` 计数并保留调用流水；跨月自动从 0 起算，并发用 `BEGIN IMMEDIATE` 串行预扣。
+- **安全垫**：默认上限为官方免费的 95%（元宝 1900/2000 次、Tavily 950/1000 credits、Firecrawl 950/1000 credits；三家均无需绑卡），覆盖闸门上线前的历史未记账调用与重试；可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` 改成你确认过的余量。
+- **调度原则**：不限次数的源（open-websearch / websearch / baidu-serp / 学术直连等）优先；限额免费源只作为深度/广度补充排在链尾，额度耗尽会被自动跳过。
+- **测试隔离**：pytest 的 `conftest.py` 会把额度库指向临时文件，测试不会碰真实月度额度。
+
+```bash
+python scripts/quota_guard.py                 # 本月用量总览
+python scripts/quota_guard.py --json          # 机器可读
+python scripts/quota_guard.py --history 20    # 最近 20 条调用流水
+```
+
+> 默认库：`~/.deep-research-ultra/quota_usage.sqlite3`（可用 `DRUX_QUOTA_DB` 重定向）。控制台实际用量以供应商后台为准；若你已在后台确认用量，可用环境变量把上限调到真实剩余量。
 
 ## 使用
 
@@ -245,10 +271,12 @@ python scripts/research.py "FastAPI vs Django" --format html -o report.html
 
 | 场景 | 推荐数据源 | 理由 |
 |---|---|---|
-| 中文技术问题 | `open-websearch,tavily,agent-reach` | 中文内容 + 结构化 + 社区口碑 |
+| 中文技术问题 | `open-websearch,agent-reach,baidu-serp,tavily` | 不限次数的源优先，限额源最后补充 |
 | 英文学术问题 | `arxiv,paper-search,sciverse` | 三个学术数据源全覆盖 |
-| 开源项目搜索 | `oss-finder,tavily,open-websearch` | 项目搜索 + 评测文章 |
-| 近期热点 | `last30days,agent-reach,tavily` | 时效性 + 社区讨论 |
+| 开源项目搜索 | `oss-finder,open-websearch,github-deep-search,tavily` | 项目搜索 + 评测文章（Tavily 只补充） |
+| 近期热点 | `last30days,agent-reach,websearch,baidu-serp,tavily` | 时效性 + 社区讨论（Tavily 只补充） |
+
+> 自动链默认也遵循同一原则：`research.py` 会把不限次数的源整体稳定排在前面，元宝/Tavily/Firecrawl 等月度限额源后置做补充（内部优先级为 `yuanbao(120) → tavily(130) → firecrawl(140)`，数字越小越先）；限额源本月额度耗尽的会被自动跳过。
 
 ### 输出格式
 
@@ -358,6 +386,7 @@ python scripts/research.py "query" --no-cache
 | 发布前校验门 | 主指标＝引用-证据对齐（被报告引用立论的 claim 必须已 verified / conflict）/ 独立来源强度 / 必需章节 / 低质源占比 / 摘要长度（v6.7） |
 | effort 分级 + breadth 旋钮 | quick / standard / deep / exhaustive + 并行子主题数（v6.0） |
 | 引擎功能自检 `--probe` | 探针查询实测每个引擎今天出不出得来数据，区分「0 结果 / 401 缺配置 / 406 限流」（v6.5） |
+| 月度免费额度闸门 | 元宝/Tavily/Firecrawl（三家均无需绑卡）调用前原子预扣、超额硬拦截不发请求；`quota_guard.py` 台账 + 流水，跨月自动重置，pytest 用临时库隔离（v6.158.32） |
 | Phase 0 环境闸门 | 出数据引擎 <3、覆盖 <2 层、或没有一手制品通道 → 退出码 3 并逐条打印「去哪申请 + 解锁什么 + 怎么设」（v6.8） |
 | 证据与结论分离 | `--ledger` 只登记证据到 evidence.jsonl，claim 必须显式 add-claim；merge 拒收不可溯源来源，缺 status 一律 pending（v6.10） |
 | 报告防伪戳 | `--stamp` 只在过门后盖 `drux:validated`（含正文与账本指纹）；`--verify-stamp` 复核。**没有账本就不算过门**：不给 `--ledger` 判未通过，`ledger=none` 的旧戳一律验不过（v6.11 / v6.62 加固） |
@@ -422,7 +451,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 218 个测试文件 / 2264 个用例
+        └── tests/                    # 219 个测试文件 / 2281 个用例
 ```
 
 ## 测试
@@ -438,7 +467,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2314 项**（内核 2264 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2331 项**（内核 2281 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
@@ -504,8 +533,9 @@ class NewEngine(SearchEngine):
 
 ### 商业服务（有免费额度）
 
-- Tavily：https://app.tavily.com （1000 次/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）
-- Firecrawl：https://www.firecrawl.dev （500 credits/月；注册前确认免绑卡——要绑银行卡就放弃这个源）
+- Tavily：https://app.tavily.com （1000 credits/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）
+- Firecrawl：https://www.firecrawl.dev （1,000 credits/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）
+- 元宝搜索（腾讯云 WSA）：https://console.cloud.tencent.com/wsapi/index?tab=apikey （约 2000 次/月免费，额度以活动页为准；开通前确认免绑卡——要绑银行卡就放弃这个源）
 
 ## 参考资料
 

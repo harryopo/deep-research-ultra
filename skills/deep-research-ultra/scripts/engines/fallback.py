@@ -233,6 +233,9 @@ _EGRESS_ALLOW = frozenset({
     'sohu.com', 'zhihu.com',
     # key 制/抓取服务
     'tavily.com', 'firecrawl.dev', 'jina.ai',
+    # v6.158.32：元宝搜索（腾讯云 WSA SearchPro，固定端点 api.wsa.cloud.tencent.com）。
+    # 只放行该服务域，不放行 cloud.tencent.com 全域。
+    'wsa.cloud.tencent.com',
 })
 _EGRESS_LOCAL = {'localhost', '127.0.0.1', '::1'}
 

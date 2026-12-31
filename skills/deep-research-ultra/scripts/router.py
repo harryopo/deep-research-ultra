@@ -47,16 +47,17 @@ VALID_QUERY_TYPES = {
 ENGINE_CHAIN_MAP: Dict[str, List[str]] = {
     'academic':    ['arxiv', 'paper-search', 'openalex', 'semantic-scholar', 'crossref',
                     'pubmed', 'europepmc', 'baidu-xueshu'],
+    # v6.158.32：不限次数的源排在前面，Tavily/Firecrawl 等限额免费源只做补充放最后
     'opensource':  ['oss-finder', 'github-deep-search', 'skill-market', 'oss-registry',
                     'gitee', 'modelscope',
-                    'arxiv', 'openalex', 'tavily', 'open-websearch'],
-    'community':   ['agent-reach', 'last30days', 'tavily', 'sogou-zhihu'],
+                    'arxiv', 'openalex', 'open-websearch', 'tavily'],
+    'community':   ['agent-reach', 'last30days', 'sogou-zhihu', 'tavily'],
     'docs':        ['context7', 'defuddle', 'firecrawl'],
-    'news':        ['last30days', 'tavily', 'websearch', 'baidu-serp'],
-    'general':     ['tavily', 'open-websearch', 'websearch', 'baidu-serp'],
-    'definition':  ['tavily', 'websearch', 'defuddle', 'baidu-serp'],
-    'guide':       ['tavily', 'context7', 'defuddle'],
-    'comparison':  ['tavily', 'agent-reach', 'arxiv', 'sogou-weixin'],
+    'news':        ['last30days', 'websearch', 'baidu-serp', 'tavily'],
+    'general':     ['open-websearch', 'websearch', 'baidu-serp', 'tavily'],
+    'definition':  ['websearch', 'defuddle', 'baidu-serp', 'tavily'],
+    'guide':       ['context7', 'defuddle', 'tavily'],
+    'comparison':  ['agent-reach', 'arxiv', 'sogou-weixin', 'tavily'],
 }
 
 # 时间敏感度关键词（横切关注点，独立于类型判定）

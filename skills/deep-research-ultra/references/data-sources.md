@@ -55,17 +55,22 @@
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-**降级链**（含断路器）：
+**降级链**（含断路器；v6.158.32 起**不限次数的源优先，月度限额免费源只做补充排链尾**）：
 
 ```
-优先级 1: Tavily MCP（AI 搜索 + 结构化）
+优先级：open-websearch MCP（免费多引擎，不限次数）
+   ↓
+学术直连（arXiv/OpenAlex/Crossref/PubMed/Europe PMC 等，免费）
+   ↓
+不限次数的国内/内置源（baidu-serp / sogou-weixin / sogou-zhihu / websearch 等）
+   ↓
+补充层（按月限额免费，调用前过 quota_guard 闸门，超额硬拦截）：
+   yuanbao(约2000次/月) → tavily(1000 credits/月) → firecrawl(1000 credits/月)
    ↓ 断路器 OPEN
-优先级 2: open-websearch MCP（免费多引擎）
-   ↓ 断路器 OPEN
-优先级 3: Claude 内置 WebSearch
-   ↓ 断路器 OPEN
-优先级 4: ddgs Python 库（curl_cffi TLS 伪装）
+降级层：ddgs / baidu-html / bing-html / searxng
 ```
+
+> 月度额度台账：`python scripts/quota_guard.py`（默认库 `~/.deep-research-ultra/quota_usage.sqlite3`，可用 `DRUX_QUOTA_DB` 重定向）。每次调用**发请求前**预扣，到上限返回拦截、不发网络；`--probe` 也计 1 次起步。默认上限 1900/2000、950/1000、950/1000 留 5% 安全垫，可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` 覆盖；跨自然月自动从 0 起算。
 
 ---
 
@@ -75,14 +80,14 @@
 |---------|----------|-----------|
 | **学术论文** | paper/research/论文/arxiv/doi | arxiv, paper-search, openalex, semantic-scholar, crossref, pubmed, europepmc, **baidu-xueshu** |
 | **专利检索** | 专利/patent/知识产权 | epo-ops（需 EPO_OPS_KEY/SECRET）；免 key 替代：tavily/firecrawl 带 --include-domain patents.google.com |
-| **开源项目** | github/open source/开源/npm/**skill**/**mcp** | **github-deep-search**, **github-code-search**, **skill-market**（skills.sh/smithery 市场）, **oss-registry**（npm/crates/GitLab）, oss-finder, gitee, tavily, open-websearch |
-| **社区口碑** | reddit/评价/口碑/知乎 | agent-reach, last30days, tavily, **sogou-zhihu**, **baidu-serp** |
+| **开源项目** | github/open source/开源/npm/**skill**/**mcp** | **github-deep-search**, **github-code-search**, **skill-market**（skills.sh/smithery 市场）, **oss-registry**（npm/crates/GitLab）, oss-finder, gitee, open-websearch, tavily |
+| **社区口碑** | reddit/评价/口碑/知乎 | agent-reach, last30days, **sogou-zhihu**, **baidu-serp**, tavily |
 | **技术文档** | docs/文档/api/tutorial | context7, defuddle, firecrawl |
-| **时效新闻** | 最新/今天/近期/2025 | last30days, tavily, websearch, **baidu-serp** |
-| **通用搜索** | （默认兜底） | **yuanbao**, tavily, open-websearch, websearch, **baidu-serp** |
-| **定义解释** | 什么是/what is/定义 | tavily, websearch, defuddle, **baidu-serp** |
-| **操作指南** | how to/怎么做/教程 | tavily, context7, defuddle |
-| **对比分析** | vs/对比/比较 | tavily, agent-reach, arxiv, **sogou-weixin** |
+| **时效新闻** | 最新/今天/近期/2025 | last30days, websearch, **baidu-serp**, tavily |
+| **通用搜索** | （默认兜底） | open-websearch, websearch, **baidu-serp**, tavily, yuanbao |
+| **定义解释** | 什么是/what is/定义 | websearch, defuddle, **baidu-serp**, tavily |
+| **操作指南** | how to/怎么做/教程 | context7, defuddle, tavily |
+| **对比分析** | vs/对比/比较 | agent-reach, arxiv, **sogou-weixin**, tavily |
 
 
 

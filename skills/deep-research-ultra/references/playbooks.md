@@ -769,6 +769,7 @@ scripts/
 ├── report.py                # 报告生成（元信息 + 账本附录 D + Tier 分布）
 ├── progress.py              # 进度跟踪 + ETA
 ├── cache.py                 # LRU 缓存
+├── quota_guard.py           # 月度免费额度闸门（元宝/Tavily/Firecrawl 调用前预扣、超额硬拦截、按自然月 SQLite 台账）
 └── tests/
     ├── test_core.py         # 核心模块单元测试
     ├── test_console.py      # GBK 控制台冒烟（CLI 不崩 + 中文以 UTF-8 落管道）
@@ -828,6 +829,19 @@ python "${SKILL_DIR}/scripts/research.py" --probe                 # 引擎功能
 python "${SKILL_DIR}/scripts/research.py" "<主题>" --plan-only --effort standard \
   --dimensions "现状与主要玩家,技术路线,生态与成熟度,风险与局限,落地成本"   # 子问题数应等于维度数
 ```
+
+### 月度免费额度闸门（v6.158.32）
+
+```bash
+python "${SKILL_DIR}/scripts/quota_guard.py"              # 本月台账（yuanbao/tavily/firecrawl）
+python "${SKILL_DIR}/scripts/quota_guard.py" --json       # 机器可读
+python "${SKILL_DIR}/scripts/quota_guard.py" --history 20 # 最近 20 条调用流水
+```
+
+- 调用前原子预扣，超额硬拦截不发请求；失败的调用也保守计入；跨月自动从 0 起算。
+- 默认上限 1900/2000（元宝，次）、950/1000（Tavily credits）、950/1000（Firecrawl credits）留 5% 安全垫；用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` 覆盖，`DRUX_QUOTA_DB` 可换库路径。
+- 调度：不限次数的源优先；限额源只做深度/广度补充，排在链尾，耗尽自动跳过（显式 `--sources` 仍尊重用户指定但会先提示）。
+- `--probe` 也发真实请求，同样消耗额度（每条 1 次起步）；pytest conftest 自动隔离到临时额度库。
 
 ---
 

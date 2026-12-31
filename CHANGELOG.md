@@ -5,6 +5,23 @@
 
 ---
 
+## v6.158.32 — 月度免费额度闸门 + 免费源优先调度（元宝 Key 真测 5 条）
+
+用户给元宝搜索 API Key 并要求：所有月度免费额度引擎都要有原子用量闸门，绝不超限扣费；调度上优先用不限次数的源，限额免费源只做深度/广度补充。
+
+- **新增 `scripts/quota_guard.py`**：SQLite 按 `(engine, 自然月)` 记账 + 调用流水；调用前 `BEGIN IMMEDIATE` 原子预扣，额度不足 `QuotaExceeded` 硬拦截、不写计数不发请求；跨月自动从 0 起算；17 项测试钉住（见下）。
+  - 覆盖 `yuanbao`（官方 2000 次/月，默认上限 1900）、`tavily`（1000 credits/月，默认 950；basic search 1、advanced 2，extract 1/5 URL、crawl=map+extract）、`firecrawl`（1000 credits/月，默认 950；search 2/10 results，scrape/crawl 1/页，map 1/次，JSON/query/highlights 每页 +4）；默认留 5% 安全垫覆盖上线前未记账调用/重试，可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` 覆盖。
+  - CLI：`python scripts/quota_guard.py [--json] [--history N]`；默认库 `~/.deep-research-ultra/quota_usage.sqlite3`，`DRUX_QUOTA_DB` 可重定向。预扣后失败的调用也保守计入（不赌「失败不计费」）；`--probe` 同样计数。
+  - **测试隔离**：`scripts/tests/conftest.py` session autouse 把 `DRUX_QUOTA_DB` 指向临时目录，测试绝不消耗/污染真实额度账。
+- **引擎接线**：`YuanbaoSearchEngine.search`、`TavilyMcpEngine.search/extract/crawl`、`FirecrawlMcpEngine.search/extract/map/crawl` 均在发网络前按真实计费口径预扣，额度不足返回 `None`（打印拦截原因）而不触网。
+- **出口白名单**：`engines/fallback.py` `_EGRESS_ALLOW` 增加 `wsa.cloud.tencent.com`（只放行元宝搜索服务域，不放行 cloud.tencent.com 全域）。
+- **优先不限次数的源**：限额引擎 metadata priority 调整为 `yuanbao=120 / tavily=130 / firecrawl=140`（原 25/10/20，排到 open-websearch 30 与学术直连之后）；`research.py` 在非显式 `--sources` 时再做一次稳定前置重排——所有不限次数的源整体排在限额源之前，限额源本月耗尽先摘掉并明示；显式 `--sources` 保留用户指定顺序但先提示已耗尽。`router.py` 九类链、`plan.py` 关键词映射与 `get_default_sources()`（`open-websearch` 首位、tavily 保留但置末）同步。
+- **真测**：用户 Key 写入用户级 `TENCENTCLOUD_WSA_APIKEY`；修复出口白名单后 `research.py --probe --sources yuanbao` 实测 **5 条**（查询「人工智能 最新进展」），台账显示 `yuanbao 已用 1/1900`、流水 `search reserved 人工智能 最新进展`。
+- 新增 `tests/test_v6193_quota_guard.py` **17 项**（默认安全垫/上限覆盖、原子预扣与流水、超限不扣不发请求、并发 12 线程不越 5 上限、跨月隔离、计费口径估算、元宝/Tavily/Firecrawl 零额度零触网、Firecrawl search 预扣 2、稳定重排、registry 优先级、router/plan 排序、egress 只放行子域、CLI 输出）；PROVENANCE 登记 v6.158.32；preflight 同步。
+- 文档同步：README（月度额度闸门章节 + Yuanbao Key + 引擎选择顺序 + 特性表）、SKILL.md 同线追加规则（保持 850 行）、data-sources（降级链与匹配矩阵顺序 + 台账说明）、playbooks（文件树 + 额度章节）、CHANGELOG。
+
+---
+
 ## v6.158.31 — 接入元宝搜索（腾讯云 WSA SearchPro，Layer 1，需 TENCENTCLOUD_WSA_APIKEY）
 
 用户建议接入腾讯开源客户端 [Tencent/TencentYuanbaoSearch](https://github.com/Tencent/TencentYuanbaoSearch)
