@@ -21,6 +21,7 @@ from .mcp_engines import (
     TavilyMcpEngine,
     FirecrawlMcpEngine,
     OpenWebsearchMcpEngine,
+    BingHasdataMcpEngine,  # v6.158.33：Bing MCP（HasData，限额免费）
     ArxivMcpEngine,
     PaperSearchMcpEngine,
 )
@@ -65,6 +66,7 @@ __all__ = [
     "SearchEngine", "SearchResult", "EngineMetadata",
     # Layer 1: MCP
     "TavilyMcpEngine", "FirecrawlMcpEngine", "OpenWebsearchMcpEngine",
+    "BingHasdataMcpEngine",  # v6.158.33：Bing MCP（HasData）
     "ArxivMcpEngine", "PaperSearchMcpEngine",
     # Layer 1: 学术直连（v5.0 新增）
     "OpenAlexEngine", "SemanticScholarEngine", "PubmedEngine",

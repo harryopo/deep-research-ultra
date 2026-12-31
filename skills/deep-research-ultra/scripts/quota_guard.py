@@ -40,6 +40,8 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 #            extract 1 credit / 5 URL（advanced 2），crawl = map + extract
 #   firecrawl Free：1000 credits/月；search 2 credits / 10 results，
 #            scrape/crawl 1 credit/页，map 1 credit/次
+#   bing-hasdata  HasData Bing MCP：1000 credits/月（≈100 次，无需绑卡），
+#            10 credits / 成功调用（见 github.com/HasData/bing-mcp）
 SPECS: Dict[str, Dict[str, Any]] = {
     "yuanbao": {
         "label": "元宝搜索",
@@ -64,6 +66,15 @@ SPECS: Dict[str, Dict[str, Any]] = {
         "unit": "credits",
         "env": "FIRECRAWL_MONTHLY_LIMIT",
         "console": "www.firecrawl.dev",
+    },
+    # HasData Bing MCP：10 credits/成功调用；免费 1,000 credits/月（≈100 次，无需绑卡）
+    "bing-hasdata": {
+        "label": "Bing MCP",
+        "free_monthly": 1000,
+        "default_limit": 950,
+        "unit": "credits",
+        "env": "HASDATA_BING_MONTHLY_LIMIT",
+        "console": "app.hasdata.com",
     },
 }
 
@@ -271,6 +282,9 @@ def estimate_units(engine: str, action: str = "search", **kwargs: Any) -> int:
             return 1
         return 1
 
+    if engine == "bing-hasdata":
+        return 10           # HasData Bing MCP：10 credits / 成功调用
+
     return 1
 
 
@@ -352,7 +366,7 @@ def format_report(month: Optional[str] = None) -> str:
         )
     lines.append("  ℹ️ 预扣=发请求前计入（失败的调用也保守计入）；默认留 5% 安全垫，")
     lines.append("     可用环境变量把上限改成你确认过的余量；跨月自动从 0 起算。")
-    lines.append("  ℹ️ --probe 也会发真实请求，同样消耗额度（每条 1 次起步）。")
+    lines.append("  ℹ️ --probe 也会发真实请求，同样消耗额度（每条 1 次起步；Bing MCP 10 credits/次）。")
     return "\n".join(lines)
 
 

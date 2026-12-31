@@ -1,15 +1,16 @@
-# 四层数据源架构明细（39 源；自 SKILL.md 迁出，v6.111）
+# 四层数据源架构明细（40 源；自 SKILL.md 迁出，v6.111）
 
 > 层次划分、各层引擎清单与适用场景。可用性以 `research.py --probe` 实测为准，> 本清单不构成“全部可用”的承诺。
 
-## 四、四层数据源架构（共 39 个数据源：34 个可搜索，28 个支持 --probe 自检，含 5 个 MCP）
+## 四、四层数据源架构（共 40 个数据源：35 个可搜索，29 个支持 --probe 自检，含 6 个 MCP）
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 1: MCP + 学术直连层（15 个引擎）                              │
+│  Layer 1: MCP + 学术直连层（16 个引擎）                              │
 │  ├── Tavily MCP          AI 搜索 + extract + map + crawl            │
 │  ├── Firecrawl MCP       搜索 + scrape + crawl + browser 自动化     │
-│  ├── open-websearch MCP  免费、无 Key、Bing/百度/CSDN/掘金等        │
+│  ├── open-websearch MCP  免费无 Key，默认 Bing（2.x schema limit/engines）│
+│  ├── Bing MCP（HasData） 结构化 Bing SERP + Copilot/地域（需 HASDATA_API_KEY，免费 1000 credits/月≈100 次）│
 │  ├── arxiv MCP           arXiv 论文                                  │
 │  ├── paper-search MCP    7 公开源（默认 arXiv/S2/Crossref）           │
 │  ├── OpenAlex            474M+ 作品，直连无需 MCP                    │
@@ -65,12 +66,12 @@
 不限次数的国内/内置源（baidu-serp / sogou-weixin / sogou-zhihu / websearch 等）
    ↓
 补充层（按月限额免费，调用前过 quota_guard 闸门，超额硬拦截）：
-   yuanbao(约2000次/月) → tavily(1000 credits/月) → firecrawl(1000 credits/月)
+   yuanbao(约2000次/月) → tavily(1000 credits/月) → firecrawl(1000 credits/月) → bing-hasdata(1000 credits/月≈100次)
    ↓ 断路器 OPEN
 降级层：ddgs / baidu-html / bing-html / searxng
 ```
 
-> 月度额度台账：`python scripts/quota_guard.py`（默认库 `~/.deep-research-ultra/quota_usage.sqlite3`，可用 `DRUX_QUOTA_DB` 重定向）。每次调用**发请求前**预扣，到上限返回拦截、不发网络；`--probe` 也计 1 次起步。默认上限 1900/2000、950/1000、950/1000 留 5% 安全垫，可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` 覆盖；跨自然月自动从 0 起算。
+> 月度额度台账：`python scripts/quota_guard.py`（默认库 `~/.deep-research-ultra/quota_usage.sqlite3`，可用 `DRUX_QUOTA_DB` 重定向）。每次调用**发请求前**预扣，到上限返回拦截、不发网络；`--probe` 也计 1 次起步（Bing MCP 每次 10 credits）。默认上限 1900/2000、950/1000、950/1000、950/1000 留 5% 安全垫，可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` / `HASDATA_BING_MONTHLY_LIMIT` 覆盖；跨自然月自动从 0 起算。
 
 ---
 
@@ -80,6 +81,7 @@
 |---------|----------|-----------|
 | **学术论文** | paper/research/论文/arxiv/doi | arxiv, paper-search, openalex, semantic-scholar, crossref, pubmed, europepmc, **baidu-xueshu** |
 | **专利检索** | 专利/patent/知识产权 | epo-ops（需 EPO_OPS_KEY/SECRET）；免 key 替代：tavily/firecrawl 带 --include-domain patents.google.com |
+| **Bing 搜索** | bing/必应 | open-websearch（免 key MCP 默认 Bing）→ bing-academic（免 key）→ bing-hasdata（HasData MCP，需 HASDATA_API_KEY，月度限额仅做结构化补充） |
 | **开源项目** | github/open source/开源/npm/**skill**/**mcp** | **github-deep-search**, **github-code-search**, **skill-market**（skills.sh/smithery 市场）, **oss-registry**（npm/crates/GitLab）, oss-finder, gitee, open-websearch, tavily |
 | **社区口碑** | reddit/评价/口碑/知乎 | agent-reach, last30days, **sogou-zhihu**, **baidu-serp**, tavily |
 | **技术文档** | docs/文档/api/tutorial | context7, defuddle, firecrawl |

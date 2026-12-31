@@ -5,6 +5,23 @@
 
 ---
 
+## v6.158.33 — Bing MCP 接入（HasData，限额免费）+ open-websearch 2.x schema 对齐（合并免 key Bing MCP）
+
+用户指出「Bing 搜索也有 MCP」，调研后按「免费免绑卡、去重合并、限额源排链尾」原则落地：
+
+- **调研结论（2026-12-31）**：微软 Bing Search API 已于 2025-08-11 退役，官方不提供搜索 MCP；替代品 Grounding with Bing 属 Azure 付费需订阅（按用户红线放弃）。第三方可用：
+  - **HasData Bing MCP（采用，需 key）**：MIT，`npx -y @hasdata/bing-mcp`（hosted remote 的 stdio launcher，`https://mcp.hasdata.com/mcp?apis=bing`）；工具 `hasdata_bing_serp_getSearchResults`；免费 **1,000 credits/月 = 100 次 Bing 调用**（10 credits/次，无需绑卡）；返回 `organicResults`（position/title/link/displayedLink/source/snippet）+ `ads` + `copilotSearch`，支持 location/lat/lon/mkt/cc/setLang/safeSearch/filters/deviceType/first。仅 `organicResults` 进检索结果（ads/Copilot 不进证据）。
+  - **open-websearch@2.2.0（采用，免 key，已有通道修复）**：实测 `tools/list` 6 工具，`search` 真实 schema 是 `query` + `limit`（1..50）+ `engines`（数组，默认 `["bing"]`）；旧实现传 `num`/`engine` 被服务端静默忽略（limit 永远 10、引擎选择失效）→ 本版对齐真实 schema，支持 `engine`/`engines`（str 逗号或 list）。实测「RAG 检索增强生成」「技术转移 政策」各 5 条正常命中（后者直出 gov.cn/most.gov.cn/npc.gov.cn 原文）。
+  - **bing-cn-mcp（评估后合并，不重复注册）**：免费免 key，`bing_search(query,count,offset)` + `crawl_webpage`；实测与 open-websearch 的 Bing 结果逐条相同（同一结果页），且 `count=5` 仍回 10 条；按「同一 Bing 上游不重复占源」合并进 open-websearch 通道。
+  - `denysvitali/search-mcp`（Go，Bing 仅 opt-in）、`openserp`（需自建 Docker 浏览器服务）、`web-search-cli`/`ai-search-mcp`/`heventure-search-mcp`/`@open1s/qsearch` 等多为多引擎聚合或重复抓 Bing，重叠且无独立增量，不重复接入；调研记录见 `docs/dev/2026-12-31-Bing搜索MCP调研与合并方案.md`。
+- **新增引擎 `BingHasdataMcpEngine`（name=`bing-hasdata`，Layer 1，priority=150 月度限额补充）**：`engines/mcp_engines.py` + `parse_hasdata_bing_result` 纯函数解析（content text JSON / structuredContent / data 包装，缺 `organicResults` 判 None 不假报 0）；参数映射 market/country/lang/safe_search/device_type/time_range(day/week/month→Bing ex1 ez1/ez2/ez3)；客户端按 `max_results` 截断。`engines/__init__.py` / `research.py` 注册。
+- **月度额度闸门扩展**：`quota_guard.py` 新增 `bing-hasdata`（free 1000 credits/月、默认上限 950、单位 credits、每次调用预扣 10 credits、`HASDATA_BING_MONTHLY_LIMIT` 覆盖）；缺 key/额度不足不发 MCP 调用；`tests/test_v6193` 更新。
+- **配置/调度接线**：`probe.py` PROBE_QUERIES + CONFIG_GUIDE（含免绑卡自查）；`env_check.py` full profile/OPTIONAL_ENVS/ENV_HINTS；`setup-engines.ps1` 可选 key + `-Apply` 自动注册 `npx -y @hasdata/bing-mcp`；`plan.py` 关键词 `bing`/`必应` → open-websearch → bing-academic → bing-hasdata（限额最后）；`router.py` general 链追加 bing-hasdata。
+- **文档计数同步**：数据源 39 → **40**（可搜索 34→35、probe 28→29、MCP 5→6、需 key 7→8、开箱 32）；SKILL.md 保持 850 行；README/index.html/data-sources/mcp-config/playbooks/CHANGELOG 同步。
+- **测试**：新增 `tests/test_v6194_bing_mcp.py` 12 项（open-websearch 真实 schema/limit 截断/失败语义、注册与计数、优先级、plan 路由、HasData 解析/广告忽略/空与畸形/structuredContent/data 包装、缺 key 不触网、参数映射+额度拦截+截断、畸形返回）；更新 `test_v6192` 计数 39→40、`test_v6165` 总数 40、`test_v6193` 配额口径与优先级；`sync_test_counts` 同步文件/用例数；PROVENANCE 登记 v6.158.33；preflight + 全量测试。
+
+---
+
 ## v6.158.32 — 月度免费额度闸门 + 免费源优先调度（元宝 Key 真测 5 条）
 
 用户给元宝搜索 API Key 并要求：所有月度免费额度引擎都要有原子用量闸门，绝不超限扣费；调度上优先用不限次数的源，限额免费源只做深度/广度补充。

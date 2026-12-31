@@ -70,6 +70,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
         'envs': ['TAVILY_API_KEY', 'FIRECRAWL_API_KEY', 'GITHUB_TOKEN', 'UNPAYWALL_EMAIL',
                  'CRAWL4AI_URL', 'CRAWL4AI_API_TOKEN', 'OPENALEX_MAILTO',
                  'S2_API_KEY', 'CROSSREF_MAILTO', 'TENCENTCLOUD_WSA_APIKEY',
+                 'HASDATA_API_KEY',
                  'GITEE_TOKEN', 'SEARXNG_URL', 'EPO_OPS_KEY', 'EPO_OPS_SECRET'],
         'net': ['github.com', 'gitee.com', 'modelscope.cn', 'arxiv.org', 'api.semanticscholar.org',
                 'api.openalex.org', 'app.tavily.com', 'www.firecrawl.dev'],
@@ -82,6 +83,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
 OPTIONAL_ENVS = {'GITHUB_TOKEN', 'UNPAYWALL_EMAIL', 'CRAWL4AI_URL', 'CRAWL4AI_API_TOKEN',
                  'TAVILY_API_KEY', 'FIRECRAWL_API_KEY', 'OPENALEX_MAILTO',
                  'S2_API_KEY', 'CROSSREF_MAILTO', 'TENCENTCLOUD_WSA_APIKEY',
+                 'HASDATA_API_KEY',
                  'GITEE_TOKEN', 'SEARXNG_URL', 'EPO_OPS_KEY', 'EPO_OPS_SECRET'}
 
 # 缺失时要说清后果，否则用户只在并发撞限流后才知道有这档配置
@@ -94,6 +96,8 @@ ENV_HINTS = {
                         '10 请求/秒、并发 3'),
     'TENCENTCLOUD_WSA_APIKEY': ('元宝搜索（腾讯云 WSA）API Key；缺则 yuanbao 引擎不可用，'
                                 '免费额度以腾讯云活动页为准'),
+    'HASDATA_API_KEY': ('Bing MCP（HasData）API Key；缺则 bing-hasdata 不可用。'
+                        '免费 1,000 credits/月≈100 次 Bing 调用，无需绑卡；每成功调用 10 credits'),
 }
 
 # Python 模块同理：只报"import 失败"等于没报——Lead 看不出这会污染哪些源的判据

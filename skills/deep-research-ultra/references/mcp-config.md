@@ -172,7 +172,7 @@ claude mcp add paper-search -- npx -y paper-search-mcp-nodejs
 
 ```bash
 # 获取 API Key：https://www.firecrawl.dev/
-# 免费额度：500 credits/月
+# 免费额度：1,000 credits/月（无需绑卡）
 
 claude mcp add firecrawl \
     -e FIRECRAWL_API_KEY=fc-xxxxxxxxxxxx \
@@ -188,20 +188,37 @@ claude mcp add firecrawl \
 - `firecrawl_check_crawl_status` — 检查爬取状态
 - 以及更多（共 13 个工具）
 
+### 4.6 Bing MCP（HasData，v6.158.33）
+
+微软 Bing Search API 已于 2025-08-11 退役，官方无搜索 MCP；HasData 提供第三方 Bing 结果页 MCP（MIT）：
+
+```bash
+# 获取免费 Key：https://app.hasdata.com/sign-up （1,000 credits/月≈100 次 Bing 调用，10 credits/次，无需绑卡）
+claude mcp add bing-hasdata \
+    -e HASDATA_API_KEY=your-key \
+    -- npx -y @hasdata/bing-mcp
+# 或在本插件：设好 HASDATA_API_KEY 后跑 scripts/setup-engines.ps1 -Apply
+```
+
+- 工具：`hasdata_bing_serp_getSearchResults`（单次 10 credits，经 `quota_guard.py` 预扣，默认上限 950 credits=95 次）
+- 参数：`q` + `location/lat/lon/mkt/cc/setLang/safeSearch/filters/deviceType/first`；返回 `organicResults/ads/copilotSearch`
+- 免 key 的 Bing MCP：`open-websearch@2.x`（默认 `engines=["bing"]`，本插件已内置；schema 为 `query/limit/engines`，`limit` 1..50）
+- 额度优先级：`open-websearch`（不限次数）→ `bing-academic`（免 key 兜底）→ `bing-hasdata`（月度限额，链尾补充）
+
 ---
 
 ## 五、降级策略
 
-当 MCP 不可用时，按以下优先级降级：
+当 MCP 不可用时（v6.158.32 起的**免费额度优先策略**：不限次数的源先跑，Tavily/Firecrawl/Bing HasData 等月度限额源链尾补充，额度耗尽自动跳过）：
 
 ```
-优先级 1: Tavily MCP（AI 搜索 + 结构化）
-   ↓ 不可用
-优先级 2: Firecrawl MCP（搜索 + scrape）
-   ↓ 不可用
-优先级 3: open-websearch MCP（免费多引擎）
-   ↓ 不可用
-优先级 4: Claude 内置 WebSearch（兜底）
+优先：open-websearch MCP（免费多引擎，默认 Bing，不限次数）
+   ↓
+学术直连 / 国内不限次数源（arXiv/OpenAlex/Crossref/PubMed/baidu-serp 等）
+   ↓
+补充层（月度限额，调用前 quota_guard 预扣）：yuanbao → tavily → firecrawl → bing-hasdata
+   ↓
+Claude 内置 WebSearch（兜底）
    ↓ 不可用
 优先级 5: ddgs Python 库（最后手段）
 ```

@@ -54,7 +54,7 @@ ENGINE_CHAIN_MAP: Dict[str, List[str]] = {
     'community':   ['agent-reach', 'last30days', 'sogou-zhihu', 'tavily'],
     'docs':        ['context7', 'defuddle', 'firecrawl'],
     'news':        ['last30days', 'websearch', 'baidu-serp', 'tavily'],
-    'general':     ['open-websearch', 'websearch', 'baidu-serp', 'tavily'],
+    'general':     ['open-websearch', 'websearch', 'baidu-serp', 'tavily', 'bing-hasdata'],
     'definition':  ['websearch', 'defuddle', 'baidu-serp', 'tavily'],
     'guide':       ['context7', 'defuddle', 'tavily'],
     'comparison':  ['agent-reach', 'arxiv', 'sogou-weixin', 'tavily'],

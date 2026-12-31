@@ -2,7 +2,7 @@
 name: deep-research-ultra
 version: 6.88.0
 description: |
-  超级深度调研工具，基于 Plan-Execute-Synthesize-Reflect 四阶段范式，由主 Agent 担任 Lead 编排子 Agent 并行检索（Orchestrator-Worker），配合深度调研专家团（多视角对抗/审稿人闭环）、证据账本（claim→source 溯源）、来源 Tier 分级与发布前校验门；智能路由（三级级联）匹配 39 个数据源（四层：MCP+学术直连 / Skill+GitHub+国内平台深搜 / 内置+浏览器 / 降级+反爬），引擎真实可用性由 --probe 自检把关。
+  超级深度调研工具，基于 Plan-Execute-Synthesize-Reflect 四阶段范式，由主 Agent 担任 Lead 编排子 Agent 并行检索（Orchestrator-Worker），配合深度调研专家团（多视角对抗/审稿人闭环）、证据账本（claim→source 溯源）、来源 Tier 分级与发布前校验门；智能路由（三级级联）匹配 40 个数据源（四层：MCP+学术直连 / Skill+GitHub+国内平台深搜 / 内置+浏览器 / 降级+反爬），引擎真实可用性由 --probe 自检把关。
   当用户说"深度调研"、"deep research"、"帮我研究"、"全面分析"、"调研报告"时调用。
 allowed-tools: Read Write Bash Glob Grep AskUserQuestion Agent WebSearch WebFetch
 ---
@@ -183,7 +183,7 @@ python "${SKILL_DIR}/scripts/guard.py" --session {workspace}/.research/{session_
 - ❌ **禁止拿探针的 ✅ 替主题背书** — `--probe` 用的是登记死的通用词，派子 Agent 前要用 `--probe --sources <引擎> --theme-query "<该维度真要用的词>"` 预演一次；预演回 0 命中/取不到数据时只能说"这批词到不了"，不许写成"该主题无相关资料"
 - ❌ **禁止越过 Phase 0 环境闸门** — `--probe` 退出码 3 时不许开跑，也不许自行加 `--allow-degraded`；停下来把配置指引给用户，等他配好或明确授权降级
 - ❌ **禁止把骨架当报告交** — 残留 `【待写】` 就是硬失败；deep 档一轮写不完时，照实说"本轮完成到哪、余下几轮"，不许砍正文凑字数、不许并多个 session 的活到一轮
-- ❌ **禁止推荐需绑卡的数据源** — 环境指引只给"注册即可用、不绑银行卡"的源；有每月免费额度但注册要绑卡的，一律不写进指引，用户主动要才提，并说清计费风险。所有按月限量的免费源（Tavily/Firecrawl/元宝）已由 `scripts/quota_guard.py` 调用前预扣、到上限硬拦截不发请求；先跑 `python scripts/quota_guard.py` 看本月台账（默认留 5% 安全垫，可用 `TAVILY_MONTHLY_LIMIT`/`FIRECRAWL_MONTHLY_LIMIT`/`YUANBAO_MONTHLY_LIMIT` 覆盖上限）；调度上不限次数的源优先，限额源只做深度/广度补充（默认链尾）
+- ❌ **禁止推荐需绑卡的数据源** — 环境指引只给"注册即可用、不绑银行卡"的源；有每月免费额度但注册要绑卡的，一律不写进指引，用户主动要才提，并说清计费风险。所有按月限量的免费源（Tavily/Firecrawl/元宝/Bing MCP）已由 `scripts/quota_guard.py` 调用前预扣、到上限硬拦截不发请求；先跑 `python scripts/quota_guard.py` 看本月台账（默认留 5% 安全垫，可用 `TAVILY_MONTHLY_LIMIT`/`FIRECRAWL_MONTHLY_LIMIT`/`YUANBAO_MONTHLY_LIMIT`/`HASDATA_BING_MONTHLY_LIMIT` 覆盖上限）；调度上不限次数的源优先，限额源只做深度/广度补充（默认链尾；Bing 查询优先 `open-websearch` 免 key MCP 与 `bing-academic`，`bing-hasdata` 最后）
 - ❌ **禁止凭自述交付** — 报告尾部没有 `validate_report.py --stamp` 盖下的 `drux:validated` 戳，就不许说"校验门 passed"；没戳只能写"未过门：<issue>"。手抄一行戳过不了 `--verify-stamp` 的指纹复核
 - ❌ **禁止无戳硬闯收尾**（插件壳 Stop 门）— 装了插件后，本轮会话写了 report.md 又声称交付/带戳，而指纹复核不过时，Stop 钩子会 exit 2 把话挡回去并点名报告路径。真没过门就照实写"未过门：<issue>"；要留着继续写，把 report.md 首行写成 `DRAFT:` 开头（这是明示"还没交付"的逃生口，不是绕过门）。门判过的会话都会在 stderr 留一行 `[drux gate_hook] 放行/跳过 <会话名>：<原因>`，那行是"门确实在跑"的证据；MCP 与 CLI（`research.py`/`ledger.py init`）两种会话形状都覆盖，但修复前留下的旧会话目录里没有 `session.json`，门认不出、不在管辖内
 - ❌ **禁止把搜索结果当结论** — `--ledger` 只登记证据；claim 必须用 `add-claim` 显式立论并挂来源。要沿用旧行为得自己加 `--auto-claim` 并说明理由
@@ -263,7 +263,7 @@ python "${SKILL_DIR}/scripts/research.py" --probe
 给死引擎开绿灯（实测 Gitee 静默 `[]`、ModelScope 404、arXiv 406 而两者全绿，见 subagent-lessons.md）。`--probe` 用按引擎定制的探针查询实测，输出四级判定：
 
 （探针解析注记见 subagent-lessons.md）
-> **MCP 源真连真调**：5 个 MCP 源进 `--probe` 闸门（真起进程/真握手/真调一次），单次预算 45 秒（`MCP_PROBE_BUDGET`，握手 30 秒）。**超时会自动重探一次**（只一次）；两次都超时先 `bash scripts/setup-mcp.sh --core` 预热，不预热就当"这个源今天没有"。
+> **MCP 源真连真调**：6 个 MCP 源进 `--probe` 闸门（真起进程/真握手/真调一次），单次预算 45 秒（`MCP_PROBE_BUDGET`，握手 30 秒）。**超时会自动重探一次**（只一次）；两次都超时先 `bash scripts/setup-mcp.sh --core` 预热，不预热就当"这个源今天没有"。
 | 判定 | 含义 | Lead 动作 |
 |------|------|-----------|
 | ✅ N 条 | 功能正常（附首条标题，可当场判断相关性）。**正文非空比例会一起印出来**：`正文 0/N` ＝ 这一路只有标题和链接，逐字引文拿不到。声明了检索之外能力的（`fulltext`/`latex`/`extract`/`citation_graph`）会加一句 `未测 …`——探针只发检索那一发，别把 ✅ 读成"全文通道也通" | 纳入 Phase 1 的 `--sources` 分配；`正文 0/N` 的源别派"取原文逐字引文"的活，另开抓取通道 |
@@ -675,9 +675,9 @@ python "${SKILL_DIR}/scripts/validate_report.py" --report report.md --ledger .re
 
 ---
 
-## 四、四层数据源架构（共 39 个数据源：34 个可搜索，28 个支持 --probe 自检，含 5 个 MCP）
+## 四、四层数据源架构（共 40 个数据源：35 个可搜索，29 个支持 --probe 自检，含 6 个 MCP）
 
-四层划分与每层引擎清单见 `references/data-sources.md`（Layer 1（15 个引擎）→ Layer 2（16 个引擎）→ Layer 3（3 个引擎）→ Layer 4（5 个引擎））；可用性由 `--probe` 实测把关，Phase 0 探测为准。
+四层划分与每层引擎清单见 `references/data-sources.md`（Layer 1（16 个引擎）→ Layer 2（16 个引擎）→ Layer 3（3 个引擎）→ Layer 4（5 个引擎））；可用性由 `--probe` 实测把关，Phase 0 探测为准。
 
 ## 五、反爬与浏览器自动化
 

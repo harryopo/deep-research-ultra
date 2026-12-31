@@ -1014,6 +1014,10 @@ class DataSourceMatcher:
         # 元宝搜索（v6.158.31：腾讯云 WSA 全网搜索；需 TENCENTCLOUD_WSA_APIKEY）
         '元宝': ['yuanbao'],
         'yuanbao': ['yuanbao'],
+        # Bing 搜索（v6.158.33：open-websearch 免 key MCP 优先，Bing 学术免 key 兜底，
+        # HasData Bing MCP 需 HASDATA_API_KEY 且月度限额，排最后做结构化补充）
+        'bing': ['open-websearch', 'bing-academic', 'bing-hasdata'],
+        '必应': ['open-websearch', 'bing-academic', 'bing-hasdata'],
         # 社区
         '社区': ['agent-reach', 'last30days'],
         'community': ['agent-reach', 'last30days'],

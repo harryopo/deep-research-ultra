@@ -43,8 +43,8 @@ def test_metadata_and_registry():
     reg = build_registry()
     names = [e.get_name() for e in reg.get_all()]
     assert "yuanbao" in names
-    assert len(reg.get_all()) == 39
-    assert sum(1 for e in reg.get_all() if e.get_layer() == 1) == 15
+    assert len(reg.get_all()) == 40
+    assert sum(1 for e in reg.get_all() if e.get_layer() == 1) == 16
 
 
 def test_availability_follows_env(monkeypatch):

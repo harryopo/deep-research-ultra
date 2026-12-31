@@ -121,6 +121,7 @@ def test_estimate_units_matches_billing_calibers():
     assert qg.estimate_units('firecrawl', 'extract', formats=['json']) == 5
     assert qg.estimate_units('firecrawl', 'map') == 1
     assert qg.estimate_units('firecrawl', 'crawl', max_pages=10) == 10
+    assert qg.estimate_units('bing-hasdata', 'search') == 10
 
 
 # ------------------------------------------------------------
@@ -199,21 +200,24 @@ def test_firecrawl_search_reserves_two_credits(monkeypatch):
 
 def test_prioritize_engines_puts_unlimited_first_stably():
     import quota_guard as qg
-    engines = ['tavily', 'open-websearch', 'firecrawl', 'arxiv', 'yuanbao', 'websearch']
+    engines = ['tavily', 'open-websearch', 'firecrawl', 'arxiv', 'yuanbao', 'websearch', 'bing-hasdata']
     assert qg.prioritize_engines(engines) == [
-        'open-websearch', 'arxiv', 'websearch', 'tavily', 'firecrawl', 'yuanbao']
+        'open-websearch', 'arxiv', 'websearch', 'tavily', 'firecrawl', 'yuanbao', 'bing-hasdata']
 
 
 def test_registry_priorities_rank_quota_engines_behind_unlimited():
-    from engines import TavilyMcpEngine, FirecrawlMcpEngine, OpenWebsearchMcpEngine
+    from engines import (TavilyMcpEngine, FirecrawlMcpEngine,
+                         OpenWebsearchMcpEngine, BingHasdataMcpEngine)
     from engines.yuanbao_engine import YuanbaoSearchEngine
     unlimited = OpenWebsearchMcpEngine().metadata.priority
-    for cls in (TavilyMcpEngine, FirecrawlMcpEngine, YuanbaoSearchEngine):
+    for cls in (TavilyMcpEngine, FirecrawlMcpEngine, YuanbaoSearchEngine,
+                BingHasdataMcpEngine):
         assert cls().metadata.priority > unlimited, \
             f'{cls.__name__} 是月度限额免费源，不能排在不限次数的源前面'
     assert YuanbaoSearchEngine().metadata.priority == 120
     assert TavilyMcpEngine().metadata.priority == 130
     assert FirecrawlMcpEngine().metadata.priority == 140
+    assert BingHasdataMcpEngine().metadata.priority == 150
 
 
 def test_router_general_chain_puts_free_unlimited_before_tavily():
@@ -240,7 +244,7 @@ def test_cli_report_and_json(monkeypatch, capsys):
     import quota_guard as qg
     assert qg.main([]) == 0
     out = capsys.readouterr().out
-    assert '月度免费额度台账' in out and '元宝搜索' in out and 'Tavily' in out
+    assert '月度免费额度台账' in out and '元宝搜索' in out and 'Tavily' in out and 'Bing MCP' in out
     monkeypatch.setenv('YUANBAO_MONTHLY_LIMIT', '7')
     qg.reserve('yuanbao', 3)
     assert qg.main(['--json', '--history', '5']) == 0

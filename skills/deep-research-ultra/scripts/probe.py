@@ -51,6 +51,7 @@ PROBE_QUERIES: Dict[str, str] = {
     # Layer 1 MCP（要连 server；单次预算见 MCP_PROBE_BUDGET）
     'tavily': 'retrieval augmented generation production',
     'firecrawl': 'python web scraping framework',
+    'bing-hasdata': '人工智能 最新进展',   # v6.158.33：Bing MCP（HasData，需 HASDATA_API_KEY）
     'open-websearch': 'python packaging',
     'arxiv': 'cat:cs.CL',   # 必须分类式：裸关键词查询实测单发也被 arXiv 判 406
     'paper-search': 'graph neural network',
@@ -527,6 +528,7 @@ CONFIG_GUIDE: Dict[str, str] = {
     'FIRECRAWL_API_KEY': 'https://www.firecrawl.dev 申请（1,000 credits/月免费，无需绑卡）',
     'TENCENTCLOUD_WSA_APIKEY': 'https://console.cloud.tencent.com/wsapi/index?tab=apikey 开通元宝搜索并创建 API Key'
                               '（免费额度以 https://console.cloud.tencent.com/wsapi/activity 为准；注册前确认免绑卡——要绑卡就放弃这个源）',
+    'HASDATA_API_KEY': 'https://app.hasdata.com/sign-up 注册（免费 1,000 credits/月=100 次 Bing 调用，无需绑卡；注册前确认免绑卡——要绑银行卡就放弃这个源）创建 API Key，设 HASDATA_API_KEY 后运行 setup-engines.ps1 -Apply 注册 Bing MCP（npx -y @hasdata/bing-mcp）',
     'EPO_OPS_KEY': 'developers.epo.org 免费注册 → 建 App 拿 Consumer Key'
                    '（EPO OPS 官方专利检索 API，非付费档 4GB/周免费；注册前确认无需绑卡；配套设 EPO_OPS_SECRET）',
     'EPO_OPS_SECRET': '同 EPO_OPS_KEY：developers.epo.org 建 App 时生成的 Consumer Secret',

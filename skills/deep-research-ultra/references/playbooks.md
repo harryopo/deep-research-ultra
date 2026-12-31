@@ -746,10 +746,10 @@ scripts/
 ├── skeleton.py              # 报告骨架生成（v6.14）：从账本出引用编号+来源登记表，正文留【待写】给 Lead（v6.48：conflict 行带出账本留痕，没留痕才写"未裁决"）
 ├── verify_quotes.py         # 引文逐字对账（v6.44）：账本『…』与报告「…」段须在存档原始材料里逐字命中（v6.46 起含 --report；v6.47 短段列未对账），缺材料或缺待查文本退 2
 ├── engines/
-│   ├── __init__.py          # 引擎导出聚合（39 个数据源，34 个可搜索）
+│   ├── __init__.py          # 引擎导出聚合（40 个数据源，35 个可搜索）
 │   ├── base.py              # SearchEngine 抽象基类 + EngineMetadata + EngineRegistry
 │   ├── mcp_client.py        # MCP 客户端封装
-│   ├── mcp_engines.py       # MCP 服务器封装（Tavily/Firecrawl/open-websearch/arxiv/paper-search）
+│   ├── mcp_engines.py       # MCP 服务器封装（Tavily/Firecrawl/open-websearch/Bing HasData/arxiv/paper-search）
 │   ├── academic_engines.py  # 学术直连（OpenAlex/S2/PubMed）
 │   ├── academic_fulltext.py # 学术全文+引用图谱（arXiv全文/Unpaywall/S2图谱）
 │   ├── skill_engines.py     # 全局 skill 封装（agent-reach/oss-finder/last30days/sciverse/defuddle/context7）
@@ -830,18 +830,19 @@ python "${SKILL_DIR}/scripts/research.py" "<主题>" --plan-only --effort standa
   --dimensions "现状与主要玩家,技术路线,生态与成熟度,风险与局限,落地成本"   # 子问题数应等于维度数
 ```
 
-### 月度免费额度闸门（v6.158.32）
+### 月度免费额度闸门（v6.158.32 / v6.158.33）
 
 ```bash
-python "${SKILL_DIR}/scripts/quota_guard.py"              # 本月台账（yuanbao/tavily/firecrawl）
+python "${SKILL_DIR}/scripts/quota_guard.py"              # 本月台账（yuanbao/tavily/firecrawl/bing-hasdata）
 python "${SKILL_DIR}/scripts/quota_guard.py" --json       # 机器可读
 python "${SKILL_DIR}/scripts/quota_guard.py" --history 20 # 最近 20 条调用流水
 ```
 
 - 调用前原子预扣，超额硬拦截不发请求；失败的调用也保守计入；跨月自动从 0 起算。
-- 默认上限 1900/2000（元宝，次）、950/1000（Tavily credits）、950/1000（Firecrawl credits）留 5% 安全垫；用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` 覆盖，`DRUX_QUOTA_DB` 可换库路径。
+- 默认上限 1900/2000（元宝，次）、950/1000（Tavily credits）、950/1000（Firecrawl credits）、950/1000（Bing MCP HasData credits，每次 10 credits）留 5% 安全垫；用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` / `HASDATA_BING_MONTHLY_LIMIT` 覆盖，`DRUX_QUOTA_DB` 可换库路径。
 - 调度：不限次数的源优先；限额源只做深度/广度补充，排在链尾，耗尽自动跳过（显式 `--sources` 仍尊重用户指定但会先提示）。
-- `--probe` 也发真实请求，同样消耗额度（每条 1 次起步）；pytest conftest 自动隔离到临时额度库。
+- `--probe` 也发真实请求，同样消耗额度（每条 1 次起步，Bing MCP 10 credits）；pytest conftest 自动隔离到临时额度库。
+- **Bing MCP（v6.158.33）**：`open-websearch@2.2.0` 工具 schema 是 `query/limit/engines`（旧 `num`/`engine` 已被静默忽略，本版修正）；`open-websearch` 默认引擎即 Bing，是免 key 的 Bing MCP 通道。`bing-hasdata`（`npx -y @hasdata/bing-mcp`，需 `HASDATA_API_KEY`，免费 1,000 credits/月≈100 次，无需绑卡）提供结构化 SERP/Copilot/地域；先 `setup-engines.ps1 -Apply` 在 key 就绪后注册。`bing-cn-mcp` 与 open-websearch 同为必应结果页抓取、实测同源结果相同，不重复注册（已合并进 open-websearch 通道）。
 
 ---
 

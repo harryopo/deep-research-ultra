@@ -9,15 +9,16 @@
   做的事情：
     1. 体检基础命令（python / npx / uvx / gh / docker）与 API key（只报有无，不打印值）
     2. 在多个 skill 目录找 6 个 skill（~/.agents/skills 等；其它 agent 装过也算）
-    3. 检查 MCP（scripts/.mcp.json）：tavily / firecrawl 是否已注册，paper-search 包名是否 404
+    3. 检查 MCP（scripts/.mcp.json）：tavily / firecrawl / bing-hasdata 是否已注册，paper-search 包名是否 404
     4. 检查 defuddle CLI 是否已装
-    5. -Apply：按已就绪的 key 注册 tavily / firecrawl MCP、修 paper-search 包名、
+    5. -Apply：按已就绪的 key 注册 tavily / firecrawl / bing-hasdata MCP、修 paper-search 包名、
        安装 defuddle CLI（npm install -g defuddle）
     6. -Probe：装完顺手跑 research.py --probe
 
-  免费额度（2026-12-29 官网核对）：
+  免费额度（2026-12-31 核对）：
     Tavily   Researcher 免费 1,000 credits/月，非绑卡（no credit card required）
     Firecrawl Free 1,000 credits/月，无需绑卡（no card）
+    Bing MCP（HasData）Free 1,000 credits/月 ≈ 100 次（10 credits/次），无需绑卡（no card）
 
 .EXAMPLE
   pwsh -File setup-engines.ps1
@@ -138,6 +139,7 @@ $keySpecs = @(
     @{Name = 'TAVILY_API_KEY'; Req = $false; Why = 'Tavily 搜索（免费 1,000 credits/月，无需绑卡）'; Where = 'https://app.tavily.com'},
     @{Name = 'FIRECRAWL_API_KEY'; Req = $false; Why = 'Firecrawl 搜索+抓取（免费 1,000 credits/月，无需绑卡）'; Where = 'https://www.firecrawl.dev'},
     @{Name = 'TENCENTCLOUD_WSA_APIKEY'; Req = $false; Why = '元宝搜索（腾讯云 WSA，免费额度见活动页）'; Where = 'https://console.cloud.tencent.com/wsapi/index?tab=apikey'},
+    @{Name = 'HASDATA_API_KEY'; Req = $false; Why = 'Bing MCP（HasData，免费 1,000 credits/月≈100 次，无需绑卡）'; Where = 'https://app.hasdata.com/sign-up'},
     @{Name = 'EPO_OPS_KEY'; Req = $false; Why = 'EPO OPS 专利检索（免费非付费档 4GB/周，无需绑卡）'; Where = 'https://developers.epo.org'},
     @{Name = 'EPO_OPS_SECRET'; Req = $false; Why = 'EPO OPS 专利检索（建 App 时的 Consumer Secret）'; Where = 'https://developers.epo.org'},
     @{Name = 'SCIVERSE_API_TOKEN'; Req = $false; Why = 'sciverse 学术检索 token'; Where = 'https://sciverse.space'},
@@ -223,6 +225,7 @@ Write-Host ("  scripts/.mcp.json 现有 server：{0}" -f $(if ($servers.Count) {
 
 $hasTavily = $servers -contains 'tavily'
 $hasFirecrawl = $servers -contains 'firecrawl'
+$hasBingHasdata = $servers -contains 'bing-hasdata'
 $paperArgs = ''
 if ($mcpObj -and (Get-Prop (Get-Prop (Get-Prop $mcpObj 'mcpServers') 'paper-search') 'args')) {
     $paperArgs = ((Get-Prop (Get-Prop (Get-Prop $mcpObj 'mcpServers') 'paper-search') 'args') -join ' ')
@@ -248,6 +251,15 @@ if (-not $hasFirecrawl) {
 }
 else { Write-Host '  [OK]   firecrawl MCP 已注册' -ForegroundColor Green }
 
+if (-not $hasBingHasdata) {
+    if (Have-Key 'HASDATA_API_KEY') {
+        Write-Host '  [待补] bing-hasdata MCP 未注册（key 已设 → -Apply 会注册 npx -y @hasdata/bing-mcp）' -ForegroundColor Yellow
+        $actions.Add('bing-hasdata')
+    }
+    else { Write-Host '  [待补] bing-hasdata MCP 未注册（先有 HASDATA_API_KEY 再 -Apply）' -ForegroundColor DarkYellow }
+}
+else { Write-Host '  [OK]   bing-hasdata MCP 已注册' -ForegroundColor Green }
+
 if ($paperBroken) {
     Write-Host "  [坏]   paper-search 用的是 paper-search-mcp（npm 404）→ -Apply 改成 paper-search-mcp-nodejs@latest" -ForegroundColor Red
     $actions.Add('paper-search')
@@ -271,6 +283,7 @@ $manual = New-Object System.Collections.Generic.List[string]
 if ($missingKeys -contains 'GITHUB_TOKEN') { $manual.Add('设 GITHUB_TOKEN（必需，https://github.com/settings/tokens）') }
 if (-not (Have-Key 'TAVILY_API_KEY')) { $manual.Add('注册 Tavily：https://app.tavily.com（免费 1,000 credits/月，无需绑卡），设 TAVILY_API_KEY') }
 if (-not (Have-Key 'FIRECRAWL_API_KEY')) { $manual.Add('注册 Firecrawl：https://www.firecrawl.dev（免费 1,000 credits/月，无需绑卡），设 FIRECRAWL_API_KEY') }
+if (-not (Have-Key 'HASDATA_API_KEY')) { $manual.Add('注册 HasData Bing MCP：https://app.hasdata.com/sign-up（免费 1,000 credits/月≈100 次 Bing 调用，无需绑卡），设 HASDATA_API_KEY 后重跑 -Apply 注册 bing-hasdata MCP') }
 if (-not (Have-Key 'EPO_OPS_KEY')) { $manual.Add('注册 EPO OPS 专利检索：https://developers.epo.org（免费非付费档 4GB/周，无需绑卡；需人工审批），建 App 后设 EPO_OPS_KEY 与 EPO_OPS_SECRET') }
 if (-not (Have-Key 'SCIVERSE_API_TOKEN')) { $manual.Add('拿 SCIVERSE_API_TOKEN（https://sciverse.space）——sciverse skill 才可用') }
 if ($missingSkills.Count) { $manual.Add('缺 skill：' + ($missingSkills -join '、') + '（当前未发现，需另行安装）') }
@@ -302,6 +315,11 @@ else {
                     Write-Host '  -> 注册 firecrawl MCP ...'
                     & $py $writer --out $mcpPath --server firecrawl -- npx -y firecrawl-mcp
                     if ($LASTEXITCODE -ne 0) { throw '注册 firecrawl 失败' }
+                }
+                'bing-hasdata' {
+                    Write-Host '  -> 注册 bing-hasdata MCP（HasData Bing）...'
+                    & $py $writer --out $mcpPath --server bing-hasdata -- npx -y @hasdata/bing-mcp
+                    if ($LASTEXITCODE -ne 0) { throw '注册 bing-hasdata 失败' }
                 }
                 'paper-search' {
                     Write-Host '  -> 修 paper-search 包名 ...'

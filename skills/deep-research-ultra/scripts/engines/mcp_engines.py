@@ -16,6 +16,7 @@ Deep Research Ultra v4.0 — Layer 1: MCP 服务器引擎封装
 """
 
 import json
+import os
 import re
 import sys
 from typing import Dict, List, Optional, Any
@@ -498,11 +499,14 @@ class FirecrawlMcpEngine(SearchEngine):
 
 class OpenWebsearchMcpEngine(SearchEngine):
     """
-    open-websearch MCP 引擎
+    open-websearch MCP 引擎（v6.158.33 对齐真实 2.x schema）
 
     能力：search（Bing/百度/CSDN/DuckDuckGo/Exa/Brave/掘金多引擎）
     需要：无（完全免费）
     国内可用：✅
+    实测 schema（open-websearch@2.2.0 tools/list）：
+        search(query, limit=1..50, engines=[...] 默认 ["bing"])
+    旧实现传的 `num` / `engine` 被服务端静默忽略（limit 永远默认 10、引擎选择失效）。
     """
 
     TOOL_SEARCH = "search"
@@ -515,7 +519,7 @@ class OpenWebsearchMcpEngine(SearchEngine):
         return EngineMetadata(
             name="open-websearch",
             layer=1,
-            description="open-websearch 多引擎搜索（完全免费，Bing/百度/CSDN/掘金等）",
+            description="open-websearch 多引擎搜索（完全免费，默认 Bing；支持 bing/baidu/csdn/duckduckgo/exa/brave/掘金）",
             requires_config=False,
             config_keys=[],
             is_async_supported=True,
@@ -527,32 +531,206 @@ class OpenWebsearchMcpEngine(SearchEngine):
     def is_available(self) -> bool:
         return self._client.is_available()
 
+    @staticmethod
+    def _normalize_engines(kwargs: Dict[str, Any]) -> List[str]:
+        raw = kwargs.get("engines")
+        if raw is None:
+            raw = kwargs.get("engine")
+        if isinstance(raw, str):
+            return [s.strip() for s in raw.split(",") if s.strip()]
+        if isinstance(raw, (list, tuple, set)):
+            return [str(s).strip() for s in raw if str(s).strip()]
+        return []
+
     def search(self, query: str, max_results: int = 10, **kwargs) -> Optional[List[SearchResult]]:
         """
         open-websearch 搜索
 
         Args:
             query: 搜索关键词
-            max_results: 最大结果数
+            max_results: 最大结果数（映射为真实 schema 的 limit，1..50）
             **kwargs:
-                engine: 指定引擎（bing/baidu/csdn/duckduckgo/exa/brave/juejin）
-                        不指定则使用默认引擎
+                engines: 引擎列表（如 ['bing'] / ['bing','baidu']）
+                engine: 旧调用名，接受单个引擎名或逗号分隔（映射到 engines）
         """
-        arguments = {
+        arguments: Dict[str, Any] = {
             "query": query,
-            "num": max_results,
+            "limit": max(1, min(int(max_results or 10), 50)),
         }
-        if "engine" in kwargs:
-            arguments["engine"] = kwargs["engine"]
+        engines = self._normalize_engines(kwargs)
+        if engines:
+            arguments["engines"] = engines
 
         result = self._client.call_tool(self.TOOL_SEARCH, arguments,
                                   timeout=kwargs.get('mcp_timeout'))
         if result is None:      # 会话没跑通＝这个源今天没有，不能报成"0 结果"
             return None
         items = _parse_mcp_result(result)
-        engine_name = kwargs.get("engine", "open-websearch")
+        engine_name = ",".join(engines) if engines else "default"
         return [_build_search_result(item, "open-websearch", f"open-websearch-{engine_name}")
                 for item in items if item.get('url') or item.get('title')]
+
+
+# ============================================================
+# 3b. HasData Bing MCP 引擎（v6.158.33）
+# ============================================================
+
+def parse_hasdata_bing_result(result: Optional[Dict]) -> Optional[List[SearchResult]]:
+    """HasData Bing MCP 返回 → SearchResult 列表（纯函数）。
+
+    响应可能是 content[].text 里的 JSON：{"organicResults": [{position,title,link,
+    displayedLink,source,snippet}], "ads": [...], "copilotSearch": {...}}；
+    也兼容直接传入上述 dict，或外层再包一层 data。
+    Returns: 解析成功（含 [] 空命中）/ None（错误/畸形/无 organicResults 契约漂移）
+    """
+    if not isinstance(result, dict) or "error" in result:
+        return None
+    payload: Any = result
+    structured = result.get("structuredContent")
+    if isinstance(structured, dict):
+        payload = structured
+    content = result.get("content")
+    if isinstance(content, list):
+        texts = [x.get("text", "") for x in content if isinstance(x, dict) and x.get("text")]
+        if not texts:
+            if payload is result:
+                return None
+        else:
+            parsed = None
+            for text in texts:
+                parsed = _loads_loose(text)
+                if parsed is not None:
+                    break
+            if parsed is None:
+                if payload is result:
+                    return None
+            elif not (isinstance(payload, dict) and isinstance(payload.get("organicResults"), list)):
+                payload = parsed
+    if not isinstance(payload, dict):
+        return None
+    containers = [payload]
+    if isinstance(payload.get("data"), dict):
+        containers.append(payload["data"])
+    organic = None
+    for box in containers:
+        if isinstance(box.get("organicResults"), list):
+            organic = box["organicResults"]
+            break
+    if organic is None:
+        return None
+    out: List[SearchResult] = []
+    for item in organic:
+        if not isinstance(item, dict):
+            continue
+        title = str(item.get("title") or "").strip()
+        url = str(item.get("link") or item.get("url") or "").strip()
+        snippet = str(item.get("snippet") or item.get("description") or item.get("content") or "").strip()
+        if not title and not url:
+            continue
+        try:
+            pos = int(item.get("position") or 0)
+        except (TypeError, ValueError):
+            pos = 0
+        score = round(max(0.1, 1.0 - 0.05 * max(pos - 1, 0)), 2) if pos else 0.0
+        out.append(SearchResult(
+            title=title or url,
+            url=url,
+            content=snippet,
+            source="bing-hasdata",
+            score=score,
+            published_date="",
+            author=str(item.get("source") or ""),
+            engine="bing-hasdata",
+            raw=item,
+        ))
+    return out
+
+
+class BingHasdataMcpEngine(SearchEngine):
+    """
+    Bing MCP（HasData 托管：https://github.com/HasData/bing-mcp）
+
+    能力：search（结构化 Bing SERP：organicResults + ads + Copilot + 地域/语言/设备/分页参数）
+    需要：HASDATA_API_KEY（https://app.hasdata.com 注册免费，无需绑卡）
+    免费额度：1,000 credits/月 = 100 次 Bing 调用（每成功调用 10 credits，经 quota_guard 预扣）
+    无官方 Bing Search API：微软已于 2025-08-11 退役旧 Bing Search API；这是第三方读取公开
+    Bing 结果页的 MCP（支持 stdio launcher `npx -y @hasdata/bing-mcp`）。
+    """
+
+    TOOL_SEARCH = "hasdata_bing_serp_getSearchResults"
+
+    def __init__(self):
+        self._client = McpClient("bing-hasdata")
+
+    @property
+    def metadata(self) -> EngineMetadata:
+        return EngineMetadata(
+            name="bing-hasdata",
+            layer=1,
+            description="Bing MCP（HasData 结构化 SERP + Copilot/地域；免费 1000 credits/月≈100 次，需 HASDATA_API_KEY）",
+            requires_config=True,
+            config_keys=["HASDATA_API_KEY"],
+            is_async_supported=True,
+            is_china_friendly=True,
+            priority=150,  # 月度限额源：排在不限次数源之后做补充（同 v6.158.32 策略）
+            capabilities=["search"],
+        )
+
+    def is_available(self) -> bool:
+        return bool(os.environ.get("HASDATA_API_KEY", "").strip()) and self._client.is_available()
+
+    @staticmethod
+    def _build_arguments(query: str, kwargs: Dict[str, Any]) -> Dict[str, Any]:
+        args: Dict[str, Any] = {"q": query}
+        aliases = (
+            ("location", "location"), ("lat", "lat"), ("lon", "lon"),
+            ("mkt", "mkt"), ("market", "mkt"),
+            ("cc", "cc"), ("country", "cc"),
+            ("setLang", "setLang"), ("set_lang", "setLang"), ("lang", "setLang"),
+            ("safeSearch", "safeSearch"), ("safe_search", "safeSearch"),
+            ("filters", "filters"),
+            ("deviceType", "deviceType"), ("device_type", "deviceType"),
+            ("first", "first"),
+        )
+        for src, dst in aliases:
+            val = kwargs.get(src)
+            if val not in (None, ""):
+                args[dst] = val
+        # research.py 的通用 time_range 透传：day/week/month → Bing 的 ex1 过滤器
+        tr = str(kwargs.get("time_range") or "").strip().lower()
+        if tr and "filters" not in args:
+            mapping = {"day": 'ex1:"ez1"', "week": 'ex1:"ez2"', "month": 'ex1:"ez3"',
+                       "d": 'ex1:"ez1"', "w": 'ex1:"ez2"', "m": 'ex1:"ez3"'}
+            if tr in mapping:
+                args["filters"] = mapping[tr]
+        return args
+
+    def search(self, query: str, max_results: int = 10, **kwargs) -> Optional[List[SearchResult]]:
+        """调用 HasData Bing MCP。
+
+        Args:
+            query: 搜索词
+            max_results: 客户端截断上限（HasData 一页返回条数浮动，不按 10 固定）
+            **kwargs: location/lat/lon/mkt/cc/setLang/safeSearch/filters/deviceType/first，
+                      兼容 market/country/lang/safe_search/device_type/time_range
+        Returns:
+            SearchResult 列表；None＝缺 key/会话失败/额度不足/畸形；[]＝成功但 0 有机结果
+        """
+        if not os.environ.get("HASDATA_API_KEY", "").strip():
+            return None
+        arguments = self._build_arguments(query, kwargs)
+        units = quota_guard.estimate_units("bing-hasdata", "search")
+        if not quota_guard.reserve_or_warn("bing-hasdata", units, "search",
+                                            note=str(query)[:80]):
+            return None
+        result = _call_mcp_tool_compat(self._client, self.TOOL_SEARCH, arguments,
+                                       timeout=kwargs.get("mcp_timeout"))
+        if result is None:
+            return None
+        parsed = parse_hasdata_bing_result(result)
+        if parsed is None:
+            return None
+        return parsed[:max(1, int(max_results or 10))]
 
 
 # ============================================================

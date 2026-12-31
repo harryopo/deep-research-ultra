@@ -86,6 +86,7 @@ def build_registry():
     from engines.base import EngineRegistry
     from engines import (
         TavilyMcpEngine, FirecrawlMcpEngine, OpenWebsearchMcpEngine,
+        BingHasdataMcpEngine,  # v6.158.33：Bing MCP（HasData）
         ArxivMcpEngine, PaperSearchMcpEngine,
         OpenAlexEngine, SemanticScholarEngine, PubmedEngine, EuropePmcEngine,
         CrossrefEngine,
@@ -108,6 +109,7 @@ def build_registry():
     engine_classes = [
         # Layer 1: MCP 服务器
         TavilyMcpEngine, FirecrawlMcpEngine, OpenWebsearchMcpEngine,
+        BingHasdataMcpEngine,  # v6.158.33：Bing MCP（HasData，月度限额免费）
         ArxivMcpEngine, PaperSearchMcpEngine,
         # Layer 1: 学术直连引擎（v5.0 新增，无需 MCP，直连免费 API）
         OpenAlexEngine, SemanticScholarEngine, PubmedEngine,

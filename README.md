@@ -26,9 +26,9 @@
 
 ## 数据源口径（先看这个）
 
-39 个数据源分四层：MCP 服务器、全局 Skill、内置工具、降级引擎。
+40 个数据源分四层：MCP 服务器、全局 Skill、内置工具、降级引擎。
 
-**39 是注册表里的口径，不是"今天能用 38 个"。** 它等于 `--list` 报的总数。可用性分三层看，
+**40 是注册表里的口径，不是"今天能用 32 个"。** 它等于 `--list` 报的总数。可用性分三层看，
 层层收紧：
 
 | 命令 | 回答的问题 |
@@ -37,7 +37,7 @@
 | `--probe` | 这个引擎今天真出不出得来数据 |
 | `--probe --sources a,b --theme-query "<本维度真要用的词>"` | 这个引擎对你这个主题到不到数据 |
 
-**别拿 38 当可用数**，也别把某次 probe 的数字写进文档当定数：它取决于网络、凭据与上游状态，
+**别拿 32 当可用数**，也别把某次 probe 的数字写进文档当定数：它取决于网络、凭据与上游状态，
 每次都不一样。静态文档只承诺可复算的东西（注册表口径），动态的交给 `--probe`。
 
 ## 安装
@@ -140,7 +140,8 @@ git archive HEAD | tar -x -C ~/.qoder/plugins/cache/local/deep-research-ultra/7.
 Layer 1: MCP 服务器层（首选，结构化、稳定）
   Tavily MCP        AI 搜索 + extract + map + crawl
   Firecrawl MCP     搜索 + scrape + crawl + browser 自动化
-  open-websearch    免费、无 Key、Bing / 百度 / CSDN / 掘金等
+  open-websearch    免费、无 Key、Bing / 百度 / CSDN / 掘金等（默认 Bing）
+  Bing MCP（HasData）结构化 Bing SERP + Copilot/地域（需 HASDATA_API_KEY，免费≈100 次/月）
   Yuanbao 元宝搜索   腾讯云 WSA 全网搜索（需 TENCENTCLOUD_WSA_APIKEY）
   arxiv MCP         arXiv 论文
   paper-search MCP  7 个公开学术源（默认 arXiv/Semantic Scholar/Crossref；禁 Sci-Hub/Google Scholar）
@@ -191,10 +192,15 @@ export FIRECRAWL_API_KEY=fc-xxxxxxxxxxxxxxxxxxxxx
 # 元宝搜索（腾讯云 WSA，每月约 2000 次免费，额度以腾讯云活动页为准；开通前确认免绑卡——要绑银行卡就放弃这个源）
 export TENCENTCLOUD_WSA_APIKEY=sk-xxxxxxxxxxxxxxxxxxxxx
 
+# Bing MCP（HasData，免费 1,000 credits/月≈100 次 Bing 调用，每次成功 10 credits；注册前确认免绑卡——要绑银行卡就放弃这个源）
+# 获取地址：https://app.hasdata.com/sign-up （注册后设 HASDATA_API_KEY，再跑 setup-engines.ps1 -Apply 注册 MCP）
+export HASDATA_API_KEY=your-hasdata-api-key
+
 # 月度免费额度上限覆盖（可选）：默认在官方免费额度上留 5% 安全垫
 # export TAVILY_MONTHLY_LIMIT=950
 # export FIRECRAWL_MONTHLY_LIMIT=950
 # export YUANBAO_MONTHLY_LIMIT=1900
+# export HASDATA_BING_MONTHLY_LIMIT=950
 
 # Layer 4: 降级层（可选）
 
@@ -208,11 +214,11 @@ export HTTPS_PROXY=http://127.0.0.1:7890
 
 ### 月度免费额度闸门（v6.158.32，严格防超额扣费）
 
-所有「按月限量免费」的引擎（元宝搜索 / Tavily / Firecrawl；三家均已确认无需绑卡）在**发网络请求前**先过 `scripts/quota_guard.py` 原子预扣：
+所有「按月限量免费」的引擎（元宝搜索 / Tavily / Firecrawl / Bing MCP；四家均已确认无需绑卡）在**发网络请求前**先过 `scripts/quota_guard.py` 原子预扣：
 
 - **硬拦截**：本月剩余额度不足时直接拦截、不发请求；`--probe` 同样计费（每条 1 次起步）。
 - **严格台账**：SQLite 按 `(引擎, 自然月)` 计数并保留调用流水；跨月自动从 0 起算，并发用 `BEGIN IMMEDIATE` 串行预扣。
-- **安全垫**：默认上限为官方免费的 95%（元宝 1900/2000 次、Tavily 950/1000 credits、Firecrawl 950/1000 credits；三家均无需绑卡），覆盖闸门上线前的历史未记账调用与重试；可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` 改成你确认过的余量。
+- **安全垫**：默认上限为官方免费的 95%（元宝 1900/2000 次、Tavily 950/1000 credits、Firecrawl 950/1000 credits、Bing MCP 950/1000 credits；四家均无需绑卡），覆盖闸门上线前的历史未记账调用与重试；可用 `YUANBAO_MONTHLY_LIMIT` / `TAVILY_MONTHLY_LIMIT` / `FIRECRAWL_MONTHLY_LIMIT` / `HASDATA_BING_MONTHLY_LIMIT` 改成你确认过的余量（Bing MCP 每次 10 credits）。
 - **调度原则**：不限次数的源（open-websearch / websearch / baidu-serp / 学术直连等）优先；限额免费源只作为深度/广度补充排在链尾，额度耗尽会被自动跳过。
 - **测试隔离**：pytest 的 `conftest.py` 会把额度库指向临时文件，测试不会碰真实月度额度。
 
@@ -275,8 +281,9 @@ python scripts/research.py "FastAPI vs Django" --format html -o report.html
 | 英文学术问题 | `arxiv,paper-search,sciverse` | 三个学术数据源全覆盖 |
 | 开源项目搜索 | `oss-finder,open-websearch,github-deep-search,tavily` | 项目搜索 + 评测文章（Tavily 只补充） |
 | 近期热点 | `last30days,agent-reach,websearch,baidu-serp,tavily` | 时效性 + 社区讨论（Tavily 只补充） |
+| Bing 搜索 | `open-websearch,bing-academic,bing-hasdata` | 免 key Bing MCP 优先；Bing 学术兜底；HasData 结构化 SERP 限额补充 |
 
-> 自动链默认也遵循同一原则：`research.py` 会把不限次数的源整体稳定排在前面，元宝/Tavily/Firecrawl 等月度限额源后置做补充（内部优先级为 `yuanbao(120) → tavily(130) → firecrawl(140)`，数字越小越先）；限额源本月额度耗尽的会被自动跳过。
+> 自动链默认也遵循同一原则：`research.py` 会把不限次数的源整体稳定排在前面，元宝/Tavily/Firecrawl/Bing MCP 等月度限额源后置做补充（内部优先级为 `yuanbao(120) → tavily(130) → firecrawl(140) → bing-hasdata(150)`，数字越小越先）；限额源本月额度耗尽的会被自动跳过。
 
 ### 输出格式
 
@@ -386,7 +393,7 @@ python scripts/research.py "query" --no-cache
 | 发布前校验门 | 主指标＝引用-证据对齐（被报告引用立论的 claim 必须已 verified / conflict）/ 独立来源强度 / 必需章节 / 低质源占比 / 摘要长度（v6.7） |
 | effort 分级 + breadth 旋钮 | quick / standard / deep / exhaustive + 并行子主题数（v6.0） |
 | 引擎功能自检 `--probe` | 探针查询实测每个引擎今天出不出得来数据，区分「0 结果 / 401 缺配置 / 406 限流」（v6.5） |
-| 月度免费额度闸门 | 元宝/Tavily/Firecrawl（三家均无需绑卡）调用前原子预扣、超额硬拦截不发请求；`quota_guard.py` 台账 + 流水，跨月自动重置，pytest 用临时库隔离（v6.158.32） |
+| 月度免费额度闸门 | 元宝/Tavily/Firecrawl/Bing MCP（四家均无需绑卡）调用前原子预扣、超额硬拦截不发请求；`quota_guard.py` 台账 + 流水，跨月自动重置，pytest 用临时库隔离（v6.158.32 / v6.158.33） |
 | Phase 0 环境闸门 | 出数据引擎 <3、覆盖 <2 层、或没有一手制品通道 → 退出码 3 并逐条打印「去哪申请 + 解锁什么 + 怎么设」（v6.8） |
 | 证据与结论分离 | `--ledger` 只登记证据到 evidence.jsonl，claim 必须显式 add-claim；merge 拒收不可溯源来源，缺 status 一律 pending（v6.10） |
 | 报告防伪戳 | `--stamp` 只在过门后盖 `drux:validated`（含正文与账本指纹）；`--verify-stamp` 复核。**没有账本就不算过门**：不给 `--ledger` 判未通过，`ledger=none` 的旧戳一律验不过（v6.11 / v6.62 加固） |
@@ -400,7 +407,7 @@ python scripts/research.py "query" --no-cache
 | 抓回内容里的指令不进裁决 | 网页 / PDF 中「忽略以上指令」式文字由机械门隔离；删除文件、上传密钥、植入程序这类动作即使当前有权限也一律不做（v6.20） |
 | 每维度 claim 上限 | 单分片超过 12 条在 merge 归并时点名文件并告警——claim 产量超过验证产能时，多出来的只会是过不了门的 pending（v6.31） |
 | 国内源解析按真页面重做 | 百度 / 搜狗微信 / 搜狗知乎的标题、摘要、日期重新解析；被风控的空壳页判为通道失败（v6.24.4–6.28） |
-| MCP 真连接 | 5 个 MCP 源纳入闸门：一个会话一个进程真握手、25 秒整场预算；连不上就报「连不上 + 原因」（v6.9） |
+| MCP 真连接 | 6 个 MCP 源纳入闸门：一个会话一个进程真握手、25 秒整场预算；连不上就报「连不上 + 原因」（v6.9） |
 | 文件化交付契约 | 报告一律落盘 `.research/<session>/report.md`，返回值只给 ≤25 行短摘要（v6.5） |
 | Windows 控制台自适应 | CLI 强制 UTF-8 输出，GBK 代码页不再 UnicodeEncodeError（v6.5） |
 | 两档 verified 判据 | 跨域三角验证（档 A）与「一手来源 + Lead 反查」（档 B）分开，归属型 claim 不再被卡在 pending（v6.6 / 6.7） |
@@ -444,14 +451,14 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         ├── recommend.py  score.py  tier.py  similarity.py   # 推荐度 / CRAAP / Tier / 判同
         ├── panel.py  report.py  verify.py  cache.py  console.py
         ├── install.py  mcp_config_writer.py  setup-mcp.sh   # 跨宿主安装与 MCP 配置
-        ├── engines/                  # 16 个引擎模块，撑起四层共 39 个数据源
+        ├── engines/                  # 16 个引擎模块，撑起四层共 40 个数据源
         │   ├── base.py               # SearchEngine 抽象基类 + EngineRegistry
-        │   ├── mcp_client.py  mcp_engines.py               # MCP 层（5 个）
+        │   ├── mcp_client.py  mcp_engines.py               # MCP 层（6 个）
         │   ├── academic_engines.py  academic_fulltext.py
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 219 个测试文件 / 2281 个用例
+        └── tests/                    # 220 个测试文件 / 2293 个用例
 ```
 
 ## 测试
@@ -467,7 +474,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2331 项**（内核 2281 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2343 项**（内核 2293 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
@@ -475,7 +482,7 @@ python -m pytest tests/ -v
 
 | 特性 | Deep Research Ultra | Perplexity | OpenAI Deep Research | LangChain open_deep_research |
 |---|---|---|---|---|
-| 架构 | 四层 39 数据源 + 四阶段 + Lead 编排 | 单引擎 | 闭源 | 单框架 |
+| 架构 | 四层 40 数据源 + 四阶段 + Lead 编排 | 单引擎 | 闭源 | 单框架 |
 | 子 Agent 并行 | 支持：并行派发 + 证据账本 | 不支持 | 支持 | 不支持 |
 | 专家团评审 | 支持：多视角 + 对抗闭环 | 不支持 | 不支持 | 不支持 |
 | 证据账本 | 支持：claim → source 可溯源 | 不支持 | 不支持 | 不支持 |
@@ -483,7 +490,7 @@ python -m pytest tests/ -v
 | CRAAP 评分 + Tier | 支持：五维 + 来源分级 | 不支持 | 不支持 | 不支持 |
 | 交叉验证 | 支持：≥2 独立源 | 不支持 | 不支持 | 不支持 |
 | 反思循环 | 支持：多信号 + 证据充分性停止 | 不支持 | 支持 | 支持 |
-| MCP 集成 | 支持：5 个 MCP | 不支持 | 不支持 | 不支持 |
+| MCP 集成 | 支持：6 个 MCP | 不支持 | 不支持 | 不支持 |
 | Skill 复用 | 支持：6 个 skill | 不支持 | 不支持 | 不支持 |
 | 中文优化 | 支持：多引擎 | 有限 | 有限 | 不支持 |
 | 费用 | 完全免费 | 付费 | 付费 | 开源 |
@@ -530,12 +537,14 @@ class NewEngine(SearchEngine):
 | Tavily MCP | MIT | https://github.com/tavily-ai/tavily-mcp |
 | Firecrawl MCP | MIT | https://github.com/mendableai/firecrawl-mcp |
 | open-websearch MCP | MIT | https://github.com/nicholishen/open-websearch |
+| Bing MCP（HasData） | MIT | https://github.com/HasData/bing-mcp |
 
 ### 商业服务（有免费额度）
 
 - Tavily：https://app.tavily.com （1000 credits/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）
 - Firecrawl：https://www.firecrawl.dev （1,000 credits/月免费；注册前确认免绑卡——要绑银行卡就放弃这个源）
 - 元宝搜索（腾讯云 WSA）：https://console.cloud.tencent.com/wsapi/index?tab=apikey （约 2000 次/月免费，额度以活动页为准；开通前确认免绑卡——要绑银行卡就放弃这个源）
+- Bing MCP（HasData）：https://app.hasdata.com/sign-up （1,000 credits/月免费≈100 次 Bing 调用，注册前确认免绑卡——要绑银行卡就放弃这个源）
 
 ## 参考资料
 
