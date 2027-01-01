@@ -6,7 +6,7 @@
 ddgs>=6.0.0
 
 # 插件根 server.py（本地 stdio MCP server）的硬依赖，缺失时 server 直接退出
-# 下限取本机实测版本 2.1.1；上限 <3 是因为 import 路径 mcp.server.mcpserver 是 2.x 专属，
+# 下限取 2.1.1（已实测）；上限 <3 是因为 import 路径 mcp.server.mcpserver 是 2.x 专属，
 # 3.x 若改名会把「装了包」的机器误诊成「没装包」（server.py 的 ImportError 提示无法区分这两种）
 mcp>=2.1,<3
 

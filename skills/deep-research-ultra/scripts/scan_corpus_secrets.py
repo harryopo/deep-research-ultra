@@ -69,8 +69,8 @@ def scan_text(text: str):
 def _git_exe() -> str:
     """git 可执行文件。默认 `git`；环境变量 DRUX_GIT 可指定全路径。
 
-    本机 git 在 C:\\Program Files\\Git\\cmd\\git.exe 而不在 PATH —— 不设这个
-    入口，凭据扫描门就只能退化成「没检查」。让路径可注入，门才是真在跑。
+    Windows 上 git 可能已安装但不在 PATH —— 不设这个入口，凭据扫描门就只能
+    退化成「没检查」。让路径可注入，门才是真在跑，且不写死任何机器路径。
     """
     return os.environ.get("DRUX_GIT") or "git"
 

@@ -4,7 +4,8 @@
 两家的 skill 都是 `<home>/.<宿主>/skills/<名>/SKILL.md`（顶层必须直接放 SKILL.md），
 TRAE 的 MCP 配置 `%APPDATA%/Trae CN/User/mcp.json` 与插件的 mcp.json 同构。
 
-MCP 命令一律写绝对路径：`${QODER_PLUGIN_ROOT}` 只有 Qoder 认，换宿主就找不到脚本。
+MCP 命令写目标机器安装后的绝对路径：安装时由目标机器的 home / appdata 现算（不是仓库写死的本机路径），
+因为 `${QODER_PLUGIN_ROOT}` 只有 Qoder 认，换宿主就找不到脚本；仓库维护的文档与脚本统一使用相对路径。
 """
 from __future__ import annotations
 

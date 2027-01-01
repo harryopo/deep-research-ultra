@@ -200,7 +200,7 @@ footer{border-top:1px solid var(--rule);padding:38px 0 46px;margin-top:40px}
   <div class="meta rise" style="animation-delay:.6s">
     <div><strong>40</strong><span>数据源 · 四层</span></div>
     <div><strong>4</strong><span>阶段范式 PESR</span></div>
-    <div><strong>2405</strong><span>项测试，解包后实测</span></div>
+    <div><strong>2412</strong><span>项测试，解包后实测</span></div>
     <div><strong>3</strong><span>个必需 Python 依赖（ddgs / curl_cffi / mcp）</span></div>
     <div><strong>3.10+</strong><span>Python 版本要求</span></div>
   </div>
@@ -216,15 +216,17 @@ footer{border-top:1px solid var(--rule);padding:38px 0 46px;margin-top:40px}
   </div></div>
   <div class="term" data-rv id="cmdblock">
     <div class="term-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>bash — 在解压出的 deep-research-ultra/ 目录内</span></div>
-    <div class="term-body"><pre style="font:inherit;background:none;border:0;margin:0;overflow:visible"><span class="k">$</span> pip install -r skills/deep-research-ultra/requirements.txt
-<span class="k">$</span> rm -rf ~/.qoder/skills/deep-research-ultra && cp -r skills/deep-research-ultra ~/.qoder/skills/
-<span class="c"># Windows：robocopy skills\deep-research-ultra %USERPROFILE%\.qoder\skills\deep-research-ultra /MIR（返回码 0/1/3 都算成功，≥8 才是失败）</span>
+    <div class="term-body"><pre style="font:inherit;background:none;border:0;margin:0;overflow:visible"><span class="k">$</span> python -m pip install -r skills/deep-research-ultra/requirements.txt
+<span class="k">$</span> HOST_SKILLS_DIR="${HOST_SKILLS_DIR:-$HOME/.agents/skills}"  <span class="c"># 换成你的宿主 skills 目录</span>
+<span class="k">$</span> mkdir -p "$HOST_SKILLS_DIR" && rm -rf "$HOST_SKILLS_DIR/deep-research-ultra" && cp -r skills/deep-research-ultra "$HOST_SKILLS_DIR/"
+<span class="c"># Windows：robocopy skills\deep-research-ultra "%HOST_SKILLS_DIR%\deep-research-ultra" /MIR（返回码 0/1/3 都算成功，≥8 才是失败）</span>
 <span class="k">$</span> python skills/deep-research-ultra/scripts/research.py --probe
 <span class="t">[GATE]</span> 引擎今天真出不出数据，逐项实测后打印清单</pre></div>
   </div>
   <div class="note" data-rv>
     <p><b>SKILL.md 必须在顶层</b>：最终路径要是 <span class="mono">&lt;skills&gt;/deep-research-ultra/SKILL.md</span>，再深一层宿主扫不到。</p>
     <p>宿主不限于 Qoder：Claude Code、TRAE、Codex CLI 等能读 SKILL.md 的都可以，换宿主只换落点目录。</p>
+    <p>前置需自行安装（Python 3.10+、Node.js/npx 等，下载方式与命令见 README）；Layer 2 的 6 个外部 skill 是可选项，未装自动跳过，不会默认已配好。</p>
     <p>想要 <span class="mono">drux_*</span> 工具与收尾 Stop 钩子，再把同一份目录登记为宿主插件——可选加分项。</p>
   </div>
 </div></section>
@@ -358,8 +360,9 @@ if('IntersectionObserver'in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-8% 0px -6%'});
   rvEls.forEach(el=>io.observe(el));
 }else rvEls.forEach(el=>el.classList.add('in'));
-const CMD=`pip install -r skills/deep-research-ultra/requirements.txt
-rm -rf ~/.qoder/skills/deep-research-ultra && cp -r skills/deep-research-ultra ~/.qoder/skills/
+const CMD=`python -m pip install -r skills/deep-research-ultra/requirements.txt
+HOST_SKILLS_DIR="\${HOST_SKILLS_DIR:-$HOME/.agents/skills}"
+mkdir -p "$HOST_SKILLS_DIR" && rm -rf "$HOST_SKILLS_DIR/deep-research-ultra" && cp -r skills/deep-research-ultra "$HOST_SKILLS_DIR/"
 python skills/deep-research-ultra/scripts/research.py --probe`;
 const toast=document.getElementById('toast');
 document.querySelector('[data-copy]').addEventListener('click',async()=>{

@@ -1,21 +1,23 @@
 """
-Deep Research Ultra v4.0 — Layer 2: 全局 Skill 引擎封装
+Deep Research Ultra v4.0 — Layer 2: 外部 Skill 引擎封装
 
-六个 Skill 引擎（Claude Code 已安装的全局 skill，直接复用）：
-- AgentReachEngine: 13 平台社交媒体搜索（小红书/X/B站/Reddit/V2EX/LinkedIn/YouTube/GitHub/播客/RSS）
-- OssFinderEngine: 跨 GitHub/GitLab/Gitee/npm/PyPI 搜索开源项目
+六个可选 Skill 引擎（不随本包预装；宿主 Agent 通过各自 Skill 工具调用，未装自动不可用）：
+- AgentReachEngine: 13 平台社交媒体搜索（公开免登通道）
+- OssFinderEngine: 跨 GitHub/GitLab/Gitee/npm/PyPI 搜索开源项目（无公开上游时由内置源兜底）
 - Last30DaysEngine: 近 30 天全网调研（Reddit/X/YouTube/TikTok/HN/Polymarket/GitHub）
 - SciverseEngine: 学术论文深度检索（结构化元数据、语义分块、图表提取）
 - DefuddleEngine: 网页转 Markdown（去除广告/导航，替代 Jina Reader）
 - Context7Engine: 拉取最新库文档（用于技术调研）
 
+安装入口见 references/mcp-config.md 3.4 节，或运行 env_check.py 查看缺失项与下载方式。
+
 设计说明：
-- Skill 必须通过 Claude Code 的 Skill 工具调用，Python 无法直接调用
+- Skill 必须由宿主 Agent 的 Skill 工具调用，Python 无法直接调用
 - 本模块的作用是：
   1. 声明每个 skill 的能力（metadata）
   2. 检测 skill 是否已安装（is_available）
-  3. 生成调用模板（get_invocation_template），供 Claude 读取后通过 Skill 工具调用
-- 实际搜索由 Claude 在 Execute 阶段通过 Skill 工具完成
+  3. 生成调用模板（get_invocation_template），供宿主 Agent 读取后通过 Skill 工具调用
+- 实际搜索由宿主 Agent 在 Execute 阶段通过 Skill 工具完成
 - Python 负责结果处理（评分、验证、合成）
 
 使用流程：
@@ -36,25 +38,30 @@ from .base import SearchEngine, SearchResult, EngineMetadata
 # Skill 安装位置检测
 # ============================================================
 
-def _get_skill_directories() -> List[Path]:
-    """各宿主的 skill 安装根——这份清单是全包唯一的权威，env-check 也用它。
-
-    以前 env_check 自己另写两个根（.agents / .claude），这里写另外四个（不含 .agents）：
-    同一台机器上一处说装了、另一处说没装，装在 ~/.qoder/skills 的 skill 两边都看不见。
-    """
+def _candidate_skill_directories() -> List[Path]:
+    """所有候选 skill 安装根（不要求目录已存在）—— 用于缺失时告诉用户该往哪装。"""
     home = Path.home()
     cwd = Path.cwd()
-    roots = [
+    return [
         cwd / ".agents" / "skills",         # 项目级
         home / ".agents" / "skills",        # 多数 Agent 的默认全局位
         home / ".claude" / "skills",
         home / ".trae-cn" / "skills",
         home / ".config" / "claude" / "skills",
         home / ".qoder" / "skills",
+        home / ".codex" / "skills",
     ]
+
+
+def _get_skill_directories() -> List[Path]:
+    """已存在的候选安装根（去重后）—— 这份清单是全包唯一的权威，env-check 也用它。
+
+    以前 env_check 自己另写两个根（.agents / .claude），这里写另外四个（不含 .agents）：
+    同一台机器上一处说装了、另一处说没装，装在 ~/.qoder/skills 的 skill 两边都看不见。
+    """
     seen: set = set()
     out: List[Path] = []
-    for r in roots:
+    for r in _candidate_skill_directories():
         if not r.exists():
             continue
         # ~/.trae-cn/skills 是指向 ~/.agents/skills 的目录链接：同一 inode 只算一次

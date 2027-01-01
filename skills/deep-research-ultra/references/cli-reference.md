@@ -167,33 +167,39 @@ python "${SKILL_DIR}/scripts/research.py" "深度调研大语言模型微调" --
 
 ### 13.1 首次使用必做
 
+`${SKILL_DIR}` 指本 skill 根目录（含 `SKILL.md` 的目录；仓库内为 `skills/deep-research-ultra`）。
+以下前置都不预装：Python 3.10+（https://www.python.org/downloads/）、Node.js/npx（https://nodejs.org/）、
+Python 依赖（`python -m pip install -r "${SKILL_DIR}/requirements.txt"`，必含 curl_cffi），
+可选 uv/uvx（`python -m pip install uv`，arxiv MCP 用）、gh（https://cli.github.com/）、Docker（https://docs.docker.com/get-docker/）。
+外部 skill（agent-reach / last30days / sciverse / defuddle / context7 / oss-finder）全部可选、不预装，
+下载与安装方式见 `references/mcp-config.md` 3.4 节。
+
 ```bash
-# 1. 配置 MCP（推荐 --core 免费模式）
-#    [WARN] 这一步在有 bash 的机器上才是一条命令；Windows / 无 bash 环境走下面的
-#       Python 等价路径——它直接写 .mcp.json，不依赖任何宿主 CLI，
-#       这也是 mcp_config_writer.py 存在的理由（本机实测：Windows 上没有
-#       Claude Code CLI，setup-mcp.sh 那条指引是死路）。
-bash "${SKILL_DIR}/scripts/setup-mcp.sh" --core
-# 无 bash 时（Windows / 精简容器）——逐条注册，等价于 --core 的三个 server：
+# 1. 安装 Python 依赖（必需；缺 curl_cffi 时 arXiv 等源易 406）
+python -m pip install -r "${SKILL_DIR}/requirements.txt"
+
+# 2. 配置 MCP（推荐 --core：open-websearch + arxiv + paper-search；写当前目录 .mcp.json）
+bash "${SKILL_DIR}/scripts/setup-mcp.sh" --core --out ./.mcp.json
+#    [WARN] 这一条需要 bash；Windows / 无 bash 环境走下面的 Python 等价路径——
+#       它直接写 .mcp.json，不依赖任何宿主 CLI（本机实测 Windows 默认没有 claude 命令）。
+#   无 bash 时逐条注册，等价于 --core 的三个 server：
 #   python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json \
-#       --server open-websearch --env DEFAULT_SEARCH_ENGINE=bing --env MODE=stdio \
-#       -- npx -y open-websearch@latest
+#       --server open-websearch --env DEFAULT_SEARCH_ENGINE=bing -- npx -y open-websearch@latest
 #   python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json \
-#       --server arxiv -- uvx arxiv-mcp-server      # 需要 uv（pip install uv），没有就跳过这条
+#       --server arxiv -- uvx arxiv-mcp-server      # 需要 uvx（python -m pip install uv），没有就跳过这条
 #   python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json \
-#       --server paper-search -- npx -y paper-search-mcp@latest
+#       --server paper-search -- npx -y paper-search-mcp-nodejs@latest
 #   python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json --list  # 核对
-# 注意 --out 写的是**当前目录**的 .mcp.json：换个目录要重新跑，或用 --out 指到
-# 那个目录（research.py 只读它自己工作目录下的配置）。
+# MCP 包由 npx/uvx 首次启动时联网下载，不在安装包内；缺 npx/uvx 时跳过对应 server。
+# 注意 --out 写的是当前目录的 .mcp.json：换个目录要重新跑，或用 --out 指到那个目录。
 
-# 2. 检查数据源可用性
+# 3. 检查配置态与数据源可用性
 python "${SKILL_DIR}/scripts/research.py" --mcp-check
+python "${SKILL_DIR}/scripts/research.py" --env-check
 
-# 3. 列出所有可用引擎（共 34 个）
+# 4. 列出所有引擎（共 40 个；只是配置清单，不等于今天可用）
 python "${SKILL_DIR}/scripts/research.py" --list
-
-# 4. 必装 curl_cffi（全引擎共用的 TLS 指纹伪装，--env-check 会判它硬缺失）
-pip install curl_cffi
+python "${SKILL_DIR}/scripts/research.py" --probe
 
 # 5.（可选）配置 GITHUB_TOKEN 增强 GitHub 深度搜索
 export GITHUB_TOKEN=your_token

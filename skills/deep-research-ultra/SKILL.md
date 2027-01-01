@@ -13,8 +13,7 @@ allowed-tools: Read Write Bash Glob Grep AskUserQuestion Agent WebSearch WebFetc
 **Lead 内联编排 + 子 Agent 并行检索 + 深度调研专家团 + 证据账本与分级**
 
 > **路径变更（v7 插件壳）**：本 skill 已从仓库根下沉到 `<仓库根>/skills/deep-research-ultra/`，
-> 下文 `${SKILL_DIR}` 一律指这个子目录。scripts 与 references 的相对关系不变，
-> 但**从旧版本升级的安装位需要重新拷贝整个 skill 目录**，否则 `research.py` 会找不到 `tier.py` 等同级模块。
+> 下文 `${SKILL_DIR}` 一律指这个子目录。scripts 与 references 的相对关系不变，但**从旧版本升级的安装位需要重新拷贝整个 skill 目录**（`${SKILL_DIR}` 指本 skill 根目录：仓库内为 `skills/deep-research-ultra`，安装后为宿主技能目录下的 `deep-research-ultra`），否则 `research.py` 会找不到 `tier.py` 等同级模块。所有命令用相对路径或 `${SKILL_DIR}`，不依赖某个用户名或盘符。
 > 注册为宿主插件是**可选加分项**（见 README 方式二），本 skill 的强制校验不依赖它。
 
 ---
@@ -735,11 +734,11 @@ MECE 问题树+6 状态机、CRAAP 五维评分、交叉验证、多信号反思
 
 ### 13.1 首次使用必做
 
-五步：配 MCP（有 bash 一条 `setup-mcp.sh --core`；Windows 走 `mcp_config_writer.py` 逐条注册等价路径）→ `--mcp-check` → `--list` → **必装 curl_cffi**（全引擎共用 TLS 指纹伪装，缺它 arXiv 一律 406）→ 可选 `GITHUB_TOKEN`。逐条注册等价（Windows/无 bash，`mcp_config_writer.py` 直接写 .mcp.json）：
+**前置都需自行安装、不是预装**：Python 3.10+（https://www.python.org/downloads/）＋ `python -m pip install -r "${SKILL_DIR}/requirements.txt"`（必含 curl_cffi，缺它 arXiv 一律 406；同时装 ddgs / mcp）＋ Node.js/npx（https://nodejs.org/）＋可选 uv/uvx（`python -m pip install uv`，arxiv MCP 用，缺则跳过该条）、gh（https://cli.github.com/）、Docker（https://docs.docker.com/get-docker/）；`${SKILL_DIR}` 指本 skill 根目录（含 SKILL.md 的目录），相对当前仓库即 `skills/deep-research-ultra`。五步：配 MCP（有 bash 一条 `bash "${SKILL_DIR}/scripts/setup-mcp.sh" --core`；Windows/无 bash 走 `mcp_config_writer.py` 逐条注册等价路径）→ `--mcp-check` → `--list` → `--env-check` → 可选 `GITHUB_TOKEN`。逐条注册等价（Windows/无 bash，`mcp_config_writer.py` 直接写 .mcp.json；MCP 包由 npx/uvx 首次联网下载，不预装）：
 `python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json --server open-websearch --env DEFAULT_SEARCH_ENGINE=bing -- npx -y open-websearch@latest`
 `python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json --server arxiv -- uvx arxiv-mcp-server`（**arxiv 依赖 uvx**，缺 uv 跳过该条而非失败）
-`python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json --server paper-search -- npx -y paper-search-mcp@latest`
-跑完 `--list` 核对；--out 写当前目录的 .mcp.json，换目录要重跑或 --out 指过去。更多组合见 `references/cli-reference.md`。
+`python "${SKILL_DIR}/scripts/mcp_config_writer.py" --out ./.mcp.json --server paper-search -- npx -y paper-search-mcp-nodejs@latest`
+跑完 `--list` 核对；--out 写当前目录的 .mcp.json，换目录要重跑或 --out 指过去。Layer 2 六个外部 skill 全是可选前置、不预装、未装自动跳过，下载安装方式见 `references/mcp-config.md` 3.4 节与 `docs/新用户密钥与配置清单.md` 第 8 节；更多组合见 `references/cli-reference.md`。
 
 ### 13.2 配置场景
 

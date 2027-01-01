@@ -104,7 +104,44 @@ MODULE_HINTS = {
     'curl_cffi': ('所有引擎共用的 TLS/JA3 指纹伪装缺失，HTTP 全部裸走 urllib。实测同一批 '
                   'arXiv URL：urllib 一律 HTTP 406（连几十秒前刚返回过的查询也一样），'
                   '装上千篇一律放行；国内平台同理回 403。此时"指定引擎没结果"多半是传输层被拦，'
-                  '不是主题没资料。修复：pip install curl_cffi'),
+                  '不是主题没资料。修复：pip install curl_cffi，或统一执行 '
+                  'python -m pip install -r requirements.txt'),
+}
+
+# 命令缺失时给可执行的下载安装入口（不再只说"请安装后重试"）
+COMMAND_HINTS = {
+    'python': ('安装 Python 3.10+：https://www.python.org/downloads/ '
+               '（Windows 安装时勾选 Add python.exe to PATH；装完重开终端）'),
+    'node': '安装 Node.js LTS：https://nodejs.org/（安装包自带 npm 与 npx）',
+    'npx': '安装 Node.js LTS：https://nodejs.org/（自带 npm/npx；装完重开终端）',
+    'npm': '安装 Node.js LTS：https://nodejs.org/（自带 npm 与 npx）',
+    'uvx': ('安装 uv：python -m pip install uv，或参考 '
+            'https://docs.astral.sh/uv/getting-started/installation/；验证 uvx --version'),
+    'gh': '可选：GitHub CLI 安装说明 https://cli.github.com/',
+    'git': '安装 Git：https://git-scm.com/downloads',
+    'claude': '可选：Claude Code CLI 安装说明 https://claude.ai/code（仅 --via-claude 路线需要）',
+    'docker': '可选：Docker 安装说明 https://docs.docker.com/get-docker/',
+}
+
+# 外部 skill 全是可选前置，不是随本 skill 预装；缺失时给出各自的下载与安装方式。
+# oss-finder 暂无公开可验证上游（旧链接 404），明确标出并说明内置源兜底，不能编造地址。
+SKILL_INSTALL_HINTS = {
+    'agent-reach': ('上游 https://github.com/Panniantong/Agent-Reach ；'
+                    '安装说明 https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md '
+                    '（需 uv；勿从 PyPI 安装同名包）'),
+    'last30days': ('上游 https://github.com/mvanhorn/last30days-skill ；'
+                   'Claude Code 可用 /plugin marketplace add mvanhorn/last30days-skill 后 '
+                   '/plugin install last30days，通用方式 npx skills add mvanhorn/last30days-skill -g'),
+    'sciverse': ('上游 https://github.com/opendatalab/Sciverse-Agent-Tools ；'
+                 '按 https://sciverse.opendatalab.com/docs/sciverse/skills 安装 skill，'
+                 '或 pip install sciverse 后运行 sciverse auth login 获取 token'),
+    'defuddle': ('CLI 安装：npm install -g defuddle（或 npx defuddle parse <url> --md）；'
+                 '上游 https://github.com/kepano/defuddle ；skill 可从 '
+                 'https://github.com/obsidianmd/obsidian-skills 获取后放入任一 skill 根'),
+    'context7': ('上游 https://github.com/upstash/Context7 ；'
+                 '运行 npx ctx7 setup（CLI + Skill）或使用 MCP 包 npx -y @upstash/context7-mcp'),
+    'oss-finder': ('暂无公开可验证的上游（仓库旧链接已 404）；跳过不影响基础检索，'
+                   '内置 GitHub/Gitee/npm/PyPI 源兜底；如有私有版本，把含 SKILL.md 的目录放入任一 skill 根'),
 }
 OPTIONAL_SKILLS = {'agent-reach', 'last30days', 'sciverse', 'context7', 'defuddle',
                    'oss-finder'}
@@ -165,7 +202,8 @@ def _check_command(name: str) -> Tuple[bool, str]:
     exe = shutil.which(name)
     if exe:
         return True, exe
-    return False, f'未找到命令 {name}（请安装后重试）'
+    hint = COMMAND_HINTS.get(name)
+    return False, (f'未找到命令 {name}（{hint}）' if hint else f'未找到命令 {name}（请安装后重试）')
 
 
 def _check_module(name: str) -> Tuple[bool, str]:
@@ -193,15 +231,27 @@ def _check_skill(name: str) -> Tuple[bool, str]:
     判"未找到"时要说清找过哪些根：用户会照着提示往某个目录里装，
     而那个目录如果不被扫描，装完还是"未找到"。
     """
-    from engines.skill_engines import _get_skill_directories, skill_install_path
+    from engines.skill_engines import (
+        _candidate_skill_directories,
+        _get_skill_directories,
+        skill_install_path,
+    )
 
     found = skill_install_path(name)
     if found:
         return True, str(found)
     searched = '、'.join(str(p) for p in _get_skill_directories())
-    return False, (f'全局 skill 未找到 {name}；找过：{searched or "（本机没有 skill 安装根）"}。'
-                   f'没装不影响开工（[AGENT] 那一档改用宿主内置 WebSearch/WebFetch），'
-                   f'要装就按 README 的方式二装到上面任一目录')
+    if searched:
+        roots_note = f'找过：{searched}'
+    else:
+        candidates = '、'.join(str(p) for p in _candidate_skill_directories())
+        roots_note = f'当前没有已存在的 skill 安装根；可任选其一创建并放入含 SKILL.md 的目录：{candidates}'
+    install_hint = SKILL_INSTALL_HINTS.get(
+        name, '在宿主中安装该 skill，或把含 SKILL.md 的目录放入上面任一 skill 根')
+    return False, (f'全局 skill 未找到 {name}；{roots_note}。'
+                   f'这是可选前置、不随本包预装；没装不影响开工'
+                   f'（[AGENT] 那一档改用宿主内置 WebSearch/WebFetch）。'
+                   f'安装方式：{install_hint}')
 
 
 def _check_net(host: str, timeout: float = 3.0) -> Tuple[bool, str]:
@@ -316,7 +366,9 @@ def format_report(report: EnvReport, verbose: bool = False) -> str:
         lines.append(f'[FAIL] 缺失 {len(report.missing)} 项，尚未就绪：')
         for c in report.missing:
             lines.append(f'    - {c.name}: {c.detail}')
-        lines.append('   修复：运行 setup 或安装对应依赖后重跑 --env-check')
+        lines.append('   修复：按上方提示安装对应命令/依赖或执行 python -m pip install -r requirements.txt；'
+                     'MCP 未配置可跑 setup-mcp.sh --core（无 bash 用 mcp_config_writer.py），'
+                     '装完重跑 --env-check')
     else:
         if report.net_skipped:
             lines.append('[INFO] 本次 --no-net 跳过了网络探测，数据源连通性未验证')

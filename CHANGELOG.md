@@ -5,9 +5,36 @@
 
 ---
 
+## v6.164.0 — 第六轮：可移植性（相对路径/宿主无关）与所有前置依赖的下载安装方式
+
+基于 v6.163.0（`915f076`）继续收尾；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准。目标：这个 skill 不只适配某一台机器或某一个宿主，所有用户拿到仓库都能按文档自行安装并跑起来。实施记录见 `docs/dev/2027-01-01-第六轮可移植性与前置依赖安装方式记录.md`。
+
+- **外部前置不再默认已配好**：
+  - `env_check.py` 新增命令缺失安装提示（python / node / npx / npm / uvx / gh / git / claude / docker，均带官方下载入口），6 个外部 skill 缺失时给出上游链接或安装命令；`_check_skill` 在没有任何已存在安装根时列出全部候选安装根，而不是只说"本机没有 skill 安装根"。
+  - `engines/skill_engines.py` 增加 `_candidate_skill_directories()`（含 `.codex/skills`），与 `_get_skill_directories()` 共同作为检测与提示的唯一来源；模块说明改为外部可选 skill 不随包预装。
+  - `setup-mcp.sh` 头部、帮助与缺失提示写明 Python 3.10+ / Node.js+npx / uv+uvx / Python 依赖的安装命令与链接，说明 MCP 包由 npx/uvx 首次运行联网下载；Firecrawl 额度口径改为 1,000 credits/月、paper-search 为 7 个公开学术源；`--check` 无配置提示补无 bash 的 `mcp_config_writer.py` 路径；卸载清单补 `bing-hasdata`。
+  - `setup-engines.ps1` 改为宿主无关：新增 `$ProjectDir`（相对脚本目录）、`-Python python` 按命令名解析、缺失命令/外部 skill/CLI 均打印下载安装方式；扫描根扩到项目级与 `.agents/.claude/.config/claude/.trae-cn/.qoder/.codex/豆包` 等，识别 `skill_agent_<name>` 与小写 `skill.md`；`-Apply` 只自动注册已设 key 的 MCP 与安装 defuddle CLI，外部 skill 保持手动。
+- **文档路径相对化与宿主无关**：
+  - `references/mcp-config.md` 重写为通用宿主版：顶部定义 `SKILL_DIR`，命令全部使用 `${SKILL_DIR}` / 当前目录 / 用户主目录占位符；补齐核心与可选 MCP 上游仓库与启动命令、前置工具下载表、有 bash / Windows / 无 bash 三套等价配置、6 个外部 skill 的下载安装表（`oss-finder` 明确暂无公开可验证上游、内置源兜底，不编造链接）、验证与降级/故障排查；修正 paper-search 包名为 `paper-search-mcp-nodejs@latest`，保留 7 个公开源、Sci-Hub / Google Scholar 禁用与 `maxResults` 契约。
+  - `SKILL.md`（849 行，≤850 上限）§13.1 重写为 7 行密集版：前置全部自行安装、各工具下载地址与安装命令、`${SKILL_DIR}` 路径约定、有 bash / 无 bash 五步配置、外部 skill 可选不预装指向 mcp-config 3.4 与用户清单第 8 节；`references/cli-reference.md` §13.1 同步并修正 `--list` 总数 34→40 与 paper-search 包名。
+  - `README.md`：前置条件补齐 Python/Node/uv/gh/Docker/依赖安装链接与命令，声明不随本包预装与外部 skill 可选；方式一安装块改用 `HOST_SKILLS_DIR` 占位与 `rm -rf` 替换拷贝，Windows `robocopy /MIR` 说明保留返回码 0/1/3；安装器说明只覆盖 Qoder/TRAE 且绝对路径为目标机运行时动态生成，其它宿主手动复制 + 通用 `.mcp.json`；Layer 2 改为可选外部 skill 层；清理 `harryopo/oss-finder`、`harryopo/agent-reach` 死链（agent-reach 指向上游 `Panniantong/Agent-Reach`，oss-finder 透明说明暂无公开上游）。
+  - `index.html` 安装展示块与复制脚本改用 `HOST_SKILLS_DIR`（不再硬编码 `~/.qoder`），保留替换式拷贝、requirements 安装与 `--probe`；新增说明前置需自行安装、6 个外部 skill 可选未装自动跳过。`docs/新用户密钥与配置清单.md` 更新到 v6.164.0，补全跨平台前置安装步骤、`setup-engines.ps1` 与 `setup-mcp.sh`/`mcp_config_writer.py` 的写入位置差异说明、第 8 节改为 6 个 skill 的下载安装表；`docs/非官方自评与多视角评审报告.md` 去掉解释器本机绝对路径；`scan_corpus_secrets.py` 与 `install.py` 注释去掉本机路径/说明运行时动态生成。
+  - `ci/fast_checks.py` 将 `test_v6164_portability_and_install.py` 纳入离线快检清单（9 个文件，共 73 passed）。
+- **发布前隐私审计与未推送历史清理**：
+  - 对当前树、全历史对象与未推送提交做凭据与隐私复扫：当前环境凭据值在仓库与历史中 0 命中；未发现本机个人密钥、私钥、账号标识或真实邮箱；提交身份为 GitHub noreply。
+  - 发现两处仅存在于未推送中间版本文档的本机绝对路径；已将对应文本替换为相对路径/`python`，重写未推送提交并在文档中同步新的短哈希引用（工作树相对原 HEAD 仅文档哈希对齐与本节记录变化）。
+- **回归与验证（实测）**：
+  - 新增 `tests/test_v6164_portability_and_install.py`（7 项）：产品文件个人路径/死链零命中、五份文档前置下载安装方式齐全、mcp-config 6 个外部 skill 上游链接与红线口径、env_check 命令/skill 缺失提示可行动、`setup-engines.ps1` 宿主根与安装链接、`setup-mcp.sh` 前置/包名、README/index 安装块宿主无关且保留替换拷贝约束。
+  - 首轮专项回归暴露 4 项失败：3 项为测试计数未同步（README/index 旧计数 2405），1 项为无已存在 skill 安装根时缺失提示未列候选根；修复 `_candidate_skill_directories()` 与同步计数后专项复跑 35 passed（含 README/index 事实、安装根、skill 清单），此前扩展相关回归 128 passed / 2 skipped。
+  - `setup-mcp.sh` 经 Git Bash `bash -n` 通过，并在临时目录实跑 `--core --out ./.mcp.json` exit 0，写出 open-websearch / arxiv / paper-search 三个 server；`setup-engines.ps1` 经 PowerShell AST 解析通过并以只读模式运行 exit 0。
+  - `ruff 0.17.8` 全仓 `All checks passed!`；`ci/fast_checks.py`（ruff + 9 个离线回归文件）实测 **73 passed**；`preflight.py` exit 0（过程门通过，v6.164.0 复算文件齐全）；`test_v692_pin_anchors.py` + `test_v688_boundary_pins.py` **81 passed**；`SKILL.md` 849 行（≤850）。
+  - 测试计数经 `sync_test_counts.py --write` 同步为内核 2362 + 壳 50 = 全量 2412（228 个测试文件）；全量 `run_all_tests.py` 实测 **2,390 passed / 0 failed / 4 skipped**（内核 2,342 passed + 2 skipped + 18 条 slow 未跑；壳 48 passed + 2 skipped；日志 `.research/test-failures/`）。
+
+---
+
 ## v6.163.0 — 第五轮：正文级 e2e（一手正文 + 逐字 span）+ ruff 规则扩展与锚点修复
 
-基于 v6.162.0（`b180b43`）继续收尾；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第五轮正文级e2e与收尾记录.md`。
+基于 v6.162.0（`e86686a`）继续收尾；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第五轮正文级e2e与收尾记录.md`。
 
 - **正文级 e2e（0 限额/付费调用）**：
   - 针对深圳市专精特新中小企业申报与奖补主题，通过 `body_fetch.fetch_document` 抓取两份 `.gov.cn` 一手页面正文（申报通知与区政策说明），保存到 `.research/v6163-body-e2e/raw/`；未调用 Tavily、Firecrawl、元宝、HasData 或任何付费接口。
@@ -25,7 +52,7 @@
 
 ## v6.162.0 — 第四轮：真实 e2e 质量验证 + ruff 分批清理 + 受控 arXiv 单次探针 + 计划确认复核
 
-基于 v6.161.0（`9487773`）继续一轮可验证迭代；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第四轮真实e2e与质量收尾记录.md`。
+基于 v6.161.0（`6122738`）继续一轮可验证迭代；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第四轮真实e2e与质量收尾记录.md`。
 
 - **真实 e2e 与半自动报告（严格额度治理）**：
   - 使用免费、无需 key 的 `bing-academic` 直连通道完成真实检索→规划→账本→骨架→报告→发布门演练；未调用任何限额或付费接口，2027-01 月度额度台账在演练前后各引擎用量均为 0。结果仅为本地非官方演练，不做官方 judge 评分或领先宣称。
@@ -45,7 +72,7 @@
 
 ## v6.161.0 — 第三轮收尾迭代：门禁口径收敛 + 转链出口校验 + 最小 ruff/离线快检 + 计划确认 artifact
 
-基于 v6.160.0（`3f3989f`）继续上一轮审计留下的可验证收尾项；本轮不改 `docs/dev` 既有归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第三轮收尾迭代记录.md`。
+基于 v6.160.0（`07a1193`）继续上一轮审计留下的可验证收尾项；本轮不改 `docs/dev` 既有归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第三轮收尾迭代记录.md`。
 
 - **门禁口径收敛（`evidence_grade.py` / `validate_report.py`）**：
   - 新增 `tier_b_rechecked()`：只有 `status=verified` + `evidence_tier='B'` + 非空 `verify_method` 才算档 B 反查；`grade_claim` 与发布门 `_weak_verified_ids` 共用同一判据，解决“发布门豁免档 B、三色分级仍判黄”的不对称；无来源/缺 method 均不豁免。

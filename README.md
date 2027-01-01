@@ -47,11 +47,21 @@
 一个目录，两种用法。硬性校验（发布门、防伪戳、证据账本）在两种用法下都生效——
 它们由本仓库自带的 Python 脚本执行，不依赖宿主是否加载了插件。
 
-### 前置条件
+### 前置条件（全部需要自行安装，不随本包预装）
 
-- Python 3.10+，且 `python` 在 PATH 上（插件模式下宿主会直接 spawn 它）
-- 必需 Python 依赖：`ddgs>=6.0.0`（搜索降级引擎）、`curl_cffi>=0.7.0`（TLS 指纹传输层）；插件模式另需 `mcp>=2.1,<3`（完整清单见 `skills/deep-research-ultra/requirements.txt`）
-- 任一 Agent 宿主（Qoder / Claude Code / TRAE / Codex CLI 等）
+- **Python 3.10+** 且 `python` 在 PATH 上（插件模式宿主会直接 spawn 它）：https://www.python.org/downloads/
+- **Python 依赖**（`ddgs>=6.0.0`、`curl_cffi>=0.7.0`；插件模式另需 `mcp>=2.1,<3`）：
+  `python -m pip install -r skills/deep-research-ultra/requirements.txt`
+- **Node.js LTS + npm/npx**（`npx` 类 MCP 首次启动会联网下载包）：https://nodejs.org/
+- **uv / uvx**（可选，仅 arxiv MCP 需要）：`python -m pip install uv`，或按 https://docs.astral.sh/uv/getting-started/installation/ 安装
+- **Git**（克隆/更新仓库时）：https://git-scm.com/downloads；**GitHub CLI**（可选）：https://cli.github.com/；**Docker**（可选，自建 Crawl4AI/SearXNG）：https://docs.docker.com/get-docker/
+- 任一能读取 `SKILL.md` 的 Agent 宿主（Claude Code / Qoder / TRAE / Codex CLI 等）；配置 MCP 不依赖特定宿主 CLI
+- Layer 2 的 6 个外部 skill 均为**可选前置、不预装、未装自动跳过**，下载与安装方式见
+  [references/mcp-config.md 3.4 节](skills/deep-research-ultra/references/mcp-config.md) 与
+  [docs/新用户密钥与配置清单.md 第 8 节](docs/新用户密钥与配置清单.md)
+
+> 路径约定：`SKILL_DIR` 指本 skill 根目录（仓库内为 `skills/deep-research-ultra`；安装后是宿主技能目录下的
+> `deep-research-ultra`）。下文的 `~/.agents/skills` 只是示例宿主技能目录，请替换成你的宿主实际扫描的目录。
 
 ### 方式一：解包即用（默认，零注册、零重启）
 
@@ -59,26 +69,21 @@
 执行下面三条命令（不需要 git、不需要联网克隆）：
 
 ```bash
-pip install -r skills/deep-research-ultra/requirements.txt
+python -m pip install -r skills/deep-research-ultra/requirements.txt
 
-# 把 skill 目录放进宿主的 skills 路径即可被触发（Qoder 为例）
+# 把 skill 目录放进宿主的 skills 路径即可被触发；这里用 HOST_SKILLS_DIR 占位，换成你的宿主目录
+HOST_SKILLS_DIR="${HOST_SKILLS_DIR:-$HOME/.agents/skills}"
 # 先删旧目录再拷：cp -r 是合并，旧版里已删除的文件会留在安装位（实测能留下旧 scripts/*.py），
 # 装完就成了「版本号相同、内容不同」的漂移副本
-rm -rf ~/.qoder/skills/deep-research-ultra
-cp -r skills/deep-research-ultra ~/.qoder/skills/
+mkdir -p "$HOST_SKILLS_DIR"
+rm -rf "$HOST_SKILLS_DIR/deep-research-ultra" && cp -r skills/deep-research-ultra "$HOST_SKILLS_DIR/"
 
 python skills/deep-research-ultra/scripts/research.py --probe   # 自检：引擎今天真出不出数据
 ```
 
-Windows 下换成：
+Windows 下先把 `HOST_SKILLS_DIR` 设成你的宿主 skills 目录（示例 `%USERPROFILE%\.agents\skills`），再执行 `robocopy skills\deep-research-ultra "%HOST_SKILLS_DIR%\deep-research-ultra" /MIR`（返回码 0/1/3 都算成功，8 及以上失败）。
 
-```bash
-robocopy skills\deep-research-ultra %USERPROFILE%\.qoder\skills\deep-research-ultra /MIR
-```
-
-`/MIR` 会先删掉目标里多出来的旧文件。robocopy 的返回码是位掩码不是「0 才算成功」，
-本机实测：`0`＝没有变化、`1`＝复制了文件、`3`＝复制了文件并删掉了多余文件
-（**从旧版升级成功就是 3，别当成失败**），`8` 及以上才是真失败。
+`/MIR` 会先删掉目标里多出来的旧文件。robocopy 返回码是位掩码不是「0 才算成功」：`0`＝没有变化、`1`＝复制了文件、`3`＝复制了文件并删掉了多余文件（**从旧版升级成功就是 3，别当成失败**）。
 
 有网络时也可以直接克隆，之后步骤相同：
 
@@ -89,17 +94,20 @@ cd deep-research-ultra
 
 调用调研时对宿主**没有任何额外要求**：所有强制校验都是 `scripts/` 下的 Python 在跑。
 
-**换别的宿主就换一条命令**（把 skill 目录放到正确位置，顺带把 MCP 配好）：
+**换别的宿主就换一条落点命令**（把 skill 目录放到正确位置；MCP 用通用 `.mcp.json` 配置）：
 
 ```bash
 python skills/deep-research-ultra/scripts/install.py --host trae --dry-run   # 先看要动哪些文件
 python skills/deep-research-ultra/scripts/install.py --host trae             # 实际执行
+python skills/deep-research-ultra/scripts/research.py --env-check            # 检查命令/依赖/可选 skill
 ```
 
-已实测的落点（Windows，2026-09-21）：Qoder `~/.qoder/skills/`、TRAE CN `~/.trae-cn/skills/`。
-两家的 `SKILL.md` 都必须在目录**顶层**，放深一层宿主就扫不到。TRAE 的 MCP 写在
-`%APPDATA%\Trae CN\User\mcp.json`，安装器按**绝对路径**追加一条、幂等，
-并保留你已有的其它 MCP 条目。安装器遇到「目标像个 git 仓库」会硬停不覆盖，让你先看。
+内置安装器目前覆盖 Qoder（`~/.qoder/skills/`）与 TRAE CN（`~/.trae-cn/skills/`）两个宿主；
+`SKILL.md` 必须放在目录**顶层**。TRAE 的 MCP 写在目标机器的 `%APPDATA%\Trae CN\User\mcp.json`
+（安装时动态计算目标机路径，不是仓库写死的本机路径），安装器按绝对路径幂等追加并保留已有条目；
+遇到「目标像个 git 仓库」会硬停不覆盖。**其它宿主**按上面的手动复制步骤放入其扫描目录即可，
+MCP 配置见 [references/mcp-config.md](skills/deep-research-ultra/references/mcp-config.md)（有 bash 用 `setup-mcp.sh`，
+无 bash 用 `mcp_config_writer.py` 写 `.mcp.json`）。
 
 ### 方式二：再注册为宿主插件（可选加分项）
 
@@ -149,9 +157,9 @@ Layer 1: MCP 服务器层（首选，结构化、稳定）
   arxiv MCP         arXiv 论文
   paper-search MCP  7 个公开学术源（默认 arXiv/Semantic Scholar/Crossref；禁 Sci-Hub/Google Scholar）
 
-Layer 2: 全局 Skill 层（已存在，直接复用）
-  agent-reach       13 个平台社交（X / Reddit / HN / B站 / 知乎 等）
-  oss-finder        GitHub / GitLab / Gitee / npm / PyPI
+Layer 2: 可选外部 Skill 层（不预装，未装自动跳过；下载安装见 references/mcp-config.md 3.4 节）
+  agent-reach       13 个平台社交（X / Reddit / HN / B站 / 知乎 等，公开免登通道）
+  oss-finder        GitHub / GitLab / Gitee / npm / PyPI（无公开上游，内置搜索源兜底）
   last30days        近 30 天全网
   sciverse          学术论文深度检索
   defuddle          网页转 Markdown（替代 Jina Reader）
@@ -172,7 +180,7 @@ Layer 4: 自建 / 降级层（仅当上面都不可用时）
 
 | 场景 | 推荐操作 |
 |---|---|
-| 零配置快速开始 | `bash setup-mcp.sh --core`（免费 MCP） |
+| 零配置快速开始 | `bash "${SKILL_DIR}/scripts/setup-mcp.sh" --core`（免费 MCP；无 bash 用 `mcp_config_writer.py`） |
 | 国内无 VPN | `--core` + Tavily（可选） |
 | 有 VPN | `--core` + Tavily + Firecrawl + Brave Search MCP |
 | 学术调研 | `--core` + Semantic Scholar MCP + Scientific-Papers-MCP |
@@ -462,7 +470,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 227 个测试文件 / 2355 个用例
+        └── tests/                    # 228 个测试文件 / 2362 个用例
 ```
 
 ## 测试
@@ -478,7 +486,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2405 项**（内核 2355 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2412 项**（内核 2362 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
@@ -577,8 +585,8 @@ class NewEngine(SearchEngine):
 
 ## 相关项目
 
-- [oss-finder](https://github.com/harryopo/oss-finder) — 开源项目搜索工具
-- [agent-reach](https://github.com/harryopo/agent-reach) — 社交媒体搜索工具
+- [agent-reach](https://github.com/Panniantong/Agent-Reach) — 社交媒体搜索工具
+- oss-finder — 开源项目搜索工具（暂无公开上游，未装时由内置 GitHub/Gitee/npm/PyPI 源兜底）
 - [skill-workspace](https://github.com/harryopo/skill-workspace) — Skill 开发工作台
 
 ## 支持

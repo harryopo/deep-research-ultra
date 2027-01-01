@@ -1,30 +1,33 @@
 #!/usr/bin/env bash
 # ============================================================
-# Deep Research Ultra v4.0 — MCP 服务器一键配置脚本
+# Deep Research Ultra — MCP 服务器一键配置脚本
 # ============================================================
 # 功能：配置深度调研所需的 5 个核心 MCP 服务器
 #   1. Tavily MCP          — AI 搜索引擎（1000 次/月免费）
-#   2. Firecrawl MCP       — 网页抓取与爬取（500 credits/月免费）
+#   2. Firecrawl MCP       — 网页抓取与爬取（1,000 credits/月免费）
 #   3. open-websearch MCP  — 免费多引擎搜索（无需 API Key）
 #   4. arxiv MCP           — arXiv 论文搜索（完全免费）
-#   5. paper-search MCP    — 14 学术平台聚合（完全免费）
+#   5. paper-search MCP    — 7 个公开学术源聚合（完全免费）
 #
-# 使用方式：
-#   bash scripts/setup-mcp.sh              # 交互式配置全部
-#   bash scripts/setup-mcp.sh --core       # 仅配置免费 MCP（open-websearch + arxiv + paper-search）
-#   bash scripts/setup-mcp.sh --tavily KEY # 配置 Tavily 并指定 Key
-#   bash scripts/setup-mcp.sh --check      # 仅检查现有配置
-#   bash scripts/setup-mcp.sh --uninstall  # 移除所有已配置的 MCP
+# 使用方式（SKILL_DIR 指本 skill 根目录，即包含 SKILL.md 的目录）：
+#   bash "${SKILL_DIR}/scripts/setup-mcp.sh"              # 交互式配置全部
+#   bash "${SKILL_DIR}/scripts/setup-mcp.sh" --core       # 仅配置免费 MCP（open-websearch + arxiv + paper-search）
+#   bash "${SKILL_DIR}/scripts/setup-mcp.sh" --tavily KEY # 配置 Tavily 并指定 Key
+#   bash "${SKILL_DIR}/scripts/setup-mcp.sh" --check      # 仅检查现有配置
+#   bash "${SKILL_DIR}/scripts/setup-mcp.sh" --uninstall  # 移除所有已配置的 MCP
 #
 # 写到哪里（默认不依赖任何宿主 CLI）：
 #   配置写进当前目录的 .mcp.json —— 这正是 research.py 的 McpClient 会读的文件。
 #   装了 Claude Code CLI 且想让它接管，加 --via-claude（原先只有这一条路，
 #   结果是没有 claude 命令的宿主照 --probe 的提示跑本脚本必然失败）。
 #
-# 前置条件：
-#   - 已安装 Node.js（npx 命令可用）
-#   - 已安装 Python（脚本用它写配置；uvx 仅 arxiv MCP 需要）
-#   - --via-claude 时才需要 Claude Code CLI
+# 前置条件（都不是预装好的，缺什么按提示安装；MCP 包由 npx/uvx 首次运行时下载）：
+#   - Python 3.10+：https://www.python.org/downloads/ （脚本用它写配置）
+#   - Python 依赖：python -m pip install -r "${SKILL_DIR}/requirements.txt"
+#   - Node.js LTS + npx：https://nodejs.org/
+#   - uv/uvx（仅 arxiv MCP 需要）：python -m pip install uv 或
+#     https://docs.astral.sh/uv/getting-started/installation/
+#   - --via-claude 时才需要 Claude Code CLI：https://claude.ai/code
 # ============================================================
 
 set -e
@@ -86,30 +89,30 @@ check_prerequisites() {
     local missing=()
 
     if [ "$USE_CLAUDE" = "1" ] && ! check_command "claude"; then
-        log_error "加了 --via-claude 但宿主没有 claude 命令。去掉该参数即可（配置直接写 $MCP_JSON）"
+        log_error "加了 --via-claude 但宿主没有 claude 命令。去掉该参数即可（配置直接写 $MCP_JSON）；或先安装 Claude Code CLI：https://claude.ai/code"
         exit 1
     fi
     if [ "$USE_CLAUDE" != "1" ] && ! "$PY_BIN" -c 'import sys' >/dev/null 2>&1; then
-        missing+=("python（写 .mcp.json 要用它；PATH 里的候选跑不动——Store 存根不算真的）")
+        missing+=("python（写 .mcp.json 要用它；PATH 里的候选跑不动——Store 存根不算真的。安装 Python 3.10+：https://www.python.org/downloads/ ，Windows 勾选 Add python.exe to PATH）")
     fi
     if ! check_command "npx"; then
-        missing+=("npx (Node.js)")
+        missing+=("npx (Node.js)（安装 Node.js LTS：https://nodejs.org/ ，自带 npm/npx；装完重开终端）")
     fi
     if ! check_command "uvx"; then
-        log_warn "uvx 未安装，arxiv MCP 将跳过（可通过 'pip install uv' 安装）"
+        log_warn "uvx 未安装，arxiv MCP 将跳过（安装：python -m pip install uv，或参考 https://docs.astral.sh/uv/getting-started/installation/ ；验证 uvx --version）"
     fi
 
     if [ ${#missing[@]} -ne 0 ]; then
-        log_error "缺少前置依赖："
+        log_error "缺少前置依赖（本 skill 不预装以下工具）："
         for m in "${missing[@]}"; do
             echo "  - $m"
         done
         echo ""
-        echo "请先安装缺失的依赖后重试。"
+        echo "请先安装缺失的依赖后重试；Python 依赖另跑：python -m pip install -r \"$PROJECT_DIR/requirements.txt\""
         exit 1
     fi
 
-    log_ok "前置依赖检查通过"
+    log_ok "前置依赖检查通过（MCP 包由 npx/uvx 首次运行时下载，需联网）"
     [ "$USE_CLAUDE" = "1" ] || log_info "配置写入：$MCP_JSON"
     echo ""
 }
@@ -228,7 +231,7 @@ setup_arxiv() {
 
     if ! check_command "uvx"; then
         log_warn "uvx 未安装，跳过 arXiv MCP"
-        log_info "安装 uv：pip install uv"
+        log_info "安装 uv：python -m pip install uv，或 https://docs.astral.sh/uv/getting-started/installation/"
         return 0
     fi
 
@@ -238,7 +241,7 @@ setup_arxiv() {
 }
 
 setup_paper_search() {
-    log_step "配置 paper-search MCP（14 学术平台聚合）..."
+    log_step "配置 paper-search MCP（7 个公开学术源聚合）..."
 
     register_server paper-search -- npx -y paper-search-mcp-nodejs
 
@@ -259,14 +262,14 @@ check_mcp_status() {
     else
         log_info "配置文件：$MCP_JSON"
         "$PY_BIN" "$WRITER" --out "$MCP_JSON" --list ||
-            log_warn "还没有任何已配置的调研 MCP（跑一次 bash scripts/setup-mcp.sh --core）"
+            log_warn "还没有任何已配置的调研 MCP（跑一次 bash \"\${SKILL_DIR}/scripts/setup-mcp.sh\" --core；SKILL_DIR 指本 skill 根目录；无 bash 用 mcp_config_writer.py）"
     fi
     echo ""
 }
 
 uninstall_all_mcp() {
     log_step "移除所有已配置的调研 MCP..."
-    local mcp_names=("tavily" "firecrawl" "open-websearch" "arxiv" "paper-search")
+    local mcp_names=("tavily" "firecrawl" "open-websearch" "arxiv" "paper-search" "bing-hasdata")
     local removed=0
     for name in "${mcp_names[@]}"; do
         if remove_server "$name"; then
@@ -281,10 +284,10 @@ uninstall_all_mcp() {
 
 show_help() {
     cat << 'EOF'
-Deep Research Ultra v4.0 — MCP 配置脚本
+Deep Research Ultra — MCP 配置脚本（SKILL_DIR 指本 skill 根目录）
 
 用法：
-  bash scripts/setup-mcp.sh [选项]
+  bash "${SKILL_DIR}/scripts/setup-mcp.sh" [选项]
 
 选项：
   --core             仅配置免费 MCP（open-websearch + arxiv + paper-search）
@@ -298,20 +301,24 @@ Deep Research Ultra v4.0 — MCP 配置脚本
 
 默认不需要 Claude Code CLI：配置直接写进 research.py 会读的 .mcp.json。
 不传选项则交互式配置全部 MCP。
+前置未预装：Node.js/npx（https://nodejs.org/）、Python 3.10+（https://www.python.org/downloads/）、
+Python 依赖（python -m pip install -r "${SKILL_DIR}/requirements.txt"）、
+uv/uvx（python -m pip install uv 或 https://docs.astral.sh/uv/getting-started/installation/，仅 arxiv 需要）。
+MCP 包不在安装包内，由 npx/uvx 首次运行时联网下载。
 
 示例：
-  bash scripts/setup-mcp.sh                          # 交互式配置全部
-  bash scripts/setup-mcp.sh --core                   # 仅配置免费 MCP
-  bash scripts/setup-mcp.sh --core --out ~/proj/.mcp.json
-  bash scripts/setup-mcp.sh --tavily tvly-xxxxx      # 配置 Tavily
-  bash scripts/setup-mcp.sh --check                  # 检查配置
+  bash "${SKILL_DIR}/scripts/setup-mcp.sh"                          # 交互式配置全部
+  bash "${SKILL_DIR}/scripts/setup-mcp.sh" --core                   # 仅配置免费 MCP
+  bash "${SKILL_DIR}/scripts/setup-mcp.sh" --core --out ./proj/.mcp.json
+  bash "${SKILL_DIR}/scripts/setup-mcp.sh" --tavily tvly-xxxxx      # 配置 Tavily
+  bash "${SKILL_DIR}/scripts/setup-mcp.sh" --check                  # 检查配置
 EOF
 }
 
 main() {
     echo -e "${MAGENTA}"
     echo "============================================================"
-    echo "  Deep Research Ultra v4.0 — MCP 服务器配置"
+    echo "  Deep Research Ultra — MCP 服务器配置"
     echo "============================================================"
     echo -e "${NC}"
 
@@ -409,6 +416,7 @@ main() {
         echo -e "        把这个文件并进宿主配置，或加 --via-claude 重跑本脚本。"
     fi
     echo -e "${YELLOW}提示：${NC}未配置 Tavily/Firecrawl 也能使用，将自动降级到免费 MCP"
+    echo -e "${YELLOW}提示：${NC}Python 依赖如未装齐，请运行：python -m pip install -r \"$PROJECT_DIR/requirements.txt\""
 }
 
 main "$@"
