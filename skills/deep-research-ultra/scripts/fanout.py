@@ -120,7 +120,7 @@ def _leaf_facets(plan_obj: Any) -> List[Tuple[str, List[Dict[str, str]]]]:
 
 
 def build_tasks(plan_obj: Any, engines: Sequence[str], max_queries: int = 0,
-                explicit_engines: Optional[Iterable[str]] = None) -> Plan:
+                explicit_engines: Optional[Iterable[str]] = None) -> TaskPlan:
     """按「叶子 × facet × 引擎」造任务表。
 
     排序固定为 计划顺序 → facet 顺序 → 传入的引擎顺序：三个来源都是有序输入，

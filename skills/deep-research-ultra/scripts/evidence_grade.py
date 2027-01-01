@@ -106,6 +106,18 @@ PRIMARY_ROLES = ('origin',)
 DEAD_STATUSES = ('repealed', 'superseded')
 
 
+def tier_b_rechecked(claim: Dict[str, Any]) -> bool:
+    """档 B 豁免的唯一判据（v6.161.0）：验证层级 B 且带真实反查方法。
+
+    `verify_primary()` 写 `evidence_tier='B'` 与 `verify_method=<method>`；缺 method
+    只是自称档 B，不能算反查过。发布门（`validate_report._weak_verified_ids`）
+    与三色分级（`grade_claim`）共用本函数，避免一边豁免一边判黄。
+    """
+    return (str(claim.get('status') or '') == 'verified'
+            and str(claim.get('evidence_tier') or '') == 'B'
+            and bool(str(claim.get('verify_method') or '').strip()))
+
+
 def normalize_claim_type(value: Any) -> str:
     """空/未知一律归 general。
 
@@ -320,6 +332,17 @@ def grade_claim(claim: Dict[str, Any],
                 'why': (f'引用的来源已废止/被取代'
                         f'（{dead[0].get("effective_status")}）——'
                         f'不能当作现行规定引用')}
+
+    if tier_b_rechecked(claim):
+        # 档 B（一手制品 + Lead 反查记录）的对象就是那一个制品，要求第二个注册域
+        # 交叉验证属于判据错配。发布门原本已豁免；这里补上同一豁免，使三色分级与
+        # 发布门口径一致（v6.161.0）。仍须有来源，零来源在前面已判红。
+        return {'claim_id': cid, 'claim_type': ctype, 'grade': 'PRIMARY_CONFIRMED',
+                'color': COLOR['PRIMARY_CONFIRMED'], 'roots': roots,
+                'primary': True, 'missing': missing,
+                'why': (f'档 B：一手制品已有 Lead 反查记录'
+                        f'（method={str(claim.get("verify_method") or "").strip()}）——'
+                        '归属型断言不要求第二个独立注册域')}
 
     if ctype in PRIMARY_TYPES and has_primary:
         if primary_needs_dating:

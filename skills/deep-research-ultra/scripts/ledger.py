@@ -734,7 +734,8 @@ class ResearchLedger:
                   note: str = '', scope: str = '',
                   claim_type: str = '',
                   leaf_id: str = '',
-                  slots: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
+                  slots: Optional[Dict[str, str]] = None,
+                  verified_via: str = '') -> Dict[str, Any]:
         """写入一条 claim。
 
         status ∈ {verified, conflict, supplementing, pending, completed}
@@ -755,6 +756,12 @@ class ResearchLedger:
         （与 claim_type 同：判断"没标注"与"标了"要分得开）。有了它，reflect 才能按
         叶子汇总 claim 计数 → `any_claim` / `verified_claim` / `verified_claim_with_number` /
         `primary_claim` 四条需求判据才可判（没给账本时仍 unknown）。
+
+        verified_via（v6.161.0）：status='verified' 时落审计字段，标明这条 verified
+        从哪条写入路径进来（`add_claim` / `merge_shard` / `search_auto_cross_verified` /
+        `set_status` / `verify_primary`）。库方法保留直接写 verified 的能力（既有测试与
+        调用方依赖），但不再有"不留痕的旁路"：发布门仍会独立复核来源数，审计时可据此
+        区分「经 set_status 护栏升级」与「分片/自动立论透传」。
         """
         status = status if status in VALID_STATUS else 'pending'
         cid = claim_id or f'c-{uuid.uuid4().hex[:10]}'
@@ -766,6 +773,8 @@ class ResearchLedger:
             'confidence': float(min(max(confidence, 0.0), 1.0)),
             'note': note, 'scope': _one_line(scope), 'created_at': _now(),
         }
+        if status == 'verified':
+            entry['verified_via'] = str(verified_via or '').strip() or 'add_claim'
         # 只在真给了类型时才落字段：老账本没有这一行，读方一律 `.get()`，
         # 突然给所有新 claim 写一个 `general` 会让"我没标注"与"我标成通用"
         # 看起来一模一样。
@@ -1101,6 +1110,9 @@ class ResearchLedger:
                 if status is not None:
                     e['status'] = status
                     e['promoted_at'] = _now()
+                    if status == 'verified':
+                        e['verified_via'] = str((extra or {}).get('verified_via')
+                                                or 'set_status')
                 if note:
                     e['note'] = note
                 if text:
@@ -1332,7 +1344,8 @@ class ResearchLedger:
                                   note=f'Lead 反查（{method or "unspecified"}）：'
                                        f'{check_url}',
                                   extra={'evidence_tier': 'B',
-                                         'verify_method': method})
+                                         'verify_method': method,
+                                         'verified_via': 'verify_primary'})
         for cid in targets:
             self.add_source(cid, check_url, title=check_title, tier=1)
         return changed
@@ -1439,6 +1452,9 @@ class ResearchLedger:
                         # （之前 merge 只抄了 scope/note 这些，claim_type 与 leaf_id 丢了）
                         claim_type=str(item.get('claim_type') or ''),
                         leaf_id=str(item.get('leaf_id') or ''),
+                        # v6.161.0：分片透传 verified 仍保留（老流程兼容），但落
+                        # 审计字段标明它不是经 set_status 护栏升级的。
+                        verified_via='merge_shard',
                     )
                     existing.add(item.get('id'))    # 同一份产物里重复 id 也算去重
                     stats['claims'] += 1

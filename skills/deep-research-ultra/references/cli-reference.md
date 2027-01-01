@@ -11,7 +11,7 @@
 <!-- CLI-OPTIONS:BEGIN -->
 <!-- 本块由 scripts/gen_cli_reference.py 生成，勿手改；改了会被 tests/test_v6133_cli_reference_sync.py 判红 -->
 
-### 参数总表（共 70 项，由 `research.py --help` 生成）
+### 参数总表（共 72 项，由 `research.py --help` 生成）
 
 **位置参数**
 
@@ -90,6 +90,8 @@
 | `--no-net` | 跳过网络连通性探测（--env-check 用） |
 | `--list, -l` | 列出所有引擎（四层架构） |
 | `--plan-only` | 仅生成 MECE 计划，不执行搜索 |
+| `--plan-confirm {pending,confirmed,adjusted,rejected}` | 可选：把计划确认状态写入 --output 的计划 JSON（不设门禁） |
+| `--plan-confirm-notes PLAN_CONFIRM_NOTES` | 可选：计划确认备注（与 --plan-confirm 一起落盘） |
 | `--export-commands` | 导出每个子问题的分类型查询命令清单为 JSON 文件（与 --plan-only 联用） |
 | `--proxy PROXY` | HTTP 代理地址 |
 

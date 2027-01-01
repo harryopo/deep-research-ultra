@@ -1246,10 +1246,10 @@ def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCE
       但逐对都是 SHARED_ORIGIN / LIKELY_DEPENDENT / UNKNOWN 时拦）。
     """
     try:
-        from evidence_grade import (_anchored_urls, _complementary_only,
+        from evidence_grade import (grade_claim, _anchored_urls, _complementary_only,
                                     has_independent_pair)
     except Exception:                          # 分级模块不可用时保持旧口径
-        _anchored_urls = _complementary_only = has_independent_pair = None
+        grade_claim = _anchored_urls = _complementary_only = has_independent_pair = None
 
     sup_by_claim = {}
     if supports:
@@ -1263,11 +1263,18 @@ def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCE
     for c in claims:
         if c.get('status') != 'verified':
             continue
-        if c.get('evidence_tier') == 'B' and str(c.get('verify_method', '')).strip():
-            continue
         cid = str(c.get('id', ''))
         claim_srcs = [s for s in sources
                       if str(s.get('claim_id', '')) == cid]
+        # v6.161.0：与 grade_claim 共用同一条准入——一手类型 + origin（政策/财报/
+        # 标准）或档 B 带 verify_method 在分级侧判绿，发布门也必须同样豁免；
+        # 否则同一 claim 在报告顶栏是绿、在门禁却被标 weak，两套口径互相打脸。
+        if grade_claim is not None:
+            try:
+                if grade_claim(c, claim_srcs).get('grade') == 'PRIMARY_CONFIRMED':
+                    continue
+            except Exception:
+                pass
         if _confirmed_independent_count(claim_srcs) < max(2, min_sources_per_claim):
             out.append(c.get('id'))
             continue
@@ -1291,8 +1298,10 @@ def _weak_verified_ids(claims, sources, min_sources_per_claim=DEFAULT_MIN_SOURCE
             if not pair.get('found'):
                 out.append(c.get('id'))
         except Exception:
-            # 判不出来时按旧口径（已过 confirmed roots 门槛）放行，不误杀
-            continue
+            # v6.161.0：判不出来时与分级侧统一为保守方向（记 weak，不放行）。
+            # 旧实现 silent continue 会把坏数据/判据异常变成免费通行证；
+            # 确实要单源采信就走 --allow-single-source（知情、留戳）。
+            out.append(c.get('id'))
     return out
 
 

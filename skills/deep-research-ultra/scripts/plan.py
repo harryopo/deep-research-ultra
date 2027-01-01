@@ -1091,6 +1091,9 @@ class SubQuestion:
         }
 
 
+CONFIRM_STATUSES = ('pending', 'confirmed', 'adjusted', 'rejected')
+
+
 @dataclass
 class ResearchPlan:
     """
@@ -1115,10 +1118,30 @@ class ResearchPlan:
     dropped_dimensions: List[str] = field(default_factory=list)
     # v6.159.0：规划元信息（语言/识别模板/置信度/抽取实体/维度来源/是否要求 Lead 补维度）
     planning_meta: Dict[str, Any] = field(default_factory=dict)
+    # v6.161.0：可选计划确认 artifact（咨询性记录，不设硬门、不改变默认行为）。
+    # 默认 pending；只有显式调用 record_confirmation() 或 --plan-confirm 才写入状态。
+    confirm_status: str = 'pending'
+    confirmed_at: str = ''
+    confirm_notes: str = ''
 
     def __post_init__(self):
         if not self.created_at:
             self.created_at = datetime.now().isoformat()
+
+    def record_confirmation(self, status: str = 'confirmed',
+                            notes: str = '') -> 'ResearchPlan':
+        """可选：记录计划确认结论（pending/confirmed/adjusted/rejected）。
+
+        只写三个咨询性字段，不参与 run_state、证据门禁、发布校验，也不阻止执行；
+        旧计划没有这三个字段时 load 仍默认 pending。非法状态直接抛 ValueError。
+        """
+        st = str(status or '').strip().lower()
+        if st not in CONFIRM_STATUSES:
+            raise ValueError(f'confirm_status 必须是 {CONFIRM_STATUSES} 之一，收到 {status!r}')
+        self.confirm_status = st
+        self.confirm_notes = ' '.join(str(notes or '').split())
+        self.confirmed_at = '' if st == 'pending' else datetime.now().isoformat()
+        return self
 
     def to_dict(self) -> Dict:
         """转为字典"""
@@ -1137,6 +1160,9 @@ class ResearchPlan:
             'unanswered_questions': self.unanswered_questions,
             'dropped_dimensions': self.dropped_dimensions,
             'planning_meta': self.planning_meta,
+            'confirm_status': self.confirm_status,
+            'confirmed_at': self.confirmed_at,
+            'confirm_notes': self.confirm_notes,
         }
 
     def save(self, path: str) -> None:
@@ -1199,6 +1225,9 @@ class ResearchPlan:
             unanswered_questions=data.get('unanswered_questions', []),
             dropped_dimensions=data.get('dropped_dimensions', []),
             planning_meta=data.get('planning_meta', {}) or {},
+            confirm_status=str(data.get('confirm_status') or 'pending'),
+            confirmed_at=str(data.get('confirmed_at') or ''),
+            confirm_notes=str(data.get('confirm_notes') or ''),
         )
 
     def get_all_questions(self) -> List[SubQuestion]:

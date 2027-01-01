@@ -42,7 +42,7 @@ import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 # 添加 scripts 目录到路径
 SCRIPT_DIR = Path(__file__).parent.resolve()
@@ -859,6 +859,13 @@ def cmd_plan_only(args, registry):
         print(f"   [WARN] 盲区扫描跳过：{type(_exc).__name__}: {_exc}")
 
     # 保存计划（v6.62：先补父目录，--plan-only -o 到不存在的目录不再崩）
+    _plan_confirm = getattr(args, 'plan_confirm', None)
+    if _plan_confirm:
+        plan.record_confirmation(_plan_confirm,
+                                 notes=getattr(args, 'plan_confirm_notes', '') or '')
+        if not args.output:
+            print('[WARN] --plan-confirm 需要配合 --output 才会落盘（本次仅内存中标记）',
+                  file=sys.stderr)
     if args.output:
         p = Path(args.output)
         if p.parent and not p.parent.exists():
@@ -1036,7 +1043,8 @@ def _write_ledger(ledger, results, verification, query, auto_claim: bool = False
             claim = ledger.add_claim(
                 claim=str(text), topic=query, status=status,
                 perspective='engine', confidence=conf,
-                note='auto: from search results (status by cross-verification)')
+                note='auto: from search results (status by cross-verification)',
+                verified_via='search_auto_cross_verified')
             if url:
                 ledger.add_source(
                     claim['id'], str(url), str(title),
@@ -1719,8 +1727,11 @@ def cmd_search(args, registry):
         _n_apply = int(getattr(args, 'discovery_apply', 0) or 0)
         if _n_apply > 0 and _props:
             from plan import (SubQuestion, derive_requirements as _dr,
-                              generate_query_facets as _gqf)
+                              generate_query_facets as _gqf,
+                              resolve_preset_key as _rpk)
             _added = []
+            _pk = _rpk(getattr(args, 'effort', None),
+                       getattr(args, 'depth', 'standard'))
             for _i, _p in enumerate(_props[:_n_apply], 1):
                 # 注意：`add_root` 在 IssueTree 上，不在这条主流程用的 ResearchPlan 上
                 # ——本版第一版照着 grep 结果写了 plan.add_root(...)，被自己的测试当场
@@ -1729,7 +1740,7 @@ def cmd_search(args, registry):
                 # 只挂 question 不给 facet 等于加了个不会被扇出的空节点：
                 # fanout 跳过没有 facet 的叶子，报告上看起来"加了 5 条"，
                 # 实际一条都没查。三个字段必须一起给。
-                _node.query_facets = _gqf(_p['question'], preset_key=preset_key)
+                _node.query_facets = _gqf(_p['question'], preset_key=_pk)
                 _node.evidence_requirements = _dr(_node.id, _p['question'])
                 plan.issue_tree.append(_node)
                 _added.append(f"{_p['name']}")
@@ -3287,6 +3298,12 @@ v3 兼容（自动降级到 Layer 4）:
                         help='列出所有引擎（四层架构）')
     parser.add_argument('--plan-only', action='store_true',
                         help='仅生成 MECE 计划，不执行搜索')
+    # v6.161.0：可选计划确认记录（咨询性 artifact，不设硬门、默认不改变行为）
+    parser.add_argument('--plan-confirm', default=None,
+                        choices=['pending', 'confirmed', 'adjusted', 'rejected'],
+                        help='可选：把计划确认状态写入 --output 的计划 JSON（不设门禁）')
+    parser.add_argument('--plan-confirm-notes', default='',
+                        help='可选：计划确认备注（与 --plan-confirm 一起落盘）')
     # v6.128（X-D18 派单命令自动化）：导出每个子问题的 facets 命令清单为 JSON
     parser.add_argument('--export-commands', action='store_true',
                         help='导出每个子问题的分类型查询命令清单为 JSON 文件（与 --plan-only 联用）')

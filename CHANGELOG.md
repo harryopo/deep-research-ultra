@@ -5,6 +5,31 @@
 
 ---
 
+## v6.161.0 — 第三轮收尾迭代：门禁口径收敛 + 转链出口校验 + 最小 ruff/离线快检 + 计划确认 artifact
+
+基于 v6.160.0（`3f3989f`）继续上一轮审计留下的可验证收尾项；本轮不改 `docs/dev` 既有归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第三轮收尾迭代记录.md`。
+
+- **门禁口径收敛（`evidence_grade.py` / `validate_report.py`）**：
+  - 新增 `tier_b_rechecked()`：只有 `status=verified` + `evidence_tier='B'` + 非空 `verify_method` 才算档 B 反查；`grade_claim` 与发布门 `_weak_verified_ids` 共用同一判据，解决“发布门豁免档 B、三色分级仍判黄”的不对称；无来源/缺 method 均不豁免。
+  - 一手类型（`policy_rule`/`disclosure`/`standard_clause` + `origin` 来源）由 `grade_claim` 判 `PRIMARY_CONFIRMED`，发布门同样豁免单源要求（如已废止来源仍判黄并拦门），解决“分级判绿、发布门标 weak”的不对称。
+  - `_weak_verified_ids` 的异常兜底从放行改为保守记 weak（需知情放宽时走 `--allow-single-source` 并留戳），与分级侧一致。
+- **库内 verified 写入审计字段（`ledger.py` / `research.py`）**：
+  - `add_claim` 新增可选 `verified_via` 参数；`status='verified'` 时落 `verified_via` 审计字段，标明来源：`add_claim` / `set_status` / `verify_primary` / `merge_shard` / `search_auto_cross_verified`。
+  - 保留库方法直接写 verified 的兼容行为（既有测试与调用方依赖），但 `merge` 分片透传与 `research._write_ledger` 自动立论不再是无痕旁路；文档化契约写入 `add_claim` docstring。CLI `add-claim --status verified` 仍拒收（既有回归保持）。
+- **搜狗转链 L1 出口校验（`engines/cn_sources.py`）**：`_sogou_expand_links` 的三处直连（种 cookie 搜索页、`/link?url=` 转链请求、解析出的真实 URL/`window.location.replace`）改为先过 `fallback.egress_denied_reason`；被拒时不发请求、不改写 `r.url`，并在内容中留下明确拒绝原因；session 加了 `finally close`。
+- **边界复核**：`guard.py` 词表未扩（上轮结论：continue 扩词易误伤，由 canary 外泄兜底）；`test_v6195_no_emoji_in_product.py` 与出口白名单相关回归通过，产品代码 U+2139 实测零命中。
+- **工程化（最小 ruff + 离线快检 CI）**：
+  - 新增 `ruff.toml`：首扫 E4/E7/E9/F 有 285 条存量告警（F401 118、E741 70 等），不在本轮做全量重构，先锁致命规则集 `E9/F63/F7/F82`（benchmarks/dist/docs 等冻结/归档目录排除）；实测 `ruff 0.17.8` 全仓通过（`uv tool run --from ruff ruff`，未永久装入 Miniconda 基础环境）。
+  - 修复最小门禁暴露的 10 处 `F821`：`probe.py` 补 `Tuple`、`similarity.py` 补 `Set`、`research.py` 补 `Dict` 与分支内未定义 `preset_key`（改为 `resolve_preset_key` 求值）、`fanout.py` 注解 `Plan` 改为已有的 `TaskPlan`。
+  - 新增 `ci/fast_checks.py`（ruff + 6 个离线回归文件，`-m "not slow"`）与 `.github/workflows/ci-quick.yml`（push/PR 跑同一脚本）；本地实跑 ruff 通过 + 55 passed。依赖锁未引入（收益/复杂度不匹配，保持 requirements.txt 现状）；pyright/mypy 仍暂缓。
+- **冷启动 / arXiv**：`McpClient.__init__` 改为在实例化时读取 `DRUX_MCP_INIT_TIMEOUT`/`DRUX_MCP_CALL_TIMEOUT`（类属性保留默认 30/60，实例赋值仍优先），解决环境变量只在模块导入时生效的问题；新增离线 stub 覆盖 env 覆盖、缺失配置与握手超时错误路径。未发真实 arXiv 请求（遵循免费源/单次/不耗付费额度原则，本轮仅做离线 mock 覆盖）。
+- **计划确认可选 artifact**：`ResearchPlan` 新增 `confirm_status`（默认 `pending`）、`confirmed_at`、`confirm_notes` 与 `record_confirmation()`；`--plan-only` 新增可选 `--plan-confirm {pending,confirmed,adjusted,rejected}`/`--plan-confirm-notes`，仅在显式传参时写入 `--output` 计划 JSON；不设硬门、不参与 `run_state`/证据门禁/发布校验，旧计划反序列化默认 `pending`。MECE 仍维持 `coverage_score` 为结构代理、`coverage_meaningful` 标注，不宣称语义覆盖。
+- **锚点同步**：`ledger.py`/`research.py` 行号变化后按指纹重定位 `verify_boundary_pins.py` 的 CLAIMED/EQUIVALENT/PIN_ANCHORS；`test_v692_pin_anchors.py` 与 `test_v688_boundary_pins.py` 80 项通过。
+- **新增测试** `tests/test_v6161_iteration_fixes.py`（14 项）：门禁与分级对一手类型/档 B 的一致性、异常兜底 fail-closed、五条 verified 写入路径审计字段、搜狗转链三处 egress 拒绝路径、MCP 实例化 env 覆盖与离线冷启动错误、计划确认默认/往返/旧格式兼容/非法状态拒绝。
+- **验证**：相关回归与锚点 277 passed / 80 passed、离线快检 55 passed、ruff 通过；测试计数同步为内核 2343 + 壳 50 = 全量 2393（225 个测试文件）；`preflight.py` 通过；全量 `run_all_tests.py` 实测 **2,371 passed / 0 failed / 4 skipped**（内核 2,323 passed + 2 skipped + 18 条 slow 未跑；壳 48 passed + 2 skipped；耗时约 7 分 40 秒）。首轮全量发现新增 `--plan-confirm` 参数后 `references/cli-reference.md` 参数总表过期（`test_v6133_cli_reference_sync.py` 1 failed），已用 `gen_cli_reference.py` 重生成并复跑全量转绿；日志落盘 `.research/test-failures/`。
+
+---
+
 ## v6.160.0 — 第二轮独立多视角审计后的迭代：规划层扩样修复 + U+2139 门禁 + 工程/文档对齐
 
 依据 4 个只读审计视角（规划 A / 门禁 B / 工程 C / 限额 D）与主 Agent 复核，按「发现问题→修复→回归→复评」完成一轮迭代；报告与留档在 `.research/iter2/`（未入库）。本轮不改 `docs/dev` 既有归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。

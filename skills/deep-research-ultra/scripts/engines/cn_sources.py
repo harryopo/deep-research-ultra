@@ -42,39 +42,73 @@ def _sogou_expand_links(results: List[SearchResult], search_url: str,
     打开转链，token 已过期＝"搜狗跳转链接已失效"，中文正文永远取不到。
 
     所以在 search() 内部、用同一个 curl_cffi Session（同 cookie）逐条展开。单条失败
-    静默保留原转链 URL（不因展开失败丢结果）；无 curl_cffi 时整体跳过（引擎仍可用）。
+    保留原转链 URL（不因展开失败丢结果）；无 curl_cffi 时整体跳过（引擎仍可用）。
+
+    v6.161.0：转链展开也纳入 L1 出口白名单——这两次 session.get 直接走 curl_cffi，
+    原先不经过 `fallback._http_get` 的 egress 校验（审计 B 唯一建议补的旁路）。
+    种 cookie 的搜索页、待展开的转链、解析出的真实 URL 三处都先校验；被拒时不发
+    请求、不改写 r.url，并在内容里留明确拒绝原因，原转链仍保留给后续取证判断。
     """
     if not results:
         return results
     link_results = [r for r in results if '/link?url=' in (r.url or '')]
     if not link_results:
         return results
+
+    def _note(r: SearchResult, reason: str) -> None:
+        if reason and reason not in (r.content or ''):
+            r.content = ((r.content + '\n') if r.content else '') + f'[转链未展开——{reason}]'
+
+    seed_url = search_url.split('?')[0]
+    seed_denied = _fb.egress_denied_reason(seed_url)
+    if seed_denied:
+        for r in link_results[:max_expand]:
+            _note(r, seed_denied)
+        return results
     try:
         from curl_cffi import requests as _cffi
     except ImportError:
         return results   # 无 TLS 指纹库：保留转链原样，行为同旧版
     session = _cffi.Session(impersonate="chrome124")
-    session.get(search_url.split('?')[0], timeout=8, proxy=proxy)   # 种 cookie（SNUID/SUID）
-    expanded = 0
-    for r in link_results[:max_expand]:
+    try:
+        session.get(seed_url, timeout=8, proxy=proxy)   # 种 cookie（SNUID/SUID）
+        expanded = 0
+        for r in link_results[:max_expand]:
+            req_denied = _fb.egress_denied_reason(r.url)
+            if req_denied:
+                _note(r, req_denied)
+                continue
+            try:
+                resp = session.get(r.url, timeout=8, proxy=proxy,
+                                   allow_redirects=False)
+                if resp.status_code != 200:
+                    continue
+                html = resp.text
+                pieces = re.findall(r"url\s*\+=\s*'([^']*)'", html)
+                real = ''.join(pieces).strip()
+                if real.startswith('http') and _is_http_url(real):
+                    denied = _fb.egress_denied_reason(real)
+                    if denied:
+                        _note(r, denied)
+                        continue
+                    r.url = real
+                    expanded += 1
+                    continue
+                m = re.search(r'window\.location\.replace\("([^"]+)"\)', html)
+                if m and _is_http_url(m.group(1)):
+                    denied = _fb.egress_denied_reason(m.group(1))
+                    if denied:
+                        _note(r, denied)
+                        continue
+                    r.url = m.group(1)
+                    expanded += 1
+            except Exception:
+                continue   # 展开失败保留转链原样
+    finally:
         try:
-            resp = session.get(r.url, timeout=8, proxy=proxy,
-                               allow_redirects=False)
-            if resp.status_code != 200:
-                continue
-            html = resp.text
-            pieces = re.findall(r"url\s*\+=\s*'([^']*)'", html)
-            real = ''.join(pieces).strip()
-            if real.startswith('http') and _is_http_url(real):
-                r.url = real
-                expanded += 1
-                continue
-            m = re.search(r'window\.location\.replace\("([^"]+)"\)', html)
-            if m and _is_http_url(m.group(1)):
-                r.url = m.group(1)
-                expanded += 1
+            session.close()
         except Exception:
-            continue   # 展开失败保留转链原样
+            pass
     if expanded:
         for r in results:
             if '/link?url=' in (r.url or ''):

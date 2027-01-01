@@ -450,9 +450,11 @@ class McpClient:
     # open-websearch 19.2s、paper-search 10.1s、arxiv 1.3s——顶在 10s 会把前两个必判"超时"
     # v6.160.0：可用 DRUX_MCP_INIT_TIMEOUT / DRUX_MCP_CALL_TIMEOUT 覆盖（冷启动慢的
     # 宿主免改源码；非正数/非数字回落默认）。实例属性赋值仍优先，兼容既有测试。
-    INIT_TIMEOUT = _env_seconds('DRUX_MCP_INIT_TIMEOUT', 30)
+    # v6.161.0：在 __init__ 里按**实例化时**的环境重新读，而非只在模块导入时求值；
+    # 否则同进程内改环境变量/测试 monkeypatch 不生效，等价于旋钮只是摆设。
+    INIT_TIMEOUT = 30
     # 工具调用超时（秒）
-    CALL_TIMEOUT = _env_seconds('DRUX_MCP_CALL_TIMEOUT', 60)
+    CALL_TIMEOUT = 60
 
     def __init__(self, server_name: str, config: Optional[Dict] = None):
         """
@@ -462,6 +464,10 @@ class McpClient:
         """
         self.server_name = server_name
         self._config = config
+        self.INIT_TIMEOUT = _env_seconds('DRUX_MCP_INIT_TIMEOUT',
+                                        float(type(self).INIT_TIMEOUT))
+        self.CALL_TIMEOUT = _env_seconds('DRUX_MCP_CALL_TIMEOUT',
+                                        float(type(self).CALL_TIMEOUT))
         self._cached_tools: Optional[List[Dict]] = None
         self._process: Optional[subprocess.Popen] = None
         self.spawn_count = 0        # 本次进程内拉起过多少个 server 进程（探针据此判"会话没分裂"）
