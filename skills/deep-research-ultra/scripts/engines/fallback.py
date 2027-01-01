@@ -239,6 +239,11 @@ _EGRESS_ALLOW = frozenset({
     # 只放行 API 主机，不放行 hasdata.com 全域；请求由显式 hasdata_scrape.py 触发，
     # 并在调用 _http_post 时关闭重定向，避免 x-api-key 被带往其他主机。
     'api.hasdata.com',
+    # v6.165.0：可选外部重型深研后端（Apodex / MiroMind Responses API）。
+    # 只放行两家官方 API 主机，不放行其官网/控制台全域；仅由显式 external_research.py
+    # 触发（不是搜索引擎，不进路由/--sources/--probe），调用时关闭重定向以避免
+    # Bearer 令牌被带往其他主机；输出一律是未核验线索，不绕过证据账本与校验门。
+    'api.apodex.ai', 'api.miromind.ai',
 })
 _EGRESS_LOCAL = {'localhost', '127.0.0.1', '::1'}
 
@@ -302,6 +307,7 @@ def _http_get(
     max_retries: int = 3,
     proxy: Optional[str] = None,
     impersonate: str = "chrome124",
+    allow_redirects: bool = True,
 ) -> Optional[bytes]:
     """
     带重试的 HTTP GET 请求（优先使用 curl_cffi 进行 TLS 指纹伪装）
@@ -313,6 +319,8 @@ def _http_get(
         max_retries: 最大重试次数
         proxy: HTTP 代理地址
         impersonate: curl_cffi TLS 指纹伪装目标（默认 chrome124）
+        allow_redirects: 是否跟随 3xx；携带 API key 的请求应设为 False，
+            防止凭据被重定向到其他主机（v6.165.0，与 _http_post 同口径）
 
     Returns:
         响应内容（bytes），失败返回 None
@@ -343,6 +351,7 @@ def _http_get(
                     timeout=timeout,
                     proxies={"http": proxy, "https": proxy} if proxy else None,
                     impersonate=impersonate,
+                    allow_redirects=allow_redirects,
                 )
                 if r.status_code == 200:
                     _clear_http_error()
@@ -374,11 +383,18 @@ def _http_get(
         _note_transport_degraded()  # curl_cffi 未安装，退回 urllib（说一次）
 
     # 降级到 urllib 实现（保留原有代码）
+    handlers = []
     if proxy:
-        proxy_handler = urllib.request.ProxyHandler({'http': proxy, 'https': proxy})
-        opener = urllib.request.build_opener(proxy_handler)
-    else:
-        opener = urllib.request.build_opener()
+        handlers.append(urllib.request.ProxyHandler({'http': proxy, 'https': proxy}))
+    if not allow_redirects:
+        class _RejectRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                raise urllib.error.HTTPError(
+                    req.full_url, code, 'redirect blocked for credentialed request',
+                    headers, fp,
+                )
+        handlers.append(_RejectRedirect())
+    opener = urllib.request.build_opener(*handlers)
 
     last_error = None
     for attempt in range(max_retries):
@@ -439,6 +455,7 @@ def _http_post(
         headers = {}
     headers.setdefault('User-Agent', DEFAULT_USER_AGENT)
     headers.setdefault('Accept', 'application/json, text/html, */*')
+    _clear_http_error()
     _deny = egress_denied_reason(url)
     if _deny:
         _note_http_error(_deny)
@@ -465,11 +482,14 @@ def _http_post(
                 if r.status_code in (200, 201):
                     return r.content
                 elif r.status_code == 429:
+                    _note_http_error("HTTP 429 rate limited")
                     time.sleep(2.0 * (2 ** attempt))
                 else:
+                    _note_http_error(f"HTTP {r.status_code}")
                     if attempt < max_retries - 1:
                         time.sleep(1.0 * (2 ** attempt))
-            except Exception:
+            except Exception as e:
+                _note_http_error(f'{type(e).__name__}: {e}')
                 if attempt < max_retries - 1:
                     time.sleep(1.0 * (2 ** attempt))
         return None
@@ -504,7 +524,12 @@ def _http_post(
                 if content_encoding == 'gzip':
                     return gzip.decompress(raw_data)
                 return raw_data
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ConnectionError):
+        except urllib.error.HTTPError as e:
+            _note_http_error(f'HTTP {e.code}')
+            if attempt < max_retries - 1:
+                time.sleep(1.0 * (2 ** attempt))
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            _note_http_error(f'{type(e).__name__}: {e}')
             if attempt < max_retries - 1:
                 time.sleep(1.0 * (2 ** attempt))
     return None

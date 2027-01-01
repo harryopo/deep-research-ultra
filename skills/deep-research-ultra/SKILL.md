@@ -747,6 +747,7 @@ MECE 问题树+6 状态机、CRAAP 五维评分、交叉验证、多信号反思
 ## 十四、命令速查
 
 基础检索/深度模式/各脚本子命令全集见 `references/cli-reference.md`；账本签名表（每轮照抄，不必再跑 --help）在 §14.3。
+- **可选外部重型深研后端（默认关闭，不是搜索引擎、不绕过证据门）**：`scripts/external_research.py` 的 `list/check/run/status/resume/cancel` 只做显式外部调用（Apodex / MiroMind Responses API），输出 `answer.md` 带未核验标记（`trust=unverified-lead`），只能当线索；配置与命令见 `references/cli-reference.md` 与 `docs/新用户密钥与配置清单.md` 3.2 节。
 ### 14.3 新增命令（子 Agent 并行 / 专家团 / 证据账本 / 校验）
 
 ```bash

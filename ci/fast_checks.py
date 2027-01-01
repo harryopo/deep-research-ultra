@@ -26,6 +26,7 @@ QUICK_TESTS = [
     "test_v6162_iteration_fixes.py",
     "test_v6163_body_e2e_fixes.py",
     "test_v6164_portability_and_install.py",
+    "test_v6165_external_research.py",
 ]
 
 

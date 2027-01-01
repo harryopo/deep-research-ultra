@@ -388,6 +388,17 @@ PROVENANCE = {
                   SCRIPTS / "probe.py",
                   SCRIPTS / "setup-engines.ps1",
                   SCRIPTS / "tests" / "test_v6191_paper_search_alignment.py"],
+    "v6.165.0": [
+        SCRIPTS.parent.parent.parent / "README.md",
+        SCRIPTS.parent.parent.parent / "ci" / "fast_checks.py",
+        SCRIPTS.parent.parent.parent / "docs" / "新用户密钥与配置清单.md",
+        SCRIPTS.parent.parent.parent / "docs" / "dev" / "2027-01-01-第七轮外部深研后端与证据门记录.md",
+        SCRIPTS.parent / "SKILL.md",
+        SCRIPTS.parent / "references" / "cli-reference.md",
+        SCRIPTS / "external_research.py",
+        SCRIPTS / "engines" / "fallback.py",
+        SCRIPTS / "tests" / "test_v6165_external_research.py",
+    ],
     "v6.164.0": [
         SCRIPTS.parent.parent.parent / "README.md",
         SCRIPTS.parent.parent.parent / "index.html",

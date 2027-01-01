@@ -5,6 +5,27 @@
 
 ---
 
+## v6.165.0 — 第七轮：可选外部重型深研后端（默认关闭 / 可恢复 / 不绕过证据门）
+
+基于 v6.164.0（`dcf24b3`）继续收尾；吸收 `apodex-deepresearch` 与 `miromind-skill` 的工程模式（后台提交 + 轮询 + 恢复/取消 + 产物落盘），不复制浏览器登录自动化或薄包装，不引入付费/重型本地模型依赖。实施记录见 `docs/dev/2027-01-01-第七轮外部深研后端与证据门记录.md`。
+
+- **新增 `scripts/external_research.py`（可选、默认关闭、不是搜索引擎）**：
+  - provider 注册表：`apodex`（默认 `https://api.apodex.ai/v1` / `apodex-1-0-deepresearch`；`APODEX_API_KEY`，可用 `APODEX_MODEL` / `APODEX_BASE_URL` 覆盖）与 `miromind`（默认 `https://api.miromind.ai/v1` / `mirothinker-1-7-deepresearch-mini`；`MIROMIND_API_KEY`，可用 `MIROMIND_MODEL` / `MIROMIND_BASE_URL` 覆盖）；接口地址、模型名与费用以平台当期为准，MiroMind 部分地区可能访问受限。
+  - 子命令：`list` / `check`（不触网）/ `run`（提交 `POST /responses`，`background=true` + `stream=false`；默认轮询，`--submit-only` 只提交）/ `status`（不触网）/ `resume`（续轮询同一 `response_id`，绝不重新提交）/ `cancel`（`POST /responses/:id/cancel`）。
+  - 会话产物：`meta.json` / `status.json` / `response.json` / `result.json`；完成时另写 `answer.md` / `reasoning.json` / `tool_calls.json`。轮询连续失败 5 次、远端 failed/cancelled、等待超时均返回非零；超时自动尝试取消但保留会话，可稍后 `resume --timeout` 继续。
+  - 安全与证据门边界：`meta/status/result` 不保存 API Key；请求只走 `engines.fallback` 公共传输层（TLS 指纹、出口白名单、`allow_redirects=False`）；出口白名单仅新增 `api.apodex.ai` 与 `api.miromind.ai`。`answer.md` 首行带 `<!-- drux:external-unverified provider=... response_id=... -->` 与警告；`result.json` 固定 `trust=unverified-lead`、`evidence_status=unverified-lead`、`evidence_gate_bypass=false`，并用 `ledger.scan_untrusted` 扫描 answer 记录 `untrusted_flags`。输出只是未核验线索，不接入路由 / `--sources` / `--probe` / 自动正文补全，不绕过证据账本与发布前校验门。
+- **传输层加固（`engines/fallback.py`）**：
+  - `_http_get` 新增 `allow_redirects`（默认 True 兼容旧调用；携带 Bearer 的外部请求传 False），urllib 降级路径同步实现拒绝重定向；`_http_post` 失败时正确记录 `LAST_HTTP_ERROR`（HTTP 状态码/异常）并在请求前清理旧错误，避免外部接口 401/402 被误报成无信息失败。
+- **文档与配置入口**：
+  - `SKILL.md` 在 §十四前新增 1 行外部后端边界与入口说明（849 → 850 行，仍 ≤850 上限）；`references/cli-reference.md` 新增可选外部后端章节（provider 表、申请/文档链接、命令、产物与证据门边界）；`README.md` 新增“可选外部重型深研后端（默认关闭）”小节；`docs/新用户密钥与配置清单.md` 更新到 v6.165.0 并新增 3.2 节（环境变量、获取入口、配置示例、自定义 `DRUX_EGRESS_ALLOW`、红线）。全部声明前置需自行安装/申请、不预装、未配置不影响常规调研。
+  - `ci/fast_checks.py` 将 `test_v6165_external_research.py` 纳入离线快检清单（10 个文件）；`preflight.py` 登记 v6.165.0 复算文件。
+- **回归与验证（实测）**：
+  - 新增 `scripts/tests/test_v6165_external_research.py`（10 项）：list/check 不触网且不打印密钥、run 提交+轮询+完成产物与未核验标记、注入特征记录 `untrusted_flags`、远端失败非零、submit-only→resume 不重新提交、缺 Key resume 不触网、超时取消并保留会话、cancel 状态更新、提交/轮询错误有界、出口白名单与配置校验、文档声明。
+  - 新测试与传输/出口/emoji/SKILL 瘦身/CLI 参考同步 6 个文件实测 **41 passed**；README/index 事实、可移植性、隐私路径、SKILL 纯净、边界钉点 7 个文件实测 **110 passed**；`ci/fast_checks.py`（ruff + 10 个离线回归文件）实测 **83 passed**、ruff `All checks passed!`。
+  - 测试计数经 `sync_test_counts.py --write` 同步为内核 2372 + 壳 50 = 全量 2422（229 个测试文件）；最终 `preflight.py` exit 0（58 个脚本 smoke、evals 机械判定 25/25、v6.165.0 复算文件齐全）；全量 `run_all_tests.py` 实测 **2,400 passed / 0 failed / 4 skipped**（内核 2,352 passed + 2 skipped；壳 48 passed + 2 skipped；日志在 `.research/test-failures/`）。
+
+---
+
 ## v6.164.0 — 第六轮：可移植性（相对路径/宿主无关）与所有前置依赖的下载安装方式
 
 基于 v6.163.0（`915f076`）继续收尾；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准。目标：这个 skill 不只适配某一台机器或某一个宿主，所有用户拿到仓库都能按文档自行安装并跑起来。实施记录见 `docs/dev/2027-01-01-第六轮可移植性与前置依赖安装方式记录.md`。

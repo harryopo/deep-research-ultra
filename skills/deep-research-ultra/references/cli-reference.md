@@ -126,6 +126,30 @@
 | `gen_cli_reference.py [--check]` | 重生成 / 核对本文件的参数总表 |
 | `skeleton.py <ledger_dir> [--audience agent\|human]` | 报告骨架；`human` 直出人读版草稿（v6.113） |
 | `verify_quotes.py --demote` | 引文对账与降级；v6.130 起 `『』/「」/“”` 三形态同口径 |
+| `external_research.py {list,check,run,status,resume,cancel}` | 可选外部重型深研后端（默认关闭；非搜索引擎，不绕过证据门） |
+
+### 可选外部重型深研后端（`external_research.py`，默认关闭）
+
+不是搜索引擎：不接入 `SearchEngine` 路由、`--sources`、`--probe` 或自动正文补全；只有显式调用才工作，未配置 API Key 时明确报缺配置，常规调研不受影响。前置需自行安装：Python 3.10+（https://www.python.org/downloads/）与 Python 依赖（`python -m pip install -r "${SKILL_DIR}/requirements.txt"`）；两家外部 API 账号与 Key 均为可选、不预装：
+
+| provider | API Key 环境变量 | 默认 Base URL / 模型 | 申请与接口文档 |
+| --- | --- | --- | --- |
+| `apodex` | `APODEX_API_KEY`（可用 `APODEX_MODEL` / `APODEX_BASE_URL` 覆盖） | `https://api.apodex.ai/v1` / `apodex-1-0-deepresearch` | 控制台 https://platform.apodex.ai/ ；Responses API 文档 https://platform.apodex.ai/docs/responses-api |
+| `miromind` | `MIROMIND_API_KEY`（可用 `MIROMIND_MODEL` / `MIROMIND_BASE_URL` 覆盖） | `https://api.miromind.ai/v1` / `mirothinker-1-7-deepresearch-mini` | 平台与文档 https://platform.miromind.ai/docs （部分地区可能访问受限） |
+
+费用/额度与模型名以平台当期为准；出口白名单默认只放行 `api.apodex.ai` 与 `api.miromind.ai`，自定义 `--base-url` 主机须在启动前用 `DRUX_EGRESS_ALLOW=<域名>` 声明；所有请求关闭重定向，Bearer 令牌只在内存请求头里使用。
+
+```bash
+python "${SKILL_DIR}/scripts/external_research.py" list
+python "${SKILL_DIR}/scripts/external_research.py" check apodex
+python "${SKILL_DIR}/scripts/external_research.py" run --provider apodex \
+    --question "..." --out .research/external/run1 --submit-only
+python "${SKILL_DIR}/scripts/external_research.py" status --session .research/external/run1
+python "${SKILL_DIR}/scripts/external_research.py" resume --session .research/external/run1 --timeout 1800
+python "${SKILL_DIR}/scripts/external_research.py" cancel --session .research/external/run1
+```
+
+产物在会话目录：`meta.json` / `status.json` / `response.json` / `result.json`，完成时另有 `answer.md` / `reasoning.json` / `tool_calls.json`；`meta/status/result` 不含 API Key。`answer.md` 首行带 `<!-- drux:external-unverified ... -->` 与警告，`result.json` 的 `trust=unverified-lead`、`evidence_gate_bypass=false`，并用 `ledger.scan_untrusted` 记录 `untrusted_flags`。**外部输出只是未核验线索，不得直接作为报告交付或独立证据引用；必须入账本并经 `claim_support.py` / `validate_report.py` 校验，不绕过证据门。** 超时/轮询失败会保留会话，可 `resume` 续轮询（不重新提交）；`cancel` 只发取消请求。
 
 ---
 
