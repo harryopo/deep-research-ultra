@@ -149,11 +149,11 @@ def main(argv=None):
     want = splice(doc, render())
     if a.check:
         if doc.strip() != want.strip():
-            bad = [l for l in want.splitlines() if l not in doc.splitlines()]
+            bad = [line for line in want.splitlines() if line not in doc.splitlines()]
             print("cli-reference.md 的参数总表已过期（%d 行不在文档里）。" % len(bad))
             print("重生成：python scripts/gen_cli_reference.py")
-            for l in bad[:6]:
-                print("  + " + l[:120])
+            for line in bad[:6]:
+                print("  + " + line[:120])
             return 1
         print("cli-reference.md 参数总表与 --help 一致 [OK]")
         return 0

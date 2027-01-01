@@ -64,30 +64,30 @@ PINS = "test_v688_boundary_pins.py"
 # **验证脚本存在的意义就在这里**：这三条如果没被它抓出来，
 # 就会一直被我当成"已钉住"或"缺口"。
 CLAIMED = [
-    ("score.py", 449, "compare", ""),   # years_ago <= 0
-    ("score.py", 451, "compare", ""),   # years_ago == 1
-    ("score.py", 447, "compare", ""),   # years_ago == 2
-    ("score.py", 449, "compare", ""),   # years_ago == 3
-    ("score.py", 451, "compare", ""),   # years_ago <= 5
-    ("score.py", 585, "not", ""),       # if not content（_score_accuracy）
-    ("score.py", 725, "const", "76"),   # total >= 75
-    ("score.py", 727, "const", "51"),   # total >= 50
-    ("score.py", 770, "compare", ""),   # min_score > 0
+    ("score.py", 447, "compare", ""),   # years_ago <= 0
+    ("score.py", 449, "compare", ""),   # years_ago == 1
+    ("score.py", 451, "compare", ""),   # years_ago == 2
+    ("score.py", 453, "compare", ""),   # years_ago == 3
+    ("score.py", 455, "compare", ""),   # years_ago <= 5
+    ("score.py", 589, "not", ""),       # if not content（_score_accuracy）
+    ("score.py", 729, "const", "76"),   # total >= 75
+    ("score.py", 731, "const", "51"),   # total >= 50
+    ("score.py", 774, "compare", ""),   # min_score > 0
     ("verify_quotes.py", 61, "const", ""),    # floor=2
     ("verify_quotes.py", 69, "boolop", ""),   # frag and frag not in out
     # v6.88 边界实跑后补的簇
-    ("score.py", 525, "const", "11"),   # 标题长度下界 10
-    ("score.py", 525, "const", "81"),   # 标题长度上界 80
+    ("score.py", 529, "const", "11"),   # 标题长度下界 10
+    ("score.py", 529, "const", "81"),   # 标题长度上界 80
     # [WARN] 426 曾被我错放进 EQUIVALENT，用「纯英文查询扫一遍没变化」下的结论。
     # 错的：英文查询在 L428 `if not re.search(CJK, query)` 就 return 了，
     # 压根到不了 L426。换成中文查询后，命中 1 个 2-gram 的输入
     # 原 False、变异后 True —— 它是真边界，改列 CLAIMED。
-    ("score.py", 471, "not", ""),       # if not query（_relevance_is_reliable）
-    ("score.py", 481, "compare", ""),   # coverage >= RELEVANCE_COVERAGE_FLOOR
-    ("score.py", 598, "const", "1001"),  # content_len > 1000
-    ("score.py", 594, "const", "501"),   # content_len > 500
-    ("score.py", 596, "const", "201"),   # content_len > 200
-    ("score.py", 598, "const", "51"),    # content_len > 50
+    ("score.py", 475, "not", ""),       # if not query（_relevance_is_reliable）
+    ("score.py", 485, "compare", ""),   # coverage >= RELEVANCE_COVERAGE_FLOOR
+    ("score.py", 596, "const", "1001"),  # content_len > 1000
+    ("score.py", 598, "const", "501"),   # content_len > 500
+    ("score.py", 600, "const", "201"),   # content_len > 200
+    ("score.py", 602, "const", "51"),    # content_len > 50
     # len 簇（v6.88 存活清单里的 8 条 len）—— 阈值两侧各退一格作对照
     ("verify_quotes.py", 75, "compare", ">"),    # len(f) >= min_len
     ("verify_quotes.py", 167, "compare", ">"),   # len(_fold(p)) >= 6
@@ -96,10 +96,10 @@ CLAIMED = [
     ("verify_quotes.py", 382, "compare", "<="),  # len(frag) < min_len
     ("verify_quotes.py", 391, "compare", ">="),  # len(frag) > max_len
     ("verify_quotes.py", 391, "compare", "in"),  # frag not in overlong
-    ("ledger.py", 156, "compare", ">="),         # len(parts) > 2
-    ("ledger.py", 156, "compare", "not in"),     # parts[-1] in _LANDING_VIEWS
-    ("ledger.py", 409, "compare", ">="),         # len(seg) > 1
-    ("ledger.py", 409, "compare", "not in"),     # seg[0] in (...)
+    ("ledger.py", 159, "compare", ">="),         # len(parts) > 2
+    ("ledger.py", 159, "compare", "not in"),     # parts[-1] in _LANDING_VIEWS
+    ("ledger.py", 413, "compare", ">="),         # len(seg) > 1
+    ("ledger.py", 413, "compare", "not in"),     # seg[0] in (...)
     # research.py filter_by_relevance 的四道门（嵌套门槛：外层不够数就整体放回）
     ("research.py", 420, "compare", "<"),        # min_relevance <= 0
     ("research.py", 427, "compare", ">"),        # _relevance(r) >= min_relevance
@@ -111,11 +111,11 @@ CLAIMED = [
     ("research.py", 2113, "compare", ">"),       # craap_score['total'] >= min_score
     ("research.py", 2950, "compare", ">="),      # len(content) > 500
     ("research.py", 2950, "const", "501"),       # content[:500]
-    ("ledger.py", 1259, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
-    ("ledger.py", 1259, "boolop", "and"),         # ... or ... -> and
-    ("ledger.py", 1819, "compare", ">="),        # len(val) > 1 -> >= 1
-    ("ledger.py", 1819, "const", "2"),           # len(val) > 1 -> > 2
-    ("ledger.py", 1819, "boolop", "or"),         # and -> or
+    ("ledger.py", 1264, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
+    ("ledger.py", 1264, "boolop", "and"),         # ... or ... -> and
+    ("ledger.py", 1824, "compare", ">="),        # len(val) > 1 -> >= 1
+    ("ledger.py", 1824, "const", "2"),           # len(val) > 1 -> > 2
+    ("ledger.py", 1824, "boolop", "or"),         # and -> or
     # validate_report.py：13 个边界一次没被跑过（v6.91 掐断在 67/87，
     # 掐掉的正是这个文件）。v6.92 加 --only 才第一次跑出 50.0%。
     # 未钉住的 7 条按类型：incl 4/5、thresh 2/3、len 1/2；guard 0/3。
@@ -142,8 +142,8 @@ CLAIMED = [
     ("research.py", 1948, "compare", "in"),   # name not in explicit_sources -> in
     ("research.py", 1989, "compare", "in"),   # 同上（降级链那份拷贝）
     ("research.py", 2361, "compare", "is"),   # ledger is not None -> is None
-    ("ledger.py", 646, "const", "3"),         # max_retries=2 -> 3
-    ("ledger.py", 1163, "boolop", "or"),      # type=='source' and claim_id -> or
+    ("ledger.py", 651, "const", "3"),         # max_retries=2 -> 3
+    ("ledger.py", 1308, "boolop", "or"),      # verify_primary: type=='source' and claim_id -> or
 ]
 
 # 等价变异：改了但行为不变，**不该**被任何测试抓到。
@@ -152,9 +152,9 @@ EQUIVALENT = [
     # 三个 `count > 0`：改成 `>= 0` 时，count 为 0 → min(30, 0*10) = 0
     # → `score -= 0`，**行为不变**。这三个是边界实跑里 `zero` 那一类
     # （33.3%）的全部存活者 —— 它们不是缺口，是等价变异。
-    ("score.py", 638, "compare", "", "`if commercial_count > 0:` → `>= 0`：`min(30, 0*10)`=0，加减 0 无效果。"),
-    ("score.py", 649, "compare", "", "`if educational_count > 0:` → `>= 0`：`min(15, 0*5)`=0，加减 0 无效果。"),
-    ("score.py", 659, "compare", "", "`if bias_count > 0:` → `>= 0`：`min(20, 0*10)`=0，加减 0 无效果。"),
+    ("score.py", 642, "compare", "", "`if commercial_count > 0:` → `>= 0`：`min(30, 0*10)`=0，加减 0 无效果。"),
+    ("score.py", 653, "compare", "", "`if educational_count > 0:` → `>= 0`：`min(15, 0*5)`=0，加减 0 无效果。"),
+    ("score.py", 663, "compare", "", "`if bias_count > 0:` → `>= 0`：`min(20, 0*10)`=0，加减 0 无效果。"),
     # **被同一 if/elif 链的前序分支遮蔽的常量** —— 静态可判定的那一类等价变异。
     # L491 `if 10 <= title_len <= 80` 已经把 title_len >= 10 全接走；
     # L493 `elif title_len < 10` 只在 title_len < 10 或 > 80 时被求值，
@@ -163,10 +163,10 @@ EQUIVALENT = [
     # 就是 'stackexchange.com' 本身，而它 `[:-16]` 仍是 ''，与 else 分支同值；
     # `sub` 之后只喂 `if site in ('', 'api', 'www'): return ''`，殊途同归。
     # 扫 27 个 host×path 组合实测零变化 —— 没有测试能钉它，也不该有。
-    ("ledger.py", 262, "compare", ">=",
+    ("ledger.py", 265, "compare", ">=",
      "`len(host) > len('stackexchange.com')` → `>=`：唯一能触发的是裸域名，"
      "而 `'stackexchange.com'[:-16] == ''` 与 else 分支同值，27 个输入实测零变化。"),
-    ("score.py", 527, "const", "11",
+    ("score.py", 531, "const", "11",
      "`elif title_len < 10` 的 10 被 L491 的 `10 <= title_len <= 80` 遮蔽 —— "
      "改成 11 后 401 个输入全部不变，**没有任何测试能钉它**。"),
     # `args.reflect_rounds > 0` → `>= 0`：会进分支，但 `range(1, 0+1)` 是空循环，
@@ -360,16 +360,16 @@ if __name__ == "__main__":
 # 会核对它**此刻仍然在那一行**。代码一改，这里就红，必须手动更新 ——
 # 也就是说「行号要跟着代码走」从纪律变成了机械门。
 PIN_ANCHORS = {
-    ('ledger.py', 156): 'while len(parts) > 2 and parts[-1].lower() in _LANDING_VIEWS:',
-    ('ledger.py', 262): "sub = host[:-len('.stackexchange.com')] if len(host) > len('stackexchange.com') else ''",
-    ('ledger.py', 409): "if seg[0] in ('blob', 'tree', 'raw', 'resolve') and len(seg) > 1:",
-    ('ledger.py', 646): 'raw = _http_get(url, timeout=45, max_retries=2)',
-    ('ledger.py', 1163): "if e.get('type') == 'source' and e.get('claim_id'):",
+    ('ledger.py', 159): 'while len(parts) > 2 and parts[-1].lower() in _LANDING_VIEWS:',
+    ('ledger.py', 265): "sub = host[:-len('.stackexchange.com')] if len(host) > len('stackexchange.com') else ''",
+    ('ledger.py', 413): "if seg[0] in ('blob', 'tree', 'raw', 'resolve') and len(seg) > 1:",
+    ('ledger.py', 651): 'raw = _http_get(url, timeout=45, max_retries=2)',
+    ('ledger.py', 1308): "if e.get('type') == 'source' and e.get('claim_id'):",
     ('verify_quotes.py', 167): 'parts = [p for p in _ELLIPSIS_RE.split(frag) if len(_fold(p)) >= 6]',
     ('verify_quotes.py', 382): 'if len(frag) < min_len and frag not in unchecked:',
     ('verify_quotes.py', 391): 'if len(frag) > max_len and frag not in overlong:',
-    ('ledger.py', 1259): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
-    ('ledger.py', 1819): "if len(val) > 1 and val.startswith('-'):",
+    ('ledger.py', 1264): 'if len(abody) < MIN_IDENTITY_BODY or len(tbody) < MIN_IDENTITY_BODY:',
+    ('ledger.py', 1824): "if len(val) > 1 and val.startswith('-'):",
     ('research.py', 420): 'if min_relevance <= 0:',
     ('research.py', 427): 'strong = [r for r in results if _relevance(r) >= min_relevance]',
     ('research.py', 437): 'needed = max(1, min(target_count, 5))',
@@ -389,26 +389,26 @@ PIN_ANCHORS = {
     ('research.py', 2346): 'if args.reflect_rounds > 0 and plan:',
     ('research.py', 2361): 'if ledger is not None:',
     ('research.py', 2950): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
-    ('score.py', 449): 'if years_ago <= 0:',
-    ('score.py', 451): 'elif years_ago == 1:',
-    ('score.py', 447): 'elif years_ago == 2:',
-    ('score.py', 449): 'elif years_ago == 3:',
-    ('score.py', 451): 'elif years_ago <= 5:',
-    ('score.py', 471): 'if not query:',
-    ('score.py', 481): 'return (hits / len(words)) >= CraapScorer.RELEVANCE_COVERAGE_FLOOR',
-    ('score.py', 525): 'if 10 <= title_len <= 80:',
-    ('score.py', 527): 'elif title_len < 10:',
-    ('score.py', 585): 'if not content:',
-    ('score.py', 598): 'if content_len > 1000:',
-    ('score.py', 594): 'elif content_len > 500:',
-    ('score.py', 596): 'elif content_len > 200:',
-    ('score.py', 598): 'elif content_len > 50:',
-    ('score.py', 638): 'if commercial_count > 0:',
-    ('score.py', 649): 'if educational_count > 0:',
-    ('score.py', 659): 'if bias_count > 0:',
-    ('score.py', 725): 'if total >= 75:',
-    ('score.py', 727): 'elif total >= 50:',
-    ('score.py', 770): 'if min_score > 0:',
+    ('score.py', 447): 'if years_ago <= 0:',
+    ('score.py', 449): 'elif years_ago == 1:',
+    ('score.py', 451): 'elif years_ago == 2:',
+    ('score.py', 453): 'elif years_ago == 3:',
+    ('score.py', 455): 'elif years_ago <= 5:',
+    ('score.py', 475): 'if not query:',
+    ('score.py', 485): 'return (hits / len(words)) >= CraapScorer.RELEVANCE_COVERAGE_FLOOR',
+    ('score.py', 529): 'if 10 <= title_len <= 80:',
+    ('score.py', 531): 'elif title_len < 10:',
+    ('score.py', 589): 'if not content:',
+    ('score.py', 596): 'if content_len > 1000:',
+    ('score.py', 598): 'elif content_len > 500:',
+    ('score.py', 600): 'elif content_len > 200:',
+    ('score.py', 602): 'elif content_len > 50:',
+    ('score.py', 642): 'if commercial_count > 0:',
+    ('score.py', 653): 'if educational_count > 0:',
+    ('score.py', 663): 'if bias_count > 0:',
+    ('score.py', 729): 'if total >= 75:',
+    ('score.py', 731): 'elif total >= 50:',
+    ('score.py', 774): 'if min_score > 0:',
     ('tier.py', 133): 'if len(parts) >= 3 and parts[-1] in composite and parts[-2] in composite:',
     ('tier.py', 135): 'if len(parts) >= 2:',
     ('tier.py', 250): "if args[0] == '--add-tier' and len(args) == 3:",

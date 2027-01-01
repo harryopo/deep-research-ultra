@@ -105,8 +105,8 @@ def cmd_check(session: str, report: str = '', extra=None) -> int:
         if tb in data:
             try:
                 text = data.decode('utf-8', errors='replace')
-                line_no = next(i for i, l in enumerate(text.splitlines(), 1)
-                               if token in l)
+                line_no = next(i for i, line in enumerate(text.splitlines(), 1)
+                               if token in line)
             except (UnicodeDecodeError, StopIteration):
                 line_no = 0
             hits.append(f'{p}:{line_no}')

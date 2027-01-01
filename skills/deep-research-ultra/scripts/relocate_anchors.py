@@ -67,7 +67,7 @@ def relocate(pf=DEFAULT_PF, dry_run=False, src_root=None):
             continue
         if f not in src_cache:
             src_cache[f] = (src_root / f).read_text(encoding='utf-8').splitlines()
-        hits = [i + 1 for i, l in enumerate(src_cache[f]) if fp in l]
+        hits = [i + 1 for i, line in enumerate(src_cache[f]) if fp in line]
         if not hits:
             misses.append((f, old, fp[:40]))
             continue

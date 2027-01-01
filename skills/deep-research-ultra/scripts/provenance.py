@@ -218,6 +218,26 @@ def root_key_of(url: str) -> str:
     return publisher_of(u)
 
 
+def _origin_who_plausible(who: str) -> bool:
+    """声明的出处是否像「发布者」，而不是被正则误吞的页面元数据字段。
+
+    实测政策页面头部常见 `信息来源： 信息提供日期：2026-09-16`：`来源：` 后面的值
+    为空，旧正则跨空白把下一个字段「信息提供日期：2026-09-16」当成出处，整页被
+    判成 syndicated，origin 角色丢失。看到日期/浏览等字段标签就拒收，宁可不补。
+    """
+    w = str(who or '').strip().strip('，。；;、')
+    if not w or w in ('无', '不详', '未知', '-', '—'):
+        return False
+    if re.match(
+            r'^(?:信息提供日期|信息发布日期|发布日期|发布时间|成文日期|更新日期|'
+            r'日期|时间|来源|作者|编辑|责任编辑|浏览次数|访问量|点击量)'
+            r'(?:\s*[:：]|$)', w):
+        return False
+    if re.search(r'(?:日期|时间)\s*[:：]\s*\d{4}', w):
+        return False
+    return True
+
+
 def declared_origin(text: str) -> str:
     """正文/标题里自报的派生出处。没有声明就返回 ''（不猜）。"""
     blob = str(text or '')
@@ -227,7 +247,7 @@ def declared_origin(text: str) -> str:
         m = pat.search(blob)
         if m:
             who = (m.group('who') or '').strip()
-            if who and who not in ('无', '不详', '未知', '-', '—'):
+            if _origin_who_plausible(who):
                 return who
     return ''
 

@@ -30,12 +30,15 @@ try:
     from tier import domain_tier, tier_label
 except ImportError:  # 独立运行/测试无 tier 时降级
     domain_tier = None  # type: ignore
-    tier_label = lambda t: str(t)  # type: ignore
+
+    def tier_label(t):
+        return str(t)  # type: ignore
 
 try:
     from similarity import effective_independent_count  # v6.4 转载指纹去重
 except ImportError:
-    effective_independent_count = lambda srcs, **kw: len(srcs)  # type: ignore
+    def effective_independent_count(srcs, **kw):
+        return len(srcs)  # type: ignore
 
 try:
     from guard import INJECTION_LOG, is_audit_trail, MARKERS, MARKERS_CN
@@ -340,7 +343,8 @@ def _same_id_val(kind: str, a, b) -> bool:
     if sa == sb:
         return True
     if kind == 'pmcid':
-        cut = lambda s: s[3:] if s.startswith('pmc') else s
+        def cut(s):
+            return s[3:] if s.startswith('pmc') else s
         return bool(cut(sa)) and cut(sa) == cut(sb)
     return False
 
@@ -433,7 +437,8 @@ def _same_url(a: str, b: str) -> bool:
     它必须与 _artifact_key 共用 _clean_url 口径——只有一边切控制字符时，
     「同一条 URL」与「同一制品」会各说一套，拒收理由互相打架。
     """
-    f = lambda s: re.sub(r'^https?://', '', _clean_url(s).lower()).rstrip('/')
+    def f(s):
+        return re.sub(r'^https?://', '', _clean_url(s).lower()).rstrip('/')
     return bool(f(a)) and f(a) == f(b)
 
 

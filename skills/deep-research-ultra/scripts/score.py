@@ -94,8 +94,12 @@ try:
     from tier import domain_tier, tier_label, tier_penalty
 except ImportError:
     domain_tier = None  # type: ignore
-    tier_label = lambda t: ''  # type: ignore
-    tier_penalty = lambda t: 0.0  # type: ignore
+
+    def tier_label(t):
+        return ''  # type: ignore
+
+    def tier_penalty(t):
+        return 0.0  # type: ignore
 
 
 # ===========================================================================

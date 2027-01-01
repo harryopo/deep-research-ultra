@@ -24,6 +24,7 @@ QUICK_TESTS = [
     "test_v6244_sogou_relative_and_vrwrap.py",
     "test_v6161_iteration_fixes.py",
     "test_v6162_iteration_fixes.py",
+    "test_v6163_body_e2e_fixes.py",
 ]
 
 

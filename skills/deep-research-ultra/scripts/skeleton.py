@@ -316,9 +316,9 @@ def build_skeleton(ledger_dir: str, title: str = '', merge_from: str = '',
         # 账本事实行按新账本刷新；旧声明/判定注释不搬——按新状态重新出
         method_text = re.sub(r'^账本事实：.*$', lambda _m: facts,
                              kept['method'], flags=re.M)
-        method_lines = [l for l in method_text.split('\n')
-                        if not l.strip().startswith('选型调研')
-                        and not l.strip().startswith('<!-- 选型调研')]
+        method_lines = [line for line in method_text.split('\n')
+                        if not line.strip().startswith('选型调研')
+                        and not line.strip().startswith('<!-- 选型调研')]
         lines += ['## 调研方法'] + method_lines
     else:
         lines += ['## 调研方法',

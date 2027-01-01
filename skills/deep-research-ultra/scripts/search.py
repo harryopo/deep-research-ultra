@@ -58,6 +58,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional, List, Dict
 
+from engines import fallback as _fb          # 唯一的 HTTP 出口：带 TLS 指纹、失败留状态码
+
 
 # ============================================================
 # 全局配置
@@ -163,9 +165,6 @@ def _cache_set(key: str, data: dict):
     data['_cached_at'] = datetime.now().isoformat()
     cache_file = CACHE_DIR / f"{key}.json"
     cache_file.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
-
-
-from engines import fallback as _fb          # 唯一的 HTTP 出口：带 TLS 指纹、失败留状态码
 
 
 def _http_get(url: str, headers: Optional[Dict] = None,

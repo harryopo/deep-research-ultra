@@ -242,8 +242,8 @@ def audit_conclusion_citations(report_md: str) -> Tuple[List[str], Dict[str, Any
     labels = {'conclusion': '结论与建议', 'summary': '执行摘要', 'bluf': '一页拍板'}
     for key, lines in buckets.items():
         # 去掉标题行残留、表格行、引用登记表行与空行，只量散文正文
-        body = ' '.join(l for l in lines
-                        if l.strip() and not l.lstrip().startswith(('|', '>')))
+        body = ' '.join(line for line in lines
+                        if line.strip() and not line.lstrip().startswith(('|', '>')))
         chars = len(re.sub(r'\s+', '', body))
         cites = len(_CITATION.findall(body))
         stats[f'{key}_chars'] = chars
@@ -314,24 +314,24 @@ def _section_missing(md: str, section: str, keywords: List[str]) -> bool:
     「实质正文」排除：空行、标题行、表格行、引用块、分隔线。
     只认这些的话，节等于没写——但标题还在，看着像"写了"。
     """
-    heading = ' '.join(l for l in md.splitlines() if re.match(r'^#{1,4}\s', l))
+    heading = ' '.join(line for line in md.splitlines() if re.match(r'^#{1,4}\s', line))
     low = heading.lower()
     if not any(kw.lower() in low for kw in keywords):
         return True
     body = _section_body(md, keywords)
     substantive = [
-        l for l in body.splitlines()
-        if l.strip()
-        and not re.match(r'^\s*\|', l)
-        and not re.match(r'^\s*[>#\-*]{1,2}\s*$', l)
+        line for line in body.splitlines()
+        if line.strip()
+        and not re.match(r'^\s*\|', line)
+        and not re.match(r'^\s*[>#\-*]{1,2}\s*$', line)
     ]
     if not substantive and section == '来源':
         # 来源章节的合法正文就是编号/URL 登记表；v6.162.0 实测 skeleton 产出后
         # 删掉骨架页脚就会被误判成空壳。只认带 URL 或引用编号的表格行，空表仍拦。
         substantive = [
-            l for l in body.splitlines()
-            if l.strip() and re.match(r'^\s*\|', l)
-            and ('http://' in l or 'https://' in l or re.search(r'\[\d+\]', l))
+            line for line in body.splitlines()
+            if line.strip() and re.match(r'^\s*\|', line)
+            and ('http://' in line or 'https://' in line or re.search(r'\[\d+\]', line))
         ]
     return not substantive
 
@@ -385,8 +385,8 @@ def validate_report(report_md: str,
             # 交一份空壳报告比缺章节更隐蔽（它看起来结构完整）。
             has_heading = any(
                 kw.lower() in ' '.join(
-                    l for l in report_md.splitlines()
-                    if re.match(r'^#{1,4}\s', l)).lower() for kw in kws)
+                    line for line in report_md.splitlines()
+                    if re.match(r'^#{1,4}\s', line)).lower() for kw in kws)
             if has_heading:
                 report.issues.append(
                     f'「{section}」章节是空的：标题在、下面没有任何正文——'

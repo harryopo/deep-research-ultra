@@ -130,7 +130,7 @@ def reconcile_skips(stdout: str, claimed: int) -> tuple[list[str], list[str]]:
         parts = body.split(": ", 1)
         reasons.extend([parts[1].strip() if len(parts) > 1 else ""] * n)
 
-    summary = [l for l in stdout.splitlines() if "passed" in l and "skipped" in l]
+    summary = [line for line in stdout.splitlines() if "passed" in line and "skipped" in line]
     m = re.search(r"(\d+) skipped", summary[-1]) if summary else None
     from_summary = int(m.group(1)) if m else -1
     if from_summary == -1 and claimed == 0:
@@ -166,9 +166,9 @@ def kernel_skips_from_lines(lines) -> int:
     判「两处来源不一致」，包内其实全绿（8 条 skip 逐条对得上环境守卫）。
     内核 0 skip → 0（摘要行里没有 "skipped"）；找不到内核行 → -1（走不一致报红）。
     """
-    for l in lines:
-        if '内核' in l:
-            m = re.search(r'(\d+) skipped', l)
+    for line in lines:
+        if '内核' in line:
+            m = re.search(r'(\d+) skipped', line)
             return int(m.group(1)) if m else 0
     return -1
 
@@ -185,8 +185,8 @@ def build(version: str, dry_run: bool = False) -> int:
         print("  [NOTE] 这里不是 git 检出，打不了包（git archive 需要 HEAD）")
         return 1
     _, dirty, _ = _git("status", "--porcelain")
-    tracked_dirty = [l for l in dirty.splitlines()
-                     if l.strip() and not l.startswith("??")]
+    tracked_dirty = [line for line in dirty.splitlines()
+                     if line.strip() and not line.startswith("??")]
     print("  HEAD       %s" % head[:12])
     print("  已跟踪改动 %s" % ("无 —— 包内容等于提交内容"
                             if not tracked_dirty else tracked_dirty))
@@ -253,7 +253,7 @@ def build(version: str, dry_run: bool = False) -> int:
              if not missing_marks else "缺：%s" % missing_marks))
 
     md = blobs[PREFIX + "skills/deep-research-ultra/SKILL.md"].decode("utf-8", "replace")
-    tv = [l.strip() for l in md.splitlines()[:12] if l.strip().startswith("version:")]
+    tv = [line.strip() for line in md.splitlines()[:12] if line.strip().startswith("version:")]
     sk_ver = tv[0].split(":", 1)[1].strip() if tv else "?"
     print("\n【版本】包内 SKILL.md 声明 %s（它是 README/index.html 的单源）" % sk_ver)
 
@@ -296,13 +296,13 @@ def build(version: str, dry_run: bool = False) -> int:
             r = subprocess.run(args, cwd=str(cwd), capture_output=True, text=True,
                                encoding="utf-8", errors="replace",
                                timeout=timeout, env=env)
-            lines = [l.strip() for l in (r.stdout or "").splitlines() if l.strip()]
+            lines = [line.strip() for line in (r.stdout or "").splitlines() if line.strip()]
             print("  %-28s exit=%d" % (label, r.returncode))
-            for l in lines[-3:]:
-                print("      " + l[:94])
+            for line in lines[-3:]:
+                print("      " + line[:94])
             if r.returncode != 0 and r.stderr:
-                for l in r.stderr.strip().splitlines()[-2:]:
-                    print("      ! " + l.strip()[:94])
+                for line in r.stderr.strip().splitlines()[-2:]:
+                    print("      ! " + line.strip()[:94])
             return r.returncode == 0, lines
 
         ok, lines = step("run_all_tests.py",
@@ -365,16 +365,16 @@ def build(version: str, dry_run: bool = False) -> int:
                                 cwd=str(installed), capture_output=True, text=True,
                                 encoding="utf-8", errors="replace",
                                 env=env, timeout=900)
-            last = [l.strip() for l in (rr.stdout or "").splitlines()
-                    if l.strip()][-1:]
+            last = [line.strip() for line in (rr.stdout or "").splitlines()
+                    if line.strip()][-1:]
             print("      %-22s exit=%d  %s" % (label, rr.returncode,
                                               (last[0] if last else "")[:60]))
             results.append(("安装布局 " + label, rr.returncode == 0))
             if rr.returncode != 0:
-                tail = [l.strip() for l in (rr.stdout or "").splitlines()
-                        if "FAIL" in l]
-                for l in tail[:3]:
-                    print("        ! " + l[:92])
+                tail = [line.strip() for line in (rr.stdout or "").splitlines()
+                        if "FAIL" in line]
+                for line in tail[:3]:
+                    print("        ! " + line[:92])
     finally:
         shutil.rmtree(pkg, ignore_errors=True)
 

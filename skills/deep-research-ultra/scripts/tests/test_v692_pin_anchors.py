@@ -141,3 +141,27 @@ def test_anchors_are_actually_distinctive_enough():
     assert not problems, (
         "这些锚点在本文件里指向多行，无法唯一定位：\n  "
         + "\n  ".join(problems))
+
+
+def test_pin_anchor_table_has_no_duplicate_keys():
+    """PIN_ANCHORS 是 dict，字面量里的重复键会被静默覆盖。
+
+    v6.163.0 行号重定位时实测踩到：同一 `('score.py', 598)` 出现两次，
+    后写的键覆盖前一条，锚点测试只检查了存活的那一条，另一条错误行号
+    被隐藏起来。重复键必须作为表结构错误直接报红。
+    """
+    import ast
+
+    src = (S / "tests" / "verify_boundary_pins.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    table = None
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                and getattr(node.targets[0], "id", "") == "PIN_ANCHORS"
+                and isinstance(node.value, ast.Dict)):
+            table = node.value
+            break
+    assert table is not None, "找不到 PIN_ANCHORS 字典字面量"
+    keys = [ast.literal_eval(k) for k in table.keys]
+    dupes = sorted({k for k in keys if keys.count(k) > 1})
+    assert not dupes, f"PIN_ANCHORS 有重复键（会被 dict 静默覆盖）：{dupes}"

@@ -89,7 +89,7 @@ def _last_line(text: str, fallback: str = "") -> str:
     真的一行都没有才用 fallback，绝不让门因为想打印失败原因而自己失败。
     """
     for src in (text, ""):
-        lines = [l.strip() for l in (src or "").splitlines() if l.strip()]
+        lines = [line.strip() for line in (src or "").splitlines() if line.strip()]
         if lines:
             return lines[-1][:70]
     return fallback
@@ -388,6 +388,24 @@ PROVENANCE = {
                   SCRIPTS / "probe.py",
                   SCRIPTS / "setup-engines.ps1",
                   SCRIPTS / "tests" / "test_v6191_paper_search_alignment.py"],
+    "v6.163.0": [
+        SCRIPTS.parent.parent.parent / "ruff.toml",
+        SCRIPTS.parent.parent.parent / "ci" / "fast_checks.py",
+        SCRIPTS.parent.parent.parent / "tests" / "test_plugin_shell.py",
+        SCRIPTS / "provenance.py",
+        SCRIPTS / "ledger.py",
+        SCRIPTS / "score.py",
+        SCRIPTS / "search.py",
+        SCRIPTS / "canary.py",
+        SCRIPTS / "gen_cli_reference.py",
+        SCRIPTS / "package_release.py",
+        SCRIPTS / "relocate_anchors.py",
+        SCRIPTS / "research.py",
+        SCRIPTS / "skeleton.py",
+        SCRIPTS / "validate_report.py",
+        SCRIPTS / "tests" / "test_v6163_body_e2e_fixes.py",
+        SCRIPTS / "tests" / "verify_boundary_pins.py",
+    ],
     "v6.162.0": [
         SCRIPTS.parent.parent.parent / "ruff.toml",
         SCRIPTS.parent.parent.parent / "ci" / "fast_checks.py",

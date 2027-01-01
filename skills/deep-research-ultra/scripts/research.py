@@ -381,11 +381,11 @@ def cmd_list(registry):
     # 注意别用 summary['by_layer']：它是按 available 分的，而 available 走实时探测
     # （本机 MCP 未连 → L1 反而只剩 6，比"就绪"还少），拿来当"全量"是第三个口径。
     all_engines = registry.get_all()
-    all_layers = {l: sum(1 for e in all_engines if e.get_layer() == l)
-                  for l in (1, 2, 3, 4)}
+    all_layers = {layer: sum(1 for e in all_engines if e.get_layer() == layer)
+                  for layer in (1, 2, 3, 4)}
     layers = summary['configured_by_layer']
     def _fmt(d):
-        return '  '.join(f"L{l}: {d.get(l, 0)}" for l in (1, 2, 3, 4))
+        return '  '.join(f"L{layer}: {d.get(layer, 0)}" for layer in (1, 2, 3, 4))
     print(f"  全量分层      {_fmt(all_layers)}")
     print(f"  配置就绪分层  {_fmt(layers)}")
     print()
@@ -1166,7 +1166,7 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
     items = leaf_items(plan)
     leaves = [{'leaf_id': f'L{i + 1}', 'question': it.get('question', '')}
               for i, it in enumerate(items)]
-    leaf_questions = {l['leaf_id']: l['question'] for l in leaves}
+    leaf_questions = {leaf['leaf_id']: leaf['question'] for leaf in leaves}
     engines_by_name = {e.get_name(): e for e in chain}
     engines = [e.get_name() for e in chain]
 

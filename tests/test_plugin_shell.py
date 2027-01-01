@@ -1,5 +1,6 @@
 """计划 A 探针：本地 Python 能否作为 stdio MCP server 被真握手。"""
 import importlib.util
+import json
 import os
 import sys
 from pathlib import Path
@@ -96,9 +97,6 @@ def test_cjk_argument_round_trips():
         assert probe in text, f'{damaged}：收到 {text!r} / {getattr(s, "error", "")}'
         back = json.loads(text)
         assert back['ok'] is False and back['hint'], f'不存在的 session 却回了成功形状：{back}'
-
-
-import json
 
 
 def test_plugin_shell_files_exist():

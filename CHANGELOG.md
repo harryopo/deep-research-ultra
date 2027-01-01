@@ -5,6 +5,24 @@
 
 ---
 
+## v6.163.0 — 第五轮：正文级 e2e（一手正文 + 逐字 span）+ ruff 规则扩展与锚点修复
+
+基于 v6.162.0（`b180b43`）继续收尾；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第五轮正文级e2e与收尾记录.md`。
+
+- **正文级 e2e（0 限额/付费调用）**：
+  - 针对深圳市专精特新中小企业申报与奖补主题，通过 `body_fetch.fetch_document` 抓取两份 `.gov.cn` 一手页面正文（申报通知与区政策说明），保存到 `.research/v6163-body-e2e/raw/`；未调用 Tavily、Firecrawl、元宝、HasData 或任何付费接口。
+  - 用 `add-support --raw-file` 为两条 `policy_rule` claim 登记 source→quote→span，实测 `quote_verified=true`（span 与冻结文本指纹落盘）；`validate_report.py --raw --stamp` 通过，`weak_verified_claims=0`、`quote_misses=0`、`quote_checked=2`，盖戳后 `--verify-stamp --ledger` 返回戳有效；报告为本地非官方演练，不计官方分数。
+  - 演练暴露并修复 **页面元数据被误判为转载出处**（`provenance.py`）：`信息来源： 信息提供日期：2026-09-16` 的空来源字段被旧正则跨空白吞成 `declared_origin`，会把 `.gov.cn` 一手页判为 `syndicated`、丢失 `origin` 角色；新增出处可信性校验（拒收日期/浏览等字段标签），保留真实的“来源：/转载自”声明。
+- **代码质量（ruff 规则扩展）**：
+  - `ruff.toml` 在 v6.162.0 基础上纳入 `E731/E741/E402`；产品 scripts 与根 `tests/test_plugin_shell.py` 清理对应告警（lambda 改 def、歧义变量 `l` 改语义名、导入位置上移），`scripts/tests` 与 `evals` 的历史夹具继续保留 per-file 忽略；`ruff 0.17.8` 全仓 `All checks passed!`。
+  - `ci/fast_checks.py` 将 `test_v6163_body_e2e_fixes.py` 纳入离线清单（8 个文件）；本地快检 ruff 通过 + **66 passed**。
+  - 修复锚点维护中暴露的重复键问题：`PIN_ANCHORS` 的 `score.py` 时效/内容长度条目互相覆盖且部分行号漂移；补 `test_pin_anchor_table_has_no_duplicate_keys` 回归并把 `CLAIMED`/`PIN_ANCHORS` 行号核准；`test_v692_pin_anchors.py` + `test_v688_boundary_pins.py` 全过；独立全量变异脚本 `verify_boundary_pins.py` 实测 **钉住 61/61 个边界、9 个等价变异符合预期、真实工作区未改动**（日志 `.research/v6163/verify_boundary_pins.log`）。
+- **工程化评估结论**：本机无 mypy/pyright/ruff 自带包；脚本型 skill 不引入依赖 lock（避免 `requirements.txt` 可选依赖与宿主 mcp 版本互相锁死），继续用 ruff 0.17.8 pin + 本地/CI 离线快检；GitHub Actions 仍因未 push 无法远端触发，本地等价脚本已验证。
+- **测试与计数**：新增 `tests/test_v6163_body_e2e_fixes.py`（6 项，覆盖 declared_origin 误判、正文 support span、primary 通过发布门、短引文未命中与 CI/ruff 配置一致）；`sync_test_counts.py --write` 同步为内核 2355 + 壳 50 = 全量 2405（227 个测试文件）；`preflight.py` 通过；全量 `run_all_tests.py` 实测 **2,383 passed / 0 failed / 4 skipped**（内核 2,335 passed + 2 skipped + 18 条 slow 未跑；壳 48 passed + 2 skipped）。
+- **新增/修改文件**：`provenance.py`、`ledger.py`、`score.py`、`search.py`、`canary.py`、`gen_cli_reference.py`、`package_release.py`、`relocate_anchors.py`、`research.py`、`skeleton.py`、`validate_report.py`、`ruff.toml`、`ci/fast_checks.py`、`tests/test_plugin_shell.py`、`tests/test_v6163_body_e2e_fixes.py`、`tests/test_v692_pin_anchors.py`、`tests/verify_boundary_pins.py`。
+
+---
+
 ## v6.162.0 — 第四轮：真实 e2e 质量验证 + ruff 分批清理 + 受控 arXiv 单次探针 + 计划确认复核
 
 基于 v6.161.0（`9487773`）继续一轮可验证迭代；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第四轮真实e2e与质量收尾记录.md`。
