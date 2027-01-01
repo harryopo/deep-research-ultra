@@ -272,60 +272,106 @@ def _core_digits(num: str) -> str:
     return re.sub(r'[^\d.]', '', num).rstrip('.')
 
 
-def check(md: str, claims: Dict[str, Dict],
-          reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
-    """返回 (检查过的数字数, 无支撑清单)。"""
+def _audit_cited_lines(items: List[Tuple[str, str]],
+                       claims: Dict[str, Dict],
+                       reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
+    """对 (section, line) 序列做带引用句子的数字/定性对照。"""
     checked = 0
     unsup: List[Dict[str, Any]] = []
-    for head, body in _handwritten_sections(md):
-        for lineno, line in enumerate(body.splitlines(), 1):
-            stripped = line.strip()
-            if not stripped or stripped.startswith('|') or '【待写】' in stripped:
+    for head, line in items:
+        stripped = line.strip()
+        if not stripped or stripped.startswith('|') or '【待写】' in stripped:
+            continue
+        cited = re.findall(r'\[(\d+)\]', stripped)
+        if not cited:
+            continue          # 没引用不是本工具的职责（校验门那条已经拦）
+        nums = _numbers(stripped)
+        # v6.73：以前"这行没数字"就直接下一行，所以定性断言（"所有场景都优于
+        # 基线"）整段无人看管。现在数字与定性两条都走，但**仍要挂引用**——
+        # 没有对照对象的句子判不了忠实度。
+        if not nums and not (_has_universal(stripped) or _polar_hits(stripped)):
+            continue
+        pool_parts = []
+        for n in cited:
+            cid = reg.get(n)
+            if cid and cid in claims:
+                pool_parts.append(str(claims[cid].get('text', '')))
+        pool = ' '.join(pool_parts)
+        pool_flat = pool.replace(',', '').replace('，', '')
+        for num in nums:
+            checked += 1
+            core = _core_digits(num)
+            if not core:
                 continue
-            cited = re.findall(r'\[(\d+)\]', stripped)
-            if not cited:
-                continue          # 没引用不是本工具的职责（校验门那条已经拦）
-            nums = _numbers(stripped)
-            # v6.73：以前"这行没数字"就直接下一行，所以定性断言（"所有场景都优于
-            # 基线"）整段无人看管。现在数字与定性两条都走，但**仍要挂引用**——
-            # 没有对照对象的句子判不了忠实度。
-            if not nums and not (_has_universal(stripped) or _polar_hits(stripped)):
-                continue
-            pool_parts = []
-            for n in cited:
-                cid = reg.get(n)
-                if cid and cid in claims:
-                    pool_parts.append(str(claims[cid].get('text', '')))
-            pool = ' '.join(pool_parts)
-            pool_flat = pool.replace(',', '').replace('，', '')
-            for num in nums:
-                checked += 1
-                core = _core_digits(num)
-                if not core:
-                    continue
-                if core not in pool_flat:
-                    unsup.append({
-                        'section': head,
-                        'number': num,
-                        'citations': cited,
-                        'line': stripped[:90],
-                        'claim_texts': [str(claims[reg[n]].get('text', ''))[:60]
-                                        for n in cited if n in reg],
-                    })
+            if core not in pool_flat:
+                unsup.append({
+                    'section': head,
+                    'number': num,
+                    'citations': cited,
+                    'line': stripped[:90],
+                    'claim_texts': [str(claims[reg[n]].get('text', ''))[:60]
+                                    for n in cited if n in reg],
+                })
 
-            # v6.73：定性检查在数字循环之外，一个句子可能两类问题都有
-            if pool:
-                for r in qualitative_risks(stripped, pool):
-                    unsup.append({
-                        'section': head,
-                        'number': f"[定性] {r['detail']}",
-                        'kind': r['kind'],          # main() 靠它分流措辞
-                        'citations': cited,
-                        'line': stripped[:90],
-                        'claim_texts': [str(claims[reg[n]].get('text', ''))[:60]
-                                        for n in cited if n in reg],
-                    })
+        # v6.73：定性检查在数字循环之外，一个句子可能两类问题都有
+        if pool:
+            for r in qualitative_risks(stripped, pool):
+                unsup.append({
+                    'section': head,
+                    'number': f"[定性] {r['detail']}",
+                    'kind': r['kind'],          # main() 靠它分流措辞
+                    'citations': cited,
+                    'line': stripped[:90],
+                    'claim_texts': [str(claims[reg[n]].get('text', ''))[:60]
+                                    for n in cited if n in reg],
+                })
     return checked, unsup
+
+
+def check(md: str, claims: Dict[str, Dict],
+          reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
+    """返回 (检查过的数字数, 无支撑清单)。只看作者手写段（默认口径）。"""
+    items = [(head, line) for head, body in _handwritten_sections(md)
+             for line in body.splitlines()]
+    return _audit_cited_lines(items, claims, reg)
+
+
+def _body_prose_lines(md: str) -> List[Tuple[str, str]]:
+    """全部正文散文行 (section 标题, line)；跳过标题/表格/代码/引用区/来源区。
+
+    用于 v6.166 的全正文自查：作者不只在不同章节的手写段里写判断，
+    方法论、对比、建议等章节的散文中也可能出现带引用的越界数字/定性词。
+    """
+    out: List[Tuple[str, str]] = []
+    current = '正文'
+    in_fence = False
+    for raw in md.splitlines():
+        s = raw.strip()
+        if s.startswith('```'):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if s.startswith('#'):
+            title = re.sub(r'^#+\s*', '', s).strip()
+            if re.match(r'^(来源|参考文献|引用清单|参考)', title):
+                current = '来源'
+            else:
+                current = title or '正文'
+            continue
+        if current == '来源' or not s or s.startswith('|') or s.startswith('>'):
+            continue
+        out.append((current, raw))
+    return out
+
+
+def check_body(md: str, claims: Dict[str, Dict],
+               reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
+    """全正文口径自查：与 check 同一套数字/定性规则，覆盖所有正文散文行。
+
+    仍只判“带引用”的句子（没挂引用无法确定对照对象）；提示，不是门。
+    """
+    return _audit_cited_lines(_body_prose_lines(md), claims, reg)
 
 
 def main(argv: Optional[List[str]] = None) -> int:

@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -68,8 +69,330 @@ def _claim_diagnostics(report_path: Optional[str], ledger_dir: str) -> Dict[str,
     return {'checked': True, 'numbers_checked': checked, 'findings': findings}
 
 
+_UNCITED_NUM_RE = re.compile(
+    r'\d+(?:\.\d+)?[ \t]*(?:%|％|倍|万元|亿元|美元|元|万|亿|人|家|项|次|天|'
+    r'小时|分钟|秒|毫秒|公里|km|kg|GB|MB|TB|ms)'
+)
+_REF_HEADS = re.compile(r'^(来源|参考文献|引用清单|参考)')
+# 报告对自身过程的描述（账本统计、口径、自检）里的数字不是事实论据，不查无引用。
+_META_HEADS = re.compile(r'(调研方法|方法论|方法|口径|审计|自检|质量|局限|附录)')
+
+
+def _duplicate_paragraphs(md: str) -> List[Dict[str, Any]]:
+    """正文里重复出现的段落（规范化空白后完全相同、长度 >= 40 字）。
+
+    跳过来源区、标题、表格与待写占位。重复段落不是事实错误，但会拉低
+    可读性评分，而且经常是复制粘贴造成的前后口径漂移入口。
+    """
+    blocks: List[str] = []
+    buf: List[str] = []
+    in_fence = False
+    skip_section = False
+
+    def flush() -> None:
+        nonlocal buf
+        if not buf:
+            return
+        text = re.sub(r'\s+', ' ', ' '.join(buf)).strip()
+        buf = []
+        if len(re.sub(r'\s+', '', text)) >= 40:
+            blocks.append(text)
+
+    for raw in md.splitlines():
+        s = raw.strip()
+        if s.startswith('```'):
+            flush()
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if s.startswith('#'):
+            flush()
+            skip_section = bool(_REF_HEADS.match(re.sub(r'^#+\s*', '', s)))
+            continue
+        if skip_section:
+            continue
+        if not s:
+            flush()
+            continue
+        if s.startswith('|') or '【待写】' in s:
+            flush()
+            continue
+        buf.append(s)
+    flush()
+    seen = set()
+    dups: List[Dict[str, Any]] = []
+    for text in blocks:
+        key = re.sub(r'\s+', '', text)
+        if key in seen:
+            dups.append({'text': text[:100]})
+        else:
+            seen.add(key)
+    return dups
+
+
+def _uncited_quantitative(md: str) -> List[Dict[str, Any]]:
+    """正文里带量化数字却没有 [N] 的散文行（提示，不是门）。
+
+    `validate_report` 的数字核对只覆盖“已经挂了引用”的行；没挂引用的数字行
+    它刻意不判（因为设计/方法描述里也可能出现数字）。但结论性段落里的
+    百分比/金额/数量不挂引用，是事实核查最容易漏掉的一类。
+    """
+    import claim_support
+    out: List[Dict[str, Any]] = []
+    for section, raw in claim_support._body_prose_lines(md):
+        s = raw.strip()
+        if not s or '【待写】' in s:
+            continue
+        if _META_HEADS.search(section or ''):
+            continue
+        if re.search(r'\[\d+\]', s):
+            continue
+        if re.search(r'[〔（(]\s*推算', s):
+            continue
+        scan = re.sub(r'https?://\S+', ' ', s)
+        scan = re.sub(r'^\s*\d+\s*[.、)）]\s*', ' ', scan)
+        nums = [m.group(0).strip() for m in _UNCITED_NUM_RE.finditer(scan)]
+        if nums:
+            out.append({'section': section, 'numbers': nums, 'line': s[:100]})
+    return out
+
+
+def _cited_claim_ids(md: str, url_to_claims: Dict[str, List[str]]) -> List[str]:
+    """报告正文实际引用的 claim id（只看正文出现过的 [N]，不看整张登记表）。"""
+    idx = max(md.find('## 来源'), md.find('## 参考资料'))
+    body = md[:idx] if idx >= 0 else md
+    tail = md[idx:] if idx >= 0 else ''
+    by_num: Dict[str, List[str]] = {}
+    for m in re.finditer(r'\[(\d+)\][^\n\[]*?(https?://[^\s|)\]]+)', tail):
+        url = m.group(2).rstrip('.,')
+        ids = url_to_claims.get(url, [])
+        if ids:
+            by_num.setdefault(m.group(1), [])
+            for cid in ids:
+                if cid not in by_num[m.group(1)]:
+                    by_num[m.group(1)].append(cid)
+    nums = re.findall(r'\[(\d+)\]', body)
+    ids: List[str] = []
+    for n in nums:
+        for cid in by_num.get(n, []):
+            if cid not in ids:
+                ids.append(cid)
+    return ids
+
+
+def _leaf_dimension(question: str) -> str:
+    q = str(question or '').strip()
+    for sep in (' — ', ' - '):
+        if sep in q:
+            return q.rsplit(sep, 1)[-1].strip()
+    return ''
+
+
+def plan_coverage(plan_path: str, claims_list: List[Dict[str, Any]],
+                  cited_ids: List[str]) -> Dict[str, Any]:
+    """按计划叶子问题核对账本与报告的覆盖情况（v6.166.0）。
+
+    映射顺序：先认 claim 的 `leaf_id`（真实叶子 id 或顺序别名 L1/L2…）；
+    若一条都对不上且账本有 claim，再退回按 `topic` 与叶子维度/问题精确匹配。
+    两者都无结果 → mapping='none'，状态一律 unknown，不猜。
+    """
+    if not plan_path:
+        return {'available': False, 'reason': '未提供 --plan'}
+    try:
+        from plan import ResearchPlan
+        plan = ResearchPlan.load(plan_path)
+    except Exception as exc:
+        return {'available': False,
+                'error': f'计划读取失败: {type(exc).__name__}: {exc}'}
+    leaves = plan.get_leaf_questions()
+    if not leaves:
+        return {'available': True, 'mapping': 'none', 'rows': [],
+                'summary': {'total': 0, 'covered': 0, 'evidence_uncited': 0,
+                            'unverified_only': 0, 'no_evidence': 0, 'unknown': 0}}
+    id_map: Dict[str, int] = {}
+    topic_map: Dict[str, int] = {}
+    for i, leaf in enumerate(leaves):
+        id_map[str(leaf.id)] = i
+        id_map[f'L{i + 1}'] = i
+        id_map[f'l{i + 1}'] = i
+        candidates = [str(leaf.question or '').strip()]
+        dim = _leaf_dimension(leaf.question)
+        if dim:
+            candidates.append(dim)
+        for cand in candidates:
+            if cand:
+                topic_map.setdefault(cand, i)
+    cited_set = set(cited_ids)
+    assigned: Dict[int, List[Dict[str, Any]]] = {i: [] for i in range(len(leaves))}
+    used_id = 0
+    used_topic = 0
+    for c in claims_list:
+        lid = str(c.get('leaf_id') or '').strip()
+        idx = id_map.get(lid)
+        how = ''
+        if idx is not None:
+            used_id += 1
+            how = 'leaf_id'
+        else:
+            topic = str(c.get('topic') or '').strip()
+            idx = topic_map.get(topic)
+            if idx is not None:
+                used_topic += 1
+                how = 'topic'
+        if idx is not None:
+            item = dict(c)
+            item['_mapping'] = how
+            assigned[idx].append(item)
+    if not claims_list:
+        mapping = 'empty'
+    elif used_id:
+        mapping = 'leaf_id'
+    elif used_topic:
+        mapping = 'topic'
+    else:
+        mapping = 'none'
+    rows: List[Dict[str, Any]] = []
+    summary = {'total': len(leaves), 'covered': 0, 'evidence_uncited': 0,
+               'unverified_only': 0, 'no_evidence': 0, 'unknown': 0}
+    for i, leaf in enumerate(leaves):
+        matched = assigned[i]
+        verified = [c for c in matched
+                    if str(c.get('status') or '').lower() == 'verified']
+        cited_ver = [c for c in verified
+                     if str(c.get('id') or '') in cited_set]
+        if mapping in ('none',):
+            state = 'unknown'
+        elif cited_ver:
+            state = 'covered'
+        elif verified:
+            state = 'evidence_uncited'
+        elif matched:
+            state = 'unverified_only'
+        else:
+            state = 'no_evidence'
+        summary[state] = summary.get(state, 0) + 1
+        rows.append({
+            'label': f'L{i + 1}',
+            'leaf_id': str(leaf.id),
+            'question': str(leaf.question),
+            'claims': len(matched),
+            'verified': len(verified),
+            'cited_claims': len([c for c in matched
+                                 if str(c.get('id') or '') in cited_set]),
+            'cited_verified': len(cited_ver),
+            'claim_ids': [str(c.get('id') or '') for c in matched][:20],
+            'uncited_verified_ids': [str(c.get('id') or '') for c in verified
+                                     if str(c.get('id') or '') not in cited_set][:20],
+            'status': state,
+        })
+    return {'available': True, 'mapping': mapping, 'rows': rows,
+            'summary': summary}
+
+
+def _report_audit(report_path: Optional[str], ledger_dir: str,
+                  plan_path: Optional[str],
+                  hand_findings: Optional[List[Dict[str, Any]]] = None
+                  ) -> Dict[str, Any]:
+    """报告质量审计（v6.166.0）：全正文引用自查 + 无引用数字 + 计划覆盖 + 重复段。
+
+    定位是诊断不是门禁：不改变 exit code、不拦发布，也不产出任何“预测官方分数”。
+    """
+    empty: Dict[str, Any] = {
+        'checked': False,
+        'scope_note': '本地确定性报告质量审计，不是官方 DRB/RACE/FACT 分数，也不是门禁。',
+    }
+    if not report_path:
+        return empty
+    path = Path(report_path)
+    if not path.exists():
+        return {**empty, 'error': f'报告不存在: {path}'}
+    try:
+        import claim_support
+        from ledger import ResearchLedger
+        claims, url_to_claims = claim_support._load_ledger(ledger_dir)
+        claims_list = ResearchLedger(ledger_dir).claims()
+        md = path.read_text(encoding='utf-8', errors='ignore')
+        reg = claim_support._registry_map(md, url_to_claims)
+        body_checked, body_findings_all = claim_support.check_body(md, claims, reg)
+        cited_ids = _cited_claim_ids(md, url_to_claims)
+        coverage = plan_coverage(plan_path or '', claims_list, cited_ids)
+        hand_keys = {(str(f.get('line', '')), str(f.get('number', '')))
+                     for f in (hand_findings or [])}
+        body_findings = [f for f in body_findings_all
+                         if (str(f.get('line', '')), str(f.get('number', '')))
+                         not in hand_keys]
+        uncited = _uncited_quantitative(md)
+        dups = _duplicate_paragraphs(md)
+        verified = [c for c in claims_list
+                    if str(c.get('status') or '').lower() == 'verified']
+        verified_cited = [c for c in verified
+                          if str(c.get('id') or '') in set(cited_ids)]
+        body_cites = re.findall(r'\[(\d+)\]', md)
+        stats = {
+            'citations_total': len(body_cites),
+            'distinct_citations': len(set(body_cites)),
+            'cited_claims': len(cited_ids),
+            'verified_claims_total': len(verified),
+            'verified_claims_cited': len(verified_cited),
+            'uncited_verified_claims': len(verified) - len(verified_cited),
+        }
+        actions: List[str] = []
+        if coverage.get('available'):
+            mapping = coverage.get('mapping')
+            rows = coverage.get('rows') or []
+            if mapping == 'none':
+                actions.append('账本 claim 未标 plan 叶子（leaf_id 或 topic），'
+                               '无法按计划核对覆盖——补 leaf_id（如 L1）后复跑')
+            elif mapping == 'empty':
+                actions.append('账本尚无 claim——先补证据，再按计划核对覆盖')
+            elif mapping in ('leaf_id', 'topic'):
+                for row in rows:
+                    q = str(row.get('question') or '')[:36]
+                    if row['status'] == 'no_evidence':
+                        actions.append(
+                            f'{row["label"]}「{q}」没有任何 claim——补查，'
+                            f'或在正文明确写出缺口与原因')
+                    elif row['status'] == 'unverified_only':
+                        actions.append(
+                            f'{row["label"]}「{q}」只有未验证 claim——先验证，'
+                            f'或降级措辞并标注未证实')
+                    elif row['status'] == 'evidence_uncited':
+                        ids = '、'.join(row.get('uncited_verified_ids') or [])
+                        actions.append(
+                            f'{row["label"]}「{q}」有 {row["verified"]} 条已验证证据'
+                            f'未进正文引用（{ids}）——纳入或说明不用')
+        if body_findings:
+            actions.append(
+                f'全正文引用自查有 {len(body_findings)} 处可疑（数字/定性）——逐条核对')
+        if uncited:
+            actions.append(
+                f'有 {len(uncited)} 行带量化数字但未挂 [N]——补引用或标〔推算〕')
+        if dups:
+            actions.append(f'有 {len(dups)} 处重复段落——合并或改写，避免口径漂移')
+        return {
+            'checked': True,
+            'scope_note': empty['scope_note'],
+            'stats': stats,
+            'plan_coverage': coverage,
+            'claim_support_body': {
+                'numbers_checked': body_checked,
+                'findings': body_findings,
+            },
+            'uncited_quantitative': {
+                'count': len(uncited),
+                'findings': uncited[:30],
+            },
+            'duplicate_paragraphs': dups[:20],
+            'priority_actions': actions[:20],
+        }
+    except Exception as exc:
+        return {**empty, 'error': f'{type(exc).__name__}: {exc}'}
+
+
 def build(ledger_dir: str, report_path: Optional[str] = None,
-          profile: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+          profile: Optional[Dict[str, Any]] = None,
+          plan_path: Optional[str] = None) -> Dict[str, Any]:
     """产出机器可读诊断。结构稳定，供 research.py 落盘与测试钉住。"""
     import evidence_grade
     grades = _grade_payload(ledger_dir)
@@ -87,6 +410,10 @@ def build(ledger_dir: str, report_path: Optional[str] = None,
         'diagnostics': diag,
         'profile': (profile or {}).get('name', ''),
     }
+    if report_path:
+        payload['report_audit'] = _report_audit(
+            report_path, ledger_dir, plan_path,
+            hand_findings=(diag.get('findings') if diag.get('checked') else []))
     if profile:
         payload['profile_checks'] = check_profile(report_path, ledger_dir, profile)
         # v6.158.23：政策六槽字段层（opt-in；只有填过 slots / 标过 slot 的 claim 才进表）
@@ -152,8 +479,73 @@ def render_md(payload: Dict[str, Any]) -> str:
         for f in diag['findings'][:12]:
             lines.append(f'- [{f.get("section", "")}] {f.get("number")!r} '
                          f'引 {f.get("citations")}：{f.get("line", "")}')
+    audit = payload.get('report_audit')
+    num = '四'
+    if audit:
+        lines += ['', f'## {num}、报告质量审计（非官方、非门禁）', '',
+                  f'> {audit.get("scope_note", "")}']
+        if not audit.get('checked'):
+            lines.append(f'- 未完成：{audit.get("error", "未提供报告，跳过")}')
+        else:
+            stats = audit.get('stats') or {}
+            lines.append(
+                f'- 引用：正文出现 {stats.get("citations_total", 0)} 处 [N]、'
+                f'{stats.get("distinct_citations", 0)} 个编号；'
+                f'账本 verified claim {stats.get("verified_claims_cited", 0)}/'
+                f'{stats.get("verified_claims_total", 0)} 条被正文引用')
+            cov = audit.get('plan_coverage') or {}
+            if not cov.get('available'):
+                lines.append(f'- 计划覆盖：跳过（{cov.get("reason") or cov.get("error", "")}）')
+            elif cov.get('rows'):
+                sm = cov.get('summary') or {}
+                lines.append(
+                    f'- 计划覆盖（映射 {cov.get("mapping")}）：共 {sm.get("total", 0)} 个叶子，'
+                    f'已覆盖 {sm.get("covered", 0)}，有证据未引用 {sm.get("evidence_uncited", 0)}，'
+                    f'仅未验证 {sm.get("unverified_only", 0)}，无证据 {sm.get("no_evidence", 0)}，'
+                    f'无法映射 {sm.get("unknown", 0)}')
+                lines += ['', '| 叶子 | 子问题 | claim/verified/已引 verified | 状态 |',
+                          '|---|---|---|---|']
+                for row in cov['rows']:
+                    lines.append(
+                        f'| {row["label"]} | {str(row["question"])[:44]} | '
+                        f'{row["claims"]}/{row["verified"]}/{row["cited_verified"]} | '
+                        f'{row["status"]} |')
+            bs = audit.get('claim_support_body') or {}
+            bfind = bs.get('findings') or []
+            if bfind:
+                lines.append(
+                    f'- 全正文引用自查：查 {bs.get("numbers_checked", 0)} 个数字，'
+                    f'另有 {len(bfind)} 处可疑（不含上文手写段已列出的）')
+                for f in bfind[:8]:
+                    lines.append(
+                        f'  - [{f.get("section", "")}] {f.get("number")!r} 引 '
+                        f'{f.get("citations")}：{f.get("line", "")}')
+            else:
+                lines.append(
+                    f'- 全正文引用自查：查 {bs.get("numbers_checked", 0)} 个数字，'
+                    f'正文未发现超出其引用 claim 文本的数字/定性形态')
+            unc = audit.get('uncited_quantitative') or {}
+            if unc.get('count'):
+                lines.append(f'- 无引用数字行：{unc["count"]} 行（列出前 5 行）')
+                for f in (unc.get('findings') or [])[:5]:
+                    lines.append(
+                        f'  - [{f.get("section", "")}] 数字 {f.get("numbers")}：'
+                        f'{f.get("line", "")}')
+            else:
+                lines.append('- 无引用数字行：0')
+            dups = audit.get('duplicate_paragraphs') or []
+            lines.append(f'- 重复段落：{len(dups)} 处')
+            for d in dups[:3]:
+                lines.append(f'  - {d.get("text", "")}')
+            acts = audit.get('priority_actions') or []
+            lines += ['', '**优先动作**：']
+            if acts:
+                lines += [f'{i}. {a}' for i, a in enumerate(acts, 1)]
+            else:
+                lines.append('- 本轮审计未发现需要立即处理的项（不等于官方评分高）。')
+        num = '五'
     if payload.get('profile_checks'):
-        lines += ['', '## 四、协议必查项', '', '| 项 | 在正文里 | 提示 |', '|---|---|---|']
+        lines += ['', f'## {num}、协议必查项', '', '| 项 | 在正文里 | 提示 |', '|---|---|---|']
         for c in payload['profile_checks']:
             present = {True: '有', False: '缺', None: '未核'}[c['present']]
             lines.append(f'| {c["label"]} | {present} | {c["hint"]} |')
@@ -168,6 +560,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument('--report', default='')
     ap.add_argument('--out', default='', help='把 Markdown 诊断写到这个路径')
     ap.add_argument('--json', default='', help='把完整诊断写到这个路径')
+    ap.add_argument('--plan', default='',
+                    help='计划 JSON（--plan-only -o 的产物）；提供后核对计划叶子覆盖')
     ap.add_argument('--profile', default='', help='profiles/<name>.json（可选）')
     args = ap.parse_args(argv)
 
@@ -180,7 +574,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f'协议加载失败: {e}', file=sys.stderr)
             return 2
     try:
-        payload = build(args.ledger, args.report or None, profile)
+        payload = build(args.ledger, args.report or None, profile,
+                        plan_path=args.plan or None)
     except Exception as e:
         print(f'诊断失败: {e}', file=sys.stderr)
         return 2

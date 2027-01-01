@@ -5,6 +5,22 @@
 
 ---
 
+## v6.166.0 — 第八轮：报告质量审计（全正文引用自查 + 计划叶子覆盖，非官方、非门禁）
+
+基于 v6.165.0（`1a7d785`）继续推进真实报告质量；不堆新门禁，不伪造官方分数。实施记录见 `docs/dev/2027-01-01-第八轮报告质量审计记录.md`。
+
+- **`scripts/claim_support.py` 全正文口径**：抽取 `_audit_cited_lines()` 公共循环（`check()` 行为与退出码不变，仍只看手写段）；新增 `_body_prose_lines()` 与 `check_body()`，用同一套数字 + 定性高危规则覆盖所有正文带 `[N]` 的散文行（跳过标题/表格/代码/来源区/待写占位）。
+- **`scripts/support_report.py` 报告质量审计**：
+  - 新增可选 `--plan` 与 `report_audit` 段；`build()` 向后兼容。**全正文引用自查**调用 `check_body()` 并与手写段告警去重。
+  - **无引用量化数字**：识别正文带 `%`/金额/数量等单位却未挂 `[N]` 的散文行；跳过方法/口径/审计/自检/质量/局限/附录等自指章节、表格、`〔推算〕` 行与来源区（e2e 实测误报“来源域名互斥度 100%”后加豁免）。
+  - **计划叶子覆盖矩阵**：读取 `--plan-only -o` 计划 JSON；`leaf_id`（真实 id / `L1` 顺序别名）优先，否则 `topic` 精确匹配叶子维度/问题，仍无结果则 `mapping='none'`、状态 `unknown` 不猜；状态五档 `covered` / `evidence_uncited` / `unverified_only` / `no_evidence` / `unknown`；空账本 `mapping='empty'`。
+  - **重复段落**（≥40 字、规范化空白后完全相同）、**统计**（正文 [N] 次数/不同编号、verified claim 被正文引用数）与**优先动作**（最多 20 条）；Markdown 新增“报告质量审计（非官方、非门禁）”一节，协议必查项顺延第五节。
+  - 保持**诊断不是门禁**：有缺口也 exit 0；计划缺失/损坏只记错误不影响其它诊断；明确不产出或预测官方 DRB/RACE/FACT 分数。
+- **文档与入口**：`SKILL.md` 仍 850 行（Phase 5 引用忠实度自查行与段后提示改指 `support_report.py --report --plan --ledger` 全正文口径，保留 `claim_support.py`）；`references/cli-reference.md` 增补脚本入口与“报告质量审计”小节；`README.md` 新增小节；`ci/fast_checks.py` 纳入 `test_v6166_report_audit.py`；`preflight.py` 登记 v6.166.0 复算文件。
+- **回归与验证（实测）**：新增 `scripts/tests/test_v6166_report_audit.py`（12 项）；测试计数经 `sync_test_counts.py --write` 同步为内核 2384 + 壳 50 = 全量 2434（230 个测试文件）；`ci/fast_checks.py` 实测 **95 passed**、ruff `All checks passed!`；`preflight.py` exit 0（58 个脚本 smoke、evals 机械判定 25/25、v6.166.0 复算文件齐全）；全量 `run_all_tests.py` 实测 **2412 passed / 0 failed / 4 skipped**（内核 2364 passed + 2 skipped；壳 48 passed + 2 skipped；日志在 `.research/test-failures/`）。真实 e2e 样例 `.research/v6163-body-e2e/report.md` 审计：无引用数字行 0、重复段 0、全正文 17 个数字无越界；未给 `--plan` 时明确显示跳过。
+
+---
+
 ## v6.165.0 — 第七轮：可选外部重型深研后端（默认关闭 / 可恢复 / 不绕过证据门）
 
 基于 v6.164.0（`dcf24b3`）继续收尾；吸收 `apodex-deepresearch` 与 `miromind-skill` 的工程模式（后台提交 + 轮询 + 恢复/取消 + 产物落盘），不复制浏览器登录自动化或薄包装，不引入付费/重型本地模型依赖。实施记录见 `docs/dev/2027-01-01-第七轮外部深研后端与证据门记录.md`。

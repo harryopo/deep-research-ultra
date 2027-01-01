@@ -126,6 +126,7 @@
 | `gen_cli_reference.py [--check]` | 重生成 / 核对本文件的参数总表 |
 | `skeleton.py <ledger_dir> [--audience agent\|human]` | 报告骨架；`human` 直出人读版草稿（v6.113） |
 | `verify_quotes.py --demote` | 引文对账与降级；v6.130 起 `『』/「」/“”` 三形态同口径 |
+| `support_report.py --ledger <dir> [--report report.md] [--plan plan.json]` | 交付前证据诊断（三色 + 缺什么证据）与报告质量审计（全正文带引用句数字/定性自查 + 计划叶子覆盖 + 无引用量化数字 + 重复段）；非官方、非门禁，永远 exit 0 |
 | `external_research.py {list,check,run,status,resume,cancel}` | 可选外部重型深研后端（默认关闭；非搜索引擎，不绕过证据门） |
 
 ### 可选外部重型深研后端（`external_research.py`，默认关闭）
@@ -150,6 +151,23 @@ python "${SKILL_DIR}/scripts/external_research.py" cancel --session .research/ex
 ```
 
 产物在会话目录：`meta.json` / `status.json` / `response.json` / `result.json`，完成时另有 `answer.md` / `reasoning.json` / `tool_calls.json`；`meta/status/result` 不含 API Key。`answer.md` 首行带 `<!-- drux:external-unverified ... -->` 与警告，`result.json` 的 `trust=unverified-lead`、`evidence_gate_bypass=false`，并用 `ledger.scan_untrusted` 记录 `untrusted_flags`。**外部输出只是未核验线索，不得直接作为报告交付或独立证据引用；必须入账本并经 `claim_support.py` / `validate_report.py` 校验，不绕过证据门。** 超时/轮询失败会保留会话，可 `resume` 续轮询（不重新提交）；`cancel` 只发取消请求。
+
+### 报告质量审计（`support_report.py --plan`，v6.166.0）
+
+交付前诊断，**不是门禁、不是官方 DRB/RACE/FACT 分数**，有缺口也 exit 0。`--report` 提供报告后输出 `report_audit` 段：
+
+- **全正文引用自查**：与 `claim_support.py` 同一套数字/定性规则，但覆盖所有正文带 `[N]` 的散文行（手写段之外的分析段落也查），结果去重；
+- **无引用量化数字**：正文带 `%`/金额/数量等单位但没挂 `[N]` 的散文行（跳过方法/口径/审计等自指章节、表格、来源表与 `〔推算〕`）；
+- **计划叶子覆盖**：`--plan` 接 `--plan-only -o` 保存的计划 JSON；按 claim 的 `leaf_id`（支持真实叶子 id 与顺序别名 `L1/L2`）或 `topic`（精确匹配叶子维度/问题）核对每个叶子是 covered / evidence_uncited / unverified_only / no_evidence / unknown，并列出优先动作；
+- **重复段落**：规范化空白后完全相同的长段落。
+
+```bash
+python "${SKILL_DIR}/scripts/support_report.py" --ledger .research/<session>/ledger \
+    --report report.md --plan .research/<session>/plan.json \
+    --out .research/<session>/support_report.md --json .research/<session>/support_report.json
+```
+
+`--plan` 缺失或损坏只在审计里报告，不影响其它诊断；`research.py --support-report` 仍只生成证据诊断（不读报告/计划）。官方评分需另行按官方评测协议配置 judge 与数据集，本工具不预测分数。
 
 ---
 

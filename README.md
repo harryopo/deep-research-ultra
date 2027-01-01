@@ -260,6 +260,17 @@ python scripts/external_research.py status --session .research/external/run1
 
 边界：输出 `answer.md` 首行带 `<!-- drux:external-unverified ... -->` 与警告，`result.json` 标 `trust=unverified-lead`；**外部输出只是未核验线索，不绕过证据门**，必须入账本并经 `claim_support.py` / `validate_report.py` 校验后才能用于报告；完整配置与自定义 `DRUX_EGRESS_ALLOW` 说明见 `docs/新用户密钥与配置清单.md` 3.2 节与 `references/cli-reference.md`。
 
+### 报告质量审计（v6.166.0，非官方、非门禁）
+
+`support_report.py --report report.md --plan plan.json` 在证据诊断之外输出报告级审计：全正文带引用句的数字/定性自查（不再只查手写段）、带量化数字却未挂 `[N]` 的行、按计划叶子的覆盖矩阵（`leaf_id` 或 `topic` 映射；无法映射就标 unknown 不猜）、重复段落与优先动作清单。
+
+```bash
+python scripts/support_report.py --ledger .research/session/ledger --report report.md \
+    --plan .research/session/plan.json --out .research/session/support_report.md
+```
+
+它是本地确定性诊断，**不是门禁，也不是官方 DRB/RACE/FACT 分数**；有缺口也 exit 0。官方评分需按官方评测协议配置数据集与 judge，本工具不预测分数。
+
 ## 使用
 
 ### 作为 Skill 使用（推荐）
@@ -488,7 +499,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 229 个测试文件 / 2372 个用例
+        └── tests/                    # 230 个测试文件 / 2384 个用例
 ```
 
 ## 测试
@@ -504,7 +515,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2422 项**（内核 2372 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2434 项**（内核 2384 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
