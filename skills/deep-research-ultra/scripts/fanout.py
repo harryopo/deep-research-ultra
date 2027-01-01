@@ -456,7 +456,6 @@ def _leaf_items(plan_obj: Any) -> List[Dict[str, Any]]:
             pr = getattr(r, 'priority', 'important')
             if best is None or PRIORITY_RANK.get(pr, 1) < PRIORITY_RANK.get(best, 1):
                 best = pr
-                role = getattr(r, 'required_source_role', 'any')
         items.append({
             'question': getattr(q, 'question', '') or '',
             'facets': facets,

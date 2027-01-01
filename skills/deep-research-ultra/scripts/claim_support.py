@@ -37,7 +37,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 # 数字：带单位/百分比/四位年份。刻意不抓裸小整数——"两个来源""三条规则"里的
 # 2 和 3 在正常文本里满地都是，抓了必误报。（同样：数字与单位之间用 `[ \t]*`，
@@ -349,8 +349,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     checked, unsup = check(md, claims, reg)
 
     if not checked and not unsup:
-        print(f'[INFO] 作者手写段里没有"带引用 + 带数字"的句子——本工具无事可查。'
-              f'（没挂引用的句子由 validate_report 的结论引用检查负责）')
+        print('[INFO] 作者手写段里没有"带引用 + 带数字"的句子——本工具无事可查。'
+              '（没挂引用的句子由 validate_report 的结论引用检查负责）')
         return 0
     if not unsup:
         print(f'[OK] {checked} 个数字都能在它引用的 claim 里找到')

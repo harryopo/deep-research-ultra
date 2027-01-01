@@ -47,7 +47,7 @@ import hashlib
 import json
 import re
 import sys
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence
 from urllib.parse import urlparse
 
 try:
@@ -189,7 +189,6 @@ def _hosted_work_id(url: str) -> str:
     u = str(url or '')
     host = (urlparse(u).hostname or '').lower()
     path = (urlparse(u).path or '')
-    low = path.lower()
     if host == 'arxiv.org' or host.endswith('.arxiv.org'):
         m = re.search(r'(\d{4}\.\d{4,5})', path)
         if m:

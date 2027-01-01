@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install minimal tools
-        run: python -m pip install --upgrade pip pytest ruff
+        run: python -m pip install --upgrade pip pytest ruff==0.17.8
       - name: Offline quick checks
         run: python ci/fast_checks.py

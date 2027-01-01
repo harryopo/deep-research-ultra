@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""离线快检：ruff 最低致命规则 + 若干不触网的回归文件（v6.161.0）。
+"""离线快检：ruff 最低致命规则 + 未使用导入/变量等扩展规则 + 若干不触网的回归文件（v6.162.0）。
 
 供本地与 `.github/workflows/ci-quick.yml` 共用，不替代全量 `run_all_tests.py`。
-- ruff：优先 PATH 里的 ruff，其次 `python -m ruff`；都没有则明确报 [ERROR] 并返回 2。
+- ruff：优先 PATH 里的 ruff，其次 `python -m ruff`，再用 `uv tool run --from ruff==0.17.8`；
+  都没有则明确报 [ERROR] 并返回 2。规则集以仓库根 `ruff.toml` 为准。
 - pytest：只跑显式列出的离线回归文件，`-m "not slow"`，不访问网络、不消耗额度。
 """
 from __future__ import annotations
@@ -22,6 +23,7 @@ QUICK_TESTS = [
     "test_v653_egress_canary.py",
     "test_v6244_sogou_relative_and_vrwrap.py",
     "test_v6161_iteration_fixes.py",
+    "test_v6162_iteration_fixes.py",
 ]
 
 
@@ -33,7 +35,7 @@ def _ruff_cmd() -> list[str] | None:
         return [sys.executable, "-m", "ruff"]
     uv = shutil.which("uv")
     if uv:
-        return [uv, "tool", "run", "--from", "ruff", "ruff"]
+        return [uv, "tool", "run", "--from", "ruff==0.17.8", "ruff"]
     return None
 
 

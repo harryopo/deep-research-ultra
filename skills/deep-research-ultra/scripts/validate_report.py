@@ -291,7 +291,6 @@ def _section_body(md: str, keywords: List[str]) -> str:
     等于交了一份空壳——比缺章节更隐蔽，因为它看起来"结构完整"。
     """
     lines = md.splitlines()
-    level = 0
     collecting = False
     body: List[str] = []
     for line in lines:
@@ -302,7 +301,6 @@ def _section_body(md: str, keywords: List[str]) -> str:
                 collecting = False
                 if lv == 2 and any(kw.lower() in h.group(2).lower() for kw in keywords):
                     collecting = True
-                    level = lv
             # 三级及更深的标题属于本节内容，但它本身不算正文
             continue
         if collecting:
@@ -327,6 +325,14 @@ def _section_missing(md: str, section: str, keywords: List[str]) -> bool:
         and not re.match(r'^\s*\|', l)
         and not re.match(r'^\s*[>#\-*]{1,2}\s*$', l)
     ]
+    if not substantive and section == '来源':
+        # 来源章节的合法正文就是编号/URL 登记表；v6.162.0 实测 skeleton 产出后
+        # 删掉骨架页脚就会被误判成空壳。只认带 URL 或引用编号的表格行，空表仍拦。
+        substantive = [
+            l for l in body.splitlines()
+            if l.strip() and re.match(r'^\s*\|', l)
+            and ('http://' in l or 'https://' in l or re.search(r'\[\d+\]', l))
+        ]
     return not substantive
 
 
@@ -697,7 +703,6 @@ def validate_report(report_md: str,
         if not claim_srcs:
             continue
         claim_text = str(c.get('text', '') or '')
-        statuses = [str(s.get('effective_status') or '') for s in claim_srcs]
         dead = [s for s in claim_srcs
                 if str(s.get('effective_status') or '') in ('repealed', 'superseded')]
         if dead:

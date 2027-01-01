@@ -395,7 +395,7 @@ def _scan_osv(pkg_ref: str) -> Dict[str, Any]:
     ecosystem, _, name = pkg_ref.partition(':')
     eco = _canon_ecosystem(ecosystem)
     payload = {'package': {'ecosystem': eco, 'name': name.strip()}}
-    raw, vulns, note = None, None, ''
+    vulns, note = None, ''
     got, why = _osv_vulns(_post_json('https://api.osv.dev/v1/query', payload))
     if got is None:
         note = why

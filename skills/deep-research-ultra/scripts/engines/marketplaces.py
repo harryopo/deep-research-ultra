@@ -60,7 +60,7 @@ from __future__ import annotations
 
 import re
 import urllib.parse
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, List, Optional, Tuple
 
 from .base import SearchEngine, EngineMetadata, SearchResult
 from .platform_engines import (

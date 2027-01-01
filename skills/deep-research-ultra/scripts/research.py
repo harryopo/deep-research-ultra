@@ -42,7 +42,7 @@ import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict
 
 # 添加 scripts 目录到路径
 SCRIPT_DIR = Path(__file__).parent.resolve()
@@ -97,8 +97,7 @@ def build_registry():
         SkillMarketEngine, OssRegistryEngine,   # v6.101：市场与注册表
         BaiduSerpEngine, SogouWeixinEngine, SogouZhihuEngine, BaiduXueshuEngine,
         WebSearchEngine, WebFetchEngine,
-        Crawl4aiEngine, LayeredCrawler,
-        GiteeEngine, ModelScopeEngine,  # v6.1：国内开源平台
+        Crawl4aiEngine, GiteeEngine, ModelScopeEngine,  # v6.1：国内开源平台
         EpoOpsEngine,  # v6.158.28：专利检索（EPO OPS）
         YuanbaoSearchEngine,  # v6.158.31：元宝搜索（腾讯云 WSA）
         DuckDuckGoEngine, BaiduHtmlEngine, BingHtmlEngine,
@@ -314,7 +313,7 @@ def cmd_route(args, registry):
         print(f"   python research.py \"{args.query}\" --sources {','.join(runnable[:5])}")
     else:
         print("   （没有可写进 --sources 的引擎：先按上面的 [FAIL] 把配置补齐，再重跑 --route）")
-    print(f"   或直接运行（自动路由）:")
+    print("   或直接运行（自动路由）:")
     print(f"   python research.py \"{args.query}\" --auto-route")
     dropped = sorted(agent_only & set(filtered))
     if dropped:
@@ -829,7 +828,7 @@ def cmd_plan_only(args, registry):
             for f in leaf.query_facets:
                 print(f"       [{f['facet']}] {f['query']}"
                       f"  （治：{f['cures']}）")
-            print(f"       [PLAN] 可执行命令（Lead 复制到派单任务书，子 Agent 逐条执行）：")
+            print("       [PLAN] 可执行命令（Lead 复制到派单任务书，子 Agent 逐条执行）：")
             for f in leaf.query_facets:
                 engs = 'duckduckgo,baidu-serp'  # 默认推荐引擎；Lead 按维度替换
                 print(f'       python "${{SKILL_DIR}}/scripts/research.py" "{f["query"]}"'
@@ -1143,9 +1142,9 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
        A 类永远关不上（叶子永远"无 claim"），于是每一轮都在重打同一批发散查询
        并把"补不动"报成"补过了"。宁可不启动，也不许假装补过。
     """
-    from drill import (detect_gaps, empty_payload, plan_round, payload,
+    from drill import (detect_gaps, plan_round, payload,
                        regressions, round_decision, summary_line)
-    from fanout import dedupe, leaf_items, run_tasks
+    from fanout import leaf_items, run_tasks
 
     max_rounds = int(getattr(args, 'drill', 0) or 0)
     if max_rounds <= 0:
@@ -1442,7 +1441,6 @@ def cmd_search(args, registry):
     from cache import LRUCache
     from score import CraapScorer
     from verify import CrossVerifier
-    from report import ReportGenerator
 
     # 0. 断路器接线（惰性 router，失败容忍）
     breaker_router = None
@@ -1580,7 +1578,7 @@ def cmd_search(args, registry):
             mapped = [v3_to_v4.get(s, s) for s in source_names]
             chain = [e for e in registry.get_configured_chain() if e.get_name() in mapped]
             if chain:
-                print(f"[WARN] v3 引擎名自动映射到 v4 Layer 4（建议配置 MCP）", file=sys.stderr)
+                print("[WARN] v3 引擎名自动映射到 v4 Layer 4（建议配置 MCP）", file=sys.stderr)
                 print("[HINT] 运行 setup-mcp.sh --core 配置免费 MCP（无 bash/Windows："
                   "scripts/mcp_config_writer.py 逐条注册，见 SKILL.md §13.1）", file=sys.stderr)
     elif getattr(args, 'auto_route', False):
@@ -1589,7 +1587,6 @@ def cmd_search(args, registry):
             from router import QueryRouter
             router = QueryRouter()
             decision = router.route(args.query, {})
-            route_names = set(decision.engine_chain)
             # 断路器过滤
             filtered_names = set(router.filter_engines_by_breaker(decision.engine_chain))
             type_labels = {
@@ -1606,9 +1603,9 @@ def cmd_search(args, registry):
                 chain = routed_chain
             else:
                 # 路由推荐的引擎都不可用，降级到默认链
-                print(f"[WARN] 路由推荐引擎均不可用，降级到默认降级链", file=sys.stderr)
+                print("[WARN] 路由推荐引擎均不可用，降级到默认降级链", file=sys.stderr)
         except ImportError:
-            print(f"[WARN] 智能路由模块未找到（router.py），使用默认降级链", file=sys.stderr)
+            print("[WARN] 智能路由模块未找到（router.py），使用默认降级链", file=sys.stderr)
         except Exception as e:
             print(f"[WARN] 智能路由失败: {e}，使用默认降级链", file=sys.stderr)
 
@@ -1925,7 +1922,7 @@ def cmd_search(args, registry):
         states = {'done': 0, 'empty': 0, 'unavailable': 0, 'skipped': 0}
         for r in records:
             states[r.state] = states.get(r.state, 0) + 1
-        print(f"[MATRIX] 覆盖率矩阵（叶子 × facet 命中数，**去重前、按查询计**；空返回/无数据分列）：",
+        print("[MATRIX] 覆盖率矩阵（叶子 × facet 命中数，**去重前、按查询计**；空返回/无数据分列）：",
               file=sys.stderr)
         for line in summarize_matrix(matrix, questions=tp.leaf_questions):
             print(line, file=sys.stderr)
@@ -2940,19 +2937,19 @@ def _generate_simple_html(data, results, verification=None):
         craap_total = craap.get('total', 0) if isinstance(craap, dict) else 0
         craap_grade = craap.get('grade', '') if isinstance(craap, dict) else ''
 
-        html_parts.append(f"<div class='result'>")
+        html_parts.append("<div class='result'>")
         html_parts.append(f"<h3>{i}. {html_lib.escape(title)}</h3>")
-        html_parts.append(f"<div class='meta'>")
+        html_parts.append("<div class='meta'>")
         html_parts.append(f"[LINK] <a href='{html_lib.escape(url)}' target='_blank'>{html_lib.escape(url)}</a><br>")
         html_parts.append(f"[NET] 来源: {html_lib.escape(source)}")
         if craap_total:
             html_parts.append(f" | <span class='craap'>CRAAP: {craap_total}/100 ({craap_grade})</span>")
-        html_parts.append(f"</div>")
+        html_parts.append("</div>")
         if content:
             # 截取前 500 字符避免过长
             display_content = content[:500] + ('...' if len(content) > 500 else '')
             html_parts.append(f"<div class='content'>{html_lib.escape(display_content)}</div>")
-        html_parts.append(f"</div>")
+        html_parts.append("</div>")
 
     html_parts.extend([
         "<hr>",

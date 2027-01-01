@@ -45,7 +45,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date
 from typing import Any, Dict, Optional, Tuple
 
 # 效力状态枚举。unknown 是一等公民：没标注就是没标注。

@@ -26,8 +26,6 @@ Deep Research Ultra v4.0 — Layer 2: 全局 Skill 引擎封装
         # Claude 读取后通过 Skill 工具调用，并把结果传回 Python 处理
 """
 
-import json
-import os
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 
@@ -473,8 +471,8 @@ class Context7Engine(SkillEngineBase):
         topic = kwargs.get("topic", "")
 
         instruction = (
-            f"通过 Skill 工具调用 context7 skill。\n"
-            f"任务：拉取库的最新文档\n"
+            "通过 Skill 工具调用 context7 skill。\n"
+            "任务：拉取库的最新文档\n"
         )
         if library:
             instruction += f"库名: {library}\n"

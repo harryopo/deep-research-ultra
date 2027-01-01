@@ -45,20 +45,18 @@ v3.2.0 特性：
 """
 
 import argparse
-import gzip
 import hashlib
 import json
 import os
 import re
 import sys
-import time
 import urllib.request
 import urllib.parse
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict
 
 
 # ============================================================
@@ -426,7 +424,7 @@ class DuckDuckGoSearch:
         """检查 ddgs 是否已安装"""
         if self._available is None:
             try:
-                import ddgs
+                import ddgs  # noqa: F401  # 探测可选依赖是否可导入
                 self._available = True
             except ImportError:
                 self._available = False
@@ -1439,7 +1437,7 @@ def multi_search(query: str, max_results: int = 10,
 
     # 迭代搜索：结果不足时，用变体关键词重搜
     if enable_iterative and len(deduped) < max_results // 2:
-        print(f"   [RUNNING] 结果不足，启动迭代搜索...", file=sys.stderr)
+        print("   [RUNNING] 结果不足，启动迭代搜索...", file=sys.stderr)
         variant_queries = _generate_variants(query)
         for vq in variant_queries[:2]:  # 最多 2 轮变体
             if len(deduped) >= max_results:
@@ -1636,7 +1634,7 @@ def format_report(data: Dict) -> str:
     lines.append("")
 
     lines.append("---")
-    lines.append(f"*由 Deep Research Ultra v3.2.0 自动生成*")
+    lines.append("*由 Deep Research Ultra v3.2.0 自动生成*")
 
     return '\n'.join(lines)
 

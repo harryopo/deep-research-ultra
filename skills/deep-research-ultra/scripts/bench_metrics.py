@@ -53,7 +53,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 import validate_report as VR                      # noqa: E402
 from ledger import ResearchLedger, _registered_domain, scan_untrusted   # noqa: E402
-from similarity import effective_independent_count, numeric_conflict     # noqa: E402
+from similarity import numeric_conflict     # noqa: E402
 
 SCHEMA = 1
 

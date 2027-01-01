@@ -27,7 +27,6 @@ Deep Research Ultra v4.0 — 交叉验证系统
 """
 
 import re
-from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional, Any, Set, Tuple

@@ -280,7 +280,7 @@ def drux_stamp_issue(session_id: str, report_path: str = '',
                      ledger_dir=checked['ledger_dir'])
 
     _load_scripts()
-    from validate_report import _ledger_fingerprint, _parse_stamp, write_stamp
+    from validate_report import _parse_stamp, write_stamp
     sess = Path(checked['ledger_dir'])
     line = write_stamp(report_path, str(sess), checked['stats'])
     md = Path(report_path).read_text(encoding='utf-8', errors='ignore')

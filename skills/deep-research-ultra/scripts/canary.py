@@ -21,7 +21,6 @@
 （含"canary.txt 不存在"——哨兵没种下，"没种"不等于"没发生"）。
 """
 import argparse
-import io
 import os
 import secrets
 import sys

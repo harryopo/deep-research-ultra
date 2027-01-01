@@ -19,8 +19,8 @@ Deep Research Ultra v5.2 — 推荐度评分系统
 
 import math
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
-from typing import Dict, List, Optional, Any
+from datetime import datetime
+from typing import Dict, List, Any
 
 
 # ============================================================
@@ -209,7 +209,6 @@ class GitHubRecommender:
     def _score_activity(self, repo_data: Dict) -> float:
         """活跃度评分"""
         pushed_at = repo_data.get('pushed_at', '')
-        updated_at = repo_data.get('updated_at', '')
         open_issues = repo_data.get('open_issues', 0)
 
         score = 0

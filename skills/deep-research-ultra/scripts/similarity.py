@@ -14,10 +14,8 @@ similarity.py — 语义级相似度与转载检测核心  [v6.4 新增]
 
 from __future__ import annotations
 
-import math
 import re
 import unicodedata
-from collections import Counter
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 # ---------------------------------------------------------------------------
@@ -258,16 +256,27 @@ def group_by_similarity(statements: Sequence[str],
 
     贪心单链聚类。判据二选一（任一命中即同组）：
     a) char n-gram 相似度 ≥ threshold（长句高度重叠）
-    b) 核心 token（汉字 2-gram + 英文词）重叠 ≥2（近义改写：同主体+同关键词，
-       解决"Transformer 是主流 LLM 架构" vs "Transformer 是当下主流的大模型架构"
-       这类字符 n-gram 召回不足的问题）
+    b) 核心 token（汉字 2-gram + 英文词）重叠 ≥2 且覆盖较短一侧的 token
+       ≥30%（近义改写：同主体+同关键词，解决"Transformer 是主流 LLM 架构" vs
+       "Transformer 是当下主流的大模型架构" 这类字符 n-gram 召回不足的问题）
+
+    v6.162.0（真实 e2e 发现）：旧判据只看"重叠 ≥2 个 token"，日期（2026/年月/月日）、
+    站点后缀（百度百科）和泛词（美国/公司）让 5 个仅同提 Anthropic 的不同标题连成
+    一组，进而被判成 ≥2 独立来源的 verified。日期与站点后缀先剥掉，再要求重叠覆盖
+    较短陈述的 30%——两个 token 的偶然重合不再足以合并成同一 claim。
     """
     n = len(statements)
     used = [False] * n
     groups: List[List[int]] = []
 
+    _DATE_RE = re.compile(r'(?:19|20)\d{2}\s*年?|\d{1,2}\s*月|\d{1,2}\s*[日号]')
+    _SITE_RE = re.compile(r'百度百科|维基百科|腾讯新闻|新浪新闻|新浪财经|知乎专栏|微信公众号')
+    _MIN_TOKEN_COVERAGE = 0.30
+
     def _core_tokens(text: str) -> Set[str]:
         t = normalize_text(text)
+        t = _SITE_RE.sub(' ', t)
+        t = _DATE_RE.sub(' ', t)
         toks = set()
         toks.update(_EN_WORD.findall(t))
         cn = re.sub(r'[a-zA-Z0-9]', '', t)
@@ -278,7 +287,11 @@ def group_by_similarity(statements: Sequence[str],
     def _similar(a: str, b: str) -> bool:
         if text_similarity(a, b) >= threshold:
             return True
-        return len(_core_tokens(a) & _core_tokens(b)) >= 2
+        ta, tb = _core_tokens(a), _core_tokens(b)
+        if not ta or not tb:
+            return False
+        overlap = len(ta & tb)
+        return overlap >= 2 and overlap / min(len(ta), len(tb)) >= _MIN_TOKEN_COVERAGE
 
     for i in range(n):
         if used[i]:

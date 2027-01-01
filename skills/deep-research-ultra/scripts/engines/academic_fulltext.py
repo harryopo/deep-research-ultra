@@ -32,7 +32,7 @@ from typing import Any, Dict, List, Optional
 import xml.etree.ElementTree as ET
 
 from .base import SearchEngine, SearchResult, EngineMetadata, paper_meta
-from .fallback import _http_get, _http_post, DEFAULT_USER_AGENT
+from .fallback import _http_get, _http_post
 from .academic_engines import _decode_bytes, _json_loads
 
 # ---------------------------------------------------------------------------

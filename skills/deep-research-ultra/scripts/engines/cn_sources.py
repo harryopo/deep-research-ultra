@@ -21,14 +21,12 @@ HTML 解析使用正则提取（国内站点 HTML 结构变化频繁，仅提取
 """
 
 import re
-import time
 import urllib.parse
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 from .base import SearchEngine, SearchResult, EngineMetadata
 from . import fallback as _fb
-from .fallback import (_http_get, _decode_html, DEFAULT_USER_AGENT,
-                      _is_http_url, _stub_page, _abs_url,
+from .fallback import (_http_get, _decode_html, _is_http_url, _stub_page, _abs_url,
                       _text_of, _cn_date_of, BaiduHtmlEngine)
 
 

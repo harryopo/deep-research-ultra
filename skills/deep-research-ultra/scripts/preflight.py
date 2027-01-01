@@ -388,6 +388,18 @@ PROVENANCE = {
                   SCRIPTS / "probe.py",
                   SCRIPTS / "setup-engines.ps1",
                   SCRIPTS / "tests" / "test_v6191_paper_search_alignment.py"],
+    "v6.162.0": [
+        SCRIPTS.parent.parent.parent / "ruff.toml",
+        SCRIPTS.parent.parent.parent / "ci" / "fast_checks.py",
+        SCRIPTS.parent.parent.parent / ".github" / "workflows" / "ci-quick.yml",
+        SCRIPTS / "similarity.py",
+        SCRIPTS / "discovery.py",
+        SCRIPTS / "validate_report.py",
+        SCRIPTS / "research.py",
+        SCRIPTS / "score.py",
+        SCRIPTS / "tests" / "test_v6162_iteration_fixes.py",
+        SCRIPTS / "tests" / "verify_boundary_pins.py",
+    ],
     "v6.161.0": [
         SCRIPTS.parent.parent.parent / "run_all_tests.py",
         SCRIPTS.parent.parent.parent / "ci" / "fast_checks.py",

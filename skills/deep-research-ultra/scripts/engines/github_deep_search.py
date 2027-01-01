@@ -20,13 +20,12 @@ API 文档：
 - Rate limit: 无认证 10 req/min，有认证 30 req/min（搜索端点专用）
 """
 
-import json
 import sys
 import os
 import re
 import time
 import urllib.parse
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional
 
 from .base import SearchEngine, SearchResult, EngineMetadata
 from .fallback import _http_get, _json_loads, _decode_html

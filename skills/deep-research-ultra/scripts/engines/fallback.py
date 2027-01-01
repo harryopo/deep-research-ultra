@@ -20,7 +20,6 @@ Deep Research Ultra v4.0 — Layer 4: 降级引擎层
 """
 
 import gzip
-import hashlib
 import json
 import os
 import re
@@ -29,7 +28,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional
 
 from .base import SearchEngine, SearchResult, EngineMetadata
 
@@ -351,7 +350,7 @@ def _http_get(
                 elif r.status_code == 429:
                     # 限流，等待更长时间
                     server_responded = True
-                    last_error = f"HTTP 429 rate limited"
+                    last_error = "HTTP 429 rate limited"
                     _note_http_error(last_error)
                     if attempt < max_retries - 1:
                         time.sleep(2.0 * (2 ** attempt))

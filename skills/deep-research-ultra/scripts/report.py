@@ -794,7 +794,7 @@ class ReportGenerator:
         """调研元信息卡（effort/breadth/专家团/校验）+ 账本概览。无输入时返回空。"""
         if not options and ledger is None:
             return ''
-        parts = [f'<div class="card" id="v6-ledger"><h4>[CONFIG] 调研配置（v6.0）</h4><table>']
+        parts = ['<div class="card" id="v6-ledger"><h4>[CONFIG] 调研配置（v6.0）</h4><table>']
         if options:
             fields = [
                 ('effort', '努力程度'), ('breadth', '并行子主题数'),
@@ -1174,7 +1174,7 @@ class ReportGenerator:
 
         parts = [
             '<h3>[DONE] GitHub 项目推荐度</h3>',
-            f'<div class="stats-grid">',
+            '<div class="stats-grid">',
             f'<div class="stat-card"><div class="stat-value">{group_counts["flagship"]}</div>'
             f'<div class="stat-label">旗舰项目</div></div>',
             f'<div class="stat-card"><div class="stat-value">{group_counts["mainstream"]}</div>'
@@ -1185,7 +1185,7 @@ class ReportGenerator:
             f'<div class="stat-label">元数据未取到</div></div>',
             f'<div class="stat-card"><div class="stat-value">{len(ranked)}</div>'
             f'<div class="stat-label">总计</div></div>',
-            f'</div>',
+            '</div>',
         ]
 
         # 按组渲染对比表
@@ -1671,7 +1671,7 @@ def _main():
     ]
 
     reporter = ReportGenerator()
-    content = reporter.generate(MockPlan(), mock_results, format=args.format, output_path=args.output)
+    reporter.generate(MockPlan(), mock_results, format=args.format, output_path=args.output)
     print(f"报告已生成: {args.output}")
 
 

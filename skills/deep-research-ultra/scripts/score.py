@@ -36,17 +36,8 @@ Deep Research Ultra v4.0 — CRAAP 质量评分系统
 """
 
 import re
-import time
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Dict, List, Optional, Any
-from dataclasses import dataclass, field
-
-# 延迟导入以避免循环依赖
-try:
-    from .engines.base import SearchResult
-except ImportError:
-    # 直接运行时的 fallback
-    pass
 
 
 # ============================================================

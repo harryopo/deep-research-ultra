@@ -5,6 +5,26 @@
 
 ---
 
+## v6.162.0 — 第四轮：真实 e2e 质量验证 + ruff 分批清理 + 受控 arXiv 单次探针 + 计划确认复核
+
+基于 v6.161.0（`9487773`）继续一轮可验证迭代；不改 `docs/dev` 旧归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第四轮真实e2e与质量收尾记录.md`。
+
+- **真实 e2e 与半自动报告（严格额度治理）**：
+  - 使用免费、无需 key 的 `bing-academic` 直连通道完成真实检索→规划→账本→骨架→报告→发布门演练；未调用任何限额或付费接口，2027-01 月度额度台账在演练前后各引擎用量均为 0。结果仅为本地非官方演练，不做官方 judge 评分或领先宣称。
+  - 真实检索暴露并修复 **相似 claim 误合并**（`similarity.py`）：旧判据只按“核心 token 重叠 ≥2”合并，日期/站点后缀/泛词让 5 个仅同提 Anthropic 的不同页面聚成同一 claim，交叉验证虚报 2 条 verified；现在先剥日期与站点后缀，并要求重叠 ≥2 且覆盖较短陈述的 30%，保留近义改写与数值矛盾同组的既有语义。
+  - 修复 `discovery.topic_of` 的 `研究下` 前缀残留（不再产出 `下Anthro` 半截锚点）。
+  - 修复 `validate_report._section_missing` 把“只有编号+URL 登记表”的来源章节误报为空壳：来源章节认带 URL 或 `[N]` 引用编号的表格行，空表仍拦。
+  - 真实演练人工立论 3 条（2 verified + 1 pending 线索），由 `skeleton.py` 生成骨架并由 Lead 补写；`validate_report.py --allow-single-source` 通过（摘要层独立性 unknown，戳记 `weak_allowed=2`；1 条 pending 引用已标 `[WARN]`），`--verify-stamp --ledger` 返回戳有效。
+- **代码质量（ruff 安全分批）**：
+  - `ruff.toml` 规则集扩为 `E9/F63/F7/F82/F401/F541/F811/F841`；产品 scripts 清理未使用导入（F401，含 `server.py`）、无占位符 f-string（F541）与 9 处安全未使用变量（F841），可选依赖探测点保留 `import ddgs  # noqa: F401`；tests/evals 保留 legacy per-file-ignores；E731/E741/E402 命名/风格批次留待后续。
+  - 本地 `ruff 0.17.8`（`uv tool run --from ruff==0.17.8`）全仓 `All checks passed!`；`ci/fast_checks.py` 固定 ruff 版本并将 `test_v6162_iteration_fixes.py` 纳入离线清单（7 个文件，本地 60 passed），`.github/workflows/ci-quick.yml` 同步 pin `ruff==0.17.8`；新增一致性测试检查清单文件、pin 与规则集。
+- **受控 arXiv 单次探针**：以 `curl_cffi` 直接发 1 次 HTTPS GET（不重试、无 key、不耗限额，请求前过出口校验）访问 `https://export.arxiv.org/api/query?search_query=cat:cs.CL&max_results=1`，实测 `status=200`、`attempts=1`、`elapsed_s=0.34`、`bytes=2769`、`application/atom+xml`、`entry_count=1`；探针留档 `.research/v6162/arxiv/`。离线 MCP 冷启动/超时覆盖保持。
+- **计划确认与 CLI/文档同步**：复核 `--plan-confirm`/`--plan-confirm-notes` 带 `--output` 落盘、无 `--output` 打印 `[WARN]` 不落盘、旧计划缺字段默认 `pending`；`test_v6133_cli_reference_sync.py` 4 passed。`sync_test_counts.py --write` 将计数更新为内核 2348 + 壳 50 = 全量 2398（226 个测试文件）；`preflight.py` 的 `PROVENANCE` 新增 `v6.162.0`；锚点按指纹重定位后锚点/边界钉 80 passed；`SKILL.md` 850 行；emoji 回归通过。
+- **新增测试**：`tests/test_v6162_iteration_fixes.py`（5 项，覆盖相似聚类误合并、discovery 前缀、来源表格空壳判定、CI/ruff 配置一致性）。
+- **验证**：`preflight.py` 通过；相关回归复跑 **291 passed, 1 deselected**；离线快检 ruff `All checks passed!` + **60 passed**；全量 `run_all_tests.py` 最终实测 **2,376 passed / 0 failed / 4 skipped**（内核 2,328 passed + 2 skipped + 18 条 slow 未跑；壳 48 passed + 2 skipped；约 8 分钟；逐条失败日志机制正常，最终日志见 `.research/full_run_v6162_final.log`，仓库内留档目录 `.research/test-failures/`）。
+
+---
+
 ## v6.161.0 — 第三轮收尾迭代：门禁口径收敛 + 转链出口校验 + 最小 ruff/离线快检 + 计划确认 artifact
 
 基于 v6.160.0（`3f3989f`）继续上一轮审计留下的可验证收尾项；本轮不改 `docs/dev` 既有归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。实施记录见 `docs/dev/2027-01-01-第三轮收尾迭代记录.md`。

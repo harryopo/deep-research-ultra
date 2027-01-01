@@ -91,7 +91,6 @@ def relocate(pf=DEFAULT_PF, dry_run=False, src_root=None):
             mapping[(f, old)] = new
 
     # 重写：按 ast 定位每个行号字面量的 (行, 列)，从后往前替换
-    tree = ast.parse(text)
     edits = []   # (lineno, col_offset, old_text, new_text)
     def _collect(tname, value_node):
         if tname == 'PIN_ANCHORS':

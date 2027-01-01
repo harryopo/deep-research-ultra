@@ -36,7 +36,7 @@ import sqlite3
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 # 官方免费口径（2026-12 核查）：
 #   yuanbao  腾讯云 WSA 搜索：约 2000 次/月（2026-12 口径；邀请/活动可能不同）

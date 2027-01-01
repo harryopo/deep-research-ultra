@@ -23,10 +23,9 @@ Deep Research Ultra v4.0 — 调研进度反馈与质量自评
 - v3 没有调研质量自评 → v4 多维度质量评估
 """
 
-import json
 import time
-from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from dataclasses import dataclass
+from datetime import datetime
 from typing import Dict, List, Optional, Any
 
 
