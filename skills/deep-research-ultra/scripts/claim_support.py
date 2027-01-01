@@ -349,7 +349,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     checked, unsup = check(md, claims, reg)
 
     if not checked and not unsup:
-        print(f'ℹ 作者手写段里没有"带引用 + 带数字"的句子——本工具无事可查。'
+        print(f'[INFO] 作者手写段里没有"带引用 + 带数字"的句子——本工具无事可查。'
               f'（没挂引用的句子由 validate_report 的结论引用检查负责）')
         return 0
     if not unsup:

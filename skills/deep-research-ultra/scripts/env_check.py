@@ -320,7 +320,7 @@ def format_report(report: EnvReport, verbose: bool = False) -> str:
         lines.append('   修复：运行 setup 或安装对应依赖后重跑 --env-check')
     else:
         if report.net_skipped:
-            lines.append('ℹ 本次 --no-net 跳过了网络探测，数据源连通性未验证')
+            lines.append('[INFO] 本次 --no-net 跳过了网络探测，数据源连通性未验证')
         degrade = _degrade_lines(report)
         if degrade:
             lines.append('[WARN] 就绪（核心项全过），但下面这些不是零代价：')

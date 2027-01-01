@@ -112,7 +112,7 @@ python "${SKILL_DIR}/scripts/guard.py" --session {workspace}/.research/{session_
 | 命中落在哪 | 处置 | 为什么 |
 |-----------|------|--------|
 | 证据链里：`ledger/`、`shards/`、`claims/`、`sources/`、`report.md` | **逐条硬失败**，不留痕就盖不了戳 | 只有进了账本的文字才可能改变结论 |
-| 声明过的原始抓取材料：`scratch/`、`raw/` | 计数打印（`ℹ 另有 N 处…`），不拦停 | 那是别人写的页面原文，不是对本次调研的动作 |
+| 声明过的原始抓取材料：`scratch/`、`raw/` | 计数打印（`[INFO] 另有 N 处…`），不拦停 | 那是别人写的页面原文，不是对本次调研的动作 |
 
 留痕账认 `*injection*.jsonl` 这一族：实测四个维度各自自留了 `D5-injection.jsonl`、`D8-injection.jsonl`
 而不是共享的 `injection_log.jsonl`（并发写共享账的顾虑是真的，改名是它们的自救）——只认固定文件名的话，

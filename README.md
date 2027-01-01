@@ -128,11 +128,12 @@ git archive HEAD | tar -x -C ~/.qoder/plugins/cache/local/deep-research-ultra/7.
 | 依赖 | 用途 | 必需 |
 |---|---|---|
 | `ddgs` | DuckDuckGo 搜索（Layer 4 降级引擎） | 是 |
+| `curl_cffi` | 全部引擎共用的 TLS/JA3 传输层（缺装时学术/国内源易 406，`--env-check` 判硬缺失） | 是 |
 | Python 标准库 | urllib / json / subprocess（核心模块） | 内置 |
 | `mcp` | 仅注册为插件时才需要（承载 `server.py`） | 方式二必需 |
-| `jieba` | 中文分词（提升评分准确性） | 可选 |
+| `jieba` | 预留可选（当前代码未 import，不影响评分） | 可选 |
 
-核心模块仅依赖 Python 标准库 + ddgs，依赖体积做到最小。
+核心模块依赖 Python 标准库 + `ddgs` + `curl_cffi`，依赖体积做到最小。
 
 ## 配置
 
@@ -461,7 +462,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 223 个测试文件 / 2319 个用例
+        └── tests/                    # 224 个测试文件 / 2329 个用例
 ```
 
 ## 测试
@@ -477,7 +478,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2369 项**（内核 2319 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2379 项**（内核 2329 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 

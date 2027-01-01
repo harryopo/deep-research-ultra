@@ -388,6 +388,15 @@ PROVENANCE = {
                   SCRIPTS / "probe.py",
                   SCRIPTS / "setup-engines.ps1",
                   SCRIPTS / "tests" / "test_v6191_paper_search_alignment.py"],
+    "v6.160.0": [
+        SCRIPTS.parent.parent.parent / "run_all_tests.py",
+        SCRIPTS / "plan.py",
+        SCRIPTS / "research.py",
+        SCRIPTS / "engines" / "mcp_client.py",
+        SCRIPTS / "probe.py",
+        SCRIPTS / "tests" / "test_v6160_plan_audit_fixes.py",
+        SCRIPTS / "tests" / "test_v6195_no_emoji_in_product.py",
+    ],
     "v6.159.0": [
         SCRIPTS.parent.parent.parent / "run_all_tests.py",
         SCRIPTS / "plan.py",

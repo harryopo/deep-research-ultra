@@ -5,6 +5,26 @@
 
 ---
 
+## v6.160.0 — 第二轮独立多视角审计后的迭代：规划层扩样修复 + U+2139 门禁 + 工程/文档对齐
+
+依据 4 个只读审计视角（规划 A / 门禁 B / 工程 C / 限额 D）与主 Agent 复核，按「发现问题→修复→回归→复评」完成一轮迭代；报告与留档在 `.research/iter2/`（未入库）。本轮不改 `docs/dev` 既有归档与 `benchmarks/` 冻结基准，`SKILL.md` 保持 850 行。
+
+- **规划层（`plan.py` / `research.py`）**：
+  - 关键词匹配加英文词边界（`investments` 不再命中 `investment`）；移除泛词触发（`门槛`、`比较`、`选择`、裸 `research`）与英文 `research` 泛动词误落 academic；`company` 只有单个泛词不再定罪；学术强信号（论文/文献/综述/literature review 等）先于主题型，避免 `literature review on ... market` 被套成市场模板；新增中文“...研究”名词结尾与 `研究成果`/`research progress`/`横向比较`/`未来会如何发展` 等明确信号。
+  - 英文实体改为专名短语合并（`Duan Yongping`、`One Hundred Years of Solitude`、`Warren Buffett`），保留括号内缩写（`ADAS`），扩充停用词（`Researching`/`Summarize`/`Exploring` 等）；中文实体保留拉丁专名/缩写整词（`prometheus`/`Anthropic`/`Streamable`/`HTTP`），去虚词与填充词后整短语保留，清除旧实现的双字错位碎片（`子催`/`化剂` 等）。
+  - 查询词加字符硬上限兜底（中文 28 / 英文 80），超长时先按字符裁主题、保留 facet 后缀区分度（避免政策 facets 被截成同一条）；`--export-commands` 超长告警按语言区分阈值（zh 28 / en 80）。
+  - MECE 结果新增 `coverage_meaningful`（骨架无子节点为 False），`--plan-only` 对骨架计划注明 1.00 只是默认值、不代表覆盖；保留 `coverage_score=1.0` 与结构代理声明兼容既有断言。
+  - 扩样复评（官方 DRB 100 题，离线 API 层）：语言判定 100/100、实体为空 0 题、英文 facet 含汉字 0 条、超长/退化/主题锚缺失均 0 条；高置信模板 47 / 低置信 53（低置信全部要求 Lead 补 `--dimensions`），高置信误配候选较上一轮减少，低置信比例上升是收紧泛词触发的有意取舍（不将开放题复核候选宣称为“误判率”）。
+- **emoji 门禁**：全仓产品代码/文档残留的 U+2139 信息符号共 16 处替换为 `[INFO]` 或文字 `U+2139`；`test_v6195_no_emoji_in_product.py` 的 `EMOJI_RE` 显式收录 `\u2139` 并新增回归（`research.py` 等替换保持行号不变，锚点测试通过）。
+- **工程化（`run_all_tests.py`）**：摘要正则按行锚定并只解析最后一条摘要行（测试 stdout 中假的 `N passed in Xs` 不再污染合计/提前收工）；超时分支先打印已出现的失败清单；保留失败日志落盘机制并在全量运行中核验。
+- **限额 / MCP 冷启动**：`McpClient.INIT_TIMEOUT` / `CALL_TIMEOUT` 支持 `DRUX_MCP_INIT_TIMEOUT` / `DRUX_MCP_CALL_TIMEOUT` 覆盖，`probe.MCP_PROBE_BUDGET` 支持 `DRUX_MCP_PROBE_BUDGET` 覆盖（默认 30/60/45 不变，非数字/非正数回落，实例属性覆盖兼容）；未做隐式重试，`None`（通道失败）与 `[]`（0 命中）仍分开。
+- **门禁安全评估（未改代码的口径项）**：离线探针复核 verify_stamp 七类负例全拒绝、weak 门与 evidence_grade 在六场景一致、白名单十例边界全对；记录两处待产品决策的豁免口径不对称（`policy_rule+origin` 单源分级与 release 门；`evidence_tier=B`+`verify_method`）、三处库内直写 verified 旁路、cn_sources 转链未过 egress；当前本地威胁模型下不加 HMAC/不扩 guard 词表，详见审计报告与实施记录。
+- **文档与计数**：README 依赖表补 `curl_cffi` 并标注 `jieba` 当前未 import；`index.html` 旧 `plan-a/plugin-shell` README 链接改回仓库 README；`docs/官方测评对标与实测报告.md` 去掉固定旧基线表述；`.ai/HANDOFF.md` 注明叙事截至 v6.132、最新以 CHANGELOG 为准；`references/mcp-config.md` Firecrawl 额度统一为 1000/950；`sync_test_counts.py --write` 更新为内核 2329 + 壳 50 = 2379（224 个测试文件）。
+- **新增测试** `tests/test_v6160_plan_audit_fixes.py`（9 项）：关键词边界/泛词、学术优先、tech_compare/comparison、英文短语与停用词、中文实体保留拉丁/去碎片、facet 字符上限与后缀区分度、MECE `coverage_meaningful`、MCP 超时 env 覆盖与回落、`parse_summary` 只认最后摘要行；另有 `test_v6195_no_emoji_in_product.py` 新增 U+2139 覆盖 1 项。
+- **验证**：相关单测与锚点/文档测试通过；`preflight.py` 通过（过程门：通过）；全量 `run_all_tests.py` 实测 **2,357 passed / 0 failed / 4 skipped**（内核 2,309 passed + 2 skipped + 18 slow 未跑；壳 48 passed + 2 skipped；耗时约 8 分钟量级），日志落盘 `.research/test-failures/`。
+
+---
+
 ## v6.159.0 — 自评整改：全量测试转绿 + 规划语言/意图路由 + 门禁独立性口径对齐
 
 依据 `docs/非官方自评与多视角评审报告.md` 的 P0/P1 清单实施；过程记录见 `docs/dev/2027-01-01-自评修复实施记录.md`。本次未改 `docs/dev/` 既有归档、`benchmarks/` 冻结基准与 `SKILL.md`（保持 850 行）。
@@ -38,7 +58,7 @@
 - **新增 HasData Web Scraping 工具** `scripts/hasdata_scrape.py`：显式调用 `POST https://api.hasdata.com/scrape/web`（`x-api-key: $HASDATA_API_KEY`，只从环境变量读取、只发该主机）；支持 `--format`、`--extract-rules`、`--ai-extract-rules`、`--wait-for`、`--no-js`、`--screenshot`、`--output`。不接入 `body_fetch` 自动链路，避免批量调研隐式消耗额度。收费口径按官方表（2026-12 核查）：datacenter + `jsRendering=false` 1 credit、默认 true 10 credits；residential 5/15 credits；调用前按估算预扣，失败也保守计入。请求统一经共享传输层 `engines/fallback._http_post`（`allow_redirects=False` 禁 3xx、`max_retries=1` 只发一次）发送；`engines/fallback.py` 出口白名单只放行 `api.hasdata.com`（不放行 hasdata.com 全域）。
 - **全量审查发现并修复**：新脚本第一版直接使用 `urllib.request` 发请求，被 `test_v6151_transport.py` 拦下（绕过带 TLS 指纹/状态记录的共享传输层）；已改用 `engines/fallback._http_post` 并保留 `allow_redirects=False`，同时在出口白名单补 `api.hasdata.com`。全量复跑时该测试由红转绿。
 - **已发生的验证调用补记台账**：2026-12-31 对 `api.hasdata.com/scrape/web` 的单次验证（默认 JS 渲染，官方 10 credits）补记为 `hasdata-scrape` 预扣 10，真实台账显示 HasData 共享池 10/950；不再重复发起联网验证。
-- **审查修复**：`quota_guard.py` 输出中的 `ℹ` 信息符号改为 `[INFO]`；HasData 共享池及 `hasdata-scrape` 写入 README/SKILL 单行规则/data-sources/playbooks/新用户密钥清单；`mcp-config.md` 补 HasData 网页抓取说明；`SKILL.md` 保持 850 行。
+- **审查修复**：`quota_guard.py` 输出中的 U+2139 信息符号改为 `[INFO]`；HasData 共享池及 `hasdata-scrape` 写入 README/SKILL 单行规则/data-sources/playbooks/新用户密钥清单；`mcp-config.md` 补 HasData 网页抓取说明；`SKILL.md` 保持 850 行。
 - **新增测试** `tests/test_v6196_hasdata_scrape_quota.py`（10 项）：共享 bucket 扣减与超限拦截、环境变量新名优先/旧名兼容、四档计费估算、payload/非法 URL、缺 key 零网络零扣费、零额度零网络、成功调用只打 api.hasdata.com 且 x-api-key 正确、HTTP 错误保守计入、3xx 重定向硬拒、CLI 输出。
 - **架构文档**：`docs/架构与调研范式对标报告.md`：系统分层与流程、与 OpenAI Deep Research / Anthropic Multi-Agent Research / DeepResearch Bench（RACE+FACT）等范式映射、HasData 共享池架构图、可验证指标与下一步路线；明确不宣称未经外部基准验证的“全面超越”。
 - **验证**：新增测试与 quota/Bing/Docs/playbook/签名/锚点/禁 emoji 回归通过；`sync_test_counts --write` 更新计数（内核 2305 + 壳 50 = 2355 收集，222 个测试文件）；preflight 通过；全量 `run_all_tests.py` 实测 **2,333 passed / 0 failed / 4 skipped**（内核 2,285 passed + 2 skipped，壳 48 passed + 2 skipped）。
@@ -4610,7 +4630,7 @@ v6.101 补完市场/注册表源后做了一次**端到端实跑**（不是探�
 ```
 [STATS] 找到 10 条结果（来自 2 个引擎）
 [WARN] 10 条与查询词几乎无重叠（relevance < 50）
-ℹ 9 条相关性判定失效（封顶 0、grade=unrated）
+[INFO] 9 条相关性判定失效（封顶 0、grade=unrated）
 ```
 
 npm 那 5 条是 `dsh-mcp-connector` / `@antv/g-plugin-canvas-picker` / `openxiangda-cli`
@@ -6546,7 +6566,7 @@ Meditation EEG Dataset`（EEG 冥想数据集）与 `Bitstream-Corrupted Video R
 ```
 [CALC] 相关性分布（留下的 8 条）：36 ~ 74，中位 52
 [WARN] 其中 4 条仍低于 50 —— 过滤只保证「高相关的够数」，不保证「留下的都切题」。
-ℹ N 条相关性判定失效（封顶 0、grade=unrated）：那是判定器没听懂这个语料，
+[INFO] N 条相关性判定失效（封顶 0、grade=unrated）：那是判定器没听懂这个语料，
    **不是「评出来不相关」**，别当零分读。
 ```
 

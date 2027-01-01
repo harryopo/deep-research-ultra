@@ -110,7 +110,7 @@ def _guard_issues(ledger_dir: str) -> List[str]:
                    + '）但没有留痕：写一行进 injection_log.jsonl 再盖戳')
     if raw_only:
         import sys as _sys
-        print(f'ℹ 原始抓取材料里另有 {len(raw_only)} 处指令形态（不拦盖戳，进了账本才拦）',
+        print(f'[INFO] 原始抓取材料里另有 {len(raw_only)} 处指令形态（不拦盖戳，进了账本才拦）',
               file=_sys.stderr)
     return out
 

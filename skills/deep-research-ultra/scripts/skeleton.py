@@ -497,7 +497,7 @@ def _main(argv: Optional[List[str]] = None) -> int:
         picked = guess_intent(seed)
         for name, why in AUTO_EXCLUDED.items():
             if name in seed.lower():
-                print(f'ℹ 主题里出现「{name}」相关说法，但 {why}', file=sys.stderr)
+                print(f'[INFO] 主题里出现「{name}」相关说法，但 {why}', file=sys.stderr)
         intent = picked['intent']
         print(f'[ROUTE] --intent auto → {intent}（{"判出来了" if picked["decided"] else "没判出来，走默认"}）：'
               f'{picked["reason"]}', file=sys.stderr)

@@ -423,6 +423,18 @@ def _tool_error_text(result: Any) -> str:
     return ''
 
 
+def _env_seconds(name: str, default: float) -> float:
+    """读取秒数环境变量：缺省/非数字/非正数一律回落默认值（v6.160.0）。"""
+    raw = os.environ.get(name, '').strip()
+    if not raw:
+        return float(default)
+    try:
+        val = float(raw)
+    except ValueError:
+        return float(default)
+    return val if val > 0 else float(default)
+
+
 class McpClient:
     """
     MCP 服务器客户端
@@ -436,9 +448,11 @@ class McpClient:
 
     # initialize 握手预算（秒）。本机实测冷启动握手耗时：
     # open-websearch 19.2s、paper-search 10.1s、arxiv 1.3s——顶在 10s 会把前两个必判"超时"
-    INIT_TIMEOUT = 30
+    # v6.160.0：可用 DRUX_MCP_INIT_TIMEOUT / DRUX_MCP_CALL_TIMEOUT 覆盖（冷启动慢的
+    # 宿主免改源码；非正数/非数字回落默认）。实例属性赋值仍优先，兼容既有测试。
+    INIT_TIMEOUT = _env_seconds('DRUX_MCP_INIT_TIMEOUT', 30)
     # 工具调用超时（秒）
-    CALL_TIMEOUT = 60
+    CALL_TIMEOUT = _env_seconds('DRUX_MCP_CALL_TIMEOUT', 60)
 
     def __init__(self, server_name: str, config: Optional[Dict] = None):
         """

@@ -44,9 +44,10 @@ WALL_LIMIT = float(os.environ.get('DRUX_TEST_WALL', '1500'))
 # 没留下来，无法复盘。从这版起：每次运行都留日志，有失败时把 FAILED 行打出来。
 FAILURE_LOG_DIR = REPO / '.research' / 'test-failures'
 
-# pytest -q 的最后一句摘要：「1954 passed, 7 failed, 3 skipped in 812.40s」。
-# 认到它就等于拿到了结论——后面只剩退出动作，退出挂住与结论无关。
-_SUMMARY_RE = re.compile(r'\d+ (?:passed|failed|skipped)(?:[,\s].*?)? in [\d.]+s')
+# v6.160.0：按行锚定摘要（行首数字、行尾 in Xs），避免测试 stdout 里碰巧出现
+# "3 passed in 1s" 时提前收工或把计数算重。
+_SUMMARY_RE = re.compile(
+    r'(?m)^\s*\d+ (?:passed|failed|skipped)(?:[,\s].*?)? in [\d.]+s\s*$')
 
 
 def failure_lines(out: str):
@@ -91,7 +92,11 @@ def parse_summary(out: str):
     skipped 单列不计入 failed：环境缺件（如 Windows 无 bash）该照实报跳过，
     混进 failed 会把"这台机器跑不了"读成"回归了"。"""
     counts = {'passed': 0, 'failed': 0, 'skipped': 0}
-    for num, word in re.findall(r'(\d+) (passed|failed|skipped)', out):
+    # v6.160.0：只认最后一条摘要行；测试正文里打印的 "3 passed" 不再污染合计
+    summary_lines = [ln for ln in (out or '').splitlines()
+                     if _SUMMARY_RE.match(ln)]
+    target = summary_lines[-1] if summary_lines else (out or '')
+    for num, word in re.findall(r'(\d+) (passed|failed|skipped)', target):
         counts[word] = int(num)
     return counts['passed'], counts['failed'], counts['skipped']
 
@@ -158,6 +163,11 @@ def main() -> int:
             print(f'!! {label}: 超过 {WALL_LIMIT:.0f}s 仍未结束 —— 挂住了，'
                   f'这不是通过（也不是失败：没有摘要）')
             print(log_note)
+            fails = failure_lines(out)
+            if fails:
+                print(f'   已出现的失败清单（{len(fails)} 条，可能不完整）：')
+                for ln in fails[:30]:
+                    print('   - ' + ln)
             tail = out[-2000:]
             if tail.strip():
                 print('   已捕获输出的最后 2000 字：')

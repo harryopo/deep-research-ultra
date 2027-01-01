@@ -169,25 +169,75 @@ complex existing relevant proposed operating shared context systematically exami
 integrate technical principles guidelines recommendations between boundaries responsibility
 conclude proposed regarding toward towards via using used use ensure based also more most
 effectively replicate
+summarize summary summarizing acting act draft drafting crafting craft investigate
+investigating investigation researching researched explore exploring explores cover
+covers covering
+objective objectives topic topics current currently recent
+recently various explanation connections connection differences difference furthermore
+elaborate examine examining analysis analyze analyzing assessment assess identify
+identifying conduct conducting discussing develop developing design designing
+world worlds wealthiest governments
 """.split())
 
 
-def _en_entities(text: str) -> List[str]:
-    """英文主题实体：去括号补充语 → 专名/缩写优先 → 不足时补前 2 个实词。"""
-    s = re.sub(r'\([^)]*\)', ' ', str(text or ''))
-    tokens = re.findall(r"[A-Za-z][A-Za-z0-9\.\-']*", s)
-    proper: List[str] = []
+def _en_proper_phrases(text: str) -> List[str]:
+    """英文专名短语：连续大写词（含 of/and/& 等连接词）合并为一个短语。
+
+    旧实现逐词抽取，Duan Yongping / One Hundred Years of Solitude 被拆散；
+    同时去掉句首祈使/模板词（Researching / Summarize / Topic / Objective 等）。
+    """
+    s = re.sub(r'[()\[\]]', ' ', str(text or ''))
+    toks = list(re.finditer(r"[A-Za-z][A-Za-z0-9\.\-']*", s))
+    out: List[str] = []
     seen = set()
-    for tok in tokens:
-        clean = re.sub(r"['\u2019]s$", '', tok).strip('.-')
-        if len(clean) < 2:
+    i = 0
+    connectors = {'of', 'and', 'the', 'for', '&', 'de', 'la', 'von', 'van'}
+
+    def clean(tok: str) -> str:
+        return re.sub(r"['\u2019]s$", '', tok).strip('.-')
+
+    while i < len(toks):
+        t = clean(toks[i].group(0))
+        low = t.lower()
+        if len(t) < 2 or low in _EN_STOPWORDS or not t[0].isupper():
+            i += 1
             continue
-        low = clean.lower()
-        if clean[0].isupper() and low not in _EN_STOPWORDS:
-            if low not in seen:
-                seen.add(low)
-                proper.append(clean)
+        parts = [t]
+        j = i + 1
+        while j < len(toks):
+            gap = s[toks[j - 1].end():toks[j].start()]
+            nxt = clean(toks[j].group(0))
+            nlow = nxt.lower()
+            if re.fullmatch(r'\s+', gap) and len(nxt) >= 2 and nxt[0].isupper() \
+                    and nlow not in _EN_STOPWORDS:
+                parts.append(nxt)
+                j += 1
+                continue
+            if j + 1 < len(toks) and re.fullmatch(r'\s+', gap) \
+                    and nlow in connectors:
+                gap2 = s[toks[j].end():toks[j + 1].start()]
+                nxt2 = clean(toks[j + 1].group(0))
+                if re.fullmatch(r'\s+', gap2) and nxt2 and nxt2[0].isupper():
+                    parts.extend([nxt, nxt2])
+                    j += 2
+                    continue
+            break
+        phrase = ' '.join(parts)
+        key = phrase.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(phrase)
+        i = j
+    return out
+
+
+def _en_entities(text: str) -> List[str]:
+    """英文主题实体：保留括号内缩写 → 专名短语优先 → 不足时补前 2~3 个实词。"""
+    s = re.sub(r'[()\[\]]', ' ', str(text or ''))
+    tokens = [m.group(0) for m in re.finditer(r"[A-Za-z][A-Za-z0-9\.\-']*", s)]
+    proper = _en_proper_phrases(s)
     out = list(proper)
+    seen = {p.lower() for p in out}
     # 专名够 2 个就不补实词；只有 1 个（如只有 ADAS 缩写）补 2 个；一个都没有补 3 个
     need = 2 if len(proper) == 1 else (3 if not proper else 0)
     for tok in tokens:
@@ -197,7 +247,7 @@ def _en_entities(text: str) -> List[str]:
         low = clean.lower()
         if len(clean) < 4 or low in _EN_STOPWORDS or low in seen:
             continue
-        if not clean.isalpha():
+        if not re.fullmatch(r'[A-Za-z][A-Za-z\-]*', clean):
             continue
         seen.add(low)
         out.append(clean)
@@ -215,41 +265,65 @@ _ZH_QUESTION_WORDS = (
 )
 
 
+# v6.160.0：中文填充词（不承担检索实体，留在实体里会挤掉主题锚）
+_ZH_FILLER = (
+    '通常', '一般', '情况', '比如', '例如', '但是', '而且', '因此', '所以',
+    '如果', '虽然', '通过', '对于', '关于', '目前', '现在', '当前', '这个',
+    '那个', '这些', '那些', '一些', '一种', '一个', '各种', '不同', '可以',
+    '能够', '需要', '应该', '主要', '重要', '我们', '你们', '他们', '它们',
+    '自己', '以及', '并且', '或者', '还是', '就是', '只是', '非常', '比较',
+    '特别', '这么', '那么', '怎样', '怎么样', '请问', '帮我', '为我', '什么',
+    '有没有', '有何', '是否', '相关', '方面', '领域', '具体', '实际', '真正',
+    '进一步', '同时', '此外', '另外', '然后', '最后', '首先', '其次', '由于',
+    '因为', '从而', '进而', '并且', '以便', '用来', '用于', '进行', '开展',
+)
+_ZH_GENERIC = {
+    '情况', '问题', '方案', '方式', '领域', '方面', '结果', '工作', '内容',
+    '资料', '时候', '地方', '东西', '事情', '部分', '过程', '作用', '影响',
+    '特点', '优势', '劣势', '挑战', '趋势', '现状', '未来', '发展', '应用',
+    '系统', '方法', '技术', '研究', '分析', '总结', '调研', '请问', '什么',
+    '热门', '最感兴趣', '认为', '采用', '使用', '常见', '最新发布', '基础上',
+}
+
+
 def _zh_entities(text: str) -> List[str]:
-    """中文主题实体：去疑问/指令套话 → 标点切分 → 长片段按高频双字词拆。"""
-    s = str(text or '')
-    for w in sorted(_ZH_QUESTION_WORDS, key=len, reverse=True):
-        s = s.replace(w, ' ')
-    grams: Dict[str, int] = {}
-    for run in re.findall(r'[\u4e00-\u9fff]+', s):
-        for i in range(len(run) - 1):
-            g = run[i:i + 2]
-            grams[g] = grams.get(g, 0) + 1
-    raw = re.split(r'[\s，,。；;：:、？！?!（）()\[\]“”"\'—\-/]+', s)
-    tokens: List[str] = []
-    for t in raw:
-        t = t.strip()
-        if len(t) > 2 and t.endswith('中'):
-            t = t[:-1]          # "刑罚体系中" 的方位词尾
-        if len(t) < 2:
+    """中文主题实体：保留拉丁专名/缩写 + 去疑问/指令套话 + 连续切片成词。
+
+    v6.160.0：旧实现对 >6 字的整段做“高频双字滑动”，错位会切出 子催/化剂/
+    在教/育领 这类碎片，还把 什么/通常/情况 当实体。改为：去掉虚词/填充词后
+    先按标点/虚词切分，再对仍超长的片段按 4 字步长切片；过滤单字和泛词。
+    """
+    original = str(text or '')
+    # 中文题里的拉丁专名/缩写先原样保留（Prometheus / Anthropic / Streamable）
+    latin: List[str] = []
+    for tok in re.findall(r'[A-Za-z][A-Za-z0-9+.#-]*', original):
+        t = tok.strip('.-')
+        if len(t) < 2 or t.lower() in ('vs', 'and', 'or', 'the', 'of', 'in', 'on', 'for'):
             continue
-        if len(t) > 6:
-            kept, i = [], 0
-            while i < len(t) - 1:
-                g = t[i:i + 2]
-                if re.fullmatch(r'[\u4e00-\u9fff]{2}', g) and grams.get(g, 0) >= 2:
-                    kept.append(g)
-                    i += 2
-                else:
-                    i += 1
-            if kept:
-                tokens.extend(kept)
-                continue
-            tokens.append(t[:6])
-        else:
-            tokens.append(t)
+        if t.lower() not in {x.lower() for x in latin}:
+            latin.append(t)
+    s = original
+    for w in sorted(set(_ZH_QUESTION_WORDS) | set(_ZH_FILLER), key=len, reverse=True):
+        s = s.replace(w, ' ')
+    # 去拉丁后再做中文切分，避免 Gaussian 等和中文粘成一个长片段
+    s = re.sub(r'[A-Za-z][A-Za-z0-9+.#-]*', ' ', s)
+    # 标点与高频虚词/单字助词做切分（不切 中/上/下，避免破坏 中国/市场 等词）
+    s = re.split(r'[\s，,。；;：:、？！?!（）()\[\]“”"\'—\-/]+'
+                 r'|(?:对于|关于|针对|通过|基于|利用|采用|进行|实现|提升|提高|降低|增加|减少|'
+                 r'优化|解决|构建|覆盖|包括|涉及|围绕|按照|依据|结合|比较|分析|研究|评估|'
+                 r'预测|了解|帮助|支持|用于|用来|以便|从而|进而|同时|但是|而且)'
+                 r'|[的是了着过和与及或把被将而则就都也还又再却但其之此这那们你我他她它对使让]', s)
+    tokens: List[str] = []
+    for raw in s:
+        t = raw.strip()
+        t = re.sub(r'^(?:在|向|从|到|以|于|跟|同|比)+', '', t)
+        t = re.sub(r'(?:在|中|上|下|里|时|后|前|内|外)$', '', t)
+        if len(t) < 2 or t in _ZH_GENERIC or not re.search(r'[\u4e00-\u9fff]', t):
+            continue
+        # 整段保留（长短语比切成 4 字碎片更有检索价值）；>16 字才截断
+        tokens.append(t if len(t) <= 16 else t[:12])
     out: List[str] = []
-    for t in tokens:
+    for t in latin + tokens:
         if any(t in e or e in t for e in out):
             continue
         out.append(t)
@@ -389,9 +463,10 @@ QUERY_FACETS_BY_THEME_EN = {
 # 主题类型关键词。clarify_topic 与 generate_query_facets 共用同一张表，
 # 免得"选维度用一套词、选查询口吻用另一套词"，两边判出不同主题。
 THEME_KEYWORDS = {
+    # v6.160.0：移除泛用比喻词“门槛”（低代码题“降低开发门槛”曾被误判政策）
     'policy': ('政策', '补贴', '补助', '奖补', '奖励', '资助', '申报', '认定',
                '资质', '税收', '优惠', '减免', '专项', '扶持', '办法', '条例',
-               '通知', '文号', '备案', '入库', '门槛', '条件', '标准'),
+               '通知', '文号', '备案', '入库', '条件', '标准'),
     # v6.159.0：法律/刑罚/责任题不再落通用技术骨架（DRB 死刑题、ADAS 责任题）
     'legal': ('法律', '法规', '刑罚', '死刑', '量刑', '罪名', '犯罪', '违法',
               '侵权', '判例', '裁判', '司法', '诉讼', '仲裁', '合规', '刑法',
@@ -400,15 +475,37 @@ THEME_KEYWORDS = {
               'tort', 'criminal', 'litigation', 'jurisdiction', 'regulatory',
               'regulation', 'compliance'),
     # v6.159.0：投资哲学/投资方法题（DRB 段永平/巴菲特/芒格题）
+    # v6.160.0：补 invest/invests 但不用 investments——避免把“企业 AI 投入”
+    # 这类公司报道误当投资哲学题（id=57 复核）
     'investment': ('投资', '价值投资', '选股', '炒股', '持仓', '巴菲特', '芒格',
                    '段永平', '投资哲学', '资产配置',
-                   'investment', 'investing', 'investor', 'portfolio',
-                   'buffett', 'munger', 'value investing', 'stock picking'),
+                   'investment', 'investing', 'invest', 'invests', 'investor',
+                   'portfolio', 'buffett', 'munger', 'value investing',
+                   'stock picking'),
     'company': ('公司', '企业', '尽调', '财报', '营收', '毛利', '融资',
                 '估值', '团队', '股权'),
+    # v6.160.0：市场类补英文词，避免 market research 题被 academic 抢走
     'market': ('市场', '行业', '产业', '赛道', '规模', '份额', '格局',
-               '竞争', '供应链', '上下游', '需求', '渗透率'),
+               '竞争', '供应链', '上下游', '需求', '渗透率',
+               'market', 'markets', 'industry', 'industries', 'market share',
+               'market size', 'penetration rate', 'competitive landscape'),
 }
+
+# 企业类里“一个词就足够”的强财务词；泛用的“公司/企业/团队”需要 ≥2 个不同命中
+_COMPANY_STRONG = ('尽调', '财报', '营收', '毛利', '融资', '估值', '股权')
+
+
+def _kw_hit(text_lower: str, kw: str) -> bool:
+    """关键词命中：纯英文/数字词按词边界匹配，中文按子串匹配。
+
+    旧实现用 `kw in text`，investment 会命中 investments、company 会命中
+    accompany、“vs” 会命中 vs.；英文词边界能去掉这类伪命中。
+    """
+    kw_l = kw.lower()
+    if re.fullmatch(r'[a-z0-9 .\-]+', kw_l):
+        pat = r'(?<![a-z0-9])' + re.escape(kw_l) + r'(?![a-z0-9])'
+        return re.search(pat, text_lower) is not None
+    return kw_l in text_lower
 
 # 非主题型意图关键词（明确技术/软件意图时优先于通用 comparison）
 INTENT_KEYWORDS = {
@@ -565,8 +662,15 @@ def detect_theme(text: str) -> str:
     for mod in ('产业化', '大规模'):
         low = low.replace(mod, ' ')
     for theme in ('policy', 'legal', 'investment', 'company', 'market'):
-        if any(kw in low for kw in THEME_KEYWORDS[theme]):
-            return theme
+        hits = [kw for kw in THEME_KEYWORDS[theme] if _kw_hit(low, kw)]
+        if not hits:
+            continue
+        # v6.160.0：企业类只有“企业/公司/团队”这类泛词时不单独定罪，
+        # 避免“水务企业技术创新成果”被套成财报估值模板；有强财务词或 ≥2 个命中才认
+        if theme == 'company':
+            if len(hits) < 2 and not any(h in _COMPANY_STRONG for h in hits):
+                continue
+        return theme
     return ''
 
 
@@ -585,11 +689,28 @@ QUERY_MAX_CHARS = 28
 QUERY_MAX_CHARS_EN = 80
 
 
+def _clip_query(q: str, limit: int) -> str:
+    """硬字符上限兜底（v6.160.0）：中文无空格时词数截断压不住长度，必须按字符裁。
+
+    英文优先在词边界回退，避免把最后一个英文单词切成半个；中文按字符截断。
+    """
+    q = str(q or '').strip()
+    if len(q) <= limit:
+        return q
+    s = q[:limit].rstrip(' ,;，；')
+    if limit < len(q) and re.match(r'[A-Za-z0-9]', q[limit]) \
+            and re.search(r'[A-Za-z0-9]$', s):
+        sp = s.rfind(' ')
+        if sp > 0:
+            s = s[:sp]
+    return s.strip(' ,;，；')
+
+
 def compose_query(topic_part: str, phrase_part: str, suffix: str,
                   limit: int = QUERY_MAX_CHARS,
                   topic_word_cap: int = 2,
                   topic_word_floor: int = 1) -> str:
-    """三段拼一条查询，超长时按"后缀 → 主题 → 维度"的顺序裁。
+    """三段拼一条查询，超长时按"后缀 → 主题 → 维度"的顺序裁，最后按字符兜底。
 
     裁的顺序就是破坏力从小到大的顺序：
     - facet 后缀是**类型区分符**（适用条件/金额/未通过/审核），4 词留 1 词仍能区分
@@ -614,7 +735,17 @@ def compose_query(topic_part: str, phrase_part: str, suffix: str,
         t = t[:topic_word_floor]
     if len(build()) > limit and len(p) > 1:
         p = p[:1]
-    return build()
+    # v6.160.0：仍超长时先按字符裁主题、把位置留给 facet 后缀——后缀是区分符，
+    # 被硬截断成同一个字会让四类查询撞成一条（v6.150 政策后缀实测）
+    if len(build()) > limit and s:
+        s_join = ' '.join(s)
+        budget = limit - len(s_join) - 1
+        if budget > 0 and len(' '.join(t)) > budget:
+            t_clip = _clip_query(' '.join(t), budget)
+            t = t_clip.split() if t_clip else []
+        elif budget <= 0:
+            s = _clip_query(s_join, limit).split()
+    return _clip_query(build(), limit)
 
 
 def generate_query_facets(question: str, preset_key: str = 'standard',
@@ -676,7 +807,10 @@ def generate_query_facets(question: str, preset_key: str = 'standard',
                                    swap_label_for_phrase(phrase_part or ''),
                                    spec['suffix'])
         else:
-            _q = f'{q} {spec["suffix"]}'.strip()
+            # v6.160.0：未知分段时也走 compose_query，避免硬截断把 facet 后缀切得彼此一样
+            _q = compose_query(q, '', spec['suffix'],
+                               limit=(QUERY_MAX_CHARS_EN if q_lang == 'en' else QUERY_MAX_CHARS),
+                               topic_word_cap=99, topic_word_floor=99)
         facets.append({'facet': name, 'query': _q, 'cures': spec['cures']})
     return facets
 
@@ -1153,6 +1287,7 @@ class IssueTree:
                 'coverage_score': float,   # 覆盖度（1=完全覆盖，越高越好）
                 'coverage_basis': 'structural_proxy',  # 覆盖度只是结构代理（见下）
                 'coverage_is_proxy': True,
+                'coverage_meaningful': bool,  # 骨架无子节点时为 False（分数是平凡默认值）
                 'coverage_definition': str,
                 'issues': List[str],       # 发现的问题
                 'suggestions': List[str],  # 改进建议
@@ -1242,9 +1377,11 @@ class IssueTree:
             # v6.159.0：明说这个分数是什么——结构代理，不是语义覆盖
             'coverage_basis': 'structural_proxy',
             'coverage_is_proxy': True,
+            'coverage_meaningful': bool(parents),
             'coverage_definition': (
                 'coverage_score = 子节点数在 3–7 的父节点占比（结构代理，'
-                '不检查语义覆盖；语义覆盖看证据账本/EvidenceRequirement）'),
+                '不检查语义覆盖；无子节点的骨架计划默认为 1.00 但无意义；'
+                '语义覆盖看证据账本/EvidenceRequirement）'),
             'issues': issues,
             'suggestions': suggestions,
             'total_questions': len(all_questions),
@@ -1604,24 +1741,58 @@ class PlanGenerator:
     def _detect_intent(topic_lower: str, lang: str) -> tuple:
         """主题类型/意图检测，返回 (detected_dimension, template_confidence)。
 
+        v6.160.0：词边界 + 去泛词（比较/选择/研究/research 不再单凭一个词套错模板）。
+        命中的是明确信号才给 high；模糊题返回 '' / low，由调用方要求 Lead 补 --dimensions。
         - 主题型（政策/法律/投资/企业/市场）先判；
-        - 软件插件对比（tech_compare）先于通用对比（仅在话题含 plugin 等词时命中）；
-        - 命中任一模板 → high；一个都不命中 → '' / low（由调用方要求 Lead 补 --dimensions）。
+        - 软件插件对比（tech_compare）先于通用对比；
+        - 学术模板只认论文/文献/研究方法等强信号，或中文题以“研究”作名词结尾。
         """
-        theme = detect_theme(topic_lower)
+        low = str(topic_lower or '').lower()
+        # v6.160.0：学术强信号先于主题——纯粹“文献综述/论文/研究进展”不因题面顺带
+        # 出现 market/industry 就被套成市场模板（DRB id=72 literature review）
+        acad_strong = ('论文', '文献', '综述', '学术', '研究方法', '研究进展',
+                       '研究成果', '实验方法', '数据集', '评估指标', '关键论文',
+                       'paper', 'papers', 'literature', 'academic',
+                       'literature review', 'systematic review', 'bibliometric',
+                       'peer-reviewed', 'research progress')
+        if any(_kw_hit(low, kw) for kw in acad_strong):
+            return 'academic', 'high'
+        theme = detect_theme(low)
         if theme:
             return theme, 'high'
-        if any(kw in topic_lower for kw in INTENT_KEYWORDS['tech_compare']):
+        if any(_kw_hit(low, kw) for kw in INTENT_KEYWORDS['tech_compare']):
             return 'tech_compare', 'high'
-        if any(kw in topic_lower for kw in ['vs', '对比', 'compare', '比较']):
+        comp = ('vs', 'versus', 'compare', 'comparison', 'difference', 'differences',
+                'trade-off', 'tradeoffs', '对比', '对比分析', '比较分析', '横向比较',
+                '区别', '差异', '异同')
+        if any(_kw_hit(low, kw) for kw in comp):
             return 'comparison', 'high'
-        if any(kw in topic_lower for kw in ['趋势', 'trend', '未来', 'future', '演进']):
+        trend = ('趋势', '演进', '未来方向', '未来发展', '未来会如何发展',
+                 '未来如何发展', '未来走向', '发展前景', 'trend', 'trends',
+                 'future', 'roadmap')
+        if any(_kw_hit(low, kw) for kw in trend):
             return 'trend', 'high'
-        if any(kw in topic_lower for kw in ['最佳实践', 'best practice', '实践', 'practice']):
+        bp = ('最佳实践', '最佳方案', 'best practice', 'best practices',
+              '实践', 'practice')
+        if any(_kw_hit(low, kw) for kw in bp):
             return 'best_practice', 'high'
-        if any(kw in topic_lower for kw in ['论文', 'paper', '学术', 'academic', '研究', 'research']):
+        # 中文名词性结尾“...研究”（如“大语言模型微调技术研究”）；不匹配“研究下/研究得出”
+        if re.search(r'[\u4e00-\u9fff]', low) and \
+                re.search(r'(?:研究|技术研究)\s*[。.!！?？]*$', low):
             return 'academic', 'high'
-        if any(kw in topic_lower for kw in ['选型', '选择', '哪个', 'best', '推荐']):
+        if _kw_hit(low, 'research'):
+            co = ('methodology', 'experiment', 'experimental', 'dataset',
+                  'benchmark', 'evaluation metrics', 'empirical', 'scientific method')
+            if any(_kw_hit(low, kw) for kw in co):
+                return 'academic', 'high'
+        if any(_kw_hit(low, kw) for kw in ('选型', '技术选型', '框架选型', '方案选型',
+                                           '怎么选', '如何选择', '选哪个', '选哪',
+                                           '哪个更好', '工具推荐', '方案推荐',
+                                           '最佳工具', '最佳框架')):
+            return 'tech_select', 'high'
+        if lang == 'en' and re.search(
+                r'\bbest\b[^.!?\n]{0,40}\b(?:tool|software|library|framework|platform|app|product|package|option)s?\b',
+                low):
             return 'tech_select', 'high'
         return '', 'low'
 

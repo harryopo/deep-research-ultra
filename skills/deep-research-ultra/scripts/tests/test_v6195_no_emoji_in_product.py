@@ -22,7 +22,7 @@ SKILL_ROOT = SCRIPTS.parent
 REPO_ROOT = SKILL_ROOT.parents[1]
 
 EMOJI_RE = re.compile(
-    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\uFE0F\u200D]"
+    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\u2139\uFE0F\u200D]"
 )
 
 
@@ -56,6 +56,11 @@ def _candidate_files():
             for pat in ("*.py", "*.sh", "*.ps1"):
                 out.extend(d.rglob(pat))
     return sorted(set(out))
+
+
+def test_information_symbol_is_covered():
+    """U+2139 信息符号曾漏出码点范围，回归钉住它必须被门禁识别。"""
+    assert EMOJI_RE.search('\u2139'), 'U+2139 应被 EMOJI_RE 拦截'
 
 
 def test_product_files_have_no_emoji():

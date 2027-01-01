@@ -405,7 +405,7 @@ def _main(argv: Optional[List[str]] = None) -> int:
               file=sys.stderr)
     if raw_only:
         dirs = sorted({h['file'].split('/', 1)[0] for h in raw_only})
-        print(f'ℹ 另有 {len(raw_only)} 处指令形态在原始抓取材料（{", ".join(dirs)}/）里：'
+        print(f'[INFO] 另有 {len(raw_only)} 处指令形态在原始抓取材料（{", ".join(dirs)}/）里：'
               f'那是厂商 README/页面原文，按目录计数不逐条拦停；'
               f'一旦进入账本或报告就必须留痕')
     if not bad and hits:

@@ -37,7 +37,7 @@ v4.0 改用 MCP 服务器作为首选数据源：
 | **Tavily MCP** | 1000 次/月 | 4+ | [OK] | AI 搜索 + 内容提取 + 网站地图 + 爬取 | [STAR][STAR][STAR][STAR][STAR] |
 | **arxiv-mcp-server** | 完全免费 | 4 | [OK] | arXiv 论文搜索与下载 | [STAR][STAR][STAR][STAR][STAR] |
 | **paper-search-mcp** | 完全免费 | 多个 | [OK] | 本引擎只用 7 个公开源（arXiv/PubMed/bioRxiv/medRxiv/Semantic Scholar/Crossref/IACR；默认并查 arXiv+Semantic Scholar+Crossref）；已禁用 Sci-Hub/Google Scholar | [STAR][STAR][STAR][STAR][STAR] |
-| **Firecrawl MCP** | 500 credits/月 | 13 | [OK] | 搜索+抓取+爬取+地图+浏览器交互+自主研究 agent | [STAR][STAR][STAR][STAR] |
+| **Firecrawl MCP** | 1000 credits/月（月度闸门默认安全垫 950） | 13 | [OK] | 搜索+抓取+爬取+地图+浏览器交互+自主研究 agent | [STAR][STAR][STAR][STAR] |
 
 ### 2.2 增强 MCP（可选）
 

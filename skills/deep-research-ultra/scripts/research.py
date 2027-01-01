@@ -292,7 +292,7 @@ def cmd_route(args, registry):
     if agent_only & set(decision.engine_chain):
         print("   [AGENT] ＝数据只有 Agent 亲自调用对应工具才拿得到，"
               "research.py（脚本层）跑它必返 0 条")
-    print("   ℹ  [OK]/[FAIL] ＝配置就绪与否，不代表此刻出得出数据；后者用 --probe 实测")
+    print("   [INFO] [OK]/[FAIL] ＝配置就绪与否，不代表此刻出得出数据；后者用 --probe 实测")
     print()
 
     # 断路器过滤后的可用引擎链
@@ -390,9 +390,9 @@ def cmd_list(registry):
     print(f"  全量分层      {_fmt(all_layers)}")
     print(f"  配置就绪分层  {_fmt(layers)}")
     print()
-    print("ℹ  [OK] ＝配置就绪（免配置，或所需 key 已给），与本机能连上吗无关；"
+    print("[INFO] [OK] ＝配置就绪（免配置，或所需 key 已给），与本机能连上吗无关；"
           "某源此刻出不出数据请用 --probe 实测")
-    print("ℹ  两行分层口径不同：「全量」＝注册表里有的（与 SKILL.md §四 结构图同源），"
+    print("[INFO] 两行分层口径不同：「全量」＝注册表里有的（与 SKILL.md §四 结构图同源），"
           "「配置就绪」＝此刻不需要额外配置就能调用的")
 
 
@@ -592,7 +592,7 @@ def cmd_probe(registry, args):
 
     gate = source_gate(reports)
     if scoped:
-        print("ℹ  局部自检（--sources 指定了引擎范围）：只验证这几个引擎出不出数据，"
+        print("[INFO] 局部自检（--sources 指定了引擎范围）：只验证这几个引擎出不出数据，"
               "不判定全局环境充分性")
         for line in gate['guidance']:
             print(f"  · {line}")
@@ -766,8 +766,8 @@ def cmd_plan_only(args, registry):
     print("─" * 60)
     print(f"  是否满足 MECE: {'[OK] 是' if validation.get('is_mece') else '[WARN] 否'}")
     print(f"  重叠度评分: {validation.get('overlap_score', 0):.2f}")
-    print(f"  覆盖度评分: {validation.get('coverage_score', 0):.2f} "
-          f"（结构代理：子节点数 3–7 的父节点占比，非语义覆盖）")
+    _cov_note = '结构代理：子节点数 3–7 的父节点占比，非语义覆盖' if validation.get('coverage_meaningful', True) else '结构代理；骨架计划无子节点，1.00 只是默认值，不代表覆盖'
+    print(f"  覆盖度评分: {validation.get('coverage_score', 0):.2f}（{_cov_note}）")
     if validation.get('coverage_definition'):
         print(f"  覆盖度口径: {validation['coverage_definition']}")
     print(f"  总问题数: {validation.get('total_questions', 0)}")
@@ -876,9 +876,9 @@ def cmd_plan_only(args, registry):
                 for f in q.query_facets:
                     # v6.131：查询词超长告警——R6 实证 >40 字会被搜索引擎关键词稀释
                     # 跑题（完整主题+完整维度名+后缀），精炼形态 ≤25 字命中正常
-                    if len(f['query']) > 28:
+                    if len(f['query']) > (80 if getattr(plan, 'language', 'zh') == 'en' else 28):
                         long_warned += 1
-                        print(f"[WARN] 查询词过长（{len(f['query'])} 字 > 28）："
+                        print(f"[WARN] 查询词过长（{len(f['query'])} 字 > {80 if getattr(plan, 'language', 'zh') == 'en' else 28}）："
                               f"{f['query'][:40]}…——搜索引擎可能关键词稀释跑题"
                               f"（R6 实证），建议 Lead 精炼为 ≤25 字核心词后再派单",
                               file=sys.stderr)
@@ -892,7 +892,7 @@ def cmd_plan_only(args, registry):
                                   'cures': f.get('cures', ''), 'command': cmd}
                     # v6.132：超长查询词附 refined 精炼替代（虚词压缩形态）——
                     # 机械层只能压到 30-38 字（38 字实测仍劣化），剩余靠 Lead 语义精炼
-                    if len(f['query']) > 28:
+                    if len(f['query']) > (80 if getattr(plan, 'language', 'zh') == 'en' else 28):
                         from plan import _refine_query
                         refined = _refine_query(f['query'])
                         if len(refined) < len(f['query']) and refined != f['query']:
@@ -1073,7 +1073,7 @@ def _parse_source_queries(items, lead_query=''):
             print(f"[WARN] --source-query 引擎名或查询词为空，已忽略：{it!r}", file=sys.stderr)
             continue
         if lead_fold and ' '.join(q.split()) == lead_fold:
-            print(f"ℹ --source-query {name} 的查询词与主查询相同，已忽略"
+            print(f"[INFO] --source-query {name} 的查询词与主查询相同，已忽略"
                   f"（该引擎直接用主查询；同值条目会让\"只改主查询\"的调整静默失效）",
                   file=sys.stderr)
             continue
@@ -1199,7 +1199,7 @@ def _drill_rounds(args, plan, ledger, chain, all_results, rs, domain_unsupported
     print(f'[NOTE] 缺口清单（A 未探索 / B 单源 / C 矛盾）：{_counts(gaps_before)}'
           f'，共 {len(gaps_before)} 项；上限 {max_rounds} 轮', file=sys.stderr)
     if auto_only:
-        print('   ℹ 账本里只有 --auto-claim 自动落的 claim（搜索结果标题，每条天然'
+        print('   [INFO] 账本里只有 --auto-claim 自动落的 claim（搜索结果标题，每条天然'
               '一个来源）：B/C 两类判据对它不适用，本轮只补 A 类（叶子无证据落地）。'
               '要让 B/C 生效，得用 ledger.py add-claim 写真正的论断', file=sys.stderr)
 
@@ -2372,7 +2372,7 @@ def cmd_search(args, registry):
             ledger_gaps = len(drill_report.get('still_open') or [])
             gaps_open = ledger_gaps
             if reflect_gaps and reflect_gaps != ledger_gaps:
-                print(f'ℹ 两个缺口口径不一致：账本缺口 {ledger_gaps} 项（drill 判据）、'
+                print(f'[INFO] 两个缺口口径不一致：账本缺口 {ledger_gaps} 项（drill 判据）、'
                       f'覆盖率缺口 {reflect_gaps} 项（reflect 判据）。收尾结论按账本口径记，'
                       f'两者量的是不同东西——账本问"有没有证据落地"，覆盖率问"够不够多"',
                       file=sys.stderr)
@@ -2728,7 +2728,7 @@ def _report_relevance_spread(results, threshold) -> None:
                   file=sys.stderr)
     capped = sum(1 for r in (results or []) if (_craap_of_any(r) or {}).get('relevance_capped'))
     if capped:
-        print(f"ℹ {capped} 条相关性判定失效（封顶 0、grade=unrated）："
+        print(f"[INFO] {capped} 条相关性判定失效（封顶 0、grade=unrated）："
               f"那是判定器没听懂这个语料，**不是「评出来不相关」**，别当零分读。",
               file=sys.stderr)
 

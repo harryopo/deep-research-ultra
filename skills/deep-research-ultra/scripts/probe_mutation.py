@@ -536,7 +536,7 @@ def systematic(cap: int = 8, validate: int = 4, files=("score.py",
                    + [k for k in now_all if k not in real_fingerprint])
         if touched:
             print()
-            print(f'ℹ 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
+            print(f'[INFO] 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
                   f'{touched[:6]}')
 
         # --- 收窄是否可信：对存活者抽样跑全量 ---
@@ -939,7 +939,7 @@ def boundary_run(cap_per_kind: int = 0, validate: int = 6,
                    + [k for k in now if k not in real_fingerprint])
         if touched:
             print()
-            print(f'ℹ 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
+            print(f'[INFO] 跑的过程中真实树有 {len(touched)} 处变化（不影响本次测量）：'
                   f'{touched[:6]}')
             print('   被测模块（BD.MODULES）逐字节未变 —— 那一项才是硬门。')
 

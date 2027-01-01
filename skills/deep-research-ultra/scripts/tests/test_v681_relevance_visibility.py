@@ -141,7 +141,7 @@ def test_capped_items_announced_separately():
     """判定失效要单独说，不能混在低相关里当零分。"""
     out = _capture([_R({'relevance': 0.0, 'relevance_capped': True}),
                     _R({'relevance': 70.0})])
-    assert 'ℹ' in out and '判定失效' in out, out
+    assert '[INFO]' in out and '判定失效' in out, out
     assert '别当零分读' in out, '必须明说它不是零分'
 
 

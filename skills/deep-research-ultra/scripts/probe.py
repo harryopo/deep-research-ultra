@@ -115,7 +115,22 @@ S2_PAPER_SEARCH_NOTE = (
 # 单个 MCP 源整场会话预算（握手 + 一次工具调用）。本机实测冷启动握手：
 # open-websearch 19.2s、paper-search 10.1s、arxiv 1.3s；再加一次真实搜索的耗时，
 # 25s 会把已经配好的 npx 源判成"超时"——这不是源坏了，是预算比真实启动还短。
-MCP_PROBE_BUDGET = 45
+# v6.160.0：可用 DRUX_MCP_PROBE_BUDGET 覆盖（默认 45s 不变；非正数/非数字回落 45）
+def _env_probe_budget(default: float = 45):
+    import os as _os
+    raw = _os.environ.get('DRUX_MCP_PROBE_BUDGET', '').strip()
+    if not raw:
+        return default
+    try:
+        val = float(raw)
+    except ValueError:
+        return default
+    if val <= 0:
+        return default
+    return int(val) if val.is_integer() else val
+
+
+MCP_PROBE_BUDGET = _env_probe_budget()
 
 # 查详情类引擎的功能探针：{引擎名: (方法名, 已知 id)}。
 # 它们没有 search 能力，走上面那张表会被一律判 SKIPPED——实测 32 个源里真盲区就是这 2 个
