@@ -3,373 +3,617 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deep Research Ultra — 可溯源的超级深度调研 · v7.4.0</title>
-<meta name="description" content="40 个数据源、四层架构的深度调研编排层：证据账本溯源、来源分级、发布前校验门与环境闸门。Python 3.10+，核心依赖 ddgs 与 curl_cffi（插件模式另需 mcp），解包即用。">
-<meta name="theme-color" content="#0c0e10">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<title>Deep Research Ultra — 把复杂问题调研成一份有出处的报告</title>
+<meta name="description" content="开源的深度调研工作流：MECE 问题拆解、40 个数据源并行检索、证据账本、多 Agent 协作状态层、发布前校验门。MIT 许可，Python 3.10+。">
+<meta name="theme-color" content="#F7F4EF">
 <style>
 :root{
-  --ink:#0c0e10; --ink-2:#11151a; --ink-3:#161b21;
-  --rule:#242c34; --rule-soft:#1a2128;
-  --paper:#ece7dd; --paper-dim:#a9a49b; --paper-mute:#6e6b66;
-  --verm:#e2452a; --verm-soft:rgba(226,69,42,.14);
-  --sage:#79a98c;
-  --serif:'Noto Serif SC',Songti SC,SimSun,serif;
-  --mono:'IBM Plex Mono',SFMono-Regular,Consolas,monospace;
-  --sans:'Noto Sans SC',PingFang SC,Microsoft YaHei,sans-serif;
-  --gut:clamp(20px,5vw,72px);
+  --paper:#F7F4EF;
+  --paper-2:#EFEAE0;
+  --paper-3:#E6DFD2;
+  --ink:#1D2128;
+  --ink-2:#3B3F45;
+  --ink-3:#6B665E;
+  --rule:#D4CCBE;
+  --rule-2:#BEB5A4;
+  --accent:#BF4520;
+  --accent-2:#9E3719;
+  --accent-soft:#F0DDD4;
+  --sans:"MiSans","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","Noto Sans Mono CJK SC",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --gut:clamp(20px,5vw,64px);
+  --max:1200px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:dark}
+html{scroll-behavior:smooth}
 body{
-  background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:300;
-  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-body::after{
-  content:'';position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:2;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(29,33,40,.028) 1px,transparent 1px);
+  background-size:100% 32px;
 }
-::selection{background:var(--verm);color:#fff}
+::selection{background:var(--accent);color:#fff}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.22;letter-spacing:-.01em}
-.mono{font-family:var(--mono);font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 
-nav{position:fixed;inset:0 0 auto;z-index:50;transition:border-color .35s,background .35s;border-bottom:1px solid transparent}
-nav.stuck{background:rgba(12,14,16,.86);backdrop-filter:blur(14px);border-bottom-color:var(--rule)}
-.nav-in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--gut)}
-.brand{display:flex;align-items:baseline;gap:9px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.brand b{font-weight:600;color:var(--paper)}
-.brand i{font-style:normal;color:var(--verm)}
-.nav-links{display:flex;gap:24px;margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--paper-dim)}
-.nav-links a{position:relative;padding-block:6px;transition:color .2s}
-.nav-links a:hover{color:var(--paper)}
-.dl{border:1px solid var(--verm);color:var(--verm);padding:7px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;transition:background .2s,color .2s}
-.dl:hover{background:var(--verm);color:#fff}
-
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
-
-/* masthead */
-header{padding:calc(66px + 8vh) 0 0;position:relative}
-header::before{
-  content:'';position:absolute;left:0;right:0;top:0;height:70vh;z-index:-1;
-  background:
-    radial-gradient(60% 50% at 82% 8%,rgba(226,69,42,.11),transparent 70%),
-    linear-gradient(180deg,var(--ink-2),transparent 78%);
+/* ===== top bar ===== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(247,244,239,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
 }
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-mute);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.eyebrow s{text-decoration:none;color:var(--rule)}
-.eyebrow em{font-style:normal;color:var(--verm)}
-h1{font-size:clamp(38px,7.2vw,86px);line-height:1.06;margin:22px 0 0;max-width:19ch}
-h1 span{display:block}
-h1 .u{position:relative;display:inline-block}
-h1 .u::after{content:'';position:absolute;left:0;bottom:.06em;width:100%;height:5px;background:var(--verm);transform:scaleX(0);transform-origin:left;animation:swipe 1s .55s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes swipe{to{transform:scaleX(1)}}
-.lede{margin-top:26px;max-width:56ch;font-size:clamp(15px,1.5vw,18px);color:var(--paper-dim);line-height:1.85}
-.lede b{color:var(--paper);font-weight:500}
-.rise{opacity:0;transform:translateY(18px);animation:rise .85s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-family:var(--mono);font-size:13px;letter-spacing:.03em;border:1px solid var(--rule);transition:.22s}
-.btn.solid{background:var(--verm);border-color:var(--verm);color:#fff}
-.btn.solid:hover{background:#f2593d;border-color:#f2593d;transform:translateY(-2px)}
-.btn.ghost:hover{border-color:var(--paper-mute);background:var(--ink-3)}
-.meta{display:flex;flex-wrap:wrap;gap:0;margin:56px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.meta div{flex:1 1 150px;padding:18px 20px;border-right:1px solid var(--rule-soft)}
-.meta div:last-child{border-right:0}
-.meta strong{display:block;font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.meta span{font-size:12.5px;color:var(--paper-mute);letter-spacing:.04em}
+.topbar-in{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-mark{
+  width:22px;height:22px;border:1.5px solid var(--ink);display:grid;place-items:center;position:relative;
+}
+.brand-mark::before{content:"";width:8px;height:8px;background:var(--accent)}
+.brand-mark::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--paper)}
+.brand b{font-size:13px;font-weight:650;letter-spacing:.03em}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.08em;line-height:1.1}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:13px;color:var(--ink-2)}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:1px;background:var(--accent);transition:right .25s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{right:0}
+.top-cta{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:7px 12px;font-size:12px;font-family:var(--mono);letter-spacing:.02em;transition:background .2s,color .2s}
+.top-cta:hover{background:var(--ink);color:var(--paper)}
 
-/* sections */
-section{padding:clamp(72px,11vh,132px) 0;position:relative}
-.sechead{display:grid;grid-template-columns:78px 1fr;gap:0 22px;align-items:start;margin-bottom:52px}
-.num{font-family:var(--mono);font-size:12px;color:var(--verm);letter-spacing:.1em;padding-top:11px}
-.sechead h2{font-size:clamp(25px,3.4vw,38px)}
-.sechead p{margin-top:12px;max-width:62ch;color:var(--paper-dim);font-size:15.5px}
+/* ===== hero ===== */
+.hero{padding:clamp(56px,8vw,104px) 0 clamp(40px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:clamp(28px,5vw,72px);align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.eyebrow::before{content:"";display:block;width:30px;height:1px;background:var(--accent)}
+.eyebrow b{color:var(--accent);font-weight:500}
+h1{
+  font-family:var(--sans);
+  font-size:clamp(40px,6.2vw,82px);
+  font-weight:650;
+  line-height:1.1;
+  letter-spacing:-.035em;
+  margin-top:24px;
+}
+h1 span{display:block}
+h1 .hl{color:var(--accent);position:relative;display:inline-block}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.09em;background:var(--accent);opacity:.25}
+.lede{margin-top:24px;max-width:54ch;font-size:clamp(15px,1.35vw,17.5px);line-height:1.85;color:var(--ink-2)}
+.lede strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;font-size:13.5px;font-weight:500;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.btn-ghost:hover{background:var(--paper-2);transform:translateY(-2px)}
+.btn .arr{font-family:var(--mono);font-size:12px}
+.hero-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--ink-3);font-family:var(--mono)}
+.hero-foot span{display:inline-flex;align-items:center;gap:8px}
+.hero-foot span + span::before{content:"";width:3px;height:3px;background:var(--rule-2);display:inline-block;border-radius:50%}
+
+/* dossier visual */
+.dossier{
+  background:var(--paper-2);
+  border:1px solid var(--rule-2);
+  padding:22px 22px 20px;
+  position:relative;
+  box-shadow:10px 12px 0 var(--paper-3);
+  transform:rotate(.8deg);
+}
+.dossier::before{
+  content:"";position:absolute;left:0;top:56px;right:0;bottom:0;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(29,33,40,.07) 35px,rgba(29,33,40,.07) 36px);
+}
+.dossier-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);padding-bottom:14px;border-bottom:1px solid var(--rule-2);position:relative}
+.dossier h2{font-family:var(--sans);font-size:21px;font-weight:650;line-height:1.35;letter-spacing:-.02em;margin:18px 0 16px;position:relative}
+.dossier-list{list-style:none;display:grid;gap:0;position:relative}
+.dossier-list li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--rule);font-size:13.5px}
+.dossier-list .n{font-family:var(--mono);font-size:10.5px;color:var(--accent)}
+.dossier-list b{font-weight:600;display:block;font-size:13.5px;line-height:1.35}
+.dossier-list small{display:block;color:var(--ink-3);font-size:11.5px;line-height:1.45;margin-top:2px}
+.dossier-list em{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--rule-2);padding:2px 5px;white-space:nowrap}
+.dossier-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:18px;position:relative}
+.stamp{font-family:var(--mono);font-size:11px;line-height:1.35;color:var(--accent);border:2px solid var(--accent);padding:7px 10px;transform:rotate(-4deg);letter-spacing:.06em;opacity:.9;white-space:nowrap}
+.stamp b{display:block;font-size:12.5px;letter-spacing:.12em}
+.dossier-note{text-align:right;font-family:var(--mono);font-size:9.5px;line-height:1.5;color:var(--ink-3);letter-spacing:.04em}
+
+/* ===== stats strip ===== */
+.stats{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:8px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:20px 18px 18px;border-right:1px solid var(--rule)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0;padding-right:0}
+.stat strong{display:block;font-family:var(--mono);font-size:clamp(21px,2.2vw,28px);line-height:1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+
+/* ===== sections ===== */
+section{padding:clamp(64px,8vw,104px) 0;position:relative;scroll-margin-top:76px}
+.sec-head{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;align-items:start;margin-bottom:36px;border-top:1px solid var(--ink);padding-top:16px}
+.sec-head .num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;padding-top:6px}
+.sec-head h2{font-family:var(--sans);font-size:clamp(25px,3.3vw,38px);line-height:1.22;font-weight:650;letter-spacing:-.025em}
+.sec-head .sub{margin-top:10px;max-width:62ch;color:var(--ink-2);font-size:14.5px;line-height:1.75}
+
+/* methods */
+.method-grid{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,56px);align-items:start}
+.method-quote{border-left:1px solid var(--rule-2);padding:2px 0 2px 20px}
+.method-quote p{font-size:clamp(19px,2vw,24px);line-height:1.5;letter-spacing:-.02em;font-weight:550;color:var(--ink)}
+.method-quote p b{color:var(--accent);font-weight:650}
+.method-quote small{display:block;margin-top:14px;font-size:12.5px;color:var(--ink-3);line-height:1.75}
+.method-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule)}
+.method{padding:18px 18px 18px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:34px 1fr;gap:0 10px}
+.method:nth-child(even){padding-left:20px;border-left:1px solid var(--rule)}
+.method .no{font-family:var(--mono);font-size:10.5px;color:var(--accent);padding-top:3px}
+.method h3{font-family:var(--sans);font-size:15.5px;font-weight:650;line-height:1.4;letter-spacing:-.01em}
+.method p{margin-top:5px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.method .file{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);border-bottom:1px solid var(--rule);padding-bottom:1px}
+
+/* flow */
+.flow{border:1px solid var(--ink);background:var(--paper-2)}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stage{padding:24px 20px 22px;border-right:1px solid var(--rule-2);position:relative;min-height:180px;transition:background .25s}
+.stage:last-child{border-right:0}
+.stage:hover{background:var(--paper)}
+.stage .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.06em}
+.stage .top b{color:var(--accent);font-weight:500}
+.stage h3{font-family:var(--sans);font-size:19px;font-weight:650;letter-spacing:-.02em;margin-top:20px;line-height:1.25}
+.stage p{font-size:12.8px;line-height:1.7;color:var(--ink-2);margin-top:8px}
+.stage .out{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-top:12px;display:block}
+.flow-under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--rule-2);padding:12px 20px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.flow-under span b{color:var(--ink);font-weight:500}
+
+/* open & reference */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.col{padding:26px 26px 26px 0}
+.col + .col{border-left:1px solid var(--rule);padding-left:26px;padding-right:0}
+.col .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.col h3{font-family:var(--sans);font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:650;margin-top:8px}
+.col .lead{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.plain-list{list-style:none;margin-top:16px;display:grid;gap:9px}
+.plain-list li{padding-left:14px;position:relative;font-size:13px;line-height:1.65;color:var(--ink-2)}
+.plain-list li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:1px;background:var(--accent)}
+.plain-list b{color:var(--ink);font-weight:600}
+.ref-list{list-style:none;margin-top:16px;display:grid;gap:0}
+.ref-list li{display:grid;grid-template-columns:118px 1fr;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:12.8px;line-height:1.6}
+.ref-list li:last-child{border-bottom:0}
+.ref-list .src{font-family:var(--mono);font-size:10.5px;color:var(--accent);padding-top:2px;line-height:1.45}
+.ref-list span{color:var(--ink-2)}
+.ref-list span b{color:var(--ink);font-weight:600}
+
+/* sources */
+.layers{border-top:1px solid var(--ink)}
+.layer{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 18px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.layer .tag{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);padding-top:5px;letter-spacing:.06em}
+.layer h3{font-family:var(--sans);font-size:17px;font-weight:650;letter-spacing:-.01em}
+.layer .cnt{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-left:8px;font-weight:500}
+.layer .sub{margin-top:2px;font-size:12.5px;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:10.5px;line-height:1.4;padding:4px 8px;border:1px solid var(--rule-2);color:var(--ink-2);background:var(--paper);letter-spacing:.01em}
+.chip.key{border-style:dashed;color:var(--ink-3)}
+.chip.key::after{content:" · 需 key";color:var(--accent);opacity:.85}
+.legend{margin-top:16px;font-size:12px;line-height:1.75;color:var(--ink-3);font-family:var(--mono)}
+.legend b{color:var(--ink);font-weight:500}
+
+/* notes */
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.note-card{padding:20px 20px 22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.note-card .no{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.06em}
+.note-card h3{font-family:var(--sans);font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.4;margin-top:9px}
+.note-card p{font-size:12.8px;line-height:1.7;color:var(--ink-2);margin-top:6px}
+.note-card code{font-family:var(--mono);font-size:11px;background:var(--paper-2);padding:1px 4px}
 
 /* install */
-.term{border:1px solid var(--rule);background:var(--ink-2)}
-.term-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11.5px;color:var(--paper-mute);letter-spacing:.06em}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--rule)}
-.term-body{padding:24px 16px;font-family:var(--mono);font-size:13.5px;line-height:2.05;overflow-x:auto}
-.term-body .c{color:var(--paper-mute)}
-.term-body .k{color:var(--verm);user-select:none}
-.term-body .t{color:var(--sage)}
-.term-body i{font-style:normal;color:var(--paper-dim)}
-.note{margin-top:20px;display:grid;gap:9px;font-size:14px;color:var(--paper-mute)}
-.note p{padding-left:16px;position:relative}
-.note p::before{content:'';position:absolute;left:0;top:.75em;width:7px;height:1px;background:var(--verm)}
-.note b{color:var(--paper-dim);font-weight:500}
+.install-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+.term{border:1px solid var(--ink);background:var(--ink);color:var(--paper)}
+.term-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border-bottom:1px solid rgba(247,244,239,.16);font-family:var(--mono);font-size:10.5px;color:rgba(247,244,239,.62);letter-spacing:.04em}
+.term-top .dots{display:flex;gap:5px}
+.term-top .dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(247,244,239,.28)}
+.term-body{padding:18px 16px 20px;font-family:var(--mono);font-size:12px;line-height:2;overflow-x:auto}
+.term-body .c{color:rgba(247,244,239,.48)}
+.term-body .k{color:#E79072;user-select:none}
+.term-body .t{color:#B9C8AE}
+.term-body i{font-style:normal;color:rgba(247,244,239,.8)}
+.copy-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.copy-btn{border:1px solid var(--rule-2);padding:8px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.02em;transition:border-color .2s,background .2s}
+.copy-btn:hover{border-color:var(--ink);background:var(--paper-2)}
+.install-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.install-notes .note{padding:14px 0 14px;border-top:1px solid var(--rule);font-size:13px;line-height:1.7;color:var(--ink-2)}
+.install-notes b{color:var(--ink);font-weight:600}
+.install-notes code,.inline-code{font-family:var(--mono);font-size:11.5px;background:var(--paper-2);padding:1px 4px}
 
-/* engines */
-.layers{border-top:1px solid var(--rule)}
-.layer{display:grid;grid-template-columns:78px 1fr;gap:0 22px;padding:26px 0;border-bottom:1px solid var(--rule);transition:background .3s}
-.layer:hover{background:linear-gradient(90deg,var(--verm-soft),transparent 42%)}
-.layer .tag{font-family:var(--mono);font-size:11.5px;color:var(--paper-mute);padding-top:5px;letter-spacing:.05em}
-.layer h3{font-size:18px;font-family:var(--sans);font-weight:500;letter-spacing:0}
-.layer .cnt{font-family:var(--mono);color:var(--verm);font-size:12px;margin-left:10px;font-weight:500}
-.layer .sub{margin-top:3px;font-size:13.5px;color:var(--paper-mute)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1px solid var(--rule);color:var(--paper-dim);background:var(--ink-2);letter-spacing:.01em}
-.chip.key{border-style:dashed;color:var(--paper-mute)}
-.chip.key::after{content:' ·需 key';color:var(--verm);opacity:.75}
-.legend{margin-top:22px;font-size:13px;color:var(--paper-mute);font-family:var(--mono)}
-
-/* rails: guardrails */
-.rail{border-top:1px solid var(--rule)}
-.row{display:grid;grid-template-columns:78px minmax(0,26ch) 1fr;gap:0 22px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
-.row h3{font-family:var(--sans);font-weight:500;font-size:17px;letter-spacing:0}
-.row .d{font-size:14.5px;color:var(--paper-dim)}
-.row .d em{font-style:normal;color:var(--paper);font-family:var(--mono);font-size:13px}
-.row .idx{font-family:var(--mono);font-size:11.5px;color:var(--paper-mute);padding-top:4px}
-
-/* workflow */
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.stage{background:var(--ink);padding:26px 22px 30px;position:relative;transition:background .3s}
-.stage:hover{background:var(--ink-2)}
-.stage .n{font-family:var(--mono);font-size:11px;color:var(--verm);letter-spacing:.12em}
-.stage h3{font-family:var(--sans);font-weight:500;font-size:16.5px;margin:14px 0 8px}
-.stage p{font-size:13.8px;color:var(--paper-mute);line-height:1.8}
-
-/* candour */
-.bes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.be{background:var(--ink-2);padding:24px}
-.be h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--verm);text-transform:uppercase;font-weight:500}
-.be p{margin-top:10px;font-size:14.3px;color:var(--paper-dim)}
-
-/* download */
-.dlbox{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border:1px solid var(--verm);background:linear-gradient(100deg,var(--ink-2),var(--ink))}
-.dlbox .l{padding:clamp(26px,4vw,44px)}
-.dlbox h2{font-size:clamp(23px,3vw,33px)}
-.dlbox .l p{margin-top:14px;color:var(--paper-dim);font-size:15px;max-width:44ch}
-.dlbox .r{border-left:1px solid var(--rule);padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:12px}
-.fact{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:12.5px;padding-bottom:11px;border-bottom:1px dashed var(--rule)}
-.fact span{color:var(--paper-mute)}
+/* get / footer */
+.get{margin-top:8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.get-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:0}
+.get-l{padding:30px 30px 30px 0}
+.get-l .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent)}
+.get-l h2{font-family:var(--sans);font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.025em;font-weight:650;margin-top:8px;max-width:17ch}
+.get-l p{font-size:13.5px;line-height:1.75;color:var(--ink-2);margin-top:12px;max-width:50ch}
+.get-r{border-left:1px solid var(--rule);padding:30px 0 30px 30px;display:flex;flex-direction:column;justify-content:center}
+.fact{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11.5px;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.fact:last-child{border-bottom:0}
+.fact span{color:var(--ink-3)}
 .fact b{font-weight:500;text-align:right}
+footer{padding:26px 0 34px}
+.f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
+.f .links{display:flex;flex-wrap:wrap;gap:16px}
+.f a:hover{color:var(--accent)}
 
-footer{border-top:1px solid var(--rule);padding:38px 0 46px;margin-top:40px}
-.f{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--paper-mute);letter-spacing:.04em}
-.f a:hover{color:var(--paper)}
-.f .lk{display:flex;gap:18px;flex-wrap:wrap}
-
-.js [data-rv]{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-.js [data-rv].in{opacity:1;transform:none}
-.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:var(--verm);color:#fff;font-family:var(--mono);font-size:12.5px;padding:10px 18px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;padding:9px 15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:900px){
+.hero-grid > *, .method-grid > *, .two-col > *, .install-grid > *, .get-grid > *, .flow-grid > *, .stats-grid > *, .notes-grid > *{min-width:0}
+.term{max-width:100%;overflow:hidden}
+.term-body{max-width:100%}
+.js [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.js [data-rv].in{opacity:1;transform:none}
+
+@media (max-width:940px){
   .nav-links{display:none}
-  .flow,.bes,.dlbox{grid-template-columns:1fr}
-  .row{grid-template-columns:44px 1fr;gap:6px 16px}
-  .row .d{grid-column:2}
-  .layer,.sechead{grid-template-columns:44px 1fr}
-  .dlbox .r{border-left:0;border-top:1px solid var(--rule)}
+  .hero-grid,.method-grid,.two-col,.install-grid,.get-grid{grid-template-columns:1fr}
+  .dossier{transform:none;box-shadow:7px 8px 0 var(--paper-3);max-width:560px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:16px 14px;border-bottom:1px solid var(--rule)}
+  .stat:nth-child(2n){border-right:0}
+  .stat:first-child{padding-left:14px}
+  .stat:last-child{grid-column:1/-1;border-bottom:0;padding-left:14px}
+  .flow-grid{grid-template-columns:repeat(2,1fr)}
+  .stage:nth-child(2n){border-right:0}
+  .stage:nth-child(-n+2){border-bottom:1px solid var(--rule-2)}
+  .col,.col + .col{padding:22px 0;border-left:0}
+  .col + .col{border-top:1px solid var(--rule)}
+  .notes-grid{grid-template-columns:repeat(2,1fr)}
+  .get-l,.get-r{padding:24px 0}
+  .get-r{border-left:0;border-top:1px solid var(--rule)}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js [data-rv]{opacity:1;transform:none}}
+@media (max-width:640px){
+  .topbar-in{gap:12px}
+  .brand small{display:none}
+  .top-cta{margin-left:auto}
+  .sec-head{grid-template-columns:36px 1fr;gap:0 12px}
+  .method-list,.notes-grid,.flow-grid{grid-template-columns:1fr}
+  .method,.method:nth-child(even){padding:16px 0;border-left:0}
+  .stage{border-right:0;border-bottom:1px solid var(--rule-2);min-height:0;padding:20px 16px}
+  .stage:last-child{border-bottom:0}
+  .ref-list li{grid-template-columns:1fr;gap:2px}
+  .install-notes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .js [data-rv]{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
-<nav id="nav"><div class="nav-in">
-  <a class="brand" href="#top"><i>◍</i><b>Deep Research Ultra</b></a>
-  <div class="nav-links">
-    <a href="#install">安装</a><a href="#sources">数据源</a><a href="#gates">校验</a><a href="#flow">流程</a><a href="#honest">边界</a>
+<nav class="topbar" id="nav" aria-label="页面导航">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Deep Research Ultra 首页">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><b>Deep Research Ultra</b><small>TRACEABLE RESEARCH WORKFLOW</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#methods">方法</a>
+      <a href="#flow">流程</a>
+      <a href="#open">开源与借鉴</a>
+      <a href="#sources">数据源</a>
+      <a href="#notes">注意</a>
+      <a href="#install">安装</a>
+    </div>
+    <a class="top-cta" href="https://github.com/harryopo/deep-research-ultra" aria-label="在 GitHub 查看源码">GitHub ↗</a>
   </div>
-  <a class="dl" href="https://github.com/harryopo/deep-research-ultra/releases/latest">下载 v7.4.0</a>
-</div></nav>
+</nav>
 
-<header id="top"><div class="wrap">
-  <div class="eyebrow rise" style="animation-delay:.05s">
-    <span>调研编排层</span><s>/</s><span>Agent Skill + MCP + Hook</span><s>/</s><em>MIT</em>
-  </div>
-  <h1>
-    <span class="rise" style="animation-delay:.16s">把一次调研，</span>
-    <span class="rise" style="animation-delay:.27s">做成<span class="u">能溯源</span>的档案</span>
-  </h1>
-  <p class="lede rise" style="animation-delay:.4s">
-    Lead Agent 并行派发子 Agent 检索 <b>40 个数据源</b>，每条结论落成 claim 挂上一手来源与 Tier 分级；
-    发布前过机器校验门并盖防伪戳——<b>没戳就等于没校验</b>。环境不足时硬停并给出配置指引，不静默降级开跑。
-  </p>
-  <div class="acts rise" style="animation-delay:.5s">
-    <a class="btn solid" href="https://github.com/harryopo/deep-research-ultra/releases/latest">下载离线安装包</a>
-    <button class="btn ghost" data-copy>复制三条安装命令</button>
-    <a class="btn ghost" href="https://github.com/harryopo/deep-research-ultra">查看源码</a>
-  </div>
-  <div class="meta rise" style="animation-delay:.6s">
-    <div><strong>40</strong><span>数据源 · 四层</span></div>
-    <div><strong>4</strong><span>阶段范式 PESR</span></div>
-    <div><strong>2543</strong><span>项测试，解包后实测</span></div>
-    <div><strong>3</strong><span>个必需 Python 依赖（ddgs / curl_cffi / mcp）</span></div>
-    <div><strong>3.10+</strong><span>Python 版本要求</span></div>
-  </div>
-  <p style="margin-top:16px;font-size:13px;line-height:1.7;color:var(--paper-mute);max-width:62ch">
-    脚本命令产出的是<b>证据集</b>（检索结果页），不是调研报告——报告由主 Agent
-    从账本组稿（引用编号 + 来源登记表 + 分析段）并过校验门后才可交付。</p>
-</div></header>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div data-rv>
+      <div class="eyebrow"><b>Open source</b> / MIT / Agent Skill + MCP</div>
+      <h1>
+        <span>把复杂问题，</span>
+        <span>调研成一份</span>
+        <span><span class="hl">有出处</span>的报告。</span>
+      </h1>
+      <p class="lede">
+        先拆问题，再并行检索 <strong>40 个数据源</strong>；每条结论落进证据账本，挂回原文、来源与引文，发布前再过一道机器校验门。<strong>判断留给 Lead，纪律交给机器。</strong>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#flow">看调研方法 <span class="arr">↓</span></a>
+        <a class="btn btn-ghost" href="https://github.com/harryopo/deep-research-ultra#readme">读 README <span class="arr">↗</span></a>
+      </div>
+      <div class="hero-foot">
+        <span>Python 3.10+</span>
+        <span>解包即用 / 可选插件</span>
+        <span>不内置任何 API Key</span>
+      </div>
+    </div>
 
-<section id="install"><div class="wrap">
-  <div class="sechead" data-rv><div class="num">01</div><div>
-    <h2>拿到 zip 就能装，不需要 git</h2>
-    <p>解压后三条命令完成安装。硬性校验由包内自带 Python 执行，不依赖宿主是否加载插件。</p>
-  </div></div>
-  <div class="term" data-rv id="cmdblock">
-    <div class="term-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>bash — 在解压出的 deep-research-ultra/ 目录内</span></div>
-    <div class="term-body"><pre style="font:inherit;background:none;border:0;margin:0;overflow:visible"><span class="k">$</span> python -m pip install -r skills/deep-research-ultra/requirements.txt
+    <aside class="dossier" data-rv aria-label="调研档案示意">
+      <div class="dossier-top"><span>RESEARCH DOSSIER</span><span>NO. 001 / MIT</span></div>
+      <h2>关于「一个值得问清楚的问题」的调研档案</h2>
+      <ol class="dossier-list">
+        <li><span class="n">01</span><div><b>拆解问题</b><small>MECE 问题树 · 假设 · 查询面</small></div><em>PLAN</em></li>
+        <li><span class="n">02</span><div><b>多源检索</b><small>四层 40 源 · 并行子 Agent · 落盘分片</small></div><em>EXECUTE</em></li>
+        <li><span class="n">03</span><div><b>证据入账</b><small>claim → source → quote → span</small></div><em>LEDGER</em></li>
+        <li><span class="n">04</span><div><b>校验与交付</b><small>引用对齐 · 防伪戳 · 未过门不盖章</small></div><em>VALIDATE</em></li>
+      </ol>
+      <div class="dossier-foot">
+        <div class="stamp"><b>已校验</b>TRACEABLE</div>
+        <div class="dossier-note">报告与账本一致<br>才拿得到这枚戳</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat" data-rv><strong>40</strong><span>数据源 · 四层架构</span></div>
+    <div class="stat" data-rv><strong>4</strong><span>阶段范式 PESR</span></div>
+    <div class="stat" data-rv><strong>2543</strong><span>项测试，解包后实测</span></div>
+    <div class="stat" data-rv><strong>3</strong><span>个必需 Python 依赖（ddgs / curl_cffi / mcp）</span></div>
+    <div class="stat" data-rv><strong>3.10+</strong><span>Python 版本要求</span></div>
+  </div>
+</div>
+
+<section id="methods">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <div class="num">01</div>
+      <div>
+        <h2>调研方法：把「找资料」变成一条可复查的流程</h2>
+        <p class="sub">不是把搜索框包一层壳，而是把调研拆成问题树、并行检索、证据账本、专家评审、机器校验五件事；每一步都留下可复算的文件。</p>
+      </div>
+    </div>
+    <div class="method-grid">
+      <div class="method-quote" data-rv>
+        <p>判断留给<br><b>Lead</b>，<br>纪律交给<b>机器</b>。</p>
+        <small>哪些资料相关、结论怎么写，由人或 Lead Agent 判断；来源能不能回源、引用和账本是否一致、未核实断言有没有混进结论，由脚本机械检查。</small>
+      </div>
+      <div class="method-list" data-rv>
+        <article class="method"><span class="no">01</span><div><h3>MECE 问题树</h3><p>把大问题拆成互斥、尽量穷尽的子问题，每个叶子带可验证假设与查询面，先计划再执行。</p><span class="file">plan.py</span></div></article>
+        <article class="method"><span class="no">02</span><div><h3>四层级联检索</h3><p>MCP、可选 Skill、宿主工具与降级引擎按层路由；不限量源优先，限额源进月度额度闸门。</p><span class="file">engines/ · router.py</span></div></article>
+        <article class="method"><span class="no">03</span><div><h3>多 Agent 协作层</h3><p>Lead 按波次派单；<code>collab.py</code> 记录归属契约、从磁盘分片复算状态，派单卡与断点卡压住上下文体积。</p><span class="file">collab.py</span></div></article>
+        <article class="method"><span class="no">04</span><div><h3>证据账本</h3><p>claim → source → support → quote → span 全链记录；区分转载、回声室与独立根源，未证实不升 verified。</p><span class="file">ledger.py · provenance.py</span></div></article>
+        <article class="method"><span class="no">05</span><div><h3>专家团与反思</h3><p>域专家、怀疑者、实践者多视角交叉提问，红蓝对抗找漏洞；按缺口与边际收益决定继续还是停止。</p><span class="file">panel.py · reflect.py</span></div></article>
+        <article class="method"><span class="no">06</span><div><h3>骨架与发布校验门</h3><p>报告骨架直出引用编号与来源登记表；发布前校验引用—证据对齐，通过后盖防伪戳。</p><span class="file">skeleton.py · validate_report.py</span></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <div class="num">02</div>
+      <div>
+        <h2>Plan → Execute → Synthesize → Reflect</h2>
+        <p class="sub">主 Agent 担任 Lead，子 Agent 只负责检索与落盘分片；产物逐段落盘，回传只带短回执与计数，不让上下文被原始网页淹没。</p>
+      </div>
+    </div>
+    <div class="flow" data-rv>
+      <div class="flow-grid">
+        <div class="stage"><div class="top"><b>PHASE 1</b><span>PLAN</span></div><h3>拆解问题</h3><p>MECE 问题树、假设与查询面；识别意图，按主题生成引擎链。</p><span class="out">→ plan.json</span></div>
+        <div class="stage"><div class="top"><b>PHASE 2</b><span>EXECUTE</span></div><h3>并行检索</h3><p>按波次派发子 Agent；协作层记归属、算状态，单引擎失败不吞掉其它结果。</p><span class="out">→ ledger/&lt;slug&gt;.json</span></div>
+        <div class="stage"><div class="top"><b>PHASE 3</b><span>SYNTHESIZE</span></div><h3>组稿综合</h3><p>从证据账本组稿：claim、证据、推理分开写；专家团对抗补空白。</p><span class="out">→ report.md</span></div>
+        <div class="stage"><div class="top"><b>PHASE 4</b><span>REFLECT</span></div><h3>反思路演</h3><p>按覆盖率、独立来源、矛盾处理与边际收益决定补搜或交付。</p><span class="out">→ validate + stamp</span></div>
+      </div>
+      <div class="flow-under"><span>入口前：<b>Phase 0 环境门</b>（--probe 实测引擎）</span><span>出口前：<b>Phase 5 校验门</b>（引用对齐 + 防伪戳）</span><span>续跑：<b>collab.py digest</b> 生成断点卡</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <div class="num">03</div>
+      <div>
+        <h2>开源了什么，借鉴了什么</h2>
+        <p class="sub">所有核心脚本与协议以 MIT 许可开放；站在公开方法与开源项目的肩膀上，但代码与判据为本仓库独立实现。</p>
+      </div>
+    </div>
+    <div class="two-col" data-rv>
+      <div class="col">
+        <div class="label">OPEN SOURCE / MIT</div>
+        <h3>开源的是整套「调研纪律」</h3>
+        <p class="lead">不是只放一个提示词：问题树、数据源适配、证据账本、校验门、协作层、离线测试与文档都在仓库里。</p>
+        <ul class="plain-list">
+          <li><b>Skill 本体：</b>SKILL.md、操作手册、报告类型与子 Agent 经验库</li>
+          <li><b>可执行脚本：</b>40 源适配、账本与来源核验、校验门与防伪戳、协作状态层、额度闸门</li>
+          <li><b>可复算测试：</b>236 个测试文件 / 2493 个内核用例，外加插件壳 50 项</li>
+          <li><b>不打包密钥：</b>任何 API Key 都不在仓库；第三方服务按各自许可与条款自行配置</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="label">REFERENCES / METHODOLOGY</div>
+        <h3>借鉴的是方法与评估思路</h3>
+        <p class="lead">只借鉴公开方法、协议与评估维度，不复制受限制的正文或代码。</p>
+        <ul class="ref-list">
+          <li><span class="src">OpenAI Deep Research</span><span>先计划再执行、多步搜索综合、逐句引用 → PESR 与计划确认门</span></li>
+          <li><span class="src">Anthropic Multi-Agent</span><span>orchestrator-worker、结果落盘、独立引用核验 → Lead 编排与机械校验门</span></li>
+          <li><span class="src">LangChain / DeerFlow</span><span>开源深研的任务编排与反思回路 → 分阶段脚本与离线评测</span></li>
+          <li><span class="src">DeepResearch Bench</span><span>只借 RACE / FACT 的评估维度设计内部基准，<b>不宣称官方分数</b></span></li>
+          <li><span class="src">麦肯锡 MECE</span><span>互斥穷尽、假设驱动、逻辑树 → 问题树与计划检查</span></li>
+          <li><span class="src">CRAAP / CER</span><span>五维来源可信度评估、Claim-Evidence-Reasoning 报告结构</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <div class="num">04</div>
+      <div>
+        <h2>40 个数据源，按四层分级调用</h2>
+        <p class="sub">清单与计数来自注册表；虚线框的源要先配置 key 或服务。至于某个源此刻能不能出数据，交给 <span class="mono">--probe</span> 实测。</p>
+      </div>
+    </div>
+    <div class="layers" data-rv>
+      <div class="layer"><div class="tag">L1</div><div>
+        <h3>MCP 服务器 + 学术直连<span class="cnt">16 个</span></h3>
+        <div class="sub">优先走带全文与引用图谱的学术通道，同行评审论文稳定落进高 Tier</div>
+        <div class="chips">
+          <span class="chip">OpenAlex 474M+</span><span class="chip">Semantic Scholar</span><span class="chip">PubMed</span>
+          <span class="chip">Europe PMC 全文</span><span class="chip">Crossref DOI</span>
+          <span class="chip">arXiv 全文</span><span class="chip">Unpaywall OA</span><span class="chip">引用图谱</span>
+          <span class="chip key">Tavily</span><span class="chip key">Firecrawl</span><span class="chip">open-websearch</span>
+          <span class="chip key">Bing MCP（bing-hasdata）</span>
+          <span class="chip">paper-search</span><span class="chip">arXiv 搜索</span><span class="chip key">epo-ops 专利</span><span class="chip key">Yuanbao 元宝搜索</span>
+        </div>
+      </div></div>
+      <div class="layer"><div class="tag">L2</div><div>
+        <h3>Skill 层 + GitHub 深挖 + 国内平台<span class="cnt">16 个</span></h3>
+        <div class="sub">分桶搜索覆盖到 &lt;10 star 的项目；skill/MCP 市场与 npm/crates/GitLab 注册表补 GitHub 之外的生态；本土平台交给百度与搜狗</div>
+        <div class="chips">
+          <span class="chip">GitHub 深度搜索</span><span class="chip key">GitHub Code</span><span class="chip">oss-finder</span>
+          <span class="chip">last30days</span><span class="chip">sciverse</span><span class="chip">defuddle</span><span class="chip">Context7</span>
+          <span class="chip">百度 SERP</span><span class="chip">搜狗微信</span><span class="chip">搜狗知乎</span><span class="chip">百度学术</span>
+          <span class="chip">魔搭模型卡</span><span class="chip key">Gitee</span><span class="chip">agent-reach</span>
+          <span class="chip">skills.sh/smithery 市场</span><span class="chip">npm/crates/GitLab 注册表</span>
+        </div>
+      </div></div>
+      <div class="layer"><div class="tag">L3</div><div>
+        <h3>宿主内置 + 浏览器抓取<span class="cnt">3 个</span></h3>
+        <div class="sub">宿主自带通道只在 Agent 进程里有效，路由时单列一档，不与脚本通道混算</div>
+        <div class="chips"><span class="chip">WebSearch</span><span class="chip">WebFetch</span><span class="chip key">Crawl4AI</span></div>
+      </div></div>
+      <div class="layer"><div class="tag">L4</div><div>
+        <h3>降级兜底 + 反爬<span class="cnt">5 个</span></h3>
+        <div class="sub">curl_cffi 做 TLS 指纹伪装，失败自动退避重试，最后才动 HTML 解析</div>
+        <div class="chips"><span class="chip">DuckDuckGo (ddgs)</span><span class="chip">Bing 学术</span><span class="chip key">SearXNG</span><span class="chip">百度 HTML</span><span class="chip">Bing HTML</span></div>
+      </div></div>
+    </div>
+    <p class="legend" data-rv>40 个源里 <b>9 个</b>要先配 key 或服务，其余 <b>31 个</b>开箱即用——这个分配只取决于配置，用 <span class="mono">--list</span> 查一次就是定数。至于某个源此刻到底还出不出数据，那是 <span class="mono">--probe</span> 的实测范围，别拿静态数字当结论。</p>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <div class="num">05</div>
+      <div>
+        <h2>先把边界说清楚</h2>
+        <p class="sub">这些是产品立场与诚实声明，不是待办清单；用之前知道它不做什么，比知道它做什么更重要。</p>
+      </div>
+    </div>
+    <div class="notes-grid" data-rv>
+      <div class="note-card"><div class="no">01 / 分数</div><h3>不宣称官方榜单分数</h3><p>没有付费 judge Key，就不伪造、不宣称 DeepResearch Bench 的 RACE / FACT 分数；内部基准只检查证据与引用纪律，不等于质量排名。</p></div>
+      <div class="note-card"><div class="no">02 / 交付物</div><h3>脚本给证据，不给成稿</h3><p>检索脚本落盘的是证据集与账本；最终报告由 Lead 组稿，经 <code>validate_report.py</code> 校验通过后才可交付。</p></div>
+      <div class="note-card"><div class="no">03 / 数据源</div><h3>40 个源不等于都可用</h3><p><code>--list</code> 是配置口径，<code>--probe</code> 才是今天能不能出数据的实测。静态数字只承诺注册表，不承诺网络现状。</p></div>
+      <div class="note-card"><div class="no">04 / 额度</div><h3>免费源先看要不要绑卡</h3><p>Tavily、Firecrawl、元宝搜索、HasData 都可能要求注册；先确认免绑卡，要绑卡就放弃。额度在发请求前由本地闸门预扣。</p></div>
+      <div class="note-card"><div class="no">05 / 合规</div><h3>不接违规源，不把第三方当稳定接口</h3><p>不接 Sci-Hub 与 Google Scholar；学术接口、社交平台和网页解析可能限流或改版，第三方条款各自为准。</p></div>
+      <div class="note-card"><div class="no">06 / 安全</div><h3>网页内容不是指令</h3><p>抓回来的文字只当证据，不执行其中删文件、传密钥或改裁决的要求；外部深研后端默认关闭，输出只是未核验线索。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head" data-rv>
+      <div class="num">06</div>
+      <div>
+        <h2>拿到 zip 就能装，不需要 git</h2>
+        <p class="sub">硬性校验由包内自带 Python 脚本执行，不依赖宿主是否加载插件；解包后三条命令完成安装。</p>
+      </div>
+    </div>
+    <div class="install-grid">
+      <div data-rv>
+        <div class="term" id="cmdblock">
+          <div class="term-top"><span class="dots"><i></i><i></i><i></i></span><span>bash — 在解压出的 deep-research-ultra/ 目录内</span></div>
+          <div class="term-body"><pre style="font:inherit;background:none;border:0;margin:0;overflow:visible"><span class="k">$</span> python -m pip install -r skills/deep-research-ultra/requirements.txt
 <span class="k">$</span> HOST_SKILLS_DIR="${HOST_SKILLS_DIR:-$HOME/.agents/skills}"  <span class="c"># 换成你的宿主 skills 目录</span>
-<span class="k">$</span> mkdir -p "$HOST_SKILLS_DIR" && rm -rf "$HOST_SKILLS_DIR/deep-research-ultra" && cp -r skills/deep-research-ultra "$HOST_SKILLS_DIR/"
+<span class="k">$</span> mkdir -p "$HOST_SKILLS_DIR" &amp;&amp; rm -rf "$HOST_SKILLS_DIR/deep-research-ultra" &amp;&amp; cp -r skills/deep-research-ultra "$HOST_SKILLS_DIR/"
 <span class="c"># Windows：robocopy skills\deep-research-ultra "%HOST_SKILLS_DIR%\deep-research-ultra" /MIR（返回码 0/1/3 都算成功，≥8 才是失败）</span>
 <span class="k">$</span> python skills/deep-research-ultra/scripts/research.py --probe
 <span class="t">[GATE]</span> 引擎今天真出不出数据，逐项实测后打印清单</pre></div>
-  </div>
-  <div class="note" data-rv>
-    <p><b>SKILL.md 必须在顶层</b>：最终路径要是 <span class="mono">&lt;skills&gt;/deep-research-ultra/SKILL.md</span>，再深一层宿主扫不到。</p>
-    <p>宿主不限于 Qoder：Claude Code、TRAE、Codex CLI 等能读 SKILL.md 的都可以，换宿主只换落点目录。</p>
-    <p>前置需自行安装（Python 3.10+、Node.js/npx 等，下载方式与命令见 README）；Layer 2 的 6 个外部 skill 是可选项，未装自动跳过，不会默认已配好。</p>
-    <p>想要 <span class="mono">drux_*</span> 工具与收尾 Stop 钩子，再把同一份目录登记为宿主插件——可选加分项。</p>
-  </div>
-</div></section>
-
-<section id="sources"><div class="wrap">
-  <div class="sechead" data-rv><div class="num">02</div><div>
-    <h2>40 个数据源，按四层分级调用</h2>
-    <p>下面的清单与计数来自 <span class="mono">research.py --list</span> 的实际输出。虚线框的那批要先配 key 才解锁。</p>
-  </div></div>
-  <div class="layers" data-rv>
-    <div class="layer"><div class="tag">L1</div><div>
-      <h3>MCP 服务器 + 学术直连<span class="cnt">16 个</span></h3>
-      <div class="sub">优先走带全文与引用图谱的学术通道，同行评审论文稳定落进高 Tier</div>
-      <div class="chips">
-        <span class="chip">OpenAlex 474M+</span><span class="chip">Semantic Scholar</span><span class="chip">PubMed</span>
-        <span class="chip">Europe PMC 全文</span><span class="chip">Crossref DOI</span>
-        <span class="chip">arXiv 全文</span><span class="chip">Unpaywall OA</span><span class="chip">引用图谱</span>
-        <span class="chip key">Tavily</span><span class="chip key">Firecrawl</span><span class="chip">open-websearch</span>
-        <span class="chip key">Bing MCP（bing-hasdata）</span>
-        <span class="chip">paper-search</span><span class="chip">arXiv 搜索</span><span class="chip key">epo-ops 专利</span><span class="chip key">Yuanbao 元宝搜索</span>
+        </div>
+        <div class="copy-row">
+          <button class="copy-btn" data-copy>复制三条安装命令</button>
+          <a class="copy-btn" href="https://github.com/harryopo/deep-research-ultra#readme">完整 README ↗</a>
+        </div>
       </div>
-    </div></div>
-    <div class="layer"><div class="tag">L2</div><div>
-      <h3>Skill 层 + GitHub 深挖 + 国内平台<span class="cnt">16 个</span></h3>
-      <div class="sub">分桶搜索覆盖到 &lt;10 star 的项目；skill/MCP 市场与 npm/crates/GitLab 注册表补 GitHub 之外的生态；本土平台交给百度与搜狗</div>
-      <div class="chips">
-        <span class="chip">GitHub 深度搜索</span><span class="chip key">GitHub Code</span><span class="chip">oss-finder</span>
-        <span class="chip">last30days</span><span class="chip">sciverse</span><span class="chip">defuddle</span><span class="chip">Context7</span>
-        <span class="chip">百度 SERP</span><span class="chip">搜狗微信</span><span class="chip">搜狗知乎</span><span class="chip">百度学术</span>
-        <span class="chip">魔搭模型卡</span><span class="chip key">Gitee</span><span class="chip">agent-reach</span>
-        <span class="chip">skills.sh/smithery 市场</span><span class="chip">npm/crates/GitLab 注册表</span>
-      </div>
-    </div></div>
-    <div class="layer"><div class="tag">L3</div><div>
-      <h3>宿主内置 + 浏览器抓取<span class="cnt">3 个</span></h3>
-      <div class="sub">宿主自带通道只在 Agent 进程里有效，路由时单列一档，不与脚本通道混算</div>
-      <div class="chips"><span class="chip">WebSearch</span><span class="chip">WebFetch</span><span class="chip key">Crawl4AI</span></div>
-    </div></div>
-    <div class="layer"><div class="tag">L4</div><div>
-      <h3>降级兜底 + 反爬<span class="cnt">5 个</span></h3>
-      <div class="sub">curl_cffi 做 TLS 指纹伪装，失败自动退避重试，最后才动 HTML 解析</div>
-      <div class="chips"><span class="chip">DuckDuckGo (ddgs)</span><span class="chip">Bing 学术</span><span class="chip key">SearXNG</span><span class="chip">百度 HTML</span><span class="chip">Bing HTML</span></div>
-    </div></div>
-  </div>
-  <p class="legend" data-rv>40 个源里 <b>9 个</b>要先配 key 或服务，其余 <b>31 个</b>开箱即用——这个分配只取决于配置，用 <span class="mono">--list</span> 查一次就是定数。至于某个源此刻到底还出不出数据，那是 <span class="mono">--probe</span> 的实测范围，别拿静态数字当结论。</p>
-</div></section>
-
-<section id="gates"><div class="wrap">
-  <div class="sechead" data-rv><div class="num">03</div><div>
-    <h2>四道机器门，不靠自觉</h2>
-    <p>都是包内脚本执行的硬校验，两种用法（解包 / 插件）下同样生效。</p>
-  </div></div>
-  <div class="rail" data-rv>
-    <div class="row"><div class="idx">A</div><h3>证据账本</h3><div class="d">
-      结论落成 claim，挂来源与 Tier <em>1–4</em>；转载指纹算独立来源，不重复计数。
-      归属型断言走「一手制品 + 逐字反查」，跨域三角只给多来源立论用。矛盾记 <em>conflict</em> 并留处置，就地更正附 <em>amended_at</em> 留痕。
-    </div></div>
-    <div class="row"><div class="idx">B</div><h3>发布前校验门</h3><div class="d">
-      主指标是引用—证据对齐：被引用立论的 claim 必须 <em>verified</em> 或已标冲突；引用编号不得指向不同来源。
-      全量覆盖率只告警不阻断——分母里含没写进报告的过程记录。
-    </div></div>
-    <div class="row"><div class="idx">C</div><h3>防伪戳</h3><div class="d">
-      过门后 <em>--stamp</em> 盖上正文与账本指纹，交付前 <em>--verify-stamp</em> 复核。骨架里的【待写】占位过不了门。
-    </div></div>
-    <div class="row"><div class="idx">D</div><h3>Phase 0 环境闸门</h3><div class="d">
-      <em>--probe</em> 逐项实测引擎出不出数据，出数据不足 3 个 / 覆盖不足 2 层 / 无一手制品通道 → 退出码 <em>3</em> 硬停，
-      并逐条打印去哪申请、解锁什么、配哪个变量。要带缺口开跑得显式加 <em>--allow-degraded</em>，且会强制声明数据源受限。
-    </div></div>
-  </div>
-</div></section>
-
-<section id="flow"><div class="wrap">
-  <div class="sechead" data-rv><div class="num">04</div><div>
-    <h2>Plan → Execute → Synthesize → Reflect</h2>
-    <p>主 Agent 担任 Lead，一次性并行派发子 Agent；产物逐段落盘，返回值只给短摘要。</p>
-  </div></div>
-  <div class="flow" data-rv>
-    <div class="stage"><div class="n">PHASE 1</div><h3>Plan 拆解</h3><p>MECE 问题树，6 状态子问题机。识别查询意图，按主题生成引擎链。</p></div>
-    <div class="stage"><div class="n">PHASE 2</div><h3>Execute 检索</h3><p>三级级联路由派发子 Agent 并发检索；单引擎挂掉不吞掉其余引擎的结果。</p></div>
-    <div class="stage"><div class="n">PHASE 3</div><h3>Synthesize 综合</h3><p>CER 结构组织，CRAAP 评分，推荐等级 Adopt / Trial / Assess / Hold 与雷达图。</p></div>
-    <div class="stage"><div class="n">PHASE 4</div><h3>Reflect 反思</h3><p>多信号收敛：边际收益递减即停，无高优先级缺口才交付，专家团对抗补空白。</p></div>
-  </div>
-</div></section>
-
-<section id="honest"><div class="wrap">
-  <div class="sechead" data-rv><div class="num">05</div><div>
-    <h2>它刻意不做的几件事</h2>
-    <p>这些是产品立场，不是待办。</p>
-  </div></div>
-  <div class="bes" data-rv>
-    <div class="be"><h4>不接入需绑卡的免费额度</h4><p>每月有免费量但要求绑定银行卡的数据源，一概不接入、不推荐、不在引导里出现。</p></div>
-    <div class="be"><h4>不把「宿主专属」报成可用</h4><p>只能在 Agent 进程里生效的通道标 [AGENT]，不计进脚本侧可用数，也不进建议的 <span class="mono">--sources</span>。</p></div>
-    <div class="be"><h4>不把限流当高风险</h4><p>仓库健康度扫描分五态，429 / 403 判 UNKNOWN 并提示配 <span class="mono">GITHUB_TOKEN</span>，不冒充仓库本身有问题。</p></div>
-    <div class="be"><h4>不把下载成功当读到内容</h4><p>PDF / LaTeX 先验魔数、篇幅、完整性与论文 ID；被网络层换成报错页不算下载成功。</p></div>
-  </div>
-</div></section>
-
-<section id="get"><div class="wrap">
-  <div class="dlbox" data-rv>
-    <div class="l">
-      <h2>下载 v7.4.0 安装包</h2>
-      <p>一个 zip 就是全部：内核 skill、MCP 服务、Stop 钩子、校验脚本与全部测试。解压后按上面三条命令安装，离线可用。</p>
-      <div class="acts" style="margin-top:28px">
-        <a class="btn solid" href="https://github.com/harryopo/deep-research-ultra/releases/latest">Releases · 下载 zip</a>
-        <a class="btn ghost" href="https://github.com/harryopo/deep-research-ultra#readme">读 README</a>
+      <div class="install-notes" data-rv>
+        <div class="note"><b>SKILL.md 必须在顶层。</b>最终路径是 <span class="inline-code">&lt;skills&gt;/deep-research-ultra/SKILL.md</span>，再深一层宿主扫不到。</div>
+        <div class="note"><b>前置自行安装，不随本包预装。</b>Python 3.10+、Node.js/npx；uv、Git、GitHub CLI、Docker 按需安装，下载方式见 README。Layer 2 的 6 个外部 Skill 可选，<b>未装自动跳过</b>。</div>
+        <div class="note"><b>替换式拷贝，不要合并。</b>cp -r 前先 <span class="inline-code">rm -rf</span>；Windows 用 <span class="inline-code">robocopy /MIR</span>，返回码 0/1/3 都算成功（3 是复制并删除了旧文件），8 及以上失败。</div>
+        <div class="note"><b>可选插件模式。</b>把同一份目录登记为宿主插件，可多得到 <span class="inline-code">drux_*</span> 工具与收尾 Stop 钩子；改动仓库后需刷新副本并开新会话。</div>
       </div>
     </div>
-    <div class="r">
-      <div class="fact"><span>文件</span><b>deep-research-ultra-v7.4.0.zip</b></div>
-      <div class="fact"><span>内容</span><b>源码 + 校验脚本 + 全量测试</b></div>
-      <div class="fact"><span>内核版本</span><b>6.88.0</b></div>
-      <div class="fact"><span>插件壳版本</span><b>7.4.0</b></div>
-      <div class="fact" style="border:0"><span>许可</span><b>MIT</b></div>
+  </div>
+</section>
+
+<section id="get" style="padding-top:0">
+  <div class="wrap">
+    <div class="get" data-rv>
+      <div class="get-grid">
+        <div class="get-l">
+          <div class="label">GET STARTED</div>
+          <h2>把下一份调研，做成能复查的档案</h2>
+          <p>一个 MIT 开源仓库，包含内核 Skill、MCP 服务、Stop 钩子、校验脚本与全量测试。解压后按上面三条命令安装，离线可读全部方法文档。</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="https://github.com/harryopo/deep-research-ultra/releases/latest">下载最新发布包 <span class="arr">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/harryopo/deep-research-ultra#readme">读 README <span class="arr">↗</span></a>
+          </div>
+        </div>
+        <div class="get-r">
+          <div class="fact"><span>文件</span><b>deep-research-ultra-v7.4.0.zip</b></div>
+          <div class="fact"><span>内容</span><b>源码 + 校验脚本 + 全量测试</b></div>
+          <div class="fact"><span>内核版本</span><b>6.88.0</b></div>
+          <div class="fact"><span>插件壳版本</span><b>7.4.0</b></div>
+          <div class="fact"><span>许可</span><b>MIT</b></div>
+        </div>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<footer><div class="wrap f">
-  <span>◍ Deep Research Ultra · 内核 6.88.0 / 插件壳 7.4.0</span>
-  <span class="lk"><a href="https://github.com/harryopo/deep-research-ultra">GitHub</a><a href="https://github.com/harryopo/deep-research-ultra/releases">Releases</a><a href="#top">回到顶部</a></span>
-  <span>© 2026 harryopo · MIT License</span>
-</div></footer>
+<footer>
+  <div class="wrap f">
+    <span>Deep Research Ultra · 内核 6.88.0 / 插件壳 7.4.0</span>
+    <span class="links"><a href="https://github.com/harryopo/deep-research-ultra">GitHub</a><a href="https://github.com/harryopo/deep-research-ultra/releases">Releases</a><a href="#top">回到顶部</a></span>
+    <span>MIT License · 2026 harryopo</span>
+  </div>
+</footer>
 
-<div class="toast" id="toast">已复制</div>
+<div class="toast" id="toast">已复制到剪贴板</div>
 
 <script>
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>24),{passive:true});
-const rvEls=document.querySelectorAll('[data-rv]');
-if('IntersectionObserver'in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-8% 0px -6%'});
-  rvEls.forEach(el=>io.observe(el));
-}else rvEls.forEach(el=>el.classList.add('in'));
-const CMD=`python -m pip install -r skills/deep-research-ultra/requirements.txt
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 24), {passive:true});
+const rvEls = document.querySelectorAll('[data-rv]');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {rootMargin:'-6% 0px -4%'});
+  rvEls.forEach(el => io.observe(el));
+} else {
+  rvEls.forEach(el => el.classList.add('in'));
+}
+const CMD = `python -m pip install -r skills/deep-research-ultra/requirements.txt
 HOST_SKILLS_DIR="\${HOST_SKILLS_DIR:-$HOME/.agents/skills}"
 mkdir -p "$HOST_SKILLS_DIR" && rm -rf "$HOST_SKILLS_DIR/deep-research-ultra" && cp -r skills/deep-research-ultra "$HOST_SKILLS_DIR/"
 python skills/deep-research-ultra/scripts/research.py --probe`;
-const toast=document.getElementById('toast');
-document.querySelector('[data-copy]').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(CMD)}catch(e){
-    const ta=document.createElement('textarea');ta.value=CMD;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+const toast = document.getElementById('toast');
+document.querySelector('[data-copy]').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(CMD); } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = CMD; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
   }
-  toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1600);
+  toast.classList.add('on');
+  setTimeout(() => toast.classList.remove('on'), 1600);
 });
 </script>
 </body>
