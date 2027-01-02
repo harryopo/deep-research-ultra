@@ -5,6 +5,26 @@
 
 ---
 
+## v6.167.0 — 第九轮：报告质量审计的真实语料回放与边界对抗迭代（无 Key 条件下的并行测试—修复）
+
+基于 v6.166.0（`bdcc0ab`），在**没有任何付费 API Key、不联网**的条件下推进：不开新门禁、不伪造官方分数，用四个并行子代理（`claim_support` 边界审计 / `support_report` 回放压测 / 文档-CLI 一致性审计 / 真实语料回放测量）找出 v6.166.0 报告质量审计在真实报告与边界输入上的确证缺陷并最小修复。实施记录见 `docs/dev/2027-01-01-第九轮报告质量审计对抗迭代记录.md`。
+
+- **`scripts/claim_support.py`（全正文自查的误报/漏报边界）**：
+  - 来源登记表标题词表 `REGISTRY_HEADS`（来源/参考文献/引用清单/参考资料/参考来源/引用来源/参考书目/引用文献）+ `_REG_TITLE_RE` 定位，修复只认 `## 来源` / `## 参考资料` 两个固定子串导致其它标题下登记表映射全空、正文带引用数字被批量误判的根因；`_registry_map` 方括号编号优先、裸编号表格行 `| 1 | ... | url |` 兜底（真实样例 linux-corr 登记表可映射编号 0 → 5）。
+  - `_body_prose_lines` 来源区判定改用同一词表（不再用裸「参考」吞掉「参考方案/参考案例」正文）；标题判定改 `_HEADING_RE`（`#` 后须空白/制表/全角空格），`#1 结论 …` 这类散文行不再被当标题丢掉。
+  - 引用编号全部未登记/未映射时对照池为空 → 数字与定性一并跳过（与定性闸 `if pool:` 对称）；编号合法性仍归 `validate_report.py`。
+  - `_load_ledger` 把来源 URL 挂回 claim（私有键 `_urls`），新增 `_pool_claim_ids()`：同一来源 URL 下的多条 claim 全部进入对照池（此前只取 `url_to_claims[url][0]`）。真实回放 `.research/e2e-v629/report.md` 的全正文告警 **34 → 0**。
+- **`scripts/support_report.py`（报告质量审计的边界与稳健性）**：
+  - 新增 `_source_boundary()` + `_SOURCE_HEADING_RE`（标题词表 `_REF_TITLES` 与 `claim_support.REGISTRY_HEADS` 同一套）；`_cited_claim_ids` 同步支持裸编号表格行且允许行首空白。修复「参考来源 / 参考文献 / 三级标题 / 全角空格」标题下 `cited_claims=0`、verified claim 全部落进 `evidence_uncited` 的错报。
+  - `plan_coverage`：空 `leaf.id` 不再写进 `id_map`（此前空 id 会吸走没有 leaf_id 的 claim，把 `no_evidence` 虚标成 `covered`）。
+  - `_is_meta_section()` 取代裸关键词子串：`## 评估方法与结果` 这类「方法 + 结论」混合章节不再整节豁免无引用数字，纯方法/口径/附录章节仍豁免。
+- **测试**：新增 `scripts/tests/test_v6167_claim_support_edges.py`（17 项）与 `scripts/tests/test_v6167_report_audit_edges.py`（9 项），每条用例 docstring 写明钉住的缺陷；`ci/fast_checks.py` 纳入两文件（11 → 13 个文件）；`preflight.py` 登记 v6.167.0 复算文件。
+- **真实语料回放（8 组只读样例）**：e2e-v629 全正文告警 34 → 0；acad-search 6 条（年份 / 全称词 / 限额数字，离线无法核原文，判为需作者确认）；linux-corr 无引用数字 6 行（内联 markdown 链接未被当作引用，属已知启发式边界）；v6163-body-e2e、v6162、e2e-20261228、id8、report_ledger 均为 0；全部样例 exit 0、重复段 0、单次 0.3s 量级。
+- **文档与计数**：README「报告质量审计」小节与 `references/cli-reference.md` 增补 v6.167.0 边界说明；测试计数经 `sync_test_counts.py --write` 同步为内核 2410 + 壳 50 = 全量 2460（232 个测试文件）。
+- **验证（实测）**：定向 5 文件 53 passed；`ci/fast_checks.py` 实测 **121 passed** + ruff `All checks passed!`；`preflight.py` exit 0；全量 `run_all_tests.py` 实测 **2438 passed / 0 failed / 4 skipped**（内核 2390 passed + 2 skipped，另 18 个 slow 默认 deselect；壳 48 passed + 2 skipped；日志在 `.research/test-failures/`）。
+
+---
+
 ## v6.166.0 — 第八轮：报告质量审计（全正文引用自查 + 计划叶子覆盖，非官方、非门禁）
 
 基于 v6.165.0（`1a7d785`）继续推进真实报告质量；不堆新门禁，不伪造官方分数。实施记录见 `docs/dev/2027-01-01-第八轮报告质量审计记录.md`。

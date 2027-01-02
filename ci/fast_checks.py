@@ -28,6 +28,8 @@ QUICK_TESTS = [
     "test_v6164_portability_and_install.py",
     "test_v6165_external_research.py",
     "test_v6166_report_audit.py",
+    "test_v6167_claim_support_edges.py",
+    "test_v6167_report_audit_edges.py",
 ]
 
 

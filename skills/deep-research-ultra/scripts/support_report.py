@@ -73,9 +73,44 @@ _UNCITED_NUM_RE = re.compile(
     r'\d+(?:\.\d+)?[ \t]*(?:%|％|倍|万元|亿元|美元|元|万|亿|人|家|项|次|天|'
     r'小时|分钟|秒|毫秒|公里|km|kg|GB|MB|TB|ms)'
 )
-_REF_HEADS = re.compile(r'^(来源|参考文献|引用清单|参考)')
+# 来源登记表标题词表：与 claim_support.REGISTRY_HEADS 保持同一套口径。
+# 刻意不收裸「参考」，避免把「参考方案 / 参考案例」这类正文整节吞掉。
+_REF_TITLES = ('来源', '参考文献', '引用清单', '参考资料', '参考来源',
+                '引用来源', '参考书目', '引用文献')
+_REF_HEADS = re.compile(r'^(?:' + '|'.join(_REF_TITLES) + r')')
+# 来源区标题：任意层级标题、标题文本命中 _REF_TITLES 即算。
+# v6.167：此前 _cited_claim_ids 只硬编码查找 '## 来源'/'## 参考资料' 两个字面量，
+# 变体标题、三级标题及标题后带全角空格时全部漏判。
+_SOURCE_HEADING_RE = re.compile(
+    r'^#{1,6}[ \t　]*(?:' + '|'.join(_REF_TITLES) + r')[^\n]*$', re.M)
+# 登记表裸编号行：`| 1 | 标题 | url |`（无方括号）的兜底解析。
+_REGISTRY_ROW_PLAIN = re.compile(r'^\s*\|\s*(\d+)\s*\|')
+
 # 报告对自身过程的描述（账本统计、口径、自检）里的数字不是事实论据，不查无引用。
-_META_HEADS = re.compile(r'(调研方法|方法论|方法|口径|审计|自检|质量|局限|附录)')
+_META_PREFIX_RE = re.compile(
+    r'^(调研方法|方法论|研究方法|分析方法|口径|审计|自检|质量|局限|附录|参考文献)')
+_META_PURE_METHOD_RE = re.compile(
+    r'^(调研|研究|分析|检验|评估|本报告|本文)?(方法论|方法)$')
+
+
+def _is_meta_section(title: str) -> bool:
+    """标题是否描述报告自身过程；其正文数字不算事实论据，免查无引用。
+
+    v6.167：旧版用裸关键词子串匹配，'评估方法与结果' 这类「方法+结论」混合章节
+    也被整节豁免，结论里的无引用数字被漏报。这里只豁免纯过程章节：标题以过程
+    前缀开头，或整体就是方法名；带「与/和/：/结果/结论」并列成分的混合章节
+    不再整节豁免（章节内具体事实行仍按规则判定）。
+    """
+    t = re.sub(r'^\d+[.、)）]\s*', '', (title or '').strip())
+    if not t:
+        return False
+    return bool(_META_PREFIX_RE.match(t) or _META_PURE_METHOD_RE.match(t))
+
+
+def _source_boundary(md: str) -> int:
+    """正文/来源区切分点（md 字符下标）；找不到返回 -1。"""
+    m = _SOURCE_HEADING_RE.search(md)
+    return m.start() if m else -1
 
 
 def _duplicate_paragraphs(md: str) -> List[Dict[str, Any]]:
@@ -144,7 +179,7 @@ def _uncited_quantitative(md: str) -> List[Dict[str, Any]]:
         s = raw.strip()
         if not s or '【待写】' in s:
             continue
-        if _META_HEADS.search(section or ''):
+        if _is_meta_section(section or ''):
             continue
         if re.search(r'\[\d+\]', s):
             continue
@@ -160,18 +195,26 @@ def _uncited_quantitative(md: str) -> List[Dict[str, Any]]:
 
 def _cited_claim_ids(md: str, url_to_claims: Dict[str, List[str]]) -> List[str]:
     """报告正文实际引用的 claim id（只看正文出现过的 [N]，不看整张登记表）。"""
-    idx = max(md.find('## 来源'), md.find('## 参考资料'))
+    idx = _source_boundary(md)
     body = md[:idx] if idx >= 0 else md
     tail = md[idx:] if idx >= 0 else ''
     by_num: Dict[str, List[str]] = {}
-    for m in re.finditer(r'\[(\d+)\][^\n\[]*?(https?://[^\s|)\]]+)', tail):
-        url = m.group(2).rstrip('.,')
+    for line in tail.splitlines():
+        m = re.search(r'\[(\d+)\][^\n\[]*?(https?://[^\s|)\]]+)', line)
+        if m:
+            num, url = m.group(1), m.group(2).rstrip('.,')
+        else:
+            m_row = _REGISTRY_ROW_PLAIN.match(line)
+            m_url = re.search(r'https?://[^\s|)\]]+', line)
+            if not m_row or not m_url:
+                continue
+            num, url = m_row.group(1), m_url.group(0).rstrip('.,')
         ids = url_to_claims.get(url, [])
         if ids:
-            by_num.setdefault(m.group(1), [])
+            by_num.setdefault(num, [])
             for cid in ids:
-                if cid not in by_num[m.group(1)]:
-                    by_num[m.group(1)].append(cid)
+                if cid not in by_num[num]:
+                    by_num[num].append(cid)
     nums = re.findall(r'\[(\d+)\]', body)
     ids: List[str] = []
     for n in nums:
@@ -213,7 +256,9 @@ def plan_coverage(plan_path: str, claims_list: List[Dict[str, Any]],
     id_map: Dict[str, int] = {}
     topic_map: Dict[str, int] = {}
     for i, leaf in enumerate(leaves):
-        id_map[str(leaf.id)] = i
+        real_id = str(leaf.id or '').strip()
+        if real_id:
+            id_map[real_id] = i
         id_map[f'L{i + 1}'] = i
         id_map[f'l{i + 1}'] = i
         candidates = [str(leaf.question or '').strip()]

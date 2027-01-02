@@ -52,6 +52,18 @@ NUM_RE = re.compile(
 # 作者手写段：骨架渲染的 claim 行由 cited_claim_ids 管，这里只看人写的判断
 HANDWRITTEN_HEADS = ('一页拍板', '执行摘要', '结论与建议', '结论')
 
+# 来源登记表章节标题。正文侧（_body_prose_lines）与登记表定位（_registry_map）共用
+# 同一套词表——两处口径必须一致：正文把某节当来源区跳过，登记表却定位不到它，
+# 映射就会全空，正文所有带引用数字被误判为无支撑。刻意不收裸「参考」，避免把
+# 「参考方案 / 参考案例」这类正文整节吞掉。
+REGISTRY_HEADS = ('来源', '参考文献', '引用清单', '参考资料', '参考来源',
+                  '引用来源', '参考书目', '引用文献')
+
+# Markdown 标题：# 后必须接空白（空格 / 制表 / 全角空格）或行尾；`#1 结论` 这类
+# 散文行不是标题，不能 startswith('#') 判定。
+_HEADING_RE = re.compile(r'^#{1,6}[ \t　]')
+_REG_TITLE_RE = re.compile(r'^#{1,6}[ \t　]+(\S.*?)\s*$', re.M)
+
 
 def _load_ledger(ledger_dir: str) -> Tuple[Dict[str, Dict], Dict[str, List[str]]]:
     """返回 (claims_by_id, url -> [claim_id])。"""
@@ -78,6 +90,15 @@ def _load_ledger(ledger_dir: str) -> Tuple[Dict[str, Dict], Dict[str, List[str]]
                 url_to_claims.setdefault(url, []).append(str(cid))
     if not claims:
         raise ValueError('账本里没有任何 claim')
+    # v6.167：把来源 URL 挂回 claim（私有键 `_urls`）。一个来源文档常在账本里
+    # 派生出多条 claim（同 URL），而报告按 [N] 引的是来源编号、不是某一条 claim；
+    # 对照池若只取 url_to_claims[url][0]，同源兄弟 claim 里的数字会被判成无支撑
+    # （真实回放 e2e-v629：34 条告警里 33 条由此产生）。
+    for url, ids in url_to_claims.items():
+        for cid in ids:
+            obj = claims.get(cid)
+            if obj is not None:
+                obj.setdefault('_urls', []).append(url)
     return claims, url_to_claims
 
 
@@ -85,12 +106,27 @@ def _registry_map(md: str, url_to_claims: Dict[str, List[str]]) -> Dict[str, str
     """报告的来源登记表：[N] → claim_id。
 
     编号是报告内部的重排序，与账本 id 不是一回事，所以要经 URL 过一次。
+    登记表标题按 REGISTRY_HEADS 词表在行首标题里定位，不再只认两个固定子串。
+    登记表行优先取方括号编号；没有方括号时（裸编号表格行 `| 1 | ... | url |`），
+    退而取行首单元格编号与行内最后一个 URL。
     """
-    idx = max(md.find('## 来源'), md.find('## 参考资料'))
+    idx = -1
+    for m in _REG_TITLE_RE.finditer(md):
+        if m.group(1).strip().startswith(REGISTRY_HEADS):
+            idx = m.start()
+            break
     tail = md[idx:] if idx >= 0 else ''
     out: Dict[str, str] = {}
-    for m in re.finditer(r'\[(\d+)\][^\n\[]*?(https?://[^\s|)\]]+)', tail):
-        num, url = m.group(1), m.group(2).rstrip('.,')
+    for line in tail.splitlines():
+        m = re.search(r'\[(\d+)\][^\n\[]*?(https?://[^\s|)\]]+)', line)
+        if m:
+            num, url = m.group(1), m.group(2).rstrip('.,')
+        else:
+            m_row = re.match(r'\s*\|\s*(\d+)\s*\|', line)
+            m_url = re.search(r'https?://[^\s|)\]]+', line)
+            if not m_row or not m_url:
+                continue
+            num, url = m_row.group(1), m_url.group(0).rstrip('.,')
         ids = url_to_claims.get(url)
         if ids:
             out.setdefault(num, ids[0])
@@ -272,12 +308,36 @@ def _core_digits(num: str) -> str:
     return re.sub(r'[^\d.]', '', num).rstrip('.')
 
 
+def _pool_claim_ids(cid: str, claims: Dict[str, Dict]) -> List[str]:
+    """被引 claim 的对照池成员：自身 + 同一来源 URL 下的兄弟 claim（v6.167）。
+
+    报告登记表把 [N] 映射到来源 URL，账本里同一 URL 可以派生出多条 claim
+    （不同题目/不同数字）。只拿第一条当对照对象，会让同源其他 claim 里的数字
+    被判"无支撑"——这是真实报告上最大的一类误报。手工构造的 claims 没有
+    `_urls` 时退回只取自身（保持旧行为）。
+    """
+    if cid not in claims:
+        return []
+    urls = claims[cid].get('_urls') or []
+    if not urls:
+        return [cid]
+    out = [cid]
+    for other, obj in claims.items():
+        if other in out:
+            continue
+        other_urls = obj.get('_urls') or []
+        if other_urls and any(u in other_urls for u in urls):
+            out.append(other)
+    return out
+
+
 def _audit_cited_lines(items: List[Tuple[str, str]],
                        claims: Dict[str, Dict],
                        reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
     """对 (section, line) 序列做带引用句子的数字/定性对照。"""
     checked = 0
     unsup: List[Dict[str, Any]] = []
+    group_cache: Dict[str, List[str]] = {}
     for head, line in items:
         stripped = line.strip()
         if not stripped or stripped.startswith('|') or '【待写】' in stripped:
@@ -292,11 +352,22 @@ def _audit_cited_lines(items: List[Tuple[str, str]],
         if not nums and not (_has_universal(stripped) or _polar_hits(stripped)):
             continue
         pool_parts = []
+        pool_ids: List[str] = []
         for n in cited:
             cid = reg.get(n)
-            if cid and cid in claims:
-                pool_parts.append(str(claims[cid].get('text', '')))
+            if not cid or cid not in claims:
+                continue
+            if cid not in group_cache:
+                group_cache[cid] = _pool_claim_ids(cid, claims)
+            for gid in group_cache[cid]:
+                if gid not in pool_ids:
+                    pool_ids.append(gid)
+                    pool_parts.append(str(claims[gid].get('text', '')))
         pool = ' '.join(pool_parts)
+        # 引用全部未登记/未映射：没有对照对象，判不了忠实度——数字与定性一并跳过，
+        # 与下面定性闸的 `if pool:` 保持对称；编号合法性归 validate_report 管。
+        if not pool:
+            continue
         pool_flat = pool.replace(',', '').replace('，', '')
         for num in nums:
             checked += 1
@@ -352,9 +423,9 @@ def _body_prose_lines(md: str) -> List[Tuple[str, str]]:
             continue
         if in_fence:
             continue
-        if s.startswith('#'):
-            title = re.sub(r'^#+\s*', '', s).strip()
-            if re.match(r'^(来源|参考文献|引用清单|参考)', title):
+        if _HEADING_RE.match(s):
+            title = re.sub(r'^#+[ \t　]*', '', s).strip()
+            if title.startswith(REGISTRY_HEADS):
                 current = '来源'
             else:
                 current = title or '正文'

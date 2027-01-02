@@ -169,6 +169,8 @@ python "${SKILL_DIR}/scripts/support_report.py" --ledger .research/<session>/led
 
 `--plan` 缺失或损坏只在审计里报告，不影响其它诊断；`research.py --support-report` 仍只生成证据诊断（不读报告/计划）。官方评分需另行按官方评测协议配置 judge 与数据集，本工具不预测分数。
 
+v6.167.0 边界加固（仍是诊断，不是门）：来源登记表标题认 `来源 / 参考文献 / 引用清单 / 参考资料 / 参考来源 / 引用来源 / 参考书目 / 引用文献` 词表（`claim_support.REGISTRY_HEADS` 与 `support_report._REF_TITLES` 同一套，不收裸「参考」以免吞掉「参考方案」类正文），登记表行方括号编号优先、裸编号表格行兜底；同一来源 URL 下的多条 claim 全部进对照池（此前只取第一条，真实报告上造成成批「无支撑」误报）；`## 评估方法与结果` 这类方法+结论混合章节不再整节豁免无引用数字；引用编号全部未登记时没有对照对象，数字与定性一并跳过（编号合法性归 `validate_report.py`）。
+
 ---
 
 ## 十四、命令速查

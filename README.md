@@ -271,6 +271,8 @@ python scripts/support_report.py --ledger .research/session/ledger --report repo
 
 它是本地确定性诊断，**不是门禁，也不是官方 DRB/RACE/FACT 分数**；有缺口也 exit 0。官方评分需按官方评测协议配置数据集与 judge，本工具不预测分数。
 
+v6.167.0 对该审计做了真实语料回放与边界加固：登记表标题词表化（不再只认 `## 来源` / `## 参考资料` 两个子串）、同源 URL 下的多条 claim 一起进对照池（真实报告 34 条「无支撑」告警因此归零）、方法+结论混合章节不再整节豁免、来源区正文不再被误吞。口径仍是提示型诊断。
+
 ## 使用
 
 ### 作为 Skill 使用（推荐）
@@ -499,7 +501,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 230 个测试文件 / 2384 个用例
+        └── tests/                    # 232 个测试文件 / 2410 个用例
 ```
 
 ## 测试
@@ -515,7 +517,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2434 项**（内核 2384 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2460 项**（内核 2410 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 
