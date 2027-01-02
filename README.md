@@ -262,7 +262,7 @@ python scripts/external_research.py status --session .research/external/run1
 
 ### 报告质量审计（v6.166.0，非官方、非门禁）
 
-`support_report.py --report report.md --plan plan.json` 在证据诊断之外输出报告级审计：全正文带引用句的数字/定性自查（不再只查手写段）、带量化数字却未挂 `[N]` 的行、按计划叶子的覆盖矩阵（`leaf_id` 或 `topic` 映射；无法映射就标 unknown 不猜）、重复段落与优先动作清单。
+`support_report.py --report report.md --plan plan.json` 在证据诊断之外输出报告级审计：全正文带引用句的数字/定性自查（不再只查手写段）、带量化数字却既没挂 `[N]` 也没命中账本内联链接的行、按计划叶子的覆盖矩阵（`leaf_id` 或 `topic` 映射；无法映射就标 unknown 不猜）、重复段落与优先动作清单。
 
 ```bash
 python scripts/support_report.py --ledger .research/session/ledger --report report.md \
@@ -272,6 +272,8 @@ python scripts/support_report.py --ledger .research/session/ledger --report repo
 它是本地确定性诊断，**不是门禁，也不是官方 DRB/RACE/FACT 分数**；有缺口也 exit 0。官方评分需按官方评测协议配置数据集与 judge，本工具不预测分数。
 
 v6.167.0 对该审计做了真实语料回放与边界加固：登记表标题词表化（不再只认 `## 来源` / `## 参考资料` 两个子串）、同源 URL 下的多条 claim 一起进对照池（真实报告 34 条「无支撑」告警因此归零）、方法+结论混合章节不再整节豁免、来源区正文不再被误吞。口径仍是提示型诊断。
+
+v6.168.0 又修了三处确证缺陷：数字对照从「子串命中」改为「数值 token 边界 + 四舍五入口径」（`120 亿` 不再被 `20 亿` 假命中，`21x` 不再被 `1216ms` 假命中；`1,200 万元`、`41% ← 41.2%` 这类合法千分位与取整不误报）；正文内联 markdown 链接 `[文本](https://...)` 命中账本时也算引用（计入 cited claim 并进全正文对照池，真实报告 linux-corr 的 cited claim 5 → 24）；计划叶子的顺序别名 `L1/L2` 必须有主题佐证才计入覆盖，否则记 `alias_unconfirmed` 并在优先动作里提示，不再把主题不相干的计划判成 covered。
 
 ## 使用
 
@@ -501,7 +503,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 232 个测试文件 / 2410 个用例
+        └── tests/                    # 234 个测试文件 / 2447 个用例
 ```
 
 ## 测试
@@ -517,7 +519,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2460 项**（内核 2410 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2497 项**（内核 2447 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 

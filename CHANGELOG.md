@@ -5,6 +5,25 @@
 
 ---
 
+## v6.168.0 — 第十轮：报告质量审计的数字边界、内联链接引用与计划别名护栏（无 Key 离线对抗迭代）
+
+基于 v6.167.0（`cc28337`），在**零外网、零付费 API Key、不用 Codex** 的条件下，把上一轮自己列出的三道残留风险逐条取证后最小修复，并用 5 个子代理（`claim_support` 数值边界与链接进池 / `support_report` 别名护栏与链接引用 / 只读真实语料回放 / 只读影响面审计 / 独立对抗复测）做"测试→反馈→修正→复测"。实施记录见 `docs/dev/2027-01-02-第十轮报告质量审计数字边界与链接引用记录.md`。
+
+- **`scripts/claim_support.py`（数字口径 + 内联链接引用）**：
+  - 数字对照由「报告数字是池文本的子串」改为数值 token 边界匹配 `_number_supported()`：与某个池 token 字符串或数值相等（单位不敏感，`1.6x` 与 `1.6 倍` 都算有支撑），或按报告小数位做**十进制半进位四舍五入**后相等（`Decimal.quantize(ROUND_HALF_UP)`，`40.5% → 41%`、`8.5% → 9%` 都有支撑）；禁止纯子串命中（claim `120 亿` 不再被报告 `20 亿`、claim `1216ms` 不再被报告 `21x` 假命中）；报告比 claim 更精确（claim `41%` → 报告 `41.2%`）判无支撑。初版用内置 `round()`（半偶），被对抗复测打穿（`round(8.5, 0) = 8` 误伤合法取值）后改半进位。
+  - `NUM_RE` 首分支先吃千分位整数（`1,200 万元` 不再被截成 `200 万元`），`_numbers` / `_core_digits` / `_pool_tokens` 做全角数字归一与去千分位逗号。
+  - 新增 `_MD_LINK_RE`：`check()` / `check_body()` / `_audit_cited_lines()` 新增可选关键字参数 `url_to_claims=None`；传入时行内内联 markdown 链接 `[文本](https://...)` 的 URL 命中账本才算引用（普通站外链接、锚点、裸 URL 不算），对应 claim 连同同源兄弟进对照池，`[N]` 与链接并存两者都进池；findings 仅在传参时多一个 `links` 键；默认 None 行为与旧版一致；`main()` 传入。
+- **`scripts/support_report.py`（计划别名护栏 + 链接引用口径）**：
+  - `plan_coverage()`：真实叶子 id 走 `real_id_map`；顺序别名 `L1/L2` 改为候选，须经 `_topic_supports_leaf()` 佐证（claim topic 与计划 topic / 叶子 question / 叶子维度双向包含、去空白、大小写不敏感；空 topic 不佐证）才计入 covered；未佐证别名不映射，记 `alias_unconfirmed`（顶层列表 + `summary.alias_unconfirmed` 计数），进优先动作并在 Markdown 计划覆盖段打 `[WARN]` 行；`mapping` 取值集合与五档状态未新增。
+  - `_cited_claim_ids` 追加正文内联链接命中账本的 claim（先 `[N]` 后链接、去重）；`_uncited_quantitative(md, url_to_claims=None)` 对含命中链接的行不再报「无引用数字」；`_claim_diagnostics` 与 `_report_audit` 把 `url_to_claims` 传给 `check()/check_body()`（链接行这才真正进对照池）；`citations_total` / `distinct_citations` 口径未改。
+- **测试**：新增 `scripts/tests/test_v6168_claim_support_numeric_links.py`（20 项）与 `scripts/tests/test_v6168_report_links_alias.py`（17 项，含 3 条收尾接线用例）；`ci/fast_checks.py` 纳入两文件（13 → 15 个文件）；`preflight.py` 登记 v6.168.0 复算文件。
+- **真实语料回放（8 组只读样例，修复前 → 修复后）**：linux-corr cited claim 5 → 24、verified cited 0 → 1、无引用数字 6 不变、全正文告警 0；e2e-v629 cited 157、verified 74/74、无引用数字 14、全正文告警 0；acad 全正文 6（2 年份 / 1 全称 / 3 限额，离线只能留待作者回源）；其余 0；全部 exit 0，单次 0.2–0.35 s。26 条告警逐条判定 TP 0 / FP 14 / UNCLEAR 12。
+- **文档与计数**：README「报告质量审计」小节与 `references/cli-reference.md` 增补 v6.168.0 口径段，并回填其中过时的「未挂 `[N]`」「`round(pool_token, k)`」表述；测试计数经 `sync_test_counts.py --write` 同步为内核 2447 + 壳 50 = 全量 2497（234 个测试文件）；`SKILL.md` 未动。
+- **已知边界（本轮不收紧，详见实施记录第 6 节）**：符号反转仍放过（claim「增幅 +5%」vs 报告「降幅 -5%」，收紧会误伤散文改写）；表格行内联链接计入 cited 但 `check_body` 跳过表格行数字；URL 含 `)` 在首个括号处截断（真实语料仅 1 条 dormant DOI）；单位/量级换算（`1000 万` vs `0.1 亿`）、区间、科学计数法未建模。
+- **验证（实测）**：定向 9 文件 138 passed；`ci/fast_checks.py` 实测 **158 passed**（15 文件）+ ruff `All checks passed!`；`preflight.py` exit 0；全量 `run_all_tests.py` 实测 **2475 passed / 0 failed / 4 skipped**（内核 2427 passed + 2 skipped；壳 48 passed + 2 skipped；日志在 `.research/test-failures/`）；文档钉子子集（14 文件）**77 passed**。
+
+---
+
 ## v6.167.0 — 第九轮：报告质量审计的真实语料回放与边界对抗迭代（无 Key 条件下的并行测试—修复）
 
 基于 v6.166.0（`bdcc0ab`），在**没有任何付费 API Key、不联网**的条件下推进：不开新门禁、不伪造官方分数，用四个并行子代理（`claim_support` 边界审计 / `support_report` 回放压测 / 文档-CLI 一致性审计 / 真实语料回放测量）找出 v6.166.0 报告质量审计在真实报告与边界输入上的确证缺陷并最小修复。实施记录见 `docs/dev/2027-01-01-第九轮报告质量审计对抗迭代记录.md`。

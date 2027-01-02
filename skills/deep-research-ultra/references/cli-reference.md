@@ -156,9 +156,9 @@ python "${SKILL_DIR}/scripts/external_research.py" cancel --session .research/ex
 
 交付前诊断，**不是门禁、不是官方 DRB/RACE/FACT 分数**，有缺口也 exit 0。`--report` 提供报告后输出 `report_audit` 段：
 
-- **全正文引用自查**：与 `claim_support.py` 同一套数字/定性规则，但覆盖所有正文带 `[N]` 的散文行（手写段之外的分析段落也查），结果去重；
-- **无引用量化数字**：正文带 `%`/金额/数量等单位但没挂 `[N]` 的散文行（跳过方法/口径/审计等自指章节、表格、来源表与 `〔推算〕`）；
-- **计划叶子覆盖**：`--plan` 接 `--plan-only -o` 保存的计划 JSON；按 claim 的 `leaf_id`（支持真实叶子 id 与顺序别名 `L1/L2`）或 `topic`（精确匹配叶子维度/问题）核对每个叶子是 covered / evidence_uncited / unverified_only / no_evidence / unknown，并列出优先动作；
+- **全正文引用自查**：与 `claim_support.py` 同一套数字/定性规则，但覆盖所有正文带 `[N]` 的散文行（手写段之外的分析段落也查），结果去重；v6.168.0 起行内命中账本 URL 的内联 markdown 链接 `[文本](https://...)` 也算引用进对照池，数字对照用数值 token 边界相等或按报告小数位四舍五入（`20 亿` 不会被 `120 亿` 的子串假放过，`1,200 万元` 与 `41% ← 41.2%` 这类千分位/合法取整不误报）；
+- **无引用量化数字**：正文带 `%`/金额/数量等单位但没挂 `[N]`（也没有命中账本的内联链接）的散文行（跳过方法/口径/审计等自指章节、表格、来源表与 `〔推算〕`）；
+- **计划叶子覆盖**：`--plan` 接 `--plan-only -o` 保存的计划 JSON；按 claim 的 `leaf_id`（真实叶子 id 优先；顺序别名 `L1/L2` 须经主题佐证——claim topic 与计划 topic / 叶子 question / 叶子维度双向包含——才计入覆盖，未佐证的记入 `alias_unconfirmed` 并在优先动作里提示）或 `topic`（精确匹配叶子维度/问题）核对每个叶子是 covered / evidence_uncited / unverified_only / no_evidence / unknown，并列出优先动作；
 - **重复段落**：规范化空白后完全相同的长段落。
 
 ```bash
@@ -170,6 +170,8 @@ python "${SKILL_DIR}/scripts/support_report.py" --ledger .research/<session>/led
 `--plan` 缺失或损坏只在审计里报告，不影响其它诊断；`research.py --support-report` 仍只生成证据诊断（不读报告/计划）。官方评分需另行按官方评测协议配置 judge 与数据集，本工具不预测分数。
 
 v6.167.0 边界加固（仍是诊断，不是门）：来源登记表标题认 `来源 / 参考文献 / 引用清单 / 参考资料 / 参考来源 / 引用来源 / 参考书目 / 引用文献` 词表（`claim_support.REGISTRY_HEADS` 与 `support_report._REF_TITLES` 同一套，不收裸「参考」以免吞掉「参考方案」类正文），登记表行方括号编号优先、裸编号表格行兜底；同一来源 URL 下的多条 claim 全部进对照池（此前只取第一条，真实报告上造成成批「无支撑」误报）；`## 评估方法与结果` 这类方法+结论混合章节不再整节豁免无引用数字；引用编号全部未登记时没有对照对象，数字与定性一并跳过（编号合法性归 `validate_report.py`）。
+
+v6.168.0 口径收紧（仍是诊断，不是门）：数字对照由「报告数字是池文本的子串」改为「数值 token 边界相等，或按报告小数位做十进制半进位四舍五入后相等」（`Decimal(tok).quantize(1e-k, ROUND_HALF_UP) == 报告值`，k 为报告小数位；`40.5% → 41%`、`8.5% → 9%` 都算有支撑，禁用内置 `round()` 的半偶口径）——单位不敏感（`1.6x` 与 `1.6 倍` 仍算有支撑），`NUM_RE` 先吃千分位整数（`1,200 万元` 不再被截成 `200 万元`），全角数字归一为半角；报告比 claim 更精确（claim `41%` → 报告 `41.2%`）判无支撑。内联 markdown 链接 `[文本](https://...)` 的 URL 命中账本时才当引用（普通站外链接、锚点、裸 URL 不算）：计入 `cited_claims`、进全正文/手写段对照池、并豁免该行的无引用数字告警；findings 新增可选字段 `links`（本行命中并进池的 URL）。`plan_coverage` 的 `L1/L2` 顺序别名只在 claim topic 与计划 topic / 叶子 question / 叶子维度能对上（去空白、大小写不敏感、双向包含）时计入覆盖，空 topic 不算；未佐证别名不进覆盖、记 `alias_unconfirmed`（顶层列表 + `summary.alias_unconfirmed` 计数）并进优先动作与 Markdown 的 `[WARN]` 行。
 
 ---
 

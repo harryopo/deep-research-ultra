@@ -30,6 +30,8 @@ QUICK_TESTS = [
     "test_v6166_report_audit.py",
     "test_v6167_claim_support_edges.py",
     "test_v6167_report_audit_edges.py",
+    "test_v6168_claim_support_numeric_links.py",
+    "test_v6168_report_links_alias.py",
 ]
 
 

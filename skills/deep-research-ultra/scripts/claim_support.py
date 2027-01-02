@@ -36,18 +36,33 @@ import argparse
 import json
 import re
 import sys
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 # 数字：带单位/百分比/四位年份。刻意不抓裸小整数——"两个来源""三条规则"里的
 # 2 和 3 在正常文本里满地都是，抓了必误报。（同样：数字与单位之间用 `[ \t]*`，
 # `\s*` 会跨行，把下一段的数字吸进来。）
+# v6.168：首分支先吃千分位整数（1,200 / 1,200.5）；分支顺序不能反——普通分支的
+# `\d+` 会把 "1,200" 截断成 "1"，千分位被丢掉后把合法千分位误报成无支撑。
 NUM_RE = re.compile(
-    r'\d+(?:\.\d+)?[ \t]*(?:%|％|倍|万|亿|毫秒|秒|分钟|小时|天|周|个月|年|次|'
+    r'\d{1,3}(?:,\d{3})+(?:\.\d+)?[ \t]*(?:%|％|倍|万|亿|毫秒|秒|分钟|小时|天|周|个月|年|次|'
+    r'kb|mb|gb|tb|ms|x)'
+    r'|\d+(?:\.\d+)?[ \t]*(?:%|％|倍|万|亿|毫秒|秒|分钟|小时|天|周|个月|年|次|'
     r'kb|mb|gb|tb|ms|x)'
     r'|\b(?:19|20)\d{2}[ \t]*年\b'
     r'|≥[ \t]*\d+(?:\.\d+)?[ \t]*(?:%|ms|s|倍|G|GB|M|MB)'
 )
+
+# 内联 Markdown 链接：[文本](https://...)。URL 截取到空白或右括号为止，末尾的
+# .,) 在匹配后另剥（v6.168）。
+_MD_LINK_RE = re.compile(r'\[([^\]]*)\]\((https?://[^\s)]+)\)')
+
+# 池侧数值 token：去千分位逗号后提取 \d+(\.\d+)?（v6.168）。
+_POOL_TOKEN_RE = re.compile(r'\d+(?:\.\d+)?')
+
+# 全角数字 → 半角（v6.168；报告侧与池侧都归一）。
+_FULLWIDTH_DIGITS = str.maketrans('０１２３４５６７８９', '0123456789')
 
 # 作者手写段：骨架渲染的 claim 行由 cited_claim_ids 管，这里只看人写的判断
 HANDWRITTEN_HEADS = ('一页拍板', '执行摘要', '结论与建议', '结论')
@@ -301,11 +316,64 @@ def qualitative_risks(sentence: str, claim_pool: str) -> List[Dict[str, Any]]:
     return risks
 
 def _numbers(text: str) -> List[str]:
+    text = text.translate(_FULLWIDTH_DIGITS)
     return [m.group(0).strip() for m in NUM_RE.finditer(text)]
 
 
 def _core_digits(num: str) -> str:
-    return re.sub(r'[^\d.]', '', num).rstrip('.')
+    # 去掉单位/符号/千分位逗号，只留数字与小数点；末尾孤立小数点剥掉。
+    return re.sub(r'[^\d.]', '', num.translate(_FULLWIDTH_DIGITS)).rstrip('.')
+
+
+def _pool_tokens(pool: str) -> List[str]:
+    pool = pool.translate(_FULLWIDTH_DIGITS).replace(',', '').replace('，', '')
+    return _POOL_TOKEN_RE.findall(pool)
+
+
+def _number_supported(core: str, tokens: List[str]) -> bool:
+    """报告数字 core 是否在池 token 集合里有支撑（纯确定性，不做语义判断）。
+
+    命中口径（满足其一即可，单位不敏感）：
+    1. 与某个 token 字符串相等，或 float 相等（1.6x 与 1.6倍 都算有支撑）；
+    2. core 是某个 token 按 core 的小数位做**半进位四舍五入**（ROUND_HALF_UP，
+       40.5→41、8.5→9）的结果——保住「报告 41% ← claim 41.2%」这类合法取整，
+       不误伤。注意不能用 Python 内置 `round()`：它是半偶（banker's）舍入，
+       40.5→40、8.5→8，会把合法四舍五入误伤成无支撑。
+
+    明确不允许：core 只是某个 token 的纯子串。旧版 `core in pool_flat` 的
+    跨位放行已移除——120 亿会被池里的 20 亿、21x 会被 1216ms 误命中。
+    反向精度差也不豁免：报告比池更细（报告 41.2% ← claim 41%）判无支撑。
+    Decimal 解析失败时退回 float 兜底判断，不抛异常。
+    """
+    if not core:
+        return False
+    try:
+        core_val = float(core)
+    except ValueError:
+        return False
+    k = len(core.rsplit('.', 1)[1]) if '.' in core else 0
+    try:
+        core_dec: Optional[Decimal] = Decimal(core)
+        quant = Decimal(1).scaleb(-k)
+    except Exception:
+        core_dec = None
+    for tok in tokens:
+        try:
+            tok_val = float(tok)
+        except ValueError:
+            continue
+        if tok == core or tok_val == core_val:
+            return True
+        if core_dec is not None:
+            try:
+                if Decimal(tok).quantize(quant, rounding=ROUND_HALF_UP) == core_dec:
+                    return True
+            except Exception:
+                if round(tok_val, k) == core_val:
+                    return True
+        elif round(tok_val, k) == core_val:
+            return True
+    return False
 
 
 def _pool_claim_ids(cid: str, claims: Dict[str, Dict]) -> List[str]:
@@ -333,8 +401,17 @@ def _pool_claim_ids(cid: str, claims: Dict[str, Dict]) -> List[str]:
 
 def _audit_cited_lines(items: List[Tuple[str, str]],
                        claims: Dict[str, Dict],
-                       reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
-    """对 (section, line) 序列做带引用句子的数字/定性对照。"""
+                       reg: Dict[str, str],
+                       url_to_claims: Optional[Dict[str, List[str]]] = None
+                       ) -> Tuple[int, List[Dict[str, Any]]]:
+    """对 (section, line) 序列做带引用句子的数字/定性对照。
+
+    v6.168：可选 `url_to_claims`。为 None 时只认 `[N]` 编号引用，行为与旧版
+    完全一致；传入时，行内命中账本 URL 的内联 markdown 链接 `[文本](https://...)`
+    也作为引用进对照池（连同同源兄弟 claim）。`[N]` 与链接并存时两者都进池；
+    未命中账本 URL 的普通站外链接/锚点链接不算引用。findings 新增可选字段
+    `links`（本行命中并进池的 URL 列表）；`url_to_claims is None` 时不出现该字段。
+    """
     checked = 0
     unsup: List[Dict[str, Any]] = []
     group_cache: Dict[str, List[str]] = {}
@@ -343,7 +420,13 @@ def _audit_cited_lines(items: List[Tuple[str, str]],
         if not stripped or stripped.startswith('|') or '【待写】' in stripped:
             continue
         cited = re.findall(r'\[(\d+)\]', stripped)
-        if not cited:
+        hit_links: List[str] = []
+        if url_to_claims:
+            for m in _MD_LINK_RE.finditer(stripped):
+                url = m.group(2).rstrip('.,)')
+                if url in url_to_claims and url not in hit_links:
+                    hit_links.append(url)
+        if not cited and not hit_links:
             continue          # 没引用不是本工具的职责（校验门那条已经拦）
         nums = _numbers(stripped)
         # v6.73：以前"这行没数字"就直接下一行，所以定性断言（"所有场景都优于
@@ -363,31 +446,45 @@ def _audit_cited_lines(items: List[Tuple[str, str]],
                 if gid not in pool_ids:
                     pool_ids.append(gid)
                     pool_parts.append(str(claims[gid].get('text', '')))
+        for url in hit_links:
+            for raw_cid in url_to_claims.get(url, []):
+                cid = str(raw_cid)
+                if cid not in claims:
+                    continue
+                if cid not in group_cache:
+                    group_cache[cid] = _pool_claim_ids(cid, claims)
+                for gid in group_cache[cid]:
+                    if gid not in pool_ids:
+                        pool_ids.append(gid)
+                        pool_parts.append(str(claims[gid].get('text', '')))
         pool = ' '.join(pool_parts)
         # 引用全部未登记/未映射：没有对照对象，判不了忠实度——数字与定性一并跳过，
         # 与下面定性闸的 `if pool:` 保持对称；编号合法性归 validate_report 管。
         if not pool:
             continue
-        pool_flat = pool.replace(',', '').replace('，', '')
+        tokens = _pool_tokens(pool)
         for num in nums:
             checked += 1
             core = _core_digits(num)
             if not core:
                 continue
-            if core not in pool_flat:
-                unsup.append({
+            if not _number_supported(core, tokens):
+                finding = {
                     'section': head,
                     'number': num,
                     'citations': cited,
                     'line': stripped[:90],
                     'claim_texts': [str(claims[reg[n]].get('text', ''))[:60]
                                     for n in cited if n in reg],
-                })
+                }
+                if url_to_claims is not None:
+                    finding['links'] = hit_links
+                unsup.append(finding)
 
         # v6.73：定性检查在数字循环之外，一个句子可能两类问题都有
         if pool:
             for r in qualitative_risks(stripped, pool):
-                unsup.append({
+                finding = {
                     'section': head,
                     'number': f"[定性] {r['detail']}",
                     'kind': r['kind'],          # main() 靠它分流措辞
@@ -395,16 +492,25 @@ def _audit_cited_lines(items: List[Tuple[str, str]],
                     'line': stripped[:90],
                     'claim_texts': [str(claims[reg[n]].get('text', ''))[:60]
                                     for n in cited if n in reg],
-                })
+                }
+                if url_to_claims is not None:
+                    finding['links'] = hit_links
+                unsup.append(finding)
     return checked, unsup
 
 
 def check(md: str, claims: Dict[str, Dict],
-          reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
-    """返回 (检查过的数字数, 无支撑清单)。只看作者手写段（默认口径）。"""
+          reg: Dict[str, str],
+          url_to_claims: Optional[Dict[str, List[str]]] = None
+          ) -> Tuple[int, List[Dict[str, Any]]]:
+    """返回 (检查过的数字数, 无支撑清单)。只看作者手写段（默认口径）。
+
+    `url_to_claims` 为 None（默认）时行为与旧版完全一致；传入时行内命中账本
+    URL 的内联链接也进对照池，详见 `_audit_cited_lines` docstring。
+    """
     items = [(head, line) for head, body in _handwritten_sections(md)
              for line in body.splitlines()]
-    return _audit_cited_lines(items, claims, reg)
+    return _audit_cited_lines(items, claims, reg, url_to_claims=url_to_claims)
 
 
 def _body_prose_lines(md: str) -> List[Tuple[str, str]]:
@@ -437,12 +543,16 @@ def _body_prose_lines(md: str) -> List[Tuple[str, str]]:
 
 
 def check_body(md: str, claims: Dict[str, Dict],
-               reg: Dict[str, str]) -> Tuple[int, List[Dict[str, Any]]]:
+               reg: Dict[str, str],
+               url_to_claims: Optional[Dict[str, List[str]]] = None
+               ) -> Tuple[int, List[Dict[str, Any]]]:
     """全正文口径自查：与 check 同一套数字/定性规则，覆盖所有正文散文行。
 
     仍只判“带引用”的句子（没挂引用无法确定对照对象）；提示，不是门。
+    `url_to_claims` 口径同 `check`。
     """
-    return _audit_cited_lines(_body_prose_lines(md), claims, reg)
+    return _audit_cited_lines(_body_prose_lines(md), claims, reg,
+                             url_to_claims=url_to_claims)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -463,7 +573,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     md = rp.read_text(encoding='utf-8', errors='ignore')
     reg = _registry_map(md, url_to_claims)
-    checked, unsup = check(md, claims, reg)
+    checked, unsup = check(md, claims, reg, url_to_claims=url_to_claims)
 
     if not checked and not unsup:
         print('[INFO] 作者手写段里没有"带引用 + 带数字"的句子——本工具无事可查。'

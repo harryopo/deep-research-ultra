@@ -65,7 +65,9 @@ def _claim_diagnostics(report_path: Optional[str], ledger_dir: str) -> Dict[str,
     claims, url_to_claims = claim_support._load_ledger(ledger_dir)
     md = path.read_text(encoding='utf-8', errors='ignore')
     reg = claim_support._registry_map(md, url_to_claims)
-    checked, findings = claim_support.check(md, claims, reg)
+    # v6.168：把账本 URL 映射传下去，命中账本的内联 markdown 链接也算引用、进对照池
+    checked, findings = claim_support.check(md, claims, reg,
+                                            url_to_claims=url_to_claims)
     return {'checked': True, 'numbers_checked': checked, 'findings': findings}
 
 
@@ -85,6 +87,10 @@ _SOURCE_HEADING_RE = re.compile(
     r'^#{1,6}[ \t　]*(?:' + '|'.join(_REF_TITLES) + r')[^\n]*$', re.M)
 # 登记表裸编号行：`| 1 | 标题 | url |`（无方括号）的兜底解析。
 _REGISTRY_ROW_PLAIN = re.compile(r'^\s*\|\s*(\d+)\s*\|')
+# v6.168：顺序别名 leaf_id（L1 / l2 …），仅作候选，必须通过主题佐证才计入覆盖。
+_ALIAS_REF_RE = re.compile(r'^[Ll](\d+)$')
+# v6.168：正文内联 markdown 链接 `[文本](https://...)`；URL 末尾 `.,)` 需剥离后再比对。
+_INLINE_LINK_RE = re.compile(r'\[[^\]]*\]\((https?://[^)\s]+)\)')
 
 # 报告对自身过程的描述（账本统计、口径、自检）里的数字不是事实论据，不查无引用。
 _META_PREFIX_RE = re.compile(
@@ -166,12 +172,17 @@ def _duplicate_paragraphs(md: str) -> List[Dict[str, Any]]:
     return dups
 
 
-def _uncited_quantitative(md: str) -> List[Dict[str, Any]]:
-    """正文里带量化数字却没有 [N] 的散文行（提示，不是门）。
+def _uncited_quantitative(md: str,
+                           url_to_claims: Optional[Dict[str, List[str]]] = None
+                           ) -> List[Dict[str, Any]]:
+    """正文里带量化数字却没有引用的散文行（提示，不是门）。
 
     `validate_report` 的数字核对只覆盖“已经挂了引用”的行；没挂引用的数字行
     它刻意不判（因为设计/方法描述里也可能出现数字）。但结论性段落里的
     百分比/金额/数量不挂引用，是事实核查最容易漏掉的一类。
+
+    v6.168：`url_to_claims` 可选。传入后，一行含命中账本 URL 的内联 markdown
+    链接也视为已挂引用；不传（None）时行为与旧版完全一致，普通站外链接不豁免。
     """
     import claim_support
     out: List[Dict[str, Any]] = []
@@ -183,6 +194,8 @@ def _uncited_quantitative(md: str) -> List[Dict[str, Any]]:
             continue
         if re.search(r'\[\d+\]', s):
             continue
+        if url_to_claims and _line_has_hit_link(s, url_to_claims):
+            continue
         if re.search(r'[〔（(]\s*推算', s):
             continue
         scan = re.sub(r'https?://\S+', ' ', s)
@@ -193,8 +206,22 @@ def _uncited_quantitative(md: str) -> List[Dict[str, Any]]:
     return out
 
 
+def _line_has_hit_link(line: str,
+                       url_to_claims: Dict[str, List[str]]) -> bool:
+    """行内是否有内联 markdown 链接的 URL 命中账本（URL 末尾 `.,)` 剥离后比对）。"""
+    for m in _INLINE_LINK_RE.finditer(line):
+        if m.group(1).rstrip('.,)') in url_to_claims:
+            return True
+    return False
+
+
 def _cited_claim_ids(md: str, url_to_claims: Dict[str, List[str]]) -> List[str]:
-    """报告正文实际引用的 claim id（只看正文出现过的 [N]，不看整张登记表）。"""
+    """报告正文实际引用的 claim id（[N] 登记表映射 + 正文内联 markdown 链接）。
+
+    v6.168：除登记表编号 [N] 外，正文内联链接 `[文本](https://...)` 的 URL
+    命中账本时，对应 claim id 也计入。顺序保持先 [N] 后链接，整体去重；
+    普通站外链接、锚点、未命中账本的链接不算。
+    """
     idx = _source_boundary(md)
     body = md[:idx] if idx >= 0 else md
     tail = md[idx:] if idx >= 0 else ''
@@ -221,6 +248,11 @@ def _cited_claim_ids(md: str, url_to_claims: Dict[str, List[str]]) -> List[str]:
         for cid in by_num.get(n, []):
             if cid not in ids:
                 ids.append(cid)
+    for m in _INLINE_LINK_RE.finditer(body):
+        url = m.group(1).rstrip('.,)')
+        for cid in url_to_claims.get(url, []):
+            if cid not in ids:
+                ids.append(cid)
     return ids
 
 
@@ -230,6 +262,27 @@ def _leaf_dimension(question: str) -> str:
         if sep in q:
             return q.rsplit(sep, 1)[-1].strip()
     return ''
+
+
+def _topic_supports_leaf(claim_topic: str, plan_topic: str,
+                         leaf_question: str) -> bool:
+    """claim 的 topic 能否佐证顺序别名（L1/L2…）命中该叶子。
+
+    比对对象：计划总 topic、叶子 question、question 末尾维度；去首尾空白、
+    大小写不敏感，任一方向包含即算佐证。空 topic 不能佐证：低误报优先，
+    避免 topic 缺失的 claim 靠顺序别名虚挂到不相干计划上。
+    """
+    ct = str(claim_topic or '').strip().lower()
+    if not ct:
+        return False
+    candidates = [plan_topic, leaf_question, _leaf_dimension(leaf_question)]
+    for cand in candidates:
+        c = str(cand or '').strip().lower()
+        if not c:
+            continue
+        if ct in c or c in ct:
+            return True
+    return False
 
 
 def plan_coverage(plan_path: str, claims_list: List[Dict[str, Any]],
@@ -249,18 +302,17 @@ def plan_coverage(plan_path: str, claims_list: List[Dict[str, Any]],
         return {'available': False,
                 'error': f'计划读取失败: {type(exc).__name__}: {exc}'}
     leaves = plan.get_leaf_questions()
+    plan_topic = str(getattr(plan, 'topic', '') or '')
     if not leaves:
         return {'available': True, 'mapping': 'none', 'rows': [],
                 'summary': {'total': 0, 'covered': 0, 'evidence_uncited': 0,
                             'unverified_only': 0, 'no_evidence': 0, 'unknown': 0}}
-    id_map: Dict[str, int] = {}
+    real_id_map: Dict[str, int] = {}
     topic_map: Dict[str, int] = {}
     for i, leaf in enumerate(leaves):
         real_id = str(leaf.id or '').strip()
         if real_id:
-            id_map[real_id] = i
-        id_map[f'L{i + 1}'] = i
-        id_map[f'l{i + 1}'] = i
+            real_id_map[real_id] = i
         candidates = [str(leaf.question or '').strip()]
         dim = _leaf_dimension(leaf.question)
         if dim:
@@ -270,17 +322,37 @@ def plan_coverage(plan_path: str, claims_list: List[Dict[str, Any]],
                 topic_map.setdefault(cand, i)
     cited_set = set(cited_ids)
     assigned: Dict[int, List[Dict[str, Any]]] = {i: [] for i in range(len(leaves))}
+    alias_unconfirmed: List[Dict[str, Any]] = []
     used_id = 0
     used_topic = 0
     for c in claims_list:
         lid = str(c.get('leaf_id') or '').strip()
-        idx = id_map.get(lid)
+        topic = str(c.get('topic') or '').strip()
+        idx: Optional[int] = None
         how = ''
-        if idx is not None:
-            used_id += 1
+        if lid in real_id_map:
+            # 真实叶子 id 优先；即便与别名写法撞名（如 leaf.id 恰好是 L1）也走这里。
+            idx = real_id_map[lid]
             how = 'leaf_id'
+            used_id += 1
         else:
-            topic = str(c.get('topic') or '').strip()
+            m_alias = _ALIAS_REF_RE.match(lid)
+            if m_alias:
+                ai = int(m_alias.group(1)) - 1
+                if 0 <= ai < len(leaves):
+                    if _topic_supports_leaf(topic, plan_topic, leaves[ai].question):
+                        idx = ai
+                        how = 'leaf_id'
+                        used_id += 1
+                    else:
+                        alias_unconfirmed.append({
+                            'claim_id': str(c.get('id') or ''),
+                            'alias': lid,
+                            'topic': topic,
+                            'leaf_index': ai,
+                            'leaf_label': f'L{ai + 1}',
+                        })
+        if idx is None:
             idx = topic_map.get(topic)
             if idx is not None:
                 used_topic += 1
@@ -299,7 +371,8 @@ def plan_coverage(plan_path: str, claims_list: List[Dict[str, Any]],
         mapping = 'none'
     rows: List[Dict[str, Any]] = []
     summary = {'total': len(leaves), 'covered': 0, 'evidence_uncited': 0,
-               'unverified_only': 0, 'no_evidence': 0, 'unknown': 0}
+               'unverified_only': 0, 'no_evidence': 0, 'unknown': 0,
+               'alias_unconfirmed': len(alias_unconfirmed)}
     for i, leaf in enumerate(leaves):
         matched = assigned[i]
         verified = [c for c in matched
@@ -332,7 +405,8 @@ def plan_coverage(plan_path: str, claims_list: List[Dict[str, Any]],
             'status': state,
         })
     return {'available': True, 'mapping': mapping, 'rows': rows,
-            'summary': summary}
+            'summary': summary,
+            'alias_unconfirmed': alias_unconfirmed}
 
 
 def _report_audit(report_path: Optional[str], ledger_dir: str,
@@ -359,7 +433,8 @@ def _report_audit(report_path: Optional[str], ledger_dir: str,
         claims_list = ResearchLedger(ledger_dir).claims()
         md = path.read_text(encoding='utf-8', errors='ignore')
         reg = claim_support._registry_map(md, url_to_claims)
-        body_checked, body_findings_all = claim_support.check_body(md, claims, reg)
+        body_checked, body_findings_all = claim_support.check_body(
+            md, claims, reg, url_to_claims=url_to_claims)
         cited_ids = _cited_claim_ids(md, url_to_claims)
         coverage = plan_coverage(plan_path or '', claims_list, cited_ids)
         hand_keys = {(str(f.get('line', '')), str(f.get('number', '')))
@@ -367,7 +442,7 @@ def _report_audit(report_path: Optional[str], ledger_dir: str,
         body_findings = [f for f in body_findings_all
                          if (str(f.get('line', '')), str(f.get('number', '')))
                          not in hand_keys]
-        uncited = _uncited_quantitative(md)
+        uncited = _uncited_quantitative(md, url_to_claims)
         dups = _duplicate_paragraphs(md)
         verified = [c for c in claims_list
                     if str(c.get('status') or '').lower() == 'verified']
@@ -407,12 +482,18 @@ def _report_audit(report_path: Optional[str], ledger_dir: str,
                         actions.append(
                             f'{row["label"]}「{q}」有 {row["verified"]} 条已验证证据'
                             f'未进正文引用（{ids}）——纳入或说明不用')
+            unconfirmed = coverage.get('alias_unconfirmed') or []
+            if unconfirmed:
+                actions.append(
+                    f'{len(unconfirmed)} 条 claim 用 L1/L2 顺序别名但与计划主题'
+                    '对不上——确认账本与计划是否同一轮产物（别名未计入覆盖）')
         if body_findings:
             actions.append(
                 f'全正文引用自查有 {len(body_findings)} 处可疑（数字/定性）——逐条核对')
         if uncited:
             actions.append(
-                f'有 {len(uncited)} 行带量化数字但未挂 [N]——补引用或标〔推算〕')
+                f'有 {len(uncited)} 行带量化数字但未挂 [N] 或命中账本的内联链接'
+                '——补引用或标〔推算〕')
         if dups:
             actions.append(f'有 {len(dups)} 处重复段落——合并或改写，避免口径漂移')
         return {
@@ -548,6 +629,10 @@ def render_md(payload: Dict[str, Any]) -> str:
                     f'已覆盖 {sm.get("covered", 0)}，有证据未引用 {sm.get("evidence_uncited", 0)}，'
                     f'仅未验证 {sm.get("unverified_only", 0)}，无证据 {sm.get("no_evidence", 0)}，'
                     f'无法映射 {sm.get("unknown", 0)}')
+                if cov.get('alias_unconfirmed'):
+                    lines.append(
+                        f'- [WARN] {len(cov["alias_unconfirmed"])} 条 claim 的 L1/L2 顺序别名'
+                        '未通过主题佐证，未计入覆盖——确认账本与计划是否同一轮产物')
                 lines += ['', '| 叶子 | 子问题 | claim/verified/已引 verified | 状态 |',
                           '|---|---|---|---|']
                 for row in cov['rows']:
