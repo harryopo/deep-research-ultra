@@ -2799,6 +2799,88 @@ def _report_anchor_hits(results, strict: bool = False) -> None:
               file=sys.stderr)
 
 
+BRIEF_RESULT_CONTENT_CAP = 800
+
+
+def _brief_payload(data: Dict) -> Dict:
+    """把 --format json 的大包压成子 Agent 选择证据所需的紧凑 JSON（v6.169.0）。
+
+    为什么要有这一层：`--format json` 的 25-35KB 输出里，子 Agent 真用来挑证据的
+    results 只占 ~4-7KB，其余是 plan/verification/reflections/discovery 这些给
+    Lead 看的大块。--brief 只丢大块、不丢小体量诊断（language_note /
+    query_fidelity / rescue / run_state 等），结果只留标题/URL/摘要/来源/日期/
+    相关性/正文状态/自报出处；摘要超 800 字截断并标 content_truncated。它是输出
+    视图，不是新证据层，也不改任何检索/判定逻辑。
+    """
+    heavy = {'query', 'depth', 'results', 'plan', 'verification', 'reflections',
+             'used_engines', 'attribution', 'discovery', 'fanout'}
+    top_query = str(data.get('query') or '')
+    results = []
+    for r in (data.get('results') or []):
+        if not isinstance(r, dict):
+            continue
+        craap = r.get('craap_score') if isinstance(r.get('craap_score'), dict) else {}
+        content = str(r.get('content') or '')
+        truncated = len(content) > BRIEF_RESULT_CONTENT_CAP
+        item = {
+            'title': r.get('title') or '',
+            'url': r.get('url') or '',
+            'content': content[:BRIEF_RESULT_CONTENT_CAP] + ('…' if truncated else ''),
+        }
+        if truncated:
+            item['content_truncated'] = True
+            item['content_chars'] = len(content)
+        for key in ('source', 'engine', 'published_date'):
+            val = str(r.get(key) or '').strip()
+            if val:
+                item[key] = val
+        for src, dst in (('relevance', 'relevance'), ('total', 'total'), ('grade', 'grade')):
+            if craap.get(src) not in (None, ''):
+                item[dst] = craap.get(src)
+        if craap.get('relevance_reliable') is False:
+            item['relevance_reliable'] = False
+        if craap.get('relevance_capped'):
+            item['relevance_capped'] = True
+        for key in ('body_status', 'body_chars', 'fetch_error', 'declared_origin'):
+            val = r.get(key)
+            if val not in (None, '', 0):
+                item[key] = val
+        rq = str(r.get('query') or '').strip()
+        if rq and rq != top_query:
+            item['query'] = rq
+        results.append(item)
+    diagnostics: Dict = {}
+    omitted = [
+        k for k in sorted(heavy)
+        if k not in ('query', 'depth', 'results', 'used_engines')
+        and k in data and data.get(k) not in (None, {}, [], '')
+    ]
+    for key, val in data.items():
+        if key in heavy or val in (None, {}, [], ''):
+            continue
+        try:
+            encoded = json.dumps(val, ensure_ascii=False, default=str)
+        except (TypeError, ValueError):
+            encoded = ''
+        if len(encoded) <= 1500:
+            diagnostics[key] = val
+        else:
+            omitted.append(key)
+    payload: Dict = {
+        'brief': 1,
+        'query': top_query,
+        'depth': data.get('depth') or '',
+        'used_engines': data.get('used_engines') or [],
+        'result_count': len(results),
+        'results': results,
+    }
+    if diagnostics:
+        payload['diagnostics'] = diagnostics
+    if omitted:
+        payload['omitted_fields'] = sorted(set(omitted))
+    return payload
+
+
 def _output_results(data, args, plan=None, results=None, verification=None, reflections=None,
                     options=None, ledger=None):
     """输出结果（v6.0：options/ledger 透传到报告生成）"""
@@ -2813,7 +2895,12 @@ def _output_results(data, args, plan=None, results=None, verification=None, refl
             print(text)
 
     if format == 'json':
-        emit(json.dumps(data, ensure_ascii=False, indent=2, default=str))
+        if getattr(args, 'brief', False):
+            # 紧凑 JSON：省缩进空白，仍保持可 json.loads 的单份文档
+            emit(json.dumps(_brief_payload(data), ensure_ascii=False,
+                            separators=(',', ':'), default=str))
+        else:
+            emit(json.dumps(data, ensure_ascii=False, indent=2, default=str))
         return
 
     if format == 'csv':
@@ -3218,6 +3305,9 @@ v3 兼容（自动降级到 Layer 4）:
     parser.add_argument('--format', '-f', default='html',
                         choices=['html', 'markdown', 'json', 'csv'],
                         help='输出格式（v4 默认 html，含 Mermaid 图表）')
+    parser.add_argument('--brief', action='store_true',
+                        help='仅与 --format json 同用：紧凑 JSON（只留结果与诊断摘要，'
+                             '丢 plan/verification/reflections 等大块；子 Agent 派单用它省 token）')
     parser.add_argument('--output', '-o',
                         help='输出文件路径（html 格式推荐）')
     parser.add_argument('--limit', '-n', type=int, default=10,
@@ -3307,6 +3397,10 @@ v3 兼容（自动降级到 Layer 4）:
     parser.add_argument('--proxy', help='HTTP 代理地址')
 
     args = parser.parse_args()
+    if getattr(args, 'brief', False) and args.format != 'json':
+        print('[ERROR] --brief 只能与 --format json 同用（当前 --format '
+              f'{args.format}）；它是 JSON 输出视图，不改变其他格式', file=sys.stderr)
+        sys.exit(2)
     # v6.148：正文补全要抓的站点，只能由**用户在启动时**显式声明。
     # L1 出口白名单的红线是「不许由检索到的内容决定能访问谁」——所以这里
     # 只认命令行/环境变量给出的域名，绝不从候选 URL 反推。

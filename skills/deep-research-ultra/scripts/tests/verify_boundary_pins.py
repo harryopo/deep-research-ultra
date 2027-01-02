@@ -109,8 +109,8 @@ CLAIMED = [
     # cmd_search 里的两道门：要真跑一遍检索流程才观察得到（夹具见测试文件）
     ("research.py", 2111, "compare", ">="),       # args.min_score > 0
     ("research.py", 2113, "compare", ">"),       # craap_score['total'] >= min_score
-    ("research.py", 2950, "compare", ">="),      # len(content) > 500
-    ("research.py", 2950, "const", "501"),       # content[:500]
+    ("research.py", 3037, "compare", ">="),      # len(content) > 500
+    ("research.py", 3037, "const", "501"),       # content[:500]
     ("ledger.py", 1264, "compare", "<="),         # len(abody) < MIN_IDENTITY_BODY
     ("ledger.py", 1264, "boolop", "and"),         # ... or ... -> and
     ("ledger.py", 1824, "compare", ">="),        # len(val) > 1 -> >= 1
@@ -388,7 +388,7 @@ PIN_ANCHORS = {
     ('research.py', 2113): "all_results = [r for r in all_results if r.craap_score and r.craap_score.get('total', 0) >= args.min_score]",
     ('research.py', 2346): 'if args.reflect_rounds > 0 and plan:',
     ('research.py', 2361): 'if ledger is not None:',
-    ('research.py', 2950): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
+    ('research.py', 3037): "display_content = content[:500] + ('...' if len(content) > 500 else '')",
     ('score.py', 447): 'if years_ago <= 0:',
     ('score.py', 449): 'elif years_ago == 1:',
     ('score.py', 451): 'elif years_ago == 2:',

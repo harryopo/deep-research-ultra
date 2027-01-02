@@ -32,6 +32,7 @@ QUICK_TESTS = [
     "test_v6167_report_audit_edges.py",
     "test_v6168_claim_support_numeric_links.py",
     "test_v6168_report_links_alias.py",
+    "test_v6169_collab_context.py",
 ]
 
 

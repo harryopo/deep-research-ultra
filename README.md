@@ -275,6 +275,23 @@ v6.167.0 对该审计做了真实语料回放与边界加固：登记表标题�
 
 v6.168.0 又修了三处确证缺陷：数字对照从「子串命中」改为「数值 token 边界 + 四舍五入口径」（`120 亿` 不再被 `20 亿` 假命中，`21x` 不再被 `1216ms` 假命中；`1,200 万元`、`41% ← 41.2%` 这类合法千分位与取整不误报）；正文内联 markdown 链接 `[文本](https://...)` 命中账本时也算引用（计入 cited claim 并进全正文对照池，真实报告 linux-corr 的 cited claim 5 → 24）；计划叶子的顺序别名 `L1/L2` 必须有主题佐证才计入覆盖，否则记 `alias_unconfirmed` 并在优先动作里提示，不再把主题不相干的计划判成 covered。
 
+### 多 Agent 协作与上下文经济（v6.169.0）
+
+多 Agent 的问题不只在「搜得全不全」，还在三处：**谁负责哪一单**、**状态以谁说的为准**、**多少内容要进上下文**。`scripts/collab.py` 把协作拆成三层：
+
+- **归属契约**：`collab.py plan --session <会话目录> --plan plan.json` 从计划生成 `collab.json`，每个顶层分支一单（`d01,d02,…`），记录该单的叶子、查询面、分片与留痕账路径；清单里**不写 status**，不能靠自报。
+- **状态复算**：`collab.py check` 按磁盘上的分片与 `ledger.jsonl` 复算每单 `pending / returned / merged / partial / invalid / empty`，并点名跨分片重复 claim id、跨 `leaf_id` 越权、未知叶子、缺留痕账、无 source、未登记分片。它是诊断不是门禁，门禁仍是 `validate_report.py`。
+- **任务分工**：`collab.py dispatch --slug d01` 生成一张自包含任务卡（只含本单叶子、查询面、四个绝对写入路径、canary 与压缩后的硬约束），Lead 把整张卡交给子 Agent；子 Agent 收尾只跑 `collab.py receipt --slug d01`，把一行 `[OK]/[WARN]` 回执原样带回，不贴搜索正文或分片全文。
+- **上下文经济**：子 Agent 检索用 `research.py --format json --brief`（只留结果与小体量诊断，丢掉 plan/verification/reflections 等大块）；续跑或上下文压缩后用 `collab.py digest --session <会话目录>` 生成 ≤4000 字符的断点卡（进度计数、下一步、文件指针与体积），不让 Lead 整份重读账本或历史报告。用真实样例 `.research/v6162/e2e/search.json` 实测，原文件 25,590 字符，完整紧凑 JSON 17,452 字符，`--brief` 后 2,984 字符（约 11.7%）。
+
+```bash
+python scripts/collab.py plan --session .research/session --plan .research/session/plan.json
+python scripts/collab.py dispatch --session .research/session --slug d01 -o .research/session/card-d01.md
+python scripts/collab.py receipt --session .research/session --slug d01
+python scripts/collab.py check --session .research/session
+python scripts/collab.py digest --session .research/session -o .research/session/handoff.md
+```
+
 ## 使用
 
 ### 作为 Skill 使用（推荐）
@@ -431,7 +448,7 @@ python scripts/research.py "query" --no-cache
 | 机制 | 说明 |
 |---|---|
 | 四阶段工作流 | Plan → Execute → Synthesize → Reflect（v6.0） |
-| 子 Agent 并行编排 | Lead 规划 → 并行 spawn 子 Agent（独立上下文）→ 结果落盘 → 归并（v6.0） |
+| 子 Agent 并行编排 | Lead 规划 → 并行 spawn 子 Agent（独立上下文）→ 结果落盘 → 归并（v6.0）；v6.169 起用 `collab.py` 记归属契约、按磁盘复算状态、生成自包含派单卡与断点卡 |
 | 深度调研专家团 | 多视角提问（域专家 / 怀疑者 / 实践者 / 记者 / 成本）+ 红蓝对抗 + 审稿人闭环（v6.0） |
 | 证据账本 | claim → source 可溯源，多子 Agent 并发写，`ledger.py` 审计导出（v6.0） |
 | 来源 Tier 分级 | Tier 1-4 域名判定，CRAAP 集成加权，报告附录 D 展示（v6.0） |
@@ -492,6 +509,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         ├── validate_report.py        # 发布前校验门 + 防伪戳 --stamp / --verify-stamp
         ├── repo_health.py            # 仓库健康五态（限流 / 封禁 / 断网判 unknown）
         ├── claim_support.py          # 交付前忠实度自查（数字 + 定性高危形态）
+        ├── collab.py                 # 多 Agent 协作状态层（plan/dispatch/receipt/check/digest，非门禁）
         ├── check_serp_patterns.py    # SERP 改版预警：把「0 结果」的四种成因分开
         ├── recommend.py  score.py  tier.py  similarity.py   # 推荐度 / CRAAP / Tier / 判同
         ├── panel.py  report.py  verify.py  cache.py  console.py
@@ -503,7 +521,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 234 个测试文件 / 2447 个用例
+        └── tests/                    # 235 个测试文件 / 2465 个用例
 ```
 
 ## 测试
@@ -519,7 +537,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2497 项**（内核 2447 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2515 项**（内核 2465 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 

@@ -5,6 +5,27 @@
 
 ---
 
+## v6.169.0 — 第十一轮：多 Agent 协作状态层与上下文经济（collab.py + research --brief，无 Key 离线）
+
+基于 v6.168.0（`f0a242b`），在**零付费 API Key、不联网、不用 Codex、不伪造官方 DRB/RACE/FACT 分数**的条件下，从底层架构处理多 Agent 协作的三件事：任务分工、状态一致、上下文开销；不新增发布门禁。实施记录见 `docs/dev/2027-01-02-第十一轮多Agent协作状态层与上下文经济记录.md`。
+
+- **新增 `scripts/collab.py`（协作状态层，非门禁）**：
+  - `plan --session <会话> --plan <plan.json> [--wave-size 4] [--engines a,b] [--force]`：从 `ResearchPlan.load()` 的 `issue_tree` 生成归属契约 `<会话>/collab.json`，每个顶层分支一单（`d01,d02,…`，收集该分支全部叶子；无子节点的顶层自成一单）；重复叶子 id 或空树退出 2；已存在清单默认拒绝静默覆盖，需 `--force`。
+  - **契约与真值分离**：assignment 只记 `slug/title/wave/leaf_ids/leaves[{id,question,keywords,query_facets}]/shard/injection_log`，**不写 status**；即使手改清单塞进 status，`analyze()` 也忽略。状态只由分片与 `ledger.jsonl` 复算：`pending`（分片不存在）/ `returned`（合法但 0 入账）/ `partial`（部分入账）/ `merged`（全部入账）/ `invalid`（解析/形状/编码/内容 error）/ `empty`（合法但 0 条 claim）。
+  - 一致性问题分级：error = 跨分片重复 claim id（merge 会按 id 静默去重）、claim 的 `leaf_id` 属于其他派单（越权）、未知 `leaf_id`、空 claim id/text、分片非法、路径越界、slug 重复/缺失、叶子重复分配；warn = 缺留痕账、未标 `leaf_id`、无 source、未登记顶层分片（`unexpected_shard`）。分片解析复用 `ledger._load_shard`（UTF-8 严格判定、容器/扁平两形状），账本读取复用 `ledger._iter_entries`。
+  - `dispatch --slug d01 [--engines] [--tool-budget 25] [-o card.md] [--json]`：生成自包含紧凑任务卡（只含本单叶子/关键词/`query_facets`/四个绝对写入路径/canary/压缩后的 A1–A6 与 B1–B5 等价约束/单行回执命令）；`-o` 时 stdout 只留一行，stderr 报字符数与 token 上界粗估；无 canary 时 stderr 告警并在卡里放占位。
+  - `receipt --slug d01`：子 Agent 收尾自跑；输出单行 `[OK]/[WARN]/[ERROR] slug status=… claims=… sources=… leaves=… unlabeled=… no_source=… raw=… injection_log=… merged=…/… bytes=…`（不含 claim 正文）；分片缺失/invalid 退 2。
+  - `check [--json] [--strict] [--require-complete]`：默认仅 error 退 1；`--strict` 任意 warn/error 退 1；`--require-complete` 有非 merged 或 error 退 1；门禁仍是 `validate_report.py`。
+  - `digest [--max-chars 4000] [-o handoff.md]`：≤4000 字符断点卡（主题/目标/协作进度/确定性下一步/派单状态/文件指针与 token 上界粗估）；raw/ 只报总大小、不读内容；`-o` 时 stdout 只留一行回执。
+- **`scripts/research.py` 新增 `--brief`**：仅与 `--format json` 同用（否则解析后 stderr 报错退 2）；输出单份紧凑 JSON，只保留 `results`（摘要截断至 800 字符并标 `content_truncated`/`content_chars`）、基础元信息与序列化 ≤1500 字符的小体量诊断，丢掉 `plan/verification/reflections/attribution/discovery/fanout` 等大块并登记到 `omitted_fields`；旧 `--format json` 输出不变。
+- **文档与工程登记**：`SKILL.md` 850 → 811 行（Phase 2.5 新增协作层说明；模板改由 `collab.py dispatch` 渲染，保留任务书四步/分片 schema/A-B 硬约束钉点；修正缓存「省 token」为「省网络请求，不直接省 token」；去除重复双源互证段）；`references/cli-reference.md` 重新生成参数总表（73 项，含 `--brief`）并新增协作状态层与上下文经济小节；`README.md` 新增对应小节与机制表；`ci/fast_checks.py` 纳入 `test_v6169_collab_context.py`（16 个文件）；`preflight.py` 登记 v6.169.0 复算文件。
+- **测试**：新增 `scripts/tests/test_v6169_collab_context.py`（18 项），覆盖契约无 status、重复叶子拒绝、plan 覆盖保护、派单卡隔离与路径/canary、状态推进 pending→returned→partial→merged、伪造 status 被忽略、GBK 分片 invalid、跨分片重复 claim id、跨 leaf_id 越权、未知 leaf_id、空分片、缺留痕账/无 source/未登记分片、`--strict`/`--require-complete`、回执单行不泄露正文、断点卡预算与不搬 raw、`--brief` 体积/字段/退出码。
+- **实测（真实计划与真实检索样例）**：`.research/v6162/e2e/plan.json` 建 3 派单 / 2 波 / 3 叶子；`collab.json` 2,969 字符；单张派单卡（d01/d02/d03）2,291 / 2,297 / 2,288 字符（上界粗估 1,174 / 1,180 / 1,168 token）；空派单断点卡 1,201 字符（约 534 token）；`SKILL.md` 旧模板块 60 行 / 5,137 字符 → 新模板块 14 行 / 1,819 字符（约 2,884 → 926 token 上界）。`.research/v6162/e2e/search.json` 原文件 25,590 字符、完整紧凑 JSON 17,452 字符、`--brief` 2,984 字符（约 11.7%）；`omitted_fields` 为 `attribution/discovery/plan/reflections/verification`。
+- **已知边界**：`est_tokens` 是字符代理的粗估上界，不是官方 tokenizer 精确计数；`collab.py` 只诊断不自动改分片或账本；`--brief` 不改变检索/评判/入账逻辑，被丢诊断需查完整 JSON 或落盘文件；无付费 judge Key，官方分数仍不可产出且未做任何分数宣称。
+- **验证（实测）**：`ci/fast_checks.py` ruff `All checks passed!` + 离线 16 文件 **176 passed**；`preflight.py` exit 0。全量 `run_all_tests.py` 首次实测抓出 8 项（SKILL.md 版本标注、模板省略号/〔〕/任务书头/关键规则钉点、preflight 登记、research.py 行号锚点平移），修复后定向文档/门禁/锚点子集 **83 passed**，全量复跑 **2493 passed / 0 failed / 4 skipped**（内核 2445 passed + 2 skipped，壳 48 passed + 2 skipped；另有 18 项 slow 默认不跑，收集口径合计 2515 项）。
+
+---
+
 ## v6.168.0 — 第十轮：报告质量审计的数字边界、内联链接引用与计划别名护栏（无 Key 离线对抗迭代）
 
 基于 v6.167.0（`cc28337`），在**零外网、零付费 API Key、不用 Codex** 的条件下，把上一轮自己列出的三道残留风险逐条取证后最小修复，并用 5 个子代理（`claim_support` 数值边界与链接进池 / `support_report` 别名护栏与链接引用 / 只读真实语料回放 / 只读影响面审计 / 独立对抗复测）做"测试→反馈→修正→复测"。实施记录见 `docs/dev/2027-01-02-第十轮报告质量审计数字边界与链接引用记录.md`。
