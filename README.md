@@ -275,14 +275,16 @@ v6.167.0 对该审计做了真实语料回放与边界加固：登记表标题�
 
 v6.168.0 又修了三处确证缺陷：数字对照从「子串命中」改为「数值 token 边界 + 四舍五入口径」（`120 亿` 不再被 `20 亿` 假命中，`21x` 不再被 `1216ms` 假命中；`1,200 万元`、`41% ← 41.2%` 这类合法千分位与取整不误报）；正文内联 markdown 链接 `[文本](https://...)` 命中账本时也算引用（计入 cited claim 并进全正文对照池，真实报告 linux-corr 的 cited claim 5 → 24）；计划叶子的顺序别名 `L1/L2` 必须有主题佐证才计入覆盖，否则记 `alias_unconfirmed` 并在优先动作里提示，不再把主题不相干的计划判成 covered。
 
-### 多 Agent 协作与上下文经济（v6.169.0）
+### 多 Agent 协作与上下文经济（v6.169.0，v6.170.0 对抗加固）
 
 多 Agent 的问题不只在「搜得全不全」，还在三处：**谁负责哪一单**、**状态以谁说的为准**、**多少内容要进上下文**。`scripts/collab.py` 把协作拆成三层：
 
 - **归属契约**：`collab.py plan --session <会话目录> --plan plan.json` 从计划生成 `collab.json`，每个顶层分支一单（`d01,d02,…`），记录该单的叶子、查询面、分片与留痕账路径；清单里**不写 status**，不能靠自报。
-- **状态复算**：`collab.py check` 按磁盘上的分片与 `ledger.jsonl` 复算每单 `pending / returned / merged / partial / invalid / empty`，并点名跨分片重复 claim id、跨 `leaf_id` 越权、未知叶子、缺留痕账、无 source、未登记分片。它是诊断不是门禁，门禁仍是 `validate_report.py`。
-- **任务分工**：`collab.py dispatch --slug d01` 生成一张自包含任务卡（只含本单叶子、查询面、四个绝对写入路径、canary 与压缩后的硬约束），Lead 把整张卡交给子 Agent；子 Agent 收尾只跑 `collab.py receipt --slug d01`，把一行 `[OK]/[WARN]` 回执原样带回，不贴搜索正文或分片全文。
-- **上下文经济**：子 Agent 检索用 `research.py --format json --brief`（只留结果与小体量诊断，丢掉 plan/verification/reflections 等大块）；续跑或上下文压缩后用 `collab.py digest --session <会话目录>` 生成 ≤4000 字符的断点卡（进度计数、下一步、文件指针与体积），不让 Lead 整份重读账本或历史报告。用真实样例 `.research/v6162/e2e/search.json` 实测，原文件 25,590 字符，完整紧凑 JSON 17,452 字符，`--brief` 后 2,984 字符（约 11.7%）。
+- **状态复算**：`collab.py check` 按磁盘上的分片与 `ledger.jsonl` 复算每单 `pending / returned / merged / partial / invalid / empty`，并点名跨分片/片内重复 claim id、跨 `leaf_id` 越权、未知叶子、不可溯源 source、自报 `verified`、缺留痕账、无 source、未登记分片。它是诊断不是门禁，门禁仍是 `validate_report.py`。
+- **任务分工**：`collab.py dispatch --slug d01` 生成一张自包含任务卡（只含本单叶子、查询面、四个带引号的绝对写入路径、canary 与压缩后的 A1–A6/B1–B9 硬约束，编号与 SKILL.md 模板一一对应），Lead 把整张卡交给子 Agent；子 Agent 收尾只跑 `collab.py receipt --slug d01`，把一行 `[OK]/[WARN]` 回执原样带回，不贴搜索正文或分片全文。
+- **上下文经济**：子 Agent 检索用 `research.py --format json --brief`（只留结果与有预算的诊断，丢掉 plan/verification/reflections 等大块）；续跑或上下文压缩后用 `collab.py digest --session <会话目录>` 生成 ≤4000 字符的断点卡（进度计数、下一步、文件指针与体积），不让 Lead 整份重读账本或历史报告。用真实样例 `.research/v6162/e2e/search.json` 实测，原文件 25,590 字符，完整紧凑 JSON 17,452 字符，`--brief` 后 3,122 字符（约 12.2%）。
+
+v6.170.0 是审查轮补漏：`check` 的诊断口径与 `ledger.merge` 的拒收对齐（不可溯源 URL、source 缺 `claim_id`、片内重复 id、自报 `status=verified` 都按 error；孤儿 source、超每维度 12 条按 warn）；脏清单不再抛原始堆栈；派单卡补回被压丢的护栏（`TaskUpdate`、`gh api`/`pushed_at`、不接受自述、留痕账代笔即注入、粘连照原样抄）；断点卡覆盖空分片、缺 `leaves` 时回退 `leaf_ids`、归并命令用绝对路径；`--brief` 的诊断加合计 2000 字符预算、保留 `tier`/`tier_label`、`query` 比较归一化、非 dict 结果与非字符串 content 计数。
 
 ```bash
 python scripts/collab.py plan --session .research/session --plan .research/session/plan.json
@@ -521,7 +523,7 @@ deep-research-ultra/                  # 仓库根＝插件壳；skill 本体在 
         │   ├── skill_engines.py  github_deep_search.py  platform_engines.py
         │   ├── cn_sources.py  builtin.py  crawl4ai_engine.py
         │   └── fallback.py           # 降级引擎 + curl_cffi TLS 指纹伪装
-        └── tests/                    # 235 个测试文件 / 2465 个用例
+        └── tests/                    # 236 个测试文件 / 2493 个用例
 ```
 
 ## 测试
@@ -537,7 +539,7 @@ cd skills/deep-research-ultra/scripts && python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-当前 **2515 项**（内核 2465 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
+当前 **2543 项**（内核 2493 + 壳 50）。完全没有 `bash` 的 Windows 上有 2 项
 按 skipif 跳过（跑 `setup-mcp.sh` 的那两条，是环境依赖不是回归）；有 Git Bash
 的机器上因 v6.109 的解释器探真身修复（Store 存根不再被误认）这 2 项真跑真过。
 

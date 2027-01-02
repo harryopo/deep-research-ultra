@@ -175,26 +175,26 @@ v6.167.0 边界加固（仍是诊断，不是门）：来源登记表标题认 `
 
 v6.168.0 口径收紧（仍是诊断，不是门）：数字对照由「报告数字是池文本的子串」改为「数值 token 边界相等，或按报告小数位做十进制半进位四舍五入后相等」（`Decimal(tok).quantize(1e-k, ROUND_HALF_UP) == 报告值`，k 为报告小数位；`40.5% → 41%`、`8.5% → 9%` 都算有支撑，禁用内置 `round()` 的半偶口径）——单位不敏感（`1.6x` 与 `1.6 倍` 仍算有支撑），`NUM_RE` 先吃千分位整数（`1,200 万元` 不再被截成 `200 万元`），全角数字归一为半角；报告比 claim 更精确（claim `41%` → 报告 `41.2%`）判无支撑。内联 markdown 链接 `[文本](https://...)` 的 URL 命中账本时才当引用（普通站外链接、锚点、裸 URL 不算）：计入 `cited_claims`、进全正文/手写段对照池、并豁免该行的无引用数字告警；findings 新增可选字段 `links`（本行命中并进池的 URL）。`plan_coverage` 的 `L1/L2` 顺序别名只在 claim topic 与计划 topic / 叶子 question / 叶子维度能对上（去空白、大小写不敏感、双向包含）时计入覆盖，空 topic 不算；未佐证别名不进覆盖、记 `alias_unconfirmed`（顶层列表 + `summary.alias_unconfirmed` 计数）并进优先动作与 Markdown 的 `[WARN]` 行。
 
-### 多 Agent 协作状态层与上下文经济（`collab.py`，v6.169.0）
+### 多 Agent 协作状态层与上下文经济（`collab.py`，v6.169.0 起，v6.170.0 对抗加固）
 
 按磁盘真值复算协作状态，**非门禁**（门禁仍是 `validate_report.py`）；不调用任何付费 API、不伪造官方分数。
 
 | 子命令 | 作用 |
 | --- | --- |
 | `collab.py plan --session <dir> --plan <plan.json> [--wave-size 4] [--engines a,b] [--force]` | 从 plan 的 `issue_tree` 生成归属契约 `<session>/collab.json`：每个顶层分支一单（`d01,d02,…`，含该分支全部叶子；无子节点的顶层自成一单）；重复叶子 id 或空树退出 2；已存在 `collab.json` 默认拒绝覆盖，需 `--force` |
-| `collab.py dispatch --session <dir> --slug d01 [--engines a,b] [--tool-budget 25] [-o card.md] [--json]` | 生成自包含派单卡：只含本单叶子/关键词/`query_facets`/四个绝对写入路径/canary/压缩后的 A1–A6+B1–B5/单行回执命令；`-o` 时 stdout 只留一行 `[OK]`；stderr 报字符数与 token 上界粗估 |
+| `collab.py dispatch --session <dir> --slug d01 [--engines a,b] [--tool-budget 25] [-o card.md] [--json]` | 生成自包含派单卡：只含本单叶子/关键词/`query_facets`/四个带引号的绝对写入路径/canary/压缩后的 A1–A6+B1–B9（编号与 SKILL.md 模板一一对应）/单行回执命令；`-o` 时 stdout 只留一行 `[OK]`；stderr 报字符数与 token 上界粗估 |
 | `collab.py receipt --session <dir> --slug d01` | 子 Agent 收尾自跑；按 `analyze()` 打印单行 `[OK]/[WARN]/[ERROR] slug status=… claims=… merged=…/… bytes=…`（不含 claim 正文）；分片缺失/解析失败/invalid 退 2 |
 | `collab.py check --session <dir> [--json] [--strict] [--require-complete]` | 复算每单状态与问题；默认仅 error 退 1，`--strict` 任意 warn/error 退 1，`--require-complete` 有非 merged 或 error 退 1 |
-| `collab.py digest --session <dir> [--max-chars 4000] [-o handoff.md]` | 断点卡：主题/目标/协作进度/确定性下一步/派单状态/文件指针与上下文体积；遵守字符上界；`-o` 时 stdout 只留一行回执 |
+| `collab.py digest --session <dir> [--max-chars 4000] [-o handoff.md]` | 断点卡：主题/目标/协作进度/确定性下一步（含 empty 空分片；超 4 条给「另有 N 条」提示）/派单状态/文件指针与上下文体积；严格遵守字符上界；`-o` 时 stdout 只留一行回执 |
 
-**契约与真值分离**：`collab.json` 的 assignment 只有 `slug/title/wave/leaf_ids/leaves[{id,question,keywords,query_facets}]/shard/injection_log`，**没有 status**；即使手改进去也会被忽略。状态由 `analyze()` 从分片与 `ledger.jsonl` 复算：
+**契约与真值分离**：`collab.json` 的 assignment 只有 `slug/title/wave/leaf_ids/leaves[{id,question,keywords,query_facets}]/shard/injection_log`，**没有 status**；即使手改进去也会被忽略。状态由 `analyze()` 从分片与 `ledger.jsonl` 复算（脏清单的 `wave`/`schema_version` 非整数按 `[ERROR]` 退 2，不抛堆栈）：
 
 - `pending` 分片不存在；`returned` 分片合法但尚未入账；`partial` 部分 claim 已入账；`merged` 全部入账；`invalid` 分片解析/形状/编码不合格或存在 error；`empty` 合法但 0 条 claim。
-- error：跨分片重复 claim id（`merge` 会静默去重）、claim 的 `leaf_id` 不在本单叶子内（越权）、未知 `leaf_id`、空 claim id/text。
-- warn：缺留痕账、未标 `leaf_id`、无 source、未登记顶层分片（`unexpected_shard`）。
-- 分片解析复用 `ledger._load_shard`（UTF-8 严格判定，容器/扁平两种形状都认）；账本读取复用 `ledger._iter_entries`。
+- error（口径与 `ledger.merge` 的拒收一致）：跨分片或**同一分片内**重复 claim id（`merge` 会静默去重）、claim 的 `leaf_id` 不在本单叶子内（越权）、未知 `leaf_id`、空 claim id/text、source 缺 `claim_id`、source 的 URL 点不回原文（`untraceable_source`，不计入来源）、claim 自报 `status=verified`（`self_reported_verified`，verified 只由 Lead 升级）、留痕账/分片路径越界。
+- warn：缺留痕账、未标 `leaf_id`、无可靠 source、孤儿 source（`claim_id` 指向本分片不存在的 claim）、分片 claim 数超 `SHARD_CLAIM_CAP`（12 条）、未登记顶层分片（`unexpected_shard`；`gate*`/`guard*`/`_*`/`.` 开头与护栏产物不算）、分片不存在但 `ledger.jsonl` 已有 `c-<slug>-*` 入账（`shard_missing_but_merged`）。
+- 分片解析复用 `ledger._load_shard`（UTF-8 严格判定，容器/扁平两种形状都认）；账本读取复用 `ledger._iter_entries`；URL 可溯源判据复用 `ledger._is_traceable`。
 
-**上下文经济（`research.py --brief`）**：仅与 `--format json` 同用（否则退出 2），输出单份紧凑 JSON：只留 `query/depth/used_engines/result_count/results` 与 ≤1500 字符的小体量诊断，丢掉 `plan/verification/reflections/attribution/discovery/fanout` 等大块并登记在 `omitted_fields`；每条结果保留标题/URL/摘要（截断到 800 字符并标 `content_truncated`/`content_chars`）/来源/日期/相关性/正文状态/自报出处；被丢弃或未保留的诊断可在完整 `--format json` 或落盘文件里查。用真实样例 `.research/v6162/e2e/search.json` 实测：原文件 25,590 字符，完整紧凑 JSON 17,452 字符，`--brief` 仅 2,984 字符（约为原文件 11.7%、紧凑完整输出 17.1%）。
+**上下文经济（`research.py --brief`）**：仅与 `--format json` 同用（否则退出 2），输出单份紧凑 JSON：只留 `query/depth/used_engines/result_count/results` 与有预算的诊断（单字段 ≤1500 字符、**合计 ≤2000 字符**，超闸或不可序列化的字段登记在 `omitted_fields`），丢掉 `plan/verification/reflections/attribution/discovery/fanout` 等大块并登记在 `omitted_fields`；每条结果保留标题/URL/摘要（截断到 800 字符并标 `content_truncated`/`content_chars`）/来源/日期/相关性/可信分级 `tier`/`tier_label`/正文状态/自报出处；结果里非 dict 条数与非字符串 content 条数记进 `diagnostics.skipped_records`/`nonstring_content`；`result.query` 与顶层 `query` 比较时去空白、大小写不敏感（相同不重复写）；与 `--plan-only/--route/--probe/--list/--export-commands` 旁路同用时给 `[WARN]` 说明被忽略。被丢弃或未保留的诊断可在完整 `--format json` 或落盘文件里查；0 结果中止路径不产 JSON。用真实样例 `.research/v6162/e2e/search.json` 实测（v6.170.0 复算）：原文件 25,590 字符，完整紧凑 JSON 17,452 字符，`--brief` 3,122 字符（原文件 12.2%、紧凑完整 17.9%）——比 v6.169.0 的 2,984 多 138 字符，是保留 5 条结果的 `tier`/`tier_label` 可信分级换来的。
 
 ```bash
 # 1. 计划落盘后立刻建契约（逐单派发，不靠 Lead 记忆对账）

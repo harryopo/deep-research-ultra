@@ -2800,27 +2800,44 @@ def _report_anchor_hits(results, strict: bool = False) -> None:
 
 
 BRIEF_RESULT_CONTENT_CAP = 800
+BRIEF_DIAGNOSTIC_FIELD_CAP = 1500
+BRIEF_DIAGNOSTICS_TOTAL_CAP = 2000
 
 
 def _brief_payload(data: Dict) -> Dict:
-    """把 --format json 的大包压成子 Agent 选择证据所需的紧凑 JSON（v6.169.0）。
+    """把 --format json 的大包压成子 Agent 选择证据所需的紧凑 JSON（v6.169.0，v6.170.0 收紧）。
 
     为什么要有这一层：`--format json` 的 25-35KB 输出里，子 Agent 真用来挑证据的
     results 只占 ~4-7KB，其余是 plan/verification/reflections/discovery 这些给
     Lead 看的大块。--brief 只丢大块、不丢小体量诊断（language_note /
     query_fidelity / rescue / run_state 等），结果只留标题/URL/摘要/来源/日期/
-    相关性/正文状态/自报出处；摘要超 800 字截断并标 content_truncated。它是输出
-    视图，不是新证据层，也不改任何检索/判定逻辑。
+    相关性/可信分级(tier,tier_label)/正文状态/自报出处；摘要超 800 字截断并标
+    content_truncated。它是输出视图，不是新证据层，也不改任何检索/判定逻辑。
+
+    诊断预算是**双闸**：单字段序列化 ≤1500 字符、所有诊断合计 ≤2000 字符；超闸
+    或序列化失败的字段进 omitted_fields（只记名），不让诊断反向撑爆 brief。
+    0/False 这类假值按缺失处理（日期缺失即不写该键）；results 里的非 dict 条数
+    记进 diagnostics.skipped_records，不静默丢。
     """
     heavy = {'query', 'depth', 'results', 'plan', 'verification', 'reflections',
              'used_engines', 'attribution', 'discovery', 'fanout'}
     top_query = str(data.get('query') or '')
+    top_query_key = top_query.strip().lower()
     results = []
+    skipped_records = 0
+    nonstring_content = 0
     for r in (data.get('results') or []):
         if not isinstance(r, dict):
+            skipped_records += 1
             continue
         craap = r.get('craap_score') if isinstance(r.get('craap_score'), dict) else {}
-        content = str(r.get('content') or '')
+        raw_content = r.get('content')
+        if isinstance(raw_content, str):
+            content = raw_content
+        else:
+            content = ''
+            if raw_content and raw_content not in (None, ''):
+                nonstring_content += 1       # 只在非字符串且有内容时计数；0/False/[] 按缺失处理
         truncated = len(content) > BRIEF_RESULT_CONTENT_CAP
         item = {
             'title': r.get('title') or '',
@@ -2834,7 +2851,8 @@ def _brief_payload(data: Dict) -> Dict:
             val = str(r.get(key) or '').strip()
             if val:
                 item[key] = val
-        for src, dst in (('relevance', 'relevance'), ('total', 'total'), ('grade', 'grade')):
+        for src, dst in (('relevance', 'relevance'), ('total', 'total'), ('grade', 'grade'),
+                         ('tier', 'tier'), ('tier_label', 'tier_label')):
             if craap.get(src) not in (None, ''):
                 item[dst] = craap.get(src)
         if craap.get('relevance_reliable') is False:
@@ -2846,7 +2864,7 @@ def _brief_payload(data: Dict) -> Dict:
             if val not in (None, '', 0):
                 item[key] = val
         rq = str(r.get('query') or '').strip()
-        if rq and rq != top_query:
+        if rq and rq.lower() != top_query_key:
             item['query'] = rq
         results.append(item)
     diagnostics: Dict = {}
@@ -2855,17 +2873,26 @@ def _brief_payload(data: Dict) -> Dict:
         if k not in ('query', 'depth', 'results', 'used_engines')
         and k in data and data.get(k) not in (None, {}, [], '')
     ]
+    diag_chars = 0
     for key, val in data.items():
-        if key in heavy or val in (None, {}, [], ''):
+        if key in heavy or val is None or val == {} or val == [] or val == '':
             continue
         try:
             encoded = json.dumps(val, ensure_ascii=False, default=str)
         except (TypeError, ValueError):
-            encoded = ''
-        if len(encoded) <= 1500:
-            diagnostics[key] = val
-        else:
+            omitted.append(key)       # 序列化不了就不进诊断，记名即可
+            continue
+        cost = len(encoded) + len(str(key)) + 4      # 键名 + 引号/冒号/逗号的包装开销也计入
+        if len(encoded) > BRIEF_DIAGNOSTIC_FIELD_CAP \
+                or diag_chars + cost > BRIEF_DIAGNOSTICS_TOTAL_CAP:
             omitted.append(key)
+            continue
+        diagnostics[key] = val
+        diag_chars += cost
+    if skipped_records:
+        diagnostics['skipped_records'] = skipped_records
+    if nonstring_content:
+        diagnostics['nonstring_content'] = nonstring_content
     payload: Dict = {
         'brief': 1,
         'query': top_query,
@@ -3401,6 +3428,13 @@ v3 兼容（自动降级到 Layer 4）:
         print('[ERROR] --brief 只能与 --format json 同用（当前 --format '
               f'{args.format}）；它是 JSON 输出视图，不改变其他格式', file=sys.stderr)
         sys.exit(2)
+    if getattr(args, 'brief', False) and any(
+            getattr(args, flag, False) for flag in
+            ('plan_only', 'route', 'probe', 'list', 'export_commands')):
+        # 这些路径不经过 _output_results，--brief 无从生效；明说比静默忽略好
+        print('[WARN] --brief 仅作用于检索结果的 --format json 输出；'
+              '当前是 --plan-only/--route/--probe/--list/--export-commands 旁路，本参数被忽略',
+              file=sys.stderr)
     # v6.148：正文补全要抓的站点，只能由**用户在启动时**显式声明。
     # L1 出口白名单的红线是「不许由检索到的内容决定能访问谁」——所以这里
     # 只认命令行/环境变量给出的域名，绝不从候选 URL 反推。

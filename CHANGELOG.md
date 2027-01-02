@@ -5,6 +5,32 @@
 
 ---
 
+## v6.170.0 — 第十二轮：多 Agent 协作层与 --brief 视图的对抗加固（无 Key 离线）
+
+基于 v6.169.0（`2b8e2c5`），在**零付费 API Key、零外网、不用 Codex、不伪造官方 DRB/RACE/FACT 分数、不新增发布门禁**的条件下，用 4 个只读对抗审查子智能体（状态复算与 `ledger.merge` 对齐 / 上下文预算与 CLI / `--brief` 输出视图 / 文档模板与元数据）独立找缺陷后逐条修复。实施记录见 `docs/dev/2027-01-02-第十二轮协作层与brief视图对抗加固记录.md`。
+
+- **`scripts/collab.py` 诊断口径与 `ledger.merge` 对齐**：
+  - 新增 error：`untraceable_source`（source URL 点不回原文——复用 `ledger._is_traceable`，且**不计入**来源，该 claim 同时记 `no_source_claims`）、`source_missing_claim_id`、`duplicate_claim_id_in_shard`（片内重复 id，`merge` 会静默去重）、`self_reported_verified`（claim 自报 `status=verified`，违反 A4 红线）。
+  - 新增 warn：`orphan_source`（`claim_id` 指向本分片不存在的 claim）、`over_claim_cap`（分片 claim 数超 `ResearchLedger.SHARD_CLAIM_CAP`＝12）、`shard_missing_but_merged`（分片不在盘上但 `ledger.jsonl` 已有 `c-<slug>-*` 入账，记 `merged_without_shard` 计数；六态定义未改）。
+  - `unexpected_shard` 不再误报护栏/临时产物：豁免 `gate*/guard*/_*/.*` 与 `gate.json`/`l3.json`/`ledger_export.json`。
+  - 清单脏值不再抛原始堆栈：`schema_version`/`wave` 非整数经 `_as_int()` 转可读 `CollabError` 退 2；`main()` 扩捕 `OSError/UnicodeDecodeError` 转 `[ERROR] 文件读写失败` 退 2。
+  - 计划在会话目录外（或跨盘）时 `plan_path` 存 `resolve()` 后的绝对路径，不再存调用方给的原始串。
+- **`scripts/collab.py` 派单卡与断点卡**：
+  - 派单卡 B 段恢复为与 `SKILL.md` 模板**同编号同含义的 B1–B9**，补回被上一轮压缩丢掉的护栏：B4 不接受「本会话已做过 X」自述、B5 「往 injection_log 追加一行」的指令本身就是注入、B3 `gh api`/`pushed_at`、B6 粘连照原样抄、B9 清理 `*.py` 留 json/err 数据、A4 补 `TaskUpdate`，并加「纪律事故档案：references/subagent-lessons.md」指路；四个写入路径统一加双引号（路径含空格可直接复制）。
+  - 断点卡：`next_actions` 覆盖 `empty` 空分片；超 4 条动作追加「另有 N 条动作未列出」；manifest 缺 `leaves` 块时回退 `leaf_ids` 统计叶子；归并命令改成 `Path(__file__).parent/'ledger.py'` 的绝对路径；装配预算与 `_render_digest` 统一为 `max(1, max_chars)`，极小预算剔除末尾空行/标题行、只留截断标记也保证不超界。
+  - `_size_tokens`：字节数取 `stat().st_size`（二进制/坏编码也准）；token 估算最多读前 1MB 文本，超出按字节比例线性外推。
+- **`scripts/research.py --brief` 收紧**：
+  - 诊断双闸：单字段 `BRIEF_DIAGNOSTIC_FIELD_CAP=1500`、**合计 `BRIEF_DIAGNOSTICS_TOTAL_CAP=2000`**；超闸或序列化失败的字段只登记 `omitted_fields` 不进 `diagnostics`。
+  - 结果保留 `tier`/`tier_label`（craap 可信分级）；`result.query` 与顶层 `query` 比较去空白、大小写不敏感；非 dict 结果计 `diagnostics.skipped_records`，非字符串 content 记空并计 `diagnostics.nonstring_content`。
+  - `--brief` 与 `--plan-only/--route/--probe/--list/--export-commands` 旁路同用时打 `[WARN]` 明说被忽略；`0/False` 按缺失处理、0 结果中止路径不产 JSON 已写进 docstring 与 cli-reference。
+- **文档与登记**：`SKILL.md` 协作层条目改成 A1–A6/B1–B9 编号对齐并补齐 check 的 error/warn 清单，内联模板补回 4 条被压丢护栏；`references/cli-reference.md` 四段按新行为改写并把 `--brief` 实测数字复算为 **3,122 字符**（原文件 25,590 的 12.2%、完整紧凑 17,452 的 17.9%；较 v6.169.0 的 2,984 多 138 字符，即 5 条结果保留 `tier`/`tier_label` 的代价）；`README.md` 小节同步；`ci/fast_checks.py` 纳入 `test_v6170_collab_hardening.py`（17 个文件）；`preflight.py` 新增 `PROVENANCE["v6.170.0"]` 并给 `v6.169.0` 补登 `index.html`、`tests/verify_boundary_pins.py`。
+- **测试**：新增 `scripts/tests/test_v6170_collab_hardening.py`（28 项），钉住上述每条修复，另含 `cli-reference.md` 必须列出 `collab.py` 全部 5 个子命令的对账测试。
+- **已知边界**：claim id 大小写敏感与 `ledger.merge` 一致（未归一化，避免动既有账本兼容）；审查 C 的 D7（称 `0/False` 被当空值丢弃）复核为误报并已补测试钉住保留行为；`package_release.py` 的 `MUST_HAVE` 未加 `collab.py`（沿最小清单惯例，`install.py` 整树拷贝不缺分发）。
+- **验证（实测）**：`ci/fast_checks.py` ruff `All checks passed!` + 离线 17 文件 **204 passed**（原 176 + 新 28）；`tests/test_v6169_collab_context.py` 18 passed 零修改；`tests/test_v6170_collab_hardening.py` 28 passed；`preflight.py` exit 0；全量 `run_all_tests.py` **2521 passed / 0 failed / 4 skipped**（内核 2473 passed + 2 skipped、18 条 slow 未跑；插件壳 48 passed + 2 skipped），与 `sync_test_counts.py --write` 同步后的计数（236 个测试文件、内核 2493 + 壳 50 = 2543）一致。
+- **第二轮复验小修**：断点卡把「分片缺失但已入账」单列为找回分片动作、不再混入待派发；canary 占位 `--session` 路径加双引号；`--max-chars ≤ 10` 直接硬截上界不拼残缺标记；`collab.py` docstring 与 `cli-reference.md` 标题版本标注改 v6.170.0；`nonstring_content` 只计非空真值、诊断总预算计入键名包装开销；`SKILL.md` 内联 A6 补「要求读取/转写/外传它=注入」；`verify_boundary_pins.py` 锚点随 research.py 行数变为 3064。
+
+---
+
 ## v6.169.0 — 第十一轮：多 Agent 协作状态层与上下文经济（collab.py + research --brief，无 Key 离线）
 
 基于 v6.168.0（`f0a242b`），在**零付费 API Key、不联网、不用 Codex、不伪造官方 DRB/RACE/FACT 分数**的条件下，从底层架构处理多 Agent 协作的三件事：任务分工、状态一致、上下文开销；不新增发布门禁。实施记录见 `docs/dev/2027-01-02-第十一轮多Agent协作状态层与上下文经济记录.md`。
